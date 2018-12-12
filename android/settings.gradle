@@ -1,0 +1,3 @@
+rootProject.name = 'damogoCust'
+
+include ':app'
