@@ -3,6 +3,11 @@ package com.damogocust;
 import android.app.Application;
 
 import com.facebook.react.ReactApplication;
+import com.imagepicker.ImagePickerPackage;
+import io.invertase.firebase.RNFirebasePackage;  // For react-native-firebase. (Core)
+import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-firebase. (Auth)
+import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
+import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
 import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
@@ -22,7 +27,12 @@ public class MainApplication extends Application implements ReactApplication {
     @Override
     protected List<ReactPackage> getPackages() {
       return Arrays.<ReactPackage>asList(
-          new MainReactPackage()
+          new MainReactPackage(),
+            new ImagePickerPackage(),
+            new RNFirebasePackage(),
+            new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
+            new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
+            new RNFirebaseNotificationsPackage()  // For react-native-firebase. (Notifications)
       );
     }
 
