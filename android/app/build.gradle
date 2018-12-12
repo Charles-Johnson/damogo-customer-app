@@ -148,12 +148,12 @@ dependencies {
     implementation "com.google.android.gms:play-services-base:16.0.1"
     implementation "com.google.firebase:firebase-core:16.0.5"
 
+    // For react-native-firebase. (Auth.)
+    implementation "com.google.firebase:firebase-auth:16.0.5"
+
     // For react-native-firebase. (Cloud Messaging)
     implementation "com.google.firebase:firebase-messaging:17.3.4"  
     // implementation 'me.leolin:ShortcutBadger:1.1.21@aar' // <-- Add this line if you wish to use badge on Android
-
-    // For react-native-firebase. (Auth.)
-    implementation "com.google.firebase:firebase-auth:16.0.5"
 }
 
 // Run this once to be able to run the application with BUCK

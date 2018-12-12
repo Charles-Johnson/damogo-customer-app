@@ -29,7 +29,7 @@ public class MainApplication extends Application implements ReactApplication {
       return Arrays.<ReactPackage>asList(
           new MainReactPackage(),
             new ImagePickerPackage(),
-            new RNFirebasePackage(),
+            new RNFirebasePackage(),  // For react-native-firebase. (Core)
             new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
             new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
             new RNFirebaseNotificationsPackage()  // For react-native-firebase. (Notifications)

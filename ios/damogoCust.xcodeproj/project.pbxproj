@@ -37,8 +37,16 @@
 		2DF0FFEE2056DD460020B375 /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DAD3EA31DF850E9000B6D8A /* libReact.a */; };
 		832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 832341B51AAA6A8300B99B32 /* libRCTText.a */; };
 		ADBDB9381DFEBF1600ED6528 /* libRCTBlob.a in Frameworks */ = {isa = PBXBuildFile; fileRef = ADBDB9271DFEBF0700ED6528 /* libRCTBlob.a */; };
-		B2B0F7E103D44B1B93D89F6D /* libRNFirebase.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C8F232271D0431683058DE8 /* libRNFirebase.a */; };
-		A01C929053DD48ADBC4BDCD2 /* libRNImagePicker.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2161254E525E412DBFA24C09 /* libRNImagePicker.a */; };
+		FD33390093A34437BAC8A25A /* libRNImagePicker.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B327B23A6729496383AFD3FB /* libRNImagePicker.a */; };
+		0E3AF3A40DF44581AA110AC2 /* Font Awesome 5 Brands Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 1E69125CB2074F76941E986A /* Font Awesome 5 Brands Regular.otf */; };
+		993861F8631C4DD482B067C6 /* Font Awesome 5 Free Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F05959570F1D43E1BECAD87D /* Font Awesome 5 Free Regular.otf */; };
+		F2D9745251494E24A0F79BB1 /* Font Awesome 5 Free Solid.otf in Resources */ = {isa = PBXBuildFile; fileRef = B3CE626203E543A8827973EF /* Font Awesome 5 Free Solid.otf */; };
+		14766A7DC1A947E6B6851FA8 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7AA218DD46CD47D583385672 /* FontAwesome.ttf */; };
+		C3F63756045C4EF38F7B4E79 /* Gibson-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 19746AF5BE49474F95DA1EE8 /* Gibson-Bold.ttf */; };
+		A3053062326E45BAAC2D147E /* Gibson-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E941A3C41B5D454FACBE8D36 /* Gibson-BoldItalic.ttf */; };
+		7B8BD9C8DF364D14BB836BA0 /* Gibson-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 31EBC7D032FA4A0EACB3C6AF /* Gibson-Regular.ttf */; };
+		0C1B113377F040E58BC733E1 /* Gibson-RegularItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1A11AFD35874A5997115D38 /* Gibson-RegularItalic.ttf */; };
+		72E63144120844C1B392FB4E /* libRNFirebase.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 77E8035F44924057BFC8061B /* libRNFirebase.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -344,10 +352,18 @@
 		78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTLinking.xcodeproj; path = "../node_modules/react-native/Libraries/LinkingIOS/RCTLinking.xcodeproj"; sourceTree = "<group>"; };
 		832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTText.xcodeproj; path = "../node_modules/react-native/Libraries/Text/RCTText.xcodeproj"; sourceTree = "<group>"; };
 		ADBDB91F1DFEBF0600ED6528 /* RCTBlob.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTBlob.xcodeproj; path = "../node_modules/react-native/Libraries/Blob/RCTBlob.xcodeproj"; sourceTree = "<group>"; };
-		A09E5595C8094FF8BFE6C61C /* RNFirebase.xcodeproj */ = {isa = PBXFileReference; name = "RNFirebase.xcodeproj"; path = "../node_modules/react-native-firebase/ios/RNFirebase.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
-		7C8F232271D0431683058DE8 /* libRNFirebase.a */ = {isa = PBXFileReference; name = "libRNFirebase.a"; path = "libRNFirebase.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
-		DD70E8D336C04A1E9E8B69B2 /* RNImagePicker.xcodeproj */ = {isa = PBXFileReference; name = "RNImagePicker.xcodeproj"; path = "../node_modules/react-native-image-picker/ios/RNImagePicker.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
-		2161254E525E412DBFA24C09 /* libRNImagePicker.a */ = {isa = PBXFileReference; name = "libRNImagePicker.a"; path = "libRNImagePicker.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
+		0806860D859C4F33B958B806 /* RNImagePicker.xcodeproj */ = {isa = PBXFileReference; name = "RNImagePicker.xcodeproj"; path = "../node_modules/react-native-image-picker/ios/RNImagePicker.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
+		B327B23A6729496383AFD3FB /* libRNImagePicker.a */ = {isa = PBXFileReference; name = "libRNImagePicker.a"; path = "libRNImagePicker.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
+		1E69125CB2074F76941E986A /* Font Awesome 5 Brands Regular.otf */ = {isa = PBXFileReference; name = "Font Awesome 5 Brands Regular.otf"; path = "../assets/fonts/Font Awesome 5 Brands Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F05959570F1D43E1BECAD87D /* Font Awesome 5 Free Regular.otf */ = {isa = PBXFileReference; name = "Font Awesome 5 Free Regular.otf"; path = "../assets/fonts/Font Awesome 5 Free Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B3CE626203E543A8827973EF /* Font Awesome 5 Free Solid.otf */ = {isa = PBXFileReference; name = "Font Awesome 5 Free Solid.otf"; path = "../assets/fonts/Font Awesome 5 Free Solid.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		7AA218DD46CD47D583385672 /* FontAwesome.ttf */ = {isa = PBXFileReference; name = "FontAwesome.ttf"; path = "../assets/fonts/FontAwesome.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		19746AF5BE49474F95DA1EE8 /* Gibson-Bold.ttf */ = {isa = PBXFileReference; name = "Gibson-Bold.ttf"; path = "../assets/fonts/Gibson-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E941A3C41B5D454FACBE8D36 /* Gibson-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Gibson-BoldItalic.ttf"; path = "../assets/fonts/Gibson-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		31EBC7D032FA4A0EACB3C6AF /* Gibson-Regular.ttf */ = {isa = PBXFileReference; name = "Gibson-Regular.ttf"; path = "../assets/fonts/Gibson-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A1A11AFD35874A5997115D38 /* Gibson-RegularItalic.ttf */ = {isa = PBXFileReference; name = "Gibson-RegularItalic.ttf"; path = "../assets/fonts/Gibson-RegularItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F78EC604A5DC48EFB2DD06BB /* RNFirebase.xcodeproj */ = {isa = PBXFileReference; name = "RNFirebase.xcodeproj"; path = "../node_modules/react-native-firebase/ios/RNFirebase.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
+		77E8035F44924057BFC8061B /* libRNFirebase.a */ = {isa = PBXFileReference; name = "libRNFirebase.a"; path = "libRNFirebase.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -375,8 +391,8 @@
 				832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */,
 				00C302EA1ABCBA2D00DB3ED1 /* libRCTVibration.a in Frameworks */,
 				139FDEF61B0652A700C62182 /* libRCTWebSocket.a in Frameworks */,
-				B2B0F7E103D44B1B93D89F6D /* libRNFirebase.a in Frameworks */,
-				A01C929053DD48ADBC4BDCD2 /* libRNImagePicker.a in Frameworks */,
+				FD33390093A34437BAC8A25A /* libRNImagePicker.a in Frameworks */,
+				72E63144120844C1B392FB4E /* libRNFirebase.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -563,8 +579,8 @@
 				832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */,
 				00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */,
 				139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */,
-				A09E5595C8094FF8BFE6C61C /* RNFirebase.xcodeproj */,
-				DD70E8D336C04A1E9E8B69B2 /* RNImagePicker.xcodeproj */,
+				0806860D859C4F33B958B806 /* RNImagePicker.xcodeproj */,
+				F78EC604A5DC48EFB2DD06BB /* RNFirebase.xcodeproj */,
 			);
 			name = Libraries;
 			sourceTree = "<group>";
@@ -586,6 +602,7 @@
 				00E356EF1AD99517003FC87E /* damogoCustTests */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
+				EA0FC1608F8243E4814C58E0 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -611,6 +628,22 @@
 			);
 			name = Products;
 			sourceTree = "<group>";
+		};
+		EA0FC1608F8243E4814C58E0 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				1E69125CB2074F76941E986A /* Font Awesome 5 Brands Regular.otf */,
+				F05959570F1D43E1BECAD87D /* Font Awesome 5 Free Regular.otf */,
+				B3CE626203E543A8827973EF /* Font Awesome 5 Free Solid.otf */,
+				7AA218DD46CD47D583385672 /* FontAwesome.ttf */,
+				19746AF5BE49474F95DA1EE8 /* Gibson-Bold.ttf */,
+				E941A3C41B5D454FACBE8D36 /* Gibson-BoldItalic.ttf */,
+				31EBC7D032FA4A0EACB3C6AF /* Gibson-Regular.ttf */,
+				A1A11AFD35874A5997115D38 /* Gibson-RegularItalic.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -1058,6 +1091,14 @@
 			files = (
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
+				0E3AF3A40DF44581AA110AC2 /* Font Awesome 5 Brands Regular.otf in Resources */,
+				993861F8631C4DD482B067C6 /* Font Awesome 5 Free Regular.otf in Resources */,
+				F2D9745251494E24A0F79BB1 /* Font Awesome 5 Free Solid.otf in Resources */,
+				14766A7DC1A947E6B6851FA8 /* FontAwesome.ttf in Resources */,
+				C3F63756045C4EF38F7B4E79 /* Gibson-Bold.ttf in Resources */,
+				A3053062326E45BAAC2D147E /* Gibson-BoldItalic.ttf in Resources */,
+				7B8BD9C8DF364D14BB836BA0 /* Gibson-Regular.ttf in Resources */,
+				0C1B113377F040E58BC733E1 /* Gibson-RegularItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1197,8 +1238,8 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Debug;
@@ -1225,8 +1266,8 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Release;
@@ -1249,8 +1290,8 @@
 				VERSIONING_SYSTEM = "apple-generic";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Debug;
@@ -1272,8 +1313,8 @@
 				VERSIONING_SYSTEM = "apple-generic";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Release;
@@ -1308,8 +1349,8 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Debug;
@@ -1344,8 +1385,8 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Release;
@@ -1379,8 +1420,8 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Debug;
@@ -1414,8 +1455,8 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 					"$(SRCROOT)\..\node_modules\react-native-image-picker\ios",
+					"$(SRCROOT)\..\node_modules\react-native-firebase\ios\RNFirebase/**",
 				);
 			};
 			name = Release;
