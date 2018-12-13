@@ -1,0 +1,306 @@
+import React from 'react';
+import {
+    StyleSheet,
+    Image,
+    View,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    Alert,
+} from 'react-native'
+
+import firebase from 'react-native-firebase';
+
+import Config from './common/Config';
+import Styles from './common/Styles';
+import LoadingPopup from './common/LoadingPopup';
+import DGText from './common/DGText';
+import DGTextInput from './common/DGTextInput';
+import DGButton from './common/DGButton';
+
+import ApiConn from './services/ApiConn';
+
+import { StackActions, NavigationActions } from 'react-navigation';
+
+
+export default class StoreLogin extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            requestLoading: false,  // Loading spinner.
+            // email: "",
+            // pass: "",
+            email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
+            pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
+        }
+    }
+
+    onLogin = async () => {
+        Config.log(3, "Login: onLogin.");
+        this.setState({ requestLoading: true })
+
+        try {
+            var userCredential = await firebase.auth().signInWithEmailAndPassword(this.state.email, this.state.pass);  // Try to sign in with FB.
+            Config.log(5, "Login: onLogin: userCredential:", userCredential);
+
+            var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+            Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
+
+            // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token, "");
+            Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
+
+            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
+
+                var profileData = await ApiConn.getStoreProfile();
+                if (Config.exists('user_name', profileData) && profileData.user_name !== "") {
+                    Config.log(5, "Login: onLogin: profileData.user_name:", profileData.user_name);
+
+                    await Config.setToStorage('user_name', profileData.user_name);
+
+                    Config.setNonAsyncKeys(profileData);  // Set the user data into Config.
+
+                    // const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+                    //     index: 0,
+                    //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+                    // });
+                    // this.props.navigation.dispatch(resetAction);
+
+                    return;
+                }
+                else {
+                    throw new RuntimeException("Could not determine user name.");
+                }
+            }
+            else {  // User exists, but the login already exists?
+                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+            }
+        }
+        catch (err) {
+            Config.log(1, "Login: onLogin: CATCH: err:", err);
+
+            if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
+            }
+            else {
+                Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+            }
+        }
+
+        this.setState({ requestLoading: false });  // Always close this box after doing our work.
+    }
+
+    continueWithoutLogin = () => {
+        Config.log(3, "Login: continueWithoutLogin.");
+
+        const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+            index: 0,
+            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+        });
+        this.props.navigation.dispatch(resetAction)
+    }
+
+    forgotPassword() {
+        Config.log(3, "Login: forgotPassword.");
+    }
+
+    renderSnsCircle(inIcon) {
+        return (
+            <View style={styles.snsIconWrapper}>
+                <Text style={styles.snsIcon}>{inIcon}</Text>
+            </View>
+        );
+    }
+
+    render() {
+        if (this.state.requestLoading) {
+            return (<LoadingPopup />);
+        }
+        else {
+            return (
+                <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                    <View style={styles.logoBannerWrapper}>
+                        <Image
+                            style={styles.logoImg}
+                            resizeMode='contain'
+                            source={Config.images.damogoLogo} />
+                        <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
+                    </View>
+                    <View style={styles.loginSection}>
+                        <DGTextInput
+                            style={styles.inputEmail}
+                            placeholder={Config.i18n("placeholderEmail")}
+                            onChangeText={(inStr) => { this.setState({ email: inStr }); }}
+                            value={this.state.email}
+                            icon={'\uf007'}
+                        />
+                        <DGTextInput
+                            style={styles.inputPass}
+                            placeholder={Config.i18n("placeholderPassword")}
+                            secureTextEntry={true}  // Obscures the letters (*'s).
+                            textContentType="password"  // Allows autoentry of password from iOS keychain.
+                            onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
+                            value={this.state.pass}
+                            icon={'\uf13e'}
+                        />
+                        <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                            <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
+                        </TouchableOpacity>
+                        <DGButton
+                            style={styles.loginButton}
+                            text={Config.i18n("buttonSignin")}
+                            onPress={() => {
+                                this.onLogin()
+                                    .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
+                            }}
+                        />
+                        <View style={styles.disclaimerWrapper}>
+                            <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
+                            <View style={styles.disclaimerLine}>
+                                <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
+                                <TouchableOpacity style={styles.blueText} onPress={this.showTerms}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
+                                <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
+                                <TouchableOpacity style={styles.blueText} onPress={this.showPrivacy}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
+                            </View>
+                        </View>
+                        {/* <View style={styles.snsWrapper}>
+                            <View style={styles.snsTitle}>
+                                <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
+                            </View>
+                            <View style={styles.snsRow}>
+                                {this.renderSnsCircle('\uf39e')}
+                                {this.renderSnsCircle('\uf1a0')}
+                                {this.renderSnsCircle('\uf16d')}
+                                {this.renderSnsCircle('\uf099')}
+                            </View>
+                        </View> */}
+                    </View>
+                    <TouchableOpacity
+                        style={styles.footerButton}
+                        onPress={this.continueWithoutLogin}
+                    >
+                        <Text style={styles.withoutLogin}>{Config.i18n("viewWithoutLogin")}</Text>
+                        <Text style={styles.arrowRight}>{'\uf061'}</Text>
+                    </TouchableOpacity>
+                </View>
+            )
+        }
+    }
+}
+
+const styles = StyleSheet.create({
+    mainContainer: {
+        // flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        // position: 'absolute',
+        // top: 0,
+        // left: 0,
+        // bottom: 0,
+        // right: 0,
+        alignItems: 'center',
+        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: 'blue',
+    },
+    logoBannerWrapper: {
+        // marginTop: 50,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 15,
+    },
+    logoImg: {
+        height: 70,
+        width: 250,
+    },
+    boldBlueText: {
+        marginTop: 25,
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 14,
+        color: Styles.colors.textBlue,
+    },
+    loginSection: {
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    inputEmail: {
+        width: 275,
+    },
+    inputPass: {
+        width: 275,
+    },
+    forgotWrapper: {
+        width: 300,
+        // backgroundColor: 'pink',
+    },
+    forgotText: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        fontSize: 12,
+        color: Styles.colors.textBlue,
+        alignSelf: 'flex-end',
+    },
+    loginButton: {
+        marginTop: 30,
+        marginBottom: 10,
+        width: 275,
+    },
+    blueText: {
+        color: Styles.colors.textBlue,
+    },
+    disclaimerWrapper: {
+        alignItems: 'center',
+    },
+    disclaimerText: {
+        fontSize: 11,
+    },
+    disclaimerLine: {
+        flexDirection: 'row',
+        margin: 5,
+    },
+    snsWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    snsRow: {
+        marginTop: 20,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: 275,
+    },
+    snsIconWrapper: {
+        borderWidth: 1,
+        borderColor: Styles.colors.separatorGrey,
+        borderRadius: 50,
+        padding: 15,
+        width: 55,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    snsIcon: {
+        fontFamily: Styles.fonts.awesomeBrands,
+        fontSize: 20,
+        color: Styles.colors.textBlue,
+    },
+    footerButton: {
+        position: 'absolute',
+        bottom: 0,
+        height: 50,
+        backgroundColor: Styles.colors.lightBlue1,
+        flexDirection: 'row',
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    withoutLogin: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 14,
+        color: Styles.colors.textWhite,
+    },
+    arrowRight: {
+        marginLeft: 20,
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 14,
+        color: Styles.colors.textWhite,
+    }
+});
