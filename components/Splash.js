@@ -35,8 +35,7 @@ class Splash extends React.Component {
                 const custData = await ApiConn.getProfile();  // Try to get the profile to see of the cust names match up. Shallow test for session.
                 Config.log(5, "Splash: componentDidMount: custData:", custData);
 
-                Config.log(5, "Splash: componentDidMount: custData.name:", custData.name, "Config.name", Config.name);
-                if (custData.name === Config.name) {
+                if (Config.userDataMatchesAppConfig(custData)) {
                     Config.setNonAsyncKeys(custData);  // Set the cust data into Config.
 
                     this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!

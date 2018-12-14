@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet,
-    KeyboardAvoidingView,
+    // KeyboardAvoidingView,
     View,
     ScrollView,
     Text,
@@ -13,12 +13,14 @@ import {
 } from 'react-native'
 
 import { NavigationActions } from 'react-navigation';
-import ImagePicker from 'react-native-image-picker';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
+import DGTextInput from './common/DGTextInput';
+import DGButton from './common/DGButton';
+import DGUploadedImage from './common/DGUploadedImage';
 
 import ApiConn from './services/ApiConn';
 
@@ -30,67 +32,33 @@ export default class ProfileSettings extends React.Component {
 
         this.state = {
             // Fill with values from Config.
-            user_name: Config.storeName,
-            owner_name: Config.owner_name,
-            postal_address: Config.postal_address,
-            phone_num: Config.phone_num,
-            homepage: Config.homepage,
-            open_hours: Config.open_hours,
-            open_days: Config.open_days,
+            name: Config.name,
+            phone: Config.phone,
             image_path: Config.image_path,
 
             refreshing: false,  // For spinner while saving template.
         }
     }
 
-    // When the user clicks on the image to change it.
-    changeImage() {
-        Config.log(3, "ProfileSettings: changeImage.");
+    handleNewPic(inPic) {
+        Config.log(5, "ProfileSettings: handleNewPic: inPic:", inPic);
 
-        const options = {
-            title: 'Select Image',
-            // customButtons: [{ name: 'fb', title: 'Choose Photo from Facebook' }],
-            storageOptions: { skipBackup: true, path: 'damogo', },
-            maxWidth: Config.UPLOAD_IMAGE_MAX_WIDTH,
-            maxHeight: Config.UPLOAD_IMAGE_MAX_HEIGHT,
-            quality: Config.UPLOAD_IMAGE_QUALITY,
-            noData: true,
-        };
+        ApiConn.sendPic(inPic)
+            .then((results) => {
+                Config.log(5, "DGText: changeImage: SUCCESS. New image URL: ", results[0]);
 
-        ImagePicker.showImagePicker(options, (response) => {
-            // ImagePicker.launchImageLibrary(options, (response) => {
-            Config.log(3, "ProfileSettings: changeImage: showImagePicker: response:", response);
+                this.setState({
+                    refreshing: false,
+                    image_path: results[0],
+                });
 
-            if (response.didCancel) {
-                Config.log(3, "ProfileSettings: changeImage: showImagePicker: cancelled.");
-            }
-            else if (response.error) {
-                Config.log(3, "ProfileSettings: changeImage: showImagePicker: Error: ", response.error);
-            }
-            else {
-                // All went well -- the user chose or took a pic
-                // const source = { uri: response.uri };
-
-                // You can also display the image using data:
-                // const source = { uri: 'data:image/jpeg;base64,' + response.data };
-                ApiConn.sendPic(response)
-                    .then((results) => {
-                        Config.log(5, "ProfileSettings: changeImage: SUCCESS. New image URL: ", results[0]);
-
-                        this.setState({
-                            refreshing: false,
-                            image_path: results[0],
-                        });
-
-                        // this.props.navigation.goBack();  // Go back to the template list!
-                        // ApiConn.getListOfTemplates();  // Force new list of templates!
-                    })
-                    .catch((error) => {
-                        // this.setState({ refreshing: false, });
-                        Config.log(1, "ProfileSettings: changeImage: ERROR:", error);
-                    });
-            }
-        });
+                // this.props.navigation.goBack();  // Go back to the template list!
+                // ApiConn.getListOfTemplates();  // Force new list of templates!
+            })
+            .catch((error) => {
+                // this.setState({ refreshing: false, });
+                Config.log(1, "DGText: changeImage: ERROR:", error);
+            });
     }
 
     saveProfilePressed = () => {
@@ -98,7 +66,7 @@ export default class ProfileSettings extends React.Component {
 
         this.setState({ refreshing: true, });  // Start the spinner!
 
-        ApiConn.updateStoreProfile(this.state)
+        ApiConn.updateProfile(this.state)
             .then(() => {
                 this.setState({ refreshing: false, });  // Stop the spinner!
 
@@ -109,38 +77,6 @@ export default class ProfileSettings extends React.Component {
             .catch((error) => {
                 Config.log(5, "ProfileSettings: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
             });
-    }
-
-    renderStandardInput(inLabel, inStateName, editable) {
-        Config.log(5, "ProfileSettings: renderStandardInput: inLabel:", inLabel, "inStateName:", inStateName, "editable:", editable);
-
-        if (typeof editable === "undefined" || editable === "") editable = true;
-
-        let editableBackground = { backgroundColor: Styles.colors.backgroundWhite, };
-        if (!editable) editableBackground = { backgroundColor: Styles.colors.lightGrey, };
-
-        return (
-            <View style={styles.inputRowWrapper}>
-                <View style={styles.inputLabelWrapper}>
-                    <Text style={styles.inputLabel}>{inLabel}</Text>
-                </View>
-                <View style={[Styles.common.textInputWrapper, editableBackground]}>
-                    <TextInput
-                        style={[Styles.common.textInput, styles.inputText]}
-                        placeholder={"Enter " + inLabel}
-                        placeholderTextColor={Styles.colors.textInputPlaceholder}
-                        underlineColorAndroid="transparent"
-                        onChangeText={(inStr) => {
-                            let newState = {};
-                            newState[inStateName] = inStr;
-                            this.setState(newState);
-                        }}
-                        value={this.state[inStateName]}
-                        editable={editable}
-                    />
-                </View>
-            </View>
-        );
     }
 
     render() {
@@ -168,25 +104,35 @@ export default class ProfileSettings extends React.Component {
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
-                        <TouchableOpacity style={styles.profilePicWrapper} onPress={() => this.changeImage()}>
-                            <Image style={styles.profilePic} resizeMode='cover' source={thisPic} />
-                            <View style={styles.profilePicEditWrapper}>
-                                <Text style={styles.profilePicEdit}>{'\uf044'}</Text>
-                            </View>
-                        </TouchableOpacity>
-                        <View style={styles.twoColumnInputs}>
-                            {this.renderStandardInput("Store", "user_name", false)}
+                        <DGUploadedImage
+                            source={thisPic}
+                            onChange={(inPic) => this.handleNewPic(inPic)}
+                        />
+                        <View style={styles.inputsWrapper}>
+                            <DGTextInput
+                                style={styles.inputText}
+                                placeholder={Config.i18n("placeholderName")}
+                                onChangeText={(inStr) => { this.setState({ name: inStr }); }}
+                                value={this.state.name}
+                                icon={'\uf2bb'} />
+                            <DGTextInput
+                                style={styles.inputText}
+                                placeholder={Config.i18n("placeholderPhone")}
+                                onChangeText={(inStr) => { this.setState({ phone: inStr }); }}
+                                value={this.state.phone}
+                                icon={'\uf095'} />
+                            {/* {this.renderStandardInput("Store", "user_name", false)}
                             {this.renderStandardInput("Owner", "owner_name")}
                             {this.renderStandardInput("Address", "postal_address")}
                             {this.renderStandardInput("Phone", "phone_num")}
                             {this.renderStandardInput("Web", "homepage")}
                             {this.renderStandardInput("Days", "open_days")}
-                            {this.renderStandardInput("Hours", "open_hours")}
-                            <TouchableOpacity
+                            {this.renderStandardInput("Hours", "open_hours")} */}
+                            <DGButton
                                 style={styles.buttonWrapper}
-                                onPress={this.saveProfilePressed}>
-                                <Text style={styles.buttonText}>SAVE PROFILE</Text>
-                            </TouchableOpacity>
+                                text={Config.i18n("buttonSaveProfile")}
+                                onPress={this.saveProfilePressed}
+                            />
                         </View>
                     </View>
                 </ScrollView>
@@ -200,55 +146,11 @@ export default class ProfileSettings extends React.Component {
 const styles = StyleSheet.create({
     // mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
     // mainBody: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
-    profilePicWrapper: {
-        marginTop: 20,
-        marginBottom: 10,
-        width: 150,
-        height: 150,
-        borderRadius: 5,
-        borderWidth: 3, borderColor: Styles.colors.medBlue1,
-        overflow: 'hidden',
-        position: 'relative',
-    },
-    profilePic: {
-        width: 150,
-        height: 150,
-        // borderRadius: 5,
-        // borderWidth: 2, borderColor: Styles.colors.darkGrey,
-    },
-    profilePicEditWrapper: {
-        position: 'absolute',
-        justifyContent: 'center',
-        alignItems: 'center',
-        right: 0,
-        bottom: 0,
-        borderTopLeftRadius: 5,
-        paddingTop: 8,
-        paddingRight: 5,
-        paddingBottom: 7,
-        paddingLeft: 10,
-        backgroundColor: Styles.colors.medBlue1,
-    },
-    profilePicEdit: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 18,
-        color: Styles.colors.textWhite,
-    },
-    twoColumnInputs: {
+
+    inputsWrapper: {
         width: '100%',
         paddingHorizontal: 20,
-    },
-    inputRowWrapper: {
-        flexDirection: 'row',
-        width: '100%',
-        justifyContent: 'space-between',
-        // borderWidth: 1, borderColor: 'blue',
-    },
-    inputLabelWrapper: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'flex-end',
-        // borderWidth: 1, borderColor: 'red',
+        alignItems: 'center',
     },
     inputLabel: {
     },
@@ -256,19 +158,7 @@ const styles = StyleSheet.create({
         width: 250,
     },
     buttonWrapper: {
-        marginTop: 10,
+        marginTop: 20,
         width: 200,
-        height: 40,
-        justifyContent: "center",
-        alignItems: 'center',
-        alignSelf: 'center',
-        borderRadius: 5,
-        backgroundColor: Styles.colors.buttonBackground,
-        // borderWidth: 1, borderColor: "black",
     },
-    buttonText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        color: Styles.colors.buttonTextColor,
-        fontSize: 14,
-    }
 })

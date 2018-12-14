@@ -1,8 +1,7 @@
 import React from 'react';
 import {
     View,
-    Text,
-    Button
+    Alert,
 } from 'react-native'
 
 import { NavigationActions, StackActions } from 'react-navigation';
@@ -20,30 +19,48 @@ export default class SignOut extends React.Component {
             refreshing: false,  // For spinner while logging out. 
         }
     }
-    async componentDidMount() {
+
+    componentDidMount() {
         try {
-            this.setState({ refreshing: true, });
+            Alert.alert(
+                Config.i18n("signOutConfirmTitle"),
+                Config.i18n("signOutConfirmText"),
+                [
+                    {
+                        text: Config.i18n("alertCancel"), onPress: () => {
+                            Config.log(5, "SignOut: componentDidMount: Cancelled.");
+                            this.props.navigation.goBack();
+                        }
+                        , style: 'cancel'
+                    },
+                    {
+                        text: Config.i18n("signOutOK"), onPress: async () => {
+                            Config.log(5, "SignOut: componentDidMount: Signing out!");
 
-            await Config.logOut();
+                            this.setState({ refreshing: true, });
 
-            this.setState({ refreshing: false, });
+                            await Config.logOut();
 
-            // Config.log(5, "SignOut: componentDidMount: Config.mainNavigation:", Config.mainNavigation)
+                            this.setState({ refreshing: false, });
 
-            // This redirects okay, but does not reset the stack. Boo.
-            // const resetAction = Config.mainNavigation.reset({
-            //     index: 0,
-            //     actions: [Config.mainNavigation.navigate({ routeName: 'Login' })],
-            // });
-            // Config.mainNavigation.dispatch(resetAction);
+                            // Config.log(5, "SignOut: componentDidMount: Config.mainNavigation:", Config.mainNavigation)
 
-            // This one works.
-            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
+                            // This redirects okay, but does not reset the stack. Boo.
+                            // const resetAction = Config.mainNavigation.reset({
+                            //     index: 0,
+                            //     actions: [Config.mainNavigation.navigate({ routeName: 'Login' })],
+                            // });
+                            // Config.mainNavigation.dispatch(resetAction);
+
+                            // This one works.
+                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
+                        }
+                    },
+                ]);
         }
         catch (e) {
             Config.log(1, "SignOut: componentDidMount: CATCH: e:", e);
         }
-
     }
 
     render() {

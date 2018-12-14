@@ -218,7 +218,7 @@ export default class OfferDetail extends React.Component {
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText}
                     left="back"
-                    title="Offer Details"
+                    title={Config.i18n("offerDetailsHeader")}
                 />
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1, width: fullWidth }}>

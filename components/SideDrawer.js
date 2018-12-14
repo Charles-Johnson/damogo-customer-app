@@ -88,14 +88,9 @@ export default class SideDrawer extends React.Component {
                     <Image style={styles.avatarPic} resizeMode='cover' source={profilePic} />
                     <View style={styles.profileInfoWrapper}>
                         <View style={styles.profileInfo}>
-                            <Text style={styles.profileName}>{Config.storeName}</Text>
-                            {(Config.postal_address !== "") ? (<Text style={styles.profileOthers}>{Config.postal_address}</Text>) : null}
-                            {(Config.phone_num !== "") ? (<Text style={styles.profileOthers}>{Config.phone_num}</Text>) : null}
-                            {(Config.homepage !== "") ? (<Text style={styles.profileOthers}>{Config.homepage}</Text>) : null}
-                            <View style={styles.profileOpenWrapper}>
-                                {(Config.open_days !== "") ? (<Text style={[styles.profileOthers, styles.profileOpenMarginRight]}>{Config.open_days}</Text>) : null}
-                                {(Config.open_hours !== "") ? (<Text style={styles.profileOthers}>{Config.open_hours}</Text>) : null}
-                            </View>
+                            <Text style={styles.profileName}>{Config.name}</Text>
+                            {(Config.email !== "") ? (<Text style={styles.profileOthers}>{Config.email}</Text>) : null}
+                            {(Config.phone !== "") ? (<Text style={styles.profileOthers}>{Config.phone}</Text>) : null}
                         </View>
                         <View style={styles.profileEditWrapper}>
                             <Text style={styles.profileEditIcon}>{'\uf303'}</Text>
@@ -109,7 +104,7 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('Settings')}
                             {this.renderDrawerItem('CustomerSupport')}
                             {this.renderDrawerItem('HowToUse')}
-                            {this.renderDrawerItem('Faq')}
+                            {/* {this.renderDrawerItem('Faq')} */}
                             {this.renderDrawerItem('TermsConditions')}
                         </View>
                         <View style={styles.lowerDrawers}>

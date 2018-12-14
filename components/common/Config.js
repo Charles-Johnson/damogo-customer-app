@@ -9,8 +9,8 @@ class Config {
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
-    apiUrl = "http://192.168.1.101/";
-    // apiUrl = "http://10.0.0.115/";
+    // apiUrl = "http://192.168.1.101/";
+    apiUrl = "http://10.0.0.115/";
 
     customerServiceEmail = "cs@damogo.com";
 
@@ -37,10 +37,6 @@ class Config {
 
     // Default images.
     images = {
-        generalCarousel1: require('../../assets/images/Placeholder.png'),
-        generalCarousel2: require('../../assets/images/Placeholder.png'),
-        genaralCarousel3: require('../../assets/images/Placeholder.png'),
-        placeholderPic: require('../../assets/images/Placeholder.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
         defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
@@ -51,7 +47,7 @@ class Config {
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     allAsyncKeys = [
         "sessionToken",
-        "name",
+        "email",
         "lang",
     ];
 
@@ -60,6 +56,7 @@ class Config {
     // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
     // Instead, we just write to the API, then navigate the app back to Splash, which reloads these into Config.
     nonAsyncKeys = [
+        "name",
         "phone",
         "image_path",
     ];
@@ -108,6 +105,34 @@ class Config {
         });
     }
 
+    userDataMatchesAppConfig(inData) {
+        this.log(3, "Config: userDataMatchesAppConfig.");
+
+        this.log(5, "Config: userDataMatchesAppConfig: inData.email:", inData.email, "Config.email", this.email);
+        if (inData.email === this.email) return true;
+        else return false;
+    }
+
+    async setAppData(inData) {
+        this.log(3, "Config: setAppData.");
+
+        try {
+            if (!this.exists('email', inData)) throw { message: "email does not exist in the inData", }
+            if (!this.exists('lang', inData)) inData.lang = "";
+
+            await this.setToStorage('email', inData.email);
+            await this.setToStorage('lang', inData.lang);
+
+            this.setNonAsyncKeys(inData);  // Set the user data into Config.
+
+            return true;
+        }
+        catch (error) {
+            this.log(1, "Config: setAppData: inData:", inData, " error:", error);
+            return false;
+        }
+    }
+
     logOut = function () {
         this.log(3, "Config: logOut.");
 
@@ -129,7 +154,7 @@ class Config {
     // =======================================================================
 
     i18n = function (inKey, inParams) {
-        if (this.user_lang === "") this.user_lang = "en";  // Set a default language.
+        if (typeof this.user_lang === "undefined" || this.user_lang === "") this.user_lang = "en";  // Set a default language.
 
         if (this.exists(this.user_lang, Lang) && this.exists(inKey, Lang[this.user_lang])) {
             let currString = Lang[this.user_lang][inKey];
@@ -190,52 +215,52 @@ class Config {
     // OFFERS
     // =======================================================================
 
-    // Used to translate item state codes into Strings
-    itemStates = {
-        S: "Sold",
-        U: "Unsold",
-        P: "Picked Up",
-    };
+    // // Used to translate item state codes into Strings
+    // itemStates = {
+    //     S: "Sold",
+    //     U: "Unsold",
+    //     P: "Picked Up",
+    // };
 
-    // Storage for all things coming in.
-    allSold = [];
-    allUnsold = [];
-    allPickedup = [];
+    // // Storage for all things coming in.
+    // allSold = [];
+    // allUnsold = [];
+    // allPickedup = [];
 
-    // Components that want to know when new things come in. Should be populated with callbacks.
-    offersListUpdated = [];
+    // // Components that want to know when new things come in. Should be populated with callbacks.
+    // offersListUpdated = [];
 
-    // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
-    addOffersUpdatedListener = function (newListener) {
-        this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
-        // Toggle the existence of a listener within the offersListUpdated array.
-        const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
+    // // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
+    // addOffersUpdatedListener = function (newListener) {
+    //     this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
+    //     // Toggle the existence of a listener within the offersListUpdated array.
+    //     const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
+    //     this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
 
-        if (idxListener === -1) {  // If it doesn't exist, add it.
-            const newLen = this.offersListUpdated.push(newListener);
-            return newLen - 1;
-        }
-    };
+    //     if (idxListener === -1) {  // If it doesn't exist, add it.
+    //         const newLen = this.offersListUpdated.push(newListener);
+    //         return newLen - 1;
+    //     }
+    // };
 
-    // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
-    removeOffersUpdatedListener = function (newListener) {
-        this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
-        // Toggle the existence of a listener within the offersListUpdated array.
-        const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-        this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
+    // // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
+    // removeOffersUpdatedListener = function (newListener) {
+    //     this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
+    //     // Toggle the existence of a listener within the offersListUpdated array.
+    //     const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
+    //     this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
 
-        if (idxListener !== -1) { this.offersListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-        this.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
-    };
+    //     if (idxListener !== -1) { this.offersListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
+    //     this.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
+    // };
 
-    // Convenience function to notify everyone on the offersListUpdated list.
-    notifyOffersUpdatedListeners = function () {
-        this.log(3, "Config: notifyOffersUpdatedListeners.");
-        for (let i = 0; i < this.offersListUpdated.length; i++) {
-            if (typeof this.offersListUpdated[i] === 'function') this.offersListUpdated[i]();
-        }
-    };
+    // // Convenience function to notify everyone on the offersListUpdated list.
+    // notifyOffersUpdatedListeners = function () {
+    //     this.log(3, "Config: notifyOffersUpdatedListeners.");
+    //     for (let i = 0; i < this.offersListUpdated.length; i++) {
+    //         if (typeof this.offersListUpdated[i] === 'function') this.offersListUpdated[i]();
+    //     }
+    // };
 
 
     // =======================================================================
@@ -243,43 +268,43 @@ class Config {
     // =======================================================================
 
     // Storage for all things coming in.
-    allPortions = [];
-    allSingles = [];
+    // allPortions = [];
+    // allSingles = [];
 
-    // Components that want to know when new things come in. Should be populated with callbacks.
-    templatesListUpdated = [];
+    // // Components that want to know when new things come in. Should be populated with callbacks.
+    // templatesListUpdated = [];
 
-    // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    addTemplatesUpdatedListener = function (newListener) {
-        this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
-        // Toggle the existence of a listener within the templatesListUpdated array.
-        const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
+    // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
+    // addTemplatesUpdatedListener = function (newListener) {
+    //     this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
+    //     // Toggle the existence of a listener within the templatesListUpdated array.
+    //     const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
+    //     this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
 
-        if (idxListener === -1) {  // If it doesn't exist, add it.
-            const newLen = this.templatesListUpdated.push(newListener);
-            return newLen - 1;  // Return the index of the new listener.
-        }
-    };
+    //     if (idxListener === -1) {  // If it doesn't exist, add it.
+    //         const newLen = this.templatesListUpdated.push(newListener);
+    //         return newLen - 1;  // Return the index of the new listener.
+    //     }
+    // };
 
-    // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
-    removeTemplatesUpdatedListener = function (newListener) {
-        this.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
-        // Toggle the existence of a listener within the templatesListUpdated array.
-        const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-        this.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
+    // // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
+    // removeTemplatesUpdatedListener = function (newListener) {
+    //     this.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
+    //     // Toggle the existence of a listener within the templatesListUpdated array.
+    //     const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
+    //     this.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
 
-        if (idxListener !== -1) { this.templatesListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-        this.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
-    };
+    //     if (idxListener !== -1) { this.templatesListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
+    //     this.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
+    // };
 
-    // Convenience function to notify everyone on the templatesListUpdated list.
-    notifyTemplatesUpdatedListeners = function (listShouldReset) {
-        this.log(3, "Config: notifyTemplatesUpdatedListeners.");
-        for (let i = 0; i < this.templatesListUpdated.length; i++) {
-            if (typeof this.templatesListUpdated[i] === 'function') this.templatesListUpdated[i](listShouldReset);
-        }
-    };
+    // // Convenience function to notify everyone on the templatesListUpdated list.
+    // notifyTemplatesUpdatedListeners = function (listShouldReset) {
+    //     this.log(3, "Config: notifyTemplatesUpdatedListeners.");
+    //     for (let i = 0; i < this.templatesListUpdated.length; i++) {
+    //         if (typeof this.templatesListUpdated[i] === 'function') this.templatesListUpdated[i](listShouldReset);
+    //     }
+    // };
 
 
     // =======================================================================

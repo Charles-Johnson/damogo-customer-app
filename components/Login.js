@@ -55,13 +55,8 @@ export default class Login extends React.Component {
                 // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
                 var profileData = await ApiConn.getProfile();
-                if (Config.exists('name', profileData) && profileData.name !== "") {
-                    Config.log(5, "Login: onLogin: profileData.name:", profileData.name);
 
-                    await Config.setToStorage('name', profileData.name);
-
-                    Config.setNonAsyncKeys(profileData);  // Set the user data into Config.
-
+                if (Config.setAppData(profileData)) {
                     this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
                     const resetAction = StackActions.reset({  // Redirect to MainDrawer.
@@ -70,10 +65,10 @@ export default class Login extends React.Component {
                     });
                     this.props.navigation.dispatch(resetAction);
 
-                    return;
+                    // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                 }
                 else {
-                    throw { message: "Could not determine user name." };
+                    throw { message: "Could not determine user." };
                 }
             }
             else {  // User exists, but the login already exists?

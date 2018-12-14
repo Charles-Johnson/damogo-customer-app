@@ -1,5 +1,7 @@
 class Lang {
     en = {
+        // General
+        alertCancel: "Cancel",
         // Splash
         logoTagLine: "Save on food. Stop waste.",
         // Login
@@ -30,6 +32,27 @@ class Lang {
         slideTwoText: "Easily find great food near you and \nsave money! \n Choose from a number of \nrestaurants, bakeries, grocery stores, \nconvenience stores, and café/coffee\n shops by location.",
         slideThreeTitle: "Convenient",
         slideThreeText: "Make purchases directly on our app\n and pick up your food during the\n allotted time. Save the planet and \nmoney with every single bite!",
+        // SlideDrawer
+        drawerItemOffersTabs: "Offers",
+        drawerItemProfile: "Profile",
+        drawerItemSettings: "Settings",
+        drawerItemCustomerSupport: "Customer Support",
+        drawerItemHowToUse: "How To Use",
+        drawerItemFaq: "FAQ",
+        drawerItemTermsConditions: "Terms & Conditions",
+        drawerItemSignOut: "Sign Out",
+        // Offer Details
+        offerDetailsHeader: "Offer Details",
+        // Profile
+        placeholderName: "Name",
+        placeholderPhone: "Phone",
+        buttonSaveProfile: "SAVE PROFILE",
+        // DGUploadedImage
+        popupTitleSelectImage: "Select Image",
+        // Sign Out
+        signOutConfirmTitle: "Sign Out?",
+        signOutConfirmText: "Are you sure you would like to sign out?",
+        signOutOK: "SIGN OUT",
     }
 
     ko = {

@@ -20,8 +20,8 @@ import SideDrawer from './components/SideDrawer';
 import Profile from './components/Profile'
 import Settings from './components/Settings';
 import CustomerSupport from './components/CustomerSupport';
-// import HowToUse from './components/HowToUse';
-import Faq from './components/Faq';
+import HowToUse from './components/HowToUse';
+// import Faq from './components/Faq';
 import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
 
@@ -82,43 +82,49 @@ const MainDrawer = createDrawerNavigator(
         OffersTabs: {
             screen: HomeStack,
             navigationOptions: {
-                drawerLabel: "My Uploads",
+                drawerLabel: Config.i18n("drawerItemOffersTabs"),
             }
         },
         Profile: {
             screen: Profile,
             navigationOptions: {
-                drawerLabel: "Profile",
+                drawerLabel: Config.i18n("drawerItemProfile"),
             }
         },
         Settings: {
             screen: Settings,
             navigationOptions: {
-                drawerLabel: "Settings",
+                drawerLabel: Config.i18n("drawerItemSettings"),
             }
         },
         CustomerSupport: {
             screen: CustomerSupport,
             navigationOptions: {
-                drawerLabel: "Customer Support",
+                drawerLabel: Config.i18n("drawerItemCustomerSupport"),
             }
         },
-        Faq: {
-            screen: Faq,
+        HowToUse: {
+            screen: HowToUse,
             navigationOptions: {
-                drawerLabel: "FAQ",
+                drawerLabel: Config.i18n("drawerItemHowToUse"),
             }
         },
+        // Faq: {
+        //     screen: Faq,
+        //     navigationOptions: {
+        //         drawerLabel: Config.i18n("drawerItemFaq"),
+        //     }
+        // },
         TermsConditions: {
             screen: TermsConditions,
             navigationOptions: {
-                drawerLabel: "Terms & Conditions",
+                drawerLabel: Config.i18n("drawerItemTermsConditions"),
             }
         },
         SignOut: {
             screen: SignOut,
             navigationOptions: {
-                drawerLabel: "Sign Out",
+                drawerLabel: Config.i18n("drawerItemSignOut"),
             }
         },
     }, {
