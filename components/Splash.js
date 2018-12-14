@@ -27,16 +27,16 @@ class Splash extends React.Component {
             this.waitAndMoveTo("Login");
         }
 
-        // If user has a session_token, but the getCustProfile failed, it's probably a token problem. Go back to login.
+        // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
         try {
             if (sessionToken !== null && sessionToken !== "") {  // See if there's already a sessionToken.
                 Config.log(5, "Splash: componentDidMount: sessionToken:", sessionToken);
 
-                const custData = await ApiConn.getCustProfile();  // Try to get the profile to see of the cust names match up. Shallow test for session.
+                const custData = await ApiConn.getProfile();  // Try to get the profile to see of the cust names match up. Shallow test for session.
                 Config.log(5, "Splash: componentDidMount: custData:", custData);
 
-                Config.log(5, "Splash: componentDidMount: custData.cust_name:", custData.cust_name, "Config.custName", Config.custName);
-                if (custData.cust_name === Config.custName) {
+                Config.log(5, "Splash: componentDidMount: custData.name:", custData.name, "Config.name", Config.name);
+                if (custData.name === Config.name) {
                     Config.setNonAsyncKeys(custData);  // Set the cust data into Config.
 
                     this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!

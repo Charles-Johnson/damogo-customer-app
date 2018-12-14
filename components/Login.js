@@ -23,7 +23,7 @@ import ApiConn from './services/ApiConn';
 import { StackActions, NavigationActions } from 'react-navigation';
 
 
-export default class StoreLogin extends React.Component {
+export default class Login extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
@@ -54,32 +54,37 @@ export default class StoreLogin extends React.Component {
                 await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                 // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                var profileData = await ApiConn.getStoreProfile();
-                if (Config.exists('user_name', profileData) && profileData.user_name !== "") {
-                    Config.log(5, "Login: onLogin: profileData.user_name:", profileData.user_name);
+                var profileData = await ApiConn.getProfile();
+                if (Config.exists('name', profileData) && profileData.name !== "") {
+                    Config.log(5, "Login: onLogin: profileData.name:", profileData.name);
 
-                    await Config.setToStorage('user_name', profileData.user_name);
+                    await Config.setToStorage('name', profileData.name);
 
                     Config.setNonAsyncKeys(profileData);  // Set the user data into Config.
 
-                    // const resetAction = StackActions.reset({  // Redirect to MainDrawer.
-                    //     index: 0,
-                    //     actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
-                    // });
-                    // this.props.navigation.dispatch(resetAction);
+                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
+
+                    const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+                        index: 0,
+                        actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+                    });
+                    this.props.navigation.dispatch(resetAction);
 
                     return;
                 }
                 else {
-                    throw new RuntimeException("Could not determine user name.");
+                    throw { message: "Could not determine user name." };
                 }
             }
             else {  // User exists, but the login already exists?
+                this.setState({ requestLoading: false });  // Always close this box after doing our work.
                 Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
             }
         }
         catch (err) {
             Config.log(1, "Login: onLogin: CATCH: err:", err);
+
+            this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
             if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                 Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
@@ -89,7 +94,7 @@ export default class StoreLogin extends React.Component {
             }
         }
 
-        this.setState({ requestLoading: false });  // Always close this box after doing our work.
+        // this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
 
     continueWithoutLogin = () => {

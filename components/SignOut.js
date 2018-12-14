@@ -54,15 +54,6 @@ export default class SignOut extends React.Component {
 
         return (
             <View style={{ flex: 1, paddingTop: 100, alignItems: 'center', backgroundColor: Styles.colors.backgroundWhite, }}>
-                {/* <Button
-                    onPress={() => {
-                        Config.LogOut();
-                        const resetAction = StackActions.reset({
-                            index: 0,
-                            actions: [NavigationActions.navigate({ routeName: 'Login' })],
-                        });
-                        this.props.navigation.dispatch(resetAction);
-                    }} title={"Sign Out"} /> */}
                 {loadingIcon}
             </View>
         )

@@ -9,8 +9,8 @@ class Config {
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
-    // apiUrl = "http://192.168.1.102/";
-    apiUrl = "http://10.0.0.115/";
+    apiUrl = "http://192.168.1.101/";
+    // apiUrl = "http://10.0.0.115/";
 
     customerServiceEmail = "cs@damogo.com";
 
@@ -51,8 +51,8 @@ class Config {
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     allAsyncKeys = [
         "sessionToken",
-        "user_name",
-        "user_lang",
+        "name",
+        "lang",
     ];
 
     // Set by Login and Splash, after reading from Profile API.
@@ -60,15 +60,8 @@ class Config {
     // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
     // Instead, we just write to the API, then navigate the app back to Splash, which reloads these into Config.
     nonAsyncKeys = [
-        // "owner_name",
-        // "postal_address",
-        // "lat",
-        // "long",
-        // "phone_num",
-        // "homepage",
-        // "open_hours",
-        // "open_days",
-        // "image_path",
+        "phone",
+        "image_path",
     ];
 
     // =======================================================================
@@ -87,6 +80,9 @@ class Config {
                 // Because I'm curious. Not needed in production.
                 // await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
                 // await AsyncStorage.removeItem("@damogo-store:user_name");  // Removing old keys.
+                await AsyncStorage.removeItem("user_name");  // Removing old keys.
+                await AsyncStorage.removeItem("user_lang");  // Removing old keys.
+
                 const allKeys = await AsyncStorage.getAllKeys();
                 this.log(5, "Config: initializeConfig: allKeys:", allKeys);
 

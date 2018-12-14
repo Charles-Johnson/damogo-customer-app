@@ -56,7 +56,7 @@ class ApiConn {
         });
     };
 
-    // Used on the HomeStoreUploads component to get a list of offers.
+    // Used on the HomeCustUploads component to get a list of offers.
     // The filters params is an array containing any/all of the following:
     // S: Sold items
     // U: Unsold items
@@ -77,7 +77,7 @@ class ApiConn {
             this._newOffersReceived(Config.testData.get_offers);
         }
         else {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfOffers: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
@@ -145,7 +145,7 @@ class ApiConn {
             this._newTemplatesReceived(Config.testData.get_templates);
         }
         else {
-            this.fetchJson('damogo_store/template', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/template', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getListOfTemplates: result:", result);
                     // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
@@ -207,7 +207,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/template', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/template', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: saveTemplate: result:", result);
                     resolve();
@@ -232,7 +232,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/template', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/template', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: deleteTemplate: result:", result);
                     resolve();
@@ -257,7 +257,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOfferByReceipt: result:", result);
                     resolve(result);
@@ -283,7 +283,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: addOffers: result:", result);
                     resolve();
@@ -310,7 +310,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: addOffers: result:", result);
                     resolve();
@@ -335,7 +335,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: cancelOffer: result:", result);
                     resolve();
@@ -360,7 +360,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: soldOffer: result:", result);
                     resolve();
@@ -385,7 +385,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: pickupOffer: result:", result);
                     resolve();
@@ -410,7 +410,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_store/offer', 'POST', jsonObj)
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: closeAllOffers: result:", result);
                     resolve();
@@ -424,11 +424,11 @@ class ApiConn {
     }
 
     // To get the store profile data. Only requires the sessionToken.
-    getStoreProfile = function () {
-        Config.log(3, "ApiConn: getStoreProfile.");
+    getProfile = function () {
+        Config.log(3, "ApiConn: getProfile.");
 
         const jsonObj = {
-            route: 'get_store_profile',
+            route: 'get_profile',
             session_id: Config.sessionToken,
             params: {}
         }
@@ -437,9 +437,9 @@ class ApiConn {
             return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
         else {
             return new Promise((resolve, reject) => {
-                this.fetchJson('damogo_store/profile', 'POST', jsonObj)
+                this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
                     .then((result) => {
-                        Config.log(5, "ApiConn: getStoreProfile: result:", result);
+                        Config.log(5, "ApiConn: getProfile: result:", result);
                         resolve(result);
                     })
                     .catch((error) => {
@@ -451,14 +451,14 @@ class ApiConn {
         }
     };
 
-    updateStoreProfile = function (inObj) {
-        Config.log(3, "ApiConn: updateStoreProfile.");
+    updateProfile = function (inObj) {
+        Config.log(3, "ApiConn: updateProfile.");
 
         const jsonObj = {
-            route: 'update_store_profile',
+            route: 'update_profile',
             session_id: Config.sessionToken,
             params: {
-                // store_name: Config.exists('store_name', inObj) ? inObj.store_name : '',
+                // cust_name: Config.exists('cust_name', inObj) ? inObj.cust_name : '',
                 owner_name: Config.exists('owner_name', inObj) ? inObj.owner_name : '',
                 postal_address: Config.exists('postal_address', inObj) ? inObj.postal_address : '',
                 phone_num: Config.exists('phone_num', inObj) ? inObj.phone_num : '',
@@ -475,9 +475,9 @@ class ApiConn {
         }
         else {
             return new Promise((resolve, reject) => {
-                this.fetchJson('damogo_store/profile', 'POST', jsonObj)
+                this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
                     .then((result) => {
-                        Config.log(5, "ApiConn: updateStoreProfile: result:", result);
+                        Config.log(5, "ApiConn: updateProfile: result:", result);
                         resolve();
                     })
                     .catch((error) => {
@@ -501,7 +501,7 @@ class ApiConn {
         if (Config.STUB_DATA)
             return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
         else
-            return this.fetchJson('damogo_store/supply', 'POST', jsonObj);
+            return this.fetchJson('damogo_cust/supply', 'POST', jsonObj);
     };
 
     // Use to do the login. Only requires an id_token.
@@ -518,7 +518,7 @@ class ApiConn {
             // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
             return new Promise((resolve, reject) => { resolve(Config.testData.loginTest); });
         else
-            return this.fetchJson('damogo_store/login', 'POST', jsonObj);
+            return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }
 
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
@@ -534,7 +534,7 @@ class ApiConn {
             name: inPic.fileName,
         });
 
-        const address = 'damogo_store/pic';
+        const address = 'damogo_cust/pic';
         // formData.append('name', inPic.fileName);
         // formData.append('data', {
         //     route: 'upload_pic',
