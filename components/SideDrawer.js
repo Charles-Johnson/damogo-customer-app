@@ -77,7 +77,7 @@ export default class SideDrawer extends React.Component {
     }
 
     render() {
-        Config.log(5, "SideDrawer: render: this.props:", this.props);
+        // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
         let profilePic = Config.images.noFoodPic;
         if (Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };

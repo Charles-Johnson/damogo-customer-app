@@ -47,12 +47,12 @@ const styles = StyleSheet.create({
         margin: 7,
     },
     iconWrapper: {
-        width: 40,
+        width: 35,
         paddingLeft: 10,
     },
     icon: {
         fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 20,
+        fontSize: 18,
         color: Styles.colors.textBlue,
     },
     textInput: {

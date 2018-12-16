@@ -26,7 +26,7 @@ import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
 
 // For HomeStack
-// import AllOffers from './components/AllOffers';
+import ListOffers from './components/ListOffers';
 // import AllTemplates from './components/AllTemplates';
 // import EditTemplate from './components/EditTemplate';
 // import ScanQR from './components/ScanQR';
@@ -35,6 +35,7 @@ import OfferDetail from './components/OfferDetail';
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
     "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
+    // "Require cycles",  // Warnings from react-native-firebase.
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
@@ -64,13 +65,13 @@ export default class App extends Component {
 // These Navigators need to be created in reverse order of appearance!
 const HomeStack = createStackNavigator(
     {
-        // AllOffers,
+        ListOffers,
         // AllTemplates,
         // EditTemplate,
         // ScanQR,
         OfferDetail,
     }, {
-        initialRouteName: 'OfferDetail',
+        initialRouteName: 'ListOffers',
         mode: 'card',
         headerMode: 'none',
         // cardOverlayEnabled: true,

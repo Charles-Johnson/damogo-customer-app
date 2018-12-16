@@ -4,7 +4,7 @@ const fonts = {
     mainFontRegularItalic: 'Gibson-RegularItalic',
     mainFontBold: 'Gibson-Bold',
     mainFontBoldItalic: 'Gibson-BoldItalic',
-    awesomeRegular: 'FontAwesome',
+    awesomeRegular: 'Font Awesome 5 Free Regular',
     awesomeSolid: 'Font Awesome 5 Free Solid',
     awesomeBrands: 'Font Awesome 5 Brands Regular',
 }
@@ -45,6 +45,7 @@ const colors = {
     textInputInvalid: "rgba(255, 52, 52, 0.3)",
     modalBackground: "rgba(0, 0, 0, 0.8)",
     profileOverlay: "rgba(0, 147, 215, 0.75)",
+    whiteOverlay: "rgba(250, 250, 250, 0.75)",
     carouselSlide1Background: "rgb(0, 147, 215)",
     carouselSlide2Background: "rgb(0, 147, 215)",
     carouselSlide3Background: "rgb(0, 147, 215)",
@@ -205,6 +206,17 @@ class Styles {
             shadowColor: "grey",
             shadowOpacity: 0.5,
             shadowRadius: 10,
+        },
+        dropShadowShallow: {
+            // For Android.
+            elevation: 5,
+            borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
+
+            // For iOS.
+            shadowOffset: { width: 3, height: 3 },
+            shadowColor: "grey",
+            shadowOpacity: 0.5,
+            shadowRadius: 3,
         },
         filterToggleWrapper: {
             flexDirection: 'row',

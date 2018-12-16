@@ -34,7 +34,7 @@ class Header extends React.Component {
             >
                 <Text style={{
                     fontFamily: Styles.fonts.awesomeSolid,
-                    fontSize: 25,
+                    fontSize: 18,
                     color: Styles.colors.textBlue,
                 }} >{iconUnicode}</Text>
             </TouchableOpacity>
@@ -60,6 +60,19 @@ class Header extends React.Component {
             rightIcon = this.renderNavIcon(this.props.right.icon, this.props.right.onPress, true);
         }
 
+        let titleSection = null;
+        if (typeof this.props.title === 'function') {  // If the title is provided by a custom callback, for complex header titles. (eg. Search TextInput)
+            titleSection = this.props.title();
+        }
+        else {
+            titleSection = (
+                <Text style={{
+                    fontFamily: Styles.fonts.mainFontRegular,
+                    color: Styles.colors.textBlue,
+                    fontSize: 25,
+                }}>{this.props.title}</Text>);
+        }
+
         return (
             <View style={{
                 width: '100%',
@@ -77,11 +90,7 @@ class Header extends React.Component {
                     position: 'relative',
                 }}>
                     {leftIcon}
-                    <Text style={{
-                        fontFamily: Styles.fonts.mainFontRegular,
-                        color: Styles.colors.textBlue,
-                        fontSize: 25,
-                    }}>{this.props.title}</Text>
+                    {titleSection}
                     {rightIcon}
                 </View>
                 {Config.exists('addUnderHeader', this.props) ? this.props.addUnderHeader : null}

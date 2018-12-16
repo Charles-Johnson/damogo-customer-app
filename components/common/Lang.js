@@ -53,6 +53,11 @@ class Lang {
         signOutConfirmTitle: "Sign Out?",
         signOutConfirmText: "Are you sure you would like to sign out?",
         signOutOK: "SIGN OUT",
+        // List Offers
+        headerSearchPlaceholder: "Search by store name or food item.",
+        tilePickup: "Pick up",
+        tileOffers: "Offers",
+        tileDistance: "km",
     }
 
     ko = {

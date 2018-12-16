@@ -56,64 +56,48 @@ class ApiConn {
         });
     };
 
-    // Used on the HomeCustUploads component to get a list of offers.
-    // The filters params is an array containing any/all of the following:
-    // S: Sold items
-    // U: Unsold items
-    // P: Picked-up items
-    // getListOfOffers = function (inDate, inFilters) {
-    //     Config.log(3, "ApiConn: getListOfOffers: inDate:", inDate, "inFilters:", inFilters, "Config.sessionToken:", Config.sessionToken);
-    //     const jsonObj = {
-    //         route: 'get_offers',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             offer_date: inDate.getFullYear() + "-" + (inDate.getMonth() + 1) + "-" + inDate.getDate(),
-    //             filter: inFilters,
-    //         }
-    //     }
+    getOffers = function (inFilters) {
+        Config.log(3, "ApiConn: getOffers: inFilters:", inFilters);
 
-    //     if (Config.STUB_DATA) {
-    //         Config.log(5, "ApiConn: getListOfOffers: STUB_DATA!");
-    //         this._newOffersReceived(Config.testData.get_offers);
-    //     }
-    //     else {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: getListOfOffers: result:", result);
-    //                 // if (result.length > 0) this._newOffersReceived(result);
-    //                 // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
-    //                 this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
-    //             })
-    //             .catch((error) => {
-    //                 // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+        const jsonObj = {
+            route: 'get_stores',
+            session_id: Config.sessionToken,
+            params: {
+                filter: inFilters,
+            }
+        }
 
-    //                 this._newOffersReceived();
-    //             });
-    //     }
-    // }
+        if (Config.STUB_DATA) {
+            Config.log(5, "ApiConn: getOffers: STUB_DATA!");
+            this._newOffersReceived(Config.testData.get_offers);
+        }
+        else {
+            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getOffers: result:", result);
+                    // if (result.length > 0) this._newOffersReceived(result);
+                    // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
+                    this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
+                })
+                .catch((error) => {
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
 
-    // _newOffersReceived = function (inUploads) {
-    //     Config.log(3, "ApiConn: _newOffersReceived: inUploads:", inUploads);
+                    this._newOffersReceived();  // Even if no offers, need to let listeners know.
+                });
+        }
+    }
 
-    //     if (typeof inUploads === 'undefined' || inUploads === null) inUploads = [];  // Check that inUploads has a value.
+    _newOffersReceived = function (inOffers) {
+        Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
 
-    //     // First, empty out the existing lists.
-    //     Config.allSold = [];
-    //     Config.allUnsold = [];
-    //     Config.allPickedup = [];
+        if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
 
-    //     // Then, fill in the various lists.
-    //     for (let i = 0; i < inUploads.length; i++) {
-    //         if (inUploads[i].offer_state === 'S') Config.allSold.push(inUploads[i]);
-    //         else if (inUploads[i].offer_state === 'U') Config.allUnsold.push(inUploads[i]);
-    //         else if (inUploads[i].offer_state === 'P') Config.allPickedup.push(inUploads[i]);
-    //         else Config.log(1, "ApiConn: _newOffersReceived: UNKNOWN RESULT ITEM:", inUploads[i]);
-    //     }
+        Config.allOffers = inOffers;
 
-    //     Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
-    // }
+        Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
+    }
 
 
     // Used on the AllTemplates component to get a list of templates.
@@ -398,30 +382,28 @@ class ApiConn {
     //     });
     // }
 
-    // closeAllOffers = function (inDate) {
-    //     Config.log(3, "ApiConn: closeAllOffers.");
+    getNeighborhoods = function (inDate) {
+        Config.log(3, "ApiConn: getNeighborhoods.");
 
-    //     const jsonObj = {
-    //         route: 'cancel_all_offers',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             offer_date: inDate
-    //         }
-    //     }
+        const jsonObj = {
+            route: 'get_neighborhoods',
+            session_id: Config.sessionToken,
+            params: {}
+        }
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: closeAllOffers: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getNeighborhoods: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
 
     // To get the store profile data. Only requires the sessionToken.
     getProfile = function () {
@@ -434,7 +416,7 @@ class ApiConn {
         }
 
         if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.get_storeProfile); });
+            return new Promise((resolve, reject) => { resolve(Config.testData.getProfile); });
         else {
             return new Promise((resolve, reject) => {
                 this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
@@ -512,7 +494,7 @@ class ApiConn {
 
         if (Config.STUB_DATA)
             // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-            return new Promise((resolve, reject) => { resolve(Config.testData.loginTest); });
+            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
         else
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }

@@ -15,8 +15,8 @@ class Config {
     customerServiceEmail = "cs@damogo.com";
 
     LOG_LEVEL = 5;
-    // STUB_DATA = true;
-    STUB_DATA = false;
+    STUB_DATA = true;
+    // STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
@@ -77,8 +77,8 @@ class Config {
                 // Because I'm curious. Not needed in production.
                 // await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
                 // await AsyncStorage.removeItem("@damogo-store:user_name");  // Removing old keys.
-                await AsyncStorage.removeItem("user_name");  // Removing old keys.
-                await AsyncStorage.removeItem("user_lang");  // Removing old keys.
+                // await AsyncStorage.removeItem("user_name");  // Removing old keys.
+                // await AsyncStorage.removeItem("user_lang");  // Removing old keys.
 
                 const allKeys = await AsyncStorage.getAllKeys();
                 this.log(5, "Config: initializeConfig: allKeys:", allKeys);
@@ -154,10 +154,10 @@ class Config {
     // =======================================================================
 
     i18n = function (inKey, inParams) {
-        if (typeof this.user_lang === "undefined" || this.user_lang === "") this.user_lang = "en";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
 
-        if (this.exists(this.user_lang, Lang) && this.exists(inKey, Lang[this.user_lang])) {
-            let currString = Lang[this.user_lang][inKey];
+        if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang])) {
+            let currString = Lang[this.lang][inKey];
 
             if (typeof inParams !== "undefined" && Array.isArray(inParams)) {
                 for (let i = 0; i < inParams.length; i++) {
@@ -168,7 +168,7 @@ class Config {
             return currString;
         }
         else {
-            this.log(5, "Config.i18n: STRING KEY NOT FOUND: this.user_lang:", this.user_lang, " inKey:", inKey);
+            this.log(5, "Config.i18n: STRING KEY NOT FOUND: this.lang:", this.lang, " inKey:", inKey);
             return "";
         }
     }
@@ -215,52 +215,43 @@ class Config {
     // OFFERS
     // =======================================================================
 
-    // // Used to translate item state codes into Strings
-    // itemStates = {
-    //     S: "Sold",
-    //     U: "Unsold",
-    //     P: "Picked Up",
-    // };
+    // Storage for all things coming in.
+    allOffers = [];
 
-    // // Storage for all things coming in.
-    // allSold = [];
-    // allUnsold = [];
-    // allPickedup = [];
+    // Components that want to know when new things come in. Should be populated with callbacks.
+    offersUpdatedListeners = [];
 
-    // // Components that want to know when new things come in. Should be populated with callbacks.
-    // offersListUpdated = [];
+    // Convenience function to add to offersUpdatedListeners. The newListeners should be handlers (functions!).
+    addOffersUpdatedListener = function (newListener) {
+        this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
+        // Toggle the existence of a listener within the offersUpdatedListeners array.
+        const idxListener = this.offersUpdatedListeners.indexOf(newListener);  // Check to see if the newListener is already in the offersUpdatedListeners list.
+        this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersUpdatedListeners:", this.offersUpdatedListeners);
 
-    // // Convenience function to add to offersListUpdated. The newListeners should be handlers (functions!).
-    // addOffersUpdatedListener = function (newListener) {
-    //     this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
-    //     // Toggle the existence of a listener within the offersListUpdated array.
-    //     const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-    //     this.log(5, "Config: addOffersUpdatedListener: idxListener:", idxListener, " offersListUpdated:", this.offersListUpdated);
+        if (idxListener === -1) {  // If it doesn't exist, add it.
+            const newLen = this.offersUpdatedListeners.push(newListener);
+            return newLen - 1;
+        }
+    };
 
-    //     if (idxListener === -1) {  // If it doesn't exist, add it.
-    //         const newLen = this.offersListUpdated.push(newListener);
-    //         return newLen - 1;
-    //     }
-    // };
+    // Convenience function to remove from offersUpdatedListeners. The newListeners should be handlers (functions!).
+    removeOffersUpdatedListener = function (newListener) {
+        this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersUpdatedListeners.length:", this.offersUpdatedListeners.length);
+        // Toggle the existence of a listener within the offersUpdatedListeners array.
+        const idxListener = this.offersUpdatedListeners.indexOf(newListener);  // Check to see if the newListener is already in the offersUpdatedListeners list.
+        this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
 
-    // // Convenience function to remove from offersListUpdated. The newListeners should be handlers (functions!).
-    // removeOffersUpdatedListener = function (newListener) {
-    //     this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersListUpdated.length:", this.offersListUpdated.length);
-    //     // Toggle the existence of a listener within the offersListUpdated array.
-    //     const idxListener = this.offersListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the offersListUpdated list.
-    //     this.log(5, "Config: removeOffersUpdatedListener: idxListener:", idxListener);
+        if (idxListener !== -1) { this.offersUpdatedListeners.splice(idxListener, 1); }  // If it doesn't exist, add it.
+        this.log(5, "Config: removeOffersUpdatedListener: END: offersUpdatedListeners.length:", this.offersUpdatedListeners.length);
+    };
 
-    //     if (idxListener !== -1) { this.offersListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-    //     this.log(5, "Config: removeOffersUpdatedListener: END: offersListUpdated.length:", this.offersListUpdated.length);
-    // };
-
-    // // Convenience function to notify everyone on the offersListUpdated list.
-    // notifyOffersUpdatedListeners = function () {
-    //     this.log(3, "Config: notifyOffersUpdatedListeners.");
-    //     for (let i = 0; i < this.offersListUpdated.length; i++) {
-    //         if (typeof this.offersListUpdated[i] === 'function') this.offersListUpdated[i]();
-    //     }
-    // };
+    // Convenience function to notify everyone on the offersUpdatedListeners list.
+    notifyOffersUpdatedListeners = function () {
+        this.log(3, "Config: notifyOffersUpdatedListeners.");
+        for (let i = 0; i < this.offersUpdatedListeners.length; i++) {
+            if (typeof this.offersUpdatedListeners[i] === 'function') this.offersUpdatedListeners[i]();
+        }
+    };
 
 
     // =======================================================================
@@ -357,53 +348,125 @@ class Config {
     testData = {
         get_offers: [
             {
-                product_name: "Cheese Pizza",
-                store_id: 0,
-                offer_state: 'S',
-                product_id: 1,
-                offer_id: 1,
-                offer_qty: 1,
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "10:00",
+                "pickup_end_time": "11:00",
+                "original_price": 20000,
+                "sale_price": 2000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
             },
             {
-                product_name: "Pepperoni Pizza",
-                store_id: 0,
-                offer_state: 'S',
-                product_id: 1,
-                offer_id: 1,
-                offer_qty: 2,
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "20:30",
+                "pickup_end_time": "23:45",
+                "original_price": 60000,
+                "sale_price": 6000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
             },
             {
-                product_name: "Mushroom Pizza",
-                store_id: 0,
-                offer_state: 'U',
-                product_id: 1,
-                offer_id: 1,
-                offer_qty: 3,
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "10:00",
+                "pickup_end_time": "11:00",
+                "original_price": 70000,
+                "sale_price": 7000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
             },
             {
-                product_name: "Calzone",
-                store_id: 0,
-                offer_state: 'U',
-                product_id: 1,
-                offer_id: 1,
-                offer_qty: 4,
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "18:00",
+                "pickup_end_time": "23:30",
+                "original_price": 80000,
+                "sale_price": 8000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
             },
             {
-                product_name: "Cobb Salad",
-                store_id: 0,
-                offer_state: 'U',
-                product_id: 1,
-                offer_id: 1,
-                offer_qty: 5,
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "10:00",
+                "pickup_end_time": "11:00",
+                "original_price": 90000,
+                "sale_price": 9000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
             },
             {
-                product_name: "Bread Sticks",
-                store_id: 0,
-                offer_state: 'P',
-                product_id: 1,
-                offer_id: 1,
-                offer_qty: 6,
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "10:00",
+                "pickup_end_time": "11:00",
+                "original_price": 100000,
+                "sale_price": 10000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
             },
+            {
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "10:00",
+                "pickup_end_time": "11:00",
+                "original_price": 110000,
+                "sale_price": 11000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
+            },
+            {
+                "store_id": 1,
+                "store_name": "Lotteria Koyang",
+                "image_path": "images\/1\/88cb0bf505d0a32bc87170e1296ebaeb2834ce04.jpg",
+                "store_type": "REST",
+                "pickup_start_time": "10:00",
+                "pickup_end_time": "11:00",
+                "original_price": 120000,
+                "sale_price": 12000,
+                "discount": 90,
+                "num_offers": 12,
+                "num_favorites": 6,
+                "distance": 3,
+                "rating": "1.8000"
+            }
         ],
         get_templates: [
             {
@@ -599,15 +662,12 @@ class Config {
                 image_path: ""
             },
         ],
-        get_storeProfile:
+        getProfile:
         {
-            owner_name: 'smbdy',
-            user_name: 'GS',
-            postal_address: 'Gangnam, Seoul',
-            phone_number: '+821032137219',
-            homepage: 'homepage.html',
-            open_hours: 'eh 9 to 12',
-            open_days: 'all days lel',
+            name: 'Smiling Kiss',
+            email: 'smilingkis@gmail.com',
+            phone: '+821032137219',
+            image_path: '',
         },
         getOrderHistory: [{
             "supply_name": "Stronghold",
@@ -730,7 +790,7 @@ class Config {
             "quantity": 535,
             "created_time": "2018-08-29 15:42:49"
         }],
-        loginTest: {
+        login: {
             status: "OK",
             message: "",
             result: {
