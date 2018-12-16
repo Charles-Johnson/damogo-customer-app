@@ -16,7 +16,7 @@ export default class DGButton extends React.Component {
                 style={[styles.buttonWrapper, this.props.style]}
                 onPress={this.props.onPress}
             >
-                <Text style={styles.text}>{this.props.text}</Text>
+                <Text style={[styles.text, this.props.textStyle]}>{this.props.text}</Text>
             </TouchableOpacity >
         );
     }

@@ -80,16 +80,25 @@ export default class SideDrawer extends React.Component {
         // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
         let profilePic = Config.images.noFoodPic;
-        if (Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };
+        if (Config.exists("image_path", Config) && Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };
+
+        let editLink = () => { Config.log(5, "SideDrawer: render: editLink: blank!"); this.props.navigation.navigate("Login"); };
+        let profileName = Config.i18n("drawerGuestName");
+        let profileEmail = Config.i18n("drawerGuestEmail")
+        if (Config.exists("name", Config) && Config.name !== "") {
+            editLink = () => this.gotoDrawerRoute("Profile", "Profile");
+            profileName = Config.name;
+            profileEmail = Config.email;
+        }
 
         return (
             <View style={styles.mainWrapper}>
-                <TouchableOpacity style={styles.profileWrapper} onPress={() => this.gotoDrawerRoute("Profile", "Profile")}>
+                <TouchableOpacity style={styles.profileWrapper} onPress={editLink}>
                     <Image style={styles.avatarPic} resizeMode='cover' source={profilePic} />
                     <View style={styles.profileInfoWrapper}>
                         <View style={styles.profileInfo}>
-                            <Text style={styles.profileName}>{Config.name}</Text>
-                            {(Config.email !== "") ? (<Text style={styles.profileOthers}>{Config.email}</Text>) : null}
+                            <Text style={styles.profileName}>{profileName}</Text>
+                            <Text style={styles.profileOthers}>{profileEmail}</Text>
                             {(Config.phone !== "") ? (<Text style={styles.profileOthers}>{Config.phone}</Text>) : null}
                         </View>
                         <View style={styles.profileEditWrapper}>
@@ -208,7 +217,7 @@ const styles = StyleSheet.create({
     },
     drawerItemIcon: {
         fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 20,
+        fontSize: 15,
         color: Styles.colors.textWhite,
     },
     drawerItemText: {

@@ -92,14 +92,20 @@ export default class Login extends React.Component {
         // this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
 
-    continueWithoutLogin = () => {
+    createAccount() {
+        Config.log(3, "Login: continueWithoutLogin.");
+
+        // TODO: Go to sign up screens.
+    }
+
+    continueWithoutLogin() {
         Config.log(3, "Login: continueWithoutLogin.");
 
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
             actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
         });
-        this.props.navigation.dispatch(resetAction)
+        this.props.navigation.dispatch(resetAction);
     }
 
     forgotPassword() {
@@ -156,6 +162,12 @@ export default class Login extends React.Component {
                                     .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
                             }}
                         />
+                        <DGButton
+                            style={styles.createButton}
+                            textStyle={styles.createButtonText}
+                            text={Config.i18n("buttonCreateAccount")}
+                            onPress={() => this.createAccount()}
+                        />
                         <View style={styles.disclaimerWrapper}>
                             <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                             <View style={styles.disclaimerLine}>
@@ -179,7 +191,7 @@ export default class Login extends React.Component {
                     </View>
                     <TouchableOpacity
                         style={styles.footerButton}
-                        onPress={this.continueWithoutLogin}
+                        onPress={() => this.continueWithoutLogin()}
                     >
                         <Text style={styles.withoutLogin}>{Config.i18n("viewWithoutLogin")}</Text>
                         <Text style={styles.arrowRight}>{'\uf061'}</Text>
@@ -241,9 +253,20 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-end',
     },
     loginButton: {
-        marginTop: 30,
+        marginTop: 15,
         marginBottom: 10,
         width: 275,
+    },
+    createButton: {
+        marginTop: 30,
+        marginBottom: 10,
+        width: 200,
+        backgroundColor: Styles.colors.backgroundWhite,
+        borderWidth: 1, borderColor: Styles.colors.textBlue,
+    },
+    createButtonText: {
+        fontFamily: Styles.fonts.mainFontRegular,
+        color: Styles.colors.textBlue,
     },
     blueText: {
         color: Styles.colors.textBlue,

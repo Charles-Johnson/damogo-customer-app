@@ -10,6 +10,7 @@ class Lang {
         placeholderPassword: "Password",
         forgotPassword: "Forgot password?",
         buttonSignin: "SIGN IN",
+        buttonCreateAccount: "CREATE ACCOUNT",
         disclaimer1: "By creating your DamoGO account, you agree",
         disclaimer2a: "to our",
         termsAndConditions: "Terms of Use",
@@ -41,6 +42,8 @@ class Lang {
         drawerItemFaq: "FAQ",
         drawerItemTermsConditions: "Terms & Conditions",
         drawerItemSignOut: "Sign Out",
+        drawerGuestName: "Guest",
+        drawerGuestEmail: "Sign in or create account!",
         // Offer Details
         offerDetailsHeader: "Offer Details",
         // Profile
