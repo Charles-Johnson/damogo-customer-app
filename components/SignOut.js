@@ -10,6 +10,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 
 import LoadingPopup from './common/LoadingPopup';
+import ApiConn from './services/ApiConn';
 
 export default class SignOut extends React.Component {
     constructor() {
@@ -39,7 +40,13 @@ export default class SignOut extends React.Component {
 
                             this.setState({ refreshing: true, });
 
-                            await Config.logOut();
+                            try {
+                                await Config.logout();
+                                await ApiConn.logout();
+                            }
+                            catch (error) {
+                                Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);
+                            }
 
                             this.setState({ refreshing: false, });
 

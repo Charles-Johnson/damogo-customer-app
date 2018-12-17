@@ -27,14 +27,14 @@ export default class Carousel extends React.Component {
             title: Config.i18n("slideTwoTitle"),
             text: Config.i18n("slideTwoText"),
             icon: '\uf582',
-            backgroundColor: Styles.colors.carouselSlide1Background,
+            backgroundColor: Styles.colors.carouselSlide2Background,
         },
         {
             key: 'carouselThree',
             title: Config.i18n("slideThreeTitle"),
             text: Config.i18n("slideThreeText"),
             icon: '\uf164',
-            backgroundColor: Styles.colors.carouselSlide1Background,
+            backgroundColor: Styles.colors.carouselSlide3Background,
         },
     ];
 
@@ -74,6 +74,7 @@ export default class Carousel extends React.Component {
                         fontWeight: '900',
                         color: Styles.colors.textWhite,
                         marginBottom: 15,
+                        textAlign: 'center',
                     }}>{props.title}</Text>
                     <DGText style={{
                         color: Styles.colors.textWhite,

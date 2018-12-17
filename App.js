@@ -26,10 +26,11 @@ import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
 
 // For HomeStack
-import ListOffers from './components/ListOffers';
+import AllStoresList from './components/AllStoresList';
 // import AllTemplates from './components/AllTemplates';
 // import EditTemplate from './components/EditTemplate';
 // import ScanQR from './components/ScanQR';
+import StoreOffers from './components/StoreOffers';
 import OfferDetail from './components/OfferDetail';
 
 YellowBox.ignoreWarnings([
@@ -65,13 +66,14 @@ export default class App extends Component {
 // These Navigators need to be created in reverse order of appearance!
 const HomeStack = createStackNavigator(
     {
-        ListOffers,
+        AllStoresList,
         // AllTemplates,
         // EditTemplate,
         // ScanQR,
+        StoreOffers,
         OfferDetail,
     }, {
-        initialRouteName: 'ListOffers',
+        initialRouteName: 'AllStoresList',
         mode: 'card',
         headerMode: 'none',
         // cardOverlayEnabled: true,

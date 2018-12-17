@@ -56,8 +56,8 @@ class ApiConn {
         });
     };
 
-    getOffers = function (inFilters) {
-        Config.log(3, "ApiConn: getOffers: inFilters:", inFilters);
+    getStores = function (inFilters) {
+        Config.log(3, "ApiConn: getStores: inFilters:", inFilters);
 
         const jsonObj = {
             route: 'get_stores',
@@ -68,13 +68,13 @@ class ApiConn {
         }
 
         if (Config.STUB_DATA) {
-            Config.log(5, "ApiConn: getOffers: STUB_DATA!");
+            Config.log(5, "ApiConn: getStores: STUB_DATA!");
             this._newOffersReceived(Config.testData.get_offers);
         }
         else {
             this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: getOffers: result:", result);
+                    Config.log(5, "ApiConn: getStores: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
                     // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
                     this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
@@ -494,9 +494,26 @@ class ApiConn {
 
         if (Config.STUB_DATA)
             // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
+            return new Promise((resolve, reject) => { resolve(Config.testData.login.result); });
         else
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
+    }
+
+    // Use to do the login. Only requires an id_token.
+    logout = function () {
+        Config.log(3, "ApiConn: logout: Config.sessionToken:", Config.sessionToken);
+
+        if (Config.exists("sessionToken")) {  // Assuming there is a session to logout of...
+            const jsonObj = {
+                id_token: Config.sessionToken,
+            }
+
+            if (Config.STUB_DATA)
+                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+                return new Promise((resolve, reject) => { resolve(); });
+            else
+                return this.fetchJson('damogo_cust/logoutCust', 'POST', jsonObj);
+        }
     }
 
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.

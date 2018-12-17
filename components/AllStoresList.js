@@ -18,7 +18,7 @@ import FilterModal from './common/FilterModal';
 
 import ApiConn from './services/ApiConn';
 
-export default class ListOffers extends React.Component {
+export default class AllStoresList extends React.Component {
     state = {
         refreshing: false,
         refreshToggle: false,
@@ -29,7 +29,7 @@ export default class ListOffers extends React.Component {
     allFilters = null;
 
     componentDidMount() {
-        Config.log(3, "ListOffers: componentDidMount.");
+        Config.log(3, "AllStoresList: componentDidMount.");
 
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
@@ -39,36 +39,36 @@ export default class ListOffers extends React.Component {
     }
 
     componentWillUnmount() {
-        Config.log(3, "ListOffers: componentWillUnmount.");
+        Config.log(3, "AllStoresList: componentWillUnmount.");
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
     }
 
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
-        Config.log(3, "ListOffers: offersUpdatedHandler: handler: List updated.");
+        Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
 
     refreshList() {
-        Config.log(3, "ListOffers: refreshList.");
+        Config.log(3, "AllStoresList: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
-        ApiConn.getOffers([]);  // Get new list of uploads from the API server!
+        ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
 
     allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
 
     filterPressed() {
-        Config.log(3, "ListOffers: filterPressed.");
+        Config.log(3, "AllStoresList: filterPressed.");
 
         this.setState({ filterVisible: true });
     }
 
     closeFilter(inFilters) {
-        // Config.log(3, "ListOffers: closeFilter.");
-        Config.log(5, "ListOffers: closeFilter: inFilters:", inFilters);
+        // Config.log(3, "AllStoresList: closeFilter.");
+        Config.log(5, "AllStoresList: closeFilter: inFilters:", inFilters);
 
         this.allFilters = inFilters;
 
@@ -76,7 +76,7 @@ export default class ListOffers extends React.Component {
     }
 
     renderHeaderTitle() {
-        // Config.log(3, "ListOffers: renderHeaderTitle.");
+        // Config.log(3, "AllStoresList: renderHeaderTitle.");
         return (
             <DGTextInput
                 style={styles.searchHeader}
@@ -89,7 +89,7 @@ export default class ListOffers extends React.Component {
     }
 
     renderListItem(listItem) {
-        // Config.log(5, "ListOffers: renderListItem: listItem.item:", listItem.item);
+        // Config.log(5, "AllStoresList: renderListItem: listItem.item:", listItem.item);
 
         const thisItem = listItem.item;
 
@@ -102,7 +102,7 @@ export default class ListOffers extends React.Component {
         if (!isNaN(rating)) { rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
 
         return (
-            <View style={styles.tileOuterWrapper}>
+            <TouchableOpacity style={styles.tileOuterWrapper} onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}>
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
                         <Image style={styles.tilePic} source={tilePic} />
@@ -140,7 +140,7 @@ export default class ListOffers extends React.Component {
                         </View>
                     </View>
                 </View>
-            </View>
+            </TouchableOpacity>
         );
     }
 

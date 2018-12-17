@@ -12,12 +12,58 @@ import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
 
-class Splash extends React.Component {
+export default class Splash extends React.Component {
     async componentDidMount() {
         Config.log(3, "Splash: componentDidMount.");
 
         let sessionToken = "";
 
+        // Using Promise.
+        // Config.initializeConfig()
+        //     .then((sessionToken) => {
+        //         if (sessionToken !== null && sessionToken !== "") {  // See if there's already a sessionToken.
+        //             Config.log(5, "Splash: componentDidMount: sessionToken:", sessionToken);
+
+        //             ApiConn.getProfile()
+        //                 .then((custData) => {
+        //                     Config.log(5, "Splash: componentDidMount: custData:", custData);
+
+        //                     if (Config.userDataMatchesAppConfig(custData)) {
+        //                         Config.setNonAsyncKeys(custData);  // Set the cust data into Config.
+
+        //                         this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
+        //                         return;  // Short-circuit return.
+        //                     }
+
+
+        //                 })
+        //                 .catch((err) => {
+        //                     Config.log(1, "Splash: componentDidMount: CATCH: err:", err);
+        //                     try {
+        //                         const jsonObj = JSON.parse(err);
+        //                         if (jsonObj !== null && jsonObj.status == "ERR_05") {
+        //                             Alert.alert(Config.i18n("alertSessionErrorTitle"), Config.i18n("alertSessionErrorText"));
+        //                             this.waitAndMoveTo("Login");
+        //                             return;  // Short-circuit return. 
+        //                         }
+        //                     }
+        //                     catch (err) {
+        //                         Config.log(1, "Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:", err);
+        //                     }
+        //                 });
+        //         }
+        //         else {
+        //             this.waitAndMoveTo("Carousel");  // All is good -- probably first launch.
+        //         }
+
+        //     })
+        //     .catch((err) => {
+        //         Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);
+        //         this.waitAndMoveTo("Login");
+        //     });
+
+
+        // Using async/await.
         // Just catching Config errors -- go to Carousel on errors.
         try {
             sessionToken = await Config.initializeConfig();  // Let the app start getting stuff...
@@ -77,9 +123,7 @@ class Splash extends React.Component {
     }
 
     render() {
-
-        // Since this renders before the Config is loaded in componentDidMount, we're going to default the lang to 'en'.
-        Config.user_lang = "en";
+        Config.log(5, "Splash: render.");
 
         return (
             <View
@@ -116,6 +160,3 @@ class Splash extends React.Component {
         )
     }
 }
-
-// export default withNavigation(Splash);
-export default Splash;

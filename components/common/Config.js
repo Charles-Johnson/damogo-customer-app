@@ -74,14 +74,15 @@ class Config {
             // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
 
             try {
-                // Because I'm curious. Not needed in production.
                 // await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
                 // await AsyncStorage.removeItem("@damogo-store:user_name");  // Removing old keys.
                 // await AsyncStorage.removeItem("user_name");  // Removing old keys.
                 // await AsyncStorage.removeItem("user_lang");  // Removing old keys.
-
-                const allKeys = await AsyncStorage.getAllKeys();
-                this.log(5, "Config: initializeConfig: allKeys:", allKeys);
+                // await AsyncStorage.removeItem("name");  // Removing old keys.
+                if (this.LOG_LEVEL >= 5) {
+                    const allKeys = await AsyncStorage.getAllKeys();
+                    this.log(5, "Config: initializeConfig: allKeys:", allKeys);
+                }
 
                 // Using await, since it makes sense to block while loading this stuff.
                 const results = await AsyncStorage.multiGet(this.allAsyncKeys);
@@ -133,17 +134,17 @@ class Config {
         }
     }
 
-    logOut = function () {
-        this.log(3, "Config: logOut.");
+    logout = function () {
+        this.log(3, "Config: logout.");
 
         return new Promise((resolve, reject) => {
             AsyncStorage.multiRemove(this.allAsyncKeys)
                 .then(() => {
-                    this.log(5, "Config: logOut: removeItem: then: SUCCESS.");
+                    this.log(5, "Config: logout: removeItem: then: SUCCESS.");
                     resolve();
                 })
                 .catch((error) => {
-                    this.log(1, "Config: logOut: removeItem: CATCH: error:", error);
+                    this.log(1, "Config: logout: removeItem: CATCH: error:", error);
                 });
         })
     };
@@ -309,8 +310,12 @@ class Config {
     };
 
     // Simple existence checking for a property inside an object, and the property is not null.
+    // If the second parameter is left out, Config object is assumed.
     exists(inProp, inObj) {
         // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
+
+        if (arguments.length === 1) inObj = this;  // Default the second parameter, if it is missing.
+
         if (typeof inObj !== 'undefined' && inObj !== null && inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
             // Special check for strings -- make sure they have a non-blank value!
             if (typeof inObj[inProp] === 'string') {
