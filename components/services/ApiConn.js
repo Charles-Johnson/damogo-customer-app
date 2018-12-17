@@ -357,52 +357,62 @@ class ApiConn {
     //     });
     // }
 
-    // pickupOffer = function (inOfferId) {
-    //     Config.log(3, "ApiConn: pickupOffer: inOfferId:", inOfferId);
+    getStoreOffers = function (inStoreId) {
+        Config.log(3, "ApiConn: getStoreoffers.");
 
-    //     const jsonObj = {
-    //         route: 'pickedup_one_offer',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             offer_id: inOfferId,
-    //         }
-    //     }
+        const jsonObj = {
+            route: 'get_store_info',
+            // session_id: Config.sessionToken,
+            params: {
+                store_id: inStoreId,
+                lat: Config.lat,
+                long: Config.long,
+            }
+        }
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: pickupOffer: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+        if (Config.STUB_DATA)
+            return new Promise((resolve, reject) => { resolve(Config.testData.getStoreoffers); });
+        else {
+            return new Promise((resolve, reject) => {
+                this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                    .then((result) => {
+                        Config.log(5, "ApiConn: getStoreoffers: result:", result);
+                        resolve(result);
+                    })
+                    .catch((error) => {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        reject(error);
+                    });
+            });
+        }
+    }
 
     getNeighborhoods = function (inDate) {
         Config.log(3, "ApiConn: getNeighborhoods.");
 
         const jsonObj = {
             route: 'get_neighborhoods',
-            session_id: Config.sessionToken,
+            // session_id: Config.sessionToken,
             params: {}
         }
 
-        return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getNeighborhoods: result:", result);
-                    resolve(result);
-                })
-                .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-                    reject(error);
-                });
-        });
+        if (Config.STUB_DATA)
+            return new Promise((resolve, reject) => { resolve(Config.testData.getNeighborhoods); });
+        else {
+            return new Promise((resolve, reject) => {
+                this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                    .then((result) => {
+                        Config.log(5, "ApiConn: getNeighborhoods: result:", result);
+                        resolve(result);
+                    })
+                    .catch((error) => {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        reject(error);
+                    });
+            });
+        }
     }
 
     // To get the store profile data. Only requires the sessionToken.
@@ -494,7 +504,7 @@ class ApiConn {
 
         if (Config.STUB_DATA)
             // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-            return new Promise((resolve, reject) => { resolve(Config.testData.login.result); });
+            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
         else
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }

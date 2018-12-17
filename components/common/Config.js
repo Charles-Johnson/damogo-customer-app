@@ -15,8 +15,8 @@ class Config {
     customerServiceEmail = "cs@damogo.com";
 
     LOG_LEVEL = 5;
-    STUB_DATA = true;
-    // STUB_DATA = false;
+    // STUB_DATA = true;
+    STUB_DATA = false;
     SHOW_ERROR_ALERTS = true;
     // SHOW_ERROR_ALERTS = false;
 
@@ -28,8 +28,6 @@ class Config {
     // Used to validate inputs. Make sure the input values only contains numbers, letters, and choice extras.
     allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g;
     allowedNums = /^[0-9]+$/g;
-    currencySymbolPrefix = "";
-    currencySymbolPostfix = "₩";
     pageSize = 10;
 
     // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
@@ -60,6 +58,11 @@ class Config {
         "phone",
         "image_path",
     ];
+
+    // Other data that's not part of the user data
+    lat = 0;
+    long = 0;
+
 
     // =======================================================================
     // INIT AND LOGOUT
@@ -796,13 +799,15 @@ class Config {
             "created_time": "2018-08-29 15:42:49"
         }],
         login: {
-            status: "OK",
-            message: "",
-            result: {
-                session_id: "1CBE5099-96CB-4833-9A80-0A5828F0FEFA"
-            }
-        }
+            session_id: "1CBE5099-96CB-4833-9A80-0A5828F0FEFA"
+        },
+        getNeighborhoods: [
+            { "name_en": "Itaewon", "name_ko": "..." }
+            , { "name_en": "Sinsa", "name_ko": "..." }
+        ],
+        getStoreoffers: {
 
+        }
     };
 };
 

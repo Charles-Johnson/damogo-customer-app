@@ -131,11 +131,11 @@ export default class AllStoresList extends React.Component {
                         <View style={styles.tileLowerRight}>
                             <View style={styles.tileNumbersWrapper}>
                                 <DGText style={styles.tileNumbersText}>{thisItem.num_offers}</DGText>
-                                <DGText style={styles.tileCaptionText}>{Config.i18n("tileOffers")}</DGText>
+                                <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                             </View>
                             <View style={styles.tileNumbersWrapper}>
                                 <DGText style={styles.tileNumbersText}>{thisItem.distance}</DGText>
-                                <DGText style={styles.tileCaptionText}>{Config.i18n("tileDistance")}</DGText>
+                                <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
                             </View>
                         </View>
                     </View>

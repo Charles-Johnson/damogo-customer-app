@@ -2,6 +2,8 @@ class Lang {
     en = {
         // General
         alertCancel: "Cancel",
+        currencySymbolPrefix: "",
+        currencySymbolPostfix: "₩",
         // Splash
         logoTagLine: "Save on food. Stop waste.",
         // Login
@@ -56,11 +58,12 @@ class Lang {
         signOutConfirmTitle: "Sign Out?",
         signOutConfirmText: "Are you sure you would like to sign out?",
         signOutOK: "SIGN OUT",
-        // List Offers
+        // Store and Offers
         headerSearchPlaceholder: "Search by store name or food item.",
-        tilePickup: "Pick up",
-        tileOffers: "Offers",
-        tileDistance: "km",
+        storePickup: "Pick up",
+        storeOffers: "Offers",
+        storeDistance: "km",
+        storePickupUntil: "Pick up until",
     }
 
     ko = {

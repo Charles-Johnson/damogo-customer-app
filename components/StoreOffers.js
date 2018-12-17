@@ -24,51 +24,150 @@ export default class StoreOffers extends React.Component {
         refreshToggle: false,
     }
 
-    thisStoreId = this.props.navigation.state.params.store_id;
+    store_id = this.props.navigation.state.params.store_id;
+    store = {}
+    offers = [];
 
     componentDidMount() {
-        Config.log(3, "StoreOffers: componentDidMount.");
+        Config.log(3, "StoreOffers: componentDidMount. this.store_id:", this.store_id);
 
         // Get templates from API server from beginning.
         this.refreshList();
     }
 
     refreshList() {
-        Config.log(3, "StoreOffers: componentDidMount.");
+        Config.log(3, "StoreOffers: refreshList.");
 
-        // ApiConn
+        this.setState({ refreshing: true, });
+
+        ApiConn.getStoreOffers(this.store_id)
+            .then((results) => {
+                Config.log(5, "StoreOffers: refreshList: getStoreOffers: results:", results);
+
+                if (Config.exists('store', results)) {
+                    this.store = results.store;
+                }
+
+                if (Config.exists('offers', results) && Array.isArray(results.offers) && results.offers.length > 0) {
+                    this.offers = results.offers;
+                }
+
+                this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
+            })
+            .catch((error) => {
+                Config.log(1, "StoreOffers: refreshList: getStoreOffers: CATCH: error:", error);
+            });
+    }
+
+    renderListItem(inItem) {
+        const thisItem = inItem.item;
+        Config.log(5, "StoreOffers: renderListItem: thisItem:", thisItem);
+
+        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+
+        return (
+            <TouchableOpacity
+                style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
+                onPress={() => { Config.log(5, "StoreOffers: renderListItem: item pressed."); }}
+            >
+                <View style={styles.itemLeftWrapper}>
+                    <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
+                </View>
+                <View style={styles.itemRightWrapper}>
+                    <View style={styles.itemRightUpperWrapper}>
+                        <DGText style={styles.itemNameText}>{thisItem.product_name}</DGText>
+                    </View>
+                    <View style={styles.itemRightLowerWrapper}>
+                        <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText>
+                        <View style={styles.itemPricesWrapper}>
+                            <View style={styles.itemPriceLeftWrapper}>
+                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{thisItem.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                            </View>
+                            <View style={styles.itemPriceRightWrapper}>
+                                <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{thisItem.original_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+            </TouchableOpacity>
+        );
     }
 
     render() {
-        Config.log(3, "StoreOffers: componentDidMount.");
+        Config.log(3, "StoreOffers: render.");
+
+        const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
+
+        let favIconFilled = null;
+        if (Config.exists("is_favorite", this.store) && this.store.is_favorite === 1) { favIconFilled = styles.tileFavoritesIconFilled; }
+
+        let rating = this.store.rating;
+        if (!isNaN(rating)) { rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
+
+        const percentStars = ((Math.round((this.store.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
+
+        const flatListHeader = (
+            <View style={styles.lowerHeader}>
+                <DGText style={styles.offerTotalNum}>{this.offers.length}</DGText>
+                <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
+            </View>
+        );
 
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
                     left="back"
-                    title="REPLACE"
+                    title={this.store.store_name}
                     right={{
                         icon: '\uf1e0',
                         onPress: () => { Config.log(3, "StoreOffers: render: Header: right icon pressed."); },
                     }}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    {(this.state.filterVisible) ? (
-                        <FilterModal
-                            filters={this.allFilters}
-                            onClose={(inFilters) => this.closeFilter(inFilters)}
+                    <View style={styles.upper}>
+                        <View style={styles.favoritesWrapper}>
+                            <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
+                            <DGText style={styles.tileFavoritesText}>{this.store.num_favorites}</DGText>
+                        </View>
+                        <View style={[styles.picWrapper, Styles.common.dropShadow]}>
+                            <Image style={styles.pic} source={storePic} />
+                        </View>
+                        <View style={styles.timesWrapper}>
+                            <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
+                            <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText>
+                        </View>
+                        <View style={styles.ratingWrapper}>
+                            <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                            <DGText style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                        </View>
+                    </View>
+                    <View style={[styles.mid, Styles.common.dropShadowShallow]}>
+                        <View style={styles.midLeft}>
+                            <View style={styles.distanceWrapper}>
+                                <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
+                                <DGText style={styles.distanceText}>{this.store.distance}{Config.i18n("storeDistance")}</DGText>
+                            </View>
+                            <DGText style={styles.postalAddressText}>{this.store.postal_address}</DGText>
+                        </View>
+                        <View style={styles.midRight}>
+                            <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText>
+                            <DGText style={styles.homepage}>{this.store.homepage}</DGText>
+                        </View>
+                    </View>
+                    <View style={styles.lower}>
+                        <FlatList
+                            style={styles.flatList}
+                            data={this.offers}
+                            renderItem={(item) => this.renderListItem(item)}
+                            keyExtractor={(item, index) => index.toString()}
+                            extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                            onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                            refreshing={this.state.refreshing}
+                            // numColumns={2}
+                            ListHeaderComponent={flatListHeader}
                         />
-                    ) : null}
-                    {/* <FlatList
-                        style={styles.flatList}
-                        data={Config.allOffers}
-                        renderItem={(item) => this.renderListItem(item)}
-                        keyExtractor={(item, index) => index.toString()}
-                        extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                        onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                        refreshing={this.state.refreshing}
-                        numColumns={2}
-                    /> */}
+                    </View>
                 </View>
             </View >
         );
@@ -76,4 +175,187 @@ export default class StoreOffers extends React.Component {
 }
 
 const styles = StyleSheet.create({
+    mainBody: {
+        paddingBottom: 0,
+    },
+    upper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+        paddingTop: 20,
+        paddingBottom: 10,
+        paddingHorizontal: 30,
+        // backgroundColor: 'pink',
+    },
+    favoritesWrapper: {
+        position: 'absolute',
+        top: 20,
+        right: 30,
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'green',
+    },
+    tileFavoritesIcon: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 30,
+        color: Styles.colors.brightRed,
+    },
+    tileFavoritesIconFilled: {
+        fontFamily: Styles.fonts.awesomeSolid,
+    },
+    tileFavoritesText: {
+        color: Styles.colors.brightRed
+    },
+    picWrapper: {
+        borderRadius: 10,
+    },
+    pic: {
+        height: 150,
+        width: 200,
+        borderRadius: 10,
+    },
+    timesWrapper: {
+        flexDirection: 'row',
+        marginTop: 10,
+        marginBottom: 5,
+        // backgroundColor: 'blue',
+    },
+    timesIcon: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 14,
+        marginRight: 5,
+    },
+    timesText: {
+        fontSize: 14,
+    },
+    ratingWrapper: {
+        width: 114,
+        // backgroundColor: 'green',
+    },
+    ratingStars: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        height: 20,
+        width: '100%',
+        color: Styles.colors.disabledGrey,
+        fontSize: 20,
+    },
+    filledStars: {
+        position: 'absolute',
+        top: 0,
+        color: Styles.colors.textBlue,
+        // backgroundColor: 'red',
+    },
+    mid: {
+        flexDirection: 'row',
+        marginHorizontal: 10,
+        padding: 10,
+        borderRadius: 10,
+        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: 'blue',
+    },
+    midLeft: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRightWidth: 0.5,
+        borderRightColor: Styles.colors.lightGrey,
+    },
+    distanceWrapper: {
+        flexDirection: 'row',
+    },
+    distanceIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        marginRight: 5,
+    },
+    postalAddressText: {
+        color: Styles.colors.disabledGrey,
+    },
+    midRight: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    lower: {
+        flex: 1,
+        marginTop: 10,
+        width: '100%',
+        paddingHorizontal: 5,
+        // backgroundColor: 'cyan',
+    },
+    lowerHeader: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    offerTotalNum: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 40,
+        marginRight: 10,
+    },
+    offerTotalText: {
+        fontSize: 20,
+    },
+    flatList: {
+        // marginTop: 10,
+        // paddingHorizontal: 5,
+        width: '100%',
+        // backgroundColor: 'yellow',
+    },
+    itemWrapper: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        // width: '100%',
+        // padding: 5,
+        margin: 5,
+        padding: 5,
+        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: 'pink',
+    },
+    itemLeftWrapper: {},
+    itemPic: {},
+    itemRightWrapper: {
+        flex: 1,
+        marginLeft: 10,
+        // borderWidth: 1, borderColor: 'cyan',
+    },
+    itemRightUpperWrapper: {
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        // borderWidth: 1, borderColor: 'blue',
+    },
+    itemNameText: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 20,
+    },
+    itemRightLowerWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    },
+    itemPricesWrapper: {
+        flexDirection: 'row',
+    },
+    itemPriceLeftWrapper: {
+        // borderWidth: 1, borderColor: 'red',
+    },
+    itemPriceSale: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 20,
+        color: Styles.colors.textBlue,
+    },
+    itemPriceRightWrapper: {
+        // borderWidth: 1, borderColor: 'green',
+    },
+    itemPriceDiscount: {
+        fontSize: 10,
+    },
+    itemPriceOriginal: {
+        fontSize: 14,
+        lineHeight: 14,
+        textDecorationLine: 'line-through',
+        textDecorationStyle: 'solid',
+        // textDecorationColor: 'red',
+    },
+    itemPickupText: {
+        fontSize: 12,
+    },
 });
