@@ -99,10 +99,14 @@ export default class AllStoresList extends React.Component {
         if (Config.exists('is_favorite', thisItem) && thisItem.is_favorite === 1) { favIconFilled = styles.tileFavoritesIconFilled; }
 
         let rating = thisItem.rating;
-        if (!isNaN(rating)) { rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
+        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
         return (
-            <TouchableOpacity style={styles.tileOuterWrapper} onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}>
+            <TouchableOpacity
+                style={styles.tileOuterWrapper}
+                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
+            >
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
                         <Image style={styles.tilePic} source={tilePic} />
@@ -119,9 +123,10 @@ export default class AllStoresList extends React.Component {
                             <View style={styles.tileStoreHours}>
                                 {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("tilePickup")} </DGText> */}
                                 <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_start_time}</DGText>
+                                {/* <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_start_time}</DGText>
                                 <DGText style={styles.tileStoreHoursText}> - </DGText>
-                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_end_time}</DGText>
+                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_end_time}</DGText> */}
+                                <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText>
                             </View>
                             <View style={styles.tileStoreLeftWrapper}>
                                 <DGText style={styles.tileStoreRatingIcon}>{'\uf005'}</DGText>
@@ -149,7 +154,7 @@ export default class AllStoresList extends React.Component {
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
                     left="drawer"
-                    title={() => this.renderHeaderTitle()}
+                    title={this.renderHeaderTitle()}
                     right={{
                         icon: '\uf0b0',
                         onPress: () => this.filterPressed(),
@@ -215,7 +220,7 @@ const styles = StyleSheet.create({
         height: 125,
         // height: 200,
         width: '100%',
-        backgroundColor: 'green',
+        // backgroundColor: 'green',
     },
     tileFavoritesWrapper: {
         position: 'absolute',
@@ -254,6 +259,10 @@ const styles = StyleSheet.create({
         paddingTop: 5,
         // backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'yellow',
+    },
+    tileLowerLeft: {
+        flex: 1,
+        marginRight: 5,
     },
     tileStoreLeftWrapper: {
         flexDirection: 'row',

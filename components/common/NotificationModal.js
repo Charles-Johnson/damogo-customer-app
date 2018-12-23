@@ -1,0 +1,139 @@
+import React from 'react';
+import {
+    StyleSheet,
+    TouchableOpacity,
+    View,
+    Modal,
+    TimePickerAndroid,
+} from 'react-native';
+
+import Styles from './Styles';
+import Config from './Config';
+import DGText from './DGText';
+import DGButton from './DGButton';
+
+// import ApiConn from '../services/ApiConn';
+
+export default class NotificationModal extends React.Component {
+    state = {
+        notifyTime: "18:00",
+    }
+
+    componentDidMount() {
+        this.setState({ notifyTime: this.props.notifyTime, })
+    }
+
+    async timePressed() {
+        Config.log(3, "NotificationModal: timePressed.");
+        try {
+            const timeArr = this.state.notifyTime.split(":");
+            const { action, hour, minute } = await TimePickerAndroid.open({
+                hour: parseInt(timeArr[0]),
+                minute: parseInt(timeArr[1]),
+                is24Hour: true, // Will display '2 PM'
+            });
+            if (action !== TimePickerAndroid.dismissedAction) {
+                let newTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                this.setState({ notifyTime: newTime, });  // Force refresh to show new time.
+            }
+        } catch ({ code, message }) {
+            Config.log(1, "NotificationModal: timePressed: Cannot open time picker:", message);
+        }
+    }
+
+    render() {
+        return (
+            <Modal
+                {...this.props}
+                animationType="slide"
+                transparent={true}
+            >
+                <View style={styles.overlay}>
+                    <View style={styles.main}>
+                        <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={this.props.onRequestClose}>
+                            <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
+                            {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
+                        </TouchableOpacity>
+                        <View style={styles.titleWrapper}>
+                            {/* <DGText style={styles.titleIcon}>{'\uf0f3'}</DGText> */}
+                            <DGText style={styles.titleText}>Pick up notification</DGText>
+                        </View>
+                        <View style={styles.descWrapper}>
+                            <DGText style={styles.descText}>Select a time to receive a notification before the pick up time.</DGText>
+                        </View>
+                        <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed()}>
+                            <DGText style={[styles.modalText, styles.modalPickupText]}>{this.state.notifyTime}</DGText>
+                        </TouchableOpacity>
+                        <DGButton
+                            style={styles.saveButton}
+                            text={Config.i18n("alertSubmit")}
+                            onPress={() => this.props.onTimeSubmit(this.state.notifyTime)}
+                        />
+                    </View>
+                </View>
+            </Modal>
+        );
+    }
+}
+
+const styles = StyleSheet.create({
+    overlay: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: Styles.colors.whiteOverlay,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
+    main: {
+        backgroundColor: Styles.colors.darkBlue2,
+        borderRadius: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 30,
+    },
+    titleWrapper: {
+        marginTop: 20,
+    },
+    titleText: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 25,
+        color: Styles.colors.textWhite,
+    },
+    descWrapper: {
+        marginTop: 10,
+    },
+    descText: {
+        color: Styles.colors.lightGrey,
+        textAlign: 'center',
+    },
+    modalPickupText: {
+        fontSize: 30,
+        color: Styles.colors.textWhite,
+    },
+    modalPickupTextWrapper: {
+        margin: 20,
+        paddingVertical: 5,
+        paddingHorizontal: 10,
+        borderWidth: 1,
+        borderColor: Styles.colors.textBlue,
+        borderRadius: 10,
+    },
+    saveButton: {
+    },
+    modalHeaderCloseWrapper: {
+        position: 'absolute',
+        left: 20,
+        top: 20,
+        width: 40,
+        // backgroundColor: 'red',
+    },
+    modalHeaderIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 20,
+        color: Styles.colors.textWhite,
+    },
+});

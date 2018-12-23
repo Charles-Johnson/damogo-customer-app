@@ -1,13 +1,12 @@
 import React from 'react';
 import {
     View,
-    Text,
     TouchableOpacity,
 } from 'react-native';
-import { StackActions } from 'react-navigation';
 
 import Config from './Config';
 import Styles from './Styles';
+import DGText from './DGText';
 
 import { withNavigation } from 'react-navigation';
 
@@ -32,11 +31,11 @@ class Header extends React.Component {
                     ...side,
                 }}
             >
-                <Text style={{
+                <DGText style={{
                     fontFamily: Styles.fonts.awesomeSolid,
-                    fontSize: 18,
-                    color: Styles.colors.textBlue,
-                }} >{iconUnicode}</Text>
+                    fontSize: 25,
+                    color: Styles.colors.headerText,
+                }}>{iconUnicode}</DGText>
             </TouchableOpacity>
         )
     };
@@ -47,8 +46,12 @@ class Header extends React.Component {
 
         // if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
         if (Config.exists('left', this.props)) {  // Then see if one was requested.
-            if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', this.props.navigation.goBack); }
-            else if (this.props.left === 'drawer') { leftIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
+            if (typeof this.props.left === 'string') {
+                if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', this.props.navigation.goBack); }
+                else if (this.props.left === 'drawer') { leftIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
+            } else {
+                leftIcon = this.renderNavIcon(this.props.left.icon, this.props.left.onPress);
+            }
         }
         // }
         // else Config.log(1, "Header: pressed: ERROR: The menu can not open the drawer, most likely because a reference to the navigation was not passed in.");
@@ -60,23 +63,25 @@ class Header extends React.Component {
             rightIcon = this.renderNavIcon(this.props.right.icon, this.props.right.onPress, true);
         }
 
-        let titleSection = null;
-        if (typeof this.props.title === 'function') {  // If the title is provided by a custom callback, for complex header titles. (eg. Search TextInput)
-            titleSection = this.props.title();
-        }
-        else {
-            titleSection = (
-                <Text style={{
-                    fontFamily: Styles.fonts.mainFontRegular,
-                    color: Styles.colors.textBlue,
-                    fontSize: 25,
-                }}>{this.props.title}</Text>);
+        let centerTitle = null;
+        if (Config.exists('title', this.props)) {
+            if (typeof this.props.title === 'string') {
+                centerTitle = (
+                    <DGText style={{
+                        color: Styles.colors.headerText,
+                        fontSize: 25,
+                    }}>{this.props.title}</DGText>
+                );
+            }
+            else {
+                centerTitle = this.props.title;
+            }
         }
 
         return (
             <View style={{
                 width: '100%',
-                backgroundColor: Styles.colors.backgroundWhite,
+                backgroundColor: Styles.colors.headerBackground,
                 justifyContent: 'center',
                 alignItems: 'center',
                 ...Styles.common.dropShadow,
@@ -90,7 +95,7 @@ class Header extends React.Component {
                     position: 'relative',
                 }}>
                     {leftIcon}
-                    {titleSection}
+                    {centerTitle}
                     {rightIcon}
                 </View>
                 {Config.exists('addUnderHeader', this.props) ? this.props.addUnderHeader : null}

@@ -9,405 +9,567 @@ import {
     Image,
     Alert,
     Linking,
+    Picker,
+    Modal,
 } from 'react-native';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
+import DGText from './common/DGText';
+import DGButton from './common/DGButton';
+import NotificationModal from './common/NotificationModal';
+import RatingModal from './common/RatingModal';
+import QRModal from './common/QRModal';
 
 import ApiConn from './services/ApiConn';
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component {
-    constructor() {
-        // Config.log(3, "EditTemplate: constructor.");
-        super();
+    store_id = this.props.navigation.state.params.store_id;
+    product_id = this.props.navigation.state.params.product_id;
+    offer = null;
 
-        this.product_type = "";
-        this.product_id = "";
-        this.product_name = "";
-        this.image_path = "";
-        this.unit = "";
-        this.original_price = "";
-        this.sale_price = "";
-        this.discount = "";
-        this.pickup_start_time = "";
-        this.pickup_end_time = "";
-        this.offer_id = "";
-        this.offer_date = "";
-        this.offer_state = "";
-        this.sold_datetime = "";
-        // this.customer_name = "";
-        // this.customer_phone = "";
-        // this.customer_order_id = "";
-        // this.receipt_code = "";
-
-        this.customer_name = "Peter Panthamous";
-        this.customer_phone = "123-456-7890";
-        this.customer_order_id = "12353";
-        this.receipt_code = "230dii281kl";
-
-        this.state = {
-            refreshing: false,  // For spinner while saving template.
-        }
+    state = {
+        gotOfferDetails: false,
+        offer_qty: 1,
+        displayNotify: false,
+        displayRating: false,
+        displayQR: false,
     }
 
     componentDidMount() {
-        // If something was passed in, let's start processing for local use!
-        // let thisItem = { image_path: Config.images.defaultFoodPic, };  // Stub.
-        let thisItem = {};  // Handle for cases of no item passed in.
-        if (Config.exists('navigation', this.props) && Config.exists('item', this.props.navigation.state.params))  // Handle for when something is passed in.
-            thisItem = this.props.navigation.state.params.item;
+        Config.log(3, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id);
 
-        Config.log(5, "OfferDetail: componentDidMount: thisItem:", thisItem);
-        if (Config.exists('product_type', thisItem)) this.product_type = thisItem.product_type;
-        if (Config.exists('product_id', thisItem)) this.product_id = thisItem.product_id;
-        if (Config.exists('product_name', thisItem)) this.product_name = thisItem.product_name;
-        if (Config.exists('image_path', thisItem)) this.image_path = thisItem.image_path;
-        if (Config.exists('unit', thisItem)) this.unit = thisItem.unit;
-        if (Config.exists('original_price', thisItem)) this.original_price = thisItem.original_price;
-        if (Config.exists('sale_price', thisItem)) this.sale_price = thisItem.sale_price;
-        if (Config.exists('discount', thisItem)) this.discount = thisItem.discount;
-        if (Config.exists('pickup_start_time', thisItem)) this.pickup_start_time = thisItem.pickup_start_time;
-        if (Config.exists('pickup_end_time', thisItem)) this.pickup_end_time = thisItem.pickup_end_time;
-        if (Config.exists('offer_id', thisItem)) this.offer_id = thisItem.offer_id;
-        if (Config.exists('offer_date', thisItem)) this.offer_date = thisItem.offer_date;
-        if (Config.exists('offer_state', thisItem)) this.offer_state = thisItem.offer_state;
-        if (Config.exists('sold_datetime', thisItem)) this.sold_datetime = thisItem.sold_datetime;
-        // if (Config.exists('customer_name', thisItem)) this.customer_name = thisItem.customer_name;
-        // if (Config.exists('customer_phone', thisItem)) this.customer_phone = thisItem.customer_phone;
-        // if (Config.exists('customer_order_id', thisItem)) this.customer_order_id = thisItem.customer_order_id;
-        // if (Config.exists('receipt_code', thisItem)) this.receipt_code = thisItem.receipt_code;
-
-        this.setState({ refreshToggle: !this.state.refreshToggle, });  // Force refresh after setting all the values.
+        this.getOfferDetails();
     }
 
-    markPickedUp = () => {
-        Config.log(3, "OfferDetail: markPickedUp.");
+    getOfferDetails() {
+        Config.log(3, "OfferDetail: getOfferDetails.");
 
-        Alert.alert("Mark Picked Up", "Are you sure you want to mark this offer as Picked Up?",
-            [
-                {
-                    text: 'Cancel', onPress: () => {
-                        Config.log(5, "OfferDetail: markPickedUp: Alert cancelled.");
-                        resolve();
-                    }
-                    , style: 'cancel'
-                },
-                {
-                    text: 'SUBMIT', onPress: () => {
-                        Config.log(5, "OfferDetail: markPickedUp: marking: this.offer_id:", this.offer_id);
+        ApiConn.getOfferDetails(this.store_id, this.product_id)
+            .then((results) => {
+                Config.log(5, "OfferDetails: refreshList: getOfferDetails: results:", results);
 
-                        this.setState({ refreshing: true, });
-                        ApiConn.pickupOffer(this.offer_id)
-                            .then(() => {
-                                Config.log(5, "OfferDetail: markPickedUp: SUCCESS.");
+                this.offer = results;
 
-                                this.setState({ refreshing: false, });
+                // If you want to default to choosing all of the offers for purchase.
+                // let newNum = 0;
+                // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
 
-                                this.props.navigation.goBack();  // Go back to the template list!
-                                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
-                            })
-                            .catch((error) => {
-                                this.setState({ refreshing: false, });
-                                Config.log(1, "OfferDetail: markPickedUp: ERROR:", error);
-                            });
-                    }
-                },
-            ]);
-    }
-
-    cancelSale = () => {
-        Config.log(3, "OfferDetail: cancelSale.");
-
-        Alert.alert("Cancel Sale", "Are you sure you want to cancel and remove this sold offer? A notification will be sent to the customer.",
-            [
-                {
-                    text: 'Cancel', onPress: () => {
-                        Config.log(5, "OfferDetail: cancelSale: Alert cancelled.");
-                        resolve();
-                    }
-                    , style: 'cancel'
-                },
-                {
-                    text: 'SUBMIT', onPress: () => {
-                        Config.log(5, "OfferDetail: cancelSale: cancelling sale: this.offer_id:", this.offer_id);
-
-                        this.setState({ refreshing: true, });
-                        ApiConn.cancelOffer(this.offer_id)
-                            .then(() => {
-                                Config.log(5, "OfferDetail: cancelSale: SUCCESS.");
-
-                                this.setState({ refreshing: false, });
-
-                                this.props.navigation.goBack();  // Go back to the template list!
-                                ApiConn.getListOfOffers(new Date(), []);  // Force new list of templates!
-                            })
-                            .catch((error) => {
-                                this.setState({ refreshing: false, });
-                                Config.log(1, "OfferDetail: cancelSale: ERROR:", error);
-                            });
-                    }
-                },
-            ]);
-    }
-
-    callPhone = () => {
-        Linking.canOpenURL("tel:" + this.customer_phone)
-            .then((supported) => {
-                if (!supported) {
-                    Config.log(1, "OfferDetail: callPhone: Can not handle calling phone number!");
-                } else {
-                    return Linking.openURL("tel:" + this.customer_phone);
-                }
+                this.setState({
+                    gotOfferDetails: true,
+                    // offer_qty: newNum,
+                });
             })
             .catch((error) => {
-                Config.log(1, "OfferDetail: callPhone: ERROR:", error);
+                Config.log(1, "OfferDetails: refreshList: getOfferDetails: CATCH: error:", error);
+                this.setState({ gotOfferDetails: true, });
             });
+    }
+
+    closeModalNotify() {
+        Config.log(3, "OfferDetail: closeModalNotify.");
+
+        this.setState({ displayNotify: false, });
+    }
+
+    newNotifyTime(inTime) {
+        Config.log(3, "OfferDetail: getOfferDetails: inTime:", inTime);
+
+        this.closeModalNotify();
+    }
+
+    closeModalRating() {
+        Config.log(3, "OfferDetail: closeModalRating.");
+
+        this.setState({ displayRating: false, });
+    }
+
+    newRating(inNew) {
+        Config.log(3, "OfferDetail: newRating: inNew:", inNew);
+
+        this.closeModalRating();
+    }
+
+    closeModalQR() {
+        Config.log(3, "OfferDetail: closeModalRating.");
+
+        this.setState({ displayQR: false, });
+    }
+
+    renderOfferDetails() {
+        // Store pic or default pic.
+        const offerPic = (Config.exists("image_path", this.offer)) ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
+
+        // Favorites icon
+        // let favIconFilled = null;
+        // if (Config.exists("is_favorite", this.offer) && this.offer.is_favorite === 1) {favIconFilled = styles.tileFavoritesIconFilled; }
+
+        // Ratings
+        // let rating = this.offer.rating;
+        // if (!isNaN(rating)) {rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
+
+        // Stars. Convert number to nearest number of stars or half stars.
+        // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
+
+        let allQtys = [];
+        if (Config.exists("offer_qty", this.offer)) {
+            // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
+            //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
+            // }
+            for (let i = 1; i <= this.offer.offer_qty; i++) {  // To default to buying just one by default.
+                allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
+            }
+        }
+
+        let lowerBody = null;
+        if (true) {
+            lowerBody = (
+                <View style={styles.lowerBodyWrapper}>
+                    <View style={styles.lowerBodyBoughtWrapper}>
+                        <View style={styles.lowerBodyBoughtTextWrapper}>
+                            <DGText style={styles.lowerBodyBoughtTextTitle}>BOUGHT!</DGText>
+                            <DGText style={styles.lowerBodyBoughtText}>Click on the blue button at right to show the QR code to the store.</DGText>
+                        </View>
+                        <DGButton
+                            style={styles.lowerBodyQRButton}
+                            text={'\uf029'}
+                            textStyle={styles.lowerBodyQRButtonText}
+                            onPress={() => this.setState({ displayQR: true, })}
+                        />
+                    </View>
+                </View>
+            );
+        }
+        else {
+            lowerBody = (
+                <View style={styles.lowerBodyWrapper}>
+                    <View style={styles.productBuyPriceWrapper}>
+                        <DGText style={styles.productBuyPrice}>{Config.i18n("currencySymbolPrefix") + this.offer.sale_price + Config.i18n("currencySymbolPostfix")}</DGText>
+                    </View>
+                    <View style={styles.productBuyButtonWrapper}>
+                        <DGButton
+                            style={styles.productBuyButton}
+                            text={Config.i18n("buttonBuy")}
+                            onPress={this.buyButtonPressed}
+                        />
+                    </View>
+                </View>
+            )
+        }
+
+        return (
+            <View style={[Styles.common.mainBody, styles.mainBody]}>
+                <View style={styles.upper}>
+                    {/* <View style={styles.favoritesWrapper}>
+                        <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
+                        <DGText style={styles.tileFavoritesText}>{this.offer.num_favorites}</DGText>
+                    </View> */}
+                    <View style={styles.picAndPriceWrapper}>
+                        <View style={[styles.picWrapper, Styles.common.dropShadow]}>
+                            <Image style={styles.pic} source={offerPic} />
+                        </View>
+                        <View style={[styles.itemPricesWrapper, Styles.common.dropShadow]}>
+                            <View style={styles.itemPriceLeftWrapper}>
+                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{this.offer.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                            </View>
+                            <View style={styles.itemPriceRightWrapper}>
+                                <DGText style={styles.itemPriceDiscount}>-{this.offer.discount}%</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{this.offer.original_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* <View style={styles.timesWrapper}>
+                        <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
+                        <DGText style={styles.timesText}>{this.offer.open_hours} | {this.offer.open_days}</DGText>
+                    </View> */}
+                    {/* <View style={styles.ratingWrapper}>
+                        <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                        <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                    </View> */}
+                    {/* <View style={styles.distanceAndAddressWraper}>
+                        <View style={styles.distanceWrapper}>
+                            <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
+                            <DGText style={styles.distanceText}>{this.offer.distance}{Config.i18n("storeDistance")}</DGText>
+                        </View>
+                        <DGText style={styles.postalAddressText}>{this.offer.postal_address}</DGText>
+                    </View> */}
+                </View>
+                <View style={[styles.mid, Styles.common.dropShadowShallow]}>
+                    <View style={styles.midLeft}>
+                        <Picker
+                            selectedValue={this.state.offer_qty}
+                            style={styles.inputPicker}
+                            onValueChange={(itemValue, itemIndex) => {
+                                this.setState({ offer_qty: itemValue, });
+                            }}>
+                            {allQtys}
+                        </Picker>
+                    </View>
+                    <View style={styles.midRight}>
+                        {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
+                        {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
+                        <DGText style={styles.pickupText}>Pickup 18:00 - 22:00</DGText>
+                        <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
+                            <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+                <View style={styles.lower}>
+                    <View style={styles.productNameWrapper}>
+                        <DGText style={styles.productName}>{this.offer.product_name}</DGText>
+                    </View>
+                    {lowerBody}
+                </View>
+            </View>
+        );
     }
 
     render() {
         Config.log(3, "OfferDetail: render.");
         // Config.log(5, "OfferDetail: render: this:", this);
 
-        let customer_section = null;
-        let button_section = null;
-
-        if (this.offer_state !== "U") {
-            customer_section = (
-                <View style={styles.itemSectionWrapper}>
-                    <View style={styles.itemPriceLeft}>
-                        <Text style={styles.sectionTitleText}>Customer:</Text>
-                    </View>
-                    <View style={styles.itemSectionTwoWide}>
-                        {/* <Text style={styles.itemCustomerOrderId}>{this.customer_order_id}</Text> */}
-                        <Text style={styles.itemBoldText}>{this.customer_name}</Text>
-                        <TouchableOpacity style={styles.itemCustomerPhoneWrapper} onPress={this.callPhone}>
-                            <Text style={[styles.itemBoldText, styles.itemIconText, styles.itemLinkText]}>{'\uf098'}</Text>
-                            <Text style={[styles.itemBoldText, styles.itemLinkText]}> {this.customer_phone}</Text>
-                        </TouchableOpacity>
-                        <Text style={styles.itemStandardText}>SOLD: {this.sold_datetime}</Text>
-                    </View>
-                </View>
-            );
-
-            if (this.offer_state === "S") {
-                button_section = (
-                    <View style={styles.buttonWrapper}>
-                        <TouchableOpacity style={styles.markPickedUpButton} onPress={this.markPickedUp}>
-                            <Text style={styles.markPickedUpText}>Mark Picked Up</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.cancelSaleButton} onPress={this.cancelSale}>
-                            <Text style={styles.cancelSaleText}>Cancel Sale</Text>
-                        </TouchableOpacity>
-                    </View>
-                );
-            }
+        let headerName = "";
+        let bodyView = null;
+        let notifyTime = "18:00";
+        let ratingScore = 0;
+        let receipt_code = "";
+        if (this.state.gotOfferDetails && this.offer !== null) {
+            headerName = this.offer.product_name;
+            bodyView = this.renderOfferDetails();
+            receipt_code = this.offer.receipt_code;
+            // notifyTime = this.offer.pickup_start_time;
+            // ratingScore = this.offer.rating;
+        }
+        else {
+            bodyView = (<LoadingPopup />);
         }
 
-        let loadingIcon = null;
-        if (this.state.refreshing) {
-            loadingIcon = (<LoadingPopup />);
-        }
-
-        // Need to use Dimensions for the ScrollView crappiness.
-        const fullWidth = Dimensions.get('window').width; //full width
+        // let modalNotify = null;
+        // if (this.state.displayNotify) {
+        //     modalNotify = this.renderNotificationModal();
+        // }
 
         return (
-            <View style={Styles.common.mainContainer}>
+            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                <NotificationModal
+                    visible={this.state.displayNotify}
+                    onRequestClose={() => this.closeModalNotify()}
+                    notifyTime={notifyTime}
+                    onTimeSubmit={(inTime) => this.newNotifyTime(inTime)}
+                />
+                <RatingModal
+                    visible={this.state.displayRating}
+                    onRequestClose={() => this.closeModalRating()}
+                    ratingScore={ratingScore}
+                    onNewRating={(inRating) => this.newRating(inRating)}
+                />
+                <QRModal
+                    visible={this.state.displayQR}
+                    onRequestClose={() => this.closeModalQR()}
+                    qrData={{ receipt_code: receipt_code }}
+                />
                 <Header style={styles.headerText}
                     left="back"
-                    title={Config.i18n("offerDetailsHeader")}
+                    title={headerName}
+                    right={{
+                        icon: '\uf1e0',
+                        onPress: () => { Config.log(3, "OfferDetails: render: Header: right icon pressed."); },
+                    }}
                 />
-                <ScrollView
-                    contentContainerStyle={{ flexGrow: 1, width: fullWidth }}>
-                    {/* <View style={[Styles.common.mainBody, styles.mainBody]}> */}
-                    <View style={styles.itemTitleWrapper}>
-                        <Text style={styles.itemTitleText}>{this.product_name} ({this.unit})</Text>
-                        {/* <Text style={styles.itemTitleSubText}>({this.unit}) - {(this.product_type === "P" ? "portion" : "item")}</Text> */}
-                    </View>
-                    <View style={styles.itemImageWrapper}>
-                        <Image style={styles.itemImage}
-                            resizeMode='contain'
-                            // source={(this.image_path !== "") ? this.image_path : Config.images.noFoodPic} />
-                            source={(this.image_path !== "") ? { uri: Config.apiUrl + this.image_path } : Config.images.defaultFoodPic} />
-                    </View>
-                    <View style={styles.itemInfoWrapper}>
-                        <View style={styles.itemSectionWrapper}>
-                            <View style={styles.itemSectionTitleWrapper}>
-                                <Text style={styles.sectionTitleText}>Prices:</Text>
-                            </View>
-                            <View style={styles.itemSectionOneWide}>
-                                <View style={styles.itemPriceOriginalWrapper}>
-                                    <Text style={styles.itemsSmallText}>Orig: </Text>
-                                    <Text style={[styles.itemStandardText, styles.itemPriceOriginalStrike]}>{Config.currencySymbolPrefix}{this.original_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
-                                </View>
-                                <View style={styles.itemPriceDiscountWrapper}>
-                                    <Text style={styles.itemsSmallText}>Disc: </Text>
-                                    <Text style={styles.itemStandardText}>{this.discount}%</Text>
-                                </View>
-                            </View>
-                            <View style={[styles.itemSectionOneWide, styles.itemPriceRight]}>
-                                <Text style={styles.itemSaleText}>Sale!</Text>
-                                <Text style={styles.itemPriceSale}>{Config.currencySymbolPrefix}{this.sale_price.toLocaleString()}{Config.currencySymbolPostfix}</Text>
-                            </View>
-                        </View>
-                        <View style={styles.itemSectionWrapper}>
-                            <View style={styles.itemSectionTitleWrapper}>
-                                <Text style={styles.sectionTitleText}>Pickup:</Text>
-                            </View>
-                            <View style={styles.itemSectionTwoWide}>
-                                <Text style={styles.itemStandardText}>{this.offer_date}</Text>
-                                <Text style={styles.itemStandardText}>{this.pickup_start_time} - {this.pickup_end_time}</Text>
-                            </View>
-                        </View>
-                        {customer_section}
-                        {button_section}
-                    </View>
-                    {/* </View> */}
-                </ScrollView>
-                {loadingIcon}
-            </View>
+                {bodyView}
+            </View >
         );
     }
 }
 
 const styles = StyleSheet.create({
-    headerText: {},
-    mainBody: {},
-    itemTitleWrapper: {
-        width: '100%',
-        alignItems: 'center',
-        padding: 10,
-        // borderWidth: 1, borderColor: 'blue',
+    mainBody: {
+        paddingBottom: 0,
     },
-    itemTitleText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 24,
-        color: Styles.colors.textBlue,
-    },
-    itemTitleSubText: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 20,
-        color: Styles.colors.textBlue,
-    },
-    itemImageWrapper: {
-        width: '100%',
-        // marginVertical: 5,
-        // borderWidth: 1, borderColor: 'green',
-    },
-    itemImage: {
-        height: 150,
-        width: '100%',
-    },
-    itemInfoWrapper: {
-        width: '100%',
-        paddingHorizontal: 20,
-        paddingVertical: 10,
-    },
-    itemSectionWrapper: {
-        flexDirection: 'row',
+    upper: {
         justifyContent: 'center',
-        alignItems: 'flex-start',
-        marginVertical: 5,
-        // borderWidth: 1, borderColor: 'green',
+        alignItems: 'center',
+        width: '100%',
+        paddingTop: 20,
+        paddingBottom: 10,
+        paddingHorizontal: 30,
+        // backgroundColor: 'pink',
     },
-    itemSectionTitleWrapper: {
-        flex: 1,
+    favoritesWrapper: {
+        position: 'absolute',
+        top: 20,
+        right: 30,
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'green',
     },
-    sectionTitleText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+    tileFavoritesIcon: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 30,
+        color: Styles.colors.brightRed,
     },
-    itemSectionOneWide: {
-        flex: 1,
+    tileFavoritesIconFilled: {
+        fontFamily: Styles.fonts.awesomeSolid,
     },
-    itemSectionTwoWide: {
-        flex: 2,
-        alignItems: 'flex-end'
+    tileFavoritesText: {
+        color: Styles.colors.brightRed
     },
-    itemPriceOriginalWrapper: {
-        flexDirection: 'row',
+    picAndPriceWrapper: {
+        width: 225,
+        height: 165,
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        // backgroundColor: 'green',
     },
-    itemPriceOriginalStrike: {
-        textDecorationLine: 'line-through',
-        textDecorationStyle: 'solid',
-        textDecorationColor: 'red',
+    picWrapper: {
+        borderRadius: 10,
+        backgroundColor: Styles.colors.backgroundWhite,
     },
-    itemPriceDiscountWrapper: {
-        flexDirection: 'row',
-    },
-    itemPriceRight: {
-        backgroundColor: Styles.colors.brightRed,
-        alignItems: 'flex-end',
-        paddingHorizontal: 10,
-        paddingVertical: 5,
+    pic: {
+        height: 150,
+        width: 200,
         borderRadius: 10,
     },
-    itemsSmallText: {
-        fontFamily: Styles.fonts.mainFontRegular,
+    itemPricesWrapper: {
+        position: 'absolute',
+        bottom: 0,
+        right: 0,
+        zIndex: 100,
+        flexDirection: 'row',
+        // height: 50,
+        // width: 175,
+        padding: 10,
+        justifyContent: 'flex-end',
+        // borderWidth: 1, borderColor: 'red',
+        // backgroundColor: 'yellow',
+        backgroundColor: Styles.colors.whiteOverlay,
     },
-    itemStandardText: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 16,
-    },
-    itemBoldText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 16,
-    },
-    itemLinkText: {
-        color: Styles.colors.textBlue,
-    },
-    itemIconText: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 20,
-    },
-    itemSaleText: {
-        fontFamily: Styles.fonts.mainFontBoldItalic,
-        fontSize: 18,
-        color: Styles.colors.textWhite,
+    itemPriceLeftWrapper: {
+        // borderWidth: 1, borderColor: 'red',
+        // justifyContent: 'flex-end',
+        // alignItems: 'flex-end',
     },
     itemPriceSale: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 24,
-        color: Styles.colors.textWhite,
-    },
-    itemCustomerPhoneWrapper: {
-        flexDirection: 'row',
-    },
-    buttonWrapper: {
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginVertical: 10,
-    },
-    markPickedUpButton: {
-        marginTop: 10,
-        width: 250,
-        height: 40,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderRadius: 5,
-        backgroundColor: Styles.colors.buttonBackground,
-    },
-    markPickedUpText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
-        color: Styles.colors.buttonTextColor,
-    },
-    cancelSaleButton: {
-        marginTop: 25,
-        width: 200,
-        height: 40,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderRadius: 5,
-        backgroundColor: Styles.colors.backgroundWhite,
-        borderWidth: 1, borderColor: Styles.colors.backgroundBlue,
-    },
-    cancelSaleText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontFamily: Styles.fonts.mainFontBold,
+        marginRight: 5,
+        fontSize: 30,
+        // lineHeight: 30,
         color: Styles.colors.textBlue,
     },
+    itemPriceRightWrapper: {
+        // borderWidth: 1, borderColor: 'green',
+    },
+    itemPriceDiscount: {
+        textAlign: 'right',
+        paddingRight: 5,
+        fontSize: 15,
+    },
+    itemPriceOriginal: {
+        fontSize: 20,
+        lineHeight: 20,
+        textDecorationLine: 'line-through',
+        textDecorationStyle: 'solid',
+        // textDecorationColor: 'red',
+    },
+    timesWrapper: {
+        flexDirection: 'row',
+        marginTop: 10,
+        marginBottom: 5,
+        // backgroundColor: 'blue',
+    },
+    ratingWrapper: {
+        marginTop: 10,
+        width: 114,
+        // backgroundColor: 'green',
+    },
+    ratingStars: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        height: 20,
+        width: '100%',
+        color: Styles.colors.disabledGrey,
+        fontSize: 20,
+    },
+    filledStars: {
+        position: 'absolute',
+        top: 0,
+        color: Styles.colors.textBlue,
+        // backgroundColor: 'red',
+    },
+    distanceAndAddressWraper: {
+        alignItems: 'center',
+        marginTop: 10,
+    },
+    distanceWrapper: {
+        flexDirection: 'row',
+    },
+    distanceIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        marginRight: 5,
+    },
+    postalAddressText: {
+        color: Styles.colors.disabledGrey,
+    },
+    mid: {
+        flexDirection: 'row',
+        marginHorizontal: 10,
+        padding: 10,
+        borderRadius: 10,
+        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: 'blue',
+    },
+    midLeft: {
+        // flex: 1,
+        width: 100,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRightWidth: 0.5,
+        borderRightColor: Styles.colors.lightGrey,
+    },
+    inputPicker: {
+        width: 50,
+    },
+    midRight: {
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    pickupText: {
+        marginHorizontal: 10,
+        flex: 1,
+    },
+    pickupIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 20,
+        width: 40,
+        height: 40,
+        lineHeight: 40,
+        marginHorizontal: 10,
+        textAlign: 'center',
+        // backgroundColor: 'red',
+    },
+    lower: {
+        flex: 1,
+        marginTop: 10,
+        width: '100%',
+        paddingHorizontal: 5,
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        // backgroundColor: 'cyan',
+        // borderWidth: 1, borderColor: 'red',
+    },
+    productNameWrapper: {
+        marginTop: 15,
+    },
+    productName: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 18,
+    },
+    productBuyPriceWrapper: {
+        marginTop: 15,
+    },
+    productBuyPrice: {
+        // fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 40,
+        textAlign: 'center',
+    },
+    productBuyButton: {
+        height: 60,
+    },
+
+    lowerBodyWrapper: {
+        width: '100%',
+    },
+    lowerBodyBoughtWrapper: {
+        width: '100%',
+        flexDirection: 'row',
+        padding: 20,
+        alignItems: 'center',
+        // borderWidth: 1, borderColor: 'red',
+    },
+    lowerBodyBoughtTextWrapper: {
+        // borderWidth: 1, borderColor: 'blue',
+        flexShrink: 1,
+    },
+    lowerBodyBoughtTextTitle: {
+        color: Styles.colors.brightRed,
+        fontSize: 30,
+        textAlign: 'center',
+    },
+    lowerBodyBoughtText: {},
+    lowerBodyQRButton: {
+        width: 100,
+        height: 100,
+        margin: 10,
+    },
+    lowerBodyQRButtonText: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 80,
+    },
+
+    // lowerHeader: {
+    //     flexDirection: 'row',
+    //     justifyContent: 'center',
+    //     alignItems: 'center',
+    // },
+    // offerTotalNum: {
+    //     fontFamily: Styles.fonts.mainFontBold,
+    //     fontSize: 40,
+    //     marginRight: 10,
+    // },
+    // offerTotalText: {
+    //     fontSize: 20,
+    // },
+    // flatList: {
+    //     // marginTop: 10,
+    //     // paddingHorizontal: 5,
+    //     width: '100%',
+    //     // backgroundColor: 'yellow',
+    // },
+    // itemWrapper: {
+    //     flexDirection: 'row',
+    //     alignItems: 'flex-start',
+    //     // width: '100%',
+    //     // padding: 5,
+    //     margin: 5,
+    //     padding: 5,
+    //     backgroundColor: Styles.colors.backgroundWhite,
+    //     // backgroundColor: 'pink',
+    // },
+    // itemLeftWrapper: {},
+    // itemPic: {},
+    // itemRightWrapper: {
+    //     flex: 1,
+    //     marginLeft: 10,
+    //     // borderWidth: 1, borderColor: 'cyan',
+    // },
+    // itemRightUpperWrapper: {
+    //     justifyContent: 'flex-start',
+    //     alignItems: 'flex-start',
+    //     // borderWidth: 1, borderColor: 'blue',
+    // },
+    // itemNameText: {
+    //     fontFamily: Styles.fonts.mainFontBold,
+    //     fontSize: 20,
+    // },
+    // itemRightLowerWrapper: {
+    //     flexDirection: 'row',
+    //     justifyContent: 'space-between',
+    // },
+    // itemPickupText: {
+    //     fontSize: 12,
+    // },
+
+    // timesIcon: {
+    //     fontFamily: Styles.fonts.awesomeRegular,
+    //     fontSize: 14,
+    //     marginRight: 5,
+    // },
+    // timesText: {
+    //     fontSize: 14,
+    // },
 });

@@ -50,6 +50,11 @@ const colors = {
     carouselSlide2Background: "rgb(0, 147, 215)",
     carouselSlide3Background: "rgb(0, 147, 215)",
     // carouselSlide4Background: "rgb(0, 117, 191)",
+    headerBackground: "rgb(0, 147, 215)",
+    headerText: "rgb(250, 250, 250)",
+    footerBackground: "rgb(0, 147, 215)",
+    footerText: "rgb(250, 250, 250)",
+    footerTextAccent: "rgb(0, 117, 191)",
 }
 
 // Shared styles.

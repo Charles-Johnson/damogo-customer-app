@@ -11,7 +11,7 @@ import {
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
-// import LoadingPopup from './common/LoadingPopup';
+import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import FilterModal from './common/FilterModal';
@@ -25,7 +25,8 @@ export default class StoreOffers extends React.Component {
     }
 
     store_id = this.props.navigation.state.params.store_id;
-    store = {}
+    gotStoreDetails = false;
+    store = {};
     offers = [];
 
     componentDidMount() {
@@ -43,6 +44,8 @@ export default class StoreOffers extends React.Component {
         ApiConn.getStoreOffers(this.store_id)
             .then((results) => {
                 Config.log(5, "StoreOffers: refreshList: getStoreOffers: results:", results);
+
+                this.gotStoreDetails = true;
 
                 if (Config.exists('store', results)) {
                     this.store = results.store;
@@ -68,7 +71,7 @@ export default class StoreOffers extends React.Component {
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                onPress={() => { Config.log(5, "StoreOffers: renderListItem: item pressed."); }}
+                onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, })}
             >
                 <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
@@ -94,25 +97,89 @@ export default class StoreOffers extends React.Component {
         );
     }
 
-    render() {
-        Config.log(3, "StoreOffers: render.");
-
+    renderStoreDetails() {
+        // Store pic or default pic.        
         const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
 
+        // Favorites icon
         let favIconFilled = null;
         if (Config.exists("is_favorite", this.store) && this.store.is_favorite === 1) { favIconFilled = styles.tileFavoritesIconFilled; }
 
+        // Ratings
         let rating = this.store.rating;
-        if (!isNaN(rating)) { rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
+        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
 
+        // Stars. Convert number to nearest number of stars or half stars.
         const percentStars = ((Math.round((this.store.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
+        Config.log(5, "StoreOffers: renderStoreDetails: percentStars:", percentStars);
 
+        // Header for the list of offers.
         const flatListHeader = (
             <View style={styles.lowerHeader}>
                 <DGText style={styles.offerTotalNum}>{this.offers.length}</DGText>
                 <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
             </View>
         );
+
+        return (
+            <View style={[Styles.common.mainBody, styles.mainBody]}>
+                <View style={styles.upper}>
+                    <View style={styles.favoritesWrapper}>
+                        <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
+                        <DGText style={styles.tileFavoritesText}>{this.store.num_favorites}</DGText>
+                    </View>
+                    <View style={[styles.picWrapper, Styles.common.dropShadow]}>
+                        <Image style={styles.pic} source={storePic} />
+                    </View>
+                    <View style={styles.timesWrapper}>
+                        <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
+                        <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText>
+                    </View>
+                    <View style={styles.ratingWrapper}>
+                        <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                        <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                    </View>
+                </View>
+                <View style={[styles.mid, Styles.common.dropShadowShallow]}>
+                    <View style={styles.midLeft}>
+                        <View style={styles.distanceWrapper}>
+                            <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
+                            <DGText style={styles.distanceText}>{this.store.distance}{Config.i18n("storeDistance")}</DGText>
+                        </View>
+                        <DGText style={styles.postalAddressText}>{this.store.postal_address}</DGText>
+                    </View>
+                    <View style={styles.midRight}>
+                        <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText>
+                        <DGText style={styles.homepage}>{this.store.homepage}</DGText>
+                    </View>
+                </View>
+                <View style={styles.lower}>
+                    <FlatList
+                        style={styles.flatList}
+                        data={this.offers}
+                        renderItem={(item) => this.renderListItem(item)}
+                        keyExtractor={(item, index) => index.toString()}
+                        extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                        onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                        refreshing={this.state.refreshing}
+                        // numColumns={2}
+                        ListHeaderComponent={flatListHeader}
+                    />
+                </View>
+            </View>
+        );
+    }
+
+    render() {
+        Config.log(3, "StoreOffers: render.");
+
+        let bodyView = null;
+        if (this.gotStoreDetails) {
+            bodyView = this.renderStoreDetails();
+        }
+        else {
+            bodyView = (<LoadingPopup />);
+        }
 
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
@@ -124,51 +191,7 @@ export default class StoreOffers extends React.Component {
                         onPress: () => { Config.log(3, "StoreOffers: render: Header: right icon pressed."); },
                     }}
                 />
-                <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    <View style={styles.upper}>
-                        <View style={styles.favoritesWrapper}>
-                            <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
-                            <DGText style={styles.tileFavoritesText}>{this.store.num_favorites}</DGText>
-                        </View>
-                        <View style={[styles.picWrapper, Styles.common.dropShadow]}>
-                            <Image style={styles.pic} source={storePic} />
-                        </View>
-                        <View style={styles.timesWrapper}>
-                            <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
-                            <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText>
-                        </View>
-                        <View style={styles.ratingWrapper}>
-                            <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
-                            <DGText style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
-                        </View>
-                    </View>
-                    <View style={[styles.mid, Styles.common.dropShadowShallow]}>
-                        <View style={styles.midLeft}>
-                            <View style={styles.distanceWrapper}>
-                                <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                                <DGText style={styles.distanceText}>{this.store.distance}{Config.i18n("storeDistance")}</DGText>
-                            </View>
-                            <DGText style={styles.postalAddressText}>{this.store.postal_address}</DGText>
-                        </View>
-                        <View style={styles.midRight}>
-                            <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText>
-                            <DGText style={styles.homepage}>{this.store.homepage}</DGText>
-                        </View>
-                    </View>
-                    <View style={styles.lower}>
-                        <FlatList
-                            style={styles.flatList}
-                            data={this.offers}
-                            renderItem={(item) => this.renderListItem(item)}
-                            keyExtractor={(item, index) => index.toString()}
-                            extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                            onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                            refreshing={this.state.refreshing}
-                            // numColumns={2}
-                            ListHeaderComponent={flatListHeader}
-                        />
-                    </View>
-                </View>
+                {bodyView}
             </View >
         );
     }
@@ -208,6 +231,7 @@ const styles = StyleSheet.create({
     },
     picWrapper: {
         borderRadius: 10,
+        backgroundColor: Styles.colors.backgroundWhite,
     },
     pic: {
         height: 150,
@@ -243,6 +267,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 0,
         color: Styles.colors.textBlue,
+        // height: 30,
         // backgroundColor: 'red',
     },
     mid: {

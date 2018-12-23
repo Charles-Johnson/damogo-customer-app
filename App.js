@@ -69,7 +69,6 @@ const HomeStack = createStackNavigator(
         AllStoresList,
         // AllTemplates,
         // EditTemplate,
-        // ScanQR,
         StoreOffers,
         OfferDetail,
     }, {

@@ -2,6 +2,11 @@ class Lang {
     en = {
         // General
         alertCancel: "Cancel",
+        alertDiscard: "Discard",
+        alertSave: "SAVE",
+        alertSubmit: "SUBMIT",
+        alertDelete: "DELETE",
+        alertClose: "CLOSE",
         currencySymbolPrefix: "",
         currencySymbolPostfix: "₩",
         // Splash
@@ -48,10 +53,15 @@ class Lang {
         drawerGuestEmail: "Sign in or create account!",
         // Offer Details
         offerDetailsHeader: "Offer Details",
+        buttonBuy: "BUY",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "Phone",
         buttonSaveProfile: "SAVE PROFILE",
+        alertChangesMadeTitle: "Save changes?",
+        alertChangesMadeText: "Changes were made. Are you sure you want to go back?",
+        alertProfileSavedTitle: "Profile Saved",
+        alertProfileSavedText: "Your data has been successfully saved!",
         // DGUploadedImage
         popupTitleSelectImage: "Select Image",
         // Sign Out

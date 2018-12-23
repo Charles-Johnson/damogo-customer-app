@@ -10,6 +10,7 @@ import {
     TouchableOpacity,
     Dimensions,
     Alert,
+    BackHandler,
 } from 'react-native'
 
 import { NavigationActions } from 'react-navigation';
@@ -24,7 +25,7 @@ import DGUploadedImage from './common/DGUploadedImage';
 
 import ApiConn from './services/ApiConn';
 
-export default class ProfileSettings extends React.Component {
+export default class Profile extends React.Component {
     static navigationOptions = { header: null, }
 
     constructor(props) {
@@ -38,10 +39,53 @@ export default class ProfileSettings extends React.Component {
 
             refreshing: false,  // For spinner while saving template.
         }
+
+        this.changesMade = false;
+    }
+
+    componentDidMount() {
+        BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+    }
+
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', this.handleBackPress);
+    }
+
+    handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
+        Config.log(3, "Profile: backPressed.");
+
+        Config.log(5, "Profile: backPressed: this.changesMade:", this.changesMade);
+        if (this.changesMade) {
+            Alert.alert(
+                Config.i18n("alertChangesMadeTitle"),
+                Config.i18n("alertChangesMadeText"),
+                [
+                    {
+                        text: Config.i18n("alertDiscard"), onPress: () => {
+                            Config.log(5, "Profile: handleBackPress: Cancelled.");
+                            this.props.navigation.goBack();
+                        }
+                        , style: 'cancel'
+                    },
+                    {
+                        text: Config.i18n("alertSave"), onPress: async () => {
+                            Config.log(5, "Profile: handleBackPress: Saving!");
+                            this.saveProfilePressed();
+                        }
+                    },
+                ]);
+        }
+        else {
+            this.props.navigation.goBack();
+        }
+
+        return true;  // Need this for the BackHandler to not propagate.
     }
 
     handleNewPic(inPic) {
-        Config.log(5, "ProfileSettings: handleNewPic: inPic:", inPic);
+        Config.log(5, "Profile: handleNewPic: inPic:", inPic);
+
+        this.changesMade = true;
 
         ApiConn.sendPic(inPic)
             .then((results) => {
@@ -62,7 +106,7 @@ export default class ProfileSettings extends React.Component {
     }
 
     saveProfilePressed = () => {
-        Config.log(5, "ProfileSettings: saveProfilePressed: this.state:", this.state);
+        Config.log(5, "Profile: saveProfilePressed: this.state:", this.state);
 
         this.setState({ refreshing: true, });  // Start the spinner!
 
@@ -75,12 +119,12 @@ export default class ProfileSettings extends React.Component {
                 Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
             })
             .catch((error) => {
-                Config.log(5, "ProfileSettings: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
+                Config.log(5, "Profile: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
             });
     }
 
     render() {
-        Config.log(5, "ProfileSettings: render: Config:", Config, "this.state:", this.state);
+        Config.log(5, "Profile: render: Config:", Config, "this.state:", this.state);
 
         let loadingIcon = null;
         if (this.state.refreshing) {
@@ -88,12 +132,12 @@ export default class ProfileSettings extends React.Component {
         }
 
         const thisName = this.props.navigation.state.params.name;
-        Config.log(5, "ProfileSettings: render: thisName:", thisName);
+        Config.log(5, "Profile: render: thisName:", thisName);
 
         let thisPic = Config.images.noFoodPic;
         if (this.state.image_path !== "") thisPic = { uri: Config.apiUrl + this.state.image_path, };
         else if (Config.image_path !== null && Config.image_path !== "") thisPic = { uri: Config.apiUrl + Config.image_path };
-        Config.log(5, "ProfileSettings: render: thisPic:", thisPic);
+        Config.log(5, "Profile: render: thisPic:", thisPic);
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
@@ -101,7 +145,11 @@ export default class ProfileSettings extends React.Component {
         return (
             // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header style={styles.headerText} title={thisName} left="back" />
+                <Header
+                    style={styles.headerText}
+                    title={thisName}
+                    left={{ icon: '\uf053', onPress: () => this.handleBackPress(), }}
+                />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>
                         <DGUploadedImage
@@ -112,13 +160,13 @@ export default class ProfileSettings extends React.Component {
                             <DGTextInput
                                 style={styles.inputText}
                                 placeholder={Config.i18n("placeholderName")}
-                                onChangeText={(inStr) => { this.setState({ name: inStr }); }}
+                                onChangeText={(inStr) => { this.changesMade = true; this.setState({ name: inStr }); }}
                                 value={this.state.name}
                                 icon={'\uf2bb'} />
                             <DGTextInput
                                 style={styles.inputText}
                                 placeholder={Config.i18n("placeholderPhone")}
-                                onChangeText={(inStr) => { this.setState({ phone: inStr }); }}
+                                onChangeText={(inStr) => { this.changesMade = true; this.setState({ phone: inStr }); }}
                                 value={this.state.phone}
                                 icon={'\uf095'} />
                             {/* {this.renderStandardInput("Store", "user_name", false)}

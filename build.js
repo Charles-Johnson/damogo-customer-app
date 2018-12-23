@@ -1,0 +1,50 @@
+var fs = require('fs');
+
+console.log("Starting build process.")
+
+fs.readFile('build.json', function (err, content) {
+    if (err) throw err;
+
+    var jsonObj = JSON.parse(content);
+
+    if (process.argv.length > 2 && process.argv[2].toLowerCase() === "release") {
+        console.log("Building RELEASE version.");
+
+        console.log("Incrementing build number...");
+        jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
+
+        console.log("Setting LOG_LEVEL to 0...");
+        jsonObj.debug = 0;
+
+        console.log("API URL set to release endpoint...");
+        jsonObj.apiUrl = "https://damogoapi.wcoding.com:8844/";
+
+        console.log("Turning off STUBs...");
+        jsonObj.stub = false;
+
+        console.log("Turning off ERROR_ALERTs...");
+        jsonObj.errorAlerts = false;
+    }
+    else {
+        // console.log("Incrementing build number...");
+        // jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
+
+        console.log("Setting LOG_LEVEL to 5...");
+        jsonObj.debug = 5;
+
+        console.log("API URL set to debug endpoint...");
+        jsonObj.apiUrl = "http://192.168.1.101/";
+
+        console.log("Turning off STUBs...");
+        jsonObj.stub = false;
+
+        console.log("Turning on ERROR_ALERTs...");
+        jsonObj.errorAlerts = true;
+    }
+
+    fs.writeFile('build.json', JSON.stringify(jsonObj), function (err) {
+        if (err) throw err;
+
+        console.log(`Current build number: ${jsonObj.version.status}.${jsonObj.version.major}.${jsonObj.version.minor}.${jsonObj.version.maintenance}`);
+    });
+});

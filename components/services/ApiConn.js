@@ -9,7 +9,7 @@ class ApiConn {
     // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
     // Returns a Promise from the JS fetch.
     fetchJson = function (address, type, bodyObj) {
-        Config.log(3, "ApiConn: fetchJson: address:", address, "bodyObj:", bodyObj);
+        Config.log(3, "ApiConn: fetchJson: address:", Config.apiUrl + address, "bodyObj:", bodyObj);
 
         return new Promise((resolve, reject) => {
             fetch(
@@ -332,30 +332,31 @@ class ApiConn {
     //     });
     // }
 
-    // soldOffer = function (inOfferId) {
-    //     Config.log(3, "ApiConn: soldOffer: inOfferId:", inOfferId);
+    getOfferDetails = function (inOfferId, inProductId) {
+        Config.log(3, "ApiConn: getOfferDetails: inOfferId:", inOfferId);
 
-    //     const jsonObj = {
-    //         route: 'sold_one_offer',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             offer_id: inOfferId,
-    //         }
-    //     }
+        const jsonObj = {
+            route: 'get_store_offer_by_id',
+            session_id: Config.sessionToken,
+            params: {
+                store_id: inOfferId,
+                product_id: inProductId,
+            }
+        }
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: soldOffer: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getOfferDetails: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
 
     getStoreOffers = function (inStoreId) {
         Config.log(3, "ApiConn: getStoreoffers.");
