@@ -44,7 +44,7 @@ export default class FilterModal extends React.Component {
         // Fill the neighborhood picker, while the modal is loading/loaded.
         ApiConn.getNeighborhoods()  // Get list from API.
             .then((unitOptions) => {
-                if (unitOptions !== null && Array.isArray(unitOptions)) {
+                if (unitOptions !== null && Array.isArray(unitOptions) && unitOptions.length > 0) {
                     Config.log(5, "FilterModal: componentDidMount: getNeighborhoods: SUCCESS: unitOptions:", unitOptions);
 
                     this.allUnits = [];  // Empty out the current contents (eg. default values)
@@ -150,11 +150,11 @@ export default class FilterModal extends React.Component {
                             {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                         </TouchableOpacity>
                         <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText>
-                        <DGText style={styles.modalHeaderText}>FILTERS</DGText>
+                        <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
                     </View>
                     <View style={styles.modalBody}>
                         <View style={styles.modalSectionWrapper}>
-                            <DGText style={styles.modalText}>Pick up time</DGText>
+                            <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
                             <View style={styles.modalPickupHoursWrapper}>
                                 <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
                                     <DGText style={[styles.modalText, styles.modalPickupText]}>{this.state.pickup_start_time}</DGText>
@@ -166,7 +166,7 @@ export default class FilterModal extends React.Component {
                             </View>
                         </View>
                         <View style={styles.modalSectionWrapper}>
-                            <DGText style={styles.modalText}>Show only</DGText>
+                            <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
                             <View style={styles.modalSelectWrapper}>
                                 {allStores}
                             </View>
@@ -179,7 +179,7 @@ export default class FilterModal extends React.Component {
                                     style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                     value={this.state.showFavoritesOnly}
                                 />
-                                <DGText style={[styles.modalText, styles.modalToggleText]}>Show favorites only</DGText>
+                                <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowFavoritesOnly")}</DGText>
                             </View>
                             <View style={styles.modalToggleRow}>
                                 <Switch
@@ -188,7 +188,7 @@ export default class FilterModal extends React.Component {
                                     style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                     value={this.state.showAvailableOnly}
                                 />
-                                <DGText style={[styles.modalText, styles.modalToggleText]}>Only show stores with available items</DGText>
+                                <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowOnlyAvailable")}</DGText>
                             </View>
                         </View>
                         <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>

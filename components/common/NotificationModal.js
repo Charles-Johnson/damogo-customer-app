@@ -56,10 +56,10 @@ export default class NotificationModal extends React.Component {
                         </TouchableOpacity>
                         <View style={styles.titleWrapper}>
                             {/* <DGText style={styles.titleIcon}>{'\uf0f3'}</DGText> */}
-                            <DGText style={styles.titleText}>Pick up notification</DGText>
+                            <DGText style={styles.titleText}>{Config.i18n("notificationModalTitle")}</DGText>
                         </View>
                         <View style={styles.descWrapper}>
-                            <DGText style={styles.descText}>Select a time to receive a notification before the pick up time.</DGText>
+                            <DGText style={styles.descText}>{Config.i18n("notificationModalText")}</DGText>
                         </View>
                         <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed()}>
                             <DGText style={[styles.modalText, styles.modalPickupText]}>{this.state.notifyTime}</DGText>

@@ -17,23 +17,41 @@ import DGTextInput from './common/DGTextInput';
 import FilterModal from './common/FilterModal';
 
 import ApiConn from './services/ApiConn';
+import DGFavorites from './common/DGFavorites';
 
 export default class StoreOffers extends React.Component {
     state = {
         refreshing: false,
         refreshToggle: false,
+        refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
     }
 
     store_id = this.props.navigation.state.params.store_id;
-    gotStoreDetails = false;
+    gotStoreDetails = false;  // This is to only show the loading screen once at the beginning. The Flatlist has its own spinner.
     store = {};
     offers = [];
+    total_offers = 0;
 
     componentDidMount() {
         Config.log(3, "StoreOffers: componentDidMount. this.store_id:", this.store_id);
 
+        Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
+
         // Get templates from API server from beginning.
         this.refreshList();
+    }
+
+    componentWillUnmount() {
+        Config.log(3, "StoreOffers: componentWillUnmount.");
+
+        Config.removeFavoritesListener(this.favoritesUpdatedHandler);
+    }
+
+    favoritesUpdatedHandler = () => {
+        Config.log(3, "StoreOffers: favoritesUpdatedHandler: handler: List updated.");
+
+        this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
+        // this.refreshList();  // So that the numbers update, as well.
     }
 
     refreshList() {
@@ -53,6 +71,11 @@ export default class StoreOffers extends React.Component {
 
                 if (Config.exists('offers', results) && Array.isArray(results.offers) && results.offers.length > 0) {
                     this.offers = results.offers;
+
+                    this.total_offers = 0;
+                    for (let i = 0; i < this.offers.length; i++) {
+                        this.total_offers += this.offers[i].num_offers;
+                    }
                 }
 
                 this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
@@ -71,7 +94,7 @@ export default class StoreOffers extends React.Component {
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, })}
+                onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refresh: () => this.refreshList(), })}
             >
                 <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
@@ -81,7 +104,10 @@ export default class StoreOffers extends React.Component {
                         <DGText style={styles.itemNameText}>{thisItem.product_name}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
-                        <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText>
+                        <View>
+                            <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText>
+                            <DGText style={styles.numOffersText}>{thisItem.num_offers} {Config.i18n("itemsAvailable")}</DGText>
+                        </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
                                 <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{thisItem.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText>
@@ -101,10 +127,6 @@ export default class StoreOffers extends React.Component {
         // Store pic or default pic.        
         const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
 
-        // Favorites icon
-        let favIconFilled = null;
-        if (Config.exists("is_favorite", this.store) && this.store.is_favorite === 1) { favIconFilled = styles.tileFavoritesIconFilled; }
-
         // Ratings
         let rating = this.store.rating;
         if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
@@ -114,22 +136,29 @@ export default class StoreOffers extends React.Component {
         Config.log(5, "StoreOffers: renderStoreDetails: percentStars:", percentStars);
 
         // Header for the list of offers.
-        const flatListHeader = (
-            <View style={styles.lowerHeader}>
-                <DGText style={styles.offerTotalNum}>{this.offers.length}</DGText>
-                <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
-            </View>
-        );
+        // const flatListHeader = (
+        //     <View style={styles.lowerHeader}>
+        //         <DGText style={styles.offerTotalNum}>{this.total_offers}</DGText>
+        //         <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
+        //     </View>
+        // );
 
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
                 <View style={styles.upper}>
                     <View style={styles.favoritesWrapper}>
-                        <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
-                        <DGText style={styles.tileFavoritesText}>{this.store.num_favorites}</DGText>
+                        <DGFavorites
+                            iconStyle={styles.favoritesIcon}
+                            store={this.store}
+                        // onPress={(newNum) => { this.store.num_favorites = newNum; }}
+                        />
                     </View>
                     <View style={[styles.picWrapper, Styles.common.dropShadow]}>
                         <Image style={styles.pic} source={storePic} />
+                        <View style={styles.picOverlay}>
+                            <DGText style={styles.offerTotalNum}>{this.total_offers}</DGText>
+                            <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
+                        </View>
                     </View>
                     <View style={styles.timesWrapper}>
                         <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
@@ -162,8 +191,8 @@ export default class StoreOffers extends React.Component {
                         extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                         onRefresh={() => this.refreshList()}  // For pull-down refreshing.
                         refreshing={this.state.refreshing}
-                        // numColumns={2}
-                        ListHeaderComponent={flatListHeader}
+                    // numColumns={2}
+                    // ListHeaderComponent={flatListHeader}
                     />
                 </View>
             </View>
@@ -218,16 +247,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         // backgroundColor: 'green',
     },
-    tileFavoritesIcon: {
-        fontFamily: Styles.fonts.awesomeRegular,
+    favoritesIcon: {
         fontSize: 30,
-        color: Styles.colors.brightRed,
-    },
-    tileFavoritesIconFilled: {
-        fontFamily: Styles.fonts.awesomeSolid,
-    },
-    tileFavoritesText: {
-        color: Styles.colors.brightRed
     },
     picWrapper: {
         borderRadius: 10,
@@ -311,6 +332,17 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    picOverlay: {
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        backgroundColor: Styles.colors.whiteOverlay,
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        // borderWidth: 1, borderColor: 'red',
     },
     offerTotalNum: {
         fontFamily: Styles.fonts.mainFontBold,

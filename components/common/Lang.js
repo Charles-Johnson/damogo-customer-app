@@ -7,8 +7,11 @@ class Lang {
         alertSubmit: "SUBMIT",
         alertDelete: "DELETE",
         alertClose: "CLOSE",
+        alertLogin: "LOGIN",
         currencySymbolPrefix: "",
         currencySymbolPostfix: "₩",
+        alertLoginToContinueTitle: "Login to Continue",
+        alertLoginToContinueText: "You'll have to login to use this function.",
         // Splash
         logoTagLine: "Save on food. Stop waste.",
         // Login
@@ -53,7 +56,14 @@ class Lang {
         drawerGuestEmail: "Sign in or create account!",
         // Offer Details
         offerDetailsHeader: "Offer Details",
+        offerQty: "Qty:",
+        alertOrderErrorTitle: "Sorry",
+        alertInsufficientItemsText: "There are not enuogh items to fulfill your order. Please check your quantity and try again.",
         buttonBuy: "BUY",
+        offerBoughtTitle: "BOUGHT!",
+        offerBoughtText: "Click on the blue button at right to show the QR code to the store.",
+        offerSoldOutTitle: "SOLD OUT!",
+        offerPickupPrefix: "Pick up",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "Phone",
@@ -74,6 +84,27 @@ class Lang {
         storeOffers: "Offers",
         storeDistance: "km",
         storePickupUntil: "Pick up until",
+        itemsAvailable: "available",
+        neighborhoodPickerPlaceholder: "Getting neighborhoods...",
+        // AllReceipts
+        allReceiptsHeader: "All Receipts",
+        // QRModal
+        qrModalTitle: "Scan QR Code",
+        qrModalText: "Show the QR code below to a store employee to redeem your item.",
+        // RatingModal
+        ratingModalTitle: "Rating",
+        ratingModalText: "How would you rate your experience with this store?",
+        // Filter Modal
+        filterModalTitle: "FILTERS",
+        fliterModalPickupTimes: "Pick up time",
+        filterModalShowOnly: "Show only",
+        filterModalShowFavoritesOnly: "Show favorites only",
+        filterModalShowOnlyAvailable: "Only show stores with available items",
+        // Notification Modal
+        notificationModalTitle: "Pick up notification",
+        notificationModalText: "Select a time to receive a notification before the pick up time.",
+        // All Favorites
+        allFavoritesHeader: "Favorites",
     }
 
     ko = {

@@ -169,171 +169,179 @@ class ApiConn {
     //     Config.notifyTemplatesUpdatedListeners();  // Let everyone know there's new data!
     // }
 
+    getAllFavorites = function () {
+        Config.log(3, "ApiConn: getAllFavorites.");
 
-    // saveTemplate = function (inObj) {
-    //     Config.log(3, "ApiConn: saveTemplate: inObj:", inObj);
+        const jsonObj = {
+            route: 'get_favorites',
+            session_id: Config.sessionToken,
+            params: {}
+        }
 
-    //     const jsonObj = {
-    //         route: 'save_template',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             product_id: Config.exists('product_id', inObj) ? inObj.product_id : '',
-    //             product_name: Config.exists('product_name', inObj) ? inObj.product_name : '',
-    //             product_type: Config.exists('product_type', inObj) ? inObj.product_type : '',
-    //             product_unit: Config.exists('product_unit', inObj) ? inObj.product_unit : '',
-    //             original_price: Config.exists('original_price', inObj) ? inObj.original_price : '',
-    //             sale_price: Config.exists('sale_price', inObj) ? inObj.sale_price : '',
-    //             discount: Config.exists('discount', inObj) ? inObj.discount : '',
-    //             pickup_start_time: Config.exists('pickup_start_time', inObj) ? inObj.pickup_start_time : '',
-    //             pickup_end_time: Config.exists('pickup_end_time', inObj) ? inObj.pickup_end_time : '',
-    //             image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
-    //         }
-    //     }
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getAllFavorites: result:", result);
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/template', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: saveTemplate: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
 
-    // deleteTemplate = function (inTemplateId) {
-    //     Config.log(3, "ApiConn: deleteTemplate: inObj:", inTemplateId);
+    loadFavorites = function () {
+        Config.log(3, "ApiConn: loadFavorites.");
 
-    //     const jsonObj = {
-    //         route: 'delete_template',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             product_id: inTemplateId,
-    //         }
-    //     }
+        const jsonObj = {
+            route: 'get_favorites_ids',
+            session_id: Config.sessionToken,
+            params: {}
+        }
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/template', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: deleteTemplate: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: loadFavorites: result:", result);
 
-    // getOfferByReceipt = function (inReceipt) {
-    //     Config.log(3, "ApiConn: getOfferByReceipt: inReceipt:", inReceipt);
+                    let newFaves = [];
+                    for (let i = 0; i < result.length; i++) {
+                        newFaves.push(result[i]['store_id']);
+                    }
+                    Config.allFavorites = newFaves;
 
-    //     const jsonObj = {
-    //         route: 'get_offer_by_receipt',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             receipt_code: inReceipt,
-    //         }
-    //     }
+                    Config.notifyFavoritesListeners();
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: getOfferByReceipt: result:", result);
-    //                 resolve(result);
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
 
-    // addOffers = function (inProductId, inQty) {
-    //     Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty);
+    removeFavorite = function (inStoreId) {
+        Config.log(3, "ApiConn: removeFavorite: inStoreId:", inStoreId);
 
-    //     const jsonObj = {
-    //         route: 'add_offers',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             product_id: inProductId,
-    //             offer_qty: inQty,
-    //         }
-    //     }
+        // For sake of responsiveness, we going to update the UI before updating the API.
+        const favPos = Config.allFavorites.indexOf(inStoreId);
+        Config.allFavorites.splice(favPos, 1);
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: addOffers: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+        Config.notifyFavoritesListeners();  // Let everyone know of the update.
 
-    // editOfferNum = function (inProductId, inQty, inDate) {
-    //     Config.log(3, "ApiConn: addOffers: inProductId:", inProductId, "inQty", inQty, "inDate", inDate);
+        const jsonObj = {
+            route: 'remove_favorite',
+            session_id: Config.sessionToken,
+            params: {
+                store_id: inStoreId,
+            }
+        }
 
-    //     const jsonObj = {
-    //         route: 'change_offer_qty',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             product_id: inProductId,
-    //             offer_qty: inQty,
-    //             offer_date: inDate
-    //         }
-    //     }
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: removeFavorite: result:", result);
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: addOffers: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
 
-    // cancelOffer = function (inOfferId) {
-    //     Config.log(3, "ApiConn: cancelOffer: inOfferId:", inOfferId);
+    addFavorite = function (inStoreId) {
+        Config.log(3, "ApiConn: addFavorite: inStoreId:", inStoreId);
 
-    //     const jsonObj = {
-    //         route: 'cancel_one_offer',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             offer_id: inOfferId,
-    //         }
-    //     }
+        // For sake of responsiveness, we going to update the UI before updating the API.
+        Config.allFavorites.push(inStoreId);  // Add the favorite into Config.allFavorites
 
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: cancelOffer: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
-    //                 reject(error);
-    //             });
-    //     });
-    // }
+        Config.notifyFavoritesListeners();  // Let everyone know of the update.
 
-    getOfferDetails = function (inOfferId, inProductId) {
-        Config.log(3, "ApiConn: getOfferDetails: inOfferId:", inOfferId);
+        const jsonObj = {
+            route: 'add_favorite',
+            session_id: Config.sessionToken,
+            params: {
+                store_id: inStoreId,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: addFavorite: result:", result);
+
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    getAllReceipts = function () {
+        Config.log(3, "ApiConn: getAllReceipts.");
+
+        const jsonObj = {
+            route: 'get_all_orders',
+            session_id: Config.sessionToken,
+            params: {}
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getAllReceipts: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    createOrder = function (inStoreId, inProductId, inQty) {
+        Config.log(3, "ApiConn: buyOffers: inProductId:", inProductId, "inQty:", inQty);
+
+        const jsonObj = {
+            route: 'create_order',
+            session_id: Config.sessionToken,
+            params: {
+                store_id: inStoreId,
+                product_id: inProductId,
+                num_offers: inQty,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: buyOffers: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    // Let the caller figure out the errors on this one. There are a couple cases where it will not succeed, but
+                    // it should not be an outright error. For example, if the user tried to buy more than was available.
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    // else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    reject(error);
+                });
+        });
+    }
+
+    getOfferDetails = function (inOfferId, inProductId, inOrderId) {
+        Config.log(3, "ApiConn: getOfferDetails: inOfferId:", inOfferId, "inProductId", inProductId, "inOrderId", inOrderId);
 
         const jsonObj = {
             route: 'get_store_offer_by_id',
@@ -341,6 +349,7 @@ class ApiConn {
             params: {
                 store_id: inOfferId,
                 product_id: inProductId,
+                order_id: inOrderId,
             }
         }
 
@@ -477,21 +486,6 @@ class ApiConn {
             });
         }
     };
-
-    // getOrderHistory = function (order_date) {
-    //     const jsonObj = {
-    //         route: 'get_supply_list',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             order_date
-    //         }
-    //     }
-
-    //     if (Config.STUB_DATA)
-    //         return new Promise((resolve, reject) => { resolve(Config.testData.getOrderHistory); });
-    //     else
-    //         return this.fetchJson('damogo_cust/supply', 'POST', jsonObj);
-    // };
 
     // Use to do the login. Only requires an id_token.
     loginRequest = function (id_token, device_id) {

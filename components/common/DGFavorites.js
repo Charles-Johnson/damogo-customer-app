@@ -1,0 +1,82 @@
+import React from 'react';
+import {
+    TouchableOpacity,
+    StyleSheet,
+} from 'react-native';
+
+// import Config from './Config';
+import Styles from './Styles';
+import Config from './Config';
+import DGText from './DGText';
+
+import ApiConn from '../services/ApiConn';
+
+export default class DGFavorites extends React.Component {
+    onFavoritesPress() {
+        Config.log(3, "DGFavorites: onFavoritesPress.");
+
+        if (this.isFavorite()) {
+
+            this.props.store.num_favorites -= 1;  // Decrement the number under the heart.
+
+            ApiConn.removeFavorite(this.props.store.store_id)
+                .then((result) => {
+                    Config.log(5, "DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.");
+                })
+                .catch((error) => {
+                    Config.log(1, "DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:", error);
+                });
+        }
+        else if (Config.exists('store', this.props)) {
+
+            this.props.store.num_favorites += 1;  // Increment the number under the heart.
+
+            ApiConn.addFavorite(this.props.store.store_id)
+                .then((result) => {
+                    Config.log(5, "DGFavorites: onFavoritesPress: addFavorite: SUCCESS.");
+                })
+                .catch((error) => {
+                    Config.log(1, "DGFavorites: onFavoritesPress: addFavorite: CATCH: error:", error);
+                });
+        }
+
+        if (Config.exists('onPress', this.props)) this.props.onPress();
+    }
+
+    isFavorite() {
+        if (Config.exists('store', this.props) && Config.allFavorites.indexOf(this.props.store.store_id) !== -1) return true;
+        else return false;
+    }
+
+    render() {
+        return (
+            <TouchableOpacity
+                {...this.props}
+                style={[styles.wrapper, this.props.style]}
+                onPress={() => this.onFavoritesPress()}
+            >
+                <DGText style={[styles.icon, (this.isFavorite() ? styles.iconFilled : null), this.props.iconStyle]}>{'\uf004'}</DGText>
+                <DGText style={[styles.text, this.props.textStyle]}>{this.props.store.num_favorites}</DGText>
+            </TouchableOpacity >
+        );
+    }
+}
+
+const styles = StyleSheet.create({
+    wrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    icon: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 22,
+        color: Styles.colors.brightRed,
+    },
+    iconFilled: {
+        fontFamily: Styles.fonts.awesomeSolid,
+    },
+    text: {
+        color: Styles.colors.brightRed,
+        fontSize: 12,
+    },
+});

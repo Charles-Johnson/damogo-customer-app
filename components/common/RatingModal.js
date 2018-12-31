@@ -40,10 +40,10 @@ export default class RatingModal extends React.Component {
                         </TouchableOpacity>
                         <View style={styles.titleWrapper}>
                             {/* <DGText style={styles.titleIcon}>{'\uf0f3'}</DGText> */}
-                            <DGText style={styles.titleText}>Rating</DGText>
+                            <DGText style={styles.titleText}>{Config.i18n("ratingModalTitle")}</DGText>
                         </View>
                         <View style={styles.descWrapper}>
-                            <DGText style={styles.descText}>How would you rate your experience with this store?</DGText>
+                            <DGText style={styles.descText}>{Config.i18n("ratingModalText")}</DGText>
                         </View>
                         <View style={styles.rowOfStars}>
                             <TouchableWithoutFeedback style={styles.modalPickupTextWrapper} onPress={() => this.starPressed(1)}>

@@ -14,6 +14,7 @@ import Header from './common/Header';
 // import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
+import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
 
 import ApiConn from './services/ApiConn';
@@ -22,6 +23,7 @@ export default class AllStoresList extends React.Component {
     state = {
         refreshing: false,
         refreshToggle: false,
+        refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
         searchStr: "",
         filterVisible: false,
     }
@@ -34,19 +36,31 @@ export default class AllStoresList extends React.Component {
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
+        Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
+
         // Get templates from API server from beginning.
         this.refreshList();
     }
 
     componentWillUnmount() {
         Config.log(3, "AllStoresList: componentWillUnmount.");
+
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
+
+        Config.removeFavoritesListener(this.favoritesUpdatedHandler);
     }
 
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
+    }
+
+    favoritesUpdatedHandler = () => {
+        Config.log(3, "AllStoresList: favoritesUpdatedHandler: handler: List updated.");
+
+        this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
+        // this.refreshList();  // Update the list so that the numbers update, as well.
     }
 
     refreshList() {
@@ -58,7 +72,7 @@ export default class AllStoresList extends React.Component {
     }
 
 
-    allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
+    allUnits = [(<Picker.Item label={Config.i18n("neighborhoodPickerPlaceholder")} value={0} key={0} />)];  // For the neighborhood picker.
 
     filterPressed() {
         Config.log(3, "AllStoresList: filterPressed.");
@@ -95,12 +109,9 @@ export default class AllStoresList extends React.Component {
 
         let tilePic = Config.exists('image_path', thisItem) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
-        let favIconFilled = null;
-        if (Config.exists('is_favorite', thisItem) && thisItem.is_favorite === 1) { favIconFilled = styles.tileFavoritesIconFilled; }
-
         let rating = thisItem.rating;
         if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        Config.log(5, "AllStoresList: renderListItem: rating:", rating);
+        // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
         return (
             <TouchableOpacity
@@ -111,8 +122,10 @@ export default class AllStoresList extends React.Component {
                     <View style={styles.tileUpper}>
                         <Image style={styles.tilePic} source={tilePic} />
                         <View style={styles.tileFavoritesWrapper}>
-                            <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
-                            <DGText style={styles.tileFavoritesText}>{thisItem.num_favorites}</DGText>
+                            <DGFavorites
+                                store={thisItem}
+                            // onPress={(newNum) => { thisItem.num_favorites = newNum; }}
+                            />
                         </View>
                         <View style={styles.tilePicOverlay}>
                             <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText>
@@ -150,6 +163,8 @@ export default class AllStoresList extends React.Component {
     }
 
     render() {
+        Config.log(5, "AllStoresList: render,");
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
@@ -226,19 +241,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 10,
         left: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    tileFavoritesIcon: {
-        fontFamily: Styles.fonts.awesomeRegular,
-        fontSize: 22,
-        color: Styles.colors.brightRed,
-    },
-    tileFavoritesIconFilled: {
-        fontFamily: Styles.fonts.awesomeSolid,
-    },
-    tileFavoritesText: {
-        color: Styles.colors.brightRed
     },
     tilePicOverlay: {
         position: 'absolute',

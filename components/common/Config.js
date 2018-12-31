@@ -48,6 +48,7 @@ class Config {
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     allAsyncKeys = [
         "sessionToken",
+        "user_id",
         "email",
         "lang",
     ];
@@ -84,9 +85,9 @@ class Config {
 
             if (this.exists("apiUrl", BuildVersion)) { this.apiUrl = BuildVersion.apiUrl; }
 
-            if (this.exists("stub", BuildVersion)) { this.STUB_DATA = (BuildVersion.stub === "true"); }
+            if (this.exists("stub", BuildVersion)) { this.STUB_DATA = BuildVersion.stub; }
 
-            if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = (BuildVersion.errorAlerts === "true"); }
+            if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts; }
         }
 
         return new Promise(async (resolve, reject) => {
@@ -129,7 +130,7 @@ class Config {
     userDataMatchesAppConfig(inData) {
         this.log(3, "Config: userDataMatchesAppConfig.");
 
-        this.log(5, "Config: userDataMatchesAppConfig: inData.email:", inData.email, "Config.email", this.email);
+        this.log(5, "Config: userDataMatchesAppConfig: inData.email:", inData.email, "Config.email:", this.email);
         if (inData.email === this.email) return true;
         else return false;
     }
@@ -138,11 +139,13 @@ class Config {
         this.log(3, "Config: setAppData.");
 
         try {
+            if (!this.exists('user_id', inData)) throw { message: "user_id does not exist in the inData", }
             if (!this.exists('email', inData)) throw { message: "email does not exist in the inData", }
             if (!this.exists('lang', inData)) inData.lang = "";
 
-            await this.setToStorage('email', inData.email);
-            await this.setToStorage('lang', inData.lang);
+            await this.setToStorage(['user_id', 'email', 'lang'], [inData.user_id, inData.email, inData.lang]);
+            // await this.setToStorage('email', inData.email);
+            // await this.setToStorage('lang', inData.lang);
 
             this.setNonAsyncKeys(inData);  // Set the user data into Config.
 
@@ -152,6 +155,29 @@ class Config {
             this.log(1, "Config: setAppData: inData:", inData, " error:", error);
             return false;
         }
+    }
+
+    promptForLogin() {
+        this.log(3, "Config: promptForLogin.");
+
+        Alert.alert(
+            this.i18n("alertLoginToContinueTitle"),
+            this.i18n("alertLoginToContinueText"),
+            [
+                {
+                    text: this.i18n("alertCancel"),
+                    onPress: () => { this.log(5, "Config: promptForLogin: Cancelled."); },
+                    style: 'cancel',
+                },
+                {
+                    text: this.i18n("alertLogin"), onPress: () => {
+                        this.log(5, "Config: promptForLogin: Logging in!");
+
+                        this.mainNavigation.navigate("Login");
+                    }
+                },
+            ]
+        )
     }
 
     logout = function () {
@@ -177,7 +203,7 @@ class Config {
     i18n = function (inKey, inParams) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
 
-        if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang])) {
+        if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang], false)) {
             let currString = Lang[this.lang][inKey];
 
             if (typeof inParams !== "undefined" && Array.isArray(inParams)) {
@@ -204,15 +230,39 @@ class Config {
         this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
 
         return new Promise((resolve, reject) => {
-            AsyncStorage.setItem(keyToUpdate, valToUpdate)
-                .then(() => {
-                    this[keyToUpdate] = valToUpdate;
-                    this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
-                    resolve();
-                })
-                .catch((error) => {
-                    this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
-                });
+            if (typeof keyToUpdate === 'string') {
+                AsyncStorage.setItem(keyToUpdate, valToUpdate)
+                    .then(() => {
+                        this[keyToUpdate] = valToUpdate;
+                        this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
+                        resolve();
+                    })
+                    .catch((error) => {
+                        this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
+                        reject();
+                    });
+            }
+            else {
+                // Prep the data for the multiSet.
+                let newArr = [];
+                for (let i = 0; i < keyToUpdate.length; i++) {
+                    // this.log(5, "Config: setToStorage: multiSet: then: keyToUpdate:", keyToUpdate[i], "valToUpdate:", valToUpdate[i]);
+                    newArr.push([keyToUpdate[i], "" + valToUpdate[i]]);
+                }
+                AsyncStorage.multiSet(newArr)
+                    .then(() => {
+                        this.log(5, "Config: setToStorage: multiSet: then: SUCCESS.");
+                        // Once Async is finished, then set the Config values.
+                        for (let i = 0; i < keyToUpdate.length; i++) {
+                            this[keyToUpdate[i]] = valToUpdate[i];
+                        }
+                        resolve();
+                    })
+                    .catch((error) => {
+                        this.log(1, "Config: setToStorage: multiSet: CATCH: error:", error);
+                        reject();
+                    });
+            }
         });
     };
 
@@ -276,47 +326,46 @@ class Config {
 
 
     // =======================================================================
-    // TEMPLATES
+    // FAVORITES
     // =======================================================================
 
     // Storage for all things coming in.
-    // allPortions = [];
-    // allSingles = [];
+    allFavorites = [];
 
     // // Components that want to know when new things come in. Should be populated with callbacks.
-    // templatesListUpdated = [];
+    favoritesListeners = [];
 
     // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    // addTemplatesUpdatedListener = function (newListener) {
-    //     this.log(3, "Config: addTemplatesUpdatedListener: newListener:", newListener);
-    //     // Toggle the existence of a listener within the templatesListUpdated array.
-    //     const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-    //     this.log(5, "Config: addTemplatesUpdatedListener: idxListener:", idxListener, " templatesListUpdated:", this.templatesListUpdated);
+    addFavoritesListener = function (newListener) {
+        this.log(3, "Config: addFavoritesListener: newListener:", newListener);
+        // Toggle the existence of a listener within the favoritesListeners array.
+        const idxListener = this.favoritesListeners.indexOf(newListener);  // Check to see if the newListener is already in the favoritesListeners list.
+        this.log(5, "Config: addFavoritesListener: idxListener:", idxListener, " favoritesListeners:", this.favoritesListeners);
 
-    //     if (idxListener === -1) {  // If it doesn't exist, add it.
-    //         const newLen = this.templatesListUpdated.push(newListener);
-    //         return newLen - 1;  // Return the index of the new listener.
-    //     }
-    // };
+        if (idxListener === -1) {  // If it doesn't exist, add it.
+            const newLen = this.favoritesListeners.push(newListener);
+            return newLen - 1;  // Return the index of the new listener.
+        }
+    };
 
-    // // Convenience function to remove from templatesListUpdated. The newListeners should be handlers (functions!).
-    // removeTemplatesUpdatedListener = function (newListener) {
-    //     this.log(3, "Config: removeTemplatesUpdatedListener: newListener:", newListener, " templatesListUpdated.length:", this.templatesListUpdated.length);
-    //     // Toggle the existence of a listener within the templatesListUpdated array.
-    //     const idxListener = this.templatesListUpdated.indexOf(newListener);  // Check to see if the newListener is already in the templatesListUpdated list.
-    //     this.log(5, "Config: removeTemplatesUpdatedListener: idxListener:", idxListener);
+    // // Convenience function to remove from favoritesListeners. The newListeners should be handlers (functions!).
+    removeFavoritesListener = function (newListener) {
+        this.log(3, "Config: removeFavoritesListener: newListener:", newListener, " favoritesListeners.length:", this.favoritesListeners.length);
+        // Toggle the existence of a listener within the favoritesListeners array.
+        const idxListener = this.favoritesListeners.indexOf(newListener);  // Check to see if the newListener is already in the favoritesListeners list.
+        this.log(5, "Config: removeFavoritesListener: idxListener:", idxListener);
 
-    //     if (idxListener !== -1) { this.templatesListUpdated.splice(idxListener, 1); }  // If it doesn't exist, add it.
-    //     this.log(5, "Config: removeTemplatesUpdatedListener: END: templatesListUpdated.length:", this.templatesListUpdated.length);
-    // };
+        if (idxListener !== -1) { this.favoritesListeners.splice(idxListener, 1); }  // If it doesn't exist, add it.
+        this.log(5, "Config: removeFavoritesListener: END: favoritesListeners.length:", this.favoritesListeners.length);
+    };
 
-    // // Convenience function to notify everyone on the templatesListUpdated list.
-    // notifyTemplatesUpdatedListeners = function (listShouldReset) {
-    //     this.log(3, "Config: notifyTemplatesUpdatedListeners.");
-    //     for (let i = 0; i < this.templatesListUpdated.length; i++) {
-    //         if (typeof this.templatesListUpdated[i] === 'function') this.templatesListUpdated[i](listShouldReset);
-    //     }
-    // };
+    // // Convenience function to notify everyone on the favoritesListeners list.
+    notifyFavoritesListeners = function () {
+        this.log(3, "Config: notifyFavoritesListeners.");
+        for (let i = 0; i < this.favoritesListeners.length; i++) {
+            if (typeof this.favoritesListeners[i] === 'function') this.favoritesListeners[i]();
+        }
+    };
 
 
     // =======================================================================
@@ -331,14 +380,15 @@ class Config {
 
     // Simple existence checking for a property inside an object, and the property is not null.
     // If the second parameter is left out, Config object is assumed.
-    exists(inProp, inObj) {
+    exists(inProp, inObj, blankStringFails) {
         // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
 
         if (arguments.length === 1) inObj = this;  // Default the second parameter, if it is missing.
+        if (arguments.length === 2) blankStringFails = true;  // Default the second parameter, if it is missing.
 
         if (typeof inObj !== 'undefined' && inObj !== null && inObj.hasOwnProperty(inProp) && typeof inObj[inProp] !== 'undefined' && inObj[inProp] !== null) {
             // Special check for strings -- make sure they have a non-blank value!
-            if (typeof inObj[inProp] === 'string') {
+            if (typeof inObj[inProp] === 'string' && blankStringFails) {
                 if (inObj[inProp] !== "") return true;
             }
             else return true;
@@ -493,7 +543,7 @@ class Config {
                 "rating": "1.8000"
             }
         ],
-        get_templates: [
+        get_Favorites: [
             {
                 product_id: 1,
                 product_type: 'P',

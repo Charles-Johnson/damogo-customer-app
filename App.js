@@ -2,9 +2,10 @@ import React, { Component } from 'react';
 import {
     StatusBar,
     YellowBox,
+    Text,
 } from 'react-native';
 
-import { createDrawerNavigator, createStackNavigator } from 'react-navigation'
+import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
 // import firebase from 'react-native-firebase';
 
 import Config from './components/common/Config';
@@ -25,11 +26,11 @@ import HowToUse from './components/HowToUse';
 import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
 
-// For HomeStack
+// For HomeNav
 import AllStoresList from './components/AllStoresList';
-// import AllTemplates from './components/AllTemplates';
-// import EditTemplate from './components/EditTemplate';
-// import ScanQR from './components/ScanQR';
+import AllReceipts from './components/AllReceipts';
+import AllFavorites from './components/AllFavorites';
+
 import StoreOffers from './components/StoreOffers';
 import OfferDetail from './components/OfferDetail';
 
@@ -63,26 +64,76 @@ export default class App extends Component {
     }
 }
 
+
 // These Navigators need to be created in reverse order of appearance!
-const HomeStack = createStackNavigator(
+// const HomeStack = createStackNavigator(
+//     {
+//         AllStoresList,
+//         AllReceipts,
+//         // EditTemplate,
+//     }, {
+//         initialRouteName: 'AllStoresList',
+//         mode: 'card',
+//         headerMode: 'none',
+//         // cardOverlayEnabled: true,
+//     }
+// );
+
+const HomeNav = createBottomTabNavigator(
     {
-        AllStoresList,
-        // AllTemplates,
-        // EditTemplate,
-        StoreOffers,
-        OfferDetail,
+        AllStoresList: {
+            screen: AllStoresList,
+            navigationOptions: {
+                tabBarLabel: '\uf02c',
+                // tabBarIcon: <Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, }}>{'\uf02c'}</Text>
+            }
+        },
+        // AllReceipts: {
+        //     navigationOptions: {
+        //         tabBarLabel: '\uf02c',
+        //     } 
+        // },
+        AllFavorites: {
+            screen: AllFavorites,
+            navigationOptions: {
+                tabBarLabel: '\uf004',
+            }
+        },
+        AllReceipts: {
+            screen: AllReceipts,
+            navigationOptions: {
+                tabBarLabel: '\uf290',
+                // tabBarLabel: 'What the',
+            }
+        },
     }, {
-        initialRouteName: 'AllStoresList',
-        mode: 'card',
-        headerMode: 'none',
-        // cardOverlayEnabled: true,
+        tabBarOptions: {
+            activeTintColor: Styles.colors.darkBlue2,
+            inactiveTintColor: Styles.colors.textWhite,
+            // showLabel: false,
+            showIcon: false,
+            labelStyle: {
+                fontFamily: Styles.fonts.awesomeSolid,
+                fontSize: 20,
+                // backgroundColor: 'green',
+            },
+            tabStyle: {
+                justifyContent: 'center',
+                alignItems: 'center',
+                // width: 100,
+                // backgroundColor: 'red',
+            },
+            style: {
+                backgroundColor: Styles.colors.headerBackground,
+            },
+        }
     }
 );
 
 const MainDrawer = createDrawerNavigator(
     {
         OffersTabs: {
-            screen: HomeStack,
+            screen: HomeNav,
             navigationOptions: {
                 drawerLabel: Config.i18n("drawerItemOffersTabs"),
             }
@@ -136,24 +187,15 @@ const MainDrawer = createDrawerNavigator(
 
 const MainStack = createStackNavigator(
     {
-        Splash: {
-            screen: Splash,
-            navigationOptions: { header: null }
-        },
-        Carousel: {
-            screen: Carousel,
-            navigationOptions: { header: null }
-        },
-        Login: {
-            screen: Login,
-            navigationOptions: { header: null }
-        },
-        MainDrawer: {
-            screen: MainDrawer,
-            navigationOptions: { header: null }
-        },
+        Splash,
+        Carousel,
+        Login,
+        MainDrawer,
+        StoreOffers,
+        OfferDetail,
     },
     {
-        initialRouteName: "Splash"
+        initialRouteName: "Splash",
+        headerMode: 'none',
     }
 );

@@ -85,10 +85,10 @@ export default class QRModal extends React.Component {
                             {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                         </TouchableOpacity>
                         <View style={styles.titleWrapper}>
-                            <DGText style={styles.titleText}>Scan QR Code</DGText>
+                            <DGText style={styles.titleText}>{Config.i18n("qrModalTitle")}</DGText>
                         </View>
                         <View style={styles.descWrapper}>
-                            <DGText style={styles.descText}>Show the QR code below to a store employee to redeem your item.</DGText>
+                            <DGText style={styles.descText}>{Config.i18n("qrModalText")}</DGText>
                         </View>
                         {qrCodeImg}
                         <View style={styles.buttonWrapper}>

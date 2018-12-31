@@ -85,6 +85,8 @@ export default class Splash extends React.Component {
                 if (Config.userDataMatchesAppConfig(custData)) {
                     Config.setNonAsyncKeys(custData);  // Set the cust data into Config.
 
+                    await ApiConn.loadFavorites();  // Load the user favorites.
+
                     // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
                     this.waitAndMoveTo("MainDrawer");
                     return;  // Short-circuit return.
