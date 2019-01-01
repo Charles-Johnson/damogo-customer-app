@@ -65,7 +65,7 @@ class Config {
 
     // Other data that's not part of the user data
     lat = 0;
-    long = 0;
+    lon = 0;
 
 
     // =======================================================================
@@ -89,6 +89,23 @@ class Config {
 
             if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts; }
         }
+
+        // Use GPS to get the current location of the user.
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                this.log(5, "Config: getCurrentPosition: position:", position);
+                this.lat = position.coords.latitude;
+                this.lon = position.coords.longitude;
+            },
+            (error) => {
+                this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
+            },
+            {
+                enableHighAccuracy: true,  // Use device GPS.
+                timeout: 30000,  // Wait max in milliseconds.
+                maximumAge: 30000,  // If the devices already has a cached reading younger than this, use it.
+            },
+        );
 
         return new Promise(async (resolve, reject) => {
             // async function () {

@@ -88,6 +88,7 @@ class Lang {
         neighborhoodPickerPlaceholder: "Getting neighborhoods...",
         // AllReceipts
         allReceiptsHeader: "All Receipts",
+        itemsSold: "Sold",
         // QRModal
         qrModalTitle: "Scan QR Code",
         qrModalText: "Show the QR code below to a store employee to redeem your item.",

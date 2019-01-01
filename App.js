@@ -28,8 +28,9 @@ import SignOut from './components/SignOut';
 
 // For HomeNav
 import AllStoresList from './components/AllStoresList';
-import AllReceipts from './components/AllReceipts';
+import StoresMap from './components/StoresMap';
 import AllFavorites from './components/AllFavorites';
+import AllReceipts from './components/AllReceipts';
 
 import StoreOffers from './components/StoreOffers';
 import OfferDetail from './components/OfferDetail';
@@ -88,11 +89,12 @@ const HomeNav = createBottomTabNavigator(
                 // tabBarIcon: <Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, }}>{'\uf02c'}</Text>
             }
         },
-        // AllReceipts: {
-        //     navigationOptions: {
-        //         tabBarLabel: '\uf02c',
-        //     } 
-        // },
+        StoresMap: {
+            screen: StoresMap,
+            navigationOptions: {
+                tabBarLabel: '\uf5a0',
+            }
+        },
         AllFavorites: {
             screen: AllFavorites,
             navigationOptions: {

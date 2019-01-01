@@ -27,12 +27,14 @@ export default class AllFavorites extends React.Component {
     // allFavorites = [];
     allFavorites = null;
 
+    focusListener = null;
+
     componentDidMount() {
         Config.log(3, "AllFavorites: componentDidMount.");
 
         Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
-        this._sub = this.props.navigation.addListener('willFocus', () => { this.refreshList(); });
+        this.focusListener = this.props.navigation.addListener('willFocus', () => { this.refreshList(); });
 
         // Get templates from API server from beginning.
         this.refreshList();
@@ -43,7 +45,7 @@ export default class AllFavorites extends React.Component {
 
         Config.removeFavoritesListener(this.favoritesUpdatedHandler);
 
-        this._sub.remove();
+        this.focusListener.remove();
     }
 
     favoritesUpdatedHandler = () => {
