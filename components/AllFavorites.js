@@ -95,7 +95,7 @@ export default class AllFavorites extends React.Component {
 
         let rating = thisItem.rating;
         if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        Config.log(5, "AllStoresList: renderListItem: rating:", rating);
+        Config.log(5, "AllFavorites: renderListItem: rating:", rating);
 
         return (
             <TouchableOpacity

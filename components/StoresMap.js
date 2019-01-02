@@ -4,6 +4,7 @@ import {
     TouchableOpacity,
     View,
     Text,
+    Image,
     FlatList,
     Dimensions,
 } from 'react-native';
@@ -11,49 +12,42 @@ import {
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
-// import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGFavorites from './common/DGFavorites';
+import DGDraggableView from './common/DGDraggableView';
+// import LoadingPopup from './common/LoadingPopup';
+// import DGText from './common/DGText';
+// import DGTextInput from './common/DGTextInput';
+// import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
 
 import ApiConn from './services/ApiConn';
-import Supercluster from './services/Supercluster';
 
-// import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
 import { Marker, Callout } from 'react-native-maps';
-
 import ClusteredMapView from 'react-native-maps-super-cluster'
+import { stringToBytes } from './services/QRGenerator';
 
 let { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
 // const LATITUDE_DELTA = 0.0922;
-const LATITUDE_DELTA = 0.5;
+const LATITUDE_DELTA = 0.45;  // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
-// const LATITUDE_DELTA = 12;
-// const LONGITUDE_DELTA = 12;
 
 export default class StoreMap extends React.Component {
 
-    // state = {
-    //     region: {
-    //         latitude: 0,
-    //         longitude: 0,
-    //         latitudeDelta: LATITUDE_DELTA,
-    //         longitudeDelta: LONGITUDE_DELTA,
-    //     },
-    //     clusters: null,
-    //     // data: [], // helds renderable clusters and markers
-    //     // region: props.region || props.initialRegion, // helds current map region
-    // };
     state = {
         region: {
-            latitude: 0,
-            longitude: 0,
+            latitude: 37.56650,
+            longitude: 126.9780,
             latitudeDelta: LATITUDE_DELTA,
             longitudeDelta: LONGITUDE_DELTA,
         },
         pins: [],
+        refreshing: false,
+        refreshToggle: false,
+        searchStr: "",
+        filterVisible: false,
     }
 
     blurListener = null;
@@ -108,17 +102,6 @@ export default class StoreMap extends React.Component {
             // Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
         });
 
-        // this.createCluster();
-
-        // this.setState({
-        //     region: {
-        //         latitude: Config.lat,
-        //         longitude: Config.lon,
-        //         latitudeDelta: LATITUDE_DELTA,
-        //         longitudeDelta: LONGITUDE_DELTA,
-        //     }
-        // });
-
         this.generatePoints();
     }
 
@@ -135,191 +118,20 @@ export default class StoreMap extends React.Component {
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "StoreMap: offersUpdatedHandler: handler: List updated.");
 
-        // this.createCluster();
+        this.generatePoints();
 
         // this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
 
-    // onRegionChangeComplete = (region) => {
-    //     Config.log(3, "StoreMap: onRegionChangeComplete: region:", region);
-
-    //     let data = this.getClusters(region);
-
-    //     this.setState({ region, data });
-    // }
-
-    // getClusters = (region) => {
-    //     Config.log(3, "StoreMap: getClusters: region:", region);
-
-    //     const bbox = regionToBoundingBox(region);
-    //     const viewport = (region.longitudeDelta) >= 40 ? { zoom: this.props.minZoom } : GeoViewport.viewport(bbox, this.dimensions)
-
-    //     return this.index.getClusters(bbox, viewport.zoom)
-    // }
-
-    // regionToBoundingBox = (region) => {
-    //     Config.log(3, "StoreMap: regionToBoundingBox: region:", region);
-
-    //     let lngD;
-    //     if (region.longitudeDelta < 0) lngD = region.longitudeDelta + 360;
-    //     else lngD = region.longitudeDelta;
-
-    //     return ([
-    //         region.longitude - lngD, // westLng - min lng
-    //         region.latitude - region.latitudeDelta, // southLat - min lat
-    //         region.longitude + lngD, // eastLng - max lng
-    //         region.latitude + region.latitudeDelta // northLat - max lat
-    //     ])
-    // }
-
-    // createCluster() {
-    //     const results = {
-    //         type: 'MapCollection',
-    //         features: [],
-    //     };
-
-    //     Config.allOffers.map((value, key) => {
-    //         array = {
-    //             type: 'Map',
-    //             properties: {
-    //                 id: value.store_id,
-    //                 name: value.store_name,
-    //                 lat_x: value.lat,
-    //                 long_x: value.lon,
-    //             },
-    //             geometry: {
-    //                 type: 'Point',
-    //                 coordinates: [
-    //                     value.lon,
-    //                     value.lat,
-    //                 ],
-    //             },
-    //         };
-    //         // Config.log(5, "StoreMap: createCluster: map: array:", array);
-    //         results.features.push(array);
-    //     });
-
-    //     const index = new Supercluster({
-    //         radius: 60,
-    //         maxZoom: 15,  // Default: 16
-    //         nodeSize: 128,  // Default: 64
-    //     });
-
-    //     index.load(results.features);
-
-    //     this.setState({ clusters: index, });
-    // }
-
-    // createRegions() {
-    //     // Config.log(5, "StoreMap: createRegions: this.state.clusters:", this.state.clusters);
-    //     const padding = 0;
-
-    //     const markers = this.state.clusters.getClusters([
-    //         this.state.region.longitude - (this.state.region.longitudeDelta * (0.5 + padding)),
-    //         this.state.region.latitude - (this.state.region.latitudeDelta * (0.5 + padding)),
-    //         this.state.region.longitude + (this.state.region.longitudeDelta * (0.5 + padding)),
-    //         this.state.region.latitude + (this.state.region.latitudeDelta * (0.5 + padding)),
-    //     ], this.getZoomLevel());
-
-    //     return markers.map(marker => this.renderMarkers(marker));
-    // }
-
-    // getZoomLevel(region = this.state.region) {
-    //     const angle = region.longitudeDelta;
-    //     const level = Math.round(Math.log(360 / angle) / Math.LN2);
-    //     return level;
-    // }
-
-    // renderMarkers(inMarker) {
-    //     Config.log(3, "StoreMap: renderMarkers: inMarker:", inMarker);
-    //     // <MapView.Marker coordinate={this.state.region} />
-    // }
-
-    // render() {
-    //     Config.log(3, "StoreMap: render.");
-
-    //     // const { region } = this.props;
-
-    //     let allMarkers = null;
-    //     if (this.state.clusters !== null) allMarkers = this.createRegions();
-
-    //     return (
-    //         <View style={styles.container}>
-    //             <MapView
-    //                 provider={PROVIDER_GOOGLE}
-    //                 showsUserLocation={true}
-    //                 style={styles.map}
-    //                 region={this.state.region}
-    //             // onRegionChange={region => this.setState({ region })}
-    //             // onRegionChangeComplete={region => this.setState({ region })}
-    //             >
-    //                 {/* <MapView.Marker coordinate={this.state.region} /> */}
-    //                 {allMarkers}
-    //             </MapView>
-    //         </View>
-    //     );
-    // }
-
-    onRegionChange(inRegion) {
-        // this.state.region.setValue(region);
-        this.setState({ region: inRegion, })
-    }
-
-    renderCluster = (cluster, onPress) => {
-        const pointCount = cluster.pointCount,
-            coordinate = cluster.coordinate,
-            clusterId = cluster.clusterId
-
-        // use pointCount to calculate cluster size scaling
-        // and apply it to "style" prop below
-
-        // eventually get clustered points by using
-        // underlying SuperCluster instance
-        // Methods ref: https://github.com/mapbox/supercluster
-        // const clusteringEngine = this.map.getClusteringEngine(),
-        //     clusteredPoints = clusteringEngine.getLeaves(clusterId, 100)
-
-        return (
-            <Marker identifier={`cluster-${clusterId}`} coordinate={coordinate} onPress={onPress}>
-                <View style={styles.clusterContainer}>
-                    <Text style={styles.clusterText}>
-                        {pointCount}
-                    </Text>
-                </View>
-                {
-                    /*
-                      Eventually use <Callout /> to
-                      show clustered point thumbs, i.e.:
-                      <Callout>
-                        <ScrollView>
-                          {
-                            clusteredPoints.map(p => (
-                              <Image source={p.image}>
-                            ))
-                          }
-                        </ScrollView>
-                      </Callout>
-          
-                      IMPORTANT: be aware that Marker's onPress event isn't really consistent when using Callout.
-                     */
-                }
-            </Marker>
-        )
-    }
-
-    renderMarker = (pin) => {
-        return (
-            <Marker identifier={`pin-${pin.id}`} key={pin.id} coordinate={pin.location} />
-        )
-    }
-
-
     generatePoints() {
         let allPoints = [];
-        Config.allOffers.map((thisItem) => {
+        Config.allOffers.map((thisItem, index) => {
             allPoints.push({
+                itemIdx: index,
                 id: thisItem.store_id,
                 name: thisItem.store_name,
+                numOffers: thisItem.num_offers,
+                postalAddress: thisItem.postal_address,
                 location: {
                     latitude: parseFloat(thisItem.lat),
                     longitude: parseFloat(thisItem.lon),
@@ -330,70 +142,231 @@ export default class StoreMap extends React.Component {
         this.setState({ pins: allPoints, });
     }
 
+    onRegionChange = (inRegion) => {
+        Config.log(3, "StoresMap: onRegionChange.");
+        // this.state.region.setValue(region);
+        this.setState({ region: inRegion, })
+    }
+
+    filterPressed() {
+        Config.log(3, "StoresMap: filterPressed.");
+
+        this.setState({ filterVisible: true });
+    }
+
+    closeFilter(inFilters) {
+        // Config.log(3, "StoresMap: closeFilter.");
+        Config.log(5, "StoresMap: closeFilter: inFilters:", inFilters);
+
+        this.allFilters = inFilters;
+
+        this.setState({ filterVisible: false });
+    }
+
+    markerClick(inIdx) {
+        Config.log(3, "StoresMap: markerClick.");
+
+        this.flatListRef.scrollToIndex({ animated: true, index: inIdx, });
+    }
+
+    renderCluster = (cluster, onPress) => {
+        // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
+
+        return (
+            <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress}>
+                <View style={styles.clusterContainer}>
+                    <Text style={styles.clusterText}>{cluster.pointCount}</Text>
+                </View>
+            </Marker>
+        );
+    }
+
+    renderMarker = (pin) => {
+        let availOffersPin = null;
+        if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
+
+        return (
+            <Marker
+                key={pin.id}
+                title={pin.name}
+                description={pin.numOffers + " " + Config.i18n("storeOffers")}
+                coordinate={pin.location}
+                pinColor={Styles.colors.textBlue}
+                onPress={() => this.markerClick(pin.itemIdx)}
+            >
+                <View style={[styles.pinMarkerWrapper, availOffersPin]}>
+                    <DGText style={styles.pinMarkerText}>{'\uf2e7'}</DGText>
+                </View>
+                {/* <Callout style={styles.pinCallout}>
+                    <View style={styles.pinCalloutText}>
+                        <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
+                        {(pin.postalAddress && pin.postalAddress !== "") ? <DGText style={styles.pinCalloutText}>{pin.postalAddress}</DGText> : null}
+                        <DGText style={styles.pinCalloutText}>{pin.numOffers} {Config.i18n("storeOffers")}</DGText>
+                    </View>
+                </Callout> */}
+            </Marker>
+        );
+    }
+
+    renderHeaderTitle() {
+        // Config.log(3, "StoresMap: renderHeaderTitle.");
+        return (
+            <DGTextInput
+                style={styles.searchHeader}
+                placeholder={Config.i18n("headerSearchPlaceholder")}
+                onChangeText={(inStr) => { this.setState({ searchStr: inStr }); }}
+                value={this.state.searchStr}
+                icon={'\uf002'}
+            />
+        );
+    }
+
+    renderListItem(inItem) {
+        const thisItem = inItem.item;
+        // Config.log(5, "StoresMap: renderListItem: thisItem:", thisItem);
+
+        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+
+        let rating = thisItem.rating;
+        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        // Config.log(5, "StoresMap: renderListItem: rating:", rating);
+
+        return (
+            <TouchableOpacity
+                style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
+                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
+            >
+                <View style={styles.itemLeftWrapper}>
+                    <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
+                </View>
+                <View style={styles.itemRightWrapper}>
+                    <View style={styles.itemRightUpperWrapper}>
+                        <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                    </View>
+                    <View style={styles.itemRightLowerWrapper}>
+                        <View style={styles.itemInfoWrapper}>
+                            <DGText style={styles.itemPickupText}>{thisItem.postal_address}</DGText>
+                            <DGText style={styles.itemPickupText}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
+                            {/* <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText> */}
+                            <View style={styles.itemPickupLine}>
+                                <View style={styles.ratingWrapper}>
+                                    <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
+                                    <DGText style={styles.ratingText}>{rating}</DGText>
+                                </View>
+                                <DGText style={styles.itemDistance}>{thisItem.distance} {Config.i18n("storeDistance")}</DGText>
+                            </View>
+                        </View>
+                        <View style={styles.itemPricesWrapper}>
+                            <View style={styles.itemPriceLeftWrapper}>
+                                {/* <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{thisItem.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText> */}
+                                {/* <DGFavorites
+                                    style={styles.favoritesWrapper}
+                                    store={thisItem}
+                                    // store={thisItem}
+                                    onPress={() => { this.favoritePressed(thisItem.store_id); }}
+                                /> */}
+                                <DGText style={styles.itemNumOffersNum}>{thisItem.num_offers}</DGText>
+                                <DGText style={styles.itemNumOffersCap}>{Config.i18n("storeOffers")}</DGText>
+                            </View>
+                            <View style={styles.itemPriceRightWrapper}>
+                                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
+                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{thisItem.original_price}{Config.i18n("currencySymbolPostfix")}</DGText> */}
+                            </View>
+                        </View>
+                    </View>
+                </View>
+            </TouchableOpacity>
+        );
+    }
+
     render() {
         return (
-            <View style={styles.container} style={{ flex: 1 }}>
-
-                {/* Cluster Map Example */}
-                <ClusteredMapView
-                    ref={map => { this.map = map }}
-                    style={{ flex: 1 }}
-                    data={this.state.pins}
-                    renderMarker={this.renderMarker}
-                    renderCluster={this.renderCluster}
-                    region={this.state.region}
-                    onRegionChange={() => this.onRegionChange()}
-                >
-                    {/* 
-                Markers rendered as children of ClusteredMapView are not taken in account by the clustering feature,
-                they will just act as they were rendered within a normal react-native-maps instance
-              */}
-                    {/* <Marker coordinate={{ latitude: 44.710968, longitude: 10.640131 }} pinColor={'#65bc46'} /> */}
-                </ClusteredMapView>
-
-                {/* Header - Control Test Bar */}
-                {/* <View style={styles.controlBar}>
-                    <TouchableOpacity
-                        style={styles.button}
-                        onPress={this.reload}>
-                        <Text style={styles.text}>Reload</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        style={styles.button}
-                        onPress={this.loadMore}>
-                        <Text style={styles.text}>Load more</Text>
-                    </TouchableOpacity>
+            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                <Header style={styles.headerText}
+                    left="drawer"
+                    title={this.renderHeaderTitle()}
+                    right={{
+                        icon: '\uf0b0',
+                        onPress: () => this.filterPressed(),
+                    }}
+                />
+                <View style={[Styles.common.mainBody, styles.mainBody]}>
+                    <DGDraggableView
+                        // initialDrawerPosition={0.09}
+                        initialDrawerPosition={450}
+                        offsetHeight={24 + 50}  // Statusbar + Header
+                        renderContainerView={() => (
+                            // <View><Text>CONTAINER</Text></View>
+                            <ClusteredMapView
+                                ref={map => { this.map = map }}
+                                style={styles.mapWrapper}
+                                data={this.state.pins}
+                                renderMarker={this.renderMarker}
+                                renderCluster={this.renderCluster}
+                                // region={this.state.region}
+                                // onRegionChange={this.onRegionChange}
+                                initialRegion={this.state.region}
+                            >
+                                {/* <Marker coordinate={{ latitude: 44.710968, longitude: 10.640131 }} pinColor={'#65bc46'} /> */}
+                            </ClusteredMapView>
+                        )}
+                        renderDrawerView={() => (
+                            // <View><Text>DRAWER</Text></View>
+                            <FlatList
+                                ref={(ref) => { this.flatListRef = ref; }}
+                                style={styles.flatList}
+                                data={Config.allOffers}
+                                renderItem={(item) => this.renderListItem(item)}
+                                keyExtractor={(item, index) => index.toString()}
+                                extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                                onRefresh={() => this.generatePoints()}  // For pull-down refreshing.
+                                refreshing={this.state.refreshing}
+                            />
+                        )}
+                        renderInitDrawerView={() => (
+                            // <DGText style={styles.drawerSeparatorIcon}>{'\uf141'}</DGText>
+                            <View style={styles.drawerSeparator}>
+                                <View style={styles.gripsWrapper}>
+                                    <View style={styles.grip}></View>
+                                    <View style={styles.grip}></View>
+                                </View>
+                            </View>
+                        )}
+                    />
                 </View>
-                <Image
-                    resizeMode='contain'
-                    source={require('./simbol.png')}
-                    style={{ position: 'absolute', bottom: 8, right: 8, width: 64, height: 64 }} /> */}
+                {(this.state.filterVisible) ? (
+                    <FilterModal
+                        filters={this.allFilters}
+                        onClose={(inFilters) => this.closeFilter(inFilters)}
+                    />
+                ) : null}
             </View>
         )
     }
 }
 
 const styles = StyleSheet.create({
-    container: {
-        ...StyleSheet.absoluteFillObject,
-        height: 400,
-        width: 400,
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-    },
-    map: {
-        ...StyleSheet.absoluteFillObject,
+    searchHeader: {
+        fontSize: 12,
     },
     mainBody: {
         paddingBottom: 0,
+        // borderWidth: 1, borderColor: 'red',
     },
-
-    container: {
+    mapWrapper: {
+        // ...StyleSheet.absoluteFillObject,
         flex: 1,
+        width: '100%',
+        justifyContent: 'flex-start',
         alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#F5FCFF',
+        borderWidth: 1, borderColor: 'green',
     },
+    // container: {
+    //     flex: 1,
+    //     alignItems: 'center',
+    //     justifyContent: 'center',
+    //     backgroundColor: '#F5FCFF',
+    // },
     clusterContainer: {
         width: 30,
         height: 30,
@@ -401,65 +374,191 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 15,
         alignItems: 'center',
-        borderColor: '#65bc46',
         justifyContent: 'center',
-        backgroundColor: 'white',
+        borderColor: Styles.colors.textBlue,
+        backgroundColor: Styles.colors.backgroundWhite,
     },
     clusterText: {
         fontSize: 13,
-        color: '#65bc46',
+        color: Styles.colors.textBlue,
         fontWeight: '500',
         textAlign: 'center',
     },
-    controlBar: {
-        top: 24,
-        left: 25,
-        right: 25,
-        height: 40,
-        borderRadius: 20,
-        position: 'absolute',
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: 20,
-        backgroundColor: 'white',
-        justifyContent: 'space-between',
-    },
-    button: {
-        paddingVertical: 8,
-        paddingHorizontal: 20,
-    },
-    novaLabLogo: {
-        right: 8,
-        bottom: 8,
-        width: 64,
-        height: 64,
-        position: 'absolute',
-    },
-    text: {
-        fontSize: 16,
-        fontWeight: 'bold'
-    },
-    clusterContainer: {
-        width: 24,
-        height: 24,
-        borderWidth: 1,
-        borderRadius: 12,
-        alignItems: 'center',
-        borderColor: '#65bc46',
+
+    drawerSeparator: {
+        height: 25,
+        width: '100%',
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
         justifyContent: 'center',
-        backgroundColor: '#fff'
+        alignItems: 'center',
+        borderWidth: 0.5,
+        borderColor: Styles.colors.darkGrey,
+        // borderTopWidth: 1,
+        // borderTopColor: Styles.colors.darkGrey,
+        // borderBottomWidth: 0.5,
+        // borderBottomColor: Styles.colors.darkGrey,
+        // backgroundColor: Styles.colors.backgroundWhite,
+        backgroundColor: Styles.colors.backgroundBlue,
+        // borderWidth: 1, borderColor: 'red',
     },
-    counterText: {
+    // drawerSeparatorIcon: {
+    //     fontFamily: Styles.fonts.awesomeSolid,
+    //     fontSize: 20,
+    //     // color: Styles.colors.darkGrey,
+    //     color: Styles.colors.textWhite,
+    //     // borderWidth: 1, borderColor: 'red',
+    // },
+    gripsWrapper: {
+        // height: '100%',
+        height: 15,
+        width: 50,
+        borderWidth: 1,
+        borderColor: Styles.colors.textWhite,
+        borderRadius: 5,
+        paddingVertical: 2,
+        paddingHorizontal: 5,
+        justifyContent: 'space-around',
+    },
+    grip: {
+        width: '100%',
+        height: 2,
+        backgroundColor: Styles.colors.textWhite,
+    },
+
+    flatList: {
+        // marginTop: 10,
+        // paddingHorizontal: 5,
+        width: '100%',
+        // backgroundColor: 'yellow',
+        backgroundColor: Styles.colors.backgroundWhite,
+    },
+    itemWrapper: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        // width: '100%',
+        // padding: 5,
+        margin: 5,
+        padding: 5,
+        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: 'pink',
+    },
+    itemLeftWrapper: {},
+    itemPic: {},
+    itemRightWrapper: {
+        flex: 1,
+        marginLeft: 10,
+        // borderWidth: 1, borderColor: 'cyan',
+    },
+    itemRightUpperWrapper: {
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        // borderWidth: 1, borderColor: 'blue',
+    },
+    itemNameText: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 20,
+    },
+    itemRightLowerWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '100%',
+    },
+    itemPricesWrapper: {
+        flexDirection: 'row',
+        marginHorizontal: 10,
+        // borderWidth: 1, borderColor: 'blue',
+    },
+    itemPriceLeftWrapper: {
+        // borderWidth: 1, borderColor: 'red',
+    },
+    itemPriceSale: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 20,
+        color: Styles.colors.textBlue,
+    },
+    itemPriceRightWrapper: {
+        // borderWidth: 1, borderColor: 'green',
+    },
+    itemPriceDiscount: {
+        fontSize: 10,
+    },
+    itemPriceOriginal: {
         fontSize: 14,
-        color: '#65bc46',
-        fontWeight: '400'
+        lineHeight: 14,
+        textDecorationLine: 'line-through',
+        textDecorationStyle: 'solid',
+        // textDecorationColor: 'red',
     },
-    calloutStyle: {
-        width: 64,
-        height: 64,
-        padding: 8,
-        borderRadius: 8,
-        borderColor: '#65bc46',
-        backgroundColor: 'white',
+    itemInfoWrapper: {
+        // width: '100%',
+        flex: 1,
+    },
+    itemPickupLine: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '100%',
+        // backgroundColor: 'green',
+    },
+    itemPickupText: {
+        fontSize: 12,
+    },
+    itemDistance: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 12,
+    },
+    itemNumOffersNum: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 20,
+        textAlign: 'center',
+    },
+    itemNumOffersCap: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 12,
+    },
+    ratingWrapper: {
+        flexDirection: 'row',
+    },
+    ratingIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        color: Styles.colors.lightBlue2,
+        fontSize: 11,
+        marginRight: 5,
+    },
+    ratingText: {
+        color: Styles.colors.lightBlue2,
+        fontSize: 12,
+    },
+    favoritesWrapper: {
+        // backgroundColor: 'green',
+    },
+    pinMarkerWrapper: {
+        backgroundColor: Styles.colors.midGrey3,
+        padding: 5,
+        // height: 25,
+        // width: 25,
+        borderRadius: 5,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    pinMarkerWrapperEnabled: {
+        backgroundColor: Styles.colors.backgroundBlue,
+    },
+    pinMarkerText: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 14,
+        color: Styles.colors.textWhite,
+    },
+    pinCallout: {
+        // width: 50,
+        // flex: 1,
+        // position: 'relative',
+    },
+    pinCalloutTitle: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 12,
+    },
+    pinCalloutText: {
+        fontSize: 12,
     },
 });

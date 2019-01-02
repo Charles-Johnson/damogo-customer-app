@@ -1,8 +1,9 @@
-import Config from '../common/Config';
-
 import {
     Alert,
 } from 'react-native';
+
+import Config from '../common/Config';
+import GeoDistance from './GeoDistance';
 
 class ApiConn {
 
@@ -74,7 +75,7 @@ class ApiConn {
         else {
             this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: getStores: result:", result);
+                    // Config.log(5, "ApiConn: getStores: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
                     // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
                     this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
@@ -94,7 +95,19 @@ class ApiConn {
 
         if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
 
+        // Determine distances for all items.
+        for (let i = 0; i < inOffers.length; i++) {
+            Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
+            if (!isNaN(inOffers[i].lat) && inOffers[i] !== 0 && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
+                inOffers[i].distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(inOffers[i].lat), parseFloat(inOffers[i].lon)).toFixed(1);
+                // inOffers[i].distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
+                // inOffers[i].distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
+            }
+            else inOffers[i].distance = 0;
+        }
+
         Config.allOffers = inOffers;
+        Config.log(5, "ApiConn: _newOffersReceived: Config.allOffers:", Config.allOffers);
 
         Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
     }

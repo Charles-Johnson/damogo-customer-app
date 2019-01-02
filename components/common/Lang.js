@@ -106,6 +106,7 @@ class Lang {
         notificationModalText: "Select a time to receive a notification before the pick up time.",
         // All Favorites
         allFavoritesHeader: "Favorites",
+        // Stores Map
     }
 
     ko = {

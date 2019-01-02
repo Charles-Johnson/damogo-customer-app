@@ -31,7 +31,7 @@ const colors = {
     // Basic common colors.
     backgroundBlue: "rgb(0, 147, 215)",
     backgroundWhite: "rgb(250, 250, 250)",
-    textBlue: "rgb(0, 147,215)",
+    textBlue: "rgb(0, 147, 215)",
     textWhite: "rgb(250, 250, 250)",
     separatorGrey: "rgb(219, 214, 209)",
     disabledGrey: "rgb(196, 196, 196)",
