@@ -13,7 +13,7 @@ class Config {
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.101/";
-    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN batch.json!
+    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN batch.json! build.json?
 
     customerServiceEmail = "cs@damogo.com";
 

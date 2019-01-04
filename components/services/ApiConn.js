@@ -534,6 +534,31 @@ class ApiConn {
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }
 
+    // TODO backend
+    signUp = async function (id_token, fullName, phone) {
+        Config.log(3, "ApiConn: signUp: token:", id_token);
+
+        try {
+            await Notifications.getDeviceToken();
+        }
+        catch (error) {
+            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERRROR:", error);
+        }
+
+        const jsonObj = {
+            id_token: id_token,
+            device_id: Config.deviceToken,
+            fullName,
+            phone
+        }
+
+        if (Config.STUB_DATA)
+            // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
+        else
+            return this.fetchJson('damogo_cust/signupCust', 'POST', jsonObj);
+    }
+
     // Use to do the login. Only requires an id_token.
     logout = function () {
         Config.log(3, "ApiConn: logout: Config.sessionToken:", Config.sessionToken);

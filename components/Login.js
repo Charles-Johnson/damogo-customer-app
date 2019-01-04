@@ -95,8 +95,12 @@ export default class Login extends React.Component {
     }
 
     createAccount() {
-        Config.log(3, "Login: continueWithoutLogin.");
-
+        Config.log(3, "Login: createAccount.");
+        // const resetAction = StackActions.push({
+        //     routeName: 'Signup'
+        // });
+        // this.props.navigation.dispatch(resetAction);
+        this.props.navigation.navigate("Signup")
         // TODO: Go to sign up screens.
     }
 

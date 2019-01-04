@@ -30,6 +30,8 @@ class Lang {
         disclaimer2b: "and",
         privacyPolicy: "PrivacyPolicy",
         signupWith: "Sign up with",
+        signup: "Sign Up",
+        sendcode: "Confirm",
         viewWithoutLogin: "View offers without logging in",
         alertSessionErrorTitle: "Session Problem",
         alertSessionErrorText: "Looks like a problem with your session or login. Please login, again",
@@ -55,6 +57,7 @@ class Lang {
         drawerItemFaq: "FAQ",
         drawerItemTermsConditions: "Terms & Conditions",
         drawerItemSignOut: "Sign Out",
+        drawerItemSignUp: "Sign Up",
         drawerGuestName: "Guest",
         drawerGuestEmail: "Sign in or create account!",
         // Offer Details

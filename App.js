@@ -25,7 +25,7 @@ import HowToUse from './components/HowToUse';
 // import Faq from './components/Faq';
 import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
-
+import Signup from './components/Signup';
 // For HomeNav
 import AllStoresList from './components/AllStoresList';
 import StoresMap from './components/StoresMap';
@@ -191,7 +191,7 @@ const MainDrawer = createDrawerNavigator(
             navigationOptions: {
                 drawerLabel: Config.i18n("drawerItemSignOut"),
             }
-        },
+        }
     }, {
         contentComponent: SideDrawer,
     }
@@ -202,6 +202,7 @@ const MainStack = createStackNavigator(
         Splash,
         Carousel,
         Login,
+        Signup,
         MainDrawer,
         StoreOffers,
         OfferDetail,
