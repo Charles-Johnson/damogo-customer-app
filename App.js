@@ -147,49 +147,49 @@ const MainDrawer = createDrawerNavigator(
         OffersTabs: {
             screen: HomeNav,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemOffersTabs"),
+                drawerLabel: "drawerItemOffersTabs",
             }
         },
         Profile: {
             screen: Profile,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemProfile"),
+                drawerLabel: "drawerItemProfile",
             }
         },
         Settings: {
             screen: Settings,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemSettings"),
+                drawerLabel: "drawerItemSettings",
             }
         },
         CustomerSupport: {
             screen: CustomerSupport,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemCustomerSupport"),
+                drawerLabel: "drawerItemCustomerSupport",
             }
         },
         HowToUse: {
             screen: HowToUse,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemHowToUse"),
+                drawerLabel: "drawerItemHowToUse",
             }
         },
         // Faq: {
         //     screen: Faq,
         //     navigationOptions: {
-        //         drawerLabel: Config.i18n("drawerItemFaq"),
+        //         drawerLabel: "drawerItemFaq",
         //     }
         // },
         TermsConditions: {
             screen: TermsConditions,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemTermsConditions"),
+                drawerLabel: "drawerItemTermsConditions",
             }
         },
         SignOut: {
             screen: SignOut,
             navigationOptions: {
-                drawerLabel: Config.i18n("drawerItemSignOut"),
+                drawerLabel: "drawerItemSignOut",
             }
         },
     }, {

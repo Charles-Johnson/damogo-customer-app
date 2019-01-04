@@ -27,9 +27,10 @@ import ApiConn from './services/ApiConn';
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component {
-    store_id = this.props.navigation.state.params.store_id;
-    product_id = this.props.navigation.state.params.product_id;
+    store_id = (Config.exists('store_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.store_id : "";
+    product_id = (Config.exists('product_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.product_id : "";;
     order_id = (Config.exists('order_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.order_id : "";
+    receipt_code = (Config.exists('receipt_code', this.props.navigation.state.params)) ? this.props.navigation.state.params.receipt_code : "";
 
     offer = null;
 
@@ -43,7 +44,8 @@ export default class OfferDetail extends React.Component {
     }
 
     componentDidMount() {
-        Config.log(3, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id);
+        Config.log(3, "OfferDetail: componentDidMount.");
+        Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code);
 
         if (Config.exists('action', this.props.navigation.state.params)) {
             if (this.props.navigation.state.params.action === "REVIEW") {
@@ -59,26 +61,50 @@ export default class OfferDetail extends React.Component {
 
         this.setState({ refreshing: true, });
 
-        ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
-            .then((results) => {
-                Config.log(5, "OfferDetails: refreshList: getOfferDetails: results:", results);
+        if (this.receipt_code === "") {
+            ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
+                .then((results) => {
+                    Config.log(5, "OfferDetails: refreshList: getOfferDetails: results:", results);
 
-                this.offer = results;
+                    this.offer = results;
 
-                // If you want to default to choosing all of the offers for purchase.
-                // let newNum = 0;
-                // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
+                    // If you want to default to choosing all of the offers for purchase.
+                    // let newNum = 0;
+                    // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
 
-                this.setState({
-                    gotOfferDetails: true,
-                    refreshing: false,
-                    // offer_qty: newNum,
+                    this.setState({
+                        gotOfferDetails: true,
+                        refreshing: false,
+                        // offer_qty: newNum,
+                    });
+                })
+                .catch((error) => {
+                    Config.log(1, "OfferDetails: refreshList: getOfferDetails: CATCH: error:", error);
+                    this.setState({ gotOfferDetails: true, refreshing: false, });
                 });
-            })
-            .catch((error) => {
-                Config.log(1, "OfferDetails: refreshList: getOfferDetails: CATCH: error:", error);
-                this.setState({ gotOfferDetails: true, refreshing: false, });
-            });
+        }
+        else {
+            ApiConn.getOrderDetailsByReceiptCode(this.receipt_code)
+                .then((results) => {
+                    Config.log(5, "OfferDetails: refreshList: getOrderDetailsByReceiptCode: results:", results);
+
+                    this.offer = results;
+
+                    // If you want to default to choosing all of the offers for purchase.
+                    // let newNum = 0;
+                    // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
+
+                    this.setState({
+                        gotOfferDetails: true,
+                        refreshing: false,
+                        // offer_qty: newNum,
+                    });
+                })
+                .catch((error) => {
+                    Config.log(1, "OfferDetails: refreshList: getOrderDetailsByReceiptCode: CATCH: error:", error);
+                    this.setState({ gotOfferDetails: true, refreshing: false, });
+                });
+        }
     }
 
     closeModalNotify() {
@@ -171,7 +197,7 @@ export default class OfferDetail extends React.Component {
         // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
         let offerQty = null;
-        if (this.offer.offer_status === 'U') {
+        if (this.offer.offer_state === 'U') {
             let allQtys = [];
             if (Config.exists("offer_qty", this.offer)) {
                 // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
@@ -285,13 +311,19 @@ export default class OfferDetail extends React.Component {
                         <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                         <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                     </View> */}
-                    {/* <View style={styles.distanceAndAddressWraper}>
+                    <View style={styles.distanceAndAddressWraper}>
+                        <View style={styles.storeAndDistanceWrapper}>
+                            <DGText style={styles.storeNameText}>{this.offer.store_name}</DGText>
+                            <DGText style={styles.postalAddressText}>{this.offer.postal_address}</DGText>
+                        </View>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
                             <DGText style={styles.distanceText}>{this.offer.distance}{Config.i18n("storeDistance")}</DGText>
                         </View>
-                        <DGText style={styles.postalAddressText}>{this.offer.postal_address}</DGText>
-                    </View> */}
+                    </View>
+                </View>
+                <View style={styles.productNameWrapper}>
+                    <DGText style={styles.productName}>{this.offer.product_name}</DGText>
                 </View>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
@@ -301,9 +333,9 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
-                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {this.offer.pickup_start_time} - {this.offer.pickup_end_time}</DGText>
-                            <DGText style={styles.pickupText}>{this.offer.store_name}</DGText>
-                            <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText>
+                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
+                            {/* <DGText style={styles.pickupText}>{this.offer.store_name}</DGText>
+                            <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>
                         <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
                             <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
@@ -311,9 +343,7 @@ export default class OfferDetail extends React.Component {
                     </View>
                 </View>
                 <View style={styles.lower}>
-                    <View style={styles.productNameWrapper}>
-                        <DGText style={styles.productName}>{this.offer.product_name}</DGText>
-                    </View>
+
                     {lowerBody}
                 </View>
             </View>
@@ -459,8 +489,11 @@ const styles = StyleSheet.create({
         padding: 10,
         justifyContent: 'flex-end',
         // borderWidth: 1, borderColor: 'red',
-        // backgroundColor: 'yellow',
-        backgroundColor: Styles.colors.whiteOverlay,
+        // backgroundColor: 'yellowgreen',
+        backgroundColor: Styles.colors.pricesColor2,
+        borderRadius: 10,
+        // backgroundColor: Styles.colors.whiteOverlay,
+        // backgroundColor: Styles.colors.lightBlue1,
     },
     itemPriceLeftWrapper: {
         // borderWidth: 1, borderColor: 'red',
@@ -472,7 +505,8 @@ const styles = StyleSheet.create({
         marginRight: 5,
         fontSize: 30,
         // lineHeight: 30,
-        color: Styles.colors.textBlue,
+        // color: Styles.colors.textBlue,
+        color: Styles.colors.textWhite,
     },
     itemPriceRightWrapper: {
         // borderWidth: 1, borderColor: 'green',
@@ -514,21 +548,26 @@ const styles = StyleSheet.create({
         // backgroundColor: 'red',
     },
     distanceAndAddressWraper: {
+        flexDirection: 'row',
         alignItems: 'center',
         marginTop: 10,
     },
     distanceWrapper: {
         flexDirection: 'row',
+        marginLeft: 20,
     },
     distanceIcon: {
         fontFamily: Styles.fonts.awesomeSolid,
         marginRight: 5,
+    },
+    storeNameText: {
     },
     postalAddressText: {
         color: Styles.colors.disabledGrey,
     },
     mid: {
         flexDirection: 'row',
+        marginTop: 20,
         marginHorizontal: 10,
         padding: 10,
         borderRadius: 10,
@@ -537,7 +576,7 @@ const styles = StyleSheet.create({
     },
     midLeft: {
         // flex: 1,
-        width: 100,
+        width: 75,
         justifyContent: 'center',
         alignItems: 'center',
         borderRightWidth: 0.5,
@@ -545,6 +584,9 @@ const styles = StyleSheet.create({
     },
     inputPicker: {
         width: 50,
+        height: 30,
+        // borderWidth: 1, borderColor: 'red',
+        // backgroundColor: 'yellow',
     },
     itemQtyText: {
         fontFamily: Styles.fonts.mainFontBold,
@@ -585,7 +627,7 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'red',
     },
     productNameWrapper: {
-        marginTop: 15,
+        // marginTop: 15,
     },
     productName: {
         fontFamily: Styles.fonts.mainFontBold,

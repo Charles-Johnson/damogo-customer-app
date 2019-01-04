@@ -217,6 +217,7 @@ class Config {
     // LANG
     // =======================================================================
 
+    // Gets strings for the language of the given key.
     i18n = function (inKey, inParams) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
 
@@ -234,6 +235,43 @@ class Config {
         else {
             this.log(5, "Config.i18n: STRING KEY NOT FOUND: this.lang:", this.lang, " inKey:", inKey);
             return "";
+        }
+    }
+
+    // Formats time in the regional preference.
+    i18nTime = function (inString) {
+        let returnStr = inString;
+
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+
+        if (this.exists(this.lang, Lang) && this.exists("timeAM", Lang[this.lang]) && this.exists("timePM", Lang[this.lang])) {
+            const timeArr = inString.split(":");
+            let hours = parseInt(timeArr[0]);
+
+            const marker = hours >= 12 ? this.i18n("timePM") : this.i18n("timeAM");  // Determine AM/PM
+            hours = ((hours + 11) % 12) + 1;  // Convert into 12hr format, preserving noon at 12.
+
+            if (this.lang === "en") {
+                returnStr = hours + ":" + timeArr[1] + " " + marker;
+            }
+            else if (this.lang === "ko") {
+                returnStr = marker + " " + hours + ":" + timeArr[1];
+            }
+        }
+        else {
+            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
+        }
+
+        return returnStr;
+    }
+
+    // Toggling between languages.
+    toggleLanguage() {
+        if (this.lang === "en") {
+            return this.setToStorage("lang", "ko")
+        }
+        else {
+            return this.setToStorage("lang", "en")
         }
     }
 

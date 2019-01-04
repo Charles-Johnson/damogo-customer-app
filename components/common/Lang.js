@@ -1,5 +1,7 @@
 class Lang {
     en = {
+        name: "ENGLISH",
+        name_ko: "한국어",
         // General
         alertCancel: "Cancel",
         alertDiscard: "Discard",
@@ -9,6 +11,8 @@ class Lang {
         alertClose: "CLOSE",
         alertLogin: "LOGIN",
         alertOk: "OK",
+        timePM: "PM",
+        timeAM: "AM",
         currencySymbolPrefix: "",
         currencySymbolPostfix: "₩",
         alertLoginToContinueTitle: "Login to Continue",
@@ -113,10 +117,24 @@ class Lang {
         notificationsPickedupTitle: "Thank you!",
         notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
         notificationsPickedupButton: "REVIEW",
+        // Settings
+        settingsLanguageTitle: "LANGUAGE",
+        settingsLanguageText: "Change language to (requires restart.): ",
+        settingsNotificationsTitle: "NOTIFICATIONS",
+        settingsNotificationsEnable: "Enable notifications for new customer purchases.",
+        settingsNotificationsMute: "Mute notification sounds.",
+        // settingsDefaultPickupTitle: "DEFAULT PICKUP TIMES",
+        settingsChangePasswordTitle: "CHANGE PASSWORD",
+        settingsChangePasswordText: "Passwords must be at least 6 characters.",
+        settingsChangePasswordOld: "Old Password",
+        settingsChangePasswordNew: "New Password",
+        settingsChangePasswordConfirm: "Confirm New Password",
+        settingsChangePasswordButton: "SAVE PASSWORD",
     }
 
     ko = {
-
+        name: "한국어",
+        name_en: "ENGLISH",
     }
 }
 

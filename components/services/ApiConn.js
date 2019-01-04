@@ -354,14 +354,14 @@ class ApiConn {
         });
     }
 
-    getOfferDetails = function (inOfferId, inProductId, inOrderId) {
-        Config.log(3, "ApiConn: getOfferDetails: inOfferId:", inOfferId, "inProductId", inProductId, "inOrderId", inOrderId);
+    getOfferDetails = function (inStoreId, inProductId, inOrderId) {
+        Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId);
 
         const jsonObj = {
             route: 'get_store_offer_by_id',
             session_id: Config.sessionToken,
             params: {
-                store_id: inOfferId,
+                store_id: inStoreId,
                 product_id: inProductId,
                 order_id: inOrderId,
             }
@@ -371,6 +371,31 @@ class ApiConn {
             this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOfferDetails: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
+
+    getOrderDetailsByReceiptCode = function (inReceiptCode) {
+        Config.log(3, "ApiConn: getOrderDetailsByReceiptCode: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'get_store_order_by_receipt_code',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {

@@ -157,11 +157,11 @@ export default class FilterModal extends React.Component {
                             <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
                             <View style={styles.modalPickupHoursWrapper}>
                                 <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
-                                    <DGText style={[styles.modalText, styles.modalPickupText]}>{this.state.pickup_start_time}</DGText>
+                                    <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_start_time)}</DGText>
                                 </TouchableOpacity>
                                 <DGText style={[styles.modalText, styles.modalPickupText]}>-</DGText>
                                 <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_end_time")}>
-                                    <DGText style={[styles.modalText, styles.modalPickupText]}>{this.state.pickup_end_time}</DGText>
+                                    <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_end_time)}</DGText>
                                 </TouchableOpacity>
                             </View>
                         </View>

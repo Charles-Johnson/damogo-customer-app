@@ -105,16 +105,16 @@ export default class StoreOffers extends React.Component {
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View>
-                            <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText>
+                            <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText>
                             <DGText style={styles.numOffersText}>{thisItem.num_offers} {Config.i18n("itemsAvailable")}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>
+                            <View style={styles.itemPriceRightWrapper}>
+                                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{thisItem.original_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                            </View>
                             <View style={styles.itemPriceLeftWrapper}>
                                 <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{thisItem.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText>
-                            </View>
-                            <View style={styles.itemPriceRightWrapper}>
-                                <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText>
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{thisItem.original_price}{Config.i18n("currencySymbolPostfix")}</DGText>
                             </View>
                         </View>
                     </View>
@@ -142,9 +142,8 @@ export default class StoreOffers extends React.Component {
         //         <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
         //     </View>
         // );
-
-        return (
-            <View style={[Styles.common.mainBody, styles.mainBody]}>
+        const flatListHeader = (
+            <View style={styles.listHeader}>
                 <View style={styles.upper}>
                     <View style={styles.favoritesWrapper}>
                         <DGFavorites
@@ -182,19 +181,24 @@ export default class StoreOffers extends React.Component {
                         <DGText style={styles.homepage}>{this.store.homepage}</DGText>
                     </View>
                 </View>
-                <View style={styles.lower}>
-                    <FlatList
-                        style={styles.flatList}
-                        data={this.offers}
-                        renderItem={(item) => this.renderListItem(item)}
-                        keyExtractor={(item, index) => index.toString()}
-                        extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                        onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                        refreshing={this.state.refreshing}
+            </View>
+        );
+
+        return (
+            <View style={[Styles.common.mainBody, styles.mainBody]}>
+                {/* <View style={styles.lower}> */}
+                <FlatList
+                    style={styles.flatList}
+                    data={this.offers}
+                    renderItem={(item) => this.renderListItem(item)}
+                    keyExtractor={(item, index) => index.toString()}
+                    extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                    onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                    refreshing={this.state.refreshing}
                     // numColumns={2}
-                    // ListHeaderComponent={flatListHeader}
-                    />
-                </View>
+                    ListHeaderComponent={flatListHeader}
+                />
+                {/* </View> */}
             </View>
         );
     }
@@ -298,6 +302,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'blue',
+        marginBottom: 10,
     },
     midLeft: {
         flex: 1,
@@ -389,7 +394,8 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
     },
     itemPricesWrapper: {
-        flexDirection: 'row',
+        // flexDirection: 'row',
+        // borderWidth: 1, borderColor: 'red',
     },
     itemPriceLeftWrapper: {
         // borderWidth: 1, borderColor: 'red',
@@ -397,7 +403,8 @@ const styles = StyleSheet.create({
     itemPriceSale: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 20,
-        color: Styles.colors.textBlue,
+        // color: Styles.colors.textBlue,
+        color: Styles.colors.pricesColor2,
     },
     itemPriceRightWrapper: {
         // borderWidth: 1, borderColor: 'green',
@@ -406,6 +413,7 @@ const styles = StyleSheet.create({
         fontSize: 10,
     },
     itemPriceOriginal: {
+        textAlign: 'right',
         fontSize: 14,
         lineHeight: 14,
         textDecorationLine: 'line-through',
