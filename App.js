@@ -35,6 +35,8 @@ import AllReceipts from './components/AllReceipts';
 import StoreOffers from './components/StoreOffers';
 import OfferDetail from './components/OfferDetail';
 
+import Notifications from './components/services/Notifications';
+
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
     "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
@@ -45,6 +47,14 @@ YellowBox.ignoreWarnings([
 // TODO
 // all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
+    componentDidMount() {
+        Notifications.startListeners();
+    }
+
+    componentWillUnmount() {
+        Notifications.stopListeners();
+    }
+
     // Trying to catch errors... not sure if this works?
     componentDidCatch(error, info) {
         Config.log(3, "App: componentDidCatch: error:", error, "info:", info);

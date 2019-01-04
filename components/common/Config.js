@@ -66,7 +66,7 @@ class Config {
     // Other data that's not part of the user data
     lat = 0;
     lon = 0;
-
+    deviceToken = "";
 
     // =======================================================================
     // INIT AND LOGOUT

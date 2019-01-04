@@ -4,6 +4,7 @@ import {
 
 import Config from '../common/Config';
 import GeoDistance from './GeoDistance';
+import Notifications from './Notifications';
 
 class ApiConn {
 
@@ -83,7 +84,7 @@ class ApiConn {
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
                     this._newOffersReceived();  // Even if no offers, need to let listeners know.
                 });
@@ -152,7 +153,7 @@ class ApiConn {
     //             .catch((error) => {
     //                 // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
     //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+    //                 else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
     //                 // this._newTemplatesReceived(null, false);
     //                 this._newTemplatesReceived(null);
@@ -200,7 +201,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -232,7 +233,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -264,7 +265,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -295,7 +296,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -318,7 +319,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -347,7 +348,7 @@ class ApiConn {
                     // Let the caller figure out the errors on this one. There are a couple cases where it will not succeed, but
                     // it should not be an outright error. For example, if the user tried to buy more than was available.
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    // else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -374,7 +375,7 @@ class ApiConn {
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -404,7 +405,7 @@ class ApiConn {
                     })
                     .catch((error) => {
                         if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         reject(error);
                     });
             });
@@ -431,7 +432,7 @@ class ApiConn {
                     })
                     .catch((error) => {
                         if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         reject(error);
                     });
             });
@@ -439,12 +440,20 @@ class ApiConn {
     }
 
     // To get the store profile data. Only requires the sessionToken.
-    getProfile = function () {
-        Config.log(3, "ApiConn: getProfile.");
+    checkinAndGetProfile = async function () {
+        Config.log(3, "ApiConn: checkinAndGetProfile.");
+
+        try {
+            await Notifications.getDeviceToken();
+        }
+        catch (error) {
+            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERROR:", error);
+        }
 
         const jsonObj = {
-            route: 'get_profile',
+            route: 'check_in_and_get_profile',
             session_id: Config.sessionToken,
+            device_id: Config.deviceToken,
             params: {}
         }
 
@@ -454,12 +463,14 @@ class ApiConn {
             return new Promise((resolve, reject) => {
                 this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
                     .then((result) => {
-                        Config.log(5, "ApiConn: getProfile: result:", result);
+                        Config.log(5, "ApiConn: checkinAndGetProfile: result:", result);
                         resolve(result);
                     })
                     .catch((error) => {
-                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        if (error.indexOf("ERR_06") === -1) {
+                            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                        }
                         reject(error);
                     });
             });
@@ -493,7 +504,7 @@ class ApiConn {
                     })
                     .catch((error) => {
                         if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert("Sorry!", "We're experiencing temporary difficulty with our servers. Please try again, later!");
+                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         reject(error);
                     });
             });
@@ -501,13 +512,19 @@ class ApiConn {
     };
 
     // Use to do the login. Only requires an id_token.
-    loginRequest = function (id_token, device_id) {
-        Config.log(3, "ApiConn: loginRequest: id_token:", id_token, " device_id", device_id);
+    loginRequest = async function (id_token) {
+        Config.log(3, "ApiConn: loginRequest: id_token:", id_token);
 
-        if (!Config.exists(device_id)) device_id = "";  // In case the device_id was not sent or null.
+        try {
+            await Notifications.getDeviceToken();
+        }
+        catch (error) {
+            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERRROR:", error);
+        }
+
         const jsonObj = {
             id_token: id_token,
-            device_id: device_id,
+            device_id: Config.deviceToken,
         }
 
         if (Config.STUB_DATA)

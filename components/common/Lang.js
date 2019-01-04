@@ -8,10 +8,13 @@ class Lang {
         alertDelete: "DELETE",
         alertClose: "CLOSE",
         alertLogin: "LOGIN",
+        alertOk: "OK",
         currencySymbolPrefix: "",
         currencySymbolPostfix: "₩",
         alertLoginToContinueTitle: "Login to Continue",
         alertLoginToContinueText: "You'll have to login to use this function.",
+        alertServerErrorTitle: "Sorry!",
+        alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
         // Splash
         logoTagLine: "Save on food. Stop waste.",
         // Login
@@ -106,7 +109,10 @@ class Lang {
         notificationModalText: "Select a time to receive a notification before the pick up time.",
         // All Favorites
         allFavoritesHeader: "Favorites",
-        // Stores Map
+        // Notifications
+        notificationsPickedupTitle: "Thank you!",
+        notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
+        notificationsPickedupButton: "REVIEW",
     }
 
     ko = {

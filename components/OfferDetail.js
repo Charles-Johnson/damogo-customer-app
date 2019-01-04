@@ -45,6 +45,12 @@ export default class OfferDetail extends React.Component {
     componentDidMount() {
         Config.log(3, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id);
 
+        if (Config.exists('action', this.props.navigation.state.params)) {
+            if (this.props.navigation.state.params.action === "REVIEW") {
+                this.setState({ displayRating: true, });
+            }
+        }
+
         this.getOfferDetails();
     }
 

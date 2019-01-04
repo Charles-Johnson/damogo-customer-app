@@ -47,14 +47,14 @@ export default class Login extends React.Component {
             Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
             // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
-            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token, "");
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
             Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
             if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
                 await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                 // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                var profileData = await ApiConn.getProfile();
+                var profileData = await ApiConn.checkinAndGetProfile();
 
                 if (Config.setAppData(profileData)) {
                     this.setState({ requestLoading: false });  // Always close this box after doing our work.

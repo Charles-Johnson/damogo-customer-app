@@ -79,10 +79,10 @@ export default class Splash extends React.Component {
             if (sessionToken !== null && sessionToken !== "") {  // See if there's already a sessionToken.
                 Config.log(5, "Splash: componentDidMount: sessionToken:", sessionToken);
 
-                const custData = await ApiConn.getProfile();  // Try to get the profile to see of the cust names match up. Shallow test for session.
+                const custData = await ApiConn.checkinAndGetProfile();  // Get profile data. Also checks session on backend.
                 Config.log(5, "Splash: componentDidMount: custData:", custData);
 
-                if (Config.userDataMatchesAppConfig(custData)) {
+                if (Config.userDataMatchesAppConfig(custData)) { // See if profile cust names match up. Shallow test for session.
                     Config.setNonAsyncKeys(custData);  // Set the cust data into Config.
 
                     await ApiConn.loadFavorites();  // Load the user favorites.
@@ -97,7 +97,7 @@ export default class Splash extends React.Component {
             Config.log(1, "Splash: componentDidMount: CATCH: err:", err);
             try {
                 const jsonObj = JSON.parse(err);
-                if (jsonObj !== null && jsonObj.status == "ERR_05") {
+                if (jsonObj !== null && jsonObj.status == "ERR_06") {
                     Alert.alert(Config.i18n("alertSessionErrorTitle"), Config.i18n("alertSessionErrorText"));
                     this.waitAndMoveTo("Login");
                     return;  // Short-circuit return. 
@@ -123,7 +123,8 @@ export default class Splash extends React.Component {
                 actions: [NavigationActions.navigate({ routeName: nextScreen })],
             });
             this.props.navigation.dispatch(resetAction);
-        }, 500);
+            // }, 500);
+        }, 0);
     }
 
     render() {
