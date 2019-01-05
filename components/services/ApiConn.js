@@ -517,22 +517,21 @@ class ApiConn {
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }
 
-    // TODO backend
-    signUp = async function (id_token, fullName, phone) {
-        Config.log(3, "ApiConn: signUp: token:", id_token);
+    signUp = async function (fullName, email) {
+        Config.log(3, "ApiConn: signUp: fullName:", fullName, "email:", email);
 
-        try {
-            await Notifications.getDeviceToken();
-        }
-        catch (error) {
-            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERRROR:", error);
-        }
+        // try {
+        //     await Notifications.getDeviceToken();
+        // }
+        // catch (error) {
+        //     Config.log(1, "ApiConn: signUp: getDeviceToken: ERROR:", error);
+        // }
 
         const jsonObj = {
-            id_token: id_token,
-            device_id: Config.deviceToken,
+            // id_token: id_token,
+            // device_id: Config.deviceToken,
             fullName,
-            phone
+            email,
         }
 
         if (Config.STUB_DATA)

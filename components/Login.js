@@ -153,7 +153,7 @@ export default class Login extends React.Component {
                             placeholder={Config.i18n("placeholderEmail")}
                             onChangeText={(inStr) => { this.setState({ email: inStr }); }}
                             value={this.state.email}
-                            icon={'\uf007'}
+                            icon={'\uf0e0'}
                         />
                         <DGTextInput
                             style={styles.inputPass}

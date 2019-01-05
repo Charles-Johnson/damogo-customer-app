@@ -8,19 +8,19 @@ import Lang from './Lang';
 import BuildVersion from '../../build.json';
 
 class Config {
-    versionNum = "a.0.1.0";  // EDIT THIS VALUE IN batch.json!
+    versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.101/";
-    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN batch.json! build.json?
+    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
     customerServiceEmail = "cs@damogo.com";
 
-    LOG_LEVEL = 5;  // EDIT THIS VALUE IN batch.json!
+    LOG_LEVEL = 5;  // EDIT THIS VALUE IN build.json!
     // STUB_DATA = true;
-    STUB_DATA = false;  // EDIT THIS VALUE IN batch.json!
-    SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN batch.json!
+    STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
+    SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN build.json!
     // SHOW_ERROR_ALERTS = false;
 
     // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
