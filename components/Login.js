@@ -31,10 +31,10 @@ export default class Login extends React.Component {
         this.state = {
             toggleRefresh: false,
             requestLoading: false,  // Loading spinner.
-            // email: "",
-            // pass: "",
-            email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
-            pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
+            email: "",
+            pass: "",
+            // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
+            // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
     }
 

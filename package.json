@@ -10,6 +10,7 @@
     "react": "16.6.1",
     "react-native": "0.57.7",
     "react-native-app-intro-slider": "^1.0.1",
+    "react-native-code-push": "^5.5.1",
     "react-native-firebase": "^5.1.1",
     "react-native-image-picker": "^0.27.2",
     "react-native-maps": "^0.22.1",
