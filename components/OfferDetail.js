@@ -33,15 +33,17 @@ export default class OfferDetail extends React.Component {
     receipt_code = (Config.exists('receipt_code', this.props.navigation.state.params)) ? this.props.navigation.state.params.receipt_code : "";
 
     offer = null;
+    showReviewDialog = false;
 
     state = {
-        gotOfferDetails: false,
+        gotOfferDetail: false,
         offer_qty: 1,
         displayNotify: false,
-        displayRating: false,
+        displayRating: true,
         displayQR: false,
         refreshing: true,
     }
+
 
     componentDidMount() {
         Config.log(3, "OfferDetail: componentDidMount.");
@@ -49,22 +51,53 @@ export default class OfferDetail extends React.Component {
 
         if (Config.exists('action', this.props.navigation.state.params)) {
             if (this.props.navigation.state.params.action === "REVIEW") {
-                this.setState({ displayRating: true, });
+                showReviewDialog = true;
             }
         }
 
-        this.getOfferDetails();
+        Config.addNotificationsListener(this.notificationsUpdatedHandler);  // Listen for notifications.
+
+        this.getOfferDetail();
     }
 
-    getOfferDetails() {
-        Config.log(3, "OfferDetail: getOfferDetails.");
+    componentWillUnmount() {
+        Config.log(3, "OfferDetail: componentWillUnmount.");
+
+        Config.removeNotificationsListener(this.notificationsUpdatedHandler);
+    }
+
+    notificationsUpdatedHandler = (data) => {
+        Config.log(3, "OfferDetail: notificationsUpdatedHandler: handler: List updated.");
+
+        if (Config.exists('receipt_code', data)) {
+            // First, close other dialog/modals.
+            this.setState({
+                displayNotify: false,
+                displayQR: false,
+                displayRating: false,
+            });
+
+            if (Config.exists('type', data) && data.type === "PICKEDUP") {
+                this.showReviewDialog = true;
+            }
+
+            this.receipt_code = data.receipt_code;
+            this.getOfferDetail();
+        }
+
+        // this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
+        // this.refreshList();  // So that the numbers update, as well.
+    }
+
+    getOfferDetail() {
+        Config.log(3, "OfferDetail: getOfferDetail.");
 
         this.setState({ refreshing: true, });
 
         if (this.receipt_code === "") {
             ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
                 .then((results) => {
-                    Config.log(5, "OfferDetails: refreshList: getOfferDetails: results:", results);
+                    Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
 
@@ -73,20 +106,20 @@ export default class OfferDetail extends React.Component {
                     // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
 
                     this.setState({
-                        gotOfferDetails: true,
+                        gotOfferDetail: true,
                         refreshing: false,
                         // offer_qty: newNum,
                     });
                 })
                 .catch((error) => {
-                    Config.log(1, "OfferDetails: refreshList: getOfferDetails: CATCH: error:", error);
-                    this.setState({ gotOfferDetails: true, refreshing: false, });
+                    Config.log(1, "OfferDetail: refreshList: getOfferDetail: CATCH: error:", error);
+                    this.setState({ gotOfferDetail: true, refreshing: false, });
                 });
         }
         else {
             ApiConn.getOrderDetailsByReceiptCode(this.receipt_code)
                 .then((results) => {
-                    Config.log(5, "OfferDetails: refreshList: getOrderDetailsByReceiptCode: results:", results);
+                    Config.log(5, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:", results);
 
                     this.offer = results;
 
@@ -95,14 +128,17 @@ export default class OfferDetail extends React.Component {
                     // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
 
                     this.setState({
-                        gotOfferDetails: true,
+                        gotOfferDetail: true,
                         refreshing: false,
                         // offer_qty: newNum,
+                        displayRating: this.showReviewDialog,
                     });
+
+                    this.showReviewDialog = false;  // Reset the flag.
                 })
                 .catch((error) => {
-                    Config.log(1, "OfferDetails: refreshList: getOrderDetailsByReceiptCode: CATCH: error:", error);
-                    this.setState({ gotOfferDetails: true, refreshing: false, });
+                    Config.log(1, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: CATCH: error:", error);
+                    this.setState({ gotOfferDetail: true, refreshing: false, });
                 });
         }
     }
@@ -114,7 +150,7 @@ export default class OfferDetail extends React.Component {
     }
 
     newNotifyTime(inTime) {
-        Config.log(3, "OfferDetail: getOfferDetails: inTime:", inTime);
+        Config.log(3, "OfferDetail: newNotifyTime: inTime:", inTime);
 
         this.closeModalNotify();
     }
@@ -129,6 +165,20 @@ export default class OfferDetail extends React.Component {
         Config.log(3, "OfferDetail: newRating: inNew:", inNew);
 
         this.closeModalRating();
+
+        this.setState({ refreshing: true, });
+
+        ApiConn.addRating(this.offer.store_id, this.offer.order_id, inNew)
+            .then(() => {
+                Config.log(5, "OfferDetail: newRating: addRating.");
+
+                this.setState({ refreshing: false, });
+            })
+            .catch((error) => {
+                Config.log(1, "OfferDetail: newRating: addRating: CATCH: error:", error);
+
+                this.setState({ refreshing: false, });
+            });
     }
 
     closeModalQR() {
@@ -152,11 +202,11 @@ export default class OfferDetail extends React.Component {
 
                     this.setState({ refreshing: false, });
 
-                    this.getOfferDetails();  // Get the info again, and refresh display!
+                    this.getOfferDetail();  // Get the info again, and refresh display!
 
                     if (Config.exists('refresh', this.props.navigation.state.params)
                         && typeof this.props.navigation.state.params.refresh === 'function')
-                        this.props.navigation.state.params.refresh();  // Refresh the parent's list, as well.
+                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
                 })
                 .catch((error) => {
                     Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
@@ -181,7 +231,7 @@ export default class OfferDetail extends React.Component {
         }
     }
 
-    renderOfferDetails() {
+    renderOfferDetail() {
         // Store pic or default pic.
         const offerPic = (Config.exists("image_path", this.offer)) ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
 
@@ -226,24 +276,43 @@ export default class OfferDetail extends React.Component {
 
         let lowerBody = null;
         if (this.offer.receipt_code !== "") {
-            Config.log(5, "OfferDetail: renderOfferDetails: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id);
+            Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id);
             if (this.offer.customer_user_id !== "" && Config.user_id !== "" && this.offer.customer_user_id === ("" + Config.user_id)) {
-                lowerBody = (
-                    <View style={styles.lowerBodyWrapper}>
-                        <View style={styles.lowerBodyBoughtWrapper}>
-                            <View style={styles.lowerBodyBoughtTextWrapper}>
-                                <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerBoughtTitle")}</DGText>
-                                <DGText style={styles.lowerBodyBoughtText}>{Config.i18n("offerBoughtText")}</DGText>
+
+                if (this.offer.offer_state === 'S') {
+                    lowerBody = (
+                        <View style={styles.lowerBodyWrapper}>
+                            <View style={styles.lowerBodyBoughtWrapper}>
+                                <View style={styles.lowerBodyBoughtTextWrapper}>
+                                    <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerBoughtTitle")}</DGText>
+                                    <DGText style={styles.lowerBodyBoughtText}>{Config.i18n("offerBoughtText")}</DGText>
+                                </View>
+                                <DGButton
+                                    style={styles.lowerBodyQRButton}
+                                    text={'\uf029'}
+                                    textStyle={styles.lowerBodyQRButtonText}
+                                    onPress={() => this.setState({ displayQR: true, })}
+                                />
                             </View>
-                            <DGButton
-                                style={styles.lowerBodyQRButton}
-                                text={'\uf029'}
-                                textStyle={styles.lowerBodyQRButtonText}
-                                onPress={() => this.setState({ displayQR: true, })}
-                            />
                         </View>
-                    </View>
-                );
+                    );
+                }
+                else {
+                    const dateTimeArr = this.offer.pickedup_datetime.split(" ");
+                    const newDate = dateTimeArr[0];
+                    const newTime = Config.i18nTime(dateTimeArr[1]);
+
+                    lowerBody = (
+                        <View style={styles.lowerBodyWrapper}>
+                            <View style={styles.lowerBodyBoughtWrapper}>
+                                <View style={styles.lowerBodyPickedUpTextWrapper}>
+                                    <DGText style={styles.lowerBodyPickedUpTitle}>{Config.i18n("offerPickedUpTitle")}</DGText>
+                                    <DGText style={styles.lowerBodyPickedUpText}>{Config.i18n("offerPickedUpText", [(newDate + " " + newTime)])}</DGText>
+                                </View>
+                            </View>
+                        </View>
+                    );
+                }
 
             } else {
                 lowerBody = (
@@ -268,7 +337,7 @@ export default class OfferDetail extends React.Component {
             lowerBody = (
                 <View style={styles.lowerBodyWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
-                        <DGText style={styles.productBuyPrice}>{Config.i18n("currencySymbolPrefix") + this.offer.sale_price + Config.i18n("currencySymbolPostfix")}</DGText>
+                        <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.offer.sale_price)}</DGText>
                     </View>
                     <View style={styles.productBuyButtonWrapper}>
                         <DGButton
@@ -294,11 +363,11 @@ export default class OfferDetail extends React.Component {
                         </View>
                         <View style={[styles.itemPricesWrapper, Styles.common.dropShadow]}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{this.offer.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(this.offer.sale_price)}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 <DGText style={styles.itemPriceDiscount}>-{this.offer.discount}%</DGText>
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{this.offer.original_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(this.offer.original_price)}</DGText>
                             </View>
                         </View>
                     </View>
@@ -363,9 +432,9 @@ export default class OfferDetail extends React.Component {
             bodyView = (<LoadingPopup />);
         }
         else {
-            // else if (this.state.gotOfferDetails && this.offer !== null) {
+            // else if (this.state.gotOfferDetail && this.offer !== null) {
             headerName = this.offer.product_name;
-            bodyView = this.renderOfferDetails();
+            bodyView = this.renderOfferDetail();
             receipt_code = this.offer.receipt_code;
             // notifyTime = this.offer.pickup_start_time;
             // ratingScore = this.offer.rating;
@@ -421,7 +490,7 @@ export default class OfferDetail extends React.Component {
                     title={headerName}
                     right={{
                         icon: '\uf1e0',
-                        onPress: () => { Config.log(3, "OfferDetails: render: Header: right icon pressed."); },
+                        onPress: () => { Config.log(3, "OfferDetail: render: Header: right icon pressed."); },
                     }}
                 />
                 {bodyView}
@@ -670,6 +739,23 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     lowerBodyBoughtText: {},
+    lowerBodyPickedUpTextWrapper: {
+        width: '100%',
+        padding: 20,
+        borderRadius: 10,
+        backgroundColor: Styles.colors.darkBlue2,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    lowerBodyPickedUpTitle: {
+        fontSize: 50,
+        color: Styles.colors.textWhite,
+    },
+    lowerBodyPickedUpText: {
+        fontSize: 14,
+        color: Styles.colors.textWhite,
+        textAlign: 'center',
+    },
     lowerBodyQRButton: {
         width: 100,
         height: 100,

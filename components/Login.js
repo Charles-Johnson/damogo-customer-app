@@ -60,10 +60,10 @@ export default class Login extends React.Component {
                 var profileData = await ApiConn.checkinAndGetProfile();
 
                 if (Config.setAppData(profileData)) {
-                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
                     await ApiConn.loadFavorites();  // Load the user's favorites.
 
+                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
                     const resetAction = StackActions.reset({  // Redirect to MainDrawer.
                         index: 0,
                         actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],

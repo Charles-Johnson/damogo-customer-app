@@ -169,7 +169,7 @@ class Notifications {
                     if (inNotification._data.type === "PICKEDUP") {
                         Alert.alert(
                             Config.i18n("notificationsPickedupTitle"),
-                            COnfig.i18n("notificationsPickedupText"),
+                            Config.i18n("notificationsPickedupText"),
                             [
                                 {
                                     text: Config.i18n("alertCancel"),
@@ -178,12 +178,14 @@ class Notifications {
                                 {
                                     text: Config.i18n("notificationsPickedupButton"),
                                     onPress: () => {
-                                        Config.mainNavigation.navigate(
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+
+                                        Config.mainNavigation.navigate(  // Then open OfferDetails.
                                             "OfferDetail",
                                             {
                                                 receipt_code: inNotification._data.receipt_code,
                                                 action: "REVIEW",
-                                            })
+                                            });
                                     }
                                 }
                             ],
@@ -201,6 +203,8 @@ class Notifications {
                                 {
                                     text: Config.i18n("notificationsCancelledButton"),
                                     onPress: () => {
+                                        Config.notifyNotificationsListeners(_data);  // If OfferDetails is already open, refresh.
+
                                         Config.mainNavigation.navigate(
                                             "OfferDetail",
                                             {
