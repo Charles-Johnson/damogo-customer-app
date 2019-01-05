@@ -10,33 +10,13 @@ import AppIntroSlider from 'react-native-app-intro-slider';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
+import DGLanguageToggle from './common/DGLanguageToggle';
 
 
 export default class Carousel extends React.Component {
-
-    slides = [
-        {
-            key: 'carouselOne',
-            title: Config.i18n("slideOneTitle"),
-            text: Config.i18n("slideOneText"),
-            icon: '\uf4d3',
-            backgroundColor: Styles.colors.carouselSlide1Background,
-        },
-        {
-            key: 'carouselTwo',
-            title: Config.i18n("slideTwoTitle"),
-            text: Config.i18n("slideTwoText"),
-            icon: '\uf582',
-            backgroundColor: Styles.colors.carouselSlide2Background,
-        },
-        {
-            key: 'carouselThree',
-            title: Config.i18n("slideThreeTitle"),
-            text: Config.i18n("slideThreeText"),
-            icon: '\uf164',
-            backgroundColor: Styles.colors.carouselSlide3Background,
-        },
-    ];
+    state = {
+        toggleRefresh: false,
+    };
 
     _onDone = () => {
         this.props.navigation.navigate("Login");
@@ -49,6 +29,10 @@ export default class Carousel extends React.Component {
                 width: props.width,
                 height: props.height,
             }}>
+                <DGLanguageToggle
+                    textStyle={{ color: Styles.colors.textWhite, borderColor: Styles.colors.textWhite, }}
+                    onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
+                />
                 <View style={{
                     // height: 250,
                     marginTop: 125,
@@ -87,10 +71,33 @@ export default class Carousel extends React.Component {
 
     render() {
         // StatusBar.setTranslucent(true);
+        slides = [
+            {
+                key: 'carouselOne',
+                title: Config.i18n("slideOneTitle"),
+                text: Config.i18n("slideOneText"),
+                icon: '\uf4d3',
+                backgroundColor: Styles.colors.carouselSlide1Background,
+            },
+            {
+                key: 'carouselTwo',
+                title: Config.i18n("slideTwoTitle"),
+                text: Config.i18n("slideTwoText"),
+                icon: '\uf582',
+                backgroundColor: Styles.colors.carouselSlide2Background,
+            },
+            {
+                key: 'carouselThree',
+                title: Config.i18n("slideThreeTitle"),
+                text: Config.i18n("slideThreeText"),
+                icon: '\uf164',
+                backgroundColor: Styles.colors.carouselSlide3Background,
+            },
+        ];
 
         return (
             <AppIntroSlider
-                slides={this.slides}
+                slides={slides}
                 renderItem={this._renderItem}
                 onDone={this._onDone}
                 hideNextButton={true}

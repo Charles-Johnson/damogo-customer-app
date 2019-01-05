@@ -71,7 +71,7 @@ export default class SideDrawer extends React.Component {
                 <View style={styles.drawerItemIconWrapper}>
                     <Text style={styles.drawerItemIcon}>{thisIcon}</Text>
                 </View>
-                <Text style={styles.drawerItemText}>{thisName}</Text>
+                <Text style={styles.drawerItemText}>{Config.i18n(thisName)}</Text>
             </TouchableOpacity>
         );
     }

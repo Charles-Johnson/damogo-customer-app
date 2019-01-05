@@ -55,7 +55,7 @@ export default class QRModal extends React.Component {
     render() {
         let qrCodeImg = null;
         if (Config.exists("qrData", this.props) && this.props.qrData !== "") {
-            const qrCode = this.generateQR(this.props.qrData.receipt_code);
+            const qrCode = this.generateQR(JSON.stringify(this.props.qrData));
 
             qrCodeImg = (
                 <View style={styles.qrWrapper}>

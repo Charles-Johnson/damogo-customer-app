@@ -5,6 +5,7 @@ import {
     TouchableWithoutFeedback,
     View,
     Modal,
+    Alert,
 } from 'react-native';
 
 import Styles from './Styles';
@@ -19,10 +20,41 @@ export default class RatingModal extends React.Component {
         ratingScore: 0,
     }
 
+    changesMade = false;
+
     starPressed(inNew) {
-        Config.log(3, "RatingModal: startPressed.");
+        Config.log(3, "RatingModal: starPressed.");
+
+        this.changesMade = true;
 
         this.setState({ ratingScore: inNew, });
+    }
+
+    handleBackPress() {
+        if (this.changesMade) {
+            Alert.alert(
+                Config.i18n("alertChangesMadeTitle"),
+                Config.i18n("alertChangesMadeText"),
+                [
+                    {
+                        text: Config.i18n("alertDiscard"), onPress: () => {
+                            Config.log(5, "RatingModal: handleBackPress: Cancelled.");
+                            this.props.onRequestClose();
+                        }
+                        , style: 'cancel'
+                    },
+                    {
+                        text: Config.i18n("alertSave"), onPress: async () => {
+                            Config.log(5, "RatingModal: handleBackPress: Saving!");
+                            this.props.onNewRating(this.state.ratingScore);
+                        }
+                    },
+                ]);
+        }
+        else {
+            this.props.onRequestClose();
+        }
+
     }
 
     render() {
@@ -34,7 +66,7 @@ export default class RatingModal extends React.Component {
             >
                 <View style={styles.overlay}>
                     <View style={styles.main}>
-                        <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={this.props.onRequestClose}>
+                        <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.handleBackPress()}>
                             <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
                             {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                         </TouchableOpacity>
