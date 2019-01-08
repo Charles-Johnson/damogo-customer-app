@@ -258,7 +258,7 @@ export default class StoreMap extends React.Component {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                {/* <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{thisItem.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText> */}
+                                {/* <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText> */}
                                 {/* <DGFavorites
                                     style={styles.favoritesWrapper}
                                     store={thisItem}
@@ -270,7 +270,7 @@ export default class StoreMap extends React.Component {
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{thisItem.original_price}{Config.i18n("currencySymbolPostfix")}</DGText> */}
+                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText> */}
                             </View>
                         </View>
                     </View>

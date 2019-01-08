@@ -8,19 +8,19 @@ import Lang from './Lang';
 import BuildVersion from '../../build.json';
 
 class Config {
-    versionNum = "a.0.1.0";  // EDIT THIS VALUE IN batch.json!
+    versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
     // apiUrl = "http://192.168.1.101/";
-    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN batch.json! build.json?
+    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
     customerServiceEmail = "cs@damogo.com";
 
-    LOG_LEVEL = 5;  // EDIT THIS VALUE IN batch.json!
+    LOG_LEVEL = 5;  // EDIT THIS VALUE IN build.json!
     // STUB_DATA = true;
-    STUB_DATA = false;  // EDIT THIS VALUE IN batch.json!
-    SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN batch.json!
+    STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
+    SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN build.json!
     // SHOW_ERROR_ALERTS = false;
 
     // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
@@ -217,6 +217,7 @@ class Config {
     // LANG
     // =======================================================================
 
+    // Gets strings for the language of the given key.
     i18n = function (inKey, inParams) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
 
@@ -234,6 +235,59 @@ class Config {
         else {
             this.log(5, "Config.i18n: STRING KEY NOT FOUND: this.lang:", this.lang, " inKey:", inKey);
             return "";
+        }
+    }
+
+    // Formats time in the regional preference.
+    i18nTime = function (inString) {
+        let returnStr = inString;
+
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+
+        if (this.exists(this.lang, Lang) && this.exists("timeAM", Lang[this.lang]) && this.exists("timePM", Lang[this.lang])) {
+            const timeArr = inString.split(":");
+            let hours = parseInt(timeArr[0]);
+
+            const marker = hours >= 12 ? this.i18n("timePM") : this.i18n("timeAM");  // Determine AM/PM
+            hours = ((hours + 11) % 12) + 1;  // Convert into 12hr format, preserving noon at 12.
+
+            if (this.lang === "en") {
+                returnStr = hours + ":" + timeArr[1] + " " + marker;
+            }
+            else if (this.lang === "ko") {
+                returnStr = marker + " " + hours + ":" + timeArr[1];
+            }
+        }
+        else {
+            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
+        }
+
+        return returnStr;
+    }
+
+    // Formats time in the regional preference.
+    i18nCurrency = function (inString) {
+        let returnStr = inString;
+
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+
+        if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang])) {
+            returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
+        }
+        else {
+            this.log(5, "Config.i18n: CURRENCY KEY NOT FOUND: this.lang:", this.lang);
+        }
+
+        return returnStr;
+    }
+
+    // Toggling between languages.
+    toggleLanguage() {
+        if (this.lang === "en") {
+            return this.setToStorage("lang", "ko")
+        }
+        else {
+            return this.setToStorage("lang", "en")
         }
     }
 
@@ -381,6 +435,46 @@ class Config {
         this.log(3, "Config: notifyFavoritesListeners.");
         for (let i = 0; i < this.favoritesListeners.length; i++) {
             if (typeof this.favoritesListeners[i] === 'function') this.favoritesListeners[i]();
+        }
+    };
+
+
+    // =======================================================================
+    // NOTIFICATIONS
+    // =======================================================================
+
+    // // Components that want to know when new things come in. Should be populated with callbacks.
+    notificationsListeners = [];
+
+    // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
+    addNotificationsListener = function (newListener) {
+        this.log(3, "Config: addNotificationsListener: newListener:", newListener);
+        // Toggle the existence of a listener within the notificationsListeners array.
+        const idxListener = this.notificationsListeners.indexOf(newListener);  // Check to see if the newListener is already in the notificationsListeners list.
+        this.log(5, "Config: addNotificationsListener: idxListener:", idxListener, " notificationsListeners:", this.notificationsListeners);
+
+        if (idxListener === -1) {  // If it doesn't exist, add it.
+            const newLen = this.notificationsListeners.push(newListener);
+            return newLen - 1;  // Return the index of the new listener.
+        }
+    };
+
+    // // Convenience function to remove from notificationsListeners. The newListeners should be handlers (functions!).
+    removeNotificationsListener = function (newListener) {
+        this.log(3, "Config: removeNotificationsListener: newListener:", newListener, " notificationsListeners.length:", this.notificationsListeners.length);
+        // Toggle the existence of a listener within the notificationsListeners array.
+        const idxListener = this.notificationsListeners.indexOf(newListener);  // Check to see if the newListener is already in the notificationsListeners list.
+        this.log(5, "Config: removeNotificationsListener: idxListener:", idxListener);
+
+        if (idxListener !== -1) { this.notificationsListeners.splice(idxListener, 1); }  // If it doesn't exist, add it.
+        this.log(5, "Config: removeNotificationsListener: END: notificationsListeners.length:", this.notificationsListeners.length);
+    };
+
+    // // Convenience function to notify everyone on the notificationsListeners list.
+    notifyNotificationsListeners = function (data) {
+        this.log(3, "Config: notifyNotificationsListeners.");
+        for (let i = 0; i < this.notificationsListeners.length; i++) {
+            if (typeof this.notificationsListeners[i] === 'function') this.notificationsListeners[i](data);
         }
     };
 

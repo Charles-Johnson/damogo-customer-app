@@ -17,6 +17,7 @@ import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGButton from './common/DGButton';
+import DGLanguageToggle from './common/DGLanguageToggle';
 
 import ApiConn from './services/ApiConn';
 
@@ -26,12 +27,14 @@ import { StackActions, NavigationActions } from 'react-navigation';
 export default class Login extends React.Component {
     constructor(props) {
         super(props);
+
         this.state = {
+            toggleRefresh: false,
             requestLoading: false,  // Loading spinner.
-            // email: "",
-            // pass: "",
-            email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
-            pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
+            email: "",
+            pass: "",
+            // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
+            // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
     }
 
@@ -63,10 +66,10 @@ export default class Login extends React.Component {
                 var profileData = await ApiConn.checkinAndGetProfile();
 
                 if (Config.setAppData(profileData)) {
-                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
                     await ApiConn.loadFavorites();  // Load the user's favorites.
 
+                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
                     const resetAction = StackActions.reset({  // Redirect to MainDrawer.
                         index: 0,
                         actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
@@ -139,6 +142,10 @@ export default class Login extends React.Component {
         else {
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                    <DGLanguageToggle
+                        textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
+                        onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
+                    />
                     <View style={styles.logoBannerWrapper}>
                         <Image
                             style={styles.logoImg}
@@ -152,7 +159,7 @@ export default class Login extends React.Component {
                             placeholder={Config.i18n("placeholderEmail")}
                             onChangeText={(inStr) => { this.setState({ email: inStr }); }}
                             value={this.state.email}
-                            icon={'\uf007'}
+                            icon={'\uf0e0'}
                         />
                         <DGTextInput
                             style={styles.inputPass}

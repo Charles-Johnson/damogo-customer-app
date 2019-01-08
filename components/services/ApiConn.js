@@ -30,7 +30,7 @@ class ApiConn {
                     if (response.status === 200) {
                         response.text()
                             .then((bodyText) => {
-                                Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+                                // Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
                                 if (bodyText !== null && bodyText !== "") {
                                     try {
                                         let bodyObj = JSON.parse(bodyText);
@@ -92,7 +92,7 @@ class ApiConn {
     }
 
     _newOffersReceived = function (inOffers) {
-        Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
+        // Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
 
         if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
 
@@ -113,75 +113,33 @@ class ApiConn {
         Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
     }
 
+    addRating = function (inStoreId, inOrderId, inScore) {
+        Config.log(3, "ApiConn: addRating: inStoreId:", inStoreId, "inOrderId:", inOrderId, "inScore:", inScore);
 
-    // Used on the AllTemplates component to get a list of templates.
-    // getListOfTemplates = function (limit, offset) {
-    //     Config.log(3, "ApiConn: getListOfTemplates: limit:", limit, "offset:", offset);
-    // getListOfTemplates = function () {
-    //     const jsonObj = {
-    //         route: 'get_templates',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             // limit: limit,
-    //             // offset: offset,
-    //         }
-    //     }
+        const jsonObj = {
+            route: 'add_rating',
+            session_id: Config.sessionToken,
+            params: {
+                store_id: inStoreId,
+                order_id: inOrderId,
+                rating_score: inScore,
+            }
+        }
 
-    //     if (Config.STUB_DATA) {
-    //         Config.log(5, "ApiConn: getListOfTemplates: STUB_DATA!");
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: addRating: result:", result);
 
-    //         // this._newTemplatesReceived(Config.testData.get_templates, true);
-
-    //         // Lazy-loading!
-    //         // let returnArr = [];
-    //         // for (var i = 0; i < limit && Config.testData.get_templates.length > (offset + i); i++) {  // Used var i to use after the loop.
-    //         //     returnArr.push(Config.testData.get_templates[offset + i]);
-    //         // }
-
-    //         // this._newTemplatesReceived(returnArr, (offset === 0));
-
-    //         this._newTemplatesReceived(Config.testData.get_templates);
-    //     }
-    //     else {
-    //         this.fetchJson('damogo_cust/template', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: getListOfTemplates: result:", result);
-    //                 // if (result.length > 0) this._newTemplatesReceived(result, (offset === 0));
-    //                 // else Config.log(5, "ApiConn: getListOfTemplates: No new results to add.");
-    //                 this._newTemplatesReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
-    //             })
-    //             .catch((error) => {
-    //                 // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-
-    //                 // this._newTemplatesReceived(null, false);
-    //                 this._newTemplatesReceived(null);
-    //             });
-    //     }
-    // };
-
-    // _newTemplatesReceived = function (inTemplates, listShouldReset) {
-    // _newTemplatesReceived = function (inTemplates) {
-    //     Config.log(3, "ApiConn: _newTemplatesReceived: inTemplates:", inTemplates);
-
-    //     if (typeof inTemplates === 'undefined' || inTemplates === null) inTemplates = [];  // Check that inTemplates has a value.
-
-    //     // First, empty out the existing lists.
-    //     // if (listShouldReset) {
-    //     Config.allPortions = [];
-    //     Config.allSingles = [];
-    //     // }
-
-    //     // Then, fill in the various lists.
-    //     for (let i = 0; i < inTemplates.length; i++) {
-    //         if (inTemplates[i].product_type === 'P') Config.allPortions.push(inTemplates[i]);
-    //         else if (inTemplates[i].product_type === 'S') Config.allSingles.push(inTemplates[i]);
-    //         else Config.log(1, "ApiConn: _newTemplatesReceived: UNKNOWN PRODUCT TYPE:", inTemplates[i]);
-    //     }
-
-    //     Config.notifyTemplatesUpdatedListeners();  // Let everyone know there's new data!
-    // }
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
 
     getAllFavorites = function () {
         Config.log(3, "ApiConn: getAllFavorites.");
@@ -354,14 +312,14 @@ class ApiConn {
         });
     }
 
-    getOfferDetails = function (inOfferId, inProductId, inOrderId) {
-        Config.log(3, "ApiConn: getOfferDetails: inOfferId:", inOfferId, "inProductId", inProductId, "inOrderId", inOrderId);
+    getOfferDetails = function (inStoreId, inProductId, inOrderId) {
+        Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId);
 
         const jsonObj = {
             route: 'get_store_offer_by_id',
             session_id: Config.sessionToken,
             params: {
-                store_id: inOfferId,
+                store_id: inStoreId,
                 product_id: inProductId,
                 order_id: inOrderId,
             }
@@ -371,6 +329,31 @@ class ApiConn {
             this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOfferDetails: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
+
+    getOrderDetailsByReceiptCode = function (inReceiptCode) {
+        Config.log(3, "ApiConn: getOrderDetailsByReceiptCode: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'get_store_order_by_receipt_code',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {
@@ -534,22 +517,21 @@ class ApiConn {
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }
 
-    // TODO backend
-    signUp = async function (id_token, fullName, phone) {
-        Config.log(3, "ApiConn: signUp: token:", id_token);
+    signUp = async function (fullName, email) {
+        Config.log(3, "ApiConn: signUp: fullName:", fullName, "email:", email);
 
-        try {
-            await Notifications.getDeviceToken();
-        }
-        catch (error) {
-            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERRROR:", error);
-        }
+        // try {
+        //     await Notifications.getDeviceToken();
+        // }
+        // catch (error) {
+        //     Config.log(1, "ApiConn: signUp: getDeviceToken: ERROR:", error);
+        // }
 
         const jsonObj = {
-            id_token: id_token,
-            device_id: Config.deviceToken,
+            // id_token: id_token,
+            // device_id: Config.deviceToken,
             fullName,
-            phone
+            email,
         }
 
         if (Config.STUB_DATA)

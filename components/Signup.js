@@ -1,10 +1,8 @@
 import React from 'react';
 import {
     StyleSheet,
-    Image,
     View,
     Text,
-    TextInput,
     TouchableOpacity,
     Alert,
     Switch,
@@ -25,76 +23,108 @@ import { StackActions, NavigationActions } from 'react-navigation';
 
 
 export default class Login extends React.Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            requestLoading: false,  // Loading spinner.
-            fullName: "",
-            email: "",
-            password: "",
-            phone: "",
-            confirm: "",
-            switcher: false
 
-        }
+    state = {
+        requestLoading: false,  // Loading spinner.
+        fullName: "",
+        email: "",
+        password: "",
+        confirm: "",
+        agreeTerms: false,
+        agreePrivacy: false,
+        // switcher: false,
     }
-    sendCode = async () => {
-        var verifyPhone = await firebase.auth().verifyPhoneNumber(this.state.phone, 10000)
 
-        // erifyPhoneNumber(phoneNumber, autoVerifyTimeoutOrForceResend?: number | boolean, forceResend?: boolean) returns TODO;
-        // returns TODO??
-        // TODO phone verification docs not clear
-    }
+    // sendCode = async () => {
+    //     var verifyPhone = await firebase.auth().verifyPhoneNumber(this.state.phone, 10000)
+
+    //     // erifyPhoneNumber(phoneNumber, autoVerifyTimeoutOrForceResend?: number | boolean, forceResend?: boolean) returns TODO;
+    //     // returns TODO??
+    //     // TODO phone verification docs not clear
+    // }
 
     onSubmit = async () => {
         Config.log(3, "SignUp: onSubmit.");
-        this.setState({ requestLoading: true })
+        this.setState({ requestLoading: true });
 
         try {
-            var userCredential = await firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password); // Sign Up with FB
-            Config.log(5, "SignUp: onSubmit: userCredential:", userCredential);
 
-            var idTokenResult = await userCredential.user.getIdTokenResult(); // Get the Token from FB 
-            Config.log(5, "SignUp: onSubmit: claims:", idTokenResult.claims);
-            Config.log(5, "SignUp: onSubmit: token:", idTokenResult.token);
+            if (this.state.fullName === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderFullName"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
 
-            var statusReceived = await ApiConn.signUp(idTokenResult.token, this.state.fullName, this.state.phone); // Send to DB info about user, (email,pass) with token and full name and phone number
-            Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
+            if (this.state.email === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderEmail"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
 
+            if (this.state.password === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText") }
 
-            if (statusReceived !== null && Config.exists("true", statusReceived)) {  // if the sign up successfull mb no need to check cuz throws an error at FB level b4
+            if (this.state.password !== this.state.confirm) {
+                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordMismatch") };
+            }
+
+            if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
+                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderAgreements"), text: Config.i18n("signupMustAgree") };
+            }
+
+            try {
+                var userCredential = await firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password); // Sign Up with FB
+                // Config.log(5, "SignUp: onSubmit: userCredential:", userCredential);
+
+                // var idTokenResult = await userCredential.user.getIdTokenResult(); // Get the Token from FB 
+                // Config.log(5, "SignUp: onSubmit: claims:", idTokenResult.claims);
+                // Config.log(5, "SignUp: onSubmit: token:", idTokenResult.token);
+            }
+            catch (err) {
+                Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
+
+                if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                    throw ({ title: Config.i18n("alertBadLoginTitle"), text: Config.i18n("alertBadLoginText") });
+                }
+                else {
+                    throw ({ title: Config.i18n("alertLoginErrorTitle"), text: Config.i18n("alertLoginErrorText") });
+                }
+            }
+
+            try {
+                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.email); // Send to DB info about user, (email,pass) with token and full name and phone number
+                Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
+
+                this.setState({ requestLoading: false });  // chage state b4 component unmount
+                Alert.alert(
+                    Config.i18n("signupSuccessTitle"),
+                    Config.i18n("signupSuccessText"),
+                    [
+                        {
+                            text: Config.i18n("alertOk"),
+                            onPress: async () => {
+                                Config.log(5, "SignUp: onSubmit: alert: OK!");
+
+                                this.props.navigation.goBack();
+                            }
+                        },
+                    ]
+                );
+            }
+            catch (err) {
+                // TODO change Alerts
+                Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
 
-                const resetAction = StackActions.reset({  // Redirect back to login.
-                    index: 0,
-                    actions: [NavigationActions.navigate({ routeName: 'login' })],
-                });
-                this.props.navigation.dispatch(resetAction);
+                await firebase.auth().currentUser.delete(); // Delete from FB (rolling back)
 
-            }
-            else {
-                throw { message: "Could not write to database." };
+                throw ({ title: Config.i18n("signupFailureTitle"), text: Config.i18n("signupFailureText") });
             }
 
-            this.setState({ requestLoading: false });  // Always close this box after doing our work.
+            // const resetAction = StackActions.reset({  // Redirect back to login.
+            //     index: 0,
+            //     actions: [NavigationActions.navigate({ routeName: 'login' })],
+            // });
+            // this.props.navigation.dispatch(resetAction);
+
             // TODO change Alert
             // Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-            Config.log(5, "SignUp: onSubmit: endofTry:");
-
-
+            // Config.log(5, "SignUp: onSubmit: endofTry:");
         }
         catch (err) {
-            // TODO change Alerts
-            Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
-
-            this.setState({ requestLoading: false });  // Always close this box after doing our work.
-
-            if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
-                Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
-            }
-            else {
-                Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
-            }
+            this.setState({ requestLoading: false });
+            Alert.alert(err.title, err.text);
         }
     }
 
@@ -105,43 +135,52 @@ export default class Login extends React.Component {
         }
         else {
             return (
-                <View>
-                    <View>
-                        <DGText>Create new account</DGText>
+                <View style={styles.mainContainer}>
+                    <View style={styles.header}>
+                        <DGText style={styles.headerText}>{'\uf053'}</DGText>
                     </View>
-                    <View>
-                        <DGTextInput
-                            value={this.state.fullName}
-                            onChangeText={(val) => this.setState({ fullName: val })}
-                            placeholder="Full Name"
-                        />
-                    </View>
-                    <View>
-                        <DGTextInput
-                            value={this.state.email}
-                            onChangeText={(val) => this.setState({ email: val })}
-                            placeholder="Email"
-                        />
-                    </View>
-                    <View>
-                        <DGTextInput
-                            value={this.state.password}
-                            onChangeText={(val) => this.setState({ password: val })}
-                            placeholder="Password"
-                        />
-                    </View>
-                    <View>
-                        <DGTextInput
-                            value={this.state.phone}
-                            onChangeText={(val) => this.setState({ phone: val })}
-                            placeholder="Phone"
-                        />
-                        <DGButton
+                    <View style={styles.formWrapper}>
+                        <View style={styles.createWrapper}>
+                            <DGText style={styles.createText}>Create new account</DGText>
+                        </View>
+                        <View style={styles.inputWrapper}>
+                            <DGTextInput
+                                style={styles.textInputs}
+                                value={this.state.fullName}
+                                onChangeText={(val) => this.setState({ fullName: val })}
+                                placeholder={Config.i18n("placeholderFullName")}
+                                icon={'\uf007'}
+                            />
+                            <DGTextInput
+                                style={styles.textInputs}
+                                value={this.state.email}
+                                onChangeText={(val) => this.setState({ email: val })}
+                                placeholder={Config.i18n("placeholderEmail")}
+                                icon={'\uf0e0'}
+                            />
+                            <DGTextInput
+                                style={styles.textInputs}
+                                value={this.state.password}
+                                onChangeText={(val) => this.setState({ password: val })}
+                                placeholder={Config.i18n("placeholderPassword")}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                icon={'\uf13e'}
+                            />
+                            <DGTextInput
+                                style={styles.textInputs}
+                                value={this.state.confirm}
+                                onChangeText={(val) => this.setState({ confirm: val })}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                placeholder={Config.i18n("placeholderConfirm")}
+                                icon={'\uf13e'}
+                            />
+                            <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
+                            {/* <DGButton
                             text={Config.i18n("sendcode")}
                             onPress={() => this.sendCode()}
-                        />
-                    </View>
-                    <View>
+                        /> */}
+                        </View>
+                        {/* <View>
                         <DGTextInput
                             value={this.state.confirm}
                             onChangeText={(val) => this.setState({ confirm: val })}
@@ -153,11 +192,41 @@ export default class Login extends React.Component {
                             onValueChange={(val) => { this.setState({ switcher: val }) }}
                         />
                         <DGText>I also own a Business that I want to manageon this account</DGText>
+                    </View> */}
+                        <View style={styles.agreements}>
+                            <View style={styles.settingsRowWrapper}>
+                                <View style={styles.settingsTextWrapper}>
+                                    <DGText style={styles.settingsText}>{Config.i18n("signupAgreeTerms")}</DGText>
+                                </View>
+                                <View style={styles.settingsSwitchWrapper}>
+                                    <Switch
+                                        onValueChange={(val) => { this.setState({ agreeTerms: val }); }}
+                                        // thumbColor={Styles.colors.darkBlue1}
+                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        value={this.state.agreeTerms}
+                                    />
+                                </View>
+                            </View>
+                            <View style={styles.settingsRowWrapper}>
+                                <View style={styles.settingsTextWrapper}>
+                                    <DGText style={styles.settingsText}>{Config.i18n("signupAgreePrivacy")}</DGText>
+                                </View>
+                                <View style={styles.settingsSwitchWrapper}>
+                                    <Switch
+                                        onValueChange={(val) => { this.setState({ agreePrivacy: val }); }}
+                                        // thumbColor={Styles.colors.buttonBackground}
+                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        value={this.state.agreePrivacy}
+                                    />
+                                </View>
+                            </View>
+                        </View>
+                        <DGButton
+                            style={styles.signupButton}
+                            text={Config.i18n("signup")}
+                            onPress={() => this.onSubmit()}
+                        />
                     </View>
-                    <DGButton
-                        text={Config.i18n("signup")}
-                        onPress={() => this.onSubmit()}
-                    />
                 </View>
             )
         }
@@ -166,126 +235,70 @@ export default class Login extends React.Component {
 
 const styles = StyleSheet.create({
     mainContainer: {
-        // flex: 1,
+        flex: 1,
         justifyContent: 'center',
-        alignItems: 'center',
-        // position: 'absolute',
-        // top: 0,
-        // left: 0,
-        // bottom: 0,
-        // right: 0,
         alignItems: 'center',
         backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'blue',
     },
-    logoBannerWrapper: {
-        // marginTop: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: 15,
-    },
-    logoImg: {
-        height: 70,
-        width: 250,
-    },
-    boldBlueText: {
-        marginTop: 25,
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 14,
-        color: Styles.colors.textBlue,
-    },
-    loginSection: {
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    inputEmail: {
-        width: 275,
-    },
-    inputPass: {
-        width: 275,
-    },
-    forgotWrapper: {
-        width: 300,
-        // backgroundColor: 'pink',
-    },
-    forgotText: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 12,
-        color: Styles.colors.textBlue,
-        alignSelf: 'flex-end',
-    },
-    loginButton: {
-        marginTop: 15,
-        marginBottom: 10,
-        width: 275,
-    },
-    createButton: {
-        marginTop: 30,
-        marginBottom: 10,
-        width: 200,
-        backgroundColor: Styles.colors.backgroundWhite,
-        borderWidth: 1, borderColor: Styles.colors.textBlue,
-    },
-    createButtonText: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        color: Styles.colors.textBlue,
-    },
-    blueText: {
-        color: Styles.colors.textBlue,
-    },
-    disclaimerWrapper: {
-        alignItems: 'center',
-    },
-    disclaimerText: {
-        fontSize: 11,
-    },
-    disclaimerLine: {
-        flexDirection: 'row',
-        margin: 5,
-    },
-    snsWrapper: {
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    snsRow: {
-        marginTop: 20,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: 275,
-    },
-    snsIconWrapper: {
-        borderWidth: 1,
-        borderColor: Styles.colors.separatorGrey,
-        borderRadius: 50,
-        padding: 15,
-        width: 55,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    snsIcon: {
-        fontFamily: Styles.fonts.awesomeBrands,
-        fontSize: 20,
-        color: Styles.colors.textBlue,
-    },
-    footerButton: {
-        position: 'absolute',
-        bottom: 0,
+    header: {
         height: 50,
-        backgroundColor: Styles.colors.lightBlue1,
-        flexDirection: 'row',
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 20,
+        // backgroundColor: 'yellow',
+    },
+    headerText: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 25,
+        color: Styles.colors.darkBlue2,
+        alignSelf: 'flex-start',
+    },
+    formWrapper: {
+        flex: 1,
         width: '100%',
         justifyContent: 'center',
         alignItems: 'center',
     },
-    withoutLogin: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 14,
-        color: Styles.colors.textWhite,
+    createWrapper: {
+        // marginTop: 50,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    arrowRight: {
-        marginLeft: 20,
-        fontFamily: Styles.fonts.awesomeSolid,
+    createText: {
+        fontFamily: Styles.fonts.mainFontBold,
+        color: Styles.colors.textBlue,
+    },
+    inputWrapper: {
+        paddingHorizontal: 20,
+        marginTop: 20,
+        width: '100%',
+    },
+    textInputs: {
+        flex: 1,
+        // backgroundColor: 'yellow',
+    },
+    passwordHint: {
+        fontSize: 10,
+        color: Styles.colors.textBlue,
+        textAlign: 'right',
+        marginRight: 20,
+    },
+    agreements: {
+        marginTop: 10,
+    },
+    settingsRowWrapper: {
+        flexDirection: 'row',
+        marginTop: 10,
+    },
+    settingsTextWrapper: {
+        width: 200,
+    },
+    settingsText: {
         fontSize: 14,
-        color: Styles.colors.textWhite,
-    }
+    },
+    signupButton: {
+        marginTop: 40,
+    },
 });

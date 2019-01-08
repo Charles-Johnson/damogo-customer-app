@@ -34,7 +34,7 @@ fs.readFile('build.json', function (err, content) {
 
         console.log("API URL set to debug endpoint...");
         // jsonObj.apiUrl = "http://192.168.1.101/";
-        jsonObj.apiUrl = "http://10.0.0.10/";
+        jsonObj.apiUrl = "http://10.0.0.36/";
 
         console.log("Turning off STUBs...");
         jsonObj.stub = false;

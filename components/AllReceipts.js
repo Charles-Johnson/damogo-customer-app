@@ -40,7 +40,7 @@ export default class AllReceipts extends React.Component {
             .then((results) => {
                 Config.log(5, "AllReceipts: refreshList: results:", results);
 
-                this.allReceipts = results;
+                this.allReceipts = results.reverse();  // Reverse to have the newer ones on top.
 
                 this.setState({
                     refreshing: false,
@@ -79,11 +79,11 @@ export default class AllReceipts extends React.Component {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencySymbolPrefix")}{thisItem.sale_price}{Config.i18n("currencySymbolPostfix")}</DGText>
+                                <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencySymbolPrefix")}{thisItem.original_price}{Config.i18n("currencySymbolPostfix")}</DGText> */}
+                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText> */}
                             </View>
                         </View>
                     </View>

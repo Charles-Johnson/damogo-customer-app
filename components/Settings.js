@@ -16,8 +16,10 @@ import firebase from 'react-native-firebase';
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
+import DGText from './common/DGText';
+import LoadingPopup from './common/LoadingPopup';
 
-export default class SettingScreen extends React.Component {
+export default class Settings extends React.Component {
     static navigationOptions = { header: null, }
 
     state = {
@@ -26,6 +28,21 @@ export default class SettingScreen extends React.Component {
         oldPassword: "",
         newPassword: "",
         confirmPassword: "",
+        refreshing: false,
+    }
+
+    toggleLanguage() {
+        this.setState({ refreshing: true, });
+
+        Config.toggleLanguage()
+            .then(() => {
+                this.setState({ refreshing: false, });
+                // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
+            })
+            .catch((error) => {
+                this.setState({ refreshing: false, });
+                this.log(5, "Config: toggleLanguage: setToStorage: error:", error);
+            });
     }
 
     changePasswordPressed = () => {
@@ -80,16 +97,28 @@ export default class SettingScreen extends React.Component {
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
 
+        let refreshSpinner = null;
+        if (this.state.refreshing) { refreshSpinner = (<LoadingPopup />); }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={styles.body}>
+                        <View style={styles.languageWrapper}>
+                            <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText>
+                            <View style={styles.languageToggleWrapper}>
+                                <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText>
+                                <TouchableOpacity onPress={() => this.toggleLanguage()}>
+                                    <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
                         <View style={styles.notificationWrapper}>
-                            <Text style={styles.sectionText}>NOTIFICATIONS</Text>
+                            <DGText style={styles.sectionText}>{Config.i18n("settingsNotificationsTitle")}</DGText>
                             <View style={styles.settingsRowWrapper}>
                                 <View style={styles.settingsTextWrapper}>
-                                    <Text style={styles.settingsText}>Enable notifications for new customer purchases.</Text>
+                                    <DGText style={styles.settingsText}>{Config.i18n("settingsNotificationsEnable")}</DGText>
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
@@ -102,7 +131,7 @@ export default class SettingScreen extends React.Component {
                             </View>
                             <View style={styles.settingsRowWrapper}>
                                 <View style={styles.settingsTextWrapper}>
-                                    <Text style={styles.settingsText}>Mute notification sounds.</Text>
+                                    <DGText style={styles.settingsText}>{Config.i18n("settingsNotificationsMute")}</DGText>
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
@@ -115,12 +144,12 @@ export default class SettingScreen extends React.Component {
                             </View>
                         </View>
                         <View style={styles.passwordWrapper}>
-                            <Text style={styles.sectionText}>CHANGE PASSWORD</Text>
-                            <Text style={styles.settingsText}>Passwords must to be at least 6 characters.</Text>
+                            <DGText style={styles.sectionText}>{Config.i18n("settingsChangePasswordTitle")}</DGText>
+                            <DGText style={styles.settingsText}>{Config.i18n("settingsChangePasswordText")}</DGText>
                             <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
                                 <TextInput
                                     style={Styles.common.textInput}
-                                    placeholder="Old Password"
+                                    placeholder={Config.i18n("settingsChangePasswordOld")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
                                     maxLength={36}
@@ -133,7 +162,7 @@ export default class SettingScreen extends React.Component {
                             <View style={[Styles.common.textInputWrapper, { backgroundColor: Styles.colors.backgroundWhite, }]}>
                                 <TextInput
                                     style={Styles.common.textInput}
-                                    placeholder="New Password"
+                                    placeholder={Config.i18n("settingsChangePasswordNew")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
                                     maxLength={36}
@@ -146,7 +175,7 @@ export default class SettingScreen extends React.Component {
                             <View style={[Styles.common.textInputWrapper, , { backgroundColor: Styles.colors.backgroundWhite, }]}>
                                 <TextInput
                                     style={Styles.common.textInput}
-                                    placeholder="Confirm New Password"
+                                    placeholder={Config.i18n("settingsChangePasswordConfirm")}
                                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                                     underlineColorAndroid="transparent"
                                     maxLength={36}
@@ -159,11 +188,12 @@ export default class SettingScreen extends React.Component {
                             <TouchableOpacity
                                 style={styles.buttonWrapper}
                                 onPress={this.changePasswordPressed}>
-                                <Text style={styles.buttonText}>SAVE PASSWORD</Text>
+                                <DGText style={styles.buttonText}>{Config.i18n("settingsChangePasswordButton")}</DGText>
                             </TouchableOpacity>
                         </View>
                     </View>
                 </ScrollView>
+                {refreshSpinner}
             </View >
         )
     }
@@ -177,7 +207,13 @@ const styles = StyleSheet.create({
         backgroundColor: Styles.colors.lightGrey,
         // backgroundColor: 'pink',
     },
-    notificationWrapper: {},
+    languageToggleWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    },
+    notificationWrapper: {
+        marginTop: 20,
+    },
     sectionText: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 14,
@@ -191,15 +227,14 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     settingsText: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 16,
+        fontSize: 14,
     },
     settingsSwitchWrapper: {
         width: 50,
         // borderWidth: 1, borderColor: 'red',
     },
     passwordWrapper: {
-        marginTop: 40,
+        marginTop: 20,
     },
     buttonWrapper: {
         marginTop: 10,

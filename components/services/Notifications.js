@@ -169,7 +169,7 @@ class Notifications {
                     if (inNotification._data.type === "PICKEDUP") {
                         Alert.alert(
                             Config.i18n("notificationsPickedupTitle"),
-                            COnfig.i18n("notificationsPickedupText"),
+                            Config.i18n("notificationsPickedupText"),
                             [
                                 {
                                     text: Config.i18n("alertCancel"),
@@ -178,19 +178,14 @@ class Notifications {
                                 {
                                     text: Config.i18n("notificationsPickedupButton"),
                                     onPress: () => {
-                                        // console.log('what is going on?', this.props.navigation);
-                                        // navigatorService.navigate('TalkOrAlarm', {
-                                        //     imagePath,
-                                        //     rtsp
-                                        // })
-                                        Config.mainNavigation.navigate(
-                                            "OrderDetail",
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+
+                                        Config.mainNavigation.navigate(  // Then open OfferDetails.
+                                            "OfferDetail",
                                             {
-                                                store_id: inNotification._data.store_id,
-                                                product_id: inNotification._data.product_id,
-                                                order_id: inNotification._data.order_id,
+                                                receipt_code: inNotification._data.receipt_code,
                                                 action: "REVIEW",
-                                            })
+                                            });
                                     }
                                 }
                             ],
@@ -199,7 +194,7 @@ class Notifications {
                     else if (inNotification._data.type === "CANCELLED") {
                         Alert.alert(
                             Config.i18n("notificationsCancelledTitle"),
-                            COnfig.i18n("notificationsCancelledText"),
+                            Config.i18n("notificationsCancelledText"),
                             [
                                 {
                                     text: Config.i18n("alertCancel"),
@@ -208,17 +203,12 @@ class Notifications {
                                 {
                                     text: Config.i18n("notificationsCancelledButton"),
                                     onPress: () => {
-                                        // console.log('what is going on?', this.props.navigation);
-                                        // navigatorService.navigate('TalkOrAlarm', {
-                                        //     imagePath,
-                                        //     rtsp
-                                        // })
+                                        Config.notifyNotificationsListeners(_data);  // If OfferDetails is already open, refresh.
+
                                         Config.mainNavigation.navigate(
-                                            "OrderDetail",
+                                            "OfferDetail",
                                             {
-                                                store_id: inNotification._data.store_id,
-                                                product_id: inNotification._data.product_id,
-                                                order_id: inNotification._data.order_id,
+                                                receipt_code: inNotification._data.receipt_code,
                                             }
                                         );
                                     }

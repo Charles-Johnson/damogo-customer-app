@@ -55,6 +55,8 @@ const colors = {
     footerBackground: "rgb(0, 147, 215)",
     footerText: "rgb(250, 250, 250)",
     footerTextAccent: "rgb(0, 117, 191)",
+    pricesColor: "greenyellow",
+    pricesColor2: "limegreen",
 }
 
 // Shared styles.
@@ -255,6 +257,22 @@ class Styles {
         },
         filterToggleEnabledClose: {
             color: colors.enabledBlueClose,
+        },
+        textInputWrapper: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: colors.textInputBackground,
+            borderRadius: 5,
+            borderWidth: 1, borderColor: colors.textInputBorder,
+            margin: 5,
+        },
+        textInput: {
+            fontFamily: fonts.mainFontRegular,
+            fontSize: 18,
+            width: 200,
+            // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
+            borderRadius: 5,
+            padding: 7,
         },
     }
 }

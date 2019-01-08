@@ -3,6 +3,7 @@ package com.damogocust;
 import android.app.Application;
 
 import com.facebook.react.ReactApplication;
+import com.microsoft.codepush.react.CodePush;  // For react-native-code-push
 import com.airbnb.android.react.maps.MapsPackage;
 import com.imagepicker.ImagePickerPackage;
 import io.invertase.firebase.RNFirebasePackage;  // For react-native-firebase. (Core)
@@ -20,6 +21,12 @@ import java.util.List;
 public class MainApplication extends Application implements ReactApplication {
 
   private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {
+
+        @Override
+        protected String getJSBundleFile() {
+          return CodePush.getJSBundleFile();  // For react-native-code-push
+        }
+    
     @Override
     public boolean getUseDeveloperSupport() {
       return BuildConfig.DEBUG;
@@ -29,6 +36,7 @@ public class MainApplication extends Application implements ReactApplication {
     protected List<ReactPackage> getPackages() {
       return Arrays.<ReactPackage>asList(
           new MainReactPackage(),
+            new CodePush("5d8a3299-4150-423a-9c04-d61cd2eda48d", getApplicationContext(), BuildConfig.DEBUG),
             new MapsPackage(),
             new ImagePickerPackage(),
             new RNFirebasePackage(),  // For react-native-firebase. (Core)

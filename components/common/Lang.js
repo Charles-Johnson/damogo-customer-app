@@ -1,5 +1,7 @@
 class Lang {
     en = {
+        name: "ENGLISH",
+        name_ko: "한국어",
         // General
         alertCancel: "Cancel",
         alertDiscard: "Discard",
@@ -9,8 +11,11 @@ class Lang {
         alertClose: "CLOSE",
         alertLogin: "LOGIN",
         alertOk: "OK",
-        currencySymbolPrefix: "",
-        currencySymbolPostfix: "₩",
+        timePM: "PM",
+        timeAM: "AM",
+        // currencySymbolPrefix: "",
+        // currencySymbolPostfix: "₩",
+        currencySymbol: "₩",
         alertLoginToContinueTitle: "Login to Continue",
         alertLoginToContinueText: "You'll have to login to use this function.",
         alertServerErrorTitle: "Sorry!",
@@ -19,8 +24,22 @@ class Lang {
         logoTagLine: "Save on food. Stop waste.",
         // Login
         signInText: "Sign in with your current account",
+        placeholderFullName: "Full Name",
         placeholderEmail: "Email",
         placeholderPassword: "Password",
+        placeholderConfirm: "Confirm Password",
+        placeholderAgreements: "Agreements",
+        passwordHint: "* minimum 8 characters",
+        signupAgreeTerms: "I have read and agree to the Terms and Conditions.",
+        signupAgreePrivacy: "I have read and agree to the Privacy Policy.",
+        signupCheckTitle: "Check",
+        signupCheckText: "can not be empty.",
+        signupPasswordMismatch: "Passwords do not match!",
+        signupMustAgree: "You must agree to the Terms & Conditions and the Privacy Policy to create an account.",
+        signupSuccessTitle: "SUCCESS",
+        signupSuccessText: "Your account has been created. Please go back and use your email and password to login!",
+        signupFailureTitle: "ERROR",
+        signupFailureText: "There was a problem creating your account. Please try again.",
         forgotPassword: "Forgot password?",
         buttonSignin: "SIGN IN",
         buttonCreateAccount: "CREATE ACCOUNT",
@@ -68,6 +87,8 @@ class Lang {
         buttonBuy: "BUY",
         offerBoughtTitle: "BOUGHT!",
         offerBoughtText: "Click on the blue button at right to show the QR code to the store.",
+        offerPickedUpTitle: "REDEEMED",
+        offerPickedUpText: "This item was redeemed {{0}}.",
         offerSoldOutTitle: "SOLD OUT!",
         offerPickupPrefix: "Pick up",
         // Profile
@@ -116,10 +137,24 @@ class Lang {
         notificationsPickedupTitle: "Thank you!",
         notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
         notificationsPickedupButton: "REVIEW",
+        // Settings
+        settingsLanguageTitle: "LANGUAGE",
+        settingsLanguageText: "Change language to (requires restart.): ",
+        settingsNotificationsTitle: "NOTIFICATIONS",
+        settingsNotificationsEnable: "Enable notifications for new customer purchases.",
+        settingsNotificationsMute: "Mute notification sounds.",
+        // settingsDefaultPickupTitle: "DEFAULT PICKUP TIMES",
+        settingsChangePasswordTitle: "CHANGE PASSWORD",
+        settingsChangePasswordText: "Passwords must be at least 6 characters.",
+        settingsChangePasswordOld: "Old Password",
+        settingsChangePasswordNew: "New Password",
+        settingsChangePasswordConfirm: "Confirm New Password",
+        settingsChangePasswordButton: "SAVE PASSWORD",
     }
 
     ko = {
-
+        name: "한국어",
+        name_en: "ENGLISH",
     }
 }
 
