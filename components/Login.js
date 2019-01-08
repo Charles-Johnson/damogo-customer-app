@@ -35,6 +35,12 @@ export default class Login extends React.Component {
         }
     }
 
+    componentDidMount() {
+        // sign in => receive user => allow notification => go on
+        // sign in => allow notification => receive user and go on 
+
+    }
+
     onLogin = async () => {
         Config.log(3, "Login: onLogin.");
         this.setState({ requestLoading: true })
