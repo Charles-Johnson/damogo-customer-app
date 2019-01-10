@@ -178,6 +178,7 @@ export default class Settings extends React.Component {
                                     textContentType="password"  // Allows autoentry of password from iOS keychain.
                                     onChangeText={(inStr) => { this.setState({ newPassword: inStr }); }}
                                     value={this.state.newPassword}
+                                    autoCapitalize='none'
                                 />
                             </View>
                             <View style={[Styles.common.textInputWrapper, , { backgroundColor: Styles.colors.backgroundWhite, }]}>
@@ -191,6 +192,7 @@ export default class Settings extends React.Component {
                                     textContentType="password"  // Allows autoentry of password from iOS keychain.
                                     onChangeText={(inStr) => { this.setState({ confirmPassword: inStr }); }}
                                     value={this.state.confirmPassword}
+                                    autoCapitalize='none'
                                 />
                             </View>
                             <TouchableOpacity

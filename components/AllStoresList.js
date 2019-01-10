@@ -171,7 +171,8 @@ export default class AllStoresList extends React.Component {
                     left="drawer"
                     title={this.renderHeaderTitle()}
                     right={{
-                        icon: '\uf0b0',
+                        // icon: '\uf0b0',
+                        icon: Config.images.filterIcon,
                         onPress: () => this.filterPressed(),
                     }}
                 />

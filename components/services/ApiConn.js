@@ -517,7 +517,7 @@ class ApiConn {
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }
 
-    signUp = async function (fullName, email) {
+    signUp = async function (fullName, phoneNum, email) {
         Config.log(3, "ApiConn: signUp: fullName:", fullName, "email:", email);
 
         // try {
@@ -530,7 +530,8 @@ class ApiConn {
         const jsonObj = {
             // id_token: id_token,
             // device_id: Config.deviceToken,
-            fullName,
+            full_name: fullName,
+            phone: phoneNum,
             email,
         }
 

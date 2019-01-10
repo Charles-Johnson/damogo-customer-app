@@ -39,7 +39,7 @@ export default class OfferDetail extends React.Component {
         gotOfferDetail: false,
         offer_qty: 1,
         displayNotify: false,
-        displayRating: true,
+        displayRating: false,
         displayQR: false,
         refreshing: true,
     }
