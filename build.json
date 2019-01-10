@@ -6,7 +6,7 @@
         "maintenance": 1
     },
     "debug": 5,
-    "apiUrl": "http://10.0.0.36/",
+    "apiUrl": "https://damogoapi.wcoding.com:8844/",
     "stub": false,
     "errorAlerts": true
 }

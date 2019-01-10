@@ -23,12 +23,20 @@ export default class Settings extends React.Component {
     static navigationOptions = { header: null, }
 
     state = {
-        pushNotifications: true,
+        pushNotifications: Config.notifications === "yes" ? true : false,
         muteNotifications: false,
         oldPassword: "",
         newPassword: "",
         confirmPassword: "",
         refreshing: false,
+    }
+
+    // componentDidMount() {
+    //     this.setState({ pushNotifications: Config.notifications })
+    // }
+
+    componentWillUnmount() {
+        Config.setToStorage("notifications", this.state.pushNotifications == true ? "yes" : "no");
     }
 
     toggleLanguage() {

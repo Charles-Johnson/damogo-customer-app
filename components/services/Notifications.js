@@ -38,6 +38,7 @@ class Notifications {
 
         // If you want to manually add a notification into the status bar. 
         //Build and create a channel.
+
         if (Platform.OS == 'android') {
             const damogoChannel = new firebase.notifications.Android.Channel(
                 'damogo-general',

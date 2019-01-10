@@ -22,7 +22,7 @@ import Profile from './components/Profile'
 import Settings from './components/Settings';
 import CustomerSupport from './components/CustomerSupport';
 import HowToUse from './components/HowToUse';
-// import Faq from './components/Faq';
+import Faq from './components/Faq';
 import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
 import Signup from './components/Signup';
@@ -48,7 +48,9 @@ YellowBox.ignoreWarnings([
 // all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
     componentDidMount() {
-        Notifications.startListeners();
+        if (Config.notifications === "yes") {
+            Notifications.startListeners();
+        }
     }
 
     componentWillUnmount() {
@@ -174,12 +176,12 @@ const MainDrawer = createDrawerNavigator(
                 drawerLabel: "drawerItemHowToUse",
             }
         },
-        // Faq: {
-        //     screen: Faq,
-        //     navigationOptions: {
-        //         drawerLabel: "drawerItemFaq",
-        //     }
-        // },
+        Faq: {
+            screen: Faq,
+            navigationOptions: {
+                drawerLabel: "drawerItemFaq",
+            }
+        },
         TermsConditions: {
             screen: TermsConditions,
             navigationOptions: {

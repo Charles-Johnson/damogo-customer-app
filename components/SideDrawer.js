@@ -113,7 +113,7 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('Settings')}
                             {this.renderDrawerItem('CustomerSupport')}
                             {this.renderDrawerItem('HowToUse')}
-                            {/* {this.renderDrawerItem('Faq')} */}
+                            {this.renderDrawerItem('Faq')}
                             {this.renderDrawerItem('TermsConditions')}
                         </View>
                         <View style={styles.lowerDrawers}>

@@ -51,6 +51,8 @@ class Config {
         "user_id",
         "email",
         "lang",
+        "notifications",
+        "gps"
     ];
 
     // Set by Login and Splash, after reading from Profile API.
