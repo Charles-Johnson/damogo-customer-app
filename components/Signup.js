@@ -27,6 +27,7 @@ export default class Login extends React.Component {
     state = {
         requestLoading: false,  // Loading spinner.
         fullName: "",
+        phoneNum: "",
         email: "",
         password: "",
         confirm: "",
@@ -50,6 +51,8 @@ export default class Login extends React.Component {
         try {
 
             if (this.state.fullName === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderFullName"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
+
+            if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPhone"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
 
             if (this.state.email === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderEmail"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
 
@@ -83,7 +86,7 @@ export default class Login extends React.Component {
             }
 
             try {
-                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.email); // Send to DB info about user, (email,pass) with token and full name and phone number
+                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email); // Send to DB info about user, (email,pass) with token and full name and phone number
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
 
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
@@ -136,9 +139,9 @@ export default class Login extends React.Component {
         else {
             return (
                 <View style={styles.mainContainer}>
-                    <View style={styles.header}>
+                    <TouchableOpacity style={styles.header} onPress={() => this.props.navigation.goBack()}>
                         <DGText style={styles.headerText}>{'\uf053'}</DGText>
-                    </View>
+                    </TouchableOpacity>
                     <View style={styles.formWrapper}>
                         <View style={styles.createWrapper}>
                             <DGText style={styles.createText}>Create new account</DGText>
@@ -153,10 +156,19 @@ export default class Login extends React.Component {
                             />
                             <DGTextInput
                                 style={styles.textInputs}
+                                value={this.state.phoneNum}
+                                onChangeText={(val) => this.setState({ phoneNum: val })}
+                                placeholder={Config.i18n("placeholderPhone")}
+                                keyboardType="numeric"
+                                icon={'\uf095'}
+                            />
+                            <DGTextInput
+                                style={styles.textInputs}
                                 value={this.state.email}
                                 onChangeText={(val) => this.setState({ email: val })}
                                 placeholder={Config.i18n("placeholderEmail")}
                                 icon={'\uf0e0'}
+                                autoCapitalize='none'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -164,15 +176,19 @@ export default class Login extends React.Component {
                                 onChangeText={(val) => this.setState({ password: val })}
                                 placeholder={Config.i18n("placeholderPassword")}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 icon={'\uf13e'}
+                                autoCapitalize='none'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
                                 value={this.state.confirm}
                                 onChangeText={(val) => this.setState({ confirm: val })}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 placeholder={Config.i18n("placeholderConfirm")}
                                 icon={'\uf13e'}
+                                autoCapitalize='none'
                             />
                             <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
                             {/* <DGButton

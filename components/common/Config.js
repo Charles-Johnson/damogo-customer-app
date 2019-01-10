@@ -38,11 +38,15 @@ class Config {
 
     // Default images.
     images = {
+        carouselIcon1: require('../../assets/images/carousel1.png'),
+        carouselIcon2: require('../../assets/images/carousel2.png'),
+        carouselIcon3: require('../../assets/images/carousel3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
         defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
         noFoodPic: require('../../assets/images/logogrey.png'),
-        bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
+        bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
+        filterIcon: require('../../assets/images/filter-black.png'),
     };
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.

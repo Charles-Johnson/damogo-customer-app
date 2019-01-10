@@ -1,6 +1,7 @@
 import React from 'react';
 import {
     View,
+    Image,
     TouchableOpacity,
 } from 'react-native';
 
@@ -12,7 +13,29 @@ import { withNavigation } from 'react-navigation';
 
 class Header extends React.Component {
 
-    renderNavIcon(iconUnicode, iconClickHandler, right) {
+    renderNavIcon(inIcon, iconClickHandler, right) {
+        let thisIcon = null;
+        if (typeof inIcon === "string") {
+            thisIcon = (
+                <DGText style={{
+                    fontFamily: Styles.fonts.awesomeSolid,
+                    fontSize: 25,
+                    color: Styles.colors.headerText,
+                }}>{inIcon}</DGText>
+            );
+        }
+        else {
+            thisIcon = (
+                <Image
+                    style={{
+                        width: 25,
+                    }}
+                    resizeMode='contain'
+                    source={inIcon}
+                />
+            );
+        }
+
         // Determine what side to put the icon on.
         let side = { left: 0, };
         if (typeof right !== 'undefined' && right !== null && right) { side = { right: 0, }; }  // If on right.
@@ -31,11 +54,7 @@ class Header extends React.Component {
                     ...side,
                 }}
             >
-                <DGText style={{
-                    fontFamily: Styles.fonts.awesomeSolid,
-                    fontSize: 25,
-                    color: Styles.colors.headerText,
-                }}>{iconUnicode}</DGText>
+                {thisIcon}
             </TouchableOpacity>
         )
     };

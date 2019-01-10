@@ -168,6 +168,7 @@ export default class Profile extends React.Component {
                                 placeholder={Config.i18n("placeholderPhone")}
                                 onChangeText={(inStr) => { this.changesMade = true; this.setState({ phone: inStr }); }}
                                 value={this.state.phone}
+                                keyboardType="numeric"
                                 icon={'\uf095'} />
                             {/* {this.renderStandardInput("Store", "user_name", false)}
                             {this.renderStandardInput("Owner", "owner_name")}

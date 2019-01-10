@@ -12,6 +12,8 @@ import {
 
 import Styles from './common/Styles';
 import Config from './common/Config';
+import DGText from './common/DGText';
+
 
 export default class SideDrawer extends React.Component {
 
@@ -67,7 +69,7 @@ export default class SideDrawer extends React.Component {
         if (Config.exists(inName, this.drawerIcons)) thisIcon = this.drawerIcons[inName];
 
         return (
-            <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, thisName)}>
+            <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
                 <View style={styles.drawerItemIconWrapper}>
                     <Text style={styles.drawerItemIcon}>{thisIcon}</Text>
                 </View>
@@ -85,8 +87,8 @@ export default class SideDrawer extends React.Component {
         let editLink = () => { Config.log(5, "SideDrawer: render: editLink: blank!"); this.props.navigation.navigate("Login"); };
         let profileName = Config.i18n("drawerGuestName");
         let profileEmail = Config.i18n("drawerGuestEmail")
-        if (Config.exists("name") && Config.name !== "") {
-            editLink = () => this.gotoDrawerRoute("Profile", "Profile");
+        if (Config.exists("email") && Config.name !== "") {
+            editLink = () => this.gotoDrawerRoute("Profile", Config.i18n("drawerItemProfile"));
             profileName = Config.name;
             profileEmail = Config.email;
         }
@@ -118,6 +120,9 @@ export default class SideDrawer extends React.Component {
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
+                        </View>
+                        <View style={styles.versionWrapper}>
+                            <DGText style={styles.versionText}>{Config.versionNum}</DGText>
                         </View>
                     </ScrollView>
                 </View>
@@ -232,5 +237,13 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-end',
         paddingBottom: 20,
         // borderWidth: 1, borderColor: 'green',
-    }
+    },
+    versionWrapper: {
+        position: 'absolute',
+        bottom: 10,
+        right: 5,
+    },
+    versionText: {
+        fontSize: 10,
+    },
 });

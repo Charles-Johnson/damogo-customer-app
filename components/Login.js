@@ -154,6 +154,7 @@ export default class Login extends React.Component {
                             onChangeText={(inStr) => { this.setState({ email: inStr }); }}
                             value={this.state.email}
                             icon={'\uf0e0'}
+                            autoCapitalize='none'
                         />
                         <DGTextInput
                             style={styles.inputPass}
@@ -163,6 +164,7 @@ export default class Login extends React.Component {
                             onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
                             value={this.state.pass}
                             icon={'\uf13e'}
+                            autoCapitalize='none'
                         />
                         <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
                             <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
