@@ -62,6 +62,8 @@ class Lang {
         alertBadLoginText: "Please try again or contact customer support.",
         alertLoginErrorTitle: "Problem logging in!",
         alertLoginErrorText: "Check your internet connection and please try again.",
+        notLoggedInTitle: "",
+        notLoggedInText: "",
         // Carousel
         slideOneTitle: "Save",
         slideOneText: "Save up to 80% on unsold food from \nrestaurants, food stores, and bakeries \nthat would otherwise go to waste. \nSave money on delicious food while \nfighting food waste!",
@@ -119,6 +121,7 @@ class Lang {
         // AllReceipts
         allReceiptsHeader: "All Receipts",
         itemsSold: "Sold",
+        allReceiptsNoItemsText: "You have no purchases. Once you make a purchase, your receipts will show here.",
         // QRModal
         qrModalTitle: "Scan QR Code",
         qrModalText: "Show the QR code below to a store employee to redeem your item.",
@@ -136,13 +139,15 @@ class Lang {
         notificationModalText: "Select a time to receive a notification before the pick up time.",
         // All Favorites
         allFavoritesHeader: "Favorites",
+        allFavoritesNoItemsText: "Add your favorite stores by clicking on the heart on their profile! Choose to receive notifications when they upload new items!",
         // Notifications
         notificationsPickedupTitle: "Thank you!",
         notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
         notificationsPickedupButton: "REVIEW",
         // Settings
         settingsLanguageTitle: "LANGUAGE",
-        settingsLanguageText: "Change language to (requires restart.): ",
+        // settingsLanguageText: "Change language to (requires restart.): ",
+        settingsLanguageText: "Change language to:",
         settingsNotificationsTitle: "NOTIFICATIONS",
         settingsNotificationsEnable: "Enable notifications for new customer purchases.",
         settingsNotificationsMute: "Mute notification sounds.",
@@ -224,6 +229,8 @@ class Lang {
         slideTwoText: "내 주변에 있는 많은 매장에서 \n맛있는 음식들을 쉽게 만나고! \n식비도 줄일 수 있어요!",
         slideThreeTitle: "간편하게",
         slideThreeText: "앱에서 간편하게 구매하고 \n최대한 당일에 드세요. \n다모고를 사용하는 것만으로도 \n환경을 살릴 수 있어요.",
+        slideSkip: "건너뛰기",
+        slideDone: "완료",
         // SlideDrawer
         drawerItemOffersTabs: "오늘의 메뉴",
         drawerItemProfile: "프로필",
@@ -273,6 +280,7 @@ class Lang {
         // AllReceipts
         allReceiptsHeader: "모든 영수증 표시하기",
         itemsSold: "재고 없음",
+        allReceiptsNoItemsText: "현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.",
         // QRModal
         qrModalTitle: "QR코드 스캔하기",
         qrModalText: "아래 QR 코드를 매장 직원에게 보여주고 상품을 교환해주세요.",
@@ -290,13 +298,15 @@ class Lang {
         notificationModalText: "픽업하기 전 미리 알림을 받을 시간 선택하세요.",
         // All Favorites
         allFavoritesHeader: "즐겨찾기",
+        allFavoritesNoItemsText: "프로필의 하트를 클릭하여 가장 좋아하는 상점을 추가하세요. 매장에서 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
         // Notifications
         notificationsPickedupTitle: "감사해요!",
         notificationsPickedupText: "주문해주셔서 감사해요! 이 매장은 어땠나요?",
         notificationsPickedupButton: "리뷰",
         // Settings
         settingsLanguageTitle: "언어",
-        settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
+        // settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
+        settingsLanguageText: "언어를 다음으로 변경하기:",
         settingsNotificationsTitle: "알림",
         settingsNotificationsEnable: "고객에게 구매 알림 받기.",
         settingsNotificationsMute: "알림 음소거.",

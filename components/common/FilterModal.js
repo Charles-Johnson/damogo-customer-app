@@ -89,24 +89,24 @@ export default class FilterModal extends React.Component {
         this.setState({ toggleRefresh: !this.state.toggleRefresh, });
     }
 
-    async timePressed(inTime) {
-        Config.log(3, "FilterModal: timePressed.");
-        try {
-            const timeArr = this.state[inTime].split(":");
-            const { action, hour, minute } = await TimePickerAndroid.open({
-                hour: parseInt(timeArr[0]),
-                minute: parseInt(timeArr[1]),
-                is24Hour: true, // Will display '2 PM'
-            });
-            if (action !== TimePickerAndroid.dismissedAction) {
-                let newObj = {};
-                newObj[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
-                this.setState(newObj);  // Force refresh to show new time.
-            }
-        } catch ({ code, message }) {
-            Config.log(1, "FilterModal: timePressed: Cannot open time picker:", message);
-        }
-    }
+    // async timePressed(inTime) {
+    //     Config.log(3, "FilterModal: timePressed.");
+    //     try {
+    //         const timeArr = this.state[inTime].split(":");
+    //         const { action, hour, minute } = await TimePickerAndroid.open({
+    //             hour: parseInt(timeArr[0]),
+    //             minute: parseInt(timeArr[1]),
+    //             is24Hour: true, // Will display '2 PM'
+    //         });
+    //         if (action !== TimePickerAndroid.dismissedAction) {
+    //             let newObj = {};
+    //             newObj[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+    //             this.setState(newObj);  // Force refresh to show new time.
+    //         }
+    //     } catch ({ code, message }) {
+    //         Config.log(1, "FilterModal: timePressed: Cannot open time picker:", message);
+    //     }
+    // }
 
     render() {
         // Config.log(3, "FilterModal: renderFilterModal.");
@@ -153,7 +153,7 @@ export default class FilterModal extends React.Component {
                         <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
                     </View>
                     <View style={styles.modalBody}>
-                        <View style={styles.modalSectionWrapper}>
+                        {/* <View style={styles.modalSectionWrapper}>
                             <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
                             <View style={styles.modalPickupHoursWrapper}>
                                 <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
@@ -164,7 +164,7 @@ export default class FilterModal extends React.Component {
                                     <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_end_time)}</DGText>
                                 </TouchableOpacity>
                             </View>
-                        </View>
+                        </View> */}
                         <View style={styles.modalSectionWrapper}>
                             <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
                             <View style={styles.modalSelectWrapper}>

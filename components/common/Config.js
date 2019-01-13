@@ -223,7 +223,7 @@ class Config {
 
     // Gets strings for the language of the given key.
     i18n = function (inKey, inParams) {
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang], false)) {
             let currString = Lang[this.lang][inKey];

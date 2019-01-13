@@ -653,7 +653,7 @@ const styles = StyleSheet.create({
     },
     inputPicker: {
         width: 50,
-        height: 30,
+        // height: 30,  // Making it smaller than default makes it disappear on some phones.
         // borderWidth: 1, borderColor: 'red',
         // backgroundColor: 'yellow',
     },
