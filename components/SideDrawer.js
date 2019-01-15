@@ -25,6 +25,7 @@ export default class SideDrawer extends React.Component {
         CustomerSupport: '\uf590',
         HowToUse: '\uf51c',
         Faq: '\uf059',
+        AboutDamogo: '\uf05a',
         TermsConditions: '\uf058',
         SignOut: '\uf2f5',
     };
@@ -116,6 +117,7 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('CustomerSupport')}
                             {this.renderDrawerItem('HowToUse')}
                             {this.renderDrawerItem('Faq')}
+                            {this.renderDrawerItem('AboutDamogo')}
                             {this.renderDrawerItem('TermsConditions')}
                         </View>
                         <View style={styles.lowerDrawers}>

@@ -147,6 +147,27 @@ export default class Login extends React.Component {
         })
     }
 
+    showTerms() {
+        console.log("showTerms");
+        const resetAction = StackActions.push({
+            routeName: 'TermsConditions',
+            params: {
+                name: "Terms and Conditions"
+            }
+        });
+        this.props.navigation.dispatch(resetAction);
+    }
+    showPrivacy() {
+        this.props.navigation.push("PrivacyPolicy");
+        const resetAction = StackActions.push({
+            routeName: 'PrivacyPolicy',
+            params: {
+                name: "Privacy Policy"
+            }
+        });
+        this.props.navigation.dispatch(resetAction);
+    }
+
     render() {
         if (this.state.requestLoading) {
             return (<LoadingPopup />);
@@ -210,9 +231,9 @@ export default class Login extends React.Component {
                             <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                             <View style={styles.disclaimerLine}>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={this.showTerms}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
+                                <TouchableOpacity style={styles.blueText} onPress={() => this.showTerms()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={this.showPrivacy}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
+                                <TouchableOpacity style={styles.blueText} onPress={() => this.showPrivacy()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
                             </View>
                         </View>
                         {/* <View style={styles.snsWrapper}>
