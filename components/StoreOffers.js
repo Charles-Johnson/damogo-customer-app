@@ -74,7 +74,7 @@ export default class StoreOffers extends React.Component {
 
                     this.total_offers = 0;
                     for (let i = 0; i < this.offers.length; i++) {
-                        this.total_offers += this.offers[i].num_offers;
+                        this.total_offers += this.offers[i].offer_qty;
                     }
                 }
 
@@ -91,6 +91,9 @@ export default class StoreOffers extends React.Component {
 
         const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
+        let unitText = "";
+        if (thisItem.unit !== "") unitText = " (" + thisItem.unit + ")";
+
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
@@ -101,12 +104,12 @@ export default class StoreOffers extends React.Component {
                 </View>
                 <View style={styles.itemRightWrapper}>
                     <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{thisItem.product_name}</DGText>
+                        <DGText style={styles.itemNameText}>{thisItem.product_name}{unitText}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View>
                             <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText>
-                            <DGText style={styles.numOffersText}>{thisItem.num_offers} {Config.i18n("itemsAvailable")}</DGText>
+                            <DGText style={styles.numOffersText}>{thisItem.offer_qty} {Config.i18n("itemsAvailable")}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceRightWrapper}>
@@ -145,13 +148,7 @@ export default class StoreOffers extends React.Component {
         const flatListHeader = (
             <View style={styles.listHeader}>
                 <View style={styles.upper}>
-                    <View style={styles.favoritesWrapper}>
-                        <DGFavorites
-                            iconStyle={styles.favoritesIcon}
-                            store={this.store}
-                        // onPress={(newNum) => { this.store.num_favorites = newNum; }}
-                        />
-                    </View>
+
                     <View style={[styles.picWrapper, Styles.common.dropShadow]}>
                         <Image style={styles.pic} source={storePic} />
                         <View style={styles.picOverlay}>
@@ -163,9 +160,19 @@ export default class StoreOffers extends React.Component {
                         <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
                         <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText>
                     </View>
-                    <View style={styles.ratingWrapper}>
-                        <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
-                        <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                    <View style={styles.ratingAndFavsWrapper}>
+                        <View style={styles.ratingWrapper}>
+                            <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                            <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
+                        </View>
+                        <View style={styles.favoritesWrapper}>
+                            <DGFavorites
+                                style={styles.favorites}
+                                iconStyle={styles.favoritesIcon}
+                                store={this.store}
+                            // onPress={(newNum) => { this.store.num_favorites = newNum; }}
+                            />
+                        </View>
                     </View>
                 </View>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
@@ -238,30 +245,20 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        paddingTop: 20,
+        // paddingTop: 20,
         paddingBottom: 10,
-        paddingHorizontal: 30,
+        // paddingHorizontal: 30,
         // backgroundColor: 'pink',
     },
-    favoritesWrapper: {
-        position: 'absolute',
-        top: 20,
-        right: 30,
-        justifyContent: 'center',
-        alignItems: 'center',
-        // backgroundColor: 'green',
-    },
-    favoritesIcon: {
-        fontSize: 30,
-    },
     picWrapper: {
-        borderRadius: 10,
+        width: '100%',
+        // borderRadius: 10,
         backgroundColor: Styles.colors.backgroundWhite,
     },
     pic: {
-        height: 150,
-        width: 200,
-        borderRadius: 10,
+        height: 200,
+        width: '100%',
+        // borderRadius: 10,
     },
     timesWrapper: {
         flexDirection: 'row',
@@ -276,6 +273,9 @@ const styles = StyleSheet.create({
     },
     timesText: {
         fontSize: 14,
+    },
+    ratingAndFavsWrapper: {
+        flexDirection: 'row',
     },
     ratingWrapper: {
         width: 114,
@@ -294,6 +294,21 @@ const styles = StyleSheet.create({
         color: Styles.colors.textBlue,
         // height: 30,
         // backgroundColor: 'red',
+    },
+    favoritesWrapper: {
+        // position: 'absolute',
+        // top: 20,
+        // right: 30,
+        marginLeft: 30,
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'green',
+    },
+    favorites: {
+        flexDirection: 'row',
+    },
+    favoritesIcon: {
+        fontSize: 25,
     },
     mid: {
         flexDirection: 'row',
@@ -320,6 +335,7 @@ const styles = StyleSheet.create({
     },
     postalAddressText: {
         color: Styles.colors.disabledGrey,
+        fontSize: 14,
     },
     midRight: {
         flex: 1,

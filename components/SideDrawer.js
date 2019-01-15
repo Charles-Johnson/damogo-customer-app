@@ -71,9 +71,9 @@ export default class SideDrawer extends React.Component {
         return (
             <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
                 <View style={styles.drawerItemIconWrapper}>
-                    <Text style={styles.drawerItemIcon}>{thisIcon}</Text>
+                    <DGText style={styles.drawerItemIcon}>{thisIcon}</DGText>
                 </View>
-                <Text style={styles.drawerItemText}>{Config.i18n(thisName)}</Text>
+                <DGText style={styles.drawerItemText}>{Config.i18n(thisName)}</DGText>
             </TouchableOpacity>
         );
     }
@@ -99,12 +99,12 @@ export default class SideDrawer extends React.Component {
                     <Image style={styles.avatarPic} resizeMode='cover' source={profilePic} />
                     <View style={styles.profileInfoWrapper}>
                         <View style={styles.profileInfo}>
-                            <Text style={styles.profileName}>{profileName}</Text>
-                            <Text style={styles.profileOthers}>{profileEmail}</Text>
-                            {(Config.phone !== "") ? (<Text style={styles.profileOthers}>{Config.phone}</Text>) : null}
+                            <DGText style={styles.profileName}>{profileName}</DGText>
+                            <DGText style={styles.profileOthers}>{profileEmail}</DGText>
+                            {(Config.phone !== "") ? (<DGText style={styles.profileOthers}>{Config.phone}</DGText>) : null}
                         </View>
                         <View style={styles.profileEditWrapper}>
-                            <Text style={styles.profileEditIcon}>{'\uf303'}</Text>
+                            <DGText style={styles.profileEditIcon}>{'\uf303'}</DGText>
                         </View>
                     </View>
                 </TouchableOpacity>
@@ -117,6 +117,15 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('HowToUse')}
                             {/* {this.renderDrawerItem('Faq')} */}
                             {this.renderDrawerItem('TermsConditions')}
+                        </View>
+                        <View style={styles.linkDrawers}>
+                            <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { }}>
+                                <DGText style={styles.snsLink}>{'\uf082'}</DGText>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { }}>
+                                <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
+                            </TouchableOpacity>
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
@@ -175,7 +184,6 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'green',
     },
     profileOthers: {
-        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 14,
         color: Styles.colors.textWhite,
     },
@@ -226,10 +234,25 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
     },
     drawerItemText: {
-        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 18,
         color: Styles.colors.textWhite,
         marginLeft: 20,
+    },
+    linkDrawers: {
+        marginTop: 20,
+        flexDirection: 'row',
+    },
+    linkDrawersTitle: {
+        color: Styles.colors.textWhite,
+        marginRight: 20,
+    },
+    snsLinkWrapper: {
+        marginHorizontal: 10,
+    },
+    snsLink: {
+        fontFamily: Styles.fonts.awesomeBrands,
+        fontSize: 40,
+        color: Styles.colors.textWhite,
     },
     lowerDrawers: {
         flex: 1,

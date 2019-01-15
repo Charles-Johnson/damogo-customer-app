@@ -194,7 +194,13 @@ export default class OfferDetail extends React.Component {
 
             this.setState({ refreshing: true, });
 
-            ApiConn.createOrder(this.offer.store_id, this.offer.product_id, this.state.offer_qty)
+            ApiConn.createOrder(
+                this.offer.store_id,
+                this.offer.product_id,
+                this.state.offer_qty,
+                (this.state.offer_qty * this.offer.sale_price),
+                this.offer.distance
+            )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
 
@@ -337,7 +343,7 @@ export default class OfferDetail extends React.Component {
             lowerBody = (
                 <View style={styles.lowerBodyWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
-                        <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.offer.sale_price)}</DGText>
+                        <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.state.offer_qty * this.offer.sale_price)}</DGText>
                     </View>
                     <View style={styles.productBuyButtonWrapper}>
                         <DGButton
@@ -350,6 +356,9 @@ export default class OfferDetail extends React.Component {
             )
         }
 
+        let unitText = "";
+        if (thisItem.unit !== "") unitText = " (" + this.offer.unit + ")";
+
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
                 <View style={styles.upper}>
@@ -358,10 +367,10 @@ export default class OfferDetail extends React.Component {
                         <DGText style={styles.tileFavoritesText}>{this.offer.num_favorites}</DGText>
                     </View> */}
                     <View style={styles.picAndPriceWrapper}>
-                        <View style={[styles.picWrapper, Styles.common.dropShadow]}>
+                        <View style={styles.picWrapper}>
                             <Image style={styles.pic} source={offerPic} />
                         </View>
-                        <View style={[styles.itemPricesWrapper, Styles.common.dropShadow]}>
+                        <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
                                 <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(this.offer.sale_price)}</DGText>
                             </View>
@@ -392,7 +401,7 @@ export default class OfferDetail extends React.Component {
                     </View>
                 </View>
                 <View style={styles.productNameWrapper}>
-                    <DGText style={styles.productName}>{this.offer.product_name}</DGText>
+                    <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
                 </View>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
@@ -412,7 +421,6 @@ export default class OfferDetail extends React.Component {
                     </View>
                 </View>
                 <View style={styles.lower}>
-
                     {lowerBody}
                 </View>
             </View>
@@ -507,9 +515,9 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        paddingTop: 20,
+        // paddingTop: 20,
         paddingBottom: 10,
-        paddingHorizontal: 30,
+        // paddingHorizontal: 30,
         // backgroundColor: 'pink',
     },
     favoritesWrapper: {
@@ -532,37 +540,41 @@ const styles = StyleSheet.create({
         color: Styles.colors.brightRed
     },
     picAndPriceWrapper: {
-        width: 225,
-        height: 165,
+        width: '100%',
+        // width: 225,
+        // height: 165,
+        height: 210,
         justifyContent: 'flex-start',
         alignItems: 'center',
         // backgroundColor: 'green',
     },
     picWrapper: {
-        borderRadius: 10,
-        backgroundColor: Styles.colors.backgroundWhite,
+        width: '100%',
+        // borderRadius: 10,
+        // backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: 'pink',
     },
     pic: {
-        height: 150,
-        width: 200,
-        borderRadius: 10,
+        height: 200,
+        width: '100%',
+        // borderRadius: 10,
+        backgroundColor: Styles.colors.lightGrey,
     },
     itemPricesWrapper: {
         position: 'absolute',
         bottom: 0,
-        right: 0,
+        right: 30,
         zIndex: 100,
         flexDirection: 'row',
         // height: 50,
         // width: 175,
         padding: 10,
-        justifyContent: 'flex-end',
-        // borderWidth: 1, borderColor: 'red',
-        // backgroundColor: 'yellowgreen',
-        backgroundColor: Styles.colors.pricesColor2,
+        // justifyContent: 'flex-end',
+        // borderWidth: 5,
+        // borderColor: Styles.colors.backgroundWhite,
+        // borderColor: 'red',
+        backgroundColor: Styles.colors.lightBlue1,
         borderRadius: 10,
-        // backgroundColor: Styles.colors.whiteOverlay,
-        // backgroundColor: Styles.colors.lightBlue1,
     },
     itemPriceLeftWrapper: {
         // borderWidth: 1, borderColor: 'red',

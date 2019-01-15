@@ -1,6 +1,7 @@
 import {
     AsyncStorage,
     Alert,
+    Platform,
 } from 'react-native'
 
 import Lang from './Lang';
@@ -49,6 +50,9 @@ class Config {
         filterIcon: require('../../assets/images/filter-black.png'),
     };
 
+    // Used by AllStoresList and StoreMaps.
+    fliters = [];
+
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     allAsyncKeys = [
         "sessionToken",
@@ -94,6 +98,17 @@ class Config {
             if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts; }
         }
 
+        let positionOptions = {
+            enableHighAccuracy: false,  // Use device GPS.
+            timeout: 30000,  // Wait max in milliseconds.
+            // maximumAge: 30000,  // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
+        };
+
+        if (Platform.OS === "ios") {
+            positionOptions.enableHighAccuracy = true;
+            positionOptions.maximumAge = 30000;
+        }
+
         // Use GPS to get the current location of the user.
         navigator.geolocation.getCurrentPosition(
             (position) => {
@@ -104,11 +119,7 @@ class Config {
             (error) => {
                 this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
             },
-            {
-                enableHighAccuracy: true,  // Use device GPS.
-                timeout: 30000,  // Wait max in milliseconds.
-                maximumAge: 30000,  // If the devices already has a cached reading younger than this, use it.
-            },
+            positionOptions
         );
 
         return new Promise(async (resolve, reject) => {
@@ -547,7 +558,7 @@ class Config {
                 "original_price": 20000,
                 "sale_price": 2000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -562,7 +573,7 @@ class Config {
                 "original_price": 60000,
                 "sale_price": 6000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -577,7 +588,7 @@ class Config {
                 "original_price": 70000,
                 "sale_price": 7000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -592,7 +603,7 @@ class Config {
                 "original_price": 80000,
                 "sale_price": 8000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -607,7 +618,7 @@ class Config {
                 "original_price": 90000,
                 "sale_price": 9000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -622,7 +633,7 @@ class Config {
                 "original_price": 100000,
                 "sale_price": 10000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -637,7 +648,7 @@ class Config {
                 "original_price": 110000,
                 "sale_price": 11000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"
@@ -652,7 +663,7 @@ class Config {
                 "original_price": 120000,
                 "sale_price": 12000,
                 "discount": 90,
-                "num_offers": 12,
+                "offer_qty": 12,
                 "num_favorites": 6,
                 "distance": 3,
                 "rating": "1.8000"

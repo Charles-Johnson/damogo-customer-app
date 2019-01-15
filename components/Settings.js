@@ -48,7 +48,10 @@ export default class Settings extends React.Component {
     changePasswordPressed = () => {
         Config.log(3, "SettingScreen: changePasswordPressed.");
 
-        if (this.state.newPassword === this.state.confirmPassword) {
+        if (this.state.oldPassword === "" || this.state.newPassword === "" || this.state.confirmPassword === "") {
+            Alert.alert(Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText"));
+        }
+        else if (this.state.newPassword === this.state.confirmPassword) {
             this.changePassword(this.state.oldPassword, this.state.newPassword);
         }
     }
@@ -78,12 +81,13 @@ export default class Settings extends React.Component {
                     .catch((error) => {
                         // if (error.code)
                         Config.log(1, "SettingScreen: changePassword: reauthenticate: updatePassword: CATCH: error:", error);
-                        Alert.alert("Password Error", "There was a problem changing your password. Please check your new password and try again.");
+                        Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
                     });
             })
             .catch((error) => {
                 Config.log(1, "SettingScreen: changePassword: reauthenticate: CATCH: error:", error);
-                Alert.alert("Password Error", "There was a problem with your old password. Please re-enter it and try again.");
+                Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
+                ;
             });
     }
 

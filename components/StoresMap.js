@@ -88,15 +88,6 @@ export default class StoreMap extends React.Component {
                     //         longitudeDelta: LONGITUDE_DELTA,
                     //     }
                     // });
-
-                    this.setState({
-                        region: {
-                            latitude: 37.5665,
-                            longitude: 126.9780,
-                            latitudeDelta: LATITUDE_DELTA,
-                            longitudeDelta: LONGITUDE_DELTA,
-                        }
-                    });
                 }
             );
             // Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
@@ -130,7 +121,7 @@ export default class StoreMap extends React.Component {
                 itemIdx: index,
                 id: thisItem.store_id,
                 name: thisItem.store_name,
-                numOffers: thisItem.num_offers,
+                numOffers: thisItem.offer_qty,
                 postalAddress: thisItem.postal_address,
                 location: {
                     latitude: parseFloat(thisItem.lat),
@@ -154,13 +145,15 @@ export default class StoreMap extends React.Component {
         this.setState({ filterVisible: true });
     }
 
-    closeFilter(inFilters) {
-        // Config.log(3, "StoresMap: closeFilter.");
-        Config.log(5, "StoresMap: closeFilter: inFilters:", inFilters);
+    closeFilter() {
+        Config.log(3, "StoresMap: closeFilter.");
 
-        this.allFilters = inFilters;
+        // this.allFilters = inFilters;
 
-        this.setState({ filterVisible: false });
+        this.setState({ filterVisible: false, refreshing: true, });
+
+        // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+        ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
     markerClick(inIdx) {
@@ -265,7 +258,7 @@ export default class StoreMap extends React.Component {
                                     // store={thisItem}
                                     onPress={() => { this.favoritePressed(thisItem.store_id); }}
                                 /> */}
-                                <DGText style={styles.itemNumOffersNum}>{thisItem.num_offers}</DGText>
+                                <DGText style={styles.itemNumOffersNum}>{thisItem.offer_qty}</DGText>
                                 <DGText style={styles.itemNumOffersCap}>{Config.i18n("storeOffers")}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
@@ -286,7 +279,8 @@ export default class StoreMap extends React.Component {
                     left="drawer"
                     title={this.renderHeaderTitle()}
                     right={{
-                        icon: '\uf0b0',
+                        // icon: '\uf0b0',
+                        icon: Config.images.filterIcon,
                         onPress: () => this.filterPressed(),
                     }}
                 />

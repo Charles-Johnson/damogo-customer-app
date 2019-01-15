@@ -66,8 +66,8 @@ export default class AllFavorites extends React.Component {
     favoritesFocused() {
         if (Config.sessionToken === "") {
             Alert.alert(
-                Config.i18n("notLoggedInTitle"),
-                Config.i18n("notLoggedInText"),
+                Config.i18n("notLoggedInFavoritesTitle"),
+                Config.i18n("notLoggedInFavoritesText"),
                 [
                     {
                         text: Config.i18n("alertCancel"), onPress: async () => {

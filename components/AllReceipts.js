@@ -5,6 +5,7 @@ import {
     View,
     Image,
     FlatList,
+    Alert,
 } from 'react-native';
 
 import { NavigationActions } from 'react-navigation';
@@ -61,8 +62,8 @@ export default class AllReceipts extends React.Component {
     receiptsFocused() {
         if (Config.sessionToken === "") {
             Alert.alert(
-                Config.i18n("notLoggedInTitle"),
-                Config.i18n("notLoggedInText"),
+                Config.i18n("notLoggedInReceiptsTitle"),
+                Config.i18n("notLoggedInReceiptsText"),
                 [
                     {
                         text: Config.i18n("alertCancel"), onPress: async () => {
@@ -124,7 +125,7 @@ export default class AllReceipts extends React.Component {
                 </View>
                 <View style={styles.itemRightWrapper}>
                     <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{thisItem.num_offers}x {thisItem.product_name}</DGText>
+                        <DGText style={styles.itemNameText}>{thisItem.offer_qty}x {thisItem.product_name}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View>

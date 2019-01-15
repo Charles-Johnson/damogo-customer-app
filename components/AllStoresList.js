@@ -80,13 +80,15 @@ export default class AllStoresList extends React.Component {
         this.setState({ filterVisible: true });
     }
 
-    closeFilter(inFilters) {
-        // Config.log(3, "AllStoresList: closeFilter.");
-        Config.log(5, "AllStoresList: closeFilter: inFilters:", inFilters);
+    closeFilter() {
+        Config.log(3, "AllStoresList: closeFilter.");
+        Config.log(5, "AllStoresList: closeFilter: filters:", Config.filters);
 
-        this.allFilters = inFilters;
+        // this.allFilters = inFilters;
 
         this.setState({ filterVisible: false });
+
+        this.refreshList();
     }
 
     renderHeaderTitle() {
@@ -113,6 +115,32 @@ export default class AllStoresList extends React.Component {
         if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
+        let picOverlay = null;
+        if (parseInt(thisItem.discount) === 0) {
+            let totalText = Config.i18n("overlaySoldOut");
+
+            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
+            picOverlay = (
+                <View style={styles.tilePicTotalOverlay}>
+                    <DGText style={styles.tilePicTotalText}>{totalText}</DGText>
+                </View>
+            );
+        }
+        else {
+            picOverlay = (
+                <View style={styles.tilePicPriceOverlay}>
+                    {/* <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText> */}
+                    <View style={styles.itemPriceLeftWrapper}>
+                        <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                    </View>
+                    <View style={styles.itemPriceRightWrapper}>
+                        <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
+                        <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                    </View>
+                </View>
+            );
+        }
+
         return (
             <TouchableOpacity
                 style={styles.tileOuterWrapper}
@@ -121,39 +149,47 @@ export default class AllStoresList extends React.Component {
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
                         <Image style={styles.tilePic} source={tilePic} />
-                        <View style={styles.tileFavoritesWrapper}>
-                            <DGFavorites
-                                store={thisItem}
-                            // onPress={(newNum) => { thisItem.num_favorites = newNum; }}
-                            />
-                        </View>
-                        <View style={styles.tilePicOverlay}>
-                            <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText>
-                        </View>
+                        {picOverlay}
                     </View>
                     <View style={styles.tileLower}>
-                        <View style={styles.tileLowerLeft}>
+                        <View style={styles.tileLowerTop}>
+                            <View style={styles.tileStoreNameWrapper}>
+                                <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText>
+                            </View>
                             <View style={styles.tileStoreHours}>
-                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("tilePickup")} </DGText> */}
-                                <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-                                {/* <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_start_time}</DGText>
+                                <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
+                                {/* <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText> */}
+                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_start_time}</DGText>
                                 <DGText style={styles.tileStoreHoursText}> - </DGText>
-                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_end_time}</DGText> */}
+                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_end_time}</DGText>
                                 <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText>
                             </View>
-                            <View style={styles.tileStoreLeftWrapper}>
-                                <DGText style={styles.tileStoreRatingIcon}>{'\uf005'}</DGText>
-                                <DGText style={styles.tileStoreRatingText}>{rating}</DGText>
-                            </View>
                         </View>
-                        <View style={styles.tileLowerRight}>
-                            <View style={styles.tileNumbersWrapper}>
-                                <DGText style={styles.tileNumbersText}>{thisItem.num_offers}</DGText>
-                                <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
+                        <View style={styles.tileLowerBottom}>
+                            <View style={styles.tileLowerLeft}>
+                                <View style={styles.tileStoreLeftWrapper}>
+                                    <View style={styles.tileStoreRatingWrapper}>
+                                        <DGText style={styles.tileStoreRatingIcon}>{'\uf005'}</DGText>
+                                        <DGText style={styles.tileStoreRatingText}>{rating}</DGText>
+                                    </View>
+                                    <View style={styles.tileFavoritesWrapper}>
+                                        <DGFavorites
+                                            style={styles.tileFavorites}
+                                            iconStyle={styles.tileFavoritesIcon}
+                                            store={thisItem}
+                                        />
+                                    </View>
+                                </View>
                             </View>
-                            <View style={styles.tileNumbersWrapper}>
-                                <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance}</DGText>
-                                <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
+                            <View style={styles.tileLowerRight}>
+                                <View style={styles.tileNumbersWrapper}>
+                                    <DGText style={styles.tileNumbersText}>{thisItem.offer_qty}</DGText>
+                                    <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
+                                </View>
+                                <View style={styles.tileNumbersWrapper}>
+                                    <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance}</DGText>
+                                    <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
+                                </View>
                             </View>
                         </View>
                     </View>
@@ -180,7 +216,7 @@ export default class AllStoresList extends React.Component {
                     {(this.state.filterVisible) ? (
                         <FilterModal
                             filters={this.allFilters}
-                            onClose={(inFilters) => this.closeFilter(inFilters)}
+                            onClose={() => this.closeFilter()}
                         />
                     ) : null}
                     <FlatList
@@ -233,17 +269,22 @@ const styles = StyleSheet.create({
         // backgroundColor: 'pink',
     },
     tilePic: {
-        height: 125,
+        height: 100,
         // height: 200,
         width: '100%',
         // backgroundColor: 'green',
     },
-    tileFavoritesWrapper: {
+    tilePicTotalOverlay: {
         position: 'absolute',
-        top: 10,
-        left: 10,
+        width: '100%',
+        height: '100%',
+        backgroundColor: Styles.colors.whiteOverlay,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    tilePicOverlay: {
+    tilePicTotalText: {
+    },
+    tilePicPriceOverlay: {
         position: 'absolute',
         bottom: 10,
         width: '100%',
@@ -251,17 +292,53 @@ const styles = StyleSheet.create({
         backgroundColor: Styles.colors.whiteOverlay,
         justifyContent: 'center',
         alignItems: 'center',
+        flexDirection: 'row',
+    },
+    itemPriceLeftWrapper: {
+        // borderWidth: 1, borderColor: 'red',
+        // justifyContent: 'flex-end',
+        // alignItems: 'flex-end',
+    },
+    itemPriceSale: {
+        // fontFamily: Styles.fonts.mainFontBold,
+        marginRight: 5,
+        fontSize: 20,
+        // lineHeight: 30,
+        // color: Styles.colors.textBlue,
+        // color: Styles.colors.textWhite,
+    },
+    itemPriceRightWrapper: {
+        // borderWidth: 1, borderColor: 'green',
+    },
+    itemPriceDiscount: {
+        textAlign: 'right',
+        paddingRight: 5,
+        fontSize: 10,
+    },
+    itemPriceOriginal: {
+        fontSize: 15,
+        lineHeight: 20,
+        textDecorationLine: 'line-through',
+        textDecorationStyle: 'solid',
+        // textDecorationColor: 'red',
     },
     tileStoreNameText: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 16,
     },
     tileLower: {
-        flexDirection: 'row',
-        height: 40,
+        // flexDirection: 'row',
+        // height: 90,
         paddingTop: 5,
         // backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'yellow',
+    },
+    tileLowerTop: {
+
+    },
+    tileLowerBottom: {
+        flexDirection: 'row',
+        // backgroundColor: 'pink',
     },
     tileLowerLeft: {
         flex: 1,
@@ -275,11 +352,16 @@ const styles = StyleSheet.create({
         fontSize: 12,
         marginRight: 5,
     },
+    tileStoreRatingWrapper: {
+        // flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
     tileStoreRatingIcon: {
         fontFamily: Styles.fonts.awesomeSolid,
         color: Styles.colors.lightBlue2,
-        fontSize: 11,
-        marginRight: 5,
+        fontSize: 14,
+        // marginRight: 5,
     },
     tileStoreRatingText: {
         color: Styles.colors.lightBlue2,
@@ -291,9 +373,24 @@ const styles = StyleSheet.create({
     tileStoreHoursText: {
         fontSize: 12,
     },
+    tileFavoritesWrapper: {
+        // position: 'absolute',
+        // top: 20,
+        // right: 30,
+        marginLeft: 15,
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'green',
+    },
+    tileFavorites: {
+        // flexDirection: 'row',
+    },
+    tileFavoritesIcon: {
+        fontSize: 16,
+    },
     tileLowerRight: {
         flex: 1,
-        height: '100%',
+        // height: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
@@ -301,7 +398,7 @@ const styles = StyleSheet.create({
     },
     tileNumbersWrapper: {
         flex: 1,
-        height: '100%',
+        // height: '100%',
         justifyContent: 'center',
         alignItems: 'center',
         // width: 30,
