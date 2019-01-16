@@ -6,6 +6,8 @@ import {
     ScrollView,
     Text,
     Image,
+    Linking,
+    Alert,
 } from 'react-native';
 
 // import { DrawerItems } from 'react-navigation';
@@ -32,6 +34,11 @@ export default class SideDrawer extends React.Component {
     // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
     gotoDrawerRoute(inRoute, inName) {
         this.props.navigation.navigate(inRoute, { name: inName, });
+    }
+
+    gotoLink(inLink) {
+        Linking.openURL(inLink)
+            .catch((error) => Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink)));
     }
 
     renderDrawerItems = () => {
@@ -120,10 +127,10 @@ export default class SideDrawer extends React.Component {
                         </View>
                         <View style={styles.linkDrawers}>
                             <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>
-                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { }}>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSFacebook")); }}>
                                 <DGText style={styles.snsLink}>{'\uf082'}</DGText>
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { }}>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSInstagram")); }}>
                                 <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
                             </TouchableOpacity>
                         </View>
@@ -251,7 +258,7 @@ const styles = StyleSheet.create({
     },
     snsLink: {
         fontFamily: Styles.fonts.awesomeBrands,
-        fontSize: 40,
+        fontSize: 30,
         color: Styles.colors.textWhite,
     },
     lowerDrawers: {

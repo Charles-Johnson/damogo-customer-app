@@ -2,6 +2,8 @@ class Lang {
     en = {
         name: "ENGLISH",
         name_ko: "한국어",
+        linkSNSFacebook: "https://www.facebook.com/damogoKR/",
+        linkSNSInstagram: "https://instagram.com/damogo_kr",
         // General
         alertCancel: "Cancel",
         alertDiscard: "Discard",
@@ -20,6 +22,8 @@ class Lang {
         alertLoginToContinueText: "You'll have to login to use this function.",
         alertServerErrorTitle: "Sorry!",
         alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
+        alertBadLinkingTitle: "Link",
+        alertBadLinkingText: "{{0}}",
         // Splash
         logoTagLine: "Save on food. Stop waste.",
         // Login
@@ -85,7 +89,7 @@ class Lang {
         drawerItemSignUp: "Sign Up",
         drawerGuestName: "Guest",
         drawerGuestEmail: "Sign in or create account!",
-        drawerSNSTitle: "Find us on...",
+        drawerSNSTitle: "Find us also on...",
         // Offer Details
         offerDetailsHeader: "Offer Details",
         offerQty: "Qty:",
@@ -174,6 +178,8 @@ class Lang {
     ko = {
         name: "한국어",
         name_en: "ENGLISH",
+        linkSNSFacebook: "https://www.facebook.com/damogoKR/",
+        linkSNSInstagram: "https://instagram.com/damogo_kr",
         // General
         alertCancel: "취소",
         alertDiscard: "삭제",
@@ -192,6 +198,8 @@ class Lang {
         alertLoginToContinueText: "로그인이 필요해요.",
         alertServerErrorTitle: "죄송해요!",
         alertServerErrorText: "서버에 일시적인 문제가 있어요. 잠시 후 다시 시도해 주세요!",
+        alertBadLinkingTitle: "Link",
+        alertBadLinkingText: "{{0}}",
         // Splash
         logoTagLine: "Create taste, not waste.",
         // Login
@@ -254,7 +262,7 @@ class Lang {
         drawerItemSignUp: "가입하기",
         drawerGuestName: "둘러보기",
         drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
-        drawerSNSTitle: "Find us on...",
+        drawerSNSTitle: "Find us also on...",
         // Offer Details
         offerDetailsHeader: "제품 설명",
         offerQty: "수량:",
