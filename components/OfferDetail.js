@@ -281,25 +281,29 @@ export default class OfferDetail extends React.Component {
         }
 
         let lowerBody = null;
+        let orderQtyAndPrice = null;
         if (this.offer.receipt_code !== "") {
             Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id);
-            if (this.offer.customer_user_id !== "" && Config.user_id !== "" && this.offer.customer_user_id === ("" + Config.user_id)) {
+            if (this.offer.customer_user_id !== ""
+                && Config.user_id !== ""
+                && this.offer.customer_user_id === ("" + Config.user_id)
+                && this.offer.offer_state !== 'C') {
+
+                orderQtyAndPrice = (<DGText style={styles.lowerBodyQtyAndPrice}>{Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18nCurrency(this.offer.sale_price), Config.i18nCurrency(this.offer.total_price)])}</DGText>);
 
                 if (this.offer.offer_state === 'S') {
                     lowerBody = (
-                        <View style={styles.lowerBodyWrapper}>
-                            <View style={styles.lowerBodyBoughtWrapper}>
-                                <View style={styles.lowerBodyBoughtTextWrapper}>
-                                    <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerBoughtTitle")}</DGText>
-                                    <DGText style={styles.lowerBodyBoughtText}>{Config.i18n("offerBoughtText")}</DGText>
-                                </View>
-                                <DGButton
-                                    style={styles.lowerBodyQRButton}
-                                    text={'\uf029'}
-                                    textStyle={styles.lowerBodyQRButtonText}
-                                    onPress={() => this.setState({ displayQR: true, })}
-                                />
+                        <View style={styles.lowerBodyBoughtWrapper}>
+                            <View style={styles.lowerBodyBoughtTextWrapper}>
+                                <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerBoughtTitle")}</DGText>
+                                <DGText style={styles.lowerBodyBoughtText}>{Config.i18n("offerBoughtText")}</DGText>
                             </View>
+                            <DGButton
+                                style={styles.lowerBodyQRButton}
+                                text={'\uf029'}
+                                textStyle={styles.lowerBodyQRButtonText}
+                                onPress={() => this.setState({ displayQR: true, })}
+                            />
                         </View>
                     );
                 }
@@ -309,12 +313,10 @@ export default class OfferDetail extends React.Component {
                     const newTime = Config.i18nTime(dateTimeArr[1]);
 
                     lowerBody = (
-                        <View style={styles.lowerBodyWrapper}>
-                            <View style={styles.lowerBodyBoughtWrapper}>
-                                <View style={styles.lowerBodyPickedUpTextWrapper}>
-                                    <DGText style={styles.lowerBodyPickedUpTitle}>{Config.i18n("offerPickedUpTitle")}</DGText>
-                                    <DGText style={styles.lowerBodyPickedUpText}>{Config.i18n("offerPickedUpText", [(newDate + " " + newTime)])}</DGText>
-                                </View>
+                        <View style={styles.lowerBodyBoughtWrapper}>
+                            <View style={styles.lowerBodyPickedUpTextWrapper}>
+                                <DGText style={styles.lowerBodyPickedUpTitle}>{Config.i18n("offerPickedUpTitle")}</DGText>
+                                <DGText style={styles.lowerBodyPickedUpText}>{Config.i18n("offerPickedUpText", [(newDate + " " + newTime)])}</DGText>
                             </View>
                         </View>
                     );
@@ -322,26 +324,24 @@ export default class OfferDetail extends React.Component {
 
             } else {
                 lowerBody = (
-                    <View style={styles.lowerBodyWrapper}>
-                        <View style={styles.lowerBodyBoughtWrapper}>
-                            <View style={styles.lowerBodyBoughtTextWrapper}>
-                                <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerSoldOutTitle")}</DGText>
-                                {/* <DGText style={styles.lowerBodyBoughtText}>Click on the blue button at right to show the QR code to the store.</DGText> */}
-                            </View>
-                            {/* <DGButton
+                    <View style={styles.lowerBodyBoughtWrapper}>
+                        <View style={styles.lowerBodyBoughtTextWrapper}>
+                            <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerSoldOutTitle")}</DGText>
+                            {/* <DGText style={styles.lowerBodyBoughtText}>Click on the blue button at right to show the QR code to the store.</DGText> */}
+                        </View>
+                        {/* <DGButton
                                 style={styles.lowerBodyQRButton}
                                 text={'\uf029'}
                                 textStyle={styles.lowerBodyQRButtonText}
                                 onPress={() => this.setState({ displayQR: true, })}
                             /> */}
-                        </View>
                     </View>
                 );
             }
         }
         else {
             lowerBody = (
-                <View style={styles.lowerBodyWrapper}>
+                <View style={styles.lowerBodyNotBoughtWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
                         <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.state.offer_qty * this.offer.sale_price)}</DGText>
                     </View>
@@ -357,7 +357,7 @@ export default class OfferDetail extends React.Component {
         }
 
         let unitText = "";
-        if (thisItem.unit !== "") unitText = " (" + this.offer.unit + ")";
+        if (this.offer.unit !== "") unitText = " (" + this.offer.unit + ")";
 
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
@@ -421,7 +421,10 @@ export default class OfferDetail extends React.Component {
                     </View>
                 </View>
                 <View style={styles.lower}>
-                    {lowerBody}
+                    <View style={styles.lowerBodyWrapper}>
+                        {orderQtyAndPrice}
+                        {lowerBody}
+                    </View>
                 </View>
             </View>
         );
@@ -648,7 +651,7 @@ const styles = StyleSheet.create({
     },
     mid: {
         flexDirection: 'row',
-        marginTop: 20,
+        marginTop: 10,
         marginHorizontal: 10,
         padding: 10,
         borderRadius: 10,
@@ -733,10 +736,14 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         // borderWidth: 1, borderColor: 'red',
     },
+    lowerBodyQtyAndPrice: {
+        fontSize: 20,
+    },
     lowerBodyBoughtWrapper: {
         width: '100%',
         flexDirection: 'row',
-        padding: 20,
+        marginTop: 10,
+        paddingHorizontal: 20,
         alignItems: 'center',
         justifyContent: 'center',
         // borderWidth: 1, borderColor: 'red',

@@ -20,7 +20,7 @@ export default class FilterModal extends React.Component {
         refreshToggle: false,
         pickup_start_time: "18:00",  // Starting values.
         pickup_end_time: "22:00",  // Starting values.
-        storesEnabled: ["REST", "GROC"],  // Starting values.
+        storesEnabled: ["REST", "GROC", "COFF", "BAKE"],  // Starting values.
         showFavoritesOnly: false,
         showAvailableOnly: false,
         filterLocationByMe: true,
