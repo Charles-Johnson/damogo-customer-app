@@ -159,10 +159,10 @@ export default class AllStoresList extends React.Component {
                             <View style={styles.tileStoreHours}>
                                 <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
                                 {/* <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText> */}
-                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_start_time}</DGText>
+                                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
                                 <DGText style={styles.tileStoreHoursText}> - </DGText>
-                                <DGText style={styles.tileStoreHoursText}>{thisItem.pickup_end_time}</DGText>
-                                <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText>
+                                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText>
+                                {/* <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText> */}
                             </View>
                         </View>
                         <View style={styles.tileLowerBottom}>
