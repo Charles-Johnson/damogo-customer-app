@@ -49,9 +49,7 @@ YellowBox.ignoreWarnings([
 // all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
     componentDidMount() {
-        if (Config.notifications === "yes") {
-            Notifications.startListeners();
-        }
+        Notifications.startListeners();
     }
 
     componentWillUnmount() {
@@ -193,6 +191,12 @@ const MainDrawer = createDrawerNavigator(
             screen: AboutDamogo,
             navigationOptions: {
                 drawerLabel: "drawerItemAbout",
+            }
+        },
+        PrivacyPolicy: {
+            screen: PrivacyPolicy,
+            navigationOptions: {
+                drawerLabel: "drawerItemPrivacy",
             }
         },
         SignOut: {

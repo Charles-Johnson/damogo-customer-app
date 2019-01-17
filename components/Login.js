@@ -158,7 +158,7 @@ export default class Login extends React.Component {
         this.props.navigation.dispatch(resetAction);
     }
     showPrivacy() {
-        this.props.navigation.push("PrivacyPolicy");
+        // this.props.navigation.push("PrivacyPolicy");
         const resetAction = StackActions.push({
             routeName: 'PrivacyPolicy',
             params: {
