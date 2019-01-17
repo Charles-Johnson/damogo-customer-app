@@ -56,7 +56,7 @@ const colors = {
     footerText: "rgb(250, 250, 250)",
     footerTextAccent: "rgb(0, 117, 191)",
     pricesColor: "greenyellow",
-    pricesColor2: "limegreen",
+    pricesColor2: "rgb(255, 52, 52)",
 }
 
 // Shared styles.

@@ -5,7 +5,10 @@ import {
     View,
     Image,
     FlatList,
+    Alert,
 } from 'react-native';
+
+import { NavigationActions } from 'react-navigation';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
@@ -14,6 +17,7 @@ import DGText from './common/DGText';
 import DGFavorites from './common/DGFavorites';
 
 import ApiConn from './services/ApiConn';
+
 
 // Display component for choosing a number.
 export default class AllFavorites extends React.Component {
@@ -32,20 +36,24 @@ export default class AllFavorites extends React.Component {
     componentDidMount() {
         Config.log(3, "AllFavorites: componentDidMount.");
 
-        Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
+        this.focusListener = this.props.navigation.addListener('willFocus', () => { this.favoritesFocused(); });
 
-        this.focusListener = this.props.navigation.addListener('willFocus', () => { this.refreshList(); });
+        if (Config.sessionToken !== "") {
+            Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
-        // Get templates from API server from beginning.
-        this.refreshList();
+            // Get templates from API server from beginning.
+            this.refreshList();
+        }
     }
 
     componentWillUnmount() {
         Config.log(3, "AllFavorites: componentWillUnmount.");
 
-        Config.removeFavoritesListener(this.favoritesUpdatedHandler);
-
         this.focusListener.remove();
+
+        if (Config.sessionToken !== "") {
+            Config.removeFavoritesListener(this.favoritesUpdatedHandler);
+        }
     }
 
     favoritesUpdatedHandler = () => {
@@ -53,6 +61,34 @@ export default class AllFavorites extends React.Component {
 
         // this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
         // this.refreshList();  // So that the numbers update, as well.
+    }
+
+    favoritesFocused() {
+        if (Config.sessionToken === "") {
+            Alert.alert(
+                Config.i18n("notLoggedInFavoritesTitle"),
+                Config.i18n("notLoggedInFavoritesText"),
+                [
+                    {
+                        text: Config.i18n("alertCancel"), onPress: async () => {
+                            Config.log(5, "AllFavorites: componentDidMount: Not logged in, pressed Cancel!");
+
+                            this.props.navigation.goBack();
+                        }
+                    },
+                    {
+                        text: Config.i18n("alertLogin"), onPress: async () => {
+                            Config.log(5, "AllFavorites: componentDidMount: Not logged in, pressed Login!");
+
+                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
+                        }
+                    },
+                ]
+            );
+        }
+        else {
+            this.refreshList();
+        }
     }
 
     favoritePressed(inStoreId) {
@@ -143,6 +179,26 @@ export default class AllFavorites extends React.Component {
     render() {
         Config.log(3, "AllFavorites: render.");
 
+        let mainBody = null;
+        if (this.allFavorites !== null && this.allFavorites.length > 0) {
+            mainBody = (
+                <FlatList
+                    style={styles.flatList}
+                    data={this.allFavorites}
+                    renderItem={(item) => this.renderListItem(item)}
+                    keyExtractor={(item, index) => index.toString()}
+                    extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                    onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                    refreshing={this.state.refreshing}
+                />
+            );
+        }
+        else {
+            mainBody = (
+                <DGText style={styles.noitemsText}>{Config.i18n("allFavoritesNoItemsText")}</DGText>
+            );
+        }
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
@@ -150,15 +206,7 @@ export default class AllFavorites extends React.Component {
                     title={Config.i18n("allFavoritesHeader")}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    <FlatList
-                        style={styles.flatList}
-                        data={this.allFavorites}
-                        renderItem={(item) => this.renderListItem(item)}
-                        keyExtractor={(item, index) => index.toString()}
-                        extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                        onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                        refreshing={this.state.refreshing}
-                    />
+                    {mainBody}
                 </View>
             </View >
         );
@@ -249,5 +297,14 @@ const styles = StyleSheet.create({
     },
     favoritesWrapper: {
         // backgroundColor: 'green',
+    },
+    noitemsText: {
+        width: 250,
+        textAlign: 'center',
+        padding: 10,
+        margin: 20,
+        borderWidth: 1,
+        borderColor: Styles.colors.disabledGrey,
+        borderRadius: 10,
     },
 });

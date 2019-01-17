@@ -5,7 +5,10 @@ import {
     View,
     Image,
     FlatList,
+    Alert,
 } from 'react-native';
+
+import { NavigationActions } from 'react-navigation';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
@@ -25,10 +28,63 @@ export default class AllReceipts extends React.Component {
     // allReceipts = [];
     allReceipts = null;
 
+    focusListener = null;
+
     componentDidMount() {
         Config.log(3, "AllReceipts: componentDidMount.");
 
-        this.refreshList();
+        this.focusListener = this.props.navigation.addListener('willFocus', () => { this.receiptsFocused(); });
+
+        if (Config.sessionToken !== "") {
+            // Config.addFavoritesListener(this.receiptsUpdatedHandler);  // Listen for changes in the receipts list.
+
+            this.refreshList();
+        }
+    }
+
+    componentWillUnmount() {
+        Config.log(3, "AllReceipts: componentWillUnmount.");
+
+        this.focusListener.remove();
+
+        // if (Config.sessionToken !== "") {
+        //     Config.removeFavoritesListener(this.receiptsUpdatedHandler);
+        // }
+    }
+
+    // receiptsUpdatedHandler = () => {
+    //     Config.log(3, "AllReceipts: receiptsUpdatedHandler: handler: List updated.");
+
+    //     // this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
+    //     // this.refreshList();  // So that the numbers update, as well.
+    // }
+
+    receiptsFocused() {
+        if (Config.sessionToken === "") {
+            Alert.alert(
+                Config.i18n("notLoggedInReceiptsTitle"),
+                Config.i18n("notLoggedInReceiptsText"),
+                [
+                    {
+                        text: Config.i18n("alertCancel"), onPress: async () => {
+                            Config.log(5, "AllReceipts: componentDidMount: Not logged in, pressed Cancel!");
+
+                            this.props.navigation.goBack();
+                        }
+                    },
+                    {
+                        text: Config.i18n("alertLogin"), onPress: async () => {
+                            Config.log(5, "AllReceipts: componentDidMount: Not logged in, pressed Login!");
+
+                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
+                        }
+                    },
+                ]
+            );
+        }
+        else {
+            this.refreshList();
+        }
     }
 
     refreshList() {
@@ -69,7 +125,7 @@ export default class AllReceipts extends React.Component {
                 </View>
                 <View style={styles.itemRightWrapper}>
                     <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{thisItem.num_offers}x {thisItem.product_name}</DGText>
+                        <DGText style={styles.itemNameText}>{thisItem.offer_qty}x {thisItem.product_name}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View>
@@ -95,6 +151,26 @@ export default class AllReceipts extends React.Component {
     render() {
         Config.log(3, "AllReceipts: render.");
 
+        let mainBody = null;
+        if (this.allReceipts !== null && this.allReceipts.length > 0) {
+            mainBody = (
+                <FlatList
+                    style={styles.flatList}
+                    data={this.allReceipts}
+                    renderItem={(item) => this.renderListItem(item)}
+                    keyExtractor={(item, index) => index.toString()}
+                    extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                    onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                    refreshing={this.state.refreshing}
+                />
+            );
+        }
+        else {
+            mainBody = (
+                <DGText style={styles.noitemsText}>{Config.i18n("allReceiptsNoItemsText")}</DGText>
+            );
+        }
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
@@ -102,15 +178,7 @@ export default class AllReceipts extends React.Component {
                     title={Config.i18n("allReceiptsHeader")}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    <FlatList
-                        style={styles.flatList}
-                        data={this.allReceipts}
-                        renderItem={(item) => this.renderListItem(item)}
-                        keyExtractor={(item, index) => index.toString()}
-                        extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                        onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                        refreshing={this.state.refreshing}
-                    />
+                    {mainBody}
                 </View>
             </View >
         );
@@ -183,5 +251,14 @@ const styles = StyleSheet.create({
     },
     itemSoldTimeText: {
         fontSize: 12,
+    },
+    noitemsText: {
+        width: 250,
+        textAlign: 'center',
+        padding: 10,
+        margin: 20,
+        borderWidth: 1,
+        borderColor: Styles.colors.disabledGrey,
+        borderRadius: 10,
     },
 });

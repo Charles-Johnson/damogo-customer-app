@@ -204,7 +204,7 @@ class Notifications {
                                 {
                                     text: Config.i18n("notificationsCancelledButton"),
                                     onPress: () => {
-                                        Config.notifyNotificationsListeners(_data);  // If OfferDetails is already open, refresh.
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
                                         Config.mainNavigation.navigate(
                                             "OfferDetail",
@@ -217,6 +217,31 @@ class Notifications {
                             ],
                         );
                     }  // type === "CANCELLED"
+                    else if (inNotification._data.type === "NEWOFFER") {
+                        Alert.alert(
+                            Config.i18n("notificationsNewOfferTitle"),
+                            Config.i18n("notificationsNewOfferText", [inNotification._data.store_name]),
+                            [
+                                {
+                                    text: Config.i18n("alertCancel"),
+                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                },
+                                {
+                                    text: Config.i18n("notificationsNewOfferButton"),
+                                    onPress: () => {
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+
+                                        Config.mainNavigation.navigate(
+                                            "StoreOffers",
+                                            {
+                                                store_id: inNotification._data.store_id,
+                                            }
+                                        );
+                                    }
+                                }
+                            ],
+                        );
+                    }  // type === "NEWOFFER"
                 }  // type
             }  // _data
         }

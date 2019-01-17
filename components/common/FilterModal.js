@@ -20,19 +20,19 @@ export default class FilterModal extends React.Component {
         refreshToggle: false,
         pickup_start_time: "18:00",  // Starting values.
         pickup_end_time: "22:00",  // Starting values.
-        storesEnabled: ["RESTAURANT", "GROCERY"],  // Starting values.
+        storesEnabled: ["REST", "GROC", "COFF", "BAKE"],  // Starting values.
         showFavoritesOnly: false,
         showAvailableOnly: false,
         filterLocationByMe: true,
-        modalHood: "",
+        showOnlyHood: "",
     }
 
     // All the kinda of stores.
     storeOptions = [
-        { name: "RESTAURANT", icon: "\uf2e7" },
-        { name: "GROCERY", icon: "\uf094" },
-        { name: "COFFEE", icon: "\uf0f4" },
-        { name: "BAKERY", icon: "\uf54e" },
+        { code: "REST", name_en: "RESTAURANT", icon: "\uf2e7" },
+        { code: "GROC", name_en: "GROCERY", icon: "\uf094" },
+        { code: "COFF", name_en: "COFFEE", icon: "\uf0f4" },
+        { code: "BAKE", name_en: "BAKERY", icon: "\uf54e" },
     ];
 
 
@@ -60,16 +60,18 @@ export default class FilterModal extends React.Component {
                 Config.log(1, "FilterModal: componentDidMount: getNeighborhoods: CATCH: err:", err);
             });
 
-        if (Config.exists("filters", this.props)) {
-            this.setState({
-                pickup_start_time: this.props.filters.pickup_start_time,
-                pickup_end_time: this.props.filters.pickup_end_time,
-                storesEnabled: this.props.filters.storesEnabled,
-                showFavoritesOnly: this.props.filters.showFavoritesOnly,
-                showAvailableOnly: this.props.filters.showAvailableOnly,
-                filterLocationByMe: this.props.filters.filterLocationByMe,
-                modalHood: this.props.filters.modalHood,
-            })
+        Config.log(5, "FilterModal: componentDidMount: filters:", Config.filters);
+        if (Config.exists("filters", Config)) {
+            let newState = {};
+            if (Config.exists("pickup_start_time", Config.filters)) newState.pickup_start_time = Config.filters.pickup_start_time;
+            if (Config.exists("pickup_end_time", Config.filters)) newState.pickup_end_time = Config.filters.pickup_end_time;
+            if (Config.exists("storesEnabled", Config.filters)) newState.storesEnabled = Config.filters.storesEnabled;
+            if (Config.exists("showFavoritesOnly", Config.filters)) newState.showFavoritesOnly = Config.filters.showFavoritesOnly;
+            if (Config.exists("showAvailableOnly", Config.filters)) newState.showAvailableOnly = Config.filters.showAvailableOnly;
+            if (Config.exists("filterLocationByMe", Config.filters)) newState.filterLocationByMe = Config.filters.filterLocationByMe;
+            if (Config.exists("showOnlyHood", Config.filters)) newState.showOnlyHood = Config.filters.showOnlyHood;
+
+            this.setState(newState);
         }
     }
 
@@ -85,28 +87,48 @@ export default class FilterModal extends React.Component {
             tempArray.splice(currPos, 1);
             this.setState({ storesEnabled: tempArray, });  // Put the new array in to state.
         }
-
         this.setState({ toggleRefresh: !this.state.toggleRefresh, });
     }
 
-    async timePressed(inTime) {
-        Config.log(3, "FilterModal: timePressed.");
-        try {
-            const timeArr = this.state[inTime].split(":");
-            const { action, hour, minute } = await TimePickerAndroid.open({
-                hour: parseInt(timeArr[0]),
-                minute: parseInt(timeArr[1]),
-                is24Hour: true, // Will display '2 PM'
-            });
-            if (action !== TimePickerAndroid.dismissedAction) {
-                let newObj = {};
-                newObj[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
-                this.setState(newObj);  // Force refresh to show new time.
-            }
-        } catch ({ code, message }) {
-            Config.log(1, "FilterModal: timePressed: Cannot open time picker:", message);
+    modalClosing() {
+        let newFilters = [];
+
+        let newStores = [];
+        for (let i = 0; i < this.state.storesEnabled.length; i++) {
+            newStores.push(this.state.storesEnabled[i].substr(0, 4));  // Only get the first 4 characters. These are the codes in the DB.
         }
+        newFilters.storesEnabled = newStores;
+
+        // if (this.state.pickup_start_time !== "") newFilters.pickup_start_time = this.state.pickup_start_time;
+        // if (this.state.pickup_end_time !== "") newFilters.pickup_end_time = this.state.pickup_end_time;
+        newFilters.showFavoritesOnly = this.state.showFavoritesOnly;
+        newFilters.showAvailableOnly = this.state.showAvailableOnly;
+        newFilters.filterLocationByMe = this.state.filterLocationByMe;
+        newFilters.showOnlyHood = this.state.showOnlyHood;
+
+        Config.filters = newFilters;
+
+        this.props.onClose();
     }
+
+    // async timePressed(inTime) {
+    //     Config.log(3, "FilterModal: timePressed.");
+    //     try {
+    //         const timeArr = this.state[inTime].split(":");
+    //         const { action, hour, minute } = await TimePickerAndroid.open({
+    //             hour: parseInt(timeArr[0]),
+    //             minute: parseInt(timeArr[1]),
+    //             is24Hour: true, // Will display '2 PM'
+    //         });
+    //         if (action !== TimePickerAndroid.dismissedAction) {
+    //             let newObj = {};
+    //             newObj[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+    //             this.setState(newObj);  // Force refresh to show new time.
+    //         }
+    //     } catch ({ code, message }) {
+    //         Config.log(1, "FilterModal: timePressed: Cannot open time picker:", message);
+    //     }
+    // }
 
     render() {
         // Config.log(3, "FilterModal: renderFilterModal.");
@@ -119,18 +141,18 @@ export default class FilterModal extends React.Component {
             let selectItemEnabledTextIcon = null;
             let selectItemEnabledTextCaption = null;
 
-            if (this.state.storesEnabled.indexOf(this.storeOptions[i].name) !== -1) {
+            if (this.state.storesEnabled.indexOf(this.storeOptions[i].code) !== -1) {
                 selectItemEnabledBack = styles.modalSelectEnabledBack;
                 selectItemEnabledTextIcon = styles.modalSelectEnabledText;
                 selectItemEnabledTextCaption = styles.modalSelectEnabledCaption;
             }
 
             allStores.push(
-                <TouchableOpacity style={styles.modalSelectItemWrapper} onPress={() => this.modalSelectPressed(this.storeOptions[i].name)} key={i}>
+                <TouchableOpacity style={styles.modalSelectItemWrapper} onPress={() => this.modalSelectPressed(this.storeOptions[i].code)} key={i}>
                     <View style={[styles.modalSelectIconWrapper, selectItemEnabledBack]}>
                         <DGText style={[styles.modalSelectIcon, selectItemEnabledTextIcon]}>{this.storeOptions[i].icon}</DGText>
                     </View>
-                    <DGText style={[styles.modalText, styles.modalSelectText, selectItemEnabledTextCaption]}>{this.storeOptions[i].name}</DGText>
+                    <DGText style={[styles.modalText, styles.modalSelectText, selectItemEnabledTextCaption]}>{this.storeOptions[i]["name_" + Config.lang]}</DGText>
                 </TouchableOpacity>
             );
         }
@@ -141,11 +163,11 @@ export default class FilterModal extends React.Component {
                 animationType="slide"
                 transparent={false}
                 visible={true}
-                onRequestClose={() => this.props.onClose(this.state)}
+                onRequestClose={() => this.modalClosing()}
             >
                 <View style={styles.modalFilter}>
                     <View style={styles.modalHeader}>
-                        <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.props.onClose(this.state)}>
+                        <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.modalClosing()}>
                             <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
                             {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                         </TouchableOpacity>
@@ -153,7 +175,7 @@ export default class FilterModal extends React.Component {
                         <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
                     </View>
                     <View style={styles.modalBody}>
-                        <View style={styles.modalSectionWrapper}>
+                        {/* <View style={styles.modalSectionWrapper}>
                             <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
                             <View style={styles.modalPickupHoursWrapper}>
                                 <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
@@ -164,7 +186,7 @@ export default class FilterModal extends React.Component {
                                     <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_end_time)}</DGText>
                                 </TouchableOpacity>
                             </View>
-                        </View>
+                        </View> */}
                         <View style={styles.modalSectionWrapper}>
                             <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
                             <View style={styles.modalSelectWrapper}>
@@ -194,17 +216,17 @@ export default class FilterModal extends React.Component {
                         <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
                             <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, }) }}>
                                 <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
-                                <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>Closest to me</DGText>
+                                <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
                             </TouchableOpacity>
                             <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, }) }}>
                                 <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
-                                <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>By neighborhood:</DGText>
+                                <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
                             </TouchableOpacity>
-                            <View style={styles.modalHoodPickerWrapper}>
+                            <View style={styles.showOnlyHoodPickerWrapper}>
                                 <Picker
-                                    selectedValue={this.state.modalHood}
-                                    style={styles.modalHoodPicker}
-                                    onValueChange={(itemValue, itemIndex) => { this.setState({ modalHood: itemValue, }); }}
+                                    selectedValue={this.state.showOnlyHood}
+                                    style={styles.showOnlyHoodPicker}
+                                    onValueChange={(itemValue, itemIndex) => { this.setState({ showOnlyHood: itemValue, }); }}
                                     enabled={(this.state.filterLocationByMe) ? false : true}
                                     mode='dropdown'
                                 >
@@ -360,14 +382,14 @@ const styles = StyleSheet.create({
         borderRadius: 15,
         backgroundColor: Styles.colors.textBlue,
     },
-    modalHoodPickerWrapper: {
+    showOnlyHoodPickerWrapper: {
         marginVertical: 7,
         width: '100%',
         backgroundColor: Styles.colors.textWhite,
         borderRadius: 5,
         // borderWidth: 5, borderColor: 'red',
     },
-    modalHoodPicker: {
+    showOnlyHoodPicker: {
         width: '100%',
         height: 35,
     }

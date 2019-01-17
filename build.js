@@ -24,6 +24,8 @@ fs.readFile('build.json', function (err, content) {
 
         console.log("Turning off ERROR_ALERTs...");
         jsonObj.errorAlerts = false;
+
+        writeBuildScript(jsonObj);
     }
     else {
         // console.log("Incrementing build number...");
@@ -32,20 +34,27 @@ fs.readFile('build.json', function (err, content) {
         console.log("Setting LOG_LEVEL to 5...");
         jsonObj.debug = 5;
 
-        console.log("API URL set to debug endpoint...");
-        // jsonObj.apiUrl = "http://192.168.1.101/";
-        jsonObj.apiUrl = "http://10.0.0.36/";
-
         console.log("Turning off STUBs...");
         jsonObj.stub = false;
 
         console.log("Turning on ERROR_ALERTs...");
         jsonObj.errorAlerts = true;
-    }
 
+        console.log("API URL set to debug endpoint...");
+        // jsonObj.apiUrl = "http://192.168.1.101/";
+        // jsonObj.apiUrl = "http://10.0.0.152/";
+        require('dns').lookup(require('os').hostname(), function (err, add, fam) {
+            jsonObj.apiUrl = `http://${add}/`;
+
+            writeBuildScript(jsonObj);
+        });
+    }
+});
+
+function writeBuildScript(jsonObj) {
     fs.writeFile('build.json', JSON.stringify(jsonObj), function (err) {
         if (err) throw err;
 
         console.log(`Current build number: ${jsonObj.version.status}.${jsonObj.version.major}.${jsonObj.version.minor}.${jsonObj.version.maintenance}`);
     });
-});
+}

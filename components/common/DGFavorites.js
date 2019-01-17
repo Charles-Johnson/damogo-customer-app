@@ -71,6 +71,7 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.awesomeRegular,
         fontSize: 22,
         color: Styles.colors.brightRed,
+        marginHorizontal: 5,
     },
     iconFilled: {
         fontFamily: Styles.fonts.awesomeSolid,

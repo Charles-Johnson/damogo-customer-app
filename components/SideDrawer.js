@@ -6,6 +6,8 @@ import {
     ScrollView,
     Text,
     Image,
+    Linking,
+    Alert,
 } from 'react-native';
 
 // import { DrawerItems } from 'react-navigation';
@@ -34,6 +36,11 @@ export default class SideDrawer extends React.Component {
     // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
     gotoDrawerRoute(inRoute, inName) {
         this.props.navigation.navigate(inRoute, { name: inName, });
+    }
+
+    gotoLink(inLink) {
+        Linking.openURL(inLink)
+            .catch((error) => Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink)));
     }
 
     renderDrawerItems = () => {
@@ -73,9 +80,9 @@ export default class SideDrawer extends React.Component {
         return (
             <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
                 <View style={styles.drawerItemIconWrapper}>
-                    <Text style={styles.drawerItemIcon}>{thisIcon}</Text>
+                    <DGText style={styles.drawerItemIcon}>{thisIcon}</DGText>
                 </View>
-                <Text style={styles.drawerItemText}>{Config.i18n(thisName)}</Text>
+                <DGText style={styles.drawerItemText}>{Config.i18n(thisName)}</DGText>
             </TouchableOpacity>
         );
     }
@@ -101,12 +108,12 @@ export default class SideDrawer extends React.Component {
                     <Image style={styles.avatarPic} resizeMode='cover' source={profilePic} />
                     <View style={styles.profileInfoWrapper}>
                         <View style={styles.profileInfo}>
-                            <Text style={styles.profileName}>{profileName}</Text>
-                            <Text style={styles.profileOthers}>{profileEmail}</Text>
-                            {(Config.phone !== "") ? (<Text style={styles.profileOthers}>{Config.phone}</Text>) : null}
+                            <DGText style={styles.profileName}>{profileName}</DGText>
+                            <DGText style={styles.profileOthers}>{profileEmail}</DGText>
+                            {(Config.phone !== "") ? (<DGText style={styles.profileOthers}>{Config.phone}</DGText>) : null}
                         </View>
                         <View style={styles.profileEditWrapper}>
-                            <Text style={styles.profileEditIcon}>{'\uf303'}</Text>
+                            <DGText style={styles.profileEditIcon}>{'\uf303'}</DGText>
                         </View>
                     </View>
                 </TouchableOpacity>
@@ -121,6 +128,15 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('AboutDamogo')}
                             {this.renderDrawerItem('TermsConditions')}
                             {this.renderDrawerItem('PrivacyPolicy')}
+                        </View>
+                        <View style={styles.linkDrawers}>
+                            <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSFacebook")); }}>
+                                <DGText style={styles.snsLink}>{'\uf082'}</DGText>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSInstagram")); }}>
+                                <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
+                            </TouchableOpacity>
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
@@ -179,7 +195,6 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'green',
     },
     profileOthers: {
-        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 14,
         color: Styles.colors.textWhite,
     },
@@ -230,10 +245,25 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
     },
     drawerItemText: {
-        fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 18,
         color: Styles.colors.textWhite,
         marginLeft: 20,
+    },
+    linkDrawers: {
+        marginTop: 20,
+        flexDirection: 'row',
+    },
+    linkDrawersTitle: {
+        color: Styles.colors.textWhite,
+        marginRight: 20,
+    },
+    snsLinkWrapper: {
+        marginHorizontal: 10,
+    },
+    snsLink: {
+        fontFamily: Styles.fonts.awesomeBrands,
+        fontSize: 30,
+        color: Styles.colors.textWhite,
     },
     lowerDrawers: {
         flex: 1,

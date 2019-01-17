@@ -2,6 +2,8 @@ class Lang {
     en = {
         name: "ENGLISH",
         name_ko: "한국어",
+        linkSNSFacebook: "https://www.facebook.com/damogoKR/",
+        linkSNSInstagram: "https://instagram.com/damogo_kr",
         // General
         alertCancel: "Cancel",
         alertDiscard: "Discard",
@@ -20,6 +22,8 @@ class Lang {
         alertLoginToContinueText: "You'll have to login to use this function.",
         alertServerErrorTitle: "Sorry!",
         alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
+        alertBadLinkingTitle: "Link",
+        alertBadLinkingText: "{{0}}",
         // Splash
         logoTagLine: "Save on food. Stop waste.",
         // Login
@@ -62,6 +66,8 @@ class Lang {
         alertBadLoginText: "Please try again or contact customer support.",
         alertLoginErrorTitle: "Problem logging in!",
         alertLoginErrorText: "Check your internet connection and please try again.",
+        notLoggedInTitle: "LOGIN!",
+        notLoggedInText: "Please login to use this feature.",
         // Carousel
         slideOneTitle: "Save",
         slideOneText: "Save up to 80% on unsold food from \nrestaurants, food stores, and bakeries \nthat would otherwise go to waste. \nSave money on delicious food while \nfighting food waste!",
@@ -85,6 +91,7 @@ class Lang {
         drawerItemPrivacy: "Privacy Policy",
         drawerGuestName: "Guest",
         drawerGuestEmail: "Sign in or create account!",
+        drawerSNSTitle: "Find us also on...",
         // Offer Details
         offerDetailsHeader: "Offer Details",
         offerQty: "Qty:",
@@ -92,11 +99,12 @@ class Lang {
         alertInsufficientItemsText: "There are not enuogh items to fulfill your order. Please check your quantity and try again.",
         buttonBuy: "BUY",
         offerBoughtTitle: "BOUGHT!",
-        offerBoughtText: "Click on the blue button at right to show the QR code to the store.",
+        offerBoughtText: "Make sure to pick up your item within the store's pick up time. Click on the blue button on the right and show the QR code to the store.",
         offerPickedUpTitle: "REDEEMED",
         offerPickedUpText: "This item was redeemed {{0}}.",
         offerSoldOutTitle: "SOLD OUT!",
         offerPickupPrefix: "Pick up",
+        offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
         // Profile
         placeholderName: "Name",
         placeholderPhone: "TRANSLATE",
@@ -119,9 +127,14 @@ class Lang {
         storePickupUntil: "Pick up until",
         itemsAvailable: "available",
         neighborhoodPickerPlaceholder: "Getting neighborhoods...",
+        overlaySoldOut: "SOLD OUT",
+        overlayNoOffers: "NO OFFERS",
         // AllReceipts
         allReceiptsHeader: "All Receipts",
         itemsSold: "Sold",
+        allReceiptsNoItemsText: "You have no purchases. Once you make a purchase, your receipts will show here.",
+        notLoggedInReceiptsTitle: "Login",
+        notLoggedInReceiptsText: "Log in to view your receipts!",
         // QRModal
         qrModalTitle: "Scan QR Code",
         qrModalText: "Show the QR code below to a store employee to redeem your item.",
@@ -134,20 +147,34 @@ class Lang {
         filterModalShowOnly: "Show only",
         filterModalShowFavoritesOnly: "Show favorites only",
         filterModalShowOnlyAvailable: "Only show stores with available items",
+        filterModalShowClosestToMe: "Closest to me",
+        filterModalShowNeighborhood: "By neighborhood",
         // Notification Modal
         notificationModalTitle: "Pick up notification",
         notificationModalText: "Select a time to receive a notification before the pick up time.",
         // All Favorites
         allFavoritesHeader: "Favorites",
+        allFavoritesNoItemsText: "Add your favorite stores by clicking on the heart on their profile! Choose to receive notifications when they upload new items!",
+        notLoggedInFavoritesTitle: "Login",
+        notLoggedInFavoritesText: "Log in to add your favorite stores here!",
         // Notifications
         notificationsPickedupTitle: "Thank you!",
         notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
         notificationsPickedupButton: "REVIEW",
+        notificationsCancelledTitle: "Sorry!",
+        notificationsCancelledText: "Sorry, but your order had to be cancelled by the store.",
+        notificationsCancelledButton: "REVIEW",
+        notificationsNewOfferTitle: "New Offers!",
+        notificationsNewOfferText: "{{0}} has uploaded new offers!",
+        notificationsNewOfferButton: "OPEN STORE",
         // Settings
         settingsLanguageTitle: "LANGUAGE",
-        settingsLanguageText: "Change language to (requires restart.): ",
+        settingsBadPasswordTitle: "Password Error",
+        settingsBadPasswordText: "There was a problem changing your password. Please check your new password and try again.",
+        // settingsLanguageText: "Change language to (requires restart.): ",
+        settingsLanguageText: "Change language to:",
         settingsNotificationsTitle: "NOTIFICATIONS",
-        settingsNotificationsEnable: "Enable notifications for new customer purchases.",
+        settingsNotificationsEnable: "Enable notifications for new store offers.",
         settingsNotificationsMute: "Mute notification sounds.",
         // settingsDefaultPickupTitle: "DEFAULT PICKUP TIMES",
         settingsChangePasswordTitle: "CHANGE PASSWORD",
@@ -181,6 +208,8 @@ class Lang {
     ko = {
         name: "한국어",
         name_en: "ENGLISH",
+        linkSNSFacebook: "https://www.facebook.com/damogoKR/",
+        linkSNSInstagram: "https://instagram.com/damogo_kr",
         // General
         alertCancel: "취소",
         alertDiscard: "삭제",
@@ -199,6 +228,8 @@ class Lang {
         alertLoginToContinueText: "로그인이 필요해요.",
         alertServerErrorTitle: "죄송해요!",
         alertServerErrorText: "서버에 일시적인 문제가 있어요. 잠시 후 다시 시도해 주세요!",
+        alertBadLinkingTitle: "Link",
+        alertBadLinkingText: "{{0}}",
         // Splash
         logoTagLine: "Create taste, not waste.",
         // Login
@@ -248,8 +279,8 @@ class Lang {
         slideTwoText: "내 주변에 있는 많은 매장에서 \n맛있는 음식들을 쉽게 만나고! \n식비도 줄일 수 있어요!",
         slideThreeTitle: "간편하게",
         slideThreeText: "앱에서 간편하게 구매하고 \n최대한 당일에 드세요. \n다모고를 사용하는 것만으로도 \n환경을 살릴 수 있어요.",
-        slideSkip: "TRANSLATE",
-        slideDone: "TRANSLATE",
+        slideSkip: "건너뛰기",
+        slideDone: "완료",
         // SlideDrawer
         drawerItemOffersTabs: "오늘의 메뉴",
         drawerItemProfile: "프로필",
@@ -264,6 +295,7 @@ class Lang {
         drawerItemPrivacy: "TRANSLATE",
         drawerGuestName: "둘러보기",
         drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
+        drawerSNSTitle: "Find us also on...",
         // Offer Details
         offerDetailsHeader: "제품 설명",
         offerQty: "수량:",
@@ -271,11 +303,12 @@ class Lang {
         alertInsufficientItemsText: "매장에 재고가 부족해요. 수량을 확인 후 다시 주문해주세요.",
         buttonBuy: "구매",
         offerBoughtTitle: "구매 완료!",
-        offerBoughtText: "매장 방문 시 우측 파란색 버튼을 클릭하여 QR 코드를 보여주세요.",
+        offerBoughtText: "구매 완료! 반드시, 정해진 시간 내에 제품을 픽업해주세요. 매장 방문 시 우측 파란색 버튼을 클릭하여 QR 코드를 보여주세요.",
         offerPickedUpTitle: "픽업 완료",
         offerPickedUpText: "이 제품을 픽업했습니다 {{0}}.",
         offerSoldOutTitle: "재고 없음!",
         offerPickupPrefix: "픽업",
+        offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
         // Profile
         placeholderName: "이름",
         placeholderPhone: "연락처",
@@ -301,6 +334,9 @@ class Lang {
         // AllReceipts
         allReceiptsHeader: "모든 영수증 표시하기",
         itemsSold: "재고 없음",
+        allReceiptsNoItemsText: "현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.",
+        notLoggedInReceiptsTitle: "로그인이",
+        notLoggedInReceiptsText: "영수증을 확인하려면 로그인이 필요해요!",
         // QRModal
         qrModalTitle: "QR코드 스캔하기",
         qrModalText: "아래 QR 코드를 매장 직원에게 보여주고 상품을 교환해주세요.",
@@ -313,18 +349,30 @@ class Lang {
         filterModalShowOnly: "표시",
         filterModalShowFavoritesOnly: "내가 좋아하는 매장만 표시하기",
         filterModalShowOnlyAvailable: "구매 가능한 매장만 표시하기",
+        filterModalShowClosestToMe: "Closest to me",
+        filterModalShowNeighborhood: "By neighborhood",
         // Notification Modal
         notificationModalTitle: "픽업 알림",
         notificationModalText: "픽업하기 전 미리 알림을 받을 시간 선택하세요.",
         // All Favorites
         allFavoritesHeader: "즐겨찾기",
+        allFavoritesNoItemsText: "프로필의 하트를 클릭하여 가장 좋아하는 상점을 추가하세요. 매장에서 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
+        notLoggedInFavoritesTitle: "로그인이",
+        notLoggedInFavoritesText: "좋아하는 매장을 추가하려면 로그인이 필요해요!",
         // Notifications
         notificationsPickedupTitle: "감사해요!",
         notificationsPickedupText: "주문해주셔서 감사해요! 이 매장은 어땠나요?",
         notificationsPickedupButton: "리뷰",
+        notificationsCancelledTitle: "Sorry!",
+        notificationsCancelledText: "Sorry, but your order had to be cancelled by the store.",
+        notificationsCancelledButton: "REVIEW",
+        notificationsNewOfferTitle: "New Offers!",
+        notificationsNewOfferText: "{{0}} has uploaded new offers!",
+        notificationsNewOfferButton: "OPEN STORE",
         // Settings
         settingsLanguageTitle: "언어",
-        settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
+        // settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
+        settingsLanguageText: "언어를 다음으로 변경하기:",
         settingsNotificationsTitle: "알림",
         settingsNotificationsEnable: "고객에게 구매 알림 받기.",
         settingsNotificationsMute: "알림 음소거.",
