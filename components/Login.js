@@ -57,56 +57,56 @@ export default class Login extends React.Component {
         Config.log(3, "Login: onLogin.");
         this.setState({ requestLoading: true })
 
-        // try {
-        //     var userCredential = await firebase.auth().signInWithEmailAndPassword(this.state.email, this.state.pass);  // Try to sign in with FB.
-        //     Config.log(5, "Login: onLogin: userCredential:", userCredential);
+        try {
+            var userCredential = await firebase.auth().signInWithEmailAndPassword(this.state.email, this.state.pass);  // Try to sign in with FB.
+            Config.log(5, "Login: onLogin: userCredential:", userCredential);
 
-        //     var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
-        //     Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
+            var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+            Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
-        //     // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
-        //     var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-        //     Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
+            // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
+            Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
-        //     if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
-        //         await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
-        //         // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
+            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-        //         var profileData = await ApiConn.checkinAndGetProfile();
+                var profileData = await ApiConn.checkinAndGetProfile();
 
-        //         if (Config.setAppData(profileData)) {
+                if (Config.setAppData(profileData)) {
 
-        //             await ApiConn.loadFavorites();  // Load the user's favorites.
+                    await ApiConn.loadFavorites();  // Load the user's favorites.
 
-        this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the moadl after clicking save on modal
+                    this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the moadl after clicking save on modal
 
 
 
-        //             // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
-        //         }
-        //         else {
-        //             throw { message: "Could not determine user." };
-        //         }
-        //     }
-        //     else {  // User exists, but the login already exists?
-        //         this.setState({ requestLoading: false });  // Always close this box after doing our work.
-        //         Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-        //     }
-        // }
-        // catch (err) {
-        //     Config.log(1, "Login: onLogin: CATCH: err:", err);
+                    // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
+                }
+                else {
+                    throw { message: "Could not determine user." };
+                }
+            }
+            else {  // User exists, but the login already exists?
+                this.setState({ requestLoading: false });  // Always close this box after doing our work.
+                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+            }
+        }
+        catch (err) {
+            Config.log(1, "Login: onLogin: CATCH: err:", err);
 
-        //     this.setState({ requestLoading: false });  // Always close this box after doing our work.
+            this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
-        //     if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
-        //         Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
-        //     }
-        //     else {
-        //         Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
-        //     }
-        // }
+            if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
+            }
+            else {
+                Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+            }
+        }
 
-        // this.setState({ requestLoading: false });  // Always close this box after doing our work.
+        this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
 
     createAccount() {
@@ -152,7 +152,7 @@ export default class Login extends React.Component {
         const resetAction = StackActions.push({
             routeName: 'TermsConditions',
             params: {
-                name: "Terms and Conditions"
+                name: Config.i18n("termsAndConditions")
             }
         });
         this.props.navigation.dispatch(resetAction);
@@ -162,7 +162,7 @@ export default class Login extends React.Component {
         const resetAction = StackActions.push({
             routeName: 'PrivacyPolicy',
             params: {
-                name: "Privacy Policy"
+                name: Config.i18n("privacyPolicy")
             }
         });
         this.props.navigation.dispatch(resetAction);
