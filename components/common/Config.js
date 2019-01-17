@@ -176,9 +176,11 @@ class Config {
             if (!this.exists('email', inData)) throw { message: "email does not exist in the inData", }
             if (!this.exists('lang', inData)) inData.lang = "";
 
+            if (inData.lang === "" && typeof this.lang !== 'undefined') inData.lang = this.lang;
+
             await this.setToStorage(
                 ['user_id', 'email', 'lang', 'notification_enable'],
-                [inData.user_id, inData.email, inData.lang, inData.notification_enable]
+                [inData.user_id, inData.email, inData.lang, "" + inData.notification_enable]
             );
             // await this.setToStorage('email', inData.email);
             // await this.setToStorage('lang', inData.lang);
@@ -238,7 +240,7 @@ class Config {
 
     // Gets strings for the language of the given key.
     i18n = function (inKey, inParams) {
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "" || this.lang === "undefined") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang], false)) {
             let currString = Lang[this.lang][inKey];
@@ -321,7 +323,7 @@ class Config {
 
         return new Promise((resolve, reject) => {
             if (typeof keyToUpdate === 'string') {
-                AsyncStorage.setItem(keyToUpdate, valToUpdate)
+                AsyncStorage.setItem(keyToUpdate, "" + valToUpdate)
                     .then(() => {
                         this[keyToUpdate] = valToUpdate;
                         this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");
