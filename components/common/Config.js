@@ -16,7 +16,7 @@ class Config {
     // apiUrl = "http://192.168.1.101/";
     apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
-    customerServiceEmail = "cs@damogo.com";
+    customerServiceEmail = "cs@damogo.co.kr";
 
     LOG_LEVEL = 5;  // EDIT THIS VALUE IN build.json!
     // STUB_DATA = true;

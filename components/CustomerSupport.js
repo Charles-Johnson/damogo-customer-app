@@ -36,7 +36,7 @@ export default class CustomerSupport extends React.Component {
                             For any assistance, please don't hesitate to contact us at:
                         </Text>
                         <TouchableOpacity style={styles.mailLink} onPress={this.mailPressed}>
-                            <Text style={styles.mailText}>{Config.customerServiceEmail}!</Text>
+                            <Text style={styles.mailText}>{Config.customerServiceEmail}</Text>
                         </TouchableOpacity>
                     </View>
                 </ScrollView>

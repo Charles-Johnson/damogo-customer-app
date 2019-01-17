@@ -29,13 +29,11 @@ export default class FilterModal extends React.Component {
 
     // All the kinda of stores.
     storeOptions = [
-        { code: "REST", name_en: "RESTAURANT", icon: "\uf2e7" },
-        { code: "GROC", name_en: "GROCERY", icon: "\uf094" },
-        { code: "COFF", name_en: "COFFEE", icon: "\uf0f4" },
-        { code: "BAKE", name_en: "BAKERY", icon: "\uf54e" },
+        { code: "REST", icon: "\uf2e7" },
+        { code: "GROC", icon: "\uf094" },
+        { code: "COFF", icon: "\uf0f4" },
+        { code: "BAKE", icon: "\uf54e" },
     ];
-
-
 
     allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
 
@@ -152,7 +150,7 @@ export default class FilterModal extends React.Component {
                     <View style={[styles.modalSelectIconWrapper, selectItemEnabledBack]}>
                         <DGText style={[styles.modalSelectIcon, selectItemEnabledTextIcon]}>{this.storeOptions[i].icon}</DGText>
                     </View>
-                    <DGText style={[styles.modalText, styles.modalSelectText, selectItemEnabledTextCaption]}>{this.storeOptions[i]["name_" + Config.lang]}</DGText>
+                    <DGText style={[styles.modalText, styles.modalSelectText, selectItemEnabledTextCaption]}>{Config.i18n("filterOption" + this.storeOptions[i].code)}</DGText>
                 </TouchableOpacity>
             );
         }
