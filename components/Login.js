@@ -234,6 +234,7 @@ export default class Login extends React.Component {
                                 <TouchableOpacity style={styles.blueText} onPress={() => this.showTerms()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
                                 <TouchableOpacity style={styles.blueText} onPress={() => this.showPrivacy()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
+                                <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                             </View>
                         </View>
                         {/* <View style={styles.snsWrapper}>
