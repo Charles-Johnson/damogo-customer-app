@@ -59,6 +59,7 @@ class Config {
         "user_id",
         "email",
         "lang",
+        "notification_enable",
     ];
 
     // Set by Login and Splash, after reading from Profile API.
@@ -175,7 +176,10 @@ class Config {
             if (!this.exists('email', inData)) throw { message: "email does not exist in the inData", }
             if (!this.exists('lang', inData)) inData.lang = "";
 
-            await this.setToStorage(['user_id', 'email', 'lang'], [inData.user_id, inData.email, inData.lang]);
+            await this.setToStorage(
+                ['user_id', 'email', 'lang', 'notification_enable'],
+                [inData.user_id, inData.email, inData.lang, inData.notification_enable]
+            );
             // await this.setToStorage('email', inData.email);
             // await this.setToStorage('lang', inData.lang);
 

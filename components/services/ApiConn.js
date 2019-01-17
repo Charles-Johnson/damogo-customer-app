@@ -627,6 +627,31 @@ class ApiConn {
                 });
         });
     }
+
+    changeNotification = function (inNotify) {
+        Config.log(3, "ApiConn: changeNotification: inNotify:", inNotify);
+
+        const jsonObj = {
+            route: 'change_notification',
+            session_id: Config.sessionToken,
+            params: {
+                notification_enable: inNotify,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: changeNotification: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
 }
 
 export default new ApiConn();

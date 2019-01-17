@@ -345,6 +345,8 @@ const styles = StyleSheet.create({
     },
     descriptionText: {
         textAlign: 'center',
+        marginVertical: 5,
+        fontSize: 18,
     },
     lower: {
         flex: 1,
