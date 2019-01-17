@@ -152,6 +152,12 @@ class Lang {
         // Notification Modal
         notificationModalTitle: "Pick up notification",
         notificationModalText: "Select a time to receive a notification before the pick up time.",
+        // Notification Permission modal
+        permissionModalTitle:"For best user experience DamoGo needs to activate these features",
+        permissionModalLocation:"Turn on location to view nearest stores with discounted food",
+        permissionModalNotifications:"Get real time notifications when stores upload new discounted food",
+        permissionModalLater:"You also can adjust this later",
+        permissionModalButton:"Save",
         // All Favorites
         allFavoritesHeader: "Favorites",
         allFavoritesNoItemsText: "Add your favorite stores by clicking on the heart on their profile! Choose to receive notifications when they upload new items!",
@@ -354,6 +360,12 @@ class Lang {
         // Notification Modal
         notificationModalTitle: "픽업 알림",
         notificationModalText: "픽업하기 전 미리 알림을 받을 시간 선택하세요.",
+        // Notification Permission modal
+        permissionModalTitle:"For best user experience DamoGo needs to activate these features",
+        permissionModalLocation:"Turn on location to view nearest stores with discounted food",
+        permissionModalNotifications:"Get real time notifications when stores upload new discounted food",
+        permissionModalLater:"You also can adjust this later",
+        permissionModalButton:"Save",
         // All Favorites
         allFavoritesHeader: "즐겨찾기",
         allFavoritesNoItemsText: "프로필의 하트를 클릭하여 가장 좋아하는 상점을 추가하세요. 매장에서 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
