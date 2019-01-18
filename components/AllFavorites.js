@@ -180,7 +180,7 @@ export default class AllFavorites extends React.Component {
         Config.log(3, "AllFavorites: render.");
 
         let mainBody = null;
-        if (this.allFavorites !== null && this.allFavorites.length > 0) {
+        if (this.state.refreshing || (this.allFavorites !== null && this.allFavorites.length > 0)) {
             mainBody = (
                 <FlatList
                     style={styles.flatList}

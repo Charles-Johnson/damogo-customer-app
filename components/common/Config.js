@@ -48,6 +48,16 @@ class Config {
         noFoodPic: require('../../assets/images/logogrey.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         filterIcon: require('../../assets/images/filter-black.png'),
+        filterIconRest: require('../../assets/images/filterIcon-rest.png'),
+        filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
+        filterIconGroc: require('../../assets/images/filterIcon-groc.png'),
+        filterIconGrocEnabled: require('../../assets/images/filterIcon-groc-enabled.png'),
+        filterIconCoff: require('../../assets/images/filterIcon-coff.png'),
+        filterIconCoffEnabled: require('../../assets/images/filterIcon-coff-enabled.png'),
+        filterIconBake: require('../../assets/images/filterIcon-bake.png'),
+        filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
+        filterIconPin: require('../../assets/images/filterIcon-pin.png'),
+        filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
     };
 
     // Used by AllStoresList and StoreMaps.

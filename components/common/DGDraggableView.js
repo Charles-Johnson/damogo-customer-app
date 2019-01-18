@@ -107,7 +107,10 @@ export default class DGDraggableView extends Component {
         inPosition = inPosition - this.props.offsetHeight;
 
         // Config.log(5, "DGDraggableView: onUpdatePosition: inPosition:", inPosition, "this.props.initialDrawerPosition:", this.props.initialDrawerPosition);
-        if (inPosition < (this.props.initialDrawerPosition - this.props.offsetHeight)) {
+        if (
+            (this.props.allowHigherThanInitial && inPosition < (this.props.initialDrawerPosition - this.props.offsetHeight))
+            || (this.props.allowLowerThanInitial && inPosition > (this.props.initialDrawerPosition - this.props.offsetHeight))
+        ) {
             // this.state.position.setValue(inPosition);  // setValue is for Animated components, to skip animations.
             // this.setState({ containerHeight: inPosition, });
             this.state.containerHeight.setValue(inPosition);
@@ -129,7 +132,6 @@ export default class DGDraggableView extends Component {
             <View style={styles.viewport}>
                 <Animated.View style={[styles.container, containerHeight]}>
                     {containerView}
-
                 </Animated.View>
                 {/* <View style={[styles.container, containerHeight]}>
                     {containerView}

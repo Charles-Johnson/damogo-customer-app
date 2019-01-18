@@ -152,7 +152,7 @@ export default class AllReceipts extends React.Component {
         Config.log(3, "AllReceipts: render.");
 
         let mainBody = null;
-        if (this.allReceipts !== null && this.allReceipts.length > 0) {
+        if (this.state.refreshing || (this.allReceipts !== null && this.allReceipts.length > 0)) {
             mainBody = (
                 <FlatList
                     style={styles.flatList}
