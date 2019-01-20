@@ -343,6 +343,7 @@ export default class OfferDetail extends React.Component {
             lowerBody = (
                 <View style={styles.lowerBodyNotBoughtWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
+                        <DGText style={styles.productBuyTitle}>{Config.i18n("offerTotalTitle")}: </DGText>
                         <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.state.offer_qty * this.offer.sale_price)}</DGText>
                     </View>
                     <View style={styles.productBuyButtonWrapper}>
@@ -403,6 +404,7 @@ export default class OfferDetail extends React.Component {
                 <View style={styles.productNameWrapper}>
                     <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
                 </View>
+                <DGText style={styles.productDesc}>{this.offer.description}</DGText>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
                         {offerQty}
@@ -717,8 +719,16 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,
     },
+    productDesc: {
+
+    },
     productBuyPriceWrapper: {
+        flexDirection: 'row',
         marginTop: 15,
+    },
+    productBuyTitle: {
+        fontSize: 20,
+        marginRight: 10,
     },
     productBuyPrice: {
         // fontFamily: Styles.fonts.mainFontBold,

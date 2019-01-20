@@ -6,6 +6,7 @@ import {
     Text,
     Image,
     FlatList,
+    Animated,
     Dimensions,
 } from 'react-native';
 
@@ -14,8 +15,9 @@ import Config from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
-import DGFavorites from './common/DGFavorites';
-import DGDraggableView from './common/DGDraggableView';
+import DGPopupView from './common/DGPopupView';
+// import DGFavorites from './common/DGFavorites';
+// import DGDraggableView from './common/DGDraggableView';
 // import LoadingPopup from './common/LoadingPopup';
 // import DGText from './common/DGText';
 // import DGTextInput from './common/DGTextInput';
@@ -26,13 +28,15 @@ import ApiConn from './services/ApiConn';
 
 import { Marker, Callout } from 'react-native-maps';
 import ClusteredMapView from 'react-native-maps-super-cluster'
-import { stringToBytes } from './services/QRGenerator';
 
 let { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
 // const LATITUDE_DELTA = 0.0922;
 const LATITUDE_DELTA = 0.45;  // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
+
+const ZOOMED_LATITUDE_DELTA = 0.005;
+const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO;
 
 export default class StoreMap extends React.Component {
 
@@ -48,11 +52,13 @@ export default class StoreMap extends React.Component {
         refreshToggle: false,
         searchStr: "",
         filterVisible: false,
+        // currLocationOpacity: new Animated.Value(1),
     }
 
     blurListener = null;
     focusListener = null;
     locationWatcher = null;
+    map = null;
 
     componentDidMount() {
         Config.log(3, "StoreMap: componentDidMount.");
@@ -94,7 +100,21 @@ export default class StoreMap extends React.Component {
         });
 
         this.generatePoints();
+
+        // this.pulseCurrLocation(0);
     }
+
+    // pulseCurrLocation(direction) {
+    //     Animated.timing(this.state.currLocationOpacity, {
+    //         toValue: direction,
+    //         duration: 500,
+    //         useNativeDriver: true,
+    //     })
+    //         .start(() => {
+    //             if (direction === 1) this.pulseCurrLocation(0);
+    //             else this.pulseCurrLocation(1);
+    //         });
+    // }
 
     componentWillUnmount() {
         Config.log(3, "StoreMap: componentWillUnmount.");
@@ -111,16 +131,17 @@ export default class StoreMap extends React.Component {
 
         this.generatePoints();
 
-        // this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
+        this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
     }
 
-    generatePoints() {
+    generatePoints = () => {
         let allPoints = [];
         Config.allOffers.map((thisItem, index) => {
             allPoints.push({
                 itemIdx: index,
                 id: thisItem.store_id,
                 name: thisItem.store_name,
+                type: thisItem.store_type,
                 numOffers: thisItem.offer_qty,
                 postalAddress: thisItem.postal_address,
                 location: {
@@ -136,7 +157,7 @@ export default class StoreMap extends React.Component {
     onRegionChange = (inRegion) => {
         Config.log(3, "StoresMap: onRegionChange.");
         // this.state.region.setValue(region);
-        this.setState({ region: inRegion, })
+        this.setState({ region: inRegion, });
     }
 
     filterPressed() {
@@ -145,7 +166,7 @@ export default class StoreMap extends React.Component {
         this.setState({ filterVisible: true });
     }
 
-    closeFilter() {
+    closeFilter = (inFilters) => {
         Config.log(3, "StoresMap: closeFilter.");
 
         // this.allFilters = inFilters;
@@ -159,7 +180,26 @@ export default class StoreMap extends React.Component {
     markerClick(inIdx) {
         Config.log(3, "StoresMap: markerClick.");
 
-        this.flatListRef.scrollToIndex({ animated: true, index: inIdx, });
+        this.flatListRef.scrollToIndex({ animated: true, index: inIdx, viewOffset: 0, viewPosition: 0.5 });
+    }
+
+    viewabilityConfig = { itemVisiblePercentThreshold: 75, };
+    onViewableItemsChanged = ({ viewableItems, changed }) => {
+        Config.log(5, "StoresMap: onViewableItemsChanged.");
+        Config.log(5, "StoresMap: onViewableItemsChanged: viewableItems:", viewableItems);
+        // Config.log(5, "StoresMap: onViewableItemsChanged: changed", changed);
+
+        const newRegion = {
+            latitude: parseFloat(viewableItems[0].item.lat),
+            longitude: parseFloat(viewableItems[0].item.lon),
+            latitudeDelta: ZOOMED_LATITUDE_DELTA,
+            longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+        }
+
+        // Config.log(5, "StoresMap: onViewableItemsChanged: this.map:", this.map);
+
+        // Config.log(5, "StoresMap: onViewableItemsChanged: animateToRegion newRegion:", newRegion);
+        this.map.getMapRef().animateToRegion(newRegion, 350);
     }
 
     renderCluster = (cluster, onPress) => {
@@ -175,8 +215,21 @@ export default class StoreMap extends React.Component {
     }
 
     renderMarker = (pin) => {
-        let availOffersPin = null;
-        if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
+        let thisIcon = null;
+        // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
+        if (pin.numOffers === 0) {
+            thisIcon = (<View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}></View>);
+        }
+        else {
+            thisIcon = (
+                <View style={styles.pinMarkerWrapper}>
+                    <Image style={styles.pinMarkerIcon} source={Config.images.filterIconPin} resizeMode='contain' />
+                    <DGText style={styles.pinMarkerIconText}>{pin.numOffers}</DGText>
+                </View>
+            );
+        }
+        // if (pin.numOffers > 0) thisIcon = Config.images["filterIcon-" + pin.type + "-enabled"];
+        // else thisIcon = Config.images["filterIcon-" + pin.type];
 
         return (
             <Marker
@@ -184,12 +237,10 @@ export default class StoreMap extends React.Component {
                 title={pin.name}
                 description={pin.numOffers + " " + Config.i18n("storeOffers")}
                 coordinate={pin.location}
-                pinColor={Styles.colors.textBlue}
+                // pinColor={Styles.colors.textBlue}
                 onPress={() => this.markerClick(pin.itemIdx)}
             >
-                <View style={[styles.pinMarkerWrapper, availOffersPin]}>
-                    <DGText style={styles.pinMarkerText}>{'\uf2e7'}</DGText>
-                </View>
+                {thisIcon}
                 {/* <Callout style={styles.pinCallout}>
                     <View style={styles.pinCalloutText}>
                         <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
@@ -214,7 +265,7 @@ export default class StoreMap extends React.Component {
         );
     }
 
-    renderListItem(inItem) {
+    renderListItem = (inItem) => {
         const thisItem = inItem.item;
         // Config.log(5, "StoresMap: renderListItem: thisItem:", thisItem);
 
@@ -229,7 +280,25 @@ export default class StoreMap extends React.Component {
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
                 onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
             >
-                <View style={styles.itemLeftWrapper}>
+                <View style={styles.itemNameWrapper}>
+                    <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                </View>
+                <View style={styles.itemDetailsWrapper}>
+                    <View style={styles.itemInfoWrapper}>
+                        <DGText style={styles.itemDistance}>{(thisItem.distance > 99) ? '99+' : thisItem.distance} {Config.i18n("storeDistance")}</DGText>
+                        <View style={styles.itemPriceWrapper}>
+                            <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                            <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
+                            <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                        </View>
+                    </View>
+                    <Image
+                        style={[Styles.common.itemPic, styles.itemPic]}
+                        source={itemPic}
+                        resizeMode='cover'
+                    />
+                </View>
+                {/* <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
                 </View>
                 <View style={styles.itemRightWrapper}>
@@ -240,7 +309,6 @@ export default class StoreMap extends React.Component {
                         <View style={styles.itemInfoWrapper}>
                             <DGText style={styles.itemPickupText}>{thisItem.postal_address}</DGText>
                             <DGText style={styles.itemPickupText}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
-                            {/* <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText> */}
                             <View style={styles.itemPickupLine}>
                                 <View style={styles.ratingWrapper}>
                                     <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
@@ -251,23 +319,14 @@ export default class StoreMap extends React.Component {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                {/* <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText> */}
-                                {/* <DGFavorites
-                                    style={styles.favoritesWrapper}
-                                    store={thisItem}
-                                    // store={thisItem}
-                                    onPress={() => { this.favoritePressed(thisItem.store_id); }}
-                                /> */}
                                 <DGText style={styles.itemNumOffersNum}>{thisItem.offer_qty}</DGText>
                                 <DGText style={styles.itemNumOffersCap}>{Config.i18n("storeOffers")}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
-                                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText> */}
                             </View>
                         </View>
                     </View>
-                </View>
+                </View> */}
             </TouchableOpacity>
         );
     }
@@ -285,14 +344,13 @@ export default class StoreMap extends React.Component {
                     }}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    <DGDraggableView
-                        // initialDrawerPosition={0.09}
-                        initialDrawerPosition={450}
+                    <DGPopupView
+                        initialDrawerPosition={200}
                         offsetHeight={24 + 50}  // Statusbar + Header
                         renderContainerView={() => (
                             // <View><Text>CONTAINER</Text></View>
                             <ClusteredMapView
-                                ref={map => { this.map = map }}
+                                ref={(ref) => { this.map = ref; }}
                                 style={styles.mapWrapper}
                                 data={this.state.pins}
                                 renderMarker={this.renderMarker}
@@ -300,8 +358,18 @@ export default class StoreMap extends React.Component {
                                 // region={this.state.region}
                                 // onRegionChange={this.onRegionChange}
                                 initialRegion={this.state.region}
+                                showsUserLocation={true}
+                            // showsMyLocationButton={true}
+                            // showsCompass={true}
+                            // showsScale={true}
                             >
-                                {/* <Marker coordinate={{ latitude: 44.710968, longitude: 10.640131 }} pinColor={'#65bc46'} /> */}
+                                {/* <Marker coordinate={{ latitude: Config.lat, longitude: Config.lon }}>
+                                    <Animated.View style={[
+                                        styles.pinMarkerWrapper,
+                                        styles.pinMarkerWrapperEnabled,
+                                        { opacity: this.state.currLocationOpacity, }
+                                    ]}></Animated.View>
+                                </Marker> */}
                             </ClusteredMapView>
                         )}
                         renderDrawerView={() => (
@@ -309,29 +377,24 @@ export default class StoreMap extends React.Component {
                             <FlatList
                                 ref={(ref) => { this.flatListRef = ref; }}
                                 style={styles.flatList}
+                                horizontal={true}
+                                showsHorizontalScrollIndicator={false}
+                                // onViewableItemsChanged={this.onViewableItemsChanged}
+                                // viewabilityConfig={this.viewabilityConfig}
                                 data={Config.allOffers}
-                                renderItem={(item) => this.renderListItem(item)}
+                                renderItem={this.renderListItem}
                                 keyExtractor={(item, index) => index.toString()}
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                                onRefresh={() => this.generatePoints()}  // For pull-down refreshing.
+                                onRefresh={this.generatePoints}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
                             />
-                        )}
-                        renderInitDrawerView={() => (
-                            // <DGText style={styles.drawerSeparatorIcon}>{'\uf141'}</DGText>
-                            <View style={styles.drawerSeparator}>
-                                <View style={styles.gripsWrapper}>
-                                    <View style={styles.grip}></View>
-                                    <View style={styles.grip}></View>
-                                </View>
-                            </View>
                         )}
                     />
                 </View>
                 {(this.state.filterVisible) ? (
                     <FilterModal
                         filters={this.allFilters}
-                        onClose={(inFilters) => this.closeFilter(inFilters)}
+                        onClose={this.closeFilter}
                     />
                 ) : null}
             </View>
@@ -355,12 +418,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         borderWidth: 1, borderColor: 'green',
     },
-    // container: {
-    //     flex: 1,
-    //     alignItems: 'center',
-    //     justifyContent: 'center',
-    //     backgroundColor: '#F5FCFF',
-    // },
+
     clusterContainer: {
         width: 30,
         height: 30,
@@ -379,169 +437,125 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
 
-    drawerSeparator: {
-        height: 25,
-        width: '100%',
-        borderTopLeftRadius: 10,
-        borderTopRightRadius: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderWidth: 0.5,
-        borderColor: Styles.colors.darkGrey,
-        // borderTopWidth: 1,
-        // borderTopColor: Styles.colors.darkGrey,
-        // borderBottomWidth: 0.5,
-        // borderBottomColor: Styles.colors.darkGrey,
-        // backgroundColor: Styles.colors.backgroundWhite,
-        backgroundColor: Styles.colors.backgroundBlue,
-        // borderWidth: 1, borderColor: 'red',
-    },
-    // drawerSeparatorIcon: {
-    //     fontFamily: Styles.fonts.awesomeSolid,
-    //     fontSize: 20,
-    //     // color: Styles.colors.darkGrey,
-    //     color: Styles.colors.textWhite,
-    //     // borderWidth: 1, borderColor: 'red',
-    // },
-    gripsWrapper: {
-        // height: '100%',
-        height: 15,
-        width: 50,
-        borderWidth: 1,
-        borderColor: Styles.colors.textWhite,
-        borderRadius: 5,
-        paddingVertical: 2,
-        paddingHorizontal: 5,
-        justifyContent: 'space-around',
-    },
-    grip: {
-        width: '100%',
-        height: 2,
-        backgroundColor: Styles.colors.textWhite,
-    },
-
     flatList: {
         // marginTop: 10,
         // paddingHorizontal: 5,
         width: '100%',
         // backgroundColor: 'yellow',
-        backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: Styles.colors.backgroundWhite,
     },
+
     itemWrapper: {
-        flexDirection: 'row',
+        // flexDirection: 'row',
         alignItems: 'flex-start',
-        // width: '100%',
+        position: 'relative',
+        width: 200,
         // padding: 5,
         margin: 5,
-        padding: 5,
+        borderRadius: 10,
         backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'pink',
     },
-    itemLeftWrapper: {},
-    itemPic: {},
-    itemRightWrapper: {
-        flex: 1,
-        marginLeft: 10,
-        // borderWidth: 1, borderColor: 'cyan',
-    },
-    itemRightUpperWrapper: {
-        justifyContent: 'flex-start',
-        alignItems: 'flex-start',
-        // borderWidth: 1, borderColor: 'blue',
+    itemNameWrapper: {
+        // position: 'absolute',
+        // top: 0,
+        backgroundColor: Styles.colors.darkBlue1,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
+        width: '100%',
+        height: 30,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        fontSize: 16,
+        color: Styles.colors.textWhite,
     },
-    itemRightLowerWrapper: {
+    itemDetailsWrapper: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: '100%',
-    },
-    itemPricesWrapper: {
-        flexDirection: 'row',
-        marginHorizontal: 10,
-        // borderWidth: 1, borderColor: 'blue',
-    },
-    itemPriceLeftWrapper: {
-        // borderWidth: 1, borderColor: 'red',
-    },
-    itemPriceSale: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
-        color: Styles.colors.textBlue,
-    },
-    itemPriceRightWrapper: {
-        // borderWidth: 1, borderColor: 'green',
-    },
-    itemPriceDiscount: {
-        fontSize: 10,
-    },
-    itemPriceOriginal: {
-        fontSize: 14,
-        lineHeight: 14,
-        textDecorationLine: 'line-through',
-        textDecorationStyle: 'solid',
-        // textDecorationColor: 'red',
-    },
-    itemInfoWrapper: {
-        // width: '100%',
+        height: '100%',
         flex: 1,
     },
-    itemPickupLine: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: '100%',
-        // backgroundColor: 'green',
-    },
-    itemPickupText: {
-        fontSize: 12,
+    itemInfoWrapper: {
+        // position: 'absolute',
+        // left: 0,
+        height: '100%',
+        width: 85,
+        paddingHorizontal: 10,
+        backgroundColor: Styles.colors.darkBlue1,
+        // borderTopLeftRadius: 10,
+        borderBottomLeftRadius: 10,
     },
     itemDistance: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 12,
-    },
-    itemNumOffersNum: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        color: Styles.colors.textWhite,
+        // marginTop: 30,
         textAlign: 'center',
     },
-    itemNumOffersCap: {
-        fontFamily: Styles.fonts.mainFontBold,
+    itemPriceWrapper: {
+        marginTop: 5,
+        alignItems: 'flex-end',
+    },
+    itemPriceSale: {
+        fontSize: 18,
+        color: Styles.colors.textWhite,
+    },
+    itemPriceDiscount: {
         fontSize: 12,
+        color: Styles.colors.textWhite,
     },
-    ratingWrapper: {
-        flexDirection: 'row',
+    itemPriceOriginal: {
+        fontSize: 14,
+        color: Styles.colors.textWhite,
     },
-    ratingIcon: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        color: Styles.colors.lightBlue2,
-        fontSize: 11,
-        marginRight: 5,
+    itemPic: {
+        flex: 1,
+        width: '100%',
+        height: '100%',
+        borderBottomRightRadius: 10,
     },
-    ratingText: {
-        color: Styles.colors.lightBlue2,
-        fontSize: 12,
-    },
-    favoritesWrapper: {
-        // backgroundColor: 'green',
-    },
+
     pinMarkerWrapper: {
-        backgroundColor: Styles.colors.midGrey3,
-        padding: 5,
+        // backgroundColor: Styles.colors.midGrey3,
+        // padding: 5,
         // height: 25,
         // width: 25,
-        borderRadius: 5,
+        // borderRadius: 5,
         justifyContent: 'center',
         alignItems: 'center',
+        position: 'relative',
     },
     pinMarkerWrapperEnabled: {
-        backgroundColor: Styles.colors.backgroundBlue,
+        height: 15,
+        width: 15,
+        borderRadius: 10,
+        backgroundColor: Styles.colors.darkBlue1,
+        position: 'relative',
+        zIndex: 100,
+    },
+    pinMarkerWrapperDisabled: {
+        height: 20,
+        width: 20,
+        borderRadius: 10,
+        backgroundColor: Styles.colors.darkGrey,
     },
     pinMarkerText: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 14,
         color: Styles.colors.textWhite,
+    },
+    pinMarkerIcon: {
+        width: 35,
+        height: 35,
+    },
+    pinMarkerIconText: {
+        position: 'absolute',
+        top: 7,
+        left: 10,
+        color: Styles.colors.textWhite,
+        fontSize: 14,
     },
     pinCallout: {
         // width: 50,

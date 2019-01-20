@@ -188,6 +188,7 @@ export default class StoreOffers extends React.Component {
                         <DGText style={styles.homepage}>{this.store.homepage}</DGText>
                     </View>
                 </View>
+                <DGText style={styles.descriptionText}>{this.store.description}</DGText>
             </View>
         );
 
@@ -341,6 +342,11 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    descriptionText: {
+        textAlign: 'center',
+        marginVertical: 5,
+        fontSize: 18,
     },
     lower: {
         flex: 1,

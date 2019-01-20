@@ -16,7 +16,7 @@ class Config {
     // apiUrl = "http://192.168.1.101/";
     apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
-    customerServiceEmail = "cs@damogo.com";
+    customerServiceEmail = "cs@damogo.co.kr";
 
     LOG_LEVEL = 5;  // EDIT THIS VALUE IN build.json!
     // STUB_DATA = true;
@@ -43,24 +43,34 @@ class Config {
         carouselIcon2: require('../../assets/images/carousel2.png'),
         carouselIcon3: require('../../assets/images/carousel3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
-        defaultFoodPicSmall: require('../../assets/images/uploads/default_sm.jpg'),
-        defaultFoodPic: require('../../assets/images/uploads/default.jpg'),
+        defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogrey.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         filterIcon: require('../../assets/images/filter-black.png'),
+        // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
+        // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
+        // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),
+        // filterIconGrocEnabled: require('../../assets/images/filterIcon-groc-enabled.png'),
+        // filterIconCoff: require('../../assets/images/filterIcon-coff.png'),
+        // filterIconCoffEnabled: require('../../assets/images/filterIcon-coff-enabled.png'),
+        // filterIconBake: require('../../assets/images/filterIcon-bake.png'),
+        // filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
+        // filterIconPin: require('../../assets/images/filterIcon-pin.png'),
+        // filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
     };
 
     // Used by AllStoresList and StoreMaps.
     fliters = [];
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
+    // TODO change notifications, gps to notification_enable in other files
     allAsyncKeys = [
         "sessionToken",
         "user_id",
         "email",
         "lang",
-        "notifications",
-        "gps"
+        "gps",
+        "notification_enable",
     ];
 
     // Set by Login and Splash, after reading from Profile API.
@@ -177,7 +187,12 @@ class Config {
             if (!this.exists('email', inData)) throw { message: "email does not exist in the inData", }
             if (!this.exists('lang', inData)) inData.lang = "";
 
-            await this.setToStorage(['user_id', 'email', 'lang'], [inData.user_id, inData.email, inData.lang]);
+            if (inData.lang === "" && typeof this.lang !== 'undefined') inData.lang = this.lang;
+
+            await this.setToStorage(
+                ['user_id', 'email', 'lang', 'notification_enable'],
+                [inData.user_id, inData.email, inData.lang, "" + inData.notification_enable]
+            );
             // await this.setToStorage('email', inData.email);
             // await this.setToStorage('lang', inData.lang);
 
@@ -236,7 +251,7 @@ class Config {
 
     // Gets strings for the language of the given key.
     i18n = function (inKey, inParams) {
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "" || this.lang === "undefined") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang], false)) {
             let currString = Lang[this.lang][inKey];
@@ -319,7 +334,7 @@ class Config {
 
         return new Promise((resolve, reject) => {
             if (typeof keyToUpdate === 'string') {
-                AsyncStorage.setItem(keyToUpdate, valToUpdate)
+                AsyncStorage.setItem(keyToUpdate, "" + valToUpdate)
                     .then(() => {
                         this[keyToUpdate] = valToUpdate;
                         this.log(5, "Config: setToStorage: setItem: then: SUCCESS.");

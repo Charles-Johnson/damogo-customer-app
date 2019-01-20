@@ -19,11 +19,13 @@ import Styles from './common/Styles';
 import DGText from './common/DGText';
 import LoadingPopup from './common/LoadingPopup';
 
+import ApiConn from './services/ApiConn';
+
 export default class Settings extends React.Component {
     static navigationOptions = { header: null, }
 
     state = {
-        pushNotifications: Config.notifications === "yes" ? true : false,
+        enableNotifications: (Config.notification_enable === "1"),
         muteNotifications: false,
         oldPassword: "",
         newPassword: "",
@@ -31,13 +33,6 @@ export default class Settings extends React.Component {
         refreshing: false,
     }
 
-    // componentDidMount() {
-    //     this.setState({ pushNotifications: Config.notifications })
-    // }
-
-    componentWillUnmount() {
-        Config.setToStorage("notifications", this.state.pushNotifications == true ? "yes" : "no");
-    }
 
     toggleLanguage() {
         this.setState({ refreshing: true, });
@@ -49,12 +44,12 @@ export default class Settings extends React.Component {
             })
             .catch((error) => {
                 this.setState({ refreshing: false, });
-                this.log(5, "Config: toggleLanguage: setToStorage: error:", error);
+                this.log(5, "Config: toggleLanguage: error:", error);
             });
     }
 
     changePasswordPressed = () => {
-        Config.log(3, "SettingScreen: changePasswordPressed.");
+        Config.log(3, "Settings: changePasswordPressed.");
 
         if (this.state.oldPassword === "" || this.state.newPassword === "" || this.state.confirmPassword === "") {
             Alert.alert(Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText"));
@@ -74,43 +69,50 @@ export default class Settings extends React.Component {
     }
 
     changePassword = (currentPassword, newPassword) => {
-        Config.log(3, "SettingScreen: changePassword.");
+        Config.log(3, "Settings: changePassword.");
 
         this.reauthenticate(currentPassword)
             .then(() => {
-                Config.log(5, "SettingScreen: changePassword: reauthenticate: then.");
+                Config.log(5, "Settings: changePassword: reauthenticate: then.");
 
                 var user = firebase.auth().currentUser;
                 user.updatePassword(newPassword)
                     .then(() => {
-                        Config.log(5, "SettingScreen: changePassword: reauthenticate: updatePassword: SUCCESS.");
+                        Config.log(5, "Settings: changePassword: reauthenticate: updatePassword: SUCCESS.");
                         console.log("Password updated!");
                     })
                     .catch((error) => {
                         // if (error.code)
-                        Config.log(1, "SettingScreen: changePassword: reauthenticate: updatePassword: CATCH: error:", error);
+                        Config.log(1, "Settings: changePassword: reauthenticate: updatePassword: CATCH: error:", error);
                         Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
                     });
             })
             .catch((error) => {
-                Config.log(1, "SettingScreen: changePassword: reauthenticate: CATCH: error:", error);
+                Config.log(1, "Settings: changePassword: reauthenticate: CATCH: error:", error);
                 Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
                 ;
             });
     }
 
-    pushNotifChange(val) {
-        // push notification switch: setting to async and api request to change in DB
-        this.setState({ pushNotifications: val });
-        console.log("pushNotif");
-        Config.setToStorage("notifications", this.state.pushNotifications == true ? "yes" : "no")
+    changeNotification(enabled) {
+        // For this one, seems better UX if the UI is updated before the backend.
+        this.setState({ enableNotifications: enabled, });  // Update the UI
+
+        // Update the backend.
+        let newVal = 1;
+        if (!enabled) { newVal = 0; }
+        Config.setToStorage("notification_enable", "" + newVal)
             .then(() => {
-                ApiConn.changeNotification(this.state.pushNotifications == true ? "yes" : "no")
+                ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
             })
+            .catch((error) => {
+                // this.setState({ refreshing: false, });
+                Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
+            });
     }
 
     render() {
-        Config.log(3, "SettingScreen: render.");
+        Config.log(3, "Settings: render.");
         // Config.log(5, "Faq: render: this.props:", this.props);
 
         // const thisName = "FAQ";
@@ -144,10 +146,10 @@ export default class Settings extends React.Component {
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
-                                        onValueChange={(val) => { this.pushNotifChange(val) }}
+                                        onValueChange={(val) => { this.changeNotification(val); }}
                                         thumbColor={Styles.colors.darkBlue1}
                                         style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                        value={this.state.pushNotifications}
+                                        value={this.state.enableNotifications}
                                     />
                                 </View>
                             </View>

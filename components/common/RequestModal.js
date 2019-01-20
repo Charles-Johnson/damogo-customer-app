@@ -26,27 +26,34 @@ export default class RequestModal extends React.Component {
             gpsSwitch: true,
         }
     }
-    componentDidMount(){
+    componentDidMount() {
         // at first launch they are empty and not null
         // if empty leave default on both true
-        if (Config.notifications!==""){
-            this.setState({notificationSwitch:Config.notifications==="yes"?true:false})
+        if (Config.notification_enable !== "") {
+            this.setState({ notificationSwitch: (Config.notification_enable === "1") })
         }
-        if (Config.gps!==""){
-            this.setState({gpsSwitch:Config.gps==="yes"?true:false})
+        if (Config.gps !== "") {
+            this.setState({ gpsSwitch: Config.gps === "yes" ? true : false })
         }
     }
-    
+
     closeAndSave() {
         this.props.onRequestClose();
 
-        // TODO backend request
-        Config.setToStorage("notifications", this.state.notificationSwitch == true ? "yes" : "no")
-            .then(()=>{
-                ApiConn.changeNotification(this.state.notificationSwitch == true ? "yes" : "no")
-            })
-        Config.setToStorage("gps", this.state.gpsSwitch == true ? "yes" : "no");
+        let newVal = 1;
 
+        if (!this.state.notificationSwitch) { newVal = 0; }
+
+        Config.setToStorage("notification_enable", "" + newVal)
+            .then(() => {
+                ApiConn.changeNotification(newVal)
+            })
+            .catch((error) => {
+                // this.setState({ refreshing: false, });
+                Config.log(5, "RequestModal: closeAndSave: setToStorage: error:", error);
+            })
+
+        Config.setToStorage("gps", this.state.gpsSwitch == true ? "yes" : "no");
         // function to reset navigation to MainDrawer
         this.props.resetToMainDrawer();
     }
@@ -54,13 +61,14 @@ export default class RequestModal extends React.Component {
     render() {
         return (
             <Modal
-                {...this.props}
+                {...this.props
+                }
                 transparent={true}
                 animationType="slide"
             >
-            <View style={{flex:1}}></View>
-            <View style={styles.modalFilter}>
-                {/* <View>
+                <View style={{ flex: 1 }}></View>
+                <View style={styles.modalFilter}>
+                    {/* <View>
                     <View style={styles.modalHeader}>
                         <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={this.props.onRequestClose}>
                             <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
@@ -69,46 +77,46 @@ export default class RequestModal extends React.Component {
                         <DGText style={styles.modalHeaderText}>{Config.i18n("permissionModalTitle")}</DGText>
                     </View>
                 </View> */}
-                <View style={styles.modalSectionWrapper}>
-                    <DGText style={styles.modalTextTitle}>
-                        {Config.i18n("permissionModalTitle")}
-                    </DGText>
-                </View>
-                <View style={styles.modalSectionWrapper}>
-                    <View style={styles.modalSubSection}>
-                        <Switch
-                            value={this.state.notificationSwitch}
-                            onValueChange={() => this.setState({ notificationSwitch: !this.state.notificationSwitch })} />
-                        <DGText style={styles.modalText}>
-                            {Config.i18n("permissionModalLocation")}
+                    <View style={styles.modalSectionWrapper}>
+                        <DGText style={styles.modalTextTitle}>
+                            {Config.i18n("permissionModalTitle")}
                         </DGText>
                     </View>
-                    <View style={styles.modalSubSectionMinusUpper}>
-                        <Switch
-                            value={this.state.gpsSwitch}
-                            onValueChange={() => this.setState({ gpsSwitch: !this.state.gpsSwitch })} />
+                    <View style={styles.modalSectionWrapper}>
+                        <View style={styles.modalSubSection}>
+                            <Switch
+                                value={this.state.notificationSwitch}
+                                onValueChange={() => this.setState({ notificationSwitch: !this.state.notificationSwitch })} />
+                            <DGText style={styles.modalText}>
+                                {Config.i18n("permissionModalLocation")}
+                            </DGText>
+                        </View>
+                        <View style={styles.modalSubSectionMinusUpper}>
+                            <Switch
+                                value={this.state.gpsSwitch}
+                                onValueChange={() => this.setState({ gpsSwitch: !this.state.gpsSwitch })} />
+                            <DGText style={styles.modalText}>
+                                {Config.i18n("permissionModalNotifications")}
+                            </DGText>
+                        </View>
+                    </View>
+
+                    <View style={styles.modalFooter}>
                         <DGText style={styles.modalText}>
-                            {Config.i18n("permissionModalNotifications")}
+                            {Config.i18n("permissionModalLater")}
                         </DGText>
                     </View>
-                </View>
-                
-                <View style={styles.modalFooter}>
-                    <DGText style={styles.modalText}>
-                        {Config.i18n("permissionModalLater")}
-                    </DGText>
-                </View>
 
-                <View style={styles.buttonSave}>
-                    <DGButton
-                        onPress={() => this.closeAndSave()}
-                        text={Config.i18n("permissionModalButton")}
-                        style={{width:80,borderRadius:40}}/>
+                    <View style={styles.buttonSave}>
+                        <DGButton
+                            onPress={() => this.closeAndSave()}
+                            text={Config.i18n("permissionModalButton")}
+                            style={{ width: 80, borderRadius: 40 }} />
+                    </View>
                 </View>
-            </View>
-            <View style={{flex:1}}></View>
+                <View style={{ flex: 1 }}></View>
 
-            </Modal>
+            </Modal >
         );
     }
 }
@@ -129,16 +137,16 @@ const styles = StyleSheet.create({
     },
     modalTextTitle: {
         color: Styles.colors.textWhite,
-        fontSize:35,
-        textAlign:'center',
-        padding:10
+        fontSize: 35,
+        textAlign: 'center',
+        padding: 10
     },
-    modalFooter:{
+    modalFooter: {
         color: Styles.colors.textWhite,
-        paddingVertical:10,
-        paddingTop:15,
-        flexDirection:'row',
-        justifyContent:'center',
+        paddingVertical: 10,
+        paddingTop: 15,
+        flexDirection: 'row',
+        justifyContent: 'center',
 
     },
     modalHeader: {
@@ -179,25 +187,25 @@ const styles = StyleSheet.create({
         // borderBottomWidth: 0.5,
         // borderBottomColor: Styles.colors.darkGrey,
     },
-    modalSubSection:{
-        paddingHorizontal:25,
-        paddingVertical:20,
+    modalSubSection: {
+        paddingHorizontal: 25,
+        paddingVertical: 20,
         justifyContent: 'center',
         alignItems: 'center',
-        flexDirection:'row'
+        flexDirection: 'row'
     },
-    modalSubSectionMinusUpper:{
-        paddingHorizontal:25,
-        paddingVertical:20,
-        paddingTop:-20,
+    modalSubSectionMinusUpper: {
+        paddingHorizontal: 25,
+        paddingVertical: 20,
+        paddingTop: -20,
         justifyContent: 'center',
         alignItems: 'center',
-        flexDirection:'row'
+        flexDirection: 'row'
     },
-    buttonSave:{
-        flexDirection:'row',
-        justifyContent:'flex-end',
-        paddingRight:20,
+    buttonSave: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        paddingRight: 20,
         fontFamily: Styles.fonts.awesomeSolid,
 
     }
