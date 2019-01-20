@@ -290,6 +290,30 @@ export default class StoreMap extends React.Component {
         if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "StoresMap: renderListItem: rating:", rating);
 
+        let priceArea = null;
+        let itemPicOverlay = null;
+        if (parseInt(thisItem.discount) === 0) {
+            let totalText = Config.i18n("overlaySoldOut");
+            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
+
+            priceArea = (
+                <View style={styles.itemNoneWrapper}>
+                    <DGText style={styles.itemNoneText}>{totalText}</DGText>
+                </View>
+            );
+
+            itemPicOverlay = (<View style={styles.itemPicOverlay}></View>);
+        }
+        else {
+            priceArea = (
+                <View style={styles.itemPriceWrapper}>
+                    <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                    <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
+                    <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                </View>
+            );
+        }
+
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
@@ -301,17 +325,16 @@ export default class StoreMap extends React.Component {
                 <View style={styles.itemDetailsWrapper}>
                     <View style={styles.itemInfoWrapper}>
                         <DGText style={styles.itemDistance}>{(thisItem.distance > 99) ? '99+' : thisItem.distance} {Config.i18n("storeDistance")}</DGText>
-                        <View style={styles.itemPriceWrapper}>
-                            <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
-                            <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-                            <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
-                        </View>
+                        {priceArea}
                     </View>
-                    <Image
-                        style={[Styles.common.itemPic, styles.itemPic]}
-                        source={itemPic}
-                        resizeMode='cover'
-                    />
+                    <View style={styles.itemPicWrapper}>
+                        {itemPicOverlay}
+                        <Image
+                            style={[Styles.common.itemPic, styles.itemPic]}
+                            source={itemPic}
+                            resizeMode='cover'
+                        />
+                    </View>
                 </View>
                 {/* <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
@@ -515,6 +538,25 @@ const styles = StyleSheet.create({
         // marginTop: 30,
         textAlign: 'center',
     },
+    itemNoneWrapper: {
+        marginTop: 5,
+        alignItems: 'center',
+    },
+    itemNoneText: {
+        fontSize: 18,
+        color: Styles.colors.textWhite,
+        textAlign: 'center',
+    },
+    itemPicOverlay: {
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 500,
+        backgroundColor: Styles.colors.whiteOverlay,
+        borderBottomRightRadius: 10,
+    },
     itemPriceWrapper: {
         marginTop: 5,
         alignItems: 'flex-end',
@@ -530,6 +572,12 @@ const styles = StyleSheet.create({
     itemPriceOriginal: {
         fontSize: 14,
         color: Styles.colors.textWhite,
+    },
+    itemPicWrapper: {
+        flex: 1,
+        width: '100%',
+        height: '100%',
+        borderBottomRightRadius: 10,
     },
     itemPic: {
         flex: 1,
@@ -574,7 +622,9 @@ const styles = StyleSheet.create({
     pinMarkerIconText: {
         position: 'absolute',
         top: 7,
-        left: 10,
+        // left: 10,
+        textAlign: 'center',
+        paddingRight: 7,
         color: Styles.colors.textWhite,
         fontSize: 14,
     },

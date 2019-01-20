@@ -61,14 +61,14 @@ export default class RequestModal extends React.Component {
     render() {
         return (
             <Modal
-                {...this.props
-                }
-                transparent={true}
+                {...this.props}
+                transparent={false}
                 animationType="slide"
             >
-                <View style={{ flex: 1 }}></View>
-                <View style={styles.modalFilter}>
-                    {/* <View>
+                {/* <View style={{ flex: 1 }}></View> */}
+                <View style={styles.outerWrapper}>
+                    <View style={styles.modalFilter}>
+                        {/* <View>
                     <View style={styles.modalHeader}>
                         <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={this.props.onRequestClose}>
                             <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
@@ -77,67 +77,72 @@ export default class RequestModal extends React.Component {
                         <DGText style={styles.modalHeaderText}>{Config.i18n("permissionModalTitle")}</DGText>
                     </View>
                 </View> */}
-                    <View style={styles.modalSectionWrapper}>
-                        <DGText style={styles.modalTextTitle}>
-                            {Config.i18n("permissionModalTitle")}
-                        </DGText>
-                    </View>
-                    <View style={styles.modalSectionWrapper}>
-                        <View style={styles.modalSubSection}>
-                            <Switch
-                                value={this.state.notificationSwitch}
-                                onValueChange={() => this.setState({ notificationSwitch: !this.state.notificationSwitch })} />
-                            <DGText style={styles.modalText}>
-                                {Config.i18n("permissionModalLocation")}
+                        <View style={styles.modalSectionWrapper}>
+                            <DGText style={styles.modalTextTitle}>
+                                {Config.i18n("permissionModalTitle")}
                             </DGText>
                         </View>
-                        <View style={styles.modalSubSectionMinusUpper}>
-                            <Switch
-                                value={this.state.gpsSwitch}
-                                onValueChange={() => this.setState({ gpsSwitch: !this.state.gpsSwitch })} />
+                        <View style={styles.modalSectionWrapper}>
+                            <View style={styles.modalSubSection}>
+                                <Switch
+                                    value={this.state.notificationSwitch}
+                                    onValueChange={() => this.setState({ notificationSwitch: !this.state.notificationSwitch })} />
+                                <DGText style={styles.modalText}>
+                                    {Config.i18n("permissionModalLocation")}
+                                </DGText>
+                            </View>
+                            <View style={styles.modalSubSectionMinusUpper}>
+                                <Switch
+                                    value={this.state.gpsSwitch}
+                                    onValueChange={() => this.setState({ gpsSwitch: !this.state.gpsSwitch })} />
+                                <DGText style={styles.modalText}>
+                                    {Config.i18n("permissionModalNotifications")}
+                                </DGText>
+                            </View>
+                        </View>
+
+                        <View style={styles.modalFooter}>
                             <DGText style={styles.modalText}>
-                                {Config.i18n("permissionModalNotifications")}
+                                {Config.i18n("permissionModalLater")}
                             </DGText>
                         </View>
-                    </View>
 
-                    <View style={styles.modalFooter}>
-                        <DGText style={styles.modalText}>
-                            {Config.i18n("permissionModalLater")}
-                        </DGText>
-                    </View>
-
-                    <View style={styles.buttonSave}>
-                        <DGButton
-                            onPress={() => this.closeAndSave()}
-                            text={Config.i18n("permissionModalButton")}
-                            style={{ width: 80, borderRadius: 40 }} />
+                        <View style={styles.buttonSave}>
+                            <DGButton
+                                onPress={() => this.closeAndSave()}
+                                text={Config.i18n("permissionModalButton")}
+                                style={{ width: 80, borderRadius: 40 }} />
+                        </View>
                     </View>
                 </View>
-                <View style={{ flex: 1 }}></View>
-
+                {/* <View style={{ flex: 1 }}></View> */}
             </Modal >
         );
     }
 }
 
 const styles = StyleSheet.create({
+    outerWrapper: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+        // backgroundColor: 'pink',
+    },
     modalFilter: {
-        flex: 2,
-        marginLeft: 30,
-        marginRight: 30,
-        // marginTop: 150,
-        // marginBottom: 150,
+        // flex: 2,
         padding: 15,
+        marginHorizontal: 30,
         borderRadius: 10,
         backgroundColor: Styles.colors.darkBlue2,
     },
     modalText: {
+        marginLeft: 10,
         color: Styles.colors.textWhite,
     },
     modalTextTitle: {
         color: Styles.colors.textWhite,
-        fontSize: 35,
+        fontSize: 32,
         textAlign: 'center',
         padding: 10
     },

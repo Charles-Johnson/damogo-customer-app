@@ -34,7 +34,7 @@ export default class Login extends React.Component {
             requestLoading: false,  // Loading spinner.
             email: "",
             pass: "",
-            modal: false
+            modal: false,
             // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
             // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
@@ -141,12 +141,6 @@ export default class Login extends React.Component {
         );
     }
 
-    closeModal() {
-        this.setState({
-            modal: false
-        })
-    }
-
     showTerms() {
         console.log("showTerms");
         const resetAction = StackActions.push({
@@ -177,7 +171,7 @@ export default class Login extends React.Component {
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                     <RequestModal
                         visible={this.state.modal}
-                        onRequestClose={() => this.closeModal()}
+                        onRequestClose={() => { this.setState({ modal: false, }); }}
                         resetToMainDrawer={() => this.resetToMainDrawer()}
                     />
                     <DGLanguageToggle

@@ -123,7 +123,7 @@ export default class SideDrawer extends React.Component {
                             {/* {this.renderDrawerItem('OffersTabs')} */}
                             {this.renderDrawerItem('Settings')}
                             {this.renderDrawerItem('CustomerSupport')}
-                            {this.renderDrawerItem('HowToUse')}
+                            {/* {this.renderDrawerItem('HowToUse')} */}
                             {this.renderDrawerItem('Faq')}
                             {this.renderDrawerItem('AboutDamogo')}
                             {this.renderDrawerItem('TermsConditions')}

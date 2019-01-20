@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     answer: {
         marginTop: 5,
         fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 18,
+        fontSize: 12,
     },
 
 
