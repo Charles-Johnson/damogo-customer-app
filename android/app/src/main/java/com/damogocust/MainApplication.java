@@ -42,7 +42,8 @@ public class MainApplication extends Application implements ReactApplication {
             new AppCenterReactNativeCrashesPackage(MainApplication.this, getResources().getString(R.string.appCenterCrashes_whenToSendCrashes)),
             new AppCenterReactNativeAnalyticsPackage(MainApplication.this, getResources().getString(R.string.appCenterAnalytics_whenToEnableAnalytics)),
             new AppCenterReactNativePackage(MainApplication.this),
-            new CodePush("5d8a3299-4150-423a-9c04-d61cd2eda48d", getApplicationContext(), BuildConfig.DEBUG),
+            new CodePush("brV7hbqG6cSBV4K1sOvvldF80jy9r1WAGfHVGN", getApplicationContext(), BuildConfig.DEBUG),  // Production
+            // new CodePush("14FqS8Ew3uPgSlbg18lhyAGj3F4uSk0GzHNGE", getApplicationContext(), BuildConfig.DEBUG),  // Staging
             new MapsPackage(),
             new ImagePickerPackage(),
             new RNFirebasePackage(),  // For react-native-firebase. (Core)
