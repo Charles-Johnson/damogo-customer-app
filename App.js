@@ -16,16 +16,17 @@ import Splash from './components/Splash';
 import Login from './components/Login';
 import Carousel from './components/Carousel';
 import SideDrawer from './components/SideDrawer';
-
+import PrivacyPolicy from './components/PrivacyPolicy'
 // For SideDrawer
 import Profile from './components/Profile'
 import Settings from './components/Settings';
 import CustomerSupport from './components/CustomerSupport';
 import HowToUse from './components/HowToUse';
-// import Faq from './components/Faq';
+import Faq from './components/Faq';
 import TermsConditions from './components/TermsConditions';
 import SignOut from './components/SignOut';
 import Signup from './components/Signup';
+import AboutDamogo from './components/About';
 // For HomeNav
 import AllStoresList from './components/AllStoresList';
 import StoresMap from './components/StoresMap';
@@ -174,16 +175,28 @@ const MainDrawer = createDrawerNavigator(
                 drawerLabel: "drawerItemHowToUse",
             }
         },
-        // Faq: {
-        //     screen: Faq,
-        //     navigationOptions: {
-        //         drawerLabel: "drawerItemFaq",
-        //     }
-        // },
+        Faq: {
+            screen: Faq,
+            navigationOptions: {
+                drawerLabel: "drawerItemFaq",
+            }
+        },
         TermsConditions: {
             screen: TermsConditions,
             navigationOptions: {
                 drawerLabel: "drawerItemTermsConditions",
+            }
+        },
+        AboutDamogo: {
+            screen: AboutDamogo,
+            navigationOptions: {
+                drawerLabel: "drawerItemAbout",
+            }
+        },
+        PrivacyPolicy: {
+            screen: PrivacyPolicy,
+            navigationOptions: {
+                drawerLabel: "drawerItemPrivacy",
             }
         },
         SignOut: {
@@ -206,6 +219,8 @@ const MainStack = createStackNavigator(
         MainDrawer,
         StoreOffers,
         OfferDetail,
+        TermsConditions,
+        PrivacyPolicy
     },
     {
         initialRouteName: "Splash",

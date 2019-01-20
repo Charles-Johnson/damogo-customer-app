@@ -63,11 +63,13 @@ class Config {
     fliters = [];
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
+    // TODO change notifications, gps to notification_enable in other files
     allAsyncKeys = [
         "sessionToken",
         "user_id",
         "email",
         "lang",
+        "gps",
         "notification_enable",
     ];
 

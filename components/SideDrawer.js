@@ -27,7 +27,9 @@ export default class SideDrawer extends React.Component {
         CustomerSupport: '\uf590',
         HowToUse: '\uf51c',
         Faq: '\uf059',
+        AboutDamogo: '\uf05a',
         TermsConditions: '\uf058',
+        PrivacyPolicy: '\uf3ed',
         SignOut: '\uf2f5',
     };
 
@@ -122,8 +124,10 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('Settings')}
                             {this.renderDrawerItem('CustomerSupport')}
                             {this.renderDrawerItem('HowToUse')}
-                            {/* {this.renderDrawerItem('Faq')} */}
+                            {this.renderDrawerItem('Faq')}
+                            {this.renderDrawerItem('AboutDamogo')}
                             {this.renderDrawerItem('TermsConditions')}
+                            {this.renderDrawerItem('PrivacyPolicy')}
                         </View>
                         <View style={styles.linkDrawers}>
                             <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>

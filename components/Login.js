@@ -7,6 +7,7 @@ import {
     TextInput,
     TouchableOpacity,
     Alert,
+    Switch,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -18,7 +19,7 @@ import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGButton from './common/DGButton';
 import DGLanguageToggle from './common/DGLanguageToggle';
-
+import RequestModal from './common/RequestModal';
 import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
@@ -33,9 +34,23 @@ export default class Login extends React.Component {
             requestLoading: false,  // Loading spinner.
             email: "",
             pass: "",
+            modal: false
             // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
             // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
         }
+    }
+
+    componentDidMount() {
+        // sign in => receive user => allow notification => go on
+        // sign in => allow notification => receive user and go on 
+
+    }
+    resetToMainDrawer() {
+        const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+            index: 0,
+            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+        });
+        this.props.navigation.dispatch(resetAction);
     }
 
     onLogin = async () => {
@@ -63,12 +78,9 @@ export default class Login extends React.Component {
 
                     await ApiConn.loadFavorites();  // Load the user's favorites.
 
-                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
-                    const resetAction = StackActions.reset({  // Redirect to MainDrawer.
-                        index: 0,
-                        actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
-                    });
-                    this.props.navigation.dispatch(resetAction);
+                    this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the moadl after clicking save on modal
+
+
 
                     // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                 }
@@ -94,7 +106,7 @@ export default class Login extends React.Component {
             }
         }
 
-        // this.setState({ requestLoading: false });  // Always close this box after doing our work.
+        this.setState({ requestLoading: false });  // Always close this box after doing our work.
     }
 
     createAccount() {
@@ -129,6 +141,33 @@ export default class Login extends React.Component {
         );
     }
 
+    closeModal() {
+        this.setState({
+            modal: false
+        })
+    }
+
+    showTerms() {
+        console.log("showTerms");
+        const resetAction = StackActions.push({
+            routeName: 'TermsConditions',
+            params: {
+                name: Config.i18n("termsAndConditions")
+            }
+        });
+        this.props.navigation.dispatch(resetAction);
+    }
+    showPrivacy() {
+        // this.props.navigation.push("PrivacyPolicy");
+        const resetAction = StackActions.push({
+            routeName: 'PrivacyPolicy',
+            params: {
+                name: Config.i18n("privacyPolicy")
+            }
+        });
+        this.props.navigation.dispatch(resetAction);
+    }
+
     render() {
         if (this.state.requestLoading) {
             return (<LoadingPopup />);
@@ -136,6 +175,11 @@ export default class Login extends React.Component {
         else {
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                    <RequestModal
+                        visible={this.state.modal}
+                        onRequestClose={() => this.closeModal()}
+                        resetToMainDrawer={() => this.resetToMainDrawer()}
+                    />
                     <DGLanguageToggle
                         textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                         onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
@@ -187,9 +231,9 @@ export default class Login extends React.Component {
                             <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                             <View style={styles.disclaimerLine}>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={this.showTerms}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
+                                <TouchableOpacity style={styles.blueText} onPress={() => this.showTerms()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={this.showPrivacy}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
+                                <TouchableOpacity style={styles.blueText} onPress={() => this.showPrivacy()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                             </View>
                         </View>
