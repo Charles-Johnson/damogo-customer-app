@@ -571,17 +571,17 @@ class ApiConn {
                 return this.fetchJson('damogo_cust/logoutCust', 'POST', jsonObj);
         }
     }
-    
+
     // change Notification Permissions
-    changeNotification = function(notification_enable){
-        Config.log(3, "ApiConn: changeNotification: Config.sessionToken:",newVal);
+    changeNotification = function (notification_enable) {
+        Config.log(3, "ApiConn: changeNotification: Config.sessionToken:", notification_enable);
 
         if (Config.exists("sessionToken")) {  // Assuming there is a session to logout of...
             const jsonObj = {
-                route:"change_notification",
+                route: "change_notification",
                 id_token: Config.sessionToken,
-                params:{
-                    user_id:Config.user_id,
+                params: {
+                    user_id: Config.user_id,
                     notification_enable
                 }
 
@@ -593,7 +593,7 @@ class ApiConn {
             else
                 return this.fetchJson('damogo_cust/', 'POST', jsonObj);
         }
-    } 
+    }
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
     sendPic = function (inPic) {
         Config.log(3, "ApiConn: sendPic: inPicUri:", inPic);

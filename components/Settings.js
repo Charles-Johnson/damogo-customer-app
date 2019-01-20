@@ -102,6 +102,7 @@ export default class Settings extends React.Component {
     pushNotifChange(val) {
         // push notification switch: setting to async and api request to change in DB
         this.setState({ pushNotifications: val });
+        console.log("pushNotif");
         Config.setToStorage("notifications", this.state.pushNotifications == true ? "yes" : "no")
             .then(() => {
                 ApiConn.changeNotification(this.state.pushNotifications == true ? "yes" : "no")
