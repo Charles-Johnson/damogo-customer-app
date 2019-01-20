@@ -46,7 +46,7 @@ class Config {
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogrey.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
-        filterIcon: require('../../assets/images/filter-black.png'),
+        filterIcon: require('../../assets/images/filter-white.png'),
         // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
         // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
         // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),

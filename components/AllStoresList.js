@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     mainBody: {
-        padding: 10,
+        padding: 3,
         paddingBottom: 0,
         // backgroundColor: 'red',
     },
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
         // padding: 5,
         // width: '50%',
         // backgroundColor: 'cyan',
-        margin: 5,
+        margin: 3,
         padding: 5,
         // borderWidth: 1, borderColor: Styles.colors.separatorGrey,
         borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.

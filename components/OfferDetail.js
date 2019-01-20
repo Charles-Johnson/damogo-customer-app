@@ -501,10 +501,10 @@ export default class OfferDetail extends React.Component {
                 <Header style={styles.headerText}
                     left="back"
                     title={headerName}
-                    right={{
-                        icon: '\uf1e0',
-                        onPress: () => { Config.log(3, "OfferDetail: render: Header: right icon pressed."); },
-                    }}
+                // right={{
+                //     icon: '\uf1e0',
+                //     onPress: () => { Config.log(3, "OfferDetail: render: Header: right icon pressed."); },
+                // }}
                 />
                 {bodyView}
             </View >

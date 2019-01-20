@@ -28,7 +28,7 @@ class Header extends React.Component {
             thisIcon = (
                 <Image
                     style={{
-                        width: 25,
+                        width: 20,
                     }}
                     resizeMode='contain'
                     source={inIcon}
