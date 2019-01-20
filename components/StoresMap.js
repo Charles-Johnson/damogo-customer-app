@@ -38,6 +38,8 @@ const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 const ZOOMED_LATITUDE_DELTA = 0.005;
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO;
 
+const ITEM_WIDTH = 200;
+
 export default class StoreMap extends React.Component {
 
     state = {
@@ -126,15 +128,25 @@ export default class StoreMap extends React.Component {
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
     }
 
+    refreshList() {
+        Config.log(3, "StoreMap: refreshList.");
+
+        this.setState({ refreshing: true, });  // Start the spinner!
+        // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+        ApiConn.getStores([]);  // Get new list of uploads from the API server!
+    }
+
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "StoreMap: offersUpdatedHandler: handler: List updated.");
 
         this.generatePoints();
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
+        // this.map.forceUpdate();  // Force map to redraw. (Kludgy.)
     }
 
     generatePoints = () => {
+        Config.log(3, "StoresMap: generatePoints.");
         let allPoints = [];
         Config.allOffers.map((thisItem, index) => {
             allPoints.push({
@@ -185,7 +197,7 @@ export default class StoreMap extends React.Component {
 
     viewabilityConfig = { itemVisiblePercentThreshold: 75, };
     onViewableItemsChanged = ({ viewableItems, changed }) => {
-        Config.log(5, "StoresMap: onViewableItemsChanged.");
+        Config.log(3, "StoresMap: onViewableItemsChanged.");
         Config.log(5, "StoresMap: onViewableItemsChanged: viewableItems:", viewableItems);
         // Config.log(5, "StoresMap: onViewableItemsChanged: changed", changed);
 
@@ -203,6 +215,7 @@ export default class StoreMap extends React.Component {
     }
 
     renderCluster = (cluster, onPress) => {
+        Config.log(5, "StoresMap: renderCluster: cluster:", cluster);
         // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
 
         return (
@@ -215,6 +228,7 @@ export default class StoreMap extends React.Component {
     }
 
     renderMarker = (pin) => {
+        Config.log(5, "StoresMap: renderMarker: pin:", pin);
         let thisIcon = null;
         // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
         if (pin.numOffers === 0) {
@@ -258,8 +272,9 @@ export default class StoreMap extends React.Component {
             <DGTextInput
                 style={styles.searchHeader}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
-                onChangeText={(inStr) => { this.setState({ searchStr: inStr }); }}
-                value={this.state.searchStr}
+                onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                onEndEditing={(evt) => { this.refreshList(); }}
+                value={Config.filterSearch}
                 icon={'\uf002'}
             />
         );
@@ -387,6 +402,8 @@ export default class StoreMap extends React.Component {
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                                 onRefresh={this.generatePoints}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
+                                ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
+                                ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
                             />
                         )}
                     />
@@ -445,11 +462,15 @@ const styles = StyleSheet.create({
         // backgroundColor: Styles.colors.backgroundWhite,
     },
 
+    gapWrapper: {
+        width: ((width - ITEM_WIDTH) / 2) - 5,  // The last 5 is to diregard the left margin on the first item and right margin on the last.
+    },
+
     itemWrapper: {
         // flexDirection: 'row',
         alignItems: 'flex-start',
         position: 'relative',
-        width: 200,
+        width: ITEM_WIDTH,
         // padding: 5,
         margin: 5,
         borderRadius: 10,

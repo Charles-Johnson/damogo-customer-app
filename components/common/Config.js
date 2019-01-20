@@ -55,8 +55,8 @@ class Config {
         // filterIconCoffEnabled: require('../../assets/images/filterIcon-coff-enabled.png'),
         // filterIconBake: require('../../assets/images/filterIcon-bake.png'),
         // filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
-        // filterIconPin: require('../../assets/images/filterIcon-pin.png'),
-        // filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
+        filterIconPin: require('../../assets/images/filterIcon-pin.png'),
+        filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
     };
 
     // Used by AllStoresList and StoreMaps.
@@ -85,6 +85,7 @@ class Config {
     lat = 0;
     lon = 0;
     deviceToken = "";
+    filterSearch = "";
 
     // =======================================================================
     // INIT AND LOGOUT
@@ -288,9 +289,9 @@ class Config {
                 returnStr = marker + " " + hours + ":" + timeArr[1];
             }
         }
-        else {
-            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
-        }
+        // else {
+        //     this.log(5, "Config.i18nTime: TIME KEY NOT FOUND: this.lang:", this.lang);
+        // }
 
         return returnStr;
     }

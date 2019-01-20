@@ -66,6 +66,7 @@ class ApiConn {
             session_id: Config.sessionToken,
             params: {
                 filter: Config.filters,
+                search_entry: Config.filterSearch,
             }
         }
 
