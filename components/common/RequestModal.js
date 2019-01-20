@@ -13,7 +13,7 @@ import Styles from './Styles';
 import Config from './Config';
 import DGText from './DGText';
 import DGButton from './DGButton';
-
+import ApiConn from './../services/ApiConn';
 // import ApiConn from '../services/ApiConn';
 
 export default class RequestModal extends React.Component {
@@ -23,15 +23,28 @@ export default class RequestModal extends React.Component {
 
         this.state = {
             notificationSwitch: true,
-            gpsSwitch: true
+            gpsSwitch: true,
         }
     }
-
+    componentDidMount(){
+        // at first launch they are empty and not null
+        // if empty leave default on both true
+        if (Config.notifications!==""){
+            this.setState({notificationSwitch:Config.notifications==="yes"?true:false})
+        }
+        if (Config.gps!==""){
+            this.setState({gpsSwitch:Config.gps==="yes"?true:false})
+        }
+    }
+    
     closeAndSave() {
         this.props.onRequestClose();
 
-        // setting to storage to turn off notifications and gps by "if"
-        Config.setToStorage("notifications", this.state.notificationSwitch == true ? "yes" : "no");
+        // TODO backend request
+        Config.setToStorage("notifications", this.state.notificationSwitch == true ? "yes" : "no")
+            .then(()=>{
+                ApiConn.changeNotification(this.state.notificationSwitch == true ? "yes" : "no")
+            })
         Config.setToStorage("gps", this.state.gpsSwitch == true ? "yes" : "no");
 
         // function to reset navigation to MainDrawer

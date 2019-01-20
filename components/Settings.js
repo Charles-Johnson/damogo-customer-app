@@ -99,6 +99,15 @@ export default class Settings extends React.Component {
             });
     }
 
+    pushNotifChange(val) {
+        // push notification switch: setting to async and api request to change in DB
+        this.setState({ pushNotifications: val });
+        Config.setToStorage("notifications", this.state.pushNotifications == true ? "yes" : "no")
+            .then(() => {
+                ApiConn.changeNotification(this.state.pushNotifications == true ? "yes" : "no")
+            })
+    }
+
     render() {
         Config.log(3, "SettingScreen: render.");
         // Config.log(5, "Faq: render: this.props:", this.props);
@@ -134,7 +143,7 @@ export default class Settings extends React.Component {
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
-                                        onValueChange={(val) => { this.setState({ pushNotifications: val }); }}
+                                        onValueChange={(val) => { this.pushNotifChange(val) }}
                                         thumbColor={Styles.colors.darkBlue1}
                                         style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                         value={this.state.pushNotifications}
