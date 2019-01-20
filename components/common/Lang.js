@@ -301,7 +301,7 @@ class Lang {
         drawerItemTermsConditions: "이용약관",
         drawerItemSignOut: "로그아웃",
         drawerItemSignUp: "가입하기",
-        drawerItemAbout: "TRANSLATE",
+        drawerItemAbout: "About DamoGO",
         drawerItemPrivacy: "개인정보 처리방침",
         drawerGuestName: "둘러보기",
         drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
