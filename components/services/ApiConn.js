@@ -591,7 +591,7 @@ class ApiConn {
                 // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
                 return new Promise((resolve, reject) => { resolve(); });
             else
-                return this.fetchJson('damogo_cust/', 'POST', jsonObj);
+                return this.fetchJson('damogo_cust/profile', 'POST', jsonObj);
         }
     }
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
