@@ -40,17 +40,17 @@
 		</dict>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Font Awesome 5 Brands Regular.otf</string>
-		<string>Font Awesome 5 Free Regular.otf</string>
-		<string>Font Awesome 5 Free Solid.otf</string>
 		<string>FontAwesome.ttf</string>
 		<string>Gibson-Bold.ttf</string>
 		<string>Gibson-BoldItalic.ttf</string>
 		<string>Gibson-Regular.ttf</string>
 		<string>Gibson-RegularItalic.ttf</string>
+		<string>FontAwesome5BrandsRegular.otf</string>
+		<string>FontAwesome5FreeRegular.otf</string>
+		<string>FontAwesome5FreeSolid.otf</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
@@ -67,10 +67,10 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
-    <string>$(PRODUCT_NAME) would like access to your photo gallery for profile photos.</string>
-    <key>NSCameraUsageDescription</key>
-    <string>$(PRODUCT_NAME) would like to use your camera for profile photos.</string>
-    <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>$(PRODUCT_NAME) would like to save profile photos to your photo gallery.</string>
+	<string>$(PRODUCT_NAME) would like access to your photo gallery for profile photos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to use your camera for profile photos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to save profile photos to your photo gallery.</string>
 </dict>
 </plist>

@@ -7,6 +7,7 @@ import {
     Switch,
     Picker,
     TimePickerAndroid,
+    Platform,
 } from 'react-native';
 
 import Styles from './Styles';
@@ -156,6 +157,11 @@ export default class FilterModal extends React.Component {
         }
         // Config.log(5, "FilterModal: renderFilterModal: allStores:", allStores);
 
+        let scaleUpSwitch = null;
+        if (Platform.OS === 'android') {
+            scaleUpSwitch = { transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], };
+        }
+
         return (
             <Modal
                 animationType="slide"
@@ -196,7 +202,7 @@ export default class FilterModal extends React.Component {
                                 <Switch
                                     onValueChange={(val) => { this.setState({ showFavoritesOnly: val }); }}
                                     // thumbColor={Styles.colors.darkBlue1}
-                                    style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                    style={scaleUpSwitch}
                                     value={this.state.showFavoritesOnly}
                                 />
                                 <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowFavoritesOnly")}</DGText>
@@ -205,7 +211,7 @@ export default class FilterModal extends React.Component {
                                 <Switch
                                     onValueChange={(val) => { this.setState({ showAvailableOnly: val }); }}
                                     // thumbColor={Styles.colors.darkBlue1}
-                                    style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                    style={scaleUpSwitch}
                                     value={this.state.showAvailableOnly}
                                 />
                                 <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowOnlyAvailable")}</DGText>

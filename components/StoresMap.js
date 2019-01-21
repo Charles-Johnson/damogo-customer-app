@@ -480,7 +480,7 @@ const styles = StyleSheet.create({
     flatList: {
         // marginTop: 10,
         // paddingHorizontal: 5,
-        width: '100%',
+        // width: '100%',
         // backgroundColor: 'yellow',
         // backgroundColor: Styles.colors.backgroundWhite,
     },

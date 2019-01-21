@@ -6,6 +6,8 @@
  */
 
 #import "AppDelegate.h"
+#import <AppCenterReactNativeCrashes/AppCenterReactNativeCrashes.h>
+#import <AppCenterReactNativeAnalytics/AppCenterReactNativeAnalytics.h>
 #import <AppCenterReactNative/AppCenterReactNative.h>
 #import <CodePush/CodePush.h>
 
@@ -13,6 +15,8 @@
 #import <React/RCTRootView.h>
 
 #import <Firebase.h>  // For react-native-firebase
+#import "RNFirebaseNotifications.h"
+#import "RNFirebaseMessaging.h"
 
 @implementation AppDelegate
 
@@ -20,9 +24,27 @@
 {
   NSURL *jsCodeLocation;
 
-  [FIRApp configure];  // For react-native-firebase
+//   To print out the real font names for the loaded fonts. Look in XCode logs for output.
+//    for (NSString* family in [UIFont familyNames])
+//    {
+//      NSLog(@"%@", family);
+//      for (NSString* name in [UIFont fontNamesForFamilyName: family])
+//      {
+//          NSLog(@" %@", name);
+//      }
+//    }
+
+  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];  // Initialize AppCenter crashes
+
+  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];  // Initialize AppCenter analytics
 
   [AppCenterReactNative register];  // Initialize AppCenter 
+
+  [FIRApp configure];  // For react-native-firebase
+  [RNFirebaseNotifications configure];
+  
+
+  // [AppCenterReactNative register];  // Initialize AppCenter
 
   
                 #ifdef DEBUG
@@ -43,6 +65,19 @@
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
   return YES;
+}
+
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
+  [[RNFirebaseNotifications instance] didReceiveLocalNotification:notification];
+}
+
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(nonnull NSDictionary *)userInfo
+                                                       fetchCompletionHandler:(nonnull void (^)(UIBackgroundFetchResult))completionHandler{
+  [[RNFirebaseNotifications instance] didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+}
+
+- (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings {
+  [[RNFirebaseMessaging instance] didRegisterUserNotificationSettings:notificationSettings];
 }
 
 @end
