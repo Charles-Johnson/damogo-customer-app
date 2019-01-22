@@ -9,7 +9,7 @@ import {
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
-
+import DGText from './common/DGText';
 export default class HowToUse extends React.Component {
     static navigationOptions = { header: null, }
 
@@ -25,7 +25,7 @@ export default class HowToUse extends React.Component {
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView>
                     <View style={styles.body}>
-                        <Text style={styles.text}>How To Use TBD</Text>
+                        <DGText style={styles.text}>{Config.i18n("howToUse")}</DGText>
                     </View>
                 </ScrollView>
             </View>
@@ -39,6 +39,6 @@ const styles = StyleSheet.create({
     },
     text: {
         fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 15
+        fontSize: 20,
     }
 });
