@@ -92,7 +92,16 @@ export default class StoreOffers extends React.Component {
         const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let unitText = "";
-        if (thisItem.unit !== "") unitText = " (" + thisItem.unit + ")";
+        if (thisItem.unit !== "") {
+            if (Config.exists(thisItem.unit, Config.i18n("unitOptions"))) {
+                // unitText = " (" + Config.i18n("unitOptions")[thisItem.unit] + ")";
+                unitText = " - " + Config.i18n("unitOptions")[thisItem.unit];
+            }
+            else {
+                // unitText = " (" + thisItem.unit + ")";
+                unitText = " - " + thisItem.unit;
+            }
+        }
 
         return (
             <TouchableOpacity

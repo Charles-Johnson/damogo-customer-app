@@ -86,10 +86,10 @@ class Header extends React.Component {
         if (Config.exists('title', this.props)) {
             if (typeof this.props.title === 'string') {
                 centerTitle = (
-                    <DGText style={{
+                    <DGText style={[{
                         color: Styles.colors.headerText,
-                        fontSize: 25,
-                    }}>{this.props.title}</DGText>
+                        fontSize: 20,
+                    }, this.props.titleStyle]}>{this.props.title}</DGText>
                 );
             }
             else {

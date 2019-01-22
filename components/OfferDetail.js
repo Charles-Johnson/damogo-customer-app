@@ -358,7 +358,16 @@ export default class OfferDetail extends React.Component {
         }
 
         let unitText = "";
-        if (this.offer.unit !== "") unitText = " (" + this.offer.unit + ")";
+        if (this.offer.unit !== "") {
+            if (Config.exists(this.offer.unit, Config.i18n("unitOptions"))) {
+                // unitText = " (" + Config.i18n("unitOptions")[this.offer.unit] + ")";
+                unitText = " - " + Config.i18n("unitOptions")[this.offer.unit];
+            }
+            else {
+                // unitText = " (" + this.offer.unit + ")";
+                unitText = " - " + this.offer.unit;
+            }
+        }
 
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
@@ -493,12 +502,15 @@ export default class OfferDetail extends React.Component {
             );
         }
 
+        // Need to use Dimensions for the ScrollView crappiness.
+        const fullWidth = Dimensions.get('window').width; //full width
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 {notificationModal}
                 {ratingModal}
                 {qrModal}
-                <Header style={styles.headerText}
+                <Header titleStyle={styles.headerText}
                     left="back"
                     title={headerName}
                 // right={{
@@ -506,7 +518,9 @@ export default class OfferDetail extends React.Component {
                 //     onPress: () => { Config.log(3, "OfferDetail: render: Header: right icon pressed."); },
                 // }}
                 />
-                {bodyView}
+                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
+                    {bodyView}
+                </ScrollView>
             </View >
         );
     }
@@ -515,6 +529,9 @@ export default class OfferDetail extends React.Component {
 const styles = StyleSheet.create({
     mainBody: {
         paddingBottom: 0,
+    },
+    headerText: {
+        fontSize: 20,
     },
     upper: {
         justifyContent: 'center',
@@ -662,15 +679,18 @@ const styles = StyleSheet.create({
     },
     midLeft: {
         // flex: 1,
-        width: 75,
+        width: 85,
         justifyContent: 'center',
         alignItems: 'center',  // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
         borderRightWidth: 0.5,
         borderRightColor: Styles.colors.lightGrey,
     },
     inputPicker: {
-        width: 50,
-        // height: 30,  // Making it smaller than default makes it disappear on some phones?
+        // flex: 1,
+        // width: '100%',
+        // height: '100%',
+        width: '100%',
+        height: 30,  // Making it smaller than default makes it disappear on some phones?
         // borderWidth: 1, borderColor: 'red',
         // backgroundColor: 'yellow',
     },
@@ -716,6 +736,7 @@ const styles = StyleSheet.create({
         // marginTop: 15,
     },
     productName: {
+        textAlign: 'center',
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,
     },

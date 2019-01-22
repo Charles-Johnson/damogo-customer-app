@@ -1,1 +1,1 @@
-{"version":{"status":"a","major":0,"minor":1,"maintenance":3},"debug":0,"apiUrl":"https://damogoapi.wcoding.com:8844/","stub":false,"errorAlerts":false}
+{"version":{"status":"a","major":0,"minor":1,"maintenance":3},"debug":5,"apiUrl":"http://192.168.1.110/","stub":false,"errorAlerts":true}
