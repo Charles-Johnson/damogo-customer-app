@@ -664,13 +664,13 @@ const styles = StyleSheet.create({
         // flex: 1,
         width: 75,
         justifyContent: 'center',
-        alignItems: 'center',
+        alignItems: 'center',  // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
         borderRightWidth: 0.5,
         borderRightColor: Styles.colors.lightGrey,
     },
     inputPicker: {
         width: 50,
-        // height: 30,  // Making it smaller than default makes it disappear on some phones.
+        // height: 30,  // Making it smaller than default makes it disappear on some phones?
         // borderWidth: 1, borderColor: 'red',
         // backgroundColor: 'yellow',
     },
