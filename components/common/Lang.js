@@ -213,8 +213,27 @@ class Lang {
         faqAnswer8: "Yes. Just take a screenshot of your receipt and send it to the person you want to pick up your order. Instruct them to show the receipt to the store at pickup. When the QR code is scanned, your receipt on your app will automatically be marked “redeemed”.",
         aboutDamogo: "⅓ of all food in the world gets thrown away. It’s an alarming statistic that should not be happening when so many people around the world are starving. \n\nDamoGO is an app that helps put a dent in the problem. We help you to find delicious food at a huge discount before the stores throw their unsold food away. The icing on the cake is that you are helping the environment by reducing food waste! \n\nThis is a true case of a win-win situation. You save heaps on delicious food. Stores make extra money on food that would have actually COST them money to throw away. Our planet and environment win by reduced greenhouse gases from rotting food waste.",
         howToUse: "How it works (in menu at top):\n\n1. DISCOVER DISCOUNTED FOOD NEARBY. Receive instant push notifications for available discounted food from your favorite stores or browse stores nearby by location.\n\n2. PURCHASE. Make purchases right on our app, go to the store during their pickup time, and show them your QR code receipt.\n\n3. WIN-WIN FOR EVERYONE. You save up to 80% on delicious food, businesses earn extra revenue, and we all help to reduce food waste and save the planet!",
-
-
+        // Units.
+        unitOptions: {
+            orders: "Order(s)",
+            grams: "Grams",
+            small: "Small",
+            medium: "Medium",
+            large: "Large",
+            regular: "Regular",
+            ml: "mL",
+            pieces: "Piece(s)",
+            cups: "Cup(s)",
+            bottles: "Bottle(s)",
+            packs: "Pack(s)",
+            boxes: "Box(es)",
+            sets: "Set(s)",
+            portions: "Portion(s)",
+            bunches: "Bunch(es)",
+            cake: "Cake(s)",
+            sandwiches: "Sandwhich(es)",
+            custom: "Custom",
+        },
     }
 
     ko = {
@@ -430,7 +449,27 @@ class Lang {
         faqAnswer8: "가능합니다. 영수증(QR코드) 화면 스크린샷을 상대방에게 전달합니다. 이후, 방문 픽업 시 영수증(QR코드)을 직원에게 보여줍니다. QR코드 스캔 후 영수증(구매자)은 “사용완료”로 표시됩니다.",
         aboutDamogo: "통계에 따르면 전세계 음식물의 1/3은 버려진다고 해요 세계 곳곳, 먹을것이 없어 굶어 죽어가는 많은 사람들 이 있는 가운데 이런 낭비는 절대 있어서는 안되죠. \n\nDamoGO는 이러한 문제에 조금이나마 도움이 될 수 있는 어플리케이션입니다. DamoGO는 음식물 낭비를 줄일 수 있게 하죠. 매장의 미판매분의 음식은 당일에 판매되지 않았다는 이유만으로 영업이 끝나는 시점에 신 선하고 온전한채로 버려지게 됩니다. 소비자들은 어플리케이션을 통해 이런 음식들을 저렴하게 구입할 수 있 고, 이는 음식 폐기물을줄여 지구를 보호할 수 있습니다. \n\n이것은 윈-윈 시츄에이션입니다. 소비자는 맛있는 음식을 저렴하게 구입할수 있어서 좋고, 매장은 그만큼의 추 가 매출 올리며, 음식을 버리는데 드는 비용마저 절약할 수 있어서 좋죠. 그렇지만 더 중요하게는, 음식물을 썩 힐때 나오는 온실가스를 줄여 우리 모두가 지구 환경을 보존하는일에 동참할 수 있게 되요.",
         howToUse: "이용 방법:\n\n1) 메뉴 혹은 매장명을 검색해주세요.(설정을 통해 주변 매장 혹은 모든 메장의 신메뉴 알림 받기도 가능해요)\n\n2) 마음에 드는 상품을 바로 구매하고, 매장에 방문 후 픽업하면 끝이에요!\n\n(매장 방문 후 QR 코드를 보여주세요)\n\n3) 신선하고 맛있는 음식을 80%까지 할인된 가격으로 저렴하게 구매할 수 있고, 매장은 매일 신선한 음식을 사용하면서도 추가 매출을 통한 수입을 얻을 수 있어요.\n\n다모고는, 사용하는 것만으로도 음식물 쓰레기를 줄이고 지구를 보호할 수 있는 ‘윈-윈 서비스’에요.",
-
+        // Units.
+        unitOptions: {
+            orders: "수량 설정",
+            grams: "그램(g)",
+            small: "스몰(Small)",
+            medium: "미디움(Medium)",
+            large: "라지(Large)",
+            regular: "보통",
+            ml: "밀리리터(ml)",
+            pieces: "조각",
+            cups: "잔",
+            bottles: "병",
+            packs: "팩",
+            boxes: "상자",
+            sets: "세트",
+            portions: "(0)인분",
+            bunches: "다발",
+            cake: "케익",
+            sandwiches: "샌드위치",
+            custom: "직접입력",
+        },
     }
 }
 
