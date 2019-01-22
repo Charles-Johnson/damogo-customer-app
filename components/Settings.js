@@ -33,6 +33,7 @@ export default class Settings extends React.Component {
         refreshing: false,
     }
 
+
     toggleLanguage() {
         this.setState({ refreshing: true, });
 

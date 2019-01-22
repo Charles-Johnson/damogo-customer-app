@@ -148,7 +148,6 @@ export default class StoreOffers extends React.Component {
         const flatListHeader = (
             <View style={styles.listHeader}>
                 <View style={styles.upper}>
-
                     <View style={[styles.picWrapper, Styles.common.dropShadow]}>
                         <Image style={styles.pic} source={storePic} />
                         <View style={styles.picOverlay}>
@@ -227,10 +226,10 @@ export default class StoreOffers extends React.Component {
                 <Header style={styles.headerText}
                     left="back"
                     title={this.store.store_name}
-                    right={{
-                        icon: '\uf1e0',
-                        onPress: () => { Config.log(3, "StoreOffers: render: Header: right icon pressed."); },
-                    }}
+                // right={{
+                //     icon: '\uf1e0',
+                //     onPress: () => { Config.log(3, "StoreOffers: render: Header: right icon pressed."); },
+                // }}
                 />
                 {bodyView}
             </View >

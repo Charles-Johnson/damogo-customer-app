@@ -66,6 +66,7 @@ class ApiConn {
             session_id: Config.sessionToken,
             params: {
                 filter: Config.filters,
+                search_entry: Config.filterSearch,
             }
         }
 
@@ -572,6 +573,28 @@ class ApiConn {
         }
     }
 
+    // change Notification Permissions
+    changeNotification = function (notification_enable) {
+        Config.log(3, "ApiConn: changeNotification: Config.sessionToken:", notification_enable);
+
+        if (Config.exists("sessionToken")) {  // Assuming there is a session to logout of...
+            const jsonObj = {
+                route: "change_notification",
+                id_token: Config.sessionToken,
+                params: {
+                    user_id: Config.user_id,
+                    notification_enable
+                }
+
+            }
+
+            if (Config.STUB_DATA)
+                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+                return new Promise((resolve, reject) => { resolve(); });
+            else
+                return this.fetchJson('damogo_cust/profile', 'POST', jsonObj);
+        }
+    }
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
     sendPic = function (inPic) {
         Config.log(3, "ApiConn: sendPic: inPicUri:", inPic);

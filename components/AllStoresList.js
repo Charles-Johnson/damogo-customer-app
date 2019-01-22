@@ -24,7 +24,6 @@ export default class AllStoresList extends React.Component {
         refreshing: false,
         refreshToggle: false,
         refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
-        searchStr: "",
         filterVisible: false,
     }
 
@@ -71,7 +70,6 @@ export default class AllStoresList extends React.Component {
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
-
     allUnits = [(<Picker.Item label={Config.i18n("neighborhoodPickerPlaceholder")} value={0} key={0} />)];  // For the neighborhood picker.
 
     filterPressed() {
@@ -97,8 +95,9 @@ export default class AllStoresList extends React.Component {
             <DGTextInput
                 style={styles.searchHeader}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
-                onChangeText={(inStr) => { this.setState({ searchStr: inStr }); }}
-                value={this.state.searchStr}
+                onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                onEndEditing={(evt) => { this.refreshList(); }}
+                value={Config.filterSearch}
                 icon={'\uf002'}
             />
         );
@@ -240,7 +239,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     mainBody: {
-        padding: 10,
+        padding: 3,
         paddingBottom: 0,
         // backgroundColor: 'red',
     },
@@ -250,12 +249,12 @@ const styles = StyleSheet.create({
         // backgroundColor: 'lime',
     },
     tileOuterWrapper: {
-        flex: 1,
+        flex: 1 / 2,  // To fix the last row, if there are not enough components to fill the row.
         // margin: 5,
         // padding: 5,
         // width: '50%',
         // backgroundColor: 'cyan',
-        margin: 5,
+        margin: 3,
         padding: 5,
         // borderWidth: 1, borderColor: Styles.colors.separatorGrey,
         borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.

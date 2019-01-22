@@ -53,7 +53,7 @@ class Lang {
         termsAndConditions: "Terms of Use",
         disclaimer2b: "and",
         disclaimer2c: "",
-        privacyPolicy: "PrivacyPolicy",
+        privacyPolicy: "Privacy Policy",
         signupWith: "Sign up with",
         signup: "Sign Up",
         sendcode: "Confirm",
@@ -87,6 +87,8 @@ class Lang {
         drawerItemTermsConditions: "Terms & Conditions",
         drawerItemSignOut: "Sign Out",
         drawerItemSignUp: "Sign Up",
+        drawerItemAbout: "About DamoGO",
+        drawerItemPrivacy: "Privacy Policy",
         drawerGuestName: "Guest",
         drawerGuestEmail: "Sign in or create account!",
         drawerSNSTitle: "Find us also on...",
@@ -154,6 +156,12 @@ class Lang {
         // Notification Modal
         notificationModalTitle: "Pick up notification",
         notificationModalText: "Select a time to receive a notification before the pick up time.",
+        // Notification Permission modal
+        permissionModalTitle: "For best user experience DamoGo needs to activate these features",
+        permissionModalLocation: "Turn on location to view nearest stores with discounted food",
+        permissionModalNotifications: "Get real time notifications when stores upload new discounted food",
+        permissionModalLater: "You also can adjust this later",
+        permissionModalButton: "Save",
         // All Favorites
         allFavoritesHeader: "Favorites",
         allFavoritesNoItemsText: "Add your favorite stores by clicking on the heart on their profile! Choose to receive notifications when they upload new items!",
@@ -185,6 +193,26 @@ class Lang {
         settingsChangePasswordNew: "New Password",
         settingsChangePasswordConfirm: "Confirm New Password",
         settingsChangePasswordButton: "SAVE PASSWORD",
+        //FAQ
+        faqQuestion1: "Who is DamoGO?",
+        faqAnswer1: "Restaurants, grocery stores, convenience stores, bakeries, coffee shops, and other food retailers throw away perfectly good food just because it was not sold at the end of the day. Our app is a solution to this ridiculous problem. Fight food waste and help the planet all while saving money on great tasting food from your local stores",
+        faqQuestion2: "Is the unsold food safe to eat?",
+        faqAnswer2: "Yes! This is perfectly good, fresh food you see everyday in restaurants and food stores. The food gets thrown out just because it didn’t get sold by closing time. It would’ve had a negative impact on the environment had you not rescued it!",
+        faqQuestion3: "How does it work?",
+        faqAnswer3: "When a DamoGO restaurant or food retail store partner has a surplus item for the day, they upload it to the DamoGO app at a minimum 50% discount off the regular price for you to find and purchase. You can search by location or you can follow your favorite stores to get instant notifications when delicious food is available. All you have to do is purchase the food and go to the store at the specified time frame and show them your receipt on the app. Grab your discounted food and all there is left to do is to enjoy it and know you’re helping the environment by rescuing the perfectly good food from going in the trash!",
+        faqQuestion4: "What do I do when I go pick up my purchase?",
+        faqAnswer4: "After you make your purchase on the DamoGO app, you’ll see a transaction receipt in the shopping cart icon (bottom right of app). Show the store the QR code on the receipt and the store will scan it and the receipt will then be marked as “redeemed”. Take your food and go enjoy it knowing that you’re helping the planet by preventing the perfectly good food from being wasted!",
+        faqQuestion5: "What do I get as a meal or food item?",
+        faqAnswer5: "Meals and food items vary depending on the store. Some stores may have regular menu items you can select to purchase when available. Some may have delicious off-menu items that they’ve made based on the excess ingredients they have at the end of the day. Some may be a “meal” that can be whatever menu items they have as surplus at the end of the day (read the store profile to see what items you may get as a “meal”). In any of these purchases, they will always be a minimum 50% off the regular price!",
+        faqQuestion6: "Can I cancel my order?",
+        faqAnswer6: "You can cancel your order and receive a refund as long as it is within 20 minutes after you’ve made the purchase. Contact DamoGO customer service for any cancellations. There are no cancellations or refunds 20 minutes after payment has been made on the app.",
+        faqQuestion7: "I don’t want to see options that are already sold out for the day.",
+        faqAnswer7: "If you want the DamoGO app to only show stores that have items available for purchase, you can go to the filter in the offer list or map sections and choose to only show stores that currently have items available.",
+        faqQuestion8: "Can someone else pick up my order?",
+        faqAnswer8: "Yes. Just take a screenshot of your receipt and send it to the person you want to pick up your order. Instruct them to show the receipt to the store at pickup. When the QR code is scanned, your receipt on your app will automatically be marked “redeemed”.",
+        aboutDamogo: "⅓ of all food in the world gets thrown away. It’s an alarming statistic that should not be happening when so many people around the world are starving. \n\nDamoGO is an app that helps put a dent in the problem. We help you to find delicious food at a huge discount before the stores throw their unsold food away. The icing on the cake is that you are helping the environment by reducing food waste! \n\nThis is a true case of a win-win situation. You save heaps on delicious food. Stores make extra money on food that would have actually COST them money to throw away. Our planet and environment win by reduced greenhouse gases from rotting food waste.",
+
+
     }
 
     ko = {
@@ -273,6 +301,8 @@ class Lang {
         drawerItemTermsConditions: "이용약관",
         drawerItemSignOut: "로그아웃",
         drawerItemSignUp: "가입하기",
+        drawerItemAbout: "About DamoGO",
+        drawerItemPrivacy: "개인정보 처리방침",
         drawerGuestName: "둘러보기",
         drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
         drawerSNSTitle: "다음 위치에서 검색하기",
@@ -282,14 +312,14 @@ class Lang {
         alertOrderErrorTitle: "죄송해요",
         alertInsufficientItemsText: "매장에 재고가 부족해요. 수량을 확인 후 다시 주문해주세요.",
         buttonBuy: "구매",
-        offerTotalTitle: "Total",
+        offerTotalTitle: "총 금액",
         offerBoughtTitle: "구매 완료!",
         offerBoughtText: "구매 완료! 반드시, 정해진 시간 내에 제품을 픽업해주세요. 매장 방문 시 우측 파란색 버튼을 클릭하여 QR 코드를 보여주세요.",
         offerPickedUpTitle: "픽업 완료",
         offerPickedUpText: "이 제품을 픽업했습니다 {{0}}.",
         offerSoldOutTitle: "재고 없음!",
         offerPickupPrefix: "픽업",
-        offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        offerQtyAndPrice: "총 금액: {{0}}x {{1}} = {{2}}",
         // Profile
         placeholderName: "이름",
         placeholderPhone: "연락처",
@@ -341,6 +371,12 @@ class Lang {
         // Notification Modal
         notificationModalTitle: "픽업 알림",
         notificationModalText: "픽업하기 전 미리 알림을 받을 시간 선택하세요.",
+        // Notification Permission modal
+        permissionModalTitle: "위치 정보 허용",
+        permissionModalLocation: "내 주변에 있는 매장의 새로운 할인 메뉴 등록시 알림받기",
+        permissionModalNotifications: "실시간으로 매장의 새로운 할인 메뉴 등록시 알림받기",
+        permissionModalLater: "다음에도 변경이 가능해요",
+        permissionModalButton: "저장하기",
         // All Favorites
         allFavoritesHeader: "즐겨찾기",
         allFavoritesNoItemsText: "프로필의 하트를 클릭하여 가장 좋아하는 상점을 추가하세요. 매장에서 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
@@ -372,6 +408,25 @@ class Lang {
         settingsChangePasswordNew: "새로운 비밀번호를 입력하세요",
         settingsChangePasswordConfirm: "새로운 비밀번호 확인",
         settingsChangePasswordButton: "비밀번호 저장하기",
+        // FAQ
+        faqQuestion1: "‘다모고’란?",
+        faqAnswer1: "음식을 판매하는 매장(식당, 식료품점, 편의점, 빵집, 커피숍, 식품 소매점 기타 등등)에서는 당일에 소진되지 못했다는 이유만으로 종종 멀쩡한 상태의 음식을 폐기합니다. 다모고는 이 문제를 해결할 수 있는 서비스입니다. 맛있는 음식을 할인받고, 먹어서 없애는 순간부터 환경보호는 시작됩니다.",
+        faqQuestion2: "안전한 제품들이 맞나요?",
+        faqAnswer2: "물론입니다. 앱을 통해 판매되는 제품들은 모두 신선한 상태입니다. 당일 마감 직전까지 소진되지 못했다는 이유만으로 폐기될 위기에 처했을뿐입니다.",
+        faqQuestion3: "어떤 방식으로 운영되나요?",
+        faqAnswer3: "매장(레스토랑, 일반 음식점, 식료품점 등)에서 당일에 소진되지 못한 신선한 재고(메뉴)를 다모고 앱에 최소 50% 할인된 가격으로 업로드합니다. 검색(지역/메뉴/매장명)하거나, 좋아하는 매장을 설정해두면 해당 매장에서 새로운 음식이 추가되는 즉시 알림을 받을 수 있습니다. 고객은 구매 후 매장에 방문하여 영수증(QR코드 화면)을 제시합니다. 맛있는 음식을 할인받고, 식사를 즐기세요. 신선한 음식을 구하는 동시에 이미 환경을 보호하고 있게됩니다.",
+        faqQuestion4: "구매 후 픽업은 어떻게 하나요?",
+        faqAnswer4: "구매 후 쇼핑 카트 아이콘(앱 화면 우측 하단)에 거래 영수증이 보여집니다. 방문 픽업 시 영수증(QR코드)을 직원에게 보여줍니다. QR코드 스캔 후 영수증은 “사용완료”로 표시됩니다.",
+        faqQuestion5: "사용자가 얻을 수 있는 식품을 뭔가요?",
+        faqAnswer5: "기존 판매 메뉴 / 신선한 식재료들로 만들어진 간단한 한 끼 식사 메뉴 / “오늘의 메뉴”(매장별 프로필 확인 필요)들이 있습니다. 물론, 모든 메뉴는 최소 50% 할인된 가격으로 만나볼 수 있습니다.",
+        faqQuestion6: "주문 취소가 가능한가요?",
+        faqAnswer6: "구매 후 20분 이내에는 취소 및 환불이 가능합니다. 취소 및 환불 시 DamoGO 고객서비스팀에 문의 부탁 드립니다. 단, 결제 후 20분 이후에는 취소 및 환불 모두 불가합니다.",
+        faqQuestion7: "구매 가능한 메뉴만 볼 수 있나요?",
+        faqAnswer7: "매장 목록 혹은 지도 탭의 필터로 이동합니다. 이후, 구매 가능 품목(매장)만 볼 수 있게 설정을 변경합니다.",
+        faqQuestion8: "타인이 제품을 픽업할 수 있나요?",
+        faqAnswer8: "가능합니다. 영수증(QR코드) 화면 스크린샷을 상대방에게 전달합니다. 이후, 방문 픽업 시 영수증(QR코드)을 직원에게 보여줍니다. QR코드 스캔 후 영수증(구매자)은 &quot;사용완료&quot;로 표시됩니다.",
+        aboutDamogo: "통계에 따르면 전세계 음식물의 1/3은 버려진다고 해요 세계 곳곳, 먹을것이 없어 굶어 죽어가는 많은 사람들 이 있는 가운데 이런 낭비는 절대 있어서는 안되죠. \n\nDamoGO는 이러한 문제에 조금이나마 도움이 될 수 있는 어플리케이션입니다. DamoGO는 음식물 낭비를 줄일 수 있게 하죠. 매장의 미판매분의 음식은 당일에 판매되지 않았다는 이유만으로 영업이 끝나는 시점에 신 선하고 온전한채로 버려지게 됩니다. 소비자들은 어플리케이션을 통해 이런 음식들을 저렴하게 구입할 수 있 고, 이는 음식 폐기물을줄여 지구를 보호할 수 있습니다. \n\n이것은 윈-윈 시츄에이션입니다. 소비자는 맛있는 음식을 저렴하게 구입할수 있어서 좋고, 매장은 그만큼의 추 가 매출 올리며, 음식을 버리는데 드는 비용마저 절약할 수 있어서 좋죠. 그렇지만 더 중요하게는, 음식물을 썩 힐때 나오는 온실가스를 줄여 우리 모두가 지구 환경을 보존하는일에 동참할 수 있게 되요.",
+
     }
 }
 

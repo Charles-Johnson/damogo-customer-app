@@ -46,7 +46,7 @@ class Config {
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogrey.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
-        filterIcon: require('../../assets/images/filter-black.png'),
+        filterIcon: require('../../assets/images/filter-white.png'),
         // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
         // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
         // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),
@@ -55,19 +55,21 @@ class Config {
         // filterIconCoffEnabled: require('../../assets/images/filterIcon-coff-enabled.png'),
         // filterIconBake: require('../../assets/images/filterIcon-bake.png'),
         // filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
-        // filterIconPin: require('../../assets/images/filterIcon-pin.png'),
-        // filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
+        filterIconPin: require('../../assets/images/filterIcon-pin.png'),
+        filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
     };
 
     // Used by AllStoresList and StoreMaps.
     fliters = [];
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
+    // TODO change notifications, gps to notification_enable in other files
     allAsyncKeys = [
         "sessionToken",
         "user_id",
         "email",
         "lang",
+        "gps",
         "notification_enable",
     ];
 
@@ -85,6 +87,7 @@ class Config {
     lat = 0;
     lon = 0;
     deviceToken = "";
+    filterSearch = "";
 
     // =======================================================================
     // INIT AND LOGOUT
@@ -288,9 +291,9 @@ class Config {
                 returnStr = marker + " " + hours + ":" + timeArr[1];
             }
         }
-        else {
-            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
-        }
+        // else {
+        //     this.log(5, "Config.i18nTime: TIME KEY NOT FOUND: this.lang:", this.lang);
+        // }
 
         return returnStr;
     }
