@@ -237,6 +237,15 @@ class Config {
             AsyncStorage.multiRemove(this.allAsyncKeys)
                 .then(() => {
                     this.log(5, "Config: logout: removeItem: then: SUCCESS.");
+                    for (let i = 0; i < this.allAsyncKeys.length; i++) {
+                        this.log(5, "Config: logout: Removing key[" + this.allAsyncKeys[i] + "]");
+                        this[this.allAsyncKeys[i]] = "";
+                    }
+                    for (let i = 0; i < this.nonAsyncKeys.length; i++) {
+                        this.log(5, "Config: logout: Removing key[" + this.nonAsyncKeys[i] + "]");
+                        this[this.nonAsyncKeys[i]] = "";
+                    }
+
                     resolve();
                 })
                 .catch((error) => {
@@ -304,7 +313,10 @@ class Config {
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
 
-        if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang])) {
+        if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang]) && this.lang === "en") {
+            returnStr = Lang[this.lang].currencySymbol + parseInt(inString).toLocaleString();
+        }
+        else if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang]) && this.lang === "ko") {
             returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
         }
         else {

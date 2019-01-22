@@ -24,6 +24,7 @@ import DGButton from './common/DGButton';
 import DGUploadedImage from './common/DGUploadedImage';
 
 import ApiConn from './services/ApiConn';
+import firebase from 'react-native-firebase';
 
 export default class Profile extends React.Component {
     static navigationOptions = { header: null, }
@@ -113,7 +114,6 @@ export default class Profile extends React.Component {
         ApiConn.updateProfile(this.state)
             .then(() => {
                 this.setState({ refreshing: false, });  // Stop the spinner!
-
                 Alert.alert("Profile Saved", "Your data has been successfully saved!");
                 // this.props.navigation.navigate("Splash");
                 Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);

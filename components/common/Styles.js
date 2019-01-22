@@ -269,10 +269,12 @@ class Styles {
         textInput: {
             fontFamily: fonts.mainFontRegular,
             fontSize: 18,
-            width: 200,
+            width: "90%",
             // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
             borderRadius: 5,
             padding: 7,
+            // borderWidth: 1,
+            // borderColor: "red",
         },
     }
 }

@@ -482,7 +482,7 @@ class ApiConn {
             session_id: Config.sessionToken,
             params: {
                 // email: Config.exists('email', inObj) ? inObj.email : '',
-                name: Config.exists('name', inObj) ? inObj.name : '',
+                new_name: Config.exists('name', inObj) ? inObj.name : '',
                 phone: Config.exists('phone', inObj) ? inObj.phone : '',
                 image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
             }
@@ -582,7 +582,7 @@ class ApiConn {
                 route: "change_notification",
                 id_token: Config.sessionToken,
                 params: {
-                    user_id: Config.user_id,
+                    // user_id: Config.user_id,
                     notification_enable
                 }
 
