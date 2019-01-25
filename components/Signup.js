@@ -144,7 +144,7 @@ export default class Login extends React.Component {
                     </TouchableOpacity>
                     <View style={styles.formWrapper}>
                         <View style={styles.createWrapper}>
-                            <DGText style={styles.createText}>Create new account</DGText>
+                            <DGText style={styles.createText}>{Config.i18n("signupCreateTitle")}</DGText>
                         </View>
                         <View style={styles.inputWrapper}>
                             <DGTextInput

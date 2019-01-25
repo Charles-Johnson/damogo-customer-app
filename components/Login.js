@@ -130,7 +130,7 @@ export default class Login extends React.Component {
         this.props.navigation.dispatch(resetAction);
     }
 
-    forgotPassword() {
+    forgotPassword = () => {
         Config.log(3, "Login: forgotPassword.");
     }
 

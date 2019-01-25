@@ -190,7 +190,7 @@ export default class OfferDetail extends React.Component {
     buyButtonPressed() {
         if (Config.sessionToken !== "") {
 
-            Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", [inNewNum, inItem.product_name]),
+            Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
                 [
                     { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
                     {
@@ -290,14 +290,26 @@ export default class OfferDetail extends React.Component {
 
         let lowerBody = null;
         let orderQtyAndPrice = null;
-        if (this.offer.receipt_code !== "") {
+        let notifyBell = null;
+
+        if (this.offer.receipt_code !== "") {  // If there's a receipt_code, it's S or P.
             Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id);
             if (this.offer.customer_user_id !== ""
                 && Config.user_id !== ""
                 && this.offer.customer_user_id === ("" + Config.user_id)
                 && this.offer.offer_state !== 'C') {
 
-                orderQtyAndPrice = (<DGText style={styles.lowerBodyQtyAndPrice}>{Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18nCurrency(this.offer.sale_price), Config.i18nCurrency(this.offer.total_price)])}</DGText>);
+                orderQtyAndPrice = (
+                    <DGText style={styles.lowerBodyQtyAndPrice}>
+                        {Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18nCurrency(this.offer.sale_price), Config.i18nCurrency(this.offer.total_price)])}
+                    </DGText>
+                );
+
+                notifyBell = (
+                    <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
+                        <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
+                    </TouchableOpacity>
+                );
 
                 if (this.offer.offer_state === 'S') {
                     lowerBody = (
@@ -421,7 +433,7 @@ export default class OfferDetail extends React.Component {
                 <View style={styles.productNameWrapper}>
                     <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
                 </View>
-                <DGText style={styles.productDesc}>{this.offer.description}</DGText>
+                {(Config.exists('description', this.offer) && this.offer.description !== "") ? (<DGText style={styles.productDesc}>{this.offer.description}</DGText>) : null}
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
                         {offerQty}
@@ -434,9 +446,7 @@ export default class OfferDetail extends React.Component {
                             {/* <DGText style={styles.pickupText}>{this.offer.store_name}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>
-                        <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
-                            <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
-                        </TouchableOpacity>
+                        {notifyBell}
                     </View>
                 </View>
                 <View style={styles.lower}>
@@ -459,7 +469,7 @@ export default class OfferDetail extends React.Component {
         let ratingScore = 0;
         let receipt_code = "";
         if (this.state.refreshing) {
-            bodyView = (<LoadingPopup />);
+            return (<LoadingPopup />);
         }
         else {
             // else if (this.state.gotOfferDetail && this.offer !== null) {
@@ -546,7 +556,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         width: '100%',
         // paddingTop: 20,
-        paddingBottom: 10,
+        // paddingBottom: 10,
         // paddingHorizontal: 30,
         // backgroundColor: 'pink',
     },
@@ -722,15 +732,19 @@ const styles = StyleSheet.create({
         fontSize: 14,
         // flex: 1,
     },
+    pickupIconWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'pink',
+    },
     pickupIcon: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 20,
-        width: 40,
-        // height: 40,
+        width: 50,
+        // height: 30,
         // lineHeight: 40,
-        marginHorizontal: 10,
+        // marginHorizontal: 10,
         textAlign: 'center',
-        // backgroundColor: 'red',
     },
     lower: {
         flex: 1,
@@ -743,7 +757,8 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'red',
     },
     productNameWrapper: {
-        // marginTop: 15,
+        marginTop: 10,
+        // backgroundColor: 'yellow',
     },
     productName: {
         textAlign: 'center',
@@ -753,6 +768,7 @@ const styles = StyleSheet.create({
     productDesc: {
         marginTop: 5,
         paddingHorizontal: 30,
+        // backgroundColor: 'cyan',
     },
     productBuyPriceWrapper: {
         flexDirection: 'row',
@@ -784,11 +800,12 @@ const styles = StyleSheet.create({
     lowerBodyBoughtWrapper: {
         width: '100%',
         flexDirection: 'row',
-        marginTop: 10,
+        marginTop: 5,
         paddingHorizontal: 20,
         alignItems: 'center',
         justifyContent: 'center',
         // borderWidth: 1, borderColor: 'red',
+        // backgroundColor: 'cyan',
     },
     lowerBodyBoughtTextWrapper: {
         flexShrink: 1,
@@ -799,7 +816,10 @@ const styles = StyleSheet.create({
         fontSize: 30,
         textAlign: 'center',
     },
-    lowerBodyBoughtText: {},
+    lowerBodyBoughtText: {
+        marginTop: 5,
+        fontSize: 14,
+    },
     lowerBodyPickedUpTextWrapper: {
         width: '100%',
         padding: 20,

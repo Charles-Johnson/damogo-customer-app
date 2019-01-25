@@ -47,7 +47,7 @@ export default class DGPopupView extends Component {
                 this.state.arrowRotation,
                 {
                     toValue: endRotation,
-                    duration: 500,
+                    duration: 250,
                     useNativeDriver: true,
                 }
             ),

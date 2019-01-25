@@ -5,7 +5,6 @@ import {
     View,
     FlatList,
     Image,
-    Picker,
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -76,6 +75,8 @@ export default class StoreOffers extends React.Component {
                     for (let i = 0; i < this.offers.length; i++) {
                         this.total_offers += this.offers[i].offer_qty;
                     }
+
+                    this.offers = this.offers.concat(results.sold_out);
                 }
 
                 this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
@@ -103,11 +104,8 @@ export default class StoreOffers extends React.Component {
             }
         }
 
-        return (
-            <TouchableOpacity
-                style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refreshStoreOffers: () => this.refreshList(), })}
-            >
+        const itemBody = (
+            <View style={styles.itemBodyWrapper}>
                 <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
                 </View>
@@ -131,8 +129,30 @@ export default class StoreOffers extends React.Component {
                         </View>
                     </View>
                 </View>
-            </TouchableOpacity>
+            </View>
         );
+
+        if (thisItem.offer_state === 'U') {
+            return (
+                <TouchableOpacity
+                    style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
+                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refreshStoreOffers: () => this.refreshList(), })}
+                >
+                    {itemBody}
+                </TouchableOpacity>
+            );
+        }
+        else {
+            return (
+                <View style={[styles.itemWrapper, Styles.common.dropShadowShallow]}>
+                    <View style={styles.itemDisabledWrapper}>
+                        <DGText style={styles.itemPicSoldoutText}>{Config.i18n("overlaySoldOut")}</DGText>
+                    </View>
+                    {itemBody}
+                </View>
+            );
+        }
+
     }
 
     renderStoreDetails() {
@@ -228,7 +248,7 @@ export default class StoreOffers extends React.Component {
             bodyView = this.renderStoreDetails();
         }
         else {
-            bodyView = (<LoadingPopup />);
+            return (<LoadingPopup />);
         }
 
         return (
@@ -408,13 +428,29 @@ const styles = StyleSheet.create({
         // backgroundColor: 'yellow',
     },
     itemWrapper: {
+        margin: 5,
+        padding: 5,
+        backgroundColor: Styles.colors.backgroundWhite,
+    },
+    itemDisabledWrapper: {
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 500,
+        backgroundColor: Styles.colors.whiteOverlay,
+        justifyContent: 'center',
+    },
+    itemPicSoldoutText: {
+        paddingLeft: 17,
+        color: Styles.colors.textBlue,
+    },
+    itemBodyWrapper: {
         flexDirection: 'row',
         alignItems: 'flex-start',
         // width: '100%',
         // padding: 5,
-        margin: 5,
-        padding: 5,
-        backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'pink',
     },
     itemLeftWrapper: {},

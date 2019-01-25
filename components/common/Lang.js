@@ -35,6 +35,7 @@ class Lang {
         placeholderConfirm: "Confirm Password",
         placeholderAgreements: "Agreements",
         passwordHint: "* minimum 8 characters",
+        signupCreateTitle: "Create new account",
         signupAgreeTerms: "I have read and agree to the Terms and Conditions.",
         signupAgreePrivacy: "I have read and agree to the Privacy Policy.",
         signupCheckTitle: "Check",
@@ -106,6 +107,8 @@ class Lang {
         offerSoldOutTitle: "SOLD OUT!",
         offerPickupPrefix: "Pick up",
         offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
+        alertBuyButtonTitle: "Confirm purchase?",
+        alertBuyButtonText: "Are you sure you want to purchase? You MUST pay for item in store when you go pick up.",
         // Profile
         placeholderName: "Name",
         buttonSaveProfile: "SAVE PROFILE",
@@ -169,7 +172,8 @@ class Lang {
         notLoggedInFavoritesText: "Log in to add your favorite stores here!",
         // Notifications
         notificationsPickedupTitle: "Thank you!",
-        notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
+        // notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
+        notificationsPickedupText: "Thanks for picking up your order!",
         notificationsPickedupButton: "REVIEW",
         notificationsCancelledTitle: "Sorry!",
         notificationsCancelledText: "Sorry, but your order had to be cancelled by the store.",
@@ -233,6 +237,8 @@ class Lang {
             sandwiches: "Sandwhich(es)",
             custom: "Custom",
         },
+        // Customer Support
+        customerSupportText: "For any assistance, please don't hesitate to contact us at:",
     }
 
     ko = {
@@ -271,6 +277,7 @@ class Lang {
         placeholderConfirm: "비밀번호 확인",
         placeholderAgreements: "이용약관",
         passwordHint: "* 8글자 이상으로 입력해주세요",
+        signupCreateTitle: "계정 생성하기",
         signupAgreeTerms: "이용약관 동의하기.",
         signupAgreePrivacy: "개인 정보 처리 방침 동의하기.",
         signupCheckTitle: "확인",
@@ -325,7 +332,7 @@ class Lang {
         drawerItemPrivacy: "개인정보 처리방침",
         drawerGuestName: "둘러보기",
         drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
-        drawerSNSTitle: "다음 위치에서 검색하기",
+        drawerSNSTitle: "팔로우하로 가기...",
         // Offer Details
         offerDetailsHeader: "제품 설명",
         offerQty: "수량:",
@@ -340,6 +347,8 @@ class Lang {
         offerSoldOutTitle: "재고 없음!",
         offerPickupPrefix: "픽업",
         offerQtyAndPrice: "총 금액: {{0}}x {{1}} = {{2}}",
+        alertBuyButtonTitle: "메뉴를 구매하시겠어요?",
+        alertBuyButtonText: "확인 버튼 클릭 시 구매가 완료됩니다. 매장에서 현장 결제 후 픽업할 수 있어요.",
         // Profile
         placeholderName: "이름",
         placeholderPhone: "연락처",
@@ -404,7 +413,8 @@ class Lang {
         notLoggedInFavoritesText: "좋아하는 매장을 추가하려면 로그인이 필요해요!",
         // Notifications
         notificationsPickedupTitle: "감사해요!",
-        notificationsPickedupText: "주문해주셔서 감사해요! 이 매장은 어땠나요?",
+        // notificationsPickedupText: "주문해주셔서 감사해요! 이 매장은 어땠나요?",
+        notificationsPickedupText: "주문해주셔서 감사해요!",
         notificationsPickedupButton: "리뷰",
         notificationsCancelledTitle: "죄송해요",
         notificationsCancelledText: "현재, 매장 사정상 주문이 취소 됐어요.",
@@ -468,6 +478,8 @@ class Lang {
             sandwiches: "샌드위치",
             custom: "직접입력",
         },
+        // Customer Support
+        customerSupportText: "도움이 필요하시면 아래로 연락 부탁드려요:",
     }
 }
 
