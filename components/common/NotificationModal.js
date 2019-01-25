@@ -30,7 +30,7 @@ export default class NotificationModal extends React.Component {
             const { action, hour, minute } = await TimePickerAndroid.open({
                 hour: parseInt(timeArr[0]),
                 minute: parseInt(timeArr[1]),
-                is24Hour: true, // Will display '2 PM'
+                is24Hour: false, // Will display '2 PM'
             });
             if (action !== TimePickerAndroid.dismissedAction) {
                 let newTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
@@ -62,7 +62,7 @@ export default class NotificationModal extends React.Component {
                             <DGText style={styles.descText}>{Config.i18n("notificationModalText")}</DGText>
                         </View>
                         <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed()}>
-                            <DGText style={[styles.modalText, styles.modalPickupText]}>{this.state.notifyTime}</DGText>
+                            <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.notifyTime)}</DGText>
                         </TouchableOpacity>
                         <DGButton
                             style={styles.saveButton}

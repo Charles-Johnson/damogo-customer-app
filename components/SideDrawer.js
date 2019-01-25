@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
     },
     drawerItemText: {
-        fontSize: 18,
+        // fontSize: 18,
         color: Styles.colors.textWhite,
         marginLeft: 20,
     },

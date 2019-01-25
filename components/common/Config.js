@@ -44,7 +44,7 @@ class Config {
         carouselIcon3: require('../../assets/images/carousel3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
-        noFoodPic: require('../../assets/images/logogrey.png'),
+        noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         filterIcon: require('../../assets/images/filter-white.png'),
         // filterIconRest: require('../../assets/images/filterIcon-rest.png'),

@@ -1,8 +1,11 @@
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
     mainFontRegular: 'Gibson-Regular',
+    // mainFontRegular: 'GothicA1-Regular',
     mainFontRegularItalic: 'Gibson-RegularItalic',
     mainFontBold: 'Gibson-Bold',
+    // mainFontBold: 'GothicA1-SemiBold',
+    // mainFontBold: 'GothicA1-Bold',
     mainFontBoldItalic: 'Gibson-BoldItalic',
     awesomeRegular: 'Font Awesome 5 Free Regular',
     awesomeSolid: 'Font Awesome 5 Free Solid',

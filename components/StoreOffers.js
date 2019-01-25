@@ -140,12 +140,13 @@ export default class StoreOffers extends React.Component {
         const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
 
         // Ratings
-        let rating = this.store.rating;
-        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        let rating = 5;  // For alpha, all reviews are 5 stars!
+        // let rating = this.store.rating;
+        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
 
         // Stars. Convert number to nearest number of stars or half stars.
-        const percentStars = ((Math.round((this.store.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
-        Config.log(5, "StoreOffers: renderStoreDetails: percentStars:", percentStars);
+        const percentStars = ((Math.round((rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
+        // Config.log(5, "StoreOffers: renderStoreDetails: percentStars:", percentStars);
 
         // Header for the list of offers.
         // const flatListHeader = (
@@ -157,7 +158,7 @@ export default class StoreOffers extends React.Component {
         const flatListHeader = (
             <View style={styles.listHeader}>
                 <View style={styles.upper}>
-                    <View style={[styles.picWrapper, Styles.common.dropShadow]}>
+                    <View style={styles.picWrapper}>
                         <Image style={styles.pic} source={storePic} />
                         <View style={styles.picOverlay}>
                             <DGText style={styles.offerTotalNum}>{this.total_offers}</DGText>
@@ -259,16 +260,45 @@ const styles = StyleSheet.create({
         // paddingHorizontal: 30,
         // backgroundColor: 'pink',
     },
+
     picWrapper: {
         width: '100%',
         // borderRadius: 10,
-        backgroundColor: Styles.colors.backgroundWhite,
+        height: 210,
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        // backgroundColor: Styles.colors.backgroundWhite,
     },
     pic: {
         height: 200,
         width: '100%',
         // borderRadius: 10,
+        backgroundColor: Styles.colors.lightGrey,
     },
+    picOverlay: {
+        position: 'absolute',
+        bottom: 0,
+        left: 20,
+        backgroundColor: Styles.colors.lightBlue1,
+        // backgroundColor: 'pink',
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 30,
+        paddingVertical: 5,
+        borderRadius: 10,
+        // borderWidth: 1, borderColor: 'red',
+    },
+    offerTotalNum: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 30,
+        marginRight: 10,
+        // color: Styles.colors.textWhite,
+    },
+    offerTotalText: {
+        fontSize: 18,
+        // color: Styles.colors.textWhite,
+    },
+
     timesWrapper: {
         flexDirection: 'row',
         marginTop: 10,
@@ -277,11 +307,8 @@ const styles = StyleSheet.create({
     },
     timesIcon: {
         fontFamily: Styles.fonts.awesomeRegular,
-        fontSize: 14,
         marginRight: 5,
-    },
-    timesText: {
-        fontSize: 14,
+        paddingTop: 3,
     },
     ratingAndFavsWrapper: {
         flexDirection: 'row',
@@ -317,7 +344,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     favoritesIcon: {
-        fontSize: 25,
+        fontSize: 22,
     },
     mid: {
         flexDirection: 'row',
@@ -344,17 +371,22 @@ const styles = StyleSheet.create({
     },
     postalAddressText: {
         color: Styles.colors.disabledGrey,
-        fontSize: 14,
+        fontSize: 12,
+        lineHeight: 14,
     },
     midRight: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
     },
+    homepage: {
+        lineHeight: 14,
+    },
     descriptionText: {
         textAlign: 'center',
         marginVertical: 5,
-        fontSize: 18,
+        // fontSize: 14,
+        paddingHorizontal: 20,
     },
     lower: {
         flex: 1,
@@ -368,25 +400,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    picOverlay: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        backgroundColor: Styles.colors.whiteOverlay,
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: 10,
-        paddingVertical: 5,
-        // borderWidth: 1, borderColor: 'red',
-    },
-    offerTotalNum: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 40,
-        marginRight: 10,
-    },
-    offerTotalText: {
-        fontSize: 20,
-    },
+
     flatList: {
         // marginTop: 10,
         // paddingHorizontal: 5,
@@ -417,7 +431,7 @@ const styles = StyleSheet.create({
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        fontSize: 16,
     },
     itemRightLowerWrapper: {
         flexDirection: 'row',

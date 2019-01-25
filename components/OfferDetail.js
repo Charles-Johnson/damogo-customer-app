@@ -77,9 +77,9 @@ export default class OfferDetail extends React.Component {
                 displayRating: false,
             });
 
-            if (Config.exists('type', data) && data.type === "PICKEDUP") {
-                this.showReviewDialog = true;
-            }
+            // if (Config.exists('type', data) && data.type === "PICKEDUP") {
+            //     this.showReviewDialog = true;
+            // }
 
             this.receipt_code = data.receipt_code;
             this.getOfferDetail();
@@ -190,48 +190,56 @@ export default class OfferDetail extends React.Component {
     buyButtonPressed() {
         if (Config.sessionToken !== "") {
 
-            // Alert.alert("")
+            Alert.alert(Config.i18n("alertAddOfferTitle"), Config.i18n("alertAddOfferText", [inNewNum, inItem.product_name]),
+                [
+                    { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
+                    {
+                        text: Config.i18n("alertSubmit"), onPress: () => {
+                            this.setState({ refreshing: true, });
 
-            this.setState({ refreshing: true, });
+                            ApiConn.createOrder(
+                                this.offer.store_id,
+                                this.offer.product_id,
+                                this.state.offer_qty,
+                                (this.state.offer_qty * this.offer.sale_price),
+                                this.offer.distance
+                            )
+                                .then((result) => {
+                                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
 
-            ApiConn.createOrder(
-                this.offer.store_id,
-                this.offer.product_id,
-                this.state.offer_qty,
-                (this.state.offer_qty * this.offer.sale_price),
-                this.offer.distance
-            )
-                .then((result) => {
-                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
+                                    this.order_id = result;
 
-                    this.order_id = result;
+                                    this.setState({ refreshing: false, });
 
-                    this.setState({ refreshing: false, });
+                                    this.getOfferDetail();  // Get the info again, and refresh display!
 
-                    this.getOfferDetail();  // Get the info again, and refresh display!
+                                    if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
+                                        && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
+                                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
+                                })
+                                .catch((error) => {
+                                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
 
-                    if (Config.exists('refresh', this.props.navigation.state.params)
-                        && typeof this.props.navigation.state.params.refresh === 'function')
-                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
-                })
-                .catch((error) => {
-                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+                                    this.setState({ refreshing: false, });
 
-                    this.setState({ refreshing: false, });
+                                    try {
+                                        const errObj = JSON.parse(error);
 
-                    try {
-                        const errObj = JSON.parse(error);
-
-                        if (errObj.message === "INSUFFICENT_ITEMS") {
-                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
-                        } else {
-                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                                        if (errObj.message === "INSUFFICENT_ITEMS") {
+                                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
+                                        } else {
+                                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                                        }
+                                    }
+                                    catch (err) {
+                                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
+                                    }
+                                });
                         }
-                    }
-                    catch (err) {
-                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
-                    }
-                });
+                    },
+                ]
+            );
+
         } else {
             Config.promptForLogin();
         }
@@ -590,7 +598,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         // height: 50,
         // width: 175,
-        padding: 10,
+        paddingHorizontal: 20,
+        paddingVertical: 5,
         // justifyContent: 'flex-end',
         // borderWidth: 5,
         // borderColor: Styles.colors.backgroundWhite,
@@ -606,7 +615,7 @@ const styles = StyleSheet.create({
     itemPriceSale: {
         // fontFamily: Styles.fonts.mainFontBold,
         marginRight: 5,
-        fontSize: 30,
+        fontSize: 26,
         // lineHeight: 30,
         // color: Styles.colors.textBlue,
         color: Styles.colors.textWhite,
@@ -617,11 +626,11 @@ const styles = StyleSheet.create({
     itemPriceDiscount: {
         textAlign: 'right',
         paddingRight: 5,
-        fontSize: 15,
+        fontSize: 12,
     },
     itemPriceOriginal: {
-        fontSize: 20,
-        lineHeight: 20,
+        // fontSize: 20,
+        lineHeight: 18,
         textDecorationLine: 'line-through',
         textDecorationStyle: 'solid',
         // textDecorationColor: 'red',
@@ -667,6 +676,7 @@ const styles = StyleSheet.create({
     },
     postalAddressText: {
         color: Styles.colors.disabledGrey,
+        lineHeight: 18,
     },
     mid: {
         flexDirection: 'row',
@@ -741,19 +751,20 @@ const styles = StyleSheet.create({
         fontSize: 18,
     },
     productDesc: {
-
+        marginTop: 5,
+        paddingHorizontal: 30,
     },
     productBuyPriceWrapper: {
         flexDirection: 'row',
         marginTop: 15,
     },
     productBuyTitle: {
-        fontSize: 20,
+        fontSize: 16,
         marginRight: 10,
     },
     productBuyPrice: {
         // fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 40,
+        fontSize: 30,
         textAlign: 'center',
     },
     productBuyButtonWrapper: {},
@@ -815,66 +826,4 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 80,
     },
-
-    // lowerHeader: {
-    //     flexDirection: 'row',
-    //     justifyContent: 'center',
-    //     alignItems: 'center',
-    // },
-    // offerTotalNum: {
-    //     fontFamily: Styles.fonts.mainFontBold,
-    //     fontSize: 40,
-    //     marginRight: 10,
-    // },
-    // offerTotalText: {
-    //     fontSize: 20,
-    // },
-    // flatList: {
-    //     // marginTop: 10,
-    //     // paddingHorizontal: 5,
-    //     width: '100%',
-    //     // backgroundColor: 'yellow',
-    // },
-    // itemWrapper: {
-    //     flexDirection: 'row',
-    //     alignItems: 'flex-start',
-    //     // width: '100%',
-    //     // padding: 5,
-    //     margin: 5,
-    //     padding: 5,
-    //     backgroundColor: Styles.colors.backgroundWhite,
-    //     // backgroundColor: 'pink',
-    // },
-    // itemLeftWrapper: {},
-    // itemPic: {},
-    // itemRightWrapper: {
-    //     flex: 1,
-    //     marginLeft: 10,
-    //     // borderWidth: 1, borderColor: 'cyan',
-    // },
-    // itemRightUpperWrapper: {
-    //     justifyContent: 'flex-start',
-    //     alignItems: 'flex-start',
-    //     // borderWidth: 1, borderColor: 'blue',
-    // },
-    // itemNameText: {
-    //     fontFamily: Styles.fonts.mainFontBold,
-    //     fontSize: 20,
-    // },
-    // itemRightLowerWrapper: {
-    //     flexDirection: 'row',
-    //     justifyContent: 'space-between',
-    // },
-    // itemPickupText: {
-    //     fontSize: 12,
-    // },
-
-    // timesIcon: {
-    //     fontFamily: Styles.fonts.awesomeRegular,
-    //     fontSize: 14,
-    //     marginRight: 5,
-    // },
-    // timesText: {
-    //     fontSize: 14,
-    // },
 });

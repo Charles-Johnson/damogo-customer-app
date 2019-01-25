@@ -129,9 +129,10 @@ export default class AllFavorites extends React.Component {
 
         const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
-        let rating = thisItem.rating;
-        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        Config.log(5, "AllFavorites: renderListItem: rating:", rating);
+        let rating = 5;  // For alpha, all reviews are 5 stars!
+        // let rating = thisItem.rating;
+        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        // Config.log(5, "AllFavorites: renderListItem: rating:", rating);
 
         return (
             <TouchableOpacity

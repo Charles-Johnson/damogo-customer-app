@@ -270,7 +270,8 @@ export default class StoreMap extends React.Component {
         // Config.log(3, "StoresMap: renderHeaderTitle.");
         return (
             <DGTextInput
-                style={styles.searchHeader}
+                styleWrapper={styles.searchHeader}
+                style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={(evt) => { this.refreshList(); }}
@@ -444,6 +445,11 @@ export default class StoreMap extends React.Component {
 
 const styles = StyleSheet.create({
     searchHeader: {
+        flex: 1,
+        // width: '100%',
+        fontSize: 12,
+    },
+    searchText: {
         fontSize: 12,
     },
     mainBody: {

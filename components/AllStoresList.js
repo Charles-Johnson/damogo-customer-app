@@ -93,7 +93,8 @@ export default class AllStoresList extends React.Component {
         // Config.log(3, "AllStoresList: renderHeaderTitle.");
         return (
             <DGTextInput
-                style={styles.searchHeader}
+                styleWrapper={styles.searchHeader}
+                style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={(evt) => { this.refreshList(); }}
@@ -110,8 +111,9 @@ export default class AllStoresList extends React.Component {
 
         let tilePic = Config.exists('image_path', thisItem) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
-        let rating = thisItem.rating;
-        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        let rating = 5;  // For alpha, all reviews are 5 stars!
+        // let rating = thisItem.rating;
+        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
         let picOverlay = null;
@@ -236,6 +238,11 @@ export default class AllStoresList extends React.Component {
 
 const styles = StyleSheet.create({
     searchHeader: {
+        flex: 1,
+        // width: '100%',
+        fontSize: 12,
+    },
+    searchText: {
         fontSize: 12,
     },
     mainBody: {
@@ -282,6 +289,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     tilePicTotalText: {
+        marginTop: 50,
+        color: Styles.colors.textWhite,
     },
     tilePicPriceOverlay: {
         position: 'absolute',

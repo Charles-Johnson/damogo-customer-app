@@ -25,7 +25,7 @@ class Lang {
         alertBadLinkingTitle: "Link",
         alertBadLinkingText: "{{0}}",
         // Splash
-        logoTagLine: "Save on food. Stop waste.",
+        logoTagLine: "Create taste, not waste.",
         // Login
         signInText: "Sign in with your current account",
         placeholderFullName: "Full Name",
@@ -155,7 +155,7 @@ class Lang {
         filterOptionBAKE: "BAKERY",
         // Notification Modal
         notificationModalTitle: "Pick up notification",
-        notificationModalText: "Select a time to receive a notification before the pick up time.",
+        notificationModalText: "Select a time to receive a pickup notification reminder.",
         // Notification Permission modal
         permissionModalTitle: "For best user experience DamoGo needs to activate these features",
         permissionModalLocation: "Turn on location to view nearest stores with discounted food",
@@ -312,7 +312,7 @@ class Lang {
         slideSkip: "건너뛰기",
         slideDone: "완료",
         // SlideDrawer
-        drawerItemOffersTabs: "오늘의 메뉴",
+        drawerItemOffersTabs: "구매 가능",
         drawerItemProfile: "프로필",
         drawerItemSettings: "설정",
         drawerItemCustomerSupport: "고객지원팀",
@@ -357,10 +357,10 @@ class Lang {
         // Store and Offers
         headerSearchPlaceholder: "매장명 또는 식품별로 검색하기.",
         storePickup: "픽업",
-        storeOffers: "오늘의 메뉴",
+        storeOffers: "구매 가능",
         storeDistance: "km",
         storePickupUntil: "픽업 시간 설정",
-        itemsAvailable: "구매 가능",
+        itemsAvailable: "개 구매 가능",
         neighborhoodPickerPlaceholder: "지역(다모고동)으로 검색하기",
         overlaySoldOut: "품절",
         overlayNoOffers: "재고가 없어요",
@@ -417,13 +417,13 @@ class Lang {
         settingsBadPasswordTitle: "비밀번호 오류",
         settingsBadPasswordText: "변경한 비밀번호에 문제가 있어요. 확인 후 다시 시도해주세요.",
         // settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
-        settingsLanguageText: "언어를 다음으로 변경하기:",
+        settingsLanguageText: "언어 변경하기:",
         settingsNotificationsTitle: "알림",
         settingsNotificationsEnable: "고객에게 구매 알림 받기.",
-        settingsNotificationsMute: "알림 음소거.",
+        settingsNotificationsMute: "알림 끄기.",
         // settingsDefaultPickupTitle: "기본 픽업 가능 시간",
         settingsChangePasswordTitle: "비밀번호 변경하기",
-        settingsChangePasswordText: "최소 6자 이상으로만 가능해요.",
+        settingsChangePasswordText: "최소 6글자 이상으로만 가능해요.",
         settingsChangePasswordOld: "현재 비밀번호",
         settingsChangePasswordNew: "새로운 비밀번호를 입력하세요",
         settingsChangePasswordConfirm: "새로운 비밀번호 확인",

@@ -9,6 +9,7 @@ import {
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
+import DGText from './common/DGText';
 
 export default class AboutDamogo extends React.Component {
     static navigationOptions = { header: null, }
@@ -19,7 +20,7 @@ export default class AboutDamogo extends React.Component {
 
         // const thisName = "FAQ";
         const thisName = this.props.navigation.state.params.name;
-        let List = <Text style={styles.answer}>{Config.i18n("aboutDamogo")}</Text>
+        let List = <DGText style={styles.bodyText}>{Config.i18n("aboutDamogo")}</DGText>
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
@@ -37,17 +38,9 @@ const styles = StyleSheet.create({
     body: {
         margin: 20,
     },
-    qanda: {
-        marginBottom: 20,
-    },
-    question: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 18,
-        color: Styles.colors.textBlue,
-    },
-    answer: {
+    bodyText: {
         marginTop: 5,
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 18,
+        flexWrap: 'wrap',
+        lineHeight: 20,
     },
 })

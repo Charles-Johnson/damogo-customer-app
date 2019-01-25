@@ -153,6 +153,8 @@ export default class Login extends React.Component {
                                 onChangeText={(val) => this.setState({ fullName: val })}
                                 placeholder={Config.i18n("placeholderFullName")}
                                 icon={'\uf007'}
+                                autoCapitalize='words'
+                                textContentType='name'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -161,6 +163,7 @@ export default class Login extends React.Component {
                                 placeholder={Config.i18n("placeholderPhone")}
                                 keyboardType="numeric"
                                 icon={'\uf095'}
+                                textContentType='telephoneNumber'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -169,6 +172,7 @@ export default class Login extends React.Component {
                                 placeholder={Config.i18n("placeholderEmail")}
                                 icon={'\uf0e0'}
                                 autoCapitalize='none'
+                                textContentType='username'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -176,19 +180,19 @@ export default class Login extends React.Component {
                                 onChangeText={(val) => this.setState({ password: val })}
                                 placeholder={Config.i18n("placeholderPassword")}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 icon={'\uf13e'}
                                 autoCapitalize='none'
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                             />
                             <DGTextInput
                                 style={styles.textInputs}
                                 value={this.state.confirm}
                                 onChangeText={(val) => this.setState({ confirm: val })}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 placeholder={Config.i18n("placeholderConfirm")}
                                 icon={'\uf13e'}
                                 autoCapitalize='none'
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                             />
                             <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
                             {/* <DGButton
