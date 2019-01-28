@@ -123,7 +123,7 @@ class Lang {
         signOutConfirmText: "Are you sure you would like to sign out?",
         signOutOK: "SIGN OUT",
         // Store and Offers
-        headerSearchPlaceholder: "Search by store name or food item.",
+        headerSearchPlaceholder: "Search by store name or food item",
         storePickup: "Pick up",
         storeOffers: "Offers",
         storeDistance: "km",
@@ -158,7 +158,7 @@ class Lang {
         filterOptionBAKE: "BAKERY",
         // Notification Modal
         notificationModalTitle: "Pick up notification",
-        notificationModalText: "Select a time to receive a pickup notification reminder.",
+        notificationModalText: "Select a time to receive a pickup notification reminder",
         // Notification Permission modal
         permissionModalTitle: "For best user experience DamoGo needs to activate these features",
         permissionModalLocation: "Turn on location to view nearest stores with discounted food",
@@ -188,11 +188,11 @@ class Lang {
         // settingsLanguageText: "Change language to (requires restart.): ",
         settingsLanguageText: "Change language to:",
         settingsNotificationsTitle: "NOTIFICATIONS",
-        settingsNotificationsEnable: "Enable notifications for new store offers.",
+        settingsNotificationsEnable: "Enable notifications for new store offers",
         settingsNotificationsMute: "Mute notification sounds.",
         // settingsDefaultPickupTitle: "DEFAULT PICKUP TIMES",
         settingsChangePasswordTitle: "CHANGE PASSWORD",
-        settingsChangePasswordText: "Passwords must be at least 6 characters.",
+        settingsChangePasswordText: "Passwords must be at least 6 characters",
         settingsChangePasswordOld: "Old Password",
         settingsChangePasswordNew: "New Password",
         settingsChangePasswordConfirm: "Confirm New Password",
@@ -218,7 +218,7 @@ class Lang {
         howToUse: "How it works (in menu at top):\n\n1. DISCOVER DISCOUNTED FOOD NEARBY. Receive instant push notifications for available discounted food from your favorite stores or browse stores nearby by location.\n\n2. PURCHASE. Make purchases right on our app, go to the store during their pickup time, and show them your QR code receipt.\n\n3. WIN-WIN FOR EVERYONE. You save up to 80% on delicious food, businesses earn extra revenue, and we all help to reduce food waste and save the planet!",
         // Units.
         unitOptions: {
-            orders: "Order(s)",
+            // orders: "Order(s)",
             grams: "Grams",
             small: "Small",
             medium: "Medium",
@@ -238,7 +238,7 @@ class Lang {
             custom: "Custom",
         },
         // Customer Support
-        customerSupportText: "For any assistance, please don't hesitate to contact us at:",
+        customerSupportText: "For any assistance, please don’t hesitate to contact us at:",
     }
 
     ko = {
@@ -278,10 +278,10 @@ class Lang {
         placeholderAgreements: "이용약관",
         passwordHint: "* 8글자 이상으로 입력해주세요",
         signupCreateTitle: "계정 생성하기",
-        signupAgreeTerms: "이용약관 동의하기.",
-        signupAgreePrivacy: "개인 정보 처리 방침 동의하기.",
+        signupAgreeTerms: "이용약관 동의하기",
+        signupAgreePrivacy: "개인 정보 처리 방침 동의하기",
         signupCheckTitle: "확인",
-        signupCheckText: "여긴 비워둘 수 없어요.",
+        signupCheckText: "비워둘 수 없어요",
         signupPasswordMismatch: "아이디 혹은 비밀번호가 틀렸어요!",
         signupMustAgree: "이용약관 및 개인 정보 보호 처리방침 동의하고 계정 생성하기.",
         signupSuccessTitle: "계정 생성 완료",
@@ -306,9 +306,9 @@ class Lang {
         alertAlreadyRegisteredTitle: "신규 가입을 신청하셨나요?",
         alertAlreadyRegisteredText: "DamoGO에 가입 승인을 요청해주세요. \n For Debug: {{0}}",
         alertBadLoginTitle: "아이디 혹은 비밀번호가 틀렸어요!",
-        alertBadLoginText: "다시 시도하거나 고객 지원팀에 문의해주세요.",
+        alertBadLoginText: "다시 시도하거나 고객 지원팀에 문의해주세요",
         alertLoginErrorTitle: "로그인 실패!",
-        alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요.",
+        alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
         // Carousel
         slideOneTitle: "식비 줄이기",
         slideOneText: "매장(일반 음식점, 식료품점, 베이커리 등)에서 \n당일에 소진되지 못한 신선한 음식을 \n최대 80%까지 할인된 가격으로 만나보세요. \n맛있는 음식을 할인받고 먹으면서 \n버려질 위기에 처한 음식을 구하세요!",
@@ -337,7 +337,7 @@ class Lang {
         offerDetailsHeader: "제품 설명",
         offerQty: "수량:",
         alertOrderErrorTitle: "죄송해요",
-        alertInsufficientItemsText: "매장에 재고가 부족해요. 수량을 확인 후 다시 주문해주세요.",
+        alertInsufficientItemsText: "매장에 재고가 부족해요. 수량을 확인 후 다시 주문해주세요",
         buttonBuy: "구매",
         offerTotalTitle: "총 금액",
         offerBoughtTitle: "구매 완료!",
@@ -364,7 +364,7 @@ class Lang {
         signOutConfirmText: "로그아웃 하시겠어요?",
         signOutOK: "로그아웃 완료",
         // Store and Offers
-        headerSearchPlaceholder: "매장명 또는 식품별로 검색하기.",
+        headerSearchPlaceholder: "매장명 또는 식품별로 검색하기",
         storePickup: "픽업",
         storeOffers: "구매 가능",
         storeDistance: "km",
@@ -381,7 +381,7 @@ class Lang {
         notLoggedInReceiptsText: "영수증을 확인하려면 로그인이 필요해요!",
         // QRModal
         qrModalTitle: "QR코드 스캔하기",
-        qrModalText: "아래 QR 코드를 매장 직원에게 보여주고 상품을 교환해주세요.",
+        qrModalText: "아래 QR 코드를 매장 직원에게 보여주고 상품을 교환해주세요",
         // RatingModal
         ratingModalTitle: "평가",
         ratingModalText: "이 매장은 어땠나요?",
@@ -429,11 +429,11 @@ class Lang {
         // settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
         settingsLanguageText: "언어 변경하기:",
         settingsNotificationsTitle: "알림",
-        settingsNotificationsEnable: "고객에게 구매 알림 받기.",
+        settingsNotificationsEnable: "고객에게 구매 알림 받기",
         settingsNotificationsMute: "알림 끄기.",
         // settingsDefaultPickupTitle: "기본 픽업 가능 시간",
         settingsChangePasswordTitle: "비밀번호 변경하기",
-        settingsChangePasswordText: "최소 6글자 이상으로만 가능해요.",
+        settingsChangePasswordText: "최소 6글자 이상으로만 가능해요",
         settingsChangePasswordOld: "현재 비밀번호",
         settingsChangePasswordNew: "새로운 비밀번호를 입력하세요",
         settingsChangePasswordConfirm: "새로운 비밀번호 확인",
@@ -459,7 +459,7 @@ class Lang {
         howToUse: "이용 방법:\n\n1) 메뉴 혹은 매장명을 검색해주세요.(설정을 통해 주변 매장 혹은 모든 메장의 신메뉴 알림 받기도 가능해요)\n\n2) 마음에 드는 상품을 바로 구매하고, 매장에 방문 후 픽업하면 끝이에요!\n\n(매장 방문 후 QR 코드를 보여주세요)\n\n3) 신선하고 맛있는 음식을 80%까지 할인된 가격으로 저렴하게 구매할 수 있고, 매장은 매일 신선한 음식을 사용하면서도 추가 매출을 통한 수입을 얻을 수 있어요.\n\n다모고는, 사용하는 것만으로도 음식물 쓰레기를 줄이고 지구를 보호할 수 있는 ‘윈-윈 서비스’에요.",
         // Units.
         unitOptions: {
-            orders: "수량 설정",
+            // orders: "수량 설정",
             grams: "그램(g)",
             small: "스몰(Small)",
             medium: "미디움(Medium)",

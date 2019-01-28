@@ -119,8 +119,8 @@ export default class AllStoresList extends React.Component {
 
             if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
             picOverlay = (
-                <View style={styles.tilePicTotalOverlay}>
-                    <DGText style={styles.tilePicTotalText}>{totalText}</DGText>
+                <View style={styles.thisPicNoItemsOverlay}>
+                    <DGText style={styles.thisPicNoItemsText}>{totalText}</DGText>
                 </View>
             );
         }
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
         width: '100%',
         // backgroundColor: 'green',
     },
-    tilePicTotalOverlay: {
+    thisPicNoItemsOverlay: {
         position: 'absolute',
         width: '100%',
         height: '100%',
@@ -305,10 +305,10 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    tilePicTotalText: {
+    thisPicNoItemsText: {
         marginTop: 50,
-        // color: Styles.colors.textWhite,
-        color: Styles.colors.textBlue,
+        color: Styles.colors.textWhite,
+        // color: Styles.colors.textBlue,
     },
     tilePicPriceOverlay: {
         position: 'absolute',

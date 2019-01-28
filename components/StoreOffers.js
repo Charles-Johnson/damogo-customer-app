@@ -68,7 +68,7 @@ export default class StoreOffers extends React.Component {
                     this.store = results.store;
                 }
 
-                if (Config.exists('offers', results) && Array.isArray(results.offers) && results.offers.length > 0) {
+                if (Config.exists('offers', results) && Array.isArray(results.offers)) {
                     this.offers = results.offers;
 
                     this.total_offers = 0;

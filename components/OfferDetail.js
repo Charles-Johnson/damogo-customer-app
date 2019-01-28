@@ -194,7 +194,7 @@ export default class OfferDetail extends React.Component {
                 [
                     { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
                     {
-                        text: Config.i18n("alertSubmit"), onPress: () => {
+                        text: Config.i18n("alertOk"), onPress: () => {
                             this.setState({ refreshing: true, });
 
                             ApiConn.createOrder(
