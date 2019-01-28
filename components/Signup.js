@@ -50,20 +50,22 @@ export default class Login extends React.Component {
 
         try {
 
-            if (this.state.fullName === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderFullName"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
+            if (this.state.fullName === "") throw { title: Config.i18n("signupCheckFullNameTitle"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPhone"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
+            if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckPhoneTitle"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.email === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderEmail"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
+            if (this.state.email === "") throw { title: Config.i18n("signupCheckEmailTitle"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.password === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText") }
+            if (this.state.password === "") throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText") }
+
+            if (this.state.password.length < 8) throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordLength") }
 
             if (this.state.password !== this.state.confirm) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordMismatch") };
+                throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") };
             }
 
             if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderAgreements"), text: Config.i18n("signupMustAgree") };
+                throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") };
             }
 
             try {

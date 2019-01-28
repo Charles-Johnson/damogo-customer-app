@@ -301,7 +301,7 @@ export default class OfferDetail extends React.Component {
 
                 orderQtyAndPrice = (
                     <DGText style={styles.lowerBodyQtyAndPrice}>
-                        {Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18nCurrency(this.offer.sale_price), Config.i18nCurrency(this.offer.total_price)])}
+                        {Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18n("currencyFormat", [this.offer.sale_price]), Config.i18n("currencyFormat", [this.offer.total_price])])}
                     </DGText>
                 );
 
@@ -364,7 +364,7 @@ export default class OfferDetail extends React.Component {
                 <View style={styles.lowerBodyNotBoughtWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
                         <DGText style={styles.productBuyTitle}>{Config.i18n("offerTotalTitle")}: </DGText>
-                        <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.state.offer_qty * this.offer.sale_price)}</DGText>
+                        <DGText style={styles.productBuyPrice}>{Config.i18n("currencyFormat", [this.state.offer_qty * this.offer.sale_price])}</DGText>
                     </View>
                     <View style={styles.productBuyButtonWrapper}>
                         <DGButton
@@ -402,11 +402,11 @@ export default class OfferDetail extends React.Component {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(this.offer.sale_price)}</DGText>
+                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [this.offer.sale_price])}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 <DGText style={styles.itemPriceDiscount}>-{this.offer.discount}%</DGText>
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(this.offer.original_price)}</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [this.offer.original_price])}</DGText>
                             </View>
                         </View>
                     </View>

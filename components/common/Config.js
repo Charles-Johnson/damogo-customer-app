@@ -275,44 +275,65 @@ class Config {
     i18nTime = function (inString) {
         let returnStr = inString;
 
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
-        if (inString !== "" && this.exists(this.lang, Lang) && this.exists("timeAM", Lang[this.lang]) && this.exists("timePM", Lang[this.lang])) {
+        if (inString !== null
+            && inString !== ""
+            && this.exists(this.lang, Lang)
+            && this.exists("timeAM", Lang[this.lang])
+            && this.exists("timePM", Lang[this.lang])
+        ) {
             const timeArr = inString.split(":");
             let hours = parseInt(timeArr[0]);
 
             const marker = hours >= 12 ? this.i18n("timePM") : this.i18n("timeAM");  // Determine AM/PM
             hours = ((hours + 11) % 12) + 1;  // Convert into 12hr format, preserving noon at 12.
 
-            if (this.lang === "en") {
-                returnStr = hours + ":" + timeArr[1] + " " + marker;
-            }
-            else if (this.lang === "ko") {
-                returnStr = marker + " " + hours + ":" + timeArr[1];
-            }
+            // if (this.lang === "en") {
+            //     returnStr = hours + ":" + timeArr[1] + " " + marker;
+            // }
+            // else if (this.lang === "ko") {
+            //     returnStr = marker + " " + hours + ":" + timeArr[1];
+            // }
+            returnStr = this.i18n("timeFormat", [hours, timeArr[1], marker]);
         }
-        // else {
-        //     this.log(5, "Config.i18nTime: TIME KEY NOT FOUND: this.lang:", this.lang);
-        // }
+        else {
+            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
+        }
+
+        return returnStr;
+    }
+
+    // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
+    i18nDate = function (inMonth, inDay, inYear) {
+        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
+
+        if (this.exists(this.lang, Lang) && this.exists("dateFormat", Lang[this.lang])) {
+            // if (this.lang === "en") {
+            inMonth = this.i18n("monthNames")[inMonth];
+            // }
+        }
+
+        let returnStr = this.i18n("dateFormat", [inMonth, inDay, inYear]);
 
         return returnStr;
     }
 
     // Formats time in the regional preference.
-    i18nCurrency = function (inString) {
-        let returnStr = inString;
+    // i18nCurrency = function (inString) {
+    //     let returnStr = inString;
 
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
+    //     if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
 
-        if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang])) {
-            returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
-        }
-        else {
-            this.log(5, "Config.i18n: CURRENCY KEY NOT FOUND: this.lang:", this.lang);
-        }
+    //     if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang])) {
+    //         returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
+    //     }
+    //     else {
+    //         this.log(5, "Config.i18n: CURRENCY KEY NOT FOUND: this.lang:", this.lang);
+    //     }
 
-        return returnStr;
-    }
+    //     return returnStr;
+    // }
 
     // Toggling between languages.
     toggleLanguage() {

@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
         margin: 20,
     },
     text: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 20,
+        // fontFamily: Styles.fonts.mainFontRegular,
+        // fontSize: 20,
     }
 });
