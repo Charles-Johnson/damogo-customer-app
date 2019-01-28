@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
     },
     offerTotalText: {
         fontSize: 18,
-        // color: Styles.colors.textWhite,
+        color: Styles.colors.textWhite,
     },
 
     timesWrapper: {

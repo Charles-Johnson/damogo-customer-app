@@ -66,7 +66,7 @@ export default class NotificationModal extends React.Component {
                         </TouchableOpacity>
                         <DGButton
                             style={styles.saveButton}
-                            text={Config.i18n("alertSubmit")}
+                            text={Config.i18n("alertOk")}
                             onPress={() => this.props.onTimeSubmit(this.state.notifyTime)}
                         />
                     </View>

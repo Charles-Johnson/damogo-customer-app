@@ -472,7 +472,7 @@ class Lang {
             packs: "팩",
             boxes: "상자",
             sets: "세트",
-            portions: "(0)인분",
+            portions: "인분",
             bunches: "다발",
             cake: "케익",
             sandwiches: "샌드위치",
