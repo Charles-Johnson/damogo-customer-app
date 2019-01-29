@@ -669,6 +669,20 @@ class Config {
         return [year, month, day].join('-');
     }
 
+    // Returns a date (today) with the given String hh:mm time. The second parameter is option, if a certain Date
+    // should be used for the time. The hours/minutes of the second parameter will be overwritten.
+    getDateForTime(inTime, inDate) {
+        let now = null;
+        if (typeof inDate !== 'undefined' && inDate !== null) now = inDate;
+        else now = new Date();
+
+        if (inTime !== null && inTime !== "") {
+            const newHours = inTime.split(":");
+            now.setHours(newHours[0], newHours[1], newHours[2]);
+        }
+
+        return now;
+    }
 
     // =======================================================================
     // STUB DATA
