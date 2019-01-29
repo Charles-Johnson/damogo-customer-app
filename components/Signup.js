@@ -63,7 +63,9 @@ export default class Login extends React.Component {
             if (this.state.password !== this.state.confirm) {
                 throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") };
             }
-
+            if ((this.state.password === this.state.confirm) && this.state.password.length < 8) {
+                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordLess") };
+            }
             if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
                 throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") };
             }

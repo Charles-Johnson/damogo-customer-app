@@ -27,7 +27,7 @@ export default class Settings extends React.Component {
 
     state = {
         enableNotifications: (Config.notification_enable === "1"),
-        muteNotifications: false,
+        // muteNotifications: (Config.mute === "1"),
         oldPassword: "",
         newPassword: "",
         confirmPassword: "",
@@ -117,6 +117,22 @@ export default class Settings extends React.Component {
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }
+    // changeMute(enabled) {
+    //     // For this one, seems better UX if the UI is updated before the backend.
+    //     this.setState({ muteNotifications: enabled, });  // Update the UI
+
+    //     // Update the backend.
+    //     let newVal = 1;
+    //     if (!enabled) { newVal = 0; }
+    //     Config.setToStorage("mute", "" + newVal)
+    //         // .then(() => {
+    //         //     ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
+    //         // })
+    //         .catch((error) => {
+    //             // this.setState({ refreshing: false, });
+    //             Config.log(5, "Settings: mute: setToStorage: error:", error);
+    //         });
+    // }
 
     render() {
         Config.log(3, "Settings: render.");
@@ -166,7 +182,7 @@ export default class Settings extends React.Component {
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
-                                        onValueChange={(val) => { this.setState({ muteNotifications: val }); }}
+                                        onValueChange={(val) => { this.changeMute(val); }}
                                         thumbColor={Styles.colors.buttonBackground}
                                         style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                         value={this.state.muteNotifications}

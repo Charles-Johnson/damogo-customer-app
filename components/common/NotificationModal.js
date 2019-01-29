@@ -13,14 +13,26 @@ import DGText from './DGText';
 import DGButton from './DGButton';
 
 // import ApiConn from '../services/ApiConn';
+import NotifService from '../services/NotifService';
 
 export default class NotificationModal extends React.Component {
     state = {
-        notifyTime: "18:00",
+        notifyTime: this.props.notifyTime,
     }
 
     componentDidMount() {
-        this.setState({ notifyTime: this.props.notifyTime, })
+        this.notif = new NotifService(this.onRegister.bind(this), this.onNotif.bind(this));
+
+        // this.setState({ notifyTime: this.props.notifyTime, })
+    }
+
+    onRegister(token) {
+        Config.log(5, "NotificationModal: onRegister: token:", JSON.stringify(token));
+        // this.setState({ registerToken: token.token, gcmRegistered: true });
+    }
+
+    onNotif(notif) {
+        Config.log(5, "NotificationModal: onNotif: notif:", JSON.stringify(notif));
     }
 
     async timePressed() {
@@ -33,12 +45,22 @@ export default class NotificationModal extends React.Component {
                 is24Hour: false, // Will display '2 PM'
             });
             if (action !== TimePickerAndroid.dismissedAction) {
-                let newTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+                let newTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes (24hr).
                 this.setState({ notifyTime: newTime, });  // Force refresh to show new time.
             }
         } catch ({ code, message }) {
             Config.log(1, "NotificationModal: timePressed: Cannot open time picker:", message);
         }
+    }
+
+    submit = () => {
+        let newTime = Config.getDateForTime(this.state.notifyTime + ":00");
+
+        Config.log(5, "NotificationModal: submit: newTime:", newTime);
+        this.notif.scheduleNotif(newTime.getTime());
+        // this.notif.localNotif();
+
+        this.props.onTimeSubmit(this.state.notifyTime)
     }
 
     render() {
@@ -67,7 +89,7 @@ export default class NotificationModal extends React.Component {
                         <DGButton
                             style={styles.saveButton}
                             text={Config.i18n("alertOk")}
-                            onPress={() => this.props.onTimeSubmit(this.state.notifyTime)}
+                            onPress={this.submit}
                         />
                     </View>
                 </View>

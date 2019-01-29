@@ -3,10 +3,11 @@ package com.damogocust;
 import android.app.Application;
 
 import com.facebook.react.ReactApplication;
+import com.dieam.reactnativepushnotification.ReactNativePushNotificationPackage;
 import com.microsoft.appcenter.reactnative.crashes.AppCenterReactNativeCrashesPackage;
 import com.microsoft.appcenter.reactnative.analytics.AppCenterReactNativeAnalyticsPackage;
 import com.microsoft.appcenter.reactnative.appcenter.AppCenterReactNativePackage;
-import com.microsoft.codepush.react.CodePush;  // For react-native-code-push
+import com.microsoft.codepush.react.CodePush;  // For react-native-code-push.
 import com.airbnb.android.react.maps.MapsPackage;
 import com.imagepicker.ImagePickerPackage;
 import io.invertase.firebase.RNFirebasePackage;  // For react-native-firebase. (Core)
@@ -44,12 +45,13 @@ public class MainApplication extends Application implements ReactApplication {
             new AppCenterReactNativePackage(MainApplication.this),
             new CodePush("brV7hbqG6cSBV4K1sOvvldF80jy9r1WAGfHVGN", getApplicationContext(), BuildConfig.DEBUG),  // Production
             // new CodePush("14FqS8Ew3uPgSlbg18lhyAGj3F4uSk0GzHNGE", getApplicationContext(), BuildConfig.DEBUG),  // Staging
-            new MapsPackage(),
-            new ImagePickerPackage(),
+            new MapsPackage(),  // For react-native-maps.
+            new ImagePickerPackage(),  // For react-native-image-picker.
             new RNFirebasePackage(),  // For react-native-firebase. (Core)
             new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
             new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
-            new RNFirebaseNotificationsPackage()  // For react-native-firebase. (Notifications)
+            new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
+            new ReactNativePushNotificationPackage()  // For react-native-push-notification.
       );
     }
 
