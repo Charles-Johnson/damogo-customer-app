@@ -129,11 +129,11 @@ export default class AllStoresList extends React.Component {
             //     <View style={styles.tilePicPriceOverlay}>
             //         {/* <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText> */}
             //         <View style={styles.itemPriceLeftWrapper}>
-            //             <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+            //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
             //         </View>
             //         <View style={styles.itemPriceRightWrapper}>
             //             <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-            //             <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+            //             <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
             //         </View>
             //     </View>
             // );
@@ -150,10 +150,10 @@ export default class AllStoresList extends React.Component {
                         </View>
                     </View>
                     <View style={styles.itemPriceOriginalWrapper}>
-                        <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                        <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
                     </View>
                     <View style={styles.itemPriceSaleWrapper}>
-                        <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                        <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
                     </View>
                 </View>
             );

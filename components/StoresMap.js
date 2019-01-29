@@ -308,9 +308,9 @@ export default class StoreMap extends React.Component {
         else {
             priceArea = (
                 <View style={styles.itemPriceWrapper}>
-                    <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                    <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
                     <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-                    <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                    <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
                 </View>
             );
         }
