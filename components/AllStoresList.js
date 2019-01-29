@@ -5,7 +5,6 @@ import {
     View,
     FlatList,
     Image,
-    Picker,
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -72,8 +71,6 @@ export default class AllStoresList extends React.Component {
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
-    allUnits = [(<Picker.Item label={Config.i18n("neighborhoodPickerPlaceholder")} value={0} key={0} />)];  // For the neighborhood picker.
-
     filterPressed() {
         Config.log(3, "AllStoresList: filterPressed.");
 
@@ -95,7 +92,8 @@ export default class AllStoresList extends React.Component {
         // Config.log(3, "AllStoresList: renderHeaderTitle.");
         return (
             <DGTextInput
-                style={styles.searchHeader}
+                styleWrapper={styles.searchHeader}
+                style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={(evt) => { this.refreshList(); }}
@@ -112,8 +110,9 @@ export default class AllStoresList extends React.Component {
 
         let tilePic = Config.exists('image_path', thisItem) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
-        let rating = thisItem.rating;
-        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        let rating = 5;  // For alpha, all reviews are 5 stars!
+        // let rating = thisItem.rating;
+        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
         let picOverlay = null;
@@ -122,21 +121,41 @@ export default class AllStoresList extends React.Component {
 
             if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
             picOverlay = (
-                <View style={styles.tilePicTotalOverlay}>
-                    <DGText style={styles.tilePicTotalText}>{totalText}</DGText>
+                <View style={styles.thisPicNoItemsOverlay}>
+                    <DGText style={styles.thisPicNoItemsText}>{totalText}</DGText>
                 </View>
             );
         }
         else {
+            // picOverlay = (
+            //     <View style={styles.tilePicPriceOverlay}>
+            //         {/* <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText> */}
+            //         <View style={styles.itemPriceLeftWrapper}>
+            //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
+            //         </View>
+            //         <View style={styles.itemPriceRightWrapper}>
+            //             <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
+            //             <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
+            //         </View>
+            //     </View>
+            // );
+
             picOverlay = (
                 <View style={styles.tilePicPriceOverlay}>
-                    {/* <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText> */}
-                    <View style={styles.itemPriceLeftWrapper}>
-                        <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                    <View style={styles.itemDiscountRibbon}>
+                        <View style={styles.itemPriceRibbonMain}>
+                            <DGText style={styles.itemPriceDiscount}>{Math.round(thisItem.discount)}%</DGText>
+                        </View>
+                        <View style={styles.itemPriceRibbonBottom}>
+                            <View style={styles.itemPriceRibbonTail} />
+                            <View style={[styles.itemPriceRibbonTail, styles.itemPriceRibbonTailRight]} />
+                        </View>
                     </View>
-                    <View style={styles.itemPriceRightWrapper}>
-                        <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-                        <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                    <View style={styles.itemPriceOriginalWrapper}>
+                        <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
+                    </View>
+                    <View style={styles.itemPriceSaleWrapper}>
+                        <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
                     </View>
                 </View>
             );
@@ -238,6 +257,11 @@ export default class AllStoresList extends React.Component {
 
 const styles = StyleSheet.create({
     searchHeader: {
+        flex: 1,
+        // width: '100%',
+        fontSize: 12,
+    },
+    searchText: {
         fontSize: 12,
     },
     mainBody: {
@@ -275,7 +299,7 @@ const styles = StyleSheet.create({
         width: '100%',
         // backgroundColor: 'green',
     },
-    tilePicTotalOverlay: {
+    thisPicNoItemsOverlay: {
         position: 'absolute',
         width: '100%',
         height: '100%',
@@ -283,44 +307,104 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    tilePicTotalText: {
+    thisPicNoItemsText: {
+        marginTop: 50,
+        color: Styles.colors.textWhite,
+        // color: Styles.colors.textBlue,
     },
     tilePicPriceOverlay: {
         position: 'absolute',
-        bottom: 10,
+        height: '100%',
         width: '100%',
-        height: 30,
-        backgroundColor: Styles.colors.whiteOverlay,
+        // backgroundColor: Styles.colors.whiteOverlay,
+        // justifyContent: 'center',
+        // alignItems: 'center',
+        // flexDirection: 'row',
+        // bottom: 10,
+        // height: 30,
+    },
+    itemDiscountRibbon: {
+        position: 'absolute',
+        top: 0,
+        left: 10,
+        width: 26,
+        height: 60,
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+    },
+    itemPriceRibbonMain: {
         justifyContent: 'center',
         alignItems: 'center',
+        height: 25,
+        width: '100%',
+        backgroundColor: Styles.colors.backgroundBlue,
+    },
+    itemPriceRibbonBottom: {
         flexDirection: 'row',
     },
-    itemPriceLeftWrapper: {
+    itemPriceRibbonTail: {
+        width: 0,
+        height: 0,
+        backgroundColor: 'transparent',
+        borderStyle: 'solid',
+        borderRightWidth: 13,
+        borderTopWidth: 13,
+        borderRightColor: 'transparent',
+        borderTopColor: Styles.colors.backgroundBlue,
+    },
+    itemPriceRibbonTailRight: {
+        transform: [{ rotate: '90deg' }],
+    },
+    itemPriceDiscount: {
+        textAlign: 'center',
+        fontSize: 11,
+        color: Styles.colors.textWhite,
+        // textAlign: 'right',
+        // paddingRight: 5,
+        // fontSize: 10,
+    },
+    itemPriceSaleWrapper: {
+        position: 'absolute',
+        bottom: 5,
+        right: 10,
+        backgroundColor: Styles.colors.backgroundBlue,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 7,
+        // paddingVertical: 0,
+        borderRadius: 20,
         // borderWidth: 1, borderColor: 'red',
         // justifyContent: 'flex-end',
         // alignItems: 'flex-end',
     },
     itemPriceSale: {
         // fontFamily: Styles.fonts.mainFontBold,
-        marginRight: 5,
+        // marginRight: 5,
         fontSize: 20,
+        color: Styles.colors.textWhite,
+        // backgroundColor: 'red',
         // lineHeight: 30,
         // color: Styles.colors.textBlue,
         // color: Styles.colors.textWhite,
     },
-    itemPriceRightWrapper: {
+    itemPriceOriginalWrapper: {
+        position: 'absolute',
+        bottom: 27,
+        right: 7,
+        backgroundColor: Styles.colors.backgroundWhite,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 5,
+        // paddingVertical: 3,
+        borderRadius: 20,
         // borderWidth: 1, borderColor: 'green',
     },
-    itemPriceDiscount: {
-        textAlign: 'right',
-        paddingRight: 5,
-        fontSize: 10,
-    },
     itemPriceOriginal: {
-        fontSize: 15,
-        lineHeight: 20,
+        fontSize: 12,
+        // lineHeight: 20,
         textDecorationLine: 'line-through',
         textDecorationStyle: 'solid',
+        color: Styles.colors.textBlue,
         // textDecorationColor: 'red',
     },
     tileStoreNameText: {

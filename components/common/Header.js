@@ -21,15 +21,15 @@ class Header extends React.Component {
                     fontFamily: Styles.fonts.awesomeSolid,
                     fontSize: 25,
                     color: Styles.colors.headerText,
-                }}>{inIcon}</DGText>
+                }} >
+                    {inIcon}
+                </DGText>
             );
         }
         else {
             thisIcon = (
                 <Image
-                    style={{
-                        width: 20,
-                    }}
+                    style={{ width: 20, }}
                     resizeMode='contain'
                     source={inIcon}
                 />
@@ -49,7 +49,8 @@ class Header extends React.Component {
                     // marginLeft: 10,
                     justifyContent: 'center',
                     alignItems: 'center',
-                    position: 'absolute',
+                    // position: 'absolute',
+                    // position: 'relative',
                     // borderWidth: 1, borderColor: 'red',
                     ...side,
                 }}
@@ -62,7 +63,6 @@ class Header extends React.Component {
     render() {
         // Icon on the left side.
         let leftIcon = null;
-
         // if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
         if (Config.exists('left', this.props)) {  // Then see if one was requested.
             if (typeof this.props.left === 'string') {
@@ -77,9 +77,11 @@ class Header extends React.Component {
 
         // Icon on the right side.
         let rightIcon = null;
-
         if (Config.exists('right', this.props)) {  // Then see if one was requested.
             rightIcon = this.renderNavIcon(this.props.right.icon, this.props.right.onPress, true);
+        }
+        else {
+            rightIcon = this.renderNavIcon("", () => { }, true);
         }
 
         let centerTitle = null;
@@ -89,7 +91,11 @@ class Header extends React.Component {
                     <DGText style={[{
                         color: Styles.colors.headerText,
                         fontSize: 20,
-                    }, this.props.titleStyle]}>{this.props.title}</DGText>
+                        flex: 1,
+                        textAlign: 'center',
+                    }, this.props.titleStyle]}>
+                        {this.props.title}
+                    </DGText>
                 );
             }
             else {

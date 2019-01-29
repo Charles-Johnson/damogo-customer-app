@@ -270,7 +270,8 @@ export default class StoreMap extends React.Component {
         // Config.log(3, "StoresMap: renderHeaderTitle.");
         return (
             <DGTextInput
-                style={styles.searchHeader}
+                styleWrapper={styles.searchHeader}
+                style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={(evt) => { this.refreshList(); }}
@@ -307,9 +308,9 @@ export default class StoreMap extends React.Component {
         else {
             priceArea = (
                 <View style={styles.itemPriceWrapper}>
-                    <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                    <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
                     <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-                    <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                    <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
                 </View>
             );
         }
@@ -444,6 +445,11 @@ export default class StoreMap extends React.Component {
 
 const styles = StyleSheet.create({
     searchHeader: {
+        flex: 1,
+        // width: '100%',
+        fontSize: 12,
+    },
+    searchText: {
         fontSize: 12,
     },
     mainBody: {

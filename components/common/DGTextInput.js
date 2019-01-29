@@ -40,11 +40,12 @@ const styles = StyleSheet.create({
     inputWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
+        // justifyContent: 'center',
         backgroundColor: Styles.colors.textInputBackground,
         borderRadius: 5,
         borderWidth: 1,
         borderColor: Styles.colors.textInputBorder,
-        margin: 7,
+        margin: 3,
     },
     iconWrapper: {
         width: 35,
@@ -57,8 +58,9 @@ const styles = StyleSheet.create({
     },
     textInput: {
         fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 20,
-        width: 200,
+        fontSize: 18,
+        width: '100%',
+        // width: 200,
         // borderRadius: 5,
         padding: 7,
         // backgroundColor: 'green',
