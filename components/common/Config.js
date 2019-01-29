@@ -342,24 +342,10 @@ class Config {
     i18nDate = function (inMonth, inDay, inYear) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
-<<<<<<< HEAD
-        // ALEX: this one was in i18nCurrency I changed i18nCurrency in order to displayproperly, but seems like u did it other way.
-        if (typeof this.lang === "undefined" || this.lang === "") this.lang = "en";  // Set a default language.
-
-        if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang]) && this.lang === "en") {
-            returnStr = Lang[this.lang].currencySymbol + parseInt(inString).toLocaleString();
-        }
-        else if (this.exists(this.lang, Lang) && this.exists("currencySymbol", Lang[this.lang]) && this.lang === "ko") {
-            returnStr = parseInt(inString).toLocaleString() + Lang[this.lang].currencySymbol;
-        }
-        else {
-            this.log(5, "Config.i18n: CURRENCY KEY NOT FOUND: this.lang:", this.lang);
-=======
         if (this.exists(this.lang, Lang) && this.exists("dateFormat", Lang[this.lang])) {
             // if (this.lang === "en") {
             inMonth = this.i18n("monthNames")[inMonth];
             // }
->>>>>>> master
         }
 
         let returnStr = this.i18n("dateFormat", [inMonth, inDay, inYear]);
