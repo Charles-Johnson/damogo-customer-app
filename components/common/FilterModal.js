@@ -7,11 +7,14 @@ import {
     Switch,
     Picker,
     TimePickerAndroid,
+    Dimensions,
+    ScrollView,
 } from 'react-native';
 
 import Styles from './Styles';
 import Config from './Config';
 import DGText from './DGText';
+import DGButton from './DGButton';
 
 import ApiConn from '../services/ApiConn';
 
@@ -58,18 +61,26 @@ export default class FilterModal extends React.Component {
                 Config.log(1, "FilterModal: componentDidMount: getNeighborhoods: CATCH: err:", err);
             });
 
-        Config.log(5, "FilterModal: componentDidMount: filters:", Config.filters);
-        if (Config.exists("filters", Config)) {
-            let newState = {};
-            if (Config.exists("pickup_start_time", Config.filters)) newState.pickup_start_time = Config.filters.pickup_start_time;
-            if (Config.exists("pickup_end_time", Config.filters)) newState.pickup_end_time = Config.filters.pickup_end_time;
-            if (Config.exists("storesEnabled", Config.filters)) newState.storesEnabled = Config.filters.storesEnabled;
-            if (Config.exists("showFavoritesOnly", Config.filters)) newState.showFavoritesOnly = Config.filters.showFavoritesOnly;
-            if (Config.exists("showAvailableOnly", Config.filters)) newState.showAvailableOnly = Config.filters.showAvailableOnly;
-            if (Config.exists("filterLocationByMe", Config.filters)) newState.filterLocationByMe = Config.filters.filterLocationByMe;
-            if (Config.exists("showOnlyHood", Config.filters)) newState.showOnlyHood = Config.filters.showOnlyHood;
+        let filtersParsed = JSON.parse(Config.filters)
+        Config.log(5, "FilterModal: componentDidMount: filters:", filtersParsed);
+        if (Config.exists("filters", Config) && filtersParsed !== null && filtersParsed !== undefined) {
+            Config.log(1, "FilterModal: ComponentDidMount: if exists(filters) = TRUE: Config.filters: ", filtersParsed)
+            // let newState = {};
+            // if (Config.exists("pickup_start_time", Config.filters)) newState.pickup_start_time = Config.filters.pickup_start_time;
+            // if (Config.exists("pickup_end_time", Config.filters)) newState.pickup_end_time = Config.filters.pickup_end_time;
+            // if (Config.exists("storesEnabled", Config.filters)) newState.storesEnabled = Config.filters.storesEnabled;
+            // if (Config.exists("showFavoritesOnly", Config.filters)) newState.showFavoritesOnly = Config.filters.showFavoritesOnly;
+            // if (Config.exists("showAvailableOnly", Config.filters)) newState.showAvailableOnly = Config.filters.showAvailableOnly;
+            // if (Config.exists("filterLocationByMe", Config.filters)) newState.filterLocationByMe = Config.filters.filterLocationByMe;
+            // if (Config.exists("showOnlyHood", Config.filters)) newState.showOnlyHood = Config.filters.showOnlyHood;
 
-            this.setState(newState);
+            this.setState({
+                ...this.state,
+                ...filtersParsed
+            }, () => {
+                Config.log(1, "FilterModal: ComponentDidMount: newState: ", filtersParsed)
+                Config.log(1, "FilterModal: ComponentDidMount: this.state: ", this.state)
+            });
         }
     }
 
@@ -87,28 +98,54 @@ export default class FilterModal extends React.Component {
         }
         this.setState({ toggleRefresh: !this.state.toggleRefresh, });
     }
+    resetToDefault() {
+        defaultFilters = {
+            storesEnabled: ["REST", "GROC", "COFF", "BAKE"],
+            showFavoritesOnly: false,
+            showAvailableOnly: true,
+            filterLocationByMe: true,
+            showOnlyHood: "",
+        }
+        this.setState(defaultFilters);
+    }
 
     modalClosing() {
-        let newFilters = [];
+        let newFiltersToAsync = {};
+        let newFiltersToConfig = {};
 
         let newStores = [];
         for (let i = 0; i < this.state.storesEnabled.length; i++) {
             newStores.push(this.state.storesEnabled[i].substr(0, 4));  // Only get the first 4 characters. These are the codes in the DB.
         }
-        newFilters.storesEnabled = newStores;
+        let oldFilters = JSON.parse(Config.filters);
+        newFiltersToConfig.storesEnabled = newStores;
 
         // if (this.state.pickup_start_time !== "") newFilters.pickup_start_time = this.state.pickup_start_time;
         // if (this.state.pickup_end_time !== "") newFilters.pickup_end_time = this.state.pickup_end_time;
-        newFilters.showFavoritesOnly = this.state.showFavoritesOnly;
-        newFilters.showAvailableOnly = this.state.showAvailableOnly;
-        newFilters.filterLocationByMe = this.state.filterLocationByMe;
-        newFilters.showOnlyHood = this.state.showOnlyHood;
+        newFiltersToAsync.showFavoritesOnly = this.state.showFavoritesOnly;
+        newFiltersToAsync.showAvailableOnly = this.state.showAvailableOnly;
+        newFiltersToConfig.filterLocationByMe = this.state.filterLocationByMe;
+        newFiltersToConfig.showOnlyHood = this.state.showOnlylood;
 
-        Config.filters = newFilters;
 
+        Config.setToStorage("filters", JSON.stringify(newFiltersToAsync))
+            .then(() => {
+                let mergeObj = JSON.stringify({ ...newFiltersToAsync, ...newFiltersToConfig });
+                Config.filters = mergeObj;
+                Config.log(1, "FilterModal: modalClosing: SettedToStorage: ", JSON.stringify(newFiltersToAsync))
+                Config.log(1, "FilterModal: modalClosing: SettedToConfig: ", JSON.stringify({ ...newFiltersToAsync, ...newFiltersToConfig }))
+                Config.log(1, "FilterModal: modalClosing: FINAL VERSION: Config.filters: ", Config.filters)
+            })
+            .catch((error) => {
+                // this.setState({ refreshing: false, });
+                Config.log(5, "FilterModal: modalClosing: setToStorage: error:", error);
+            })
         this.props.onClose();
     }
+    jsutCloseModal() {
+        this.props.onClose();
 
+    }
     // async timePressed(inTime) {
     //     Config.log(3, "FilterModal: timePressed.");
     //     try {
@@ -131,6 +168,7 @@ export default class FilterModal extends React.Component {
     render() {
         // Config.log(3, "FilterModal: renderFilterModal.");
         // Config.log(5, "FilterModal: renderFilterModal: this.allUnits:", this.allUnits);
+        const fullWidth = Dimensions.get('window').width; //full width
 
         let allStores = [];
         for (let i = 0; i < this.storeOptions.length; i++) {
@@ -161,79 +199,95 @@ export default class FilterModal extends React.Component {
                 animationType="slide"
                 transparent={false}
                 visible={true}
-                onRequestClose={() => this.modalClosing()}
+                onRequestClose={() => this.jsutCloseModal()}
             >
-                <View style={styles.modalFilter}>
-                    <View style={styles.modalHeader}>
-                        <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.modalClosing()}>
-                            <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-                            {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
-                        </TouchableOpacity>
-                        <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText>
-                        <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
-                    </View>
-                    <View style={styles.modalBody}>
-                        {/* <View style={styles.modalSectionWrapper}>
-                            <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
-                            <View style={styles.modalPickupHoursWrapper}>
-                                <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
-                                    <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_start_time)}</DGText>
-                                </TouchableOpacity>
-                                <DGText style={[styles.modalText, styles.modalPickupText]}>-</DGText>
-                                <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_end_time")}>
-                                    <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_end_time)}</DGText>
-                                </TouchableOpacity>
-                            </View>
-                        </View> */}
-                        <View style={styles.modalSectionWrapper}>
-                            <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
-                            <View style={styles.modalSelectWrapper}>
-                                {allStores}
-                            </View>
-                        </View>
-                        <View style={styles.modalSectionWrapper}>
-                            <View style={styles.modalToggleRow}>
-                                <Switch
-                                    onValueChange={(val) => { this.setState({ showFavoritesOnly: val }); }}
-                                    // thumbColor={Styles.colors.darkBlue1}
-                                    style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                    value={this.state.showFavoritesOnly}
-                                />
-                                <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowFavoritesOnly")}</DGText>
-                            </View>
-                            <View style={styles.modalToggleRow}>
-                                <Switch
-                                    onValueChange={(val) => { this.setState({ showAvailableOnly: val }); }}
-                                    // thumbColor={Styles.colors.darkBlue1}
-                                    style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                    value={this.state.showAvailableOnly}
-                                />
-                                <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowOnlyAvailable")}</DGText>
-                            </View>
-                        </View>
-                        <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
-                            <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, }) }}>
-                                <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
-                                <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
+                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
+
+                    <View style={styles.modalFilter}>
+                        <View style={styles.modalHeader}>
+                            <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.jsutCloseModal()}>
+                                <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
+                                {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, }) }}>
-                                <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
-                                <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
-                            </TouchableOpacity>
-                            <View style={styles.showOnlyHoodPickerWrapper}>
-                                <Picker
-                                    selectedValue={this.state.showOnlyHood}
-                                    style={styles.showOnlyHoodPicker}
-                                    onValueChange={(itemValue, itemIndex) => { this.setState({ showOnlyHood: itemValue, }); }}
-                                    enabled={(this.state.filterLocationByMe) ? false : true}
-                                    mode='dropdown'
-                                >
-                                    {this.allUnits}
-                                </Picker>
+                            <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText>
+                            <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
+                        </View>
+                        <View style={styles.modalBody}>
+                            {/* <View style={styles.modalSectionWrapper}>
+                                <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
+                                <View style={styles.modalPickupHoursWrapper}>
+                                    <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
+                                        <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_start_time)}</DGText>
+                                    </TouchableOpacity>
+                                    <DGText style={[styles.modalText, styles.modalPickupText]}>-</DGText>
+                                    <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_end_time")}>
+                                        <DGText style={[styles.modalText, styles.modalPickupText]}>{Config.i18nTime(this.state.pickup_end_time)}</DGText>
+                                    </TouchableOpacity>
+                                </View>
+                            </View> */}
+                            <View style={styles.modalSectionWrapper}>
+                                <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
+                                <View style={styles.modalSelectWrapper}>
+                                    {allStores}
+                                </View>
+                            </View>
+                            <View style={styles.modalSectionWrapper}>
+                                <View style={styles.modalToggleRow}>
+                                    <Switch
+                                        onValueChange={(val) => { this.setState({ showFavoritesOnly: val }); }}
+                                        // thumbColor={Styles.colors.darkBlue1}
+                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        value={this.state.showFavoritesOnly}
+                                    />
+                                    <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowFavoritesOnly")}</DGText>
+                                </View>
+                                <View style={styles.modalToggleRow}>
+                                    <Switch
+                                        onValueChange={(val) => { this.setState({ showAvailableOnly: val }); }}
+                                        // thumbColor={Styles.colors.darkBlue1}
+                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        value={this.state.showAvailableOnly}
+                                    />
+                                    <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowOnlyAvailable")}</DGText>
+                                </View>
+                            </View>
+                            <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
+                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, }) }}>
+                                    <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
+                                    <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
+                                </TouchableOpacity>
+                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, }) }}>
+                                    <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
+                                    <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
+                                </TouchableOpacity>
+                                <View style={styles.showOnlyHoodPickerWrapper}>
+                                    <Picker
+                                        selectedValue={this.state.showOnlyHood}
+                                        style={styles.showOnlyHoodPicker}
+                                        onValueChange={(itemValue, itemIndex) => { this.setState({ showOnlyHood: itemValue, }); }}
+                                        enabled={(this.state.filterLocationByMe) ? false : true}
+                                        mode='dropdown'
+                                    >
+                                        {this.allUnits}
+                                    </Picker>
+                                </View>
                             </View>
                         </View>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+                            <DGButton
+                                style={{ width: 160 }}
+                                text={Config.i18n("buttonReset")}
+                                onPress={() => this.resetToDefault()}
+                            />
+                            <DGButton
+                                style={{ width: 150 }}
+                                text={Config.i18n("buttonConfirm")}
+                                onPress={() => this.modalClosing()}
+                            />
+                        </View>
+
                     </View>
-                </View>
+                </ScrollView>
             </Modal>
         );
     }

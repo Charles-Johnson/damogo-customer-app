@@ -100,7 +100,6 @@ export default class SideDrawer extends React.Component {
         // if (Config.exists("email") && Config.name !== "" && Config.name !== undefined) {
         // if (Config.exists("email") && Config.exists("name",false)) {
         if (Config.sessionToken !== "") {
-            console.log("SHIT TRUE ON SIDE DRAWER " + Config.name)
             editLink = () => this.gotoDrawerRoute("Profile", Config.i18n("drawerItemProfile"));
             profileName = Config.name;
             profileEmail = Config.email;

@@ -49,6 +49,8 @@ export default class AllStoresList extends React.Component {
         Config.removeFavoritesListener(this.favoritesUpdatedHandler);
     }
 
+
+
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
@@ -80,7 +82,7 @@ export default class AllStoresList extends React.Component {
 
     closeFilter() {
         Config.log(3, "AllStoresList: closeFilter.");
-        Config.log(5, "AllStoresList: closeFilter: filters:", Config.filters);
+        Config.log(5, "AllStoresList: closeFilter: filters:", JSON.parse(Config.filters));
 
         // this.allFilters = inFilters;
 

@@ -190,48 +190,65 @@ export default class OfferDetail extends React.Component {
     buyButtonPressed() {
         if (Config.sessionToken !== "") {
 
-            // Alert.alert("")
-
-            this.setState({ refreshing: true, });
-
-            ApiConn.createOrder(
-                this.offer.store_id,
-                this.offer.product_id,
-                this.state.offer_qty,
-                (this.state.offer_qty * this.offer.sale_price),
-                this.offer.distance
-            )
-                .then((result) => {
-                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
-
-                    this.order_id = result;
-
-                    this.setState({ refreshing: false, });
-
-                    this.getOfferDetail();  // Get the info again, and refresh display!
-
-                    if (Config.exists('refresh', this.props.navigation.state.params)
-                        && typeof this.props.navigation.state.params.refresh === 'function')
-                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
-                })
-                .catch((error) => {
-                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
-
-                    this.setState({ refreshing: false, });
-
-                    try {
-                        const errObj = JSON.parse(error);
-
-                        if (errObj.message === "INSUFFICENT_ITEMS") {
-                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
-                        } else {
-                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+            Alert.alert(
+                Config.i18n("alertBuyButtonTitle"),
+                Config.i18n("alertBuyButtonText"),
+                [
+                    {
+                        text: Config.i18n("alertCancel"), onPress: async () => {
+                            Config.log(5, "OfferDatail: buyButtonPressed: pressed Cancel!");
                         }
-                    }
-                    catch (err) {
-                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
-                    }
-                });
+                    },
+                    {
+                        text: Config.i18n("alertSubmit"), onPress: async () => {
+                            Config.log(5, "OfferDatail: buyButtonPressed: pressed SUBMIT!");
+
+                            this.setState({ refreshing: true, });
+
+                            ApiConn.createOrder(
+                                this.offer.store_id,
+                                this.offer.product_id,
+                                this.state.offer_qty,
+                                (this.state.offer_qty * this.offer.sale_price),
+                                this.offer.distance
+                            )
+                                .then((result) => {
+                                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
+
+                                    this.order_id = result;
+
+                                    this.setState({ refreshing: false, });
+
+                                    this.getOfferDetail();  // Get the info again, and refresh display!
+
+                                    if (Config.exists('refresh', this.props.navigation.state.params)
+                                        && typeof this.props.navigation.state.params.refresh === 'function')
+                                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
+                                })
+                                .catch((error) => {
+                                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+
+                                    this.setState({ refreshing: false, });
+
+                                    try {
+                                        const errObj = JSON.parse(error);
+
+                                        if (errObj.message === "INSUFFICENT_ITEMS") {
+                                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
+                                        } else {
+                                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                                        }
+                                    }
+                                    catch (err) {
+                                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
+                                    }
+                                });
+                        }
+                    },
+                ]
+            );
+
+
         } else {
             Config.promptForLogin();
         }

@@ -70,9 +70,20 @@ class Config {
         "email",
         "lang",
         "gps",
+        "mute",
         "notification_enable",
+        "filters"
     ];
 
+    // default filters for "reset" buttonandfor initializing config
+    // First luanch 
+    defaultFilters = {
+        storesEnabled: ["REST", "GROC", "COFF", "BAKE"],
+        showFavoritesOnly: false,
+        showAvailableOnly: true,
+        filterLocationByMe: true,
+        showOnlyHood: "",
+    }
     // Set by Login and Splash, after reading from Profile API.
     // We're not writing these into Async so that we don't have to keep this data in sync with the API.
     // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
@@ -111,6 +122,7 @@ class Config {
             if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts; }
         }
 
+
         let positionOptions = {
             enableHighAccuracy: false,  // Use device GPS.
             timeout: 30000,  // Wait max in milliseconds.
@@ -134,6 +146,7 @@ class Config {
             },
             positionOptions
         );
+
 
         return new Promise(async (resolve, reject) => {
             // async function () {
@@ -163,6 +176,18 @@ class Config {
                         this[this.allAsyncKeys[i]] = "";
                     }
                 }
+                if (this.filters === undefined || this.filters === null || this.filters === "" || (Object.entries(this.filters).length === 0 && this.filters.constructor === Object)) {
+                    this.log(1, "Config: InitializeConfig: filters NOT exists, filters: ", this.filters)
+                    this.setToStorage("filters", JSON.stringify(this.defaultFilters))
+                        .then(() => { this.log(1, "Config: InitializeConfig: defaultfilters: filters: ", this.filters) })
+                        .catch((err) => { this.log(1, "Config: InitializeConfig: Catch: err: ", err) })
+                }
+                else {
+                    let fullFilterList = { ...this.defaultFilters, ...JSON.parse(this.filters) };
+                    this.filters = JSON.stringify(fullFilterList);
+                    this.log(1, "Config: Initializing: filters: ", this.filters)
+                }
+
 
                 resolve(this['sessionToken']);
             } catch (e) {
@@ -438,6 +463,62 @@ class Config {
         for (let i = 0; i < this.offersUpdatedListeners.length; i++) {
             if (typeof this.offersUpdatedListeners[i] === 'function') this.offersUpdatedListeners[i]();
         }
+    };
+
+
+    applyFilter = function () {
+        // Config.allOffers
+        // Config.filters
+        // this.filters are always ment to be "stringify"
+        // was messing around with setting to asyncStorage(only string can be saved)
+        // not pretty, but working and can be changed after/ BUT if this.filters are object it should be stringify b4 setting to storage. hm can add json stringify on setToStorage function if it is object :\ just realized 
+        // Also tried to create separate function on parse and stringify, but found it unnecessary
+        // TODO
+        this.log(1, "Config: applyFilter: this.filters: ", JSON.parse(this.filters));
+        let filtersParsed = JSON.parse(this.filters);
+
+        filtersParsed.storesEnabled
+        if (true) { // in if statement just in case to create another scope, because always used let tempList
+            let tempList = [];
+            for (let i = 0; i < this.allOffers.length; i++) {
+                if (filtersParsed.storesEnabled.includes(this.allOffers[i].store_type)) {
+                    tempList.push(this.allOffers[i]);
+                }
+            }
+            this.allOffers = tempList;
+        }
+        if (filtersParsed.filterLocationByMe === true) {
+            this.log(1, "Config: applyFilter: filterLocationByMe === true");
+            let tempList = this.allOffers.sort(function (a, b) {
+                return a.distance - b.distance;
+            })
+            this.allOffers = tempList;
+        }
+        if (filtersParsed.showAvailableOnly === true) {
+            this.log(1, "Config: applyFilter: showAvailableOnly === true");
+            let tempList = [];
+            for (let i = 0; i < this.allOffers.length; i++) {
+                if (this.allOffers[i].offer_qty > 0) {
+                    tempList.push(this.allOffers[i]);
+                }
+            }
+            this.allOffers = tempList;
+        }
+        if (filtersParsed.showFavoritesOnly === true) {
+            this.log(1, "Config: applyFilter: showFavoritesOnly === true");
+            let tempList = [];
+            for (let i = 0; i < this.allOffers.length; i++) {
+                if (this.allFavorites.includes(this.allOffers[i].store_id)) {
+                    tempList.push(this.allOffers[i]);
+                }
+            }
+            this.allOffers = tempList;
+        }
+        if (filtersParsed.filterLocationByMe === false && filtersParsed.showOnlyHood !== "") {
+            // showOnlyHood: "",
+            // TODO
+        }
+
     };
 
 
