@@ -80,10 +80,11 @@ class Config {
     defaultFilters = {
         storesEnabled: ["REST", "GROC", "COFF", "BAKE"],
         showFavoritesOnly: false,
-        showAvailableOnly: true,
+        showAvailableOnly: false,
         filterLocationByMe: true,
         showOnlyHood: "",
     }
+
     // Set by Login and Splash, after reading from Profile API.
     // We're not writing these into Async so that we don't have to keep this data in sync with the API.
     // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
