@@ -253,6 +253,7 @@ export default class StoreMap extends React.Component {
                 coordinate={pin.location}
                 // pinColor={Styles.colors.textBlue}
                 onPress={() => this.markerClick(pin.itemIdx)}
+                onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }) }}
             >
                 {thisIcon}
                 {/* <Callout style={styles.pinCallout}>
@@ -371,6 +372,8 @@ export default class StoreMap extends React.Component {
     }
 
     render() {
+        const itemPic = Config.images.noFoodPic
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
@@ -411,9 +414,9 @@ export default class StoreMap extends React.Component {
                                 </Marker> */}
                             </ClusteredMapView>
                         )}
-                        renderDrawerView={() => (
+                        renderDrawerView={() => ((Config.allOffers.length > 0) ?
                             // <View><Text>DRAWER</Text></View>
-                            <FlatList
+                            (<FlatList
                                 ref={(ref) => { this.flatListRef = ref; }}
                                 style={styles.flatList}
                                 horizontal={true}
@@ -428,7 +431,13 @@ export default class StoreMap extends React.Component {
                                 refreshing={this.state.refreshing}
                                 ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
                                 ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                            />
+                            />) :
+                            (<TouchableOpacity
+                                style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
+                                onPress={() => this.filterPressed()}
+                            >
+                                <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
+                            </TouchableOpacity>)
                         )}
                     />
                 </View>

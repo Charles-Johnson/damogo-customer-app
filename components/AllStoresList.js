@@ -239,16 +239,26 @@ export default class AllStoresList extends React.Component {
                             onClose={() => this.closeFilter()}
                         />
                     ) : null}
-                    <FlatList
-                        style={styles.flatList}
-                        data={Config.allOffers}
-                        renderItem={(item) => this.renderListItem(item)}
-                        keyExtractor={(item, index) => index.toString()}
-                        extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                        onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                        refreshing={this.state.refreshing}
-                        numColumns={2}
-                    />
+                    {(Config.allOffers.length > 0) ? (
+                        <FlatList
+                            style={styles.flatList}
+                            data={Config.allOffers}
+                            renderItem={(item) => this.renderListItem(item)}
+                            keyExtractor={(item, index) => index.toString()}
+                            extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                            onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                            refreshing={this.state.refreshing}
+                            numColumns={2}
+                        />) :
+                        <TouchableOpacity
+                            style={{ marginTop: 20 }}
+                            onPress={() => this.filterPressed()}>
+                            <View>
+                                <DGText style={styles.reminderText}>
+                                    {Config.i18n("emptyOffersList")}
+                                </DGText>
+                            </View>
+                        </TouchableOpacity>}
                 </View>
             </View >
         );
@@ -496,5 +506,9 @@ const styles = StyleSheet.create({
     tileCaptionText: {
         // fontFamily: Styles.fonts.mainFontBold,
         fontSize: 10,
+    },
+    reminderText: {
+        width: 250,
+        textAlign: 'center',
     },
 });
