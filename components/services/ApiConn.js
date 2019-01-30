@@ -88,10 +88,8 @@ class ApiConn {
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
                     this._newOffersReceived();  // Even if no offers, need to let listeners know.
-
                 });
         }
-
     }
 
     _newOffersReceived = function (inOffers) {
@@ -102,7 +100,7 @@ class ApiConn {
         // Determine distances for all items.
         for (let i = 0; i < inOffers.length; i++) {
             // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-            if (!isNaN(inOffers[i].lat) && inOffers[i] !== 0 && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
+            if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i] !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
                 inOffers[i].distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(inOffers[i].lat), parseFloat(inOffers[i].lon)).toFixed(1);
                 // inOffers[i].distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
                 // inOffers[i].distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
@@ -339,7 +337,7 @@ class ApiConn {
                     Config.log(5, "ApiConn: getOfferDetails: result:", result);
 
                     // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-                    if (!isNaN(result.lat) && result !== 0 && !isNaN(result.lon) && result.lon !== 0) {
+                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
                         result.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.lat), parseFloat(result.lon)).toFixed(1);
                         // result.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
                         // result.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
