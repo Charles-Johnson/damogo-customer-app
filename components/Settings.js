@@ -17,10 +17,10 @@ import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
+import DGTextInput from './common/DGTextInput';
 import LoadingPopup from './common/LoadingPopup';
 
 import ApiConn from './services/ApiConn';
-import DGTextInput from './common/DGTextInput';
 
 export default class Settings extends React.Component {
     static navigationOptions = { header: null, }
