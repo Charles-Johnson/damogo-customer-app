@@ -13,28 +13,30 @@ import Styles from './components/common/Styles';
 
 // For MainStack
 import Splash from './components/Splash';
-import Login from './components/Login';
 import Carousel from './components/Carousel';
-import SideDrawer from './components/SideDrawer';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import SideDrawer from './components/SideDrawer';  // MainDrawer
+import StoreOffers from './components/StoreOffers';
+import OfferDetail from './components/OfferDetail';
+import TermsConditions from './components/TermsConditions';
 import PrivacyPolicy from './components/PrivacyPolicy'
-// For SideDrawer
+import DGPayments from './components/common/DGPayments'
+
+// For MainDrawer
 import Profile from './components/Profile'
 import Settings from './components/Settings';
 import CustomerSupport from './components/CustomerSupport';
 import HowToUse from './components/HowToUse';
 import Faq from './components/Faq';
-import TermsConditions from './components/TermsConditions';
-import SignOut from './components/SignOut';
-import Signup from './components/Signup';
 import AboutDamogo from './components/About';
+import SignOut from './components/SignOut';
+
 // For HomeNav
 import AllStoresList from './components/AllStoresList';
 import StoresMap from './components/StoresMap';
 import AllFavorites from './components/AllFavorites';
 import AllReceipts from './components/AllReceipts';
-
-import StoreOffers from './components/StoreOffers';
-import OfferDetail from './components/OfferDetail';
 
 import Notifications from './components/services/Notifications';
 
@@ -220,7 +222,8 @@ const MainStack = createStackNavigator(
         StoreOffers,
         OfferDetail,
         TermsConditions,
-        PrivacyPolicy
+        PrivacyPolicy,
+        DGPayments
     },
     {
         initialRouteName: "Splash",
