@@ -14,6 +14,7 @@ import io.invertase.firebase.RNFirebasePackage;  // For react-native-firebase. (
 import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-firebase. (Auth)
 import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
 import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
+import com.reactnativecommunity.webview.RNCWebViewPackage;  // For react-native-webview.
 import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
@@ -51,7 +52,8 @@ public class MainApplication extends Application implements ReactApplication {
             new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
             new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
             new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
-            new ReactNativePushNotificationPackage()  // For react-native-push-notification.
+            new ReactNativePushNotificationPackage(), // For react-native-push-notification.
+            new RNCWebViewPackage()  // For react-native-webview.
       );
     }
 
