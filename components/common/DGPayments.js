@@ -1,7 +1,6 @@
 import React from 'react';
 import {
     View,
-    WebView,
     TouchableOpacity,
     StyleSheet,
 } from 'react-native';
@@ -13,6 +12,7 @@ import DGText from './DGText';
 
 import ApiConn from '../services/ApiConn';
 
+import { WebView } from "react-native-webview";
 
 export default class DGFavorites extends React.Component {
     componentDidMount() {
