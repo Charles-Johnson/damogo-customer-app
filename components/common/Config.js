@@ -13,8 +13,8 @@ class Config {
     // Used by the ApiConn to point to the API server.
     // apiUrl = "http://damogoapi.wcoding.com:8880/";
     // apiUrl = "https://damogoapi.wcoding.com:8844/";
-    // apiUrl = "http://192.168.1.101/";
-    apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
+    apiUrl = "http://192.168.1.111/";
+    // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
     customerServiceEmail = "cs@damogo.co.kr";
 
@@ -496,7 +496,6 @@ class Config {
         this.log(1, "Config: applyFilter: this.filters: ", JSON.parse(this.filters));
         let filtersParsed = JSON.parse(this.filters);
 
-        filtersParsed.storesEnabled
         if (true) { // in if statement just in case to create another scope, because always used let tempList
             let tempList = [];
             for (let i = 0; i < this.allOffers.length; i++) {
@@ -534,8 +533,15 @@ class Config {
             this.allOffers = tempList;
         }
         if (filtersParsed.filterLocationByMe === false && filtersParsed.showOnlyHood !== "") {
-            // showOnlyHood: "",
-            // TODO
+            this.log(1, "Config: applyFilter: showOnlyHood: ", filtersParsed.showOnlyHood);
+            let tempList = [];
+
+            for (let i = 0; i < this.allOffers.length; i++) {
+                if (this.allOffers[i].all_neighborhoods.indexOf(filtersParsed.showOnlyHood) != -1) {
+                    tempList.push(this.allOffers[i]);
+                }
+            }
+            this.allOffers = tempList;
         }
 
     };

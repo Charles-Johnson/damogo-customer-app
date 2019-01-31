@@ -51,8 +51,10 @@ export default class FilterModal extends React.Component {
                     this.allUnits = [];  // Empty out the current contents (eg. default values)
                     for (let i = 0; i < unitOptions.length; i++) {  // Fill the picker options array.
                         const newOption = unitOptions[i]["name_" + Config.lang];
+                        const value = unitOptions[i].id
+                        Config.log(5, "VALUE: ", value);
                         // Config.log(5, "unitOptions[i]", unitOptions[i], "Config.lang", Config.lang, "newOption:", newOption);
-                        this.allUnits.push(<Picker.Item label={newOption} value={newOption} key={newOption} />);
+                        this.allUnits.push(<Picker.Item label={newOption} value={value} key={newOption} />);
                     }
                     this.setState({ toggleRefresh: !this.state.toggleRefresh });  // Force refresh.
                 }
@@ -125,7 +127,7 @@ export default class FilterModal extends React.Component {
         newFiltersToAsync.showFavoritesOnly = this.state.showFavoritesOnly;
         newFiltersToAsync.showAvailableOnly = this.state.showAvailableOnly;
         newFiltersToConfig.filterLocationByMe = this.state.filterLocationByMe;
-        newFiltersToConfig.showOnlyHood = this.state.showOnlylood;
+        newFiltersToConfig.showOnlyHood = this.state.showOnlyHood;
 
 
         Config.setToStorage("filters", JSON.stringify(newFiltersToAsync))
@@ -252,11 +254,11 @@ export default class FilterModal extends React.Component {
                                 </View>
                             </View>
                             <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
-                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, }) }}>
+                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, showOnlyHood: "" }) }}>
                                     <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
                                     <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
                                 </TouchableOpacity>
-                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, }) }}>
+                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, showOnlyHood: 1 }) }}>
                                     <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
                                     <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
                                 </TouchableOpacity>
