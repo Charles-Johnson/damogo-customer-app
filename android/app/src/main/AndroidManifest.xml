@@ -29,9 +29,8 @@
         android:protectionLevel="signature" />
     <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE" />
 
-    <!-- To remove requirements of imported libraries. For Play Store. -->
+    <!-- Remove unused default permissions for Google Play Store. -->
     <uses-permission tools:node="remove" android:name="android.permission.READ_PHONE_STATE" />
-
 
     <application
       android:name=".MainApplication"
