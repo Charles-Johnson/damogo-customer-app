@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.damogocust">
+    package="com.damogocust"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
 
     <!-- <uses-permission android:name="android.permission.INTERNET" /> -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
@@ -26,6 +28,9 @@
         android:name="${applicationId}.permission.C2D_MESSAGE"
         android:protectionLevel="signature" />
     <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE" />
+
+    <!-- To remove requirements of imported libraries. For Play Store. -->
+    <uses-permission tools:node="remove" android:name="android.permission.READ_PHONE_STATE" />
 
 
     <application
