@@ -187,58 +187,114 @@ export default class OfferDetail extends React.Component {
         this.setState({ displayQR: false, });
     }
 
+    buyConfirmed = () => {
+        Config.log(3, "OfferDetail: closeModalRating.");
+        this.setState({ refreshing: true, });
+
+        ApiConn.createOrder(
+            this.offer.store_id,
+            this.offer.product_id,
+            this.state.offer_qty,
+            (this.state.offer_qty * this.offer.sale_price),
+            this.offer.distance
+        )
+            .then((result) => {
+                Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
+
+                this.order_id = result;
+
+                this.setState({ refreshing: false, });
+
+                this.getOfferDetail();  // Get the info again, and refresh display!
+
+                if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
+                    && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
+                    this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
+            })
+            .catch((error) => {
+                Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+
+                this.setState({ refreshing: false, });
+
+                try {
+                    const errObj = JSON.parse(error);
+
+                    if (errObj.message === "INSUFFICENT_ITEMS") {
+                        Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
+                    } else {
+                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                    }
+                }
+                catch (err) {
+                    Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
+                }
+            });
+    }
+
     buyButtonPressed() {
         if (Config.sessionToken !== "") {
 
-            Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
-                [
-                    { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
-                    {
-                        text: Config.i18n("alertOk"), onPress: () => {
-                            this.setState({ refreshing: true, });
+            const newOrder = {
+                offer_qty: this.state.offer_qty,
+                product_name,
+                total_price: (this.state.offer_qty * this.offer.sale_price),
+                receipt_code,
+                cust_name,
+                cust_phone,
+                cust_email
+            }
 
-                            ApiConn.createOrder(
-                                this.offer.store_id,
-                                this.offer.product_id,
-                                this.state.offer_qty,
-                                (this.state.offer_qty * this.offer.sale_price),
-                                this.offer.distance
-                            )
-                                .then((result) => {
-                                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
+            this.props.navigation.navigate("DGPayment", { order: newOrder, success: this.buyConfirmed, });
 
-                                    this.order_id = result;
+            // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
+            //     [
+            //         { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
+            //         {
+            //             text: Config.i18n("alertOk"), onPress: () => {
+            //                 this.setState({ refreshing: true, });
 
-                                    this.setState({ refreshing: false, });
+            //                 ApiConn.createOrder(
+            //                     this.offer.store_id,
+            //                     this.offer.product_id,
+            //                     this.state.offer_qty,
+            //                     (this.state.offer_qty * this.offer.sale_price),
+            //                     this.offer.distance
+            //                 )
+            //                     .then((result) => {
+            //                         Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
 
-                                    this.getOfferDetail();  // Get the info again, and refresh display!
+            //                         this.order_id = result;
 
-                                    if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
-                                        && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
-                                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
-                                })
-                                .catch((error) => {
-                                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+            //                         this.setState({ refreshing: false, });
 
-                                    this.setState({ refreshing: false, });
+            //                         this.getOfferDetail();  // Get the info again, and refresh display!
 
-                                    try {
-                                        const errObj = JSON.parse(error);
+            //                         if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
+            //                             && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
+            //                             this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
+            //                     })
+            //                     .catch((error) => {
+            //                         Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
 
-                                        if (errObj.message === "INSUFFICENT_ITEMS") {
-                                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
-                                        } else {
-                                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
-                                        }
-                                    }
-                                    catch (err) {
-                                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
-                                    }
-                                });
-                        }
-                    },
-                ]
-            );
+            //                         this.setState({ refreshing: false, });
+
+            //                         try {
+            //                             const errObj = JSON.parse(error);
+
+            //                             if (errObj.message === "INSUFFICENT_ITEMS") {
+            //                                 Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
+            //                             } else {
+            //                                 Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+            //                             }
+            //                         }
+            //                         catch (err) {
+            //                             Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
+            //                         }
+            //                     });
+            //             }
+            //         },
+            //     ]
+            // );
 
         } else {
             Config.promptForLogin();

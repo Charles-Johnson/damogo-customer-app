@@ -318,6 +318,34 @@ class ApiConn {
         });
     }
 
+    orderPaid = function (inReceiptCode, inTransID, inConfirmCode, inAmt) {
+        Config.log(3, "ApiConn: buyOffers: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'order_paid',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+                ext_trans_id: inTransID,
+                ext_confirm_code: inConfirmCode,
+                ext_amt: inAmt,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: buyOffers: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
+
     getOfferDetails = function (inStoreId, inProductId, inOrderId) {
         Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId);
 

@@ -15,9 +15,9 @@ import ApiConn from '../services/ApiConn';
 import { WebView } from "react-native-webview";
 
 export default class DGFavorites extends React.Component {
-    componentDidMount() {
+    paymentResultsFound = false;
 
-    }
+    componentDidMount() { }
 
     getEdiDate() {
         let dateObj = new Date();
@@ -47,13 +47,27 @@ export default class DGFavorites extends React.Component {
 
     onNavigationStateChange = (data) => {
         Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
-        // const { url } = data;
+        const { url } = data;
 
         // this.setState({ currentUrl: url })
+        const urlArr = url.split("?");
+        if (urlArr[0].indexOf("payResults.php") > -1) { this.paymentResultsFound = true; }
+    }
 
-        // !If you have other redirect urls when navigating you might want 
-        // to trigger the above setState only if the url is NOT a redirection one,
-        // so you don't force a re-render for redirection urls!
+    backFromWebView = (event) => {
+        // Don't try to print out the event by itself. It'll stall the WebView and component.
+        Config.log(5, "DGPayments: backFromWebView: event.nativeEvent: ", event.nativeEvent);
+
+        if (this.paymentResultsFound) {
+            alert("Receipt Detected!");
+            try {
+                const payObj = JSON.parse(event.nativeEvent.data);
+                Config.log(5, "DGPayments: backFromWebView: payObj: ", payObj);
+            }
+            catch (err) {
+                Config.log(1, "DGPayments: backFromWebView: JSON.parse: ERROR: ", err);
+            }
+        }
     }
 
     render() {
@@ -62,20 +76,30 @@ export default class DGFavorites extends React.Component {
         const newMKey = "Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==";
         const newAmt = "1000";
 
+        const inOrder = this.props.navigation.state.params.order;
+        const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
+        const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
+        const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "1000");
+        const newOrderID = (Config.exists("receipt_code", inOrder) ? "" + inOrder.receipt_code : "abcd1234");
+        const newCustName = (Config.exists("cust_name", inOrder) ? "" + inOrder.cust_name : "John");
+        const newCustPhone = (Config.exists("cust_phone", inOrder) ? "" + inOrder.cust_phone : "0123456789");
+        const newCustEmail = (Config.exists("cust_email", inOrder) ? "" + inOrder.cust_email : "gun1%40infinisoft.co.kr");
+
         let paramsObj = {
             PayMethod: "CARD",  // REQUIRED
-            GoodsCnt: "1",  // REQUIRED
-            GoodsName: "Food item",  // REQUIRED
+            GoodsCnt: newQty,  // REQUIRED
+            GoodsName: newItem,  // REQUIRED
             Amt: newAmt,  // REQUIRED
-            Moid: "mnoid1234567890",
+            Moid: newOrderID,
             MID: newMID,  // REQUIRED
-            ReturnURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",  // REQUIRED
-            // ResultYN: "N",
+            // ReturnURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",
+            ReturnURL: "https://damogoapi.wcoding.com:8844/html/payResults.php",  // REQUIRED
+            ResultYN: "Y",
             // RetryURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",
             // mallUserID: "mn_test",
-            BuyerName: "mn_John",  // REQUIRED
-            BuyerTel: "012345678",  // REQUIRED
-            BuyerEmail: "gun1%40infinisoft.co.kr",  // REQUIRED
+            BuyerName: newCustName,  // REQUIRED
+            BuyerTel: newCustPhone,  // REQUIRED
+            BuyerEmail: newCustEmail,  // REQUIRED
             // OfferingPeriod: "2016.1.25+%7E+2016.5.25",
             EncodingType: "utf-8",
             FORWARD: "N",  // REQUIRED
@@ -83,9 +107,9 @@ export default class DGFavorites extends React.Component {
             MerchantKey: newMKey,  // REQUIRED
             // EncryptData: "NDFhOTA5NTViMGNmNTdhOGEyYWM3ZTU1MTBiMzM0ODQ%3D",  // REQUIRED (ediDate + MID + Amt + MerchantKey)
             EncryptData: this.makeEncKey(newEdiDate, newMID, newAmt, newMKey),  // REQUIRED (ediDate + MID + Amt + MerchantKey)
-            MallIP: "127.0.0.1",  // REQUIRED
+            MallIP: "52.79.241.184",  // REQUIRED
             UserIP: "127.0.0.1",  // REQUIRED
-            MallResultFWD: "N",  // REQUIRED  // Whether to call your own result page or Innopay's
+            MallResultFWD: "Y",  // REQUIRED  // Whether to call your own result page or Innopay's
             device: "mobile",  // REQUIRED
             // BrowserType: "",
             // MallReserved: "",
@@ -105,14 +129,19 @@ export default class DGFavorites extends React.Component {
 
         const paramsStr = paramsArr.join("&");
 
+        // let jsCode = `window.ReactNativeWebView.postMessage(document.body.innerHTML);`;
+
         return (
             <WebView
                 // source={{ uri: 'https://www.google.com/' }}
+                // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
                 source={{ uri: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?' + paramsStr }}
                 style={styles.webview}
                 onNavigationStateChange={this.onNavigationStateChange}
                 startInLoadingState={true}
                 useWebKit={true}
+                // injectedJavaScript={jsCode}
+                onMessage={this.backFromWebView}
             />
         );
     }
