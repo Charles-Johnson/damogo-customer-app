@@ -286,7 +286,7 @@ class ApiConn {
     }
 
     createOrder = function (inStoreId, inProductId, inQty, inTotalPrice, inDistance) {
-        Config.log(3, "ApiConn: buyOffers: inProductId:", inProductId, "inQty:", inQty);
+        Config.log(3, "ApiConn: createOrder: inProductId:", inProductId, "inQty:", inQty);
 
         const jsonObj = {
             route: 'create_order',
@@ -305,7 +305,7 @@ class ApiConn {
         return new Promise((resolve, reject) => {
             this.fetchJson('damogo_cust/order', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: buyOffers: result:", result);
+                    Config.log(5, "ApiConn: createOrder: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {
@@ -318,24 +318,53 @@ class ApiConn {
         });
     }
 
-    orderPaid = function (inReceiptCode, inTransID, inConfirmCode, inAmt) {
-        Config.log(3, "ApiConn: buyOffers: inReceiptCode:", inReceiptCode);
+    orderPaid = function (inReceiptCode, inType, inAmt, inTransID, inTransDate, inAuthCode, inResultCode, inResponse) {
+        Config.log(3, "ApiConn: orderPaid: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
             route: 'order_paid',
             session_id: Config.sessionToken,
             params: {
                 receipt_code: inReceiptCode,
-                ext_trans_id: inTransID,
-                ext_confirm_code: inConfirmCode,
+                type: inType,
                 ext_amt: inAmt,
+                ext_trans_id: inTransID,
+                ext_trans_date: inTransDate,
+                ext_auth_code: inAuthCode,
+                ext_result_code: inResultCode,
+                ext_response: inResponse
             }
         }
 
         return new Promise((resolve, reject) => {
             this.fetchJson('damogo_cust/order', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: buyOffers: result:", result);
+                    Config.log(5, "ApiConn: orderPaid: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
+
+    orderCancel = function (inReceiptCode) {
+        Config.log(3, "ApiConn: orderCancel: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'order_cancel',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: orderCancel: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {

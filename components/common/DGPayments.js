@@ -59,14 +59,20 @@ export default class DGFavorites extends React.Component {
         Config.log(5, "DGPayments: backFromWebView: event.nativeEvent: ", event.nativeEvent);
 
         if (this.paymentResultsFound) {
-            alert("Receipt Detected!");
+            // alert("Receipt Detected!");
             try {
                 const payObj = JSON.parse(event.nativeEvent.data);
                 Config.log(5, "DGPayments: backFromWebView: payObj: ", payObj);
+
+                if (Config.exists('success', this.props.navigation.state.params)) { this.props.navigation.state.params.success(payObj); }
             }
             catch (err) {
                 Config.log(1, "DGPayments: backFromWebView: JSON.parse: ERROR: ", err);
+
+                if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
             }
+
+            this.props.navigation.goBack();
         }
     }
 
@@ -74,7 +80,6 @@ export default class DGFavorites extends React.Component {
         const newEdiDate = this.getEdiDate();
         const newMID = "testpay01m";
         const newMKey = "Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==";
-        const newAmt = "1000";
 
         const inOrder = this.props.navigation.state.params.order;
         const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
@@ -93,7 +98,7 @@ export default class DGFavorites extends React.Component {
             Moid: newOrderID,
             MID: newMID,  // REQUIRED
             // ReturnURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",
-            ReturnURL: "https://damogoapi.wcoding.com:8844/html/payResults.php",  // REQUIRED
+            ReturnURL: Config.apiUrl + "html/payResults.php",  // REQUIRED
             ResultYN: "Y",
             // RetryURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",
             // mallUserID: "mn_test",

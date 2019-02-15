@@ -95,7 +95,8 @@ export default class OfferDetail extends React.Component {
         this.setState({ refreshing: true, });
 
         if (this.receipt_code === "") {
-            ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
+            // ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
+            ApiConn.getOfferDetails(this.store_id, this.product_id)
                 .then((results) => {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
@@ -187,21 +188,22 @@ export default class OfferDetail extends React.Component {
         this.setState({ displayQR: false, });
     }
 
-    buyConfirmed = () => {
-        Config.log(3, "OfferDetail: closeModalRating.");
-        this.setState({ refreshing: true, });
+    buySuccess = (payObj) => {
+        Config.log(3, "OfferDetail: buySuccess.");
+        // this.setState({ refreshing: true, });
 
-        ApiConn.createOrder(
-            this.offer.store_id,
-            this.offer.product_id,
-            this.state.offer_qty,
-            (this.state.offer_qty * this.offer.sale_price),
-            this.offer.distance
+        ApiConn.orderPaid(
+            payObj.MOID,
+            payObj.PayMethod,
+            payObj.Amt,
+            payObj.TID,
+            payObj.AuthDate,
+            payObj.AuthCode,
+            payObj.ResultCode + payObj.ResultMsg,
+            JSON.stringify(payObj)
         )
             .then((result) => {
-                Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
-
-                this.order_id = result;
+                Config.log(3, "OfferDetail: buySuccess: orderPaid: SUCCESS: result:", result);
 
                 this.setState({ refreshing: false, });
 
@@ -209,88 +211,107 @@ export default class OfferDetail extends React.Component {
 
                 if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
                     && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
-                    this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
+                    this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's component, as well.
             })
             .catch((error) => {
-                Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+                Config.log(1, "OfferDetail: buySuccess: orderPaid: CATCH: error:", error, typeof error);
+
+                this.buyFailure();
+            });
+    }
+
+    buyFailure = () => {
+        Config.log(3, "OfferDetail: buyFailure.");
+
+        ApiConn.orderCancel(this.receipt_code)
+            .then(() => {
+                Config.log(5, "OfferDetail: buySuccess: orderCancel.");
 
                 this.setState({ refreshing: false, });
+            })
+            .catch((error) => {
+                Config.log(1, "OfferDetail: buySuccess: orderCancel: CATCH: error:", error);
 
-                try {
-                    const errObj = JSON.parse(error);
+                this.setState({ refreshing: false, });
+            });
 
-                    if (errObj.message === "INSUFFICENT_ITEMS") {
-                        Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
-                    } else {
-                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+        Alert.alert(
+            Config.i18n("alertBuyProblemTitle"),
+            Config.i18n("alertBuyProblemText"),
+            [
+                {
+                    text: Config.i18n("alertOk"),
+                    onPress: () => {
+                        Config.log(5, "OfferDetail: buyFailure: alert: OK!");
                     }
                 }
-                catch (err) {
-                    Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
-                }
-            });
+            ]
+        );
     }
 
     buyButtonPressed() {
         if (Config.sessionToken !== "") {
-
-            const newOrder = {
-                offer_qty: this.state.offer_qty,
-                product_name,
-                total_price: (this.state.offer_qty * this.offer.sale_price),
-                receipt_code,
-                cust_name,
-                cust_phone,
-                cust_email
-            }
-
-            this.props.navigation.navigate("DGPayment", { order: newOrder, success: this.buyConfirmed, });
 
             // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
             //     [
             //         { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
             //         {
             //             text: Config.i18n("alertOk"), onPress: () => {
-            //                 this.setState({ refreshing: true, });
+            this.setState({ refreshing: true, });
 
-            //                 ApiConn.createOrder(
-            //                     this.offer.store_id,
-            //                     this.offer.product_id,
-            //                     this.state.offer_qty,
-            //                     (this.state.offer_qty * this.offer.sale_price),
-            //                     this.offer.distance
-            //                 )
-            //                     .then((result) => {
-            //                         Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
+            const total_price = this.state.offer_qty * this.offer.sale_price;
 
-            //                         this.order_id = result;
+            ApiConn.createOrder(
+                this.offer.store_id,
+                this.offer.product_id,
+                this.state.offer_qty,
+                total_price,
+                this.offer.distance
+            )
+                .then((result) => {
+                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
 
-            //                         this.setState({ refreshing: false, });
+                    // this.order_id = result;
+                    this.receipt_code = result;
 
-            //                         this.getOfferDetail();  // Get the info again, and refresh display!
+                    const newOrder = {
+                        offer_qty: this.state.offer_qty,
+                        product_name: this.offer.product_name,
+                        total_price: total_price,
+                        receipt_code: this.receipt_code,
+                        cust_name: Config.name,
+                        cust_phone: Config.phone,
+                        cust_email: Config.email
+                    }
 
-            //                         if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
-            //                             && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
-            //                             this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
-            //                     })
-            //                     .catch((error) => {
-            //                         Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+                    this.props.navigation.navigate("DGPayments", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });
 
-            //                         this.setState({ refreshing: false, });
+                    // this.setState({ refreshing: false, });
 
-            //                         try {
-            //                             const errObj = JSON.parse(error);
+                    // this.getOfferDetail();  // Get the info again, and refresh display!
 
-            //                             if (errObj.message === "INSUFFICENT_ITEMS") {
-            //                                 Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
-            //                             } else {
-            //                                 Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
-            //                             }
-            //                         }
-            //                         catch (err) {
-            //                             Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
-            //                         }
-            //                     });
+                    // if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
+                    //     && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
+                    //     this.props.navigation.state.params.refreshStoreOffers();  // Refresh the component's list, as well.
+                })
+                .catch((error) => {
+                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+
+                    this.setState({ refreshing: false, });
+
+                    try {
+                        const errObj = JSON.parse(error);
+
+                        if (errObj.message === "INSUFFICENT_ITEMS") {
+                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
+                        } else {
+                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                        }
+                    }
+                    catch (err) {
+                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
+                    }
+                });
             //             }
             //         },
             //     ]
@@ -384,9 +405,13 @@ export default class OfferDetail extends React.Component {
                     );
                 }
                 else {
-                    const dateTimeArr = this.offer.pickedup_datetime.split(" ");
-                    const newDate = dateTimeArr[0];
-                    const newTime = Config.i18nTime(dateTimeArr[1]);
+                    let newDate = "";
+                    let newTime = "";
+                    if (this.offer.pickedup_datetime !== '') {
+                        const dateTimeArr = this.offer.pickedup_datetime.split(" ");
+                        newDate = dateTimeArr[0];
+                        newTime = Config.i18nTime(dateTimeArr[1]);
+                    }
 
                     lowerBody = (
                         <View style={styles.lowerBodyBoughtWrapper}>

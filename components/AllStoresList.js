@@ -237,7 +237,7 @@ export default class AllStoresList extends React.Component {
                             onClose={() => this.closeFilter()}
                         />
                     ) : null}
-                    {(Config.allOffers.length > 0) ? (
+                    {(!this.state.refreshing && Config.allOffers.length > 0) ? (
                         <FlatList
                             style={styles.flatList}
                             data={Config.allOffers}

@@ -118,7 +118,8 @@ export default class AllReceipts extends React.Component {
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: thisItem.store_id, product_id: thisItem.product_id, order_id: thisItem.order_id, refresh: () => { }, })}
+                // onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: thisItem.store_id, product_id: thisItem.product_id, order_id: thisItem.order_id, refresh: () => { }, })}
+                onPress={() => this.props.navigation.navigate("OfferDetail", { receipt_code: thisItem.receipt_code, })}
             >
                 <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />

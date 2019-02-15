@@ -333,7 +333,7 @@ class Config {
             returnStr = this.i18n("timeFormat", [hours, timeArr[1], marker]);
         }
         else {
-            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
+            // this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
         }
 
         return returnStr;
