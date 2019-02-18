@@ -378,8 +378,8 @@ class Lang {
                 offerQtyAndPrice: "총 금액: {{0}}x {{1}} = {{2}}",
                 alertBuyButtonTitle: "메뉴를 구매하시겠어요?",
                 alertBuyButtonText: "확인 버튼 클릭 시 구매가 완료됩니다. 매장에서 현장 결제 후 픽업할 수 있어요.",
-                alertBuyProblemTitle: "Problem with Payment",
-                alertBuyProblemText: "There was an unexpected problem processing your payment. Please try again.",
+                alertBuyProblemTitle: "결제 시스템 오류",
+                alertBuyProblemText: "예상치 못한 문제로 결제를 완료하지 못했어요. 다시 시도해주세요.",
                 // Profile
                 placeholderName: "이름",
                 buttonSaveProfile: "프로필 저장",

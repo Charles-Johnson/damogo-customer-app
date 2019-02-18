@@ -188,20 +188,23 @@ export default class OfferDetail extends React.Component {
         this.setState({ displayQR: false, });
     }
 
-    buySuccess = (payObj) => {
+    buySuccess = () => {
         Config.log(3, "OfferDetail: buySuccess.");
         // this.setState({ refreshing: true, });
 
-        ApiConn.orderPaid(
-            payObj.MOID,
-            payObj.PayMethod,
-            payObj.Amt,
-            payObj.TID,
-            payObj.AuthDate,
-            payObj.AuthCode,
-            payObj.ResultCode + payObj.ResultMsg,
-            JSON.stringify(payObj)
-        )
+        // Order payment is not taken care of by ONLY the PHP backend, as it is called directly from the payment gateway.
+        // We just need to make sure the order is fully paid.
+        // ApiConn.orderPaid(
+        //     payObj.MOID,
+        //     payObj.PayMethod,
+        //     payObj.Amt,
+        //     payObj.TID,
+        //     payObj.AuthDate,
+        //     payObj.AuthCode,
+        //     payObj.ResultCode + ": " + payObj.ResultMsg,
+        //     JSON.stringify(payObj)
+        // )
+        ApiConn.checkFullPayment(this.receipt_code)
             .then((result) => {
                 Config.log(3, "OfferDetail: buySuccess: orderPaid: SUCCESS: result:", result);
 
@@ -216,7 +219,7 @@ export default class OfferDetail extends React.Component {
             .catch((error) => {
                 Config.log(1, "OfferDetail: buySuccess: orderPaid: CATCH: error:", error, typeof error);
 
-                this.buyFailure();
+                this.buyFailure();  // If not fully paid on the one payment transaction, cancel the whole order.
             });
     }
 
@@ -225,12 +228,12 @@ export default class OfferDetail extends React.Component {
 
         ApiConn.orderCancel(this.receipt_code)
             .then(() => {
-                Config.log(5, "OfferDetail: buySuccess: orderCancel.");
+                Config.log(5, "OfferDetail: buyFailure: orderCancel.");
 
                 this.setState({ refreshing: false, });
             })
             .catch((error) => {
-                Config.log(1, "OfferDetail: buySuccess: orderCancel: CATCH: error:", error);
+                Config.log(1, "OfferDetail: buyFailure: orderCancel: CATCH: error:", error);
 
                 this.setState({ refreshing: false, });
             });
@@ -261,12 +264,15 @@ export default class OfferDetail extends React.Component {
 
             const total_price = this.state.offer_qty * this.offer.sale_price;
 
+            const callID = Config.getUUID();
+
             ApiConn.createOrder(
                 this.offer.store_id,
                 this.offer.product_id,
                 this.state.offer_qty,
                 total_price,
-                this.offer.distance
+                this.offer.distance,
+                callID
             )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
@@ -281,7 +287,8 @@ export default class OfferDetail extends React.Component {
                         receipt_code: this.receipt_code,
                         cust_name: Config.name,
                         cust_phone: Config.phone,
-                        cust_email: Config.email
+                        cust_email: Config.email,
+                        callID: callID
                     }
 
                     this.props.navigation.navigate("DGPayments", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });

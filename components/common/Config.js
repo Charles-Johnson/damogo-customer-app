@@ -18,6 +18,8 @@ class Config {
 
     customerServiceEmail = "cs@damogo.co.kr";
 
+    paymentSecretUuid = 'f3606d20-3355-11e9-b210-d663bd873d93';
+
     LOG_LEVEL = 5;  // EDIT THIS VALUE IN build.json!
     // STUB_DATA = true;
     STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
@@ -684,6 +686,29 @@ class Config {
 
         return now;
     }
+
+    // Gets a v4 UUID.
+    getUUID(a) {
+        return a           // if the placeholder was passed, return
+            ? (              // a random number from 0 to 15
+                a ^            // unless b is 8,
+                Math.random()  // in which case
+                * 16           // a random number from
+                >> a / 4         // 8 to 11
+            ).toString(16) // in hexadecimal
+            : (
+                [1e7] +        // 10000000 +
+                -1e3 +         // -1000 +
+                -4e3 +         // -4000 +
+                -8e3 +         // -80000000 +
+                -1e11          // -100000000000,
+            ).replace(     // replacing
+                /[018]/g,    // zeroes, ones, and eights with
+                this.getUUID            // random hex digits
+            );
+    }
+
+
 
     // =======================================================================
     // STUB DATA

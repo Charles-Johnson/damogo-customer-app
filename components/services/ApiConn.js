@@ -298,7 +298,7 @@ class ApiConn {
                 lat: Config.lat,
                 lon: Config.lon,
                 distance: inDistance,
-                total_price: inTotalPrice,
+                total_price: inTotalPrice
             }
         }
 
@@ -340,6 +340,31 @@ class ApiConn {
             this.fetchJson('damogo_cust/order', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: orderPaid: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+    }
+
+    checkFullPayment = function (inReceiptCode) {
+        Config.log(3, "ApiConn: checkFullPayment: inReceiptCode:", inReceiptCode);
+
+        const jsonObj = {
+            route: 'check_order_paid',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+            }
+        }
+
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: checkFullPayment: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {

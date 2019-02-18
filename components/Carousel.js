@@ -61,7 +61,7 @@ export default class Carousel extends React.Component {
                 // backgroundColor: 'cyan',
                 // borderWidth: 1, borderColor: 'red',
             }}>
-                <TouchableOpacity style={{
+                {/* <TouchableOpacity style={{
                     position: 'absolute',
                     top: 0,
                     left: 0,
@@ -80,7 +80,7 @@ export default class Carousel extends React.Component {
                         borderWidth: 1,
                         borderRadius: 7,
                     }}>PAYMENT</DGText>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <DGLanguageToggle
                     textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                     onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
