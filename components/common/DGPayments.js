@@ -61,22 +61,24 @@ export default class DGFavorites extends React.Component {
 
     onNavigationStateChange = (data) => {
         Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
-        const { url } = data;
 
-        // this.setState({ currentUrl: url })
-        const urlArr = url.split("?");
-        if (urlArr[0].indexOf("payResults.php") > -1) {
-            this.paymentResultsFound = true;
-        }
-        else if (this.paymentResultsFound && urlArr[0].indexOf("paySuccess.php") > -1) {
-            Config.log(1, "DGPayments: onNavigationStateChange: Payment received!");
+        if (data.loading === false) {
+            // this.setState({ currentUrl: url })
+            const urlArr = data.url.split("?");
 
-            if (Config.exists('success', this.props.navigation.state.params)) { this.props.navigation.state.params.success(); }
-        }
-        else if (this.paymentResultsFound) {
-            Config.log(1, "DGPayments: onNavigationStateChange: Bad payment received.");
+            if (urlArr[0].indexOf("payResults.php") > -1) {
+                this.paymentResultsFound = true;
+            }
+            else if (this.paymentResultsFound && urlArr[0].indexOf("paySuccess.php") > -1) {
+                Config.log(1, "DGPayments: onNavigationStateChange: Payment received!");
 
-            if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
+                if (Config.exists('success', this.props.navigation.state.params)) { this.props.navigation.state.params.success(); }
+            }
+            else if (this.paymentResultsFound) {
+                Config.log(1, "DGPayments: onNavigationStateChange: Bad payment received.");
+
+                if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
+            }
         }
     }
 
