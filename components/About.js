@@ -20,13 +20,14 @@ export default class AboutDamogo extends React.Component {
 
         // const thisName = "FAQ";
         const thisName = this.props.navigation.state.params.name;
-        let List = <DGText style={styles.bodyText}>{Config.i18n("aboutDamogo")}</DGText>
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView>
                     <View style={styles.body}>
-                        {List}
+                        <DGText style={styles.bodyText}>{Config.i18n("aboutDamogo")}</DGText>
+                        <DGText style={styles.legalInfo}>{Config.i18n("aboutDamogoLegalInfo")}</DGText>
                     </View>
                 </ScrollView>
             </View>
@@ -40,6 +41,12 @@ const styles = StyleSheet.create({
     },
     bodyText: {
         marginTop: 5,
+        flexWrap: 'wrap',
+        lineHeight: 20,
+    },
+    legalInfo: {
+        fontSize: 14,
+        marginTop: 20,
         flexWrap: 'wrap',
         lineHeight: 20,
     },

@@ -3,7 +3,7 @@
         "status": "a",
         "major": 0,
         "minor": 3,
-        "maintenance": 1
+        "maintenance": 2
     },
     "debug": 5,
     "apiUrl": "https://damogoapi.wcoding.com:8844/",
