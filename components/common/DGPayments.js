@@ -16,7 +16,8 @@ import sha256 from '../services/SHA256';
 import { WebView } from "react-native-webview";
 
 export default class DGFavorites extends React.Component {
-    paymentResultsFound = false;
+
+    paymentResultHandled = false;
 
     componentDidMount() {
         this.backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -60,24 +61,33 @@ export default class DGFavorites extends React.Component {
     }
 
     onNavigationStateChange = (data) => {
-        Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
+        // Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
 
-        if (data.loading === false) {
+        if (!this.paymentResultHandled && data.loading === false) {
+            Config.log(5, "DGPayments: onNavigationStateChange: Data loaded: data:", data);
             // this.setState({ currentUrl: url })
             const urlArr = data.url.split("?");
 
-            if (urlArr[0].indexOf("payResults.php") > -1) {
-                this.paymentResultsFound = true;
-            }
-            else if (this.paymentResultsFound && urlArr[0].indexOf("paySuccess.php") > -1) {
-                Config.log(1, "DGPayments: onNavigationStateChange: Payment received!");
+            // Tried branching with a boolean after reaching payResults.php, but it seems the header redirect in payResults.php
+            // causes the browser to not even consider payResults in onNavigationStateChange(). So, make sure the two files
+            // paySuccess.php and payFailure.php are handled and for random weird pages, the user is expected to just hit the back button.
+            if (urlArr[0].indexOf("paySuccess.php") > -1) {
+                Config.log(3, "DGPayments: onNavigationStateChange: Payment received!");
 
-                if (Config.exists('success', this.props.navigation.state.params)) { this.props.navigation.state.params.success(); }
+                if (!this.paymentResultHandled && Config.exists('success', this.props.navigation.state.params)) {
+                    this.paymentResultHandled = true;
+                    this.props.navigation.state.params.success();
+                    this.props.navigation.goBack();
+                }
             }
-            else if (this.paymentResultsFound) {
+            else if (urlArr[0].indexOf("payFailure.php") > -1) {
                 Config.log(1, "DGPayments: onNavigationStateChange: Bad payment received.");
 
-                if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
+                if (!this.paymentResultHandled && Config.exists('failure', this.props.navigation.state.params)) {
+                    this.paymentResultHandled = true;
+                    this.props.navigation.state.params.failure();
+                    this.props.navigation.goBack();
+                }
             }
         }
     }
