@@ -100,7 +100,7 @@ class ApiConn {
         // Determine distances for all items.
         for (let i = 0; i < inOffers.length; i++) {
             // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-            if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i] !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
+            if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i].lat !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
                 inOffers[i].distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(inOffers[i].lat), parseFloat(inOffers[i].lon)).toFixed(1);
                 // inOffers[i].distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
                 // inOffers[i].distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
@@ -451,6 +451,15 @@ class ApiConn {
             this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
+
+                    // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
+                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
+                        result.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.lat), parseFloat(result.lon)).toFixed(1);
+                        // result.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
+                        // result.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
+                    }
+                    else result.distance = 0;
+
                     resolve(result);
                 })
                 .catch((error) => {
@@ -481,6 +490,16 @@ class ApiConn {
                 this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                     .then((result) => {
                         Config.log(5, "ApiConn: getStoreoffers: result:", result);
+
+                        if (Config.exists("store", result)) {
+                            if (result.store.lat !== null && !isNaN(result.store.lat) && result.store.lat !== 0 && result.store.lon !== null && !isNaN(result.store.lon) && result.store.lon !== 0) {
+                                result.store.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.store.lat), parseFloat(result.store.lon)).toFixed(1);
+                                // result.store.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
+                                // result.store.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
+                            }
+                            else result.store.distance = 0;
+                        }
+
                         resolve(result);
                     })
                     .catch((error) => {
@@ -534,7 +553,9 @@ class ApiConn {
             route: 'check_in_and_get_profile',
             session_id: Config.sessionToken,
             device_id: Config.deviceToken,
-            params: {}
+            params: {
+                lang: Config.lang,
+            }
         }
 
         if (Config.STUB_DATA)

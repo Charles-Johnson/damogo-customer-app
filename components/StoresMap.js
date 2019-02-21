@@ -152,7 +152,7 @@ export default class StoreMap extends React.Component {
             allPoints.push({
                 itemIdx: index,
                 id: thisItem.store_id,
-                name: thisItem.store_name,
+                name: Config.i18nName(thisItem.store_name),
                 type: thisItem.store_type,
                 numOffers: thisItem.offer_qty,
                 postalAddress: thisItem.postal_address,
@@ -322,7 +322,7 @@ export default class StoreMap extends React.Component {
                 onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
             >
                 <View style={styles.itemNameWrapper}>
-                    <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                    <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                 </View>
                 <View style={styles.itemDetailsWrapper}>
                     <View style={styles.itemInfoWrapper}>
@@ -343,7 +343,7 @@ export default class StoreMap extends React.Component {
                 </View>
                 <View style={styles.itemRightWrapper}>
                     <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemInfoWrapper}>

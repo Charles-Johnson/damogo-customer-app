@@ -37,6 +37,11 @@ export default class AllStoresList extends React.Component {
 
         Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
+        if (typeof Config.newStoreNotification === 'function') {
+            Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
+            Config.notificationNavigation = null;
+        }
+
         // Get templates from API server from beginning.
         this.refreshList();
     }
@@ -98,6 +103,10 @@ export default class AllStoresList extends React.Component {
                 onEndEditing={(evt) => { this.refreshList(); }}
                 value={Config.filterSearch}
                 icon={'\uf002'}
+                iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
+                iconRight={'\uf00d'}
+                iconRightWrapperStyle={{ width: 20, paddingRight: 0, }}
+                iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
             />
         );
     }
@@ -128,7 +137,7 @@ export default class AllStoresList extends React.Component {
         else {
             // picOverlay = (
             //     <View style={styles.tilePicPriceOverlay}>
-            //         {/* <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText> */}
+            //         {/* <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText> */}
             //         <View style={styles.itemPriceLeftWrapper}>
             //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
             //         </View>
@@ -173,7 +182,7 @@ export default class AllStoresList extends React.Component {
                     <View style={styles.tileLower}>
                         <View style={styles.tileLowerTop}>
                             <View style={styles.tileStoreNameWrapper}>
-                                <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText>
+                                <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
                                 <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
@@ -273,6 +282,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     searchText: {
+        flex: 1,
         fontSize: 12,
     },
     mainBody: {

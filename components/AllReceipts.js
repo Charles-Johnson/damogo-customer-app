@@ -129,10 +129,10 @@ export default class AllReceipts extends React.Component {
                         <DGText style={styles.itemNameText}>{thisItem.offer_qty}x {thisItem.product_name}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
-                        <View>
+                        <View style={styles.itemDetailsWrapper}>
                             {/* <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText> */}
                             <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText>
-                            <DGText style={styles.numOffersText}>{thisItem.store_name}</DGText>
+                            <DGText style={styles.numOffersText}>{Config.i18nName(thisItem.store_name)}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
@@ -225,9 +225,15 @@ const styles = StyleSheet.create({
     itemRightLowerWrapper: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        // backgroundColor: 'yellow',
+    },
+    itemDetailsWrapper: {
+        flex: 1,
     },
     itemPricesWrapper: {
         flexDirection: 'row',
+        width: 82,
+        // backgroundColor: 'pink',
     },
     itemPriceLeftWrapper: {
         // borderWidth: 1, borderColor: 'red',

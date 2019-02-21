@@ -345,7 +345,7 @@ export default class OfferDetail extends React.Component {
         // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
         let offerQty = null;
-        if (this.offer.offer_state === 'U') {
+        if (this.offer.receipt_code === "" && this.offer.offer_state === 'U') {
             let allQtys = [];
             if (Config.exists("offer_qty", this.offer)) {
                 // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
@@ -377,11 +377,12 @@ export default class OfferDetail extends React.Component {
         let notifyBell = null;
 
         if (this.offer.receipt_code !== "") {  // If there's a receipt_code, it's S or P.
-            Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id);
+            Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id, "this.offer.order_status_code:", this.offer.order_status_code);
             if (this.offer.customer_user_id !== ""
                 && Config.user_id !== ""
-                && this.offer.customer_user_id === ("" + Config.user_id)
-                && this.offer.offer_state !== 'C') {
+                && ("" + this.offer.customer_user_id) === ("" + Config.user_id)
+                && this.offer.order_status_code !== 'C'
+            ) {
 
                 orderQtyAndPrice = (
                     <DGText style={styles.lowerBodyQtyAndPrice}>
@@ -395,7 +396,7 @@ export default class OfferDetail extends React.Component {
                     </TouchableOpacity>
                 );
 
-                if (this.offer.offer_state === 'S') {
+                if (this.offer.order_status_code === 'S') {
                     lowerBody = (
                         <View style={styles.lowerBodyBoughtWrapper}>
                             <View style={styles.lowerBodyBoughtTextWrapper}>
@@ -507,9 +508,9 @@ export default class OfferDetail extends React.Component {
                         <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                         <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                     </View> */}
-                    <View style={styles.distanceAndAddressWraper}>
+                    <View style={styles.distanceAndAddressWrapper}>
                         <View style={styles.storeAndDistanceWrapper}>
-                            <DGText style={styles.storeNameText}>{this.offer.store_name}</DGText>
+                            <DGText style={styles.storeNameText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.postalAddressText}>{this.offer.postal_address}</DGText>
                         </View>
                         <View style={styles.distanceWrapper}>
@@ -531,7 +532,7 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
                             <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
-                            {/* <DGText style={styles.pickupText}>{this.offer.store_name}</DGText>
+                            {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>
                         {notifyBell}
@@ -604,6 +605,7 @@ export default class OfferDetail extends React.Component {
                     visible={this.state.displayQR}
                     onRequestClose={() => this.closeModalQR()}
                     qrData={{ receipt_code: receipt_code }}
+                    title={this.offer.offer_qty + "x " + headerName}
                 />
             );
         }
@@ -757,7 +759,7 @@ const styles = StyleSheet.create({
         color: Styles.colors.textBlue,
         // backgroundColor: 'red',
     },
-    distanceAndAddressWraper: {
+    distanceAndAddressWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
         marginTop: 10,
@@ -771,8 +773,10 @@ const styles = StyleSheet.create({
         marginRight: 5,
     },
     storeNameText: {
+        fontSize: 18,
     },
     postalAddressText: {
+        fontSize: 14,
         color: Styles.colors.disabledGrey,
         lineHeight: 18,
     },

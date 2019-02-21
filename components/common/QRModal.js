@@ -85,7 +85,8 @@ export default class QRModal extends React.Component {
                             {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                         </TouchableOpacity>
                         <View style={styles.titleWrapper}>
-                            <DGText style={styles.titleText}>{Config.i18n("qrModalTitle")}</DGText>
+                            {/* <DGText style={styles.titleText}>{Config.i18n("qrModalTitle")}</DGText> */}
+                            <DGText style={styles.titleText}>{this.props.title}</DGText>
                         </View>
                         <View style={styles.descWrapper}>
                             <DGText style={styles.descText}>{Config.i18n("qrModalText")}</DGText>

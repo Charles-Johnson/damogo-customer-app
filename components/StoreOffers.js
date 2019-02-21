@@ -175,6 +175,11 @@ export default class StoreOffers extends React.Component {
         //         <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
         //     </View>
         // );
+        let descriptionWrapper = null;
+        if (this.store.description !== null && this.store.description !== '') {
+            descriptionWrapper = (<DGText style={styles.descriptionText}>{this.store.description}</DGText>);
+        }
+
         const flatListHeader = (
             <View style={styles.listHeader}>
                 <View style={styles.upper}>
@@ -217,7 +222,7 @@ export default class StoreOffers extends React.Component {
                         <DGText style={styles.homepage}>{this.store.homepage}</DGText>
                     </View>
                 </View>
-                <DGText style={styles.descriptionText}>{this.store.description}</DGText>
+                {descriptionWrapper}
             </View>
         );
 
@@ -255,7 +260,7 @@ export default class StoreOffers extends React.Component {
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
                     left="back"
-                    title={this.store.store_name}
+                    title={Config.i18nName(this.store.store_name)}
                 // right={{
                 //     icon: '\uf1e0',
                 //     onPress: () => { Config.log(3, "StoreOffers: render: Header: right icon pressed."); },
@@ -393,6 +398,7 @@ const styles = StyleSheet.create({
         color: Styles.colors.disabledGrey,
         fontSize: 12,
         lineHeight: 14,
+        textAlign: 'center',
     },
     midRight: {
         flex: 1,
@@ -401,6 +407,7 @@ const styles = StyleSheet.create({
     },
     homepage: {
         lineHeight: 14,
+        textAlign: 'center',
     },
     descriptionText: {
         textAlign: 'center',

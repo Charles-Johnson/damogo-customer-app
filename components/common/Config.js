@@ -372,6 +372,19 @@ class Config {
     //     return returnStr;
     // }
 
+    // Converts the strings split by a slash. It is assumed the second part of the slash is English.
+    i18nName = function (inString) {
+        let returnStr = "";
+
+        if (typeof inString !== 'undefined' && inString !== null) {
+            const nameSplit = inString.split("/");
+            if (this.lang === "en" && nameSplit.length > 1) returnStr = nameSplit[1].trim();
+            else returnStr = nameSplit[0].trim();
+        }
+
+        return returnStr;
+    }
+
     // Toggling between languages.
     toggleLanguage() {
         if (this.lang === "en") {
@@ -524,12 +537,6 @@ class Config {
             }
 
             if (!filterOut) {
-                // Determine language for store names. A bit hacky --- probably better stored separately, but works for now.
-                const nameSplit = thisStore.store_name.split("/");
-                if (this.lang === "en" && nameSplit.length > 1) thisStore.store_name = nameSplit[1].trim();
-                else thisStore.store_name = nameSplit[0].trim();
-                this.log(5, "this: applyFilters: Store name selected:", thisStore.store_name);
-
                 if (thisStore.offer_qty > 0) listHasOffers.push(thisStore);
                 else listNoOffers.push(thisStore);
             }

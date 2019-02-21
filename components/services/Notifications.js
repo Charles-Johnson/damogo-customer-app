@@ -74,14 +74,14 @@ class Notifications {
                 // ANDROID: Remote notifications do not contain the channel 
                 //ID. You will have to specify this manually if you'd like to re-display the notification.
                 Config.log(5, 'Notifications: componentDidMount: onNotificationDisplayed:', inNotification);
-                this.unpackNotification(inNotification);
+                this.unpackNotification(inNotification, true);
             });
 
         // When app is already open.
         this.notificationListener = firebase.notifications().onNotification((inNotification) => {
             // Process your notification as required
             Config.log(5, 'Notifications: componentDidMount: onNotification:', inNotification);
-            this.unpackNotification(inNotification);
+            this.unpackNotification(inNotification, true);
 
             // Normally, if the app is already open and active,
             // notifications do not appear in the status bar.
@@ -96,7 +96,7 @@ class Notifications {
                 Config.log(5, 'Notifications: componentDidMount: onNotificationOpened:', inNotification);
 
                 const innerNotification = inNotification.notification;
-                this.unpackNotification(innerNotification);
+                this.unpackNotification(innerNotification, true);
             });
 
         // When app is not running, but was opened by a notification.
@@ -111,8 +111,8 @@ class Notifications {
                     // Get information about the notification that was opened
                     const innerNotification = inNotification.notification;
 
-                    Config.log(5, 'Notifications: componentDidMount: getInitialNotification: Opened with notification!', action, innerNotification);
-                    this.unpackNotification(innerNotification);
+                    // Config.log(5, 'Notifications: componentDidMount: getInitialNotification: Opened with notification!', action, innerNotification);
+                    this.unpackNotification(innerNotification, false);
                 }
             }).catch((error) => {
                 Config.log(5, 'Notifications: componentDidMount: getInitialNotification: Api call error', error);
@@ -159,7 +159,7 @@ class Notifications {
         firebase.notifications().displayNotification(inNotification);
     }
 
-    unpackNotification(inNotification) {
+    unpackNotification(inNotification, alreadyRunning) {
         Config.log(3, 'Notifications: unpackNotification: inNotification:', inNotification);
         if (typeof inNotification !== 'undefined' && inNotification !== null) {
             // Config.log(5, 'unpackNotification: Notification Received!');
@@ -168,80 +168,104 @@ class Notifications {
             if (Config.exists('_data', inNotification)) {
                 if (Config.exists('type', inNotification._data)) {
                     if (inNotification._data.type === "PICKEDUP") {
-                        Alert.alert(
-                            Config.i18n("notificationsPickedupTitle"),
-                            Config.i18n("notificationsPickedupText"),
-                            [
-                                // {
-                                //     text: Config.i18n("alertCancel"),
-                                //     onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                // },
-                                {
-                                    // text: Config.i18n("notificationsPickedupButton"),
-                                    text: Config.i18n("alertOk"),
-                                    onPress: () => {
-                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        if (alreadyRunning) {
+                            Alert.alert(
+                                Config.i18n("notificationsPickedupTitle"),
+                                Config.i18n("notificationsPickedupText"),
+                                [
+                                    // {
+                                    //     text: Config.i18n("alertCancel"),
+                                    //     onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                    // },
+                                    {
+                                        // text: Config.i18n("notificationsPickedupButton"),
+                                        text: Config.i18n("alertOk"),
+                                        onPress: () => {
+                                            Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                        Config.mainNavigation.navigate(  // Then open OfferDetails.
-                                            "OfferDetail",
-                                            {
-                                                receipt_code: inNotification._data.receipt_code,
-                                                action: "REVIEW",
-                                            });
+                                            Config.mainNavigation.navigate(  // Then open OfferDetails.
+                                                "OfferDetail",
+                                                {
+                                                    receipt_code: inNotification._data.receipt_code,
+                                                    action: "REVIEW",
+                                                });
+                                        }
                                     }
-                                }
-                            ],
-                        );
+                                ],
+                            );
+                        }
+                        else {
+                            // If notification was opened from the background, don't show alert, just go to the page in question.
+                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, action: "REVIEW", }); }
+                        }
                     }  // type === "PICKEDUP"
                     else if (inNotification._data.type === "CANCELLED") {
-                        Alert.alert(
-                            Config.i18n("notificationsCancelledTitle"),
-                            Config.i18n("notificationsCancelledText"),
-                            [
-                                {
-                                    text: Config.i18n("alertCancel"),
-                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                },
-                                {
-                                    text: Config.i18n("notificationsCancelledButton"),
-                                    onPress: () => {
-                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        if (alreadyRunning) {
+                            Alert.alert(
+                                Config.i18n("notificationsCancelledTitle"),
+                                Config.i18n("notificationsCancelledText"),
+                                [
+                                    {
+                                        text: Config.i18n("alertCancel"),
+                                        onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                    },
+                                    {
+                                        text: Config.i18n("notificationsCancelledButton"),
+                                        onPress: () => {
+                                            Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                        Config.mainNavigation.navigate(
-                                            "OfferDetail",
-                                            {
-                                                receipt_code: inNotification._data.receipt_code,
-                                            }
-                                        );
+                                            Config.mainNavigation.navigate(
+                                                "OfferDetail",
+                                                {
+                                                    receipt_code: inNotification._data.receipt_code,
+                                                }
+                                            );
+                                        }
                                     }
-                                }
-                            ],
-                        );
+                                ],
+                            );
+                        }
+                        else {
+                            // If notification was opened from the background, don't show alert, just go to the page in question.
+                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, }); }
+                        }
                     }  // type === "CANCELLED"
                     else if (inNotification._data.type === "NEWOFFER") {
-                        Alert.alert(
-                            Config.i18n("notificationsNewOfferTitle"),
-                            Config.i18n("notificationsNewOfferText", [inNotification._data.store_name]),
-                            [
-                                {
-                                    text: Config.i18n("alertCancel"),
-                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                },
-                                {
-                                    text: Config.i18n("notificationsNewOfferButton"),
-                                    onPress: () => {
-                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        if (alreadyRunning) {
+                            Alert.alert(
+                                Config.i18n("notificationsNewOfferTitle"),
+                                Config.i18n("notificationsNewOfferText", [Config.i18nName(inNotification._data.store_name)]),
+                                [
+                                    {
+                                        text: Config.i18n("alertCancel"),
+                                        onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                    },
+                                    {
+                                        text: Config.i18n("notificationsNewOfferButton"),
+                                        onPress: () => {
+                                            Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                        Config.mainNavigation.navigate(
-                                            "StoreOffers",
-                                            {
-                                                store_id: inNotification._data.store_id,
-                                            }
-                                        );
+                                            Config.mainNavigation.navigate(
+                                                "StoreOffers",
+                                                {
+                                                    store_id: inNotification._data.store_id,
+                                                }
+                                            );
+                                        }
                                     }
-                                }
-                            ],
-                        );
+                                ],
+                            );
+                        }
+                        else {
+                            // If notification was opened from the background, don't show alert, just go to the page in question.
+                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("StoreOffers", { store_id: inNotification._data.store_id, }); }
+                        }
                     }  // type === "NEWOFFER"
                 }  // type
             }  // _data
