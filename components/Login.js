@@ -67,7 +67,7 @@ export default class Login extends React.Component {
             var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
             Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
-            // Use the API to get the sessionToken! The second parameter, device_token, is optional and is not used for current versions.
+            // Use the API to get the sessionToken!
             var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
             Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
@@ -83,12 +83,12 @@ export default class Login extends React.Component {
 
                     // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-                    this.setState({ requestLoading: false, });
                     this.resetToMainDrawer();
 
                     // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                 }
                 else {
+                    this.setState({ requestLoading: false, });
                     throw { message: "Could not determine user." };
                 }
             }
@@ -110,7 +110,7 @@ export default class Login extends React.Component {
             }
         }
 
-        this.setState({ requestLoading: false });  // Always close this box after doing our work.
+        // this.setState({ requestLoading: false });  // Always close this box after doing our work.  // Causes Promise warning if already navigated away, above.
     }
 
     createAccount() {

@@ -4,9 +4,9 @@ import {
     TouchableOpacity,
     View,
     Modal,
+    Image,
     Switch,
     Picker,
-    TimePickerAndroid,
     Dimensions,
     ScrollView,
 } from 'react-native';
@@ -51,8 +51,10 @@ export default class FilterModal extends React.Component {
                     this.allUnits = [];  // Empty out the current contents (eg. default values)
                     for (let i = 0; i < unitOptions.length; i++) {  // Fill the picker options array.
                         const newOption = unitOptions[i]["name_" + Config.lang];
+                        const value = unitOptions[i].id
+                        Config.log(5, "VALUE: ", value);
                         // Config.log(5, "unitOptions[i]", unitOptions[i], "Config.lang", Config.lang, "newOption:", newOption);
-                        this.allUnits.push(<Picker.Item label={newOption} value={newOption} key={newOption} />);
+                        this.allUnits.push(<Picker.Item label={newOption} value={value} key={newOption} />);
                     }
                     this.setState({ toggleRefresh: !this.state.toggleRefresh });  // Force refresh.
                 }
@@ -98,15 +100,9 @@ export default class FilterModal extends React.Component {
         }
         this.setState({ toggleRefresh: !this.state.toggleRefresh, });
     }
+
     resetToDefault() {
-        defaultFilters = {
-            storesEnabled: ["REST", "GROC", "COFF", "BAKE"],
-            showFavoritesOnly: false,
-            showAvailableOnly: true,
-            filterLocationByMe: true,
-            showOnlyHood: "",
-        }
-        this.setState(defaultFilters);
+        this.setState(Config.defaultFilters);
     }
 
     modalClosing() {
@@ -125,8 +121,7 @@ export default class FilterModal extends React.Component {
         newFiltersToAsync.showFavoritesOnly = this.state.showFavoritesOnly;
         newFiltersToAsync.showAvailableOnly = this.state.showAvailableOnly;
         newFiltersToConfig.filterLocationByMe = this.state.filterLocationByMe;
-        newFiltersToConfig.showOnlyHood = this.state.showOnlylood;
-
+        newFiltersToConfig.showOnlyHood = this.state.showOnlyHood;
 
         Config.setToStorage("filters", JSON.stringify(newFiltersToAsync))
             .then(() => {
@@ -142,10 +137,11 @@ export default class FilterModal extends React.Component {
             })
         this.props.onClose();
     }
-    jsutCloseModal() {
-        this.props.onClose();
 
+    justCloseModal() {
+        this.props.onClose();
     }
+
     // async timePressed(inTime) {
     //     Config.log(3, "FilterModal: timePressed.");
     //     try {
@@ -199,17 +195,18 @@ export default class FilterModal extends React.Component {
                 animationType="slide"
                 transparent={false}
                 visible={true}
-                onRequestClose={() => this.jsutCloseModal()}
+                onRequestClose={() => this.justCloseModal()}
             >
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
 
                     <View style={styles.modalFilter}>
                         <View style={styles.modalHeader}>
-                            <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.jsutCloseModal()}>
+                            <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.justCloseModal()}>
                                 <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
                                 {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                             </TouchableOpacity>
-                            <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText>
+                            {/* <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText> */}
+                            <Image style={styles.modalFilterIconImage} source={Config.images.filterIcon} />
                             <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
                         </View>
                         <View style={styles.modalBody}>
@@ -252,11 +249,11 @@ export default class FilterModal extends React.Component {
                                 </View>
                             </View>
                             <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
-                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, }) }}>
+                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, showOnlyHood: "" }) }}>
                                     <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
                                     <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
                                 </TouchableOpacity>
-                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, }) }}>
+                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, showOnlyHood: 1 }) }}>
                                     <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
                                     <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
                                 </TouchableOpacity>
@@ -273,14 +270,14 @@ export default class FilterModal extends React.Component {
                                 </View>
                             </View>
                         </View>
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+                        <View style={styles.modalActionWrapper}>
                             <DGButton
-                                style={{ width: 160 }}
+                                style={styles.modalActionButton}
                                 text={Config.i18n("buttonReset")}
                                 onPress={() => this.resetToDefault()}
                             />
                             <DGButton
-                                style={{ width: 150 }}
+                                style={styles.modalActionButton}
                                 text={Config.i18n("buttonConfirm")}
                                 onPress={() => this.modalClosing()}
                             />
@@ -333,6 +330,10 @@ const styles = StyleSheet.create({
     },
     modalFilterIcon: {
         fontSize: 12,
+    },
+    modalFilterIconImage: {
+        width: 15,
+        height: 15,
     },
     modalHeaderText: {
         fontFamily: Styles.fonts.mainFontBold,
@@ -444,5 +445,12 @@ const styles = StyleSheet.create({
     showOnlyHoodPicker: {
         width: '100%',
         height: 35,
+    },
+    modalActionWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+    },
+    modalActionButton: {
+        width: 125,
     }
 });
