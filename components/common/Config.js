@@ -333,7 +333,7 @@ class Config {
             returnStr = this.i18n("timeFormat", [hours, timeArr[1], marker]);
         }
         else {
-            this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
+            // this.log(5, "Config.i18n: TIME KEY NOT FOUND: this.lang:", this.lang);
         }
 
         return returnStr;
@@ -485,65 +485,65 @@ class Config {
     };
 
 
-    applyFilter = function () {
-        // Config.allOffers
-        // Config.filters
-        // this.filters are always ment to be "stringify"
-        // was messing around with setting to asyncStorage(only string can be saved)
-        // not pretty, but working and can be changed after/ BUT if this.filters are object it should be stringify b4 setting to storage. hm can add json stringify on setToStorage function if it is object :\ just realized 
-        // Also tried to create separate function on parse and stringify, but found it unnecessary
-        // TODO
-        this.log(1, "Config: applyFilter: this.filters: ", JSON.parse(this.filters));
-        let filtersParsed = JSON.parse(this.filters);
+    applyFilters = function () {
 
-        if (true) { // in if statement just in case to create another scope, because always used let tempList
-            let tempList = [];
-            for (let i = 0; i < this.allOffers.length; i++) {
-                if (filtersParsed.storesEnabled.includes(this.allOffers[i].store_type)) {
-                    tempList.push(this.allOffers[i]);
-                }
-            }
-            this.allOffers = tempList;
-        }
-        if (filtersParsed.filterLocationByMe === true) {
-            this.log(1, "Config: applyFilter: filterLocationByMe === true");
-            let tempList = this.allOffers.sort(function (a, b) {
-                return a.distance - b.distance;
-            })
-            this.allOffers = tempList;
-        }
-        if (filtersParsed.showAvailableOnly === true) {
-            this.log(1, "Config: applyFilter: showAvailableOnly === true");
-            let tempList = [];
-            for (let i = 0; i < this.allOffers.length; i++) {
-                if (this.allOffers[i].offer_qty > 0) {
-                    tempList.push(this.allOffers[i]);
-                }
-            }
-            this.allOffers = tempList;
-        }
-        if (filtersParsed.showFavoritesOnly === true) {
-            this.log(1, "Config: applyFilter: showFavoritesOnly === true");
-            let tempList = [];
-            for (let i = 0; i < this.allOffers.length; i++) {
-                if (this.allFavorites.includes(this.allOffers[i].store_id)) {
-                    tempList.push(this.allOffers[i]);
-                }
-            }
-            this.allOffers = tempList;
-        }
-        if (filtersParsed.filterLocationByMe === false && filtersParsed.showOnlyHood !== "") {
-            this.log(1, "Config: applyFilter: showOnlyHood: ", filtersParsed.showOnlyHood);
-            let tempList = [];
+        const filtersParsed = JSON.parse(this.filters);
+        this.log(5, "Config: applyFilters: filtersParsed: ", filtersParsed);
 
-            for (let i = 0; i < this.allOffers.length; i++) {
-                if (this.allOffers[i].all_neighborhoods.indexOf(filtersParsed.showOnlyHood) != -1) {
-                    tempList.push(this.allOffers[i]);
-                }
+        let listHasOffers = [];
+        let listNoOffers = [];
+        for (let i = 0; i < this.allOffers.length; i++) {
+            let thisStore = this.allOffers[i];
+            let filterOut = false;
+
+            // Check if this offer is one of the enabled types.
+            if (!filterOut && !filtersParsed.storesEnabled.includes(thisStore.store_type)) {
+                this.log(5, "this: applyFilters: Store NOT enabled:", thisStore.store_name, thisStore.store_type);
+                filterOut = true;
             }
-            this.allOffers = tempList;
+
+            // Only include stores within 5km.
+            // if (!filterOut && filtersParsed.filterLocationByMe && thisStore.distance > 20) {
+            //     this.log(5, "this: applyFilters: Store NOT by me:", thisStore.store_name, thisStore.distance);
+            //     filterOut = true;
+            // }
+
+            // Only include stores in the favorites list.
+            if (!filterOut && filtersParsed.showFavoritesOnly && !this.allFavorites.includes(thisStore.store_id)) {
+                this.log(5, "this: applyFilters: Store NOT a favorite:", thisStore.store_name, thisStore.store_id);
+                filterOut = true;
+            }
+
+            // Only include stores with the selected neighborhood.
+            if (!filterOut && !filtersParsed.filterLocationByMe && filtersParsed.showOnlyHood !== ""
+                && thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1) {
+                this.log(5, "this: applyFilters: Store NOT in selected neighborhood:", thisStore.store_name, thisStore.all_neighborhoods);
+                filterOut = true;
+            }
+
+            if (!filterOut) {
+                // Determine language for store names. A bit hacky --- probably better stored separately, but works for now.
+                const nameSplit = thisStore.store_name.split("/");
+                if (this.lang === "en" && nameSplit.length > 1) thisStore.store_name = nameSplit[1].trim();
+                else thisStore.store_name = nameSplit[0].trim();
+                this.log(5, "this: applyFilters: Store name selected:", thisStore.store_name);
+
+                if (thisStore.offer_qty > 0) listHasOffers.push(thisStore);
+                else listNoOffers.push(thisStore);
+            }
         }
 
+        listHasOffers.sort();
+
+        // Only include stores that have offers.
+        if (filtersParsed.showAvailableOnly) {
+            this.allOffers = listHasOffers;
+        }
+        else {
+            listNoOffers.sort();
+
+            this.allOffers = [...listHasOffers, ...listNoOffers];
+        }
     };
 
 

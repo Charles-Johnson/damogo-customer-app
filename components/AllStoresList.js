@@ -24,6 +24,7 @@ export default class AllStoresList extends React.Component {
         refreshToggle: false,
         refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
         filterVisible: false,
+        showEmpty: false,
     }
 
     allFilters = null;
@@ -53,7 +54,7 @@ export default class AllStoresList extends React.Component {
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
-        this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
+        this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, showEmpty: (Config.allOffers.length === 0) });  // Stop the spinner! Refresh page with results!
     }
 
     favoritesUpdatedHandler = () => {
@@ -66,7 +67,7 @@ export default class AllStoresList extends React.Component {
     refreshList() {
         Config.log(3, "AllStoresList: refreshList.");
 
-        this.setState({ refreshing: true, });  // Start the spinner!
+        this.setState({ refreshing: true, showEmpty: false, });  // Start the spinner!
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
@@ -239,17 +240,7 @@ export default class AllStoresList extends React.Component {
                             onClose={() => this.closeFilter()}
                         />
                     ) : null}
-                    {(Config.allOffers.length > 0) ? (
-                        <FlatList
-                            style={styles.flatList}
-                            data={Config.allOffers}
-                            renderItem={(item) => this.renderListItem(item)}
-                            keyExtractor={(item, index) => index.toString()}
-                            extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                            onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                            refreshing={this.state.refreshing}
-                            numColumns={2}
-                        />) :
+                    {(this.state.showEmpty) ? (
                         <TouchableOpacity
                             style={{ marginTop: 20 }}
                             onPress={() => this.filterPressed()}>
@@ -258,7 +249,19 @@ export default class AllStoresList extends React.Component {
                                     {Config.i18n("emptyOffersList")}
                                 </DGText>
                             </View>
-                        </TouchableOpacity>}
+                        </TouchableOpacity>
+                    ) : (
+                            <FlatList
+                                style={styles.flatList}
+                                data={Config.allOffers}
+                                renderItem={(item) => this.renderListItem(item)}
+                                keyExtractor={(item, index) => index.toString()}
+                                extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                                onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                                refreshing={this.state.refreshing}
+                                numColumns={2}
+                            />
+                        )}
                 </View>
             </View >
         );

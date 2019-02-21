@@ -4,9 +4,9 @@ import {
     TouchableOpacity,
     View,
     Modal,
+    Image,
     Switch,
     Picker,
-    TimePickerAndroid,
     Dimensions,
     ScrollView,
 } from 'react-native';
@@ -100,15 +100,9 @@ export default class FilterModal extends React.Component {
         }
         this.setState({ toggleRefresh: !this.state.toggleRefresh, });
     }
+
     resetToDefault() {
-        defaultFilters = {
-            storesEnabled: ["REST", "GROC", "COFF", "BAKE"],
-            showFavoritesOnly: false,
-            showAvailableOnly: true,
-            filterLocationByMe: true,
-            showOnlyHood: "",
-        }
-        this.setState(defaultFilters);
+        this.setState(Config.defaultFilters);
     }
 
     modalClosing() {
@@ -129,7 +123,6 @@ export default class FilterModal extends React.Component {
         newFiltersToConfig.filterLocationByMe = this.state.filterLocationByMe;
         newFiltersToConfig.showOnlyHood = this.state.showOnlyHood;
 
-
         Config.setToStorage("filters", JSON.stringify(newFiltersToAsync))
             .then(() => {
                 let mergeObj = JSON.stringify({ ...newFiltersToAsync, ...newFiltersToConfig });
@@ -144,10 +137,11 @@ export default class FilterModal extends React.Component {
             })
         this.props.onClose();
     }
-    jsutCloseModal() {
-        this.props.onClose();
 
+    justCloseModal() {
+        this.props.onClose();
     }
+
     // async timePressed(inTime) {
     //     Config.log(3, "FilterModal: timePressed.");
     //     try {
@@ -201,17 +195,18 @@ export default class FilterModal extends React.Component {
                 animationType="slide"
                 transparent={false}
                 visible={true}
-                onRequestClose={() => this.jsutCloseModal()}
+                onRequestClose={() => this.justCloseModal()}
             >
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
 
                     <View style={styles.modalFilter}>
                         <View style={styles.modalHeader}>
-                            <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.jsutCloseModal()}>
+                            <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.justCloseModal()}>
                                 <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
                                 {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                             </TouchableOpacity>
-                            <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText>
+                            {/* <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText> */}
+                            <Image style={styles.modalFilterIconImage} source={Config.images.filterIcon} />
                             <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
                         </View>
                         <View style={styles.modalBody}>
@@ -275,14 +270,14 @@ export default class FilterModal extends React.Component {
                                 </View>
                             </View>
                         </View>
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+                        <View style={styles.modalActionWrapper}>
                             <DGButton
-                                style={{ width: 160 }}
+                                style={styles.modalActionButton}
                                 text={Config.i18n("buttonReset")}
                                 onPress={() => this.resetToDefault()}
                             />
                             <DGButton
-                                style={{ width: 150 }}
+                                style={styles.modalActionButton}
                                 text={Config.i18n("buttonConfirm")}
                                 onPress={() => this.modalClosing()}
                             />
@@ -335,6 +330,10 @@ const styles = StyleSheet.create({
     },
     modalFilterIcon: {
         fontSize: 12,
+    },
+    modalFilterIconImage: {
+        width: 15,
+        height: 15,
     },
     modalHeaderText: {
         fontFamily: Styles.fonts.mainFontBold,
@@ -446,5 +445,12 @@ const styles = StyleSheet.create({
     showOnlyHoodPicker: {
         width: '100%',
         height: 35,
+    },
+    modalActionWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+    },
+    modalActionButton: {
+        width: 125,
     }
 });

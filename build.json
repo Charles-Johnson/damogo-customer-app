@@ -6,7 +6,7 @@
         "maintenance": 0
     },
     "debug": 5,
-    "apiUrl": "http://192.168.1.111/",
+    "apiUrl": "http://10.0.0.152/",
     "stub": false,
     "errorAlerts": true
 }
