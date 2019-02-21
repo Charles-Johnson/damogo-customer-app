@@ -17,7 +17,8 @@ fs.readFile('build.json', function (err, content) {
         jsonObj.debug = 0;
 
         console.log("API URL set to release endpoint...");
-        jsonObj.apiUrl = "https://damogoapi.wcoding.com:8844/";
+        // jsonObj.apiUrl = "https://damogoapi.wcoding.com:8844/";
+        jsonObj.apiUrl = "https://damogoapi.damogo.co.kr/";
 
         console.log("Turning off STUBs...");
         jsonObj.stub = false;
@@ -43,11 +44,12 @@ fs.readFile('build.json', function (err, content) {
         console.log("API URL set to debug endpoint...");
         // jsonObj.apiUrl = "http://192.168.1.101/";
         // jsonObj.apiUrl = "http://10.0.0.152/";
-        require('dns').lookup(require('os').hostname(), function (err, add, fam) {
-            jsonObj.apiUrl = `http://${add}/`;
+        // require('dns').lookup(require('os').hostname(), function (err, add, fam) {
+        //     jsonObj.apiUrl = `http://${add}/`;
 
-            writeBuildScript(jsonObj);
-        });
+        //     writeBuildScript(jsonObj);
+        // });
+        jsonObj.apiUrl = "https://damogoapi.wcoding.com:8844/";
     }
 });
 

@@ -492,13 +492,14 @@ class Config {
         // Config.filters
         // this.filters are always ment to be "stringify"
         // was messing around with setting to asyncStorage(only string can be saved)
-        // not pretty, but working and can be changed after/ BUT if this.filters are object it should be stringify b4 setting to storage. hm can add json stringify on setToStorage function if it is object :\ just realized 
+        // not pretty, but working and can be changed after/ BUT if this.filters are object it should be stringify b4 setting to storage.
+        // hm can add json stringify on setToStorage function if it is object :\ just realized 
         // Also tried to create separate function on parse and stringify, but found it unnecessary
         // TODO
         this.log(1, "Config: applyFilter: this.filters: ", JSON.parse(this.filters));
         let filtersParsed = JSON.parse(this.filters);
 
-        filtersParsed.storesEnabled
+        // filtersParsed.storesEnabled
         if (true) { // in if statement just in case to create another scope, because always used let tempList
             let tempList = [];
             for (let i = 0; i < this.allOffers.length; i++) {
@@ -508,6 +509,7 @@ class Config {
             }
             this.allOffers = tempList;
         }
+
         if (filtersParsed.filterLocationByMe === true) {
             this.log(1, "Config: applyFilter: filterLocationByMe === true");
             let tempList = this.allOffers.sort(function (a, b) {
@@ -515,6 +517,7 @@ class Config {
             })
             this.allOffers = tempList;
         }
+
         if (filtersParsed.showAvailableOnly === true) {
             this.log(1, "Config: applyFilter: showAvailableOnly === true");
             let tempList = [];
@@ -525,6 +528,7 @@ class Config {
             }
             this.allOffers = tempList;
         }
+
         if (filtersParsed.showFavoritesOnly === true) {
             this.log(1, "Config: applyFilter: showFavoritesOnly === true");
             let tempList = [];
@@ -535,11 +539,11 @@ class Config {
             }
             this.allOffers = tempList;
         }
+
         if (filtersParsed.filterLocationByMe === false && filtersParsed.showOnlyHood !== "") {
             // showOnlyHood: "",
             // TODO
         }
-
     };
 
 

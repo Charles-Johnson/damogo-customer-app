@@ -57,8 +57,11 @@ export default class Login extends React.Component {
         Config.log(3, "Login: onLogin.");
         this.setState({ requestLoading: true })
 
+        const trimmedEmail = this.state.email.trim();
+        const trimmedPass = this.state.pass.trim();
+
         try {
-            var userCredential = await firebase.auth().signInWithEmailAndPassword(this.state.email, this.state.pass);  // Try to sign in with FB.
+            var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
             Config.log(5, "Login: onLogin: userCredential:", userCredential);
 
             var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
@@ -190,7 +193,7 @@ export default class Login extends React.Component {
                         <DGTextInput
                             style={styles.inputEmail}
                             placeholder={Config.i18n("placeholderEmail")}
-                            onChangeText={(inStr) => { this.setState({ email: inStr }); }}
+                            onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
                             value={this.state.email}
                             icon={'\uf0e0'}
                             autoCapitalize='none'
@@ -200,7 +203,7 @@ export default class Login extends React.Component {
                             style={styles.inputPass}
                             placeholder={Config.i18n("placeholderPassword")}
                             secureTextEntry={true}  // Obscures the letters (*'s).
-                            onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
+                            onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
                             value={this.state.pass}
                             icon={'\uf13e'}
                             autoCapitalize='none'

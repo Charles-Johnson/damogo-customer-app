@@ -192,7 +192,7 @@ export default class OfferDetail extends React.Component {
         Config.log(3, "OfferDetail: buySuccess.");
         // this.setState({ refreshing: true, });
 
-        // Order payment is not taken care of by ONLY the PHP backend, as it is called directly from the payment gateway.
+        // Order payment will be called directly from the payment gateway.
         // We just need to make sure the order is fully paid.
         // ApiConn.orderPaid(
         //     payObj.MOID,

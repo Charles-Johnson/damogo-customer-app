@@ -111,7 +111,7 @@ class ApiConn {
         Config.allOffers = inOffers;
         Config.log(5, "ApiConn: _newOffersReceived: Config.allOffers:", Config.allOffers);
 
-        Config.applyFilter(); // Filter/Sort the lift before notifying everyone!
+        Config.applyFilter(); // Filter/Sort the list before notifying everyone!
         Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
     }
 
