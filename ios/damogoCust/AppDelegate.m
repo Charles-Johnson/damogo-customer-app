@@ -14,9 +14,11 @@
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
 
-#import <Firebase.h>  // For react-native-firebase
+#import <Firebase.h>  // For react-native-firebase.
 #import "RNFirebaseNotifications.h"
 #import "RNFirebaseMessaging.h"
+
+#import <React/RCTPushNotificationManager.h>  // For react-native-push-notification.
 
 @implementation AppDelegate
 
@@ -67,17 +69,60 @@
   return YES;
 }
 
+// Required for the localNotification event.
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
+  // For react-native-firebase.
   [[RNFirebaseNotifications instance] didReceiveLocalNotification:notification];
+  
+  // For react-native-push-notification.
+  [RCTPushNotificationManager didReceiveLocalNotification:notification];
 }
 
+// Required for the notification event. You must call the completion handler after handling the remote notification.
 - (void)application:(UIApplication *)application didReceiveRemoteNotification:(nonnull NSDictionary *)userInfo
-                                                       fetchCompletionHandler:(nonnull void (^)(UIBackgroundFetchResult))completionHandler{
+fetchCompletionHandler:(nonnull void (^)(UIBackgroundFetchResult))completionHandler{
+  // For react-native-firebase.
   [[RNFirebaseNotifications instance] didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+  
+  // For react-native-push-notification.
+  [RCTPushNotificationManager didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
 }
 
+// Required to register for notifications
 - (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings {
+  
+  // For react-native-firebase.
   [[RNFirebaseMessaging instance] didRegisterUserNotificationSettings:notificationSettings];
+  
+  // For react-native-push-notification.
+  [RCTPushNotificationManager didRegisterUserNotificationSettings:notificationSettings];
 }
+
+// Required to register for notifications
+//- (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings
+//{
+//  [RCTPushNotificationManager didRegisterUserNotificationSettings:notificationSettings];
+//}
+// Required for the register event.
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken
+{
+  [RCTPushNotificationManager didRegisterForRemoteNotificationsWithDeviceToken:deviceToken];
+}
+// Required for the notification event. You must call the completion handler after handling the remote notification.
+//- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo
+//fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler
+//{
+//  [RCTPushNotificationManager didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+//}
+// Required for the registrationError event.
+- (void)application:(UIApplication *)application didFailToRegisterForRemoteNotificationsWithError:(NSError *)error
+{
+  [RCTPushNotificationManager didFailToRegisterForRemoteNotificationsWithError:error];
+}
+// Required for the localNotification event.
+//- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
+//{
+//  [RCTPushNotificationManager didReceiveLocalNotification:notification];
+//}
 
 @end

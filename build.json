@@ -5,7 +5,11 @@
         "minor": 3,
         "maintenance": 2
     },
+<<<<<<< HEAD
     "debug": 0,
+=======
+    "debug": 5,
+>>>>>>> 5e2740348d96b564d976ae3c9af049886a6e1e83
     "apiUrl": "https://damogoapi.wcoding.com:8844/",
     "stub": false,
     "errorAlerts": false
