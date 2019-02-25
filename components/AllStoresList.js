@@ -123,11 +123,14 @@ export default class AllStoresList extends React.Component {
         // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
+        let tileOverlay = null;
         let picOverlay = null;
-        if (parseInt(thisItem.discount) === 0) {
-            let totalText = Config.i18n("overlaySoldOut");
+        if (parseInt(thisItem.discount) === 0) {  // Using discount to see if the icon needs to be greyed out. Sold out offers have 0 discount.
+            let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
+            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); } // However, there may have never been offers to begin with.
 
-            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
+            tileOverlay = (<View style={styles.thisItemNoItemsOverlay}></View>);
+
             picOverlay = (
                 <View style={styles.thisPicNoItemsOverlay}>
                     <DGText style={styles.thisPicNoItemsText}>{totalText}</DGText>
@@ -222,6 +225,7 @@ export default class AllStoresList extends React.Component {
                         </View>
                     </View>
                 </View>
+                {tileOverlay}
             </TouchableOpacity>
         );
     }
@@ -297,18 +301,19 @@ const styles = StyleSheet.create({
     },
     tileOuterWrapper: {
         flex: 1 / 2,  // To fix the last row, if there are not enough components to fill the row.
+        borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
+        elevation: 5,
+        margin: 3,
+    },
+    tileInnerWrapper: {
+        flex: 1,
         // margin: 5,
         // padding: 5,
         // width: '50%',
         // backgroundColor: 'cyan',
-        margin: 3,
         padding: 5,
         // borderWidth: 1, borderColor: Styles.colors.separatorGrey,
-        borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
-        elevation: 5,
         backgroundColor: Styles.colors.backgroundWhite,
-    },
-    tileInnerWrapper: {
     },
     tileUpper: {
         // height: 125,
@@ -320,11 +325,19 @@ const styles = StyleSheet.create({
         width: '100%',
         // backgroundColor: 'green',
     },
+    thisItemNoItemsOverlay: {
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
     thisPicNoItemsOverlay: {
         position: 'absolute',
         width: '100%',
         height: '100%',
-        backgroundColor: Styles.colors.whiteOverlay,
+        // backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
         justifyContent: 'center',
         alignItems: 'center',
     },
@@ -447,11 +460,14 @@ const styles = StyleSheet.create({
         // backgroundColor: 'pink',
     },
     tileLowerLeft: {
-        flex: 1,
+        // flex: 1,
+        width: 60,
         marginRight: 5,
+        // backgroundColor: 'yellow',
     },
     tileStoreLeftWrapper: {
         flexDirection: 'row',
+        justifyContent: 'space-between',
     },
     tileStoreHoursIcon: {
         fontFamily: Styles.fonts.awesomeRegular,
@@ -483,7 +499,7 @@ const styles = StyleSheet.create({
         // position: 'absolute',
         // top: 20,
         // right: 30,
-        marginLeft: 15,
+        // marginLeft: 15,
         justifyContent: 'center',
         alignItems: 'center',
         // backgroundColor: 'green',
@@ -498,13 +514,15 @@ const styles = StyleSheet.create({
         flex: 1,
         // height: '100%',
         flexDirection: 'row',
-        justifyContent: 'space-around',
+        // justifyContent: 'space-around',
+        justifyContent: 'flex-end',
         alignItems: 'center',
-        // backgroundColor: 'yellow',
+        // backgroundColor: 'cyan',
     },
     tileNumbersWrapper: {
-        flex: 1,
+        // flex: 1,
         // height: '100%',
+        marginLeft: 5,
         justifyContent: 'center',
         alignItems: 'center',
         // width: 30,
@@ -512,7 +530,8 @@ const styles = StyleSheet.create({
     },
     tileNumbersText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 18,
     },
     tileCaptionText: {
         // fontFamily: Styles.fonts.mainFontBold,

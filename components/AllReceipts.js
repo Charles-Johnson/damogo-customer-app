@@ -220,7 +220,8 @@ const styles = StyleSheet.create({
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 16,
     },
     itemRightLowerWrapper: {
         flexDirection: 'row',
@@ -232,6 +233,7 @@ const styles = StyleSheet.create({
     },
     itemPricesWrapper: {
         flexDirection: 'row',
+        justifyContent: 'flex-end',
         width: 82,
         // backgroundColor: 'pink',
     },
@@ -240,7 +242,8 @@ const styles = StyleSheet.create({
     },
     itemPriceSale: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 18,
         color: Styles.colors.textBlue,
     },
     itemPriceRightWrapper: {

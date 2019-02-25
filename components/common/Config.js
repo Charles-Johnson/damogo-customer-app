@@ -59,6 +59,7 @@ class Config {
         // filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
         filterIconPin: require('../../assets/images/filterIcon-pin.png'),
         filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
+        filterIconPinNoOffers: require('../../assets/images/filterIcon-pin-noOffers.png'),
     };
 
     // Used by AllStoresList and StoreMaps.
@@ -537,23 +538,31 @@ class Config {
             }
 
             if (!filterOut) {
+                thisStore.store_name = this.i18nName(thisStore.store_name);  // Translate the store name before pushing, so sort works correctly by name.
+
                 if (thisStore.offer_qty > 0) listHasOffers.push(thisStore);
                 else listNoOffers.push(thisStore);
             }
         }
 
-        listHasOffers.sort();
+        listHasOffers.sort(this.storeNameSort);
 
         // Only include stores that have offers.
         if (filtersParsed.showAvailableOnly) {
             this.allOffers = listHasOffers;
         }
         else {
-            listNoOffers.sort();
+            listNoOffers.sort(this.storeNameSort);
 
             this.allOffers = [...listHasOffers, ...listNoOffers];
         }
     };
+
+    storeNameSort(a, b) {
+        if (a.store_name.toLowerCase() < b.store_name.toLowerCase()) { return -1; }
+        if (a.store_name.toLowerCase() > b.store_name.toLowerCase()) { return 1; }
+        return 0;
+    }
 
 
     // =======================================================================

@@ -63,6 +63,9 @@
 		<string>Gibson-BoldItalic.ttf</string>
 		<string>Gibson-Regular.ttf</string>
 		<string>Gibson-RegularItalic.ttf</string>
+		<string>GibsonLight.otf</string>
+		<string>GibsonRegular.otf</string>
+		<string>GibsonSemibold.otf</string>
 	</array>
 	<key>CodePushDeploymentKey</key>
 	<string>deployment-key-here</string>

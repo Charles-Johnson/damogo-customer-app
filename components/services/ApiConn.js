@@ -543,7 +543,7 @@ class ApiConn {
         Config.log(3, "ApiConn: checkinAndGetProfile.");
 
         try {
-            await Notifications.getDeviceToken();
+            if (!Config.exists('deviceToken', Config)) await Notifications.getDeviceToken();
         }
         catch (error) {
             Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERROR:", error);
@@ -620,7 +620,7 @@ class ApiConn {
             await Notifications.getDeviceToken();
         }
         catch (error) {
-            Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERRROR:", error);
+            Config.log(1, "ApiConn: loginRequest: getDeviceToken: ERRROR:", error);
         }
 
         const jsonObj = {

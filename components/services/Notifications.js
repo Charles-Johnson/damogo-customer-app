@@ -54,7 +54,10 @@ class Notifications {
                 newToken = await firebase.messaging().getToken();
                 Config.log(5, "Notifications: getDeviceToken: Received token from messaging:", newToken);
                 this.onTokenChanged(newToken);
-                firebase.messaging().onTokenRefresh((changedToken) => this.onTokenChanged(changedToken));
+                firebase.messaging().onTokenRefresh((changedToken) => {
+                    Config.log(5, "Notifications: getDeviceToken: onTokenRefresh: changedToken:", changedToken);
+                    this.onTokenChanged(changedToken)
+                });
             }
             catch (error) {
                 Config.log(1, "Notifications: getDeviceToken: FCM token request failed", error);

@@ -145,6 +145,7 @@ class Lang {
                 overlaySoldOut: "SOLD OUT",
                 overlayNoOffers: "NO OFFERS",
                 emptyOffersList: "There are no available stores with the filters you are currently using.",
+                storeNoOffersList: "No current offers - follow this store to receive immediate notifications on new items!",
                 // AllReceipts
                 allReceiptsHeader: "All Receipts",
                 itemsSold: "Sold",
@@ -405,6 +406,7 @@ class Lang {
                 overlaySoldOut: "품절",
                 overlayNoOffers: "재고가 없어요",
                 emptyOffersList: "현재 사용중인 필터가있는 상점이 없습니다.",
+                storeNoOffersList: "모든 메뉴 품절 - 이 매장을 팔로우하면 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
                 // AllReceipts
                 allReceiptsHeader: "모든 영수증 표시하기",
                 itemsSold: "재고 없음",

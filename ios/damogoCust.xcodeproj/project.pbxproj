@@ -55,6 +55,9 @@
 		A37C4A6E9FD9402190EDF6D5 /* libAppCenterReactNativeAnalytics.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F75AD3C1FCAC47F3B7F0CB35 /* libAppCenterReactNativeAnalytics.a */; };
 		0A96515AE8874EEEB757CECB /* libAppCenterReactNativeCrashes.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AEF4CE0A181418C88FB0F3B /* libAppCenterReactNativeCrashes.a */; };
 		0C485EC2A436407EA6DB2688 /* libRNCWebView.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5BE8BE12A599458DA4E60E3C /* libRNCWebView.a */; };
+		5A59FC4892834569B1DE13A1 /* GibsonLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 982FE9A097AD46B9B8F16116 /* GibsonLight.otf */; };
+		C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A92FE813779E434EB425306B /* GibsonRegular.otf */; };
+		1222EDA3543F43B28F6A39C7 /* GibsonSemibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 28EDFDAF3F8D4A0FA3D6BEEA /* GibsonSemibold.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -386,6 +389,9 @@
 		9AEF4CE0A181418C88FB0F3B /* libAppCenterReactNativeCrashes.a */ = {isa = PBXFileReference; name = "libAppCenterReactNativeCrashes.a"; path = "libAppCenterReactNativeCrashes.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
 		28CA82E78F06498FB65C1FEE /* RNCWebView.xcodeproj */ = {isa = PBXFileReference; name = "RNCWebView.xcodeproj"; path = "../node_modules/react-native-webview/ios/RNCWebView.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
 		5BE8BE12A599458DA4E60E3C /* libRNCWebView.a */ = {isa = PBXFileReference; name = "libRNCWebView.a"; path = "libRNCWebView.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
+		982FE9A097AD46B9B8F16116 /* GibsonLight.otf */ = {isa = PBXFileReference; name = "GibsonLight.otf"; path = "../assets/fonts/GibsonLight.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A92FE813779E434EB425306B /* GibsonRegular.otf */ = {isa = PBXFileReference; name = "GibsonRegular.otf"; path = "../assets/fonts/GibsonRegular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		28EDFDAF3F8D4A0FA3D6BEEA /* GibsonSemibold.otf */ = {isa = PBXFileReference; name = "GibsonSemibold.otf"; path = "../assets/fonts/GibsonSemibold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -677,6 +683,9 @@
 				E941A3C41B5D454FACBE8D36 /* Gibson-BoldItalic.ttf */,
 				31EBC7D032FA4A0EACB3C6AF /* Gibson-Regular.ttf */,
 				A1A11AFD35874A5997115D38 /* Gibson-RegularItalic.ttf */,
+				982FE9A097AD46B9B8F16116 /* GibsonLight.otf */,
+				A92FE813779E434EB425306B /* GibsonRegular.otf */,
+				28EDFDAF3F8D4A0FA3D6BEEA /* GibsonSemibold.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -1137,6 +1146,9 @@
 				7B8BD9C8DF364D14BB836BA0 /* Gibson-Regular.ttf in Resources */,
 				0C1B113377F040E58BC733E1 /* Gibson-RegularItalic.ttf in Resources */,
 				FB579F2FF9814C8982912672 /* AppCenter-Config.plist in Resources */,
+				5A59FC4892834569B1DE13A1 /* GibsonLight.otf in Resources */,
+				C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */,
+				1222EDA3543F43B28F6A39C7 /* GibsonSemibold.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

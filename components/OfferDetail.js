@@ -69,7 +69,7 @@ export default class OfferDetail extends React.Component {
     notificationsUpdatedHandler = (data) => {
         Config.log(3, "OfferDetail: notificationsUpdatedHandler: handler: List updated.");
 
-        if (Config.exists('receipt_code', data)) {
+        if (Config.exists('type', data) && (data.type === "PICKEDUP" || data.type === "CANCELLED") && Config.exists('receipt_code', data)) {
             // First, close other dialog/modals.
             this.setState({
                 displayNotify: false,

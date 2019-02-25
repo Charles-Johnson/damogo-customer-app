@@ -36,6 +36,8 @@ export default class StoreOffers extends React.Component {
 
         Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
+        Config.addNotificationsListener(this.notificationsUpdatedHandler);  // Listen for notifications.
+
         // Get templates from API server from beginning.
         this.refreshList();
     }
@@ -44,6 +46,8 @@ export default class StoreOffers extends React.Component {
         Config.log(3, "StoreOffers: componentWillUnmount.");
 
         Config.removeFavoritesListener(this.favoritesUpdatedHandler);
+
+        Config.removeNotificationsListener(this.notificationsUpdatedHandler);
     }
 
     favoritesUpdatedHandler = () => {
@@ -51,6 +55,15 @@ export default class StoreOffers extends React.Component {
 
         this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
         // this.refreshList();  // So that the numbers update, as well.
+    }
+
+    notificationsUpdatedHandler = (data) => {
+        Config.log(3, "StoreOffers: notificationsUpdatedHandler: handler: List updated.");
+
+        if (Config.exists('type', data) && (data.type === "CANCELLED" || data.type === "NEWOFFER")) {
+            // First, close other dialog/modals.
+            this.refreshList();
+        }
     }
 
     refreshList() {
@@ -175,6 +188,7 @@ export default class StoreOffers extends React.Component {
         //         <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
         //     </View>
         // );
+
         let descriptionWrapper = null;
         if (this.store.description !== null && this.store.description !== '') {
             descriptionWrapper = (<DGText style={styles.descriptionText}>{this.store.description}</DGText>);
@@ -226,9 +240,19 @@ export default class StoreOffers extends React.Component {
             </View>
         );
 
+        let noOffersText = null;
+        if (this.offers.length === 0) {
+            noOffersText = (
+                <View style={styles.noOffersWrapper}>
+                    <DGText style={styles.reminderText}>{Config.i18n("storeNoOffersList")}</DGText>
+                </View>
+            );
+        }
+
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
                 {/* <View style={styles.lower}> */}
+                {/* {flatListHeader} */}
                 <FlatList
                     style={styles.flatList}
                     data={this.offers}
@@ -238,7 +262,8 @@ export default class StoreOffers extends React.Component {
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.
                     refreshing={this.state.refreshing}
                     // numColumns={2}
-                    ListHeaderComponent={flatListHeader}
+                    ListHeaderComponent={flatListHeader}  // To have the store details scroll up, along with the list.
+                    ListFooterComponent={noOffersText}
                 />
                 {/* </View> */}
             </View>
@@ -284,6 +309,10 @@ const styles = StyleSheet.create({
         paddingBottom: 10,
         // paddingHorizontal: 30,
         // backgroundColor: 'pink',
+    },
+
+    listHeader: {
+        width: '100%',
     },
 
     picWrapper: {
@@ -509,5 +538,14 @@ const styles = StyleSheet.create({
     },
     itemPickupText: {
         fontSize: 12,
+    },
+    noOffersWrapper: {
+        marginTop: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    reminderText: {
+        width: 250,
+        textAlign: 'center',
     },
 });

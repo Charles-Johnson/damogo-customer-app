@@ -248,7 +248,8 @@ const styles = StyleSheet.create({
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 16,
     },
     itemRightLowerWrapper: {
         flexDirection: 'row',

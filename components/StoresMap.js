@@ -232,7 +232,11 @@ export default class StoreMap extends React.Component {
         let thisIcon = null;
         // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
         if (pin.numOffers === 0) {
-            thisIcon = (<View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}></View>);
+            thisIcon = (
+                <View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}>
+                    <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' />
+                </View>
+            );
         }
         else {
             thisIcon = (
@@ -642,6 +646,10 @@ const styles = StyleSheet.create({
         paddingRight: 7,
         color: Styles.colors.textWhite,
         fontSize: 14,
+    },
+    pinMarkerNoOffersIcon: {
+        width: 20,
+        height: 19,
     },
     pinCallout: {
         // width: 50,
