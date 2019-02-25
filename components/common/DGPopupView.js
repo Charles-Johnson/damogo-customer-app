@@ -40,14 +40,14 @@ export default class DGPopupView extends Component {
                 this.state.viewHeight,
                 {
                     toValue: endHeight,
-                    duration: 1000,
+                    duration: 500,
                 }
             ),
             Animated.timing(
                 this.state.arrowRotation,
                 {
                     toValue: endRotation,
-                    duration: 500,
+                    duration: 250,
                     useNativeDriver: true,
                 }
             ),

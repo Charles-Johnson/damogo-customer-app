@@ -11,6 +11,7 @@ import {
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
+import DGText from './common/DGText';
 
 export default class CustomerSupport extends React.Component {
     static navigationOptions = { header: null, }
@@ -32,9 +33,7 @@ export default class CustomerSupport extends React.Component {
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView>
                     <View style={styles.body}>
-                        <Text style={styles.text}>
-                            For any assistance, please don't hesitate to contact us at:
-                        </Text>
+                        <DGText style={styles.text}>{Config.i18n("customerSupportText")}</DGText>
                         <TouchableOpacity style={styles.mailLink} onPress={this.mailPressed}>
                             <Text style={styles.mailText}>{Config.customerServiceEmail}</Text>
                         </TouchableOpacity>
@@ -50,8 +49,8 @@ const styles = StyleSheet.create({
         margin: 20,
     },
     text: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 20,
+        // fontFamily: Styles.fonts.mainFontRegular,
+        // fontSize: 20,
     },
     mailLink: {
         margin: 20,

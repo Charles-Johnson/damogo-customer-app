@@ -77,9 +77,9 @@ export default class OfferDetail extends React.Component {
                 displayRating: false,
             });
 
-            if (Config.exists('type', data) && data.type === "PICKEDUP") {
-                this.showReviewDialog = true;
-            }
+            // if (Config.exists('type', data) && data.type === "PICKEDUP") {
+            //     this.showReviewDialog = true;
+            // }
 
             this.receipt_code = data.receipt_code;
             this.getOfferDetail();
@@ -190,48 +190,56 @@ export default class OfferDetail extends React.Component {
     buyButtonPressed() {
         if (Config.sessionToken !== "") {
 
-            // Alert.alert("")
+            Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
+                [
+                    { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
+                    {
+                        text: Config.i18n("alertOk"), onPress: () => {
+                            this.setState({ refreshing: true, });
 
-            this.setState({ refreshing: true, });
+                            ApiConn.createOrder(
+                                this.offer.store_id,
+                                this.offer.product_id,
+                                this.state.offer_qty,
+                                (this.state.offer_qty * this.offer.sale_price),
+                                this.offer.distance
+                            )
+                                .then((result) => {
+                                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
 
-            ApiConn.createOrder(
-                this.offer.store_id,
-                this.offer.product_id,
-                this.state.offer_qty,
-                (this.state.offer_qty * this.offer.sale_price),
-                this.offer.distance
-            )
-                .then((result) => {
-                    Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
+                                    this.order_id = result;
 
-                    this.order_id = result;
+                                    this.setState({ refreshing: false, });
 
-                    this.setState({ refreshing: false, });
+                                    this.getOfferDetail();  // Get the info again, and refresh display!
 
-                    this.getOfferDetail();  // Get the info again, and refresh display!
+                                    if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
+                                        && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
+                                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
+                                })
+                                .catch((error) => {
+                                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
 
-                    if (Config.exists('refresh', this.props.navigation.state.params)
-                        && typeof this.props.navigation.state.params.refresh === 'function')
-                        this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's list, as well.
-                })
-                .catch((error) => {
-                    Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+                                    this.setState({ refreshing: false, });
 
-                    this.setState({ refreshing: false, });
+                                    try {
+                                        const errObj = JSON.parse(error);
 
-                    try {
-                        const errObj = JSON.parse(error);
-
-                        if (errObj.message === "INSUFFICENT_ITEMS") {
-                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
-                        } else {
-                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                                        if (errObj.message === "INSUFFICENT_ITEMS") {
+                                            Alert.alert(Config.i18n("alertOrderErrorTitle"), Config.i18n("alertInsufficientItemsText"));
+                                        } else {
+                                            Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.");
+                                        }
+                                    }
+                                    catch (err) {
+                                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
+                                    }
+                                });
                         }
-                    }
-                    catch (err) {
-                        Config.log(5, "OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.");
-                    }
-                });
+                    },
+                ]
+            );
+
         } else {
             Config.promptForLogin();
         }
@@ -282,14 +290,26 @@ export default class OfferDetail extends React.Component {
 
         let lowerBody = null;
         let orderQtyAndPrice = null;
-        if (this.offer.receipt_code !== "") {
+        let notifyBell = null;
+
+        if (this.offer.receipt_code !== "") {  // If there's a receipt_code, it's S or P.
             Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id);
             if (this.offer.customer_user_id !== ""
                 && Config.user_id !== ""
                 && this.offer.customer_user_id === ("" + Config.user_id)
                 && this.offer.offer_state !== 'C') {
 
-                orderQtyAndPrice = (<DGText style={styles.lowerBodyQtyAndPrice}>{Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18nCurrency(this.offer.sale_price), Config.i18nCurrency(this.offer.total_price)])}</DGText>);
+                orderQtyAndPrice = (
+                    <DGText style={styles.lowerBodyQtyAndPrice}>
+                        {Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18n("currencyFormat", [this.offer.sale_price]), Config.i18n("currencyFormat", [this.offer.total_price])])}
+                    </DGText>
+                );
+
+                notifyBell = (
+                    <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
+                        <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
+                    </TouchableOpacity>
+                );
 
                 if (this.offer.offer_state === 'S') {
                     lowerBody = (
@@ -344,7 +364,7 @@ export default class OfferDetail extends React.Component {
                 <View style={styles.lowerBodyNotBoughtWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
                         <DGText style={styles.productBuyTitle}>{Config.i18n("offerTotalTitle")}: </DGText>
-                        <DGText style={styles.productBuyPrice}>{Config.i18nCurrency(this.state.offer_qty * this.offer.sale_price)}</DGText>
+                        <DGText style={styles.productBuyPrice}>{Config.i18n("currencyFormat", [this.state.offer_qty * this.offer.sale_price])}</DGText>
                     </View>
                     <View style={styles.productBuyButtonWrapper}>
                         <DGButton
@@ -358,7 +378,16 @@ export default class OfferDetail extends React.Component {
         }
 
         let unitText = "";
-        if (this.offer.unit !== "") unitText = " (" + this.offer.unit + ")";
+        if (this.offer.unit !== "") {
+            if (Config.exists(this.offer.unit, Config.i18n("unitOptions"))) {
+                // unitText = " (" + Config.i18n("unitOptions")[this.offer.unit] + ")";
+                unitText = " - " + Config.i18n("unitOptions")[this.offer.unit];
+            }
+            else {
+                // unitText = " (" + this.offer.unit + ")";
+                unitText = " - " + this.offer.unit;
+            }
+        }
 
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
@@ -373,11 +402,11 @@ export default class OfferDetail extends React.Component {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(this.offer.sale_price)}</DGText>
+                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [this.offer.sale_price])}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 <DGText style={styles.itemPriceDiscount}>-{this.offer.discount}%</DGText>
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(this.offer.original_price)}</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [this.offer.original_price])}</DGText>
                             </View>
                         </View>
                     </View>
@@ -404,7 +433,7 @@ export default class OfferDetail extends React.Component {
                 <View style={styles.productNameWrapper}>
                     <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
                 </View>
-                <DGText style={styles.productDesc}>{this.offer.description}</DGText>
+                {(Config.exists('description', this.offer) && this.offer.description !== "") ? (<DGText style={styles.productDesc}>{this.offer.description}</DGText>) : null}
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
                         {offerQty}
@@ -417,9 +446,7 @@ export default class OfferDetail extends React.Component {
                             {/* <DGText style={styles.pickupText}>{this.offer.store_name}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>
-                        <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
-                            <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
-                        </TouchableOpacity>
+                        {notifyBell}
                     </View>
                 </View>
                 <View style={styles.lower}>
@@ -442,7 +469,7 @@ export default class OfferDetail extends React.Component {
         let ratingScore = 0;
         let receipt_code = "";
         if (this.state.refreshing) {
-            bodyView = (<LoadingPopup />);
+            return (<LoadingPopup />);
         }
         else {
             // else if (this.state.gotOfferDetail && this.offer !== null) {
@@ -493,12 +520,15 @@ export default class OfferDetail extends React.Component {
             );
         }
 
+        // Need to use Dimensions for the ScrollView crappiness.
+        const fullWidth = Dimensions.get('window').width; //full width
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 {notificationModal}
                 {ratingModal}
                 {qrModal}
-                <Header style={styles.headerText}
+                <Header titleStyle={styles.headerText}
                     left="back"
                     title={headerName}
                 // right={{
@@ -506,7 +536,9 @@ export default class OfferDetail extends React.Component {
                 //     onPress: () => { Config.log(3, "OfferDetail: render: Header: right icon pressed."); },
                 // }}
                 />
-                {bodyView}
+                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
+                    {bodyView}
+                </ScrollView>
             </View >
         );
     }
@@ -516,12 +548,15 @@ const styles = StyleSheet.create({
     mainBody: {
         paddingBottom: 0,
     },
+    headerText: {
+        fontSize: 20,
+    },
     upper: {
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
         // paddingTop: 20,
-        paddingBottom: 10,
+        // paddingBottom: 10,
         // paddingHorizontal: 30,
         // backgroundColor: 'pink',
     },
@@ -573,7 +608,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         // height: 50,
         // width: 175,
-        padding: 10,
+        paddingHorizontal: 20,
+        paddingVertical: 5,
         // justifyContent: 'flex-end',
         // borderWidth: 5,
         // borderColor: Styles.colors.backgroundWhite,
@@ -589,7 +625,7 @@ const styles = StyleSheet.create({
     itemPriceSale: {
         // fontFamily: Styles.fonts.mainFontBold,
         marginRight: 5,
-        fontSize: 30,
+        fontSize: 26,
         // lineHeight: 30,
         // color: Styles.colors.textBlue,
         color: Styles.colors.textWhite,
@@ -600,11 +636,11 @@ const styles = StyleSheet.create({
     itemPriceDiscount: {
         textAlign: 'right',
         paddingRight: 5,
-        fontSize: 15,
+        fontSize: 12,
     },
     itemPriceOriginal: {
-        fontSize: 20,
-        lineHeight: 20,
+        // fontSize: 20,
+        lineHeight: 18,
         textDecorationLine: 'line-through',
         textDecorationStyle: 'solid',
         // textDecorationColor: 'red',
@@ -650,6 +686,7 @@ const styles = StyleSheet.create({
     },
     postalAddressText: {
         color: Styles.colors.disabledGrey,
+        lineHeight: 18,
     },
     mid: {
         flexDirection: 'row',
@@ -662,15 +699,18 @@ const styles = StyleSheet.create({
     },
     midLeft: {
         // flex: 1,
-        width: 75,
+        width: 85,
         justifyContent: 'center',
-        alignItems: 'center',
+        alignItems: 'center',  // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
         borderRightWidth: 0.5,
         borderRightColor: Styles.colors.lightGrey,
     },
     inputPicker: {
-        width: 50,
-        // height: 30,  // Making it smaller than default makes it disappear on some phones.
+        // flex: 1,
+        // width: '100%',
+        // height: '100%',
+        width: '100%',
+        height: 30,  // Making it smaller than default makes it disappear on some phones?
         // borderWidth: 1, borderColor: 'red',
         // backgroundColor: 'yellow',
     },
@@ -692,15 +732,19 @@ const styles = StyleSheet.create({
         fontSize: 14,
         // flex: 1,
     },
+    pickupIconWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'pink',
+    },
     pickupIcon: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 20,
-        width: 40,
-        // height: 40,
+        width: 50,
+        // height: 30,
         // lineHeight: 40,
-        marginHorizontal: 10,
+        // marginHorizontal: 10,
         textAlign: 'center',
-        // backgroundColor: 'red',
     },
     lower: {
         flex: 1,
@@ -713,26 +757,30 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'red',
     },
     productNameWrapper: {
-        // marginTop: 15,
+        marginTop: 10,
+        // backgroundColor: 'yellow',
     },
     productName: {
+        textAlign: 'center',
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 18,
     },
     productDesc: {
-
+        marginTop: 5,
+        paddingHorizontal: 30,
+        // backgroundColor: 'cyan',
     },
     productBuyPriceWrapper: {
         flexDirection: 'row',
         marginTop: 15,
     },
     productBuyTitle: {
-        fontSize: 20,
+        fontSize: 16,
         marginRight: 10,
     },
     productBuyPrice: {
         // fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 40,
+        fontSize: 30,
         textAlign: 'center',
     },
     productBuyButtonWrapper: {},
@@ -752,11 +800,12 @@ const styles = StyleSheet.create({
     lowerBodyBoughtWrapper: {
         width: '100%',
         flexDirection: 'row',
-        marginTop: 10,
+        marginTop: 5,
         paddingHorizontal: 20,
         alignItems: 'center',
         justifyContent: 'center',
         // borderWidth: 1, borderColor: 'red',
+        // backgroundColor: 'cyan',
     },
     lowerBodyBoughtTextWrapper: {
         flexShrink: 1,
@@ -767,7 +816,10 @@ const styles = StyleSheet.create({
         fontSize: 30,
         textAlign: 'center',
     },
-    lowerBodyBoughtText: {},
+    lowerBodyBoughtText: {
+        marginTop: 5,
+        fontSize: 14,
+    },
     lowerBodyPickedUpTextWrapper: {
         width: '100%',
         padding: 20,
@@ -794,66 +846,4 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 80,
     },
-
-    // lowerHeader: {
-    //     flexDirection: 'row',
-    //     justifyContent: 'center',
-    //     alignItems: 'center',
-    // },
-    // offerTotalNum: {
-    //     fontFamily: Styles.fonts.mainFontBold,
-    //     fontSize: 40,
-    //     marginRight: 10,
-    // },
-    // offerTotalText: {
-    //     fontSize: 20,
-    // },
-    // flatList: {
-    //     // marginTop: 10,
-    //     // paddingHorizontal: 5,
-    //     width: '100%',
-    //     // backgroundColor: 'yellow',
-    // },
-    // itemWrapper: {
-    //     flexDirection: 'row',
-    //     alignItems: 'flex-start',
-    //     // width: '100%',
-    //     // padding: 5,
-    //     margin: 5,
-    //     padding: 5,
-    //     backgroundColor: Styles.colors.backgroundWhite,
-    //     // backgroundColor: 'pink',
-    // },
-    // itemLeftWrapper: {},
-    // itemPic: {},
-    // itemRightWrapper: {
-    //     flex: 1,
-    //     marginLeft: 10,
-    //     // borderWidth: 1, borderColor: 'cyan',
-    // },
-    // itemRightUpperWrapper: {
-    //     justifyContent: 'flex-start',
-    //     alignItems: 'flex-start',
-    //     // borderWidth: 1, borderColor: 'blue',
-    // },
-    // itemNameText: {
-    //     fontFamily: Styles.fonts.mainFontBold,
-    //     fontSize: 20,
-    // },
-    // itemRightLowerWrapper: {
-    //     flexDirection: 'row',
-    //     justifyContent: 'space-between',
-    // },
-    // itemPickupText: {
-    //     fontSize: 12,
-    // },
-
-    // timesIcon: {
-    //     fontFamily: Styles.fonts.awesomeRegular,
-    //     fontSize: 14,
-    //     marginRight: 5,
-    // },
-    // timesText: {
-    //     fontSize: 14,
-    // },
 });

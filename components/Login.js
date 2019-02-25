@@ -43,8 +43,8 @@ export default class Login extends React.Component {
     componentDidMount() {
         // sign in => receive user => allow notification => go on
         // sign in => allow notification => receive user and go on 
-
     }
+
     resetToMainDrawer() {
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
@@ -78,9 +78,10 @@ export default class Login extends React.Component {
 
                     await ApiConn.loadFavorites();  // Load the user's favorites.
 
-                    this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the moadl after clicking save on modal
+                    // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-
+                    this.setState({ requestLoading: false, });
+                    this.resetToMainDrawer();
 
                     // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                 }
@@ -129,7 +130,7 @@ export default class Login extends React.Component {
         this.props.navigation.dispatch(resetAction);
     }
 
-    forgotPassword() {
+    forgotPassword = () => {
         Config.log(3, "Login: forgotPassword.");
     }
 
@@ -193,16 +194,17 @@ export default class Login extends React.Component {
                             value={this.state.email}
                             icon={'\uf0e0'}
                             autoCapitalize='none'
+                            textContentType='username'
                         />
                         <DGTextInput
                             style={styles.inputPass}
                             placeholder={Config.i18n("placeholderPassword")}
                             secureTextEntry={true}  // Obscures the letters (*'s).
-                            textContentType="password"  // Allows autoentry of password from iOS keychain.
                             onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
                             value={this.state.pass}
                             icon={'\uf13e'}
                             autoCapitalize='none'
+                            textContentType="password"  // Allows autoentry of password from iOS keychain.
                         />
                         <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
                             <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>

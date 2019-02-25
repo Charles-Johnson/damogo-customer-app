@@ -129,9 +129,10 @@ export default class AllFavorites extends React.Component {
 
         const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
-        let rating = thisItem.rating;
-        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        Config.log(5, "AllFavorites: renderListItem: rating:", rating);
+        let rating = 5;  // For alpha, all reviews are 5 stars!
+        // let rating = thisItem.rating;
+        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        // Config.log(5, "AllFavorites: renderListItem: rating:", rating);
 
         return (
             <TouchableOpacity
@@ -157,7 +158,7 @@ export default class AllFavorites extends React.Component {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                {/* <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText> */}
+                                {/* <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price)]}</DGText> */}
                                 <DGFavorites
                                     style={styles.favoritesWrapper}
                                     store={thisItem}
@@ -167,7 +168,7 @@ export default class AllFavorites extends React.Component {
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText> */}
+                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText> */}
                             </View>
                         </View>
                     </View>

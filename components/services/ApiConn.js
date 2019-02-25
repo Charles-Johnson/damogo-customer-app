@@ -100,7 +100,7 @@ class ApiConn {
         // Determine distances for all items.
         for (let i = 0; i < inOffers.length; i++) {
             // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-            if (!isNaN(inOffers[i].lat) && inOffers[i] !== 0 && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
+            if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i] !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
                 inOffers[i].distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(inOffers[i].lat), parseFloat(inOffers[i].lon)).toFixed(1);
                 // inOffers[i].distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
                 // inOffers[i].distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
@@ -111,6 +111,7 @@ class ApiConn {
         Config.allOffers = inOffers;
         Config.log(5, "ApiConn: _newOffersReceived: Config.allOffers:", Config.allOffers);
 
+        Config.applyFilter(); // Filter/Sort the lift before notifying everyone!
         Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
     }
 
@@ -336,7 +337,7 @@ class ApiConn {
                     Config.log(5, "ApiConn: getOfferDetails: result:", result);
 
                     // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-                    if (!isNaN(result.lat) && result !== 0 && !isNaN(result.lon) && result.lon !== 0) {
+                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
                         result.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.lat), parseFloat(result.lon)).toFixed(1);
                         // result.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
                         // result.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
@@ -482,7 +483,7 @@ class ApiConn {
             session_id: Config.sessionToken,
             params: {
                 // email: Config.exists('email', inObj) ? inObj.email : '',
-                name: Config.exists('name', inObj) ? inObj.name : '',
+                new_name: Config.exists('name', inObj) ? inObj.name : '',
                 phone: Config.exists('phone', inObj) ? inObj.phone : '',
                 image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
             }
@@ -582,7 +583,7 @@ class ApiConn {
                 route: "change_notification",
                 id_token: Config.sessionToken,
                 params: {
-                    user_id: Config.user_id,
+                    // user_id: Config.user_id,
                     notification_enable
                 }
 

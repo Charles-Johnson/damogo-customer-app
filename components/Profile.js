@@ -24,6 +24,7 @@ import DGButton from './common/DGButton';
 import DGUploadedImage from './common/DGUploadedImage';
 
 import ApiConn from './services/ApiConn';
+import firebase from 'react-native-firebase';
 
 export default class Profile extends React.Component {
     static navigationOptions = { header: null, }
@@ -113,7 +114,6 @@ export default class Profile extends React.Component {
         ApiConn.updateProfile(this.state)
             .then(() => {
                 this.setState({ refreshing: false, });  // Stop the spinner!
-
                 Alert.alert("Profile Saved", "Your data has been successfully saved!");
                 // this.props.navigation.navigate("Splash");
                 Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
@@ -162,14 +162,19 @@ export default class Profile extends React.Component {
                                 placeholder={Config.i18n("placeholderName")}
                                 onChangeText={(inStr) => { this.changesMade = true; this.setState({ name: inStr }); }}
                                 value={this.state.name}
-                                icon={'\uf2bb'} />
+                                icon={'\uf2bb'}
+                                autoCapitalize='words'
+                                textContentType='name'
+                            />
                             <DGTextInput
                                 style={styles.inputText}
                                 placeholder={Config.i18n("placeholderPhone")}
                                 onChangeText={(inStr) => { this.changesMade = true; this.setState({ phone: inStr }); }}
                                 value={this.state.phone}
                                 keyboardType="numeric"
-                                icon={'\uf095'} />
+                                icon={'\uf095'}
+                                textContentType='telephoneNumber'
+                            />
                             {/* {this.renderStandardInput("Store", "user_name", false)}
                             {this.renderStandardInput("Owner", "owner_name")}
                             {this.renderStandardInput("Address", "postal_address")}

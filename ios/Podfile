@@ -21,6 +21,8 @@ target 'damogoCust' do
   #   # Pods for testing
   # end
 
+  pod 'react-native-webview', :path => '../node_modules/react-native-webview'
+
   target 'damogoCustTests' do
     inherit! :search_paths
     # Pods for testing

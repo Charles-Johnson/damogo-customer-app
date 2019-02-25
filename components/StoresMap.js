@@ -253,6 +253,7 @@ export default class StoreMap extends React.Component {
                 coordinate={pin.location}
                 // pinColor={Styles.colors.textBlue}
                 onPress={() => this.markerClick(pin.itemIdx)}
+                onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }) }}
             >
                 {thisIcon}
                 {/* <Callout style={styles.pinCallout}>
@@ -270,7 +271,8 @@ export default class StoreMap extends React.Component {
         // Config.log(3, "StoresMap: renderHeaderTitle.");
         return (
             <DGTextInput
-                style={styles.searchHeader}
+                styleWrapper={styles.searchHeader}
+                style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={(evt) => { this.refreshList(); }}
@@ -307,9 +309,9 @@ export default class StoreMap extends React.Component {
         else {
             priceArea = (
                 <View style={styles.itemPriceWrapper}>
-                    <DGText style={styles.itemPriceSale}>{Config.i18nCurrency(thisItem.sale_price)}</DGText>
+                    <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
                     <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-                    <DGText style={styles.itemPriceOriginal}>{Config.i18nCurrency(thisItem.original_price)}</DGText>
+                    <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
                 </View>
             );
         }
@@ -370,6 +372,8 @@ export default class StoreMap extends React.Component {
     }
 
     render() {
+        const itemPic = Config.images.noFoodPic
+
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
@@ -410,9 +414,9 @@ export default class StoreMap extends React.Component {
                                 </Marker> */}
                             </ClusteredMapView>
                         )}
-                        renderDrawerView={() => (
+                        renderDrawerView={() => ((Config.allOffers.length > 0) ?
                             // <View><Text>DRAWER</Text></View>
-                            <FlatList
+                            (<FlatList
                                 ref={(ref) => { this.flatListRef = ref; }}
                                 style={styles.flatList}
                                 horizontal={true}
@@ -427,7 +431,13 @@ export default class StoreMap extends React.Component {
                                 refreshing={this.state.refreshing}
                                 ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
                                 ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                            />
+                            />) :
+                            (<TouchableOpacity
+                                style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
+                                onPress={() => this.filterPressed()}
+                            >
+                                <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
+                            </TouchableOpacity>)
                         )}
                     />
                 </View>
@@ -444,6 +454,11 @@ export default class StoreMap extends React.Component {
 
 const styles = StyleSheet.create({
     searchHeader: {
+        flex: 1,
+        // width: '100%',
+        fontSize: 12,
+    },
+    searchText: {
         fontSize: 12,
     },
     mainBody: {

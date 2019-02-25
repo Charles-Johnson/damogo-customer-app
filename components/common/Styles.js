@@ -1,8 +1,11 @@
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
     mainFontRegular: 'Gibson-Regular',
+    // mainFontRegular: 'GothicA1-Regular',
     mainFontRegularItalic: 'Gibson-RegularItalic',
     mainFontBold: 'Gibson-Bold',
+    // mainFontBold: 'GothicA1-SemiBold',
+    // mainFontBold: 'GothicA1-Bold',
     mainFontBoldItalic: 'Gibson-BoldItalic',
     awesomeRegular: 'FontAwesome5FreeRegular',
     awesomeSolid: 'FontAwesome5FreeSolid',
@@ -269,10 +272,12 @@ class Styles {
         textInput: {
             fontFamily: fonts.mainFontRegular,
             fontSize: 18,
-            width: 200,
+            width: "90%",
             // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
             borderRadius: 5,
             padding: 7,
+            // borderWidth: 1,
+            // borderColor: "red",
         },
     }
 }

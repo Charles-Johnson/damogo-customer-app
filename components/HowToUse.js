@@ -9,7 +9,7 @@ import {
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
-
+import DGText from './common/DGText';
 export default class HowToUse extends React.Component {
     static navigationOptions = { header: null, }
 
@@ -19,13 +19,21 @@ export default class HowToUse extends React.Component {
 
         // const thisName = "How to Use";
         const thisName = this.props.navigation.state.params.name;
+        renderList = [1, 2, 3];
+        let List = []
+        for (let i = 0; i < renderList.length; i++) {
+            List.push(<View style={styles.qanda} key={i}>
+                <Text style={styles.question}>{Config.i18n("howToUse" + renderList[i])}</Text>
+                <Text style={styles.answer}>{Config.i18n("howToUseAnswer" + renderList[i])}</Text>
+            </View>)
 
+        }
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView>
                     <View style={styles.body}>
-                        <Text style={styles.text}>How To Use TBD</Text>
+                        {List}
                     </View>
                 </ScrollView>
             </View>
@@ -37,8 +45,17 @@ const styles = StyleSheet.create({
     body: {
         margin: 20,
     },
-    text: {
+    qanda: {
+        marginBottom: 20,
+    },
+    question: {
+        fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 18,
+        color: Styles.colors.textBlue,
+    },
+    answer: {
+        marginTop: 5,
         fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 15
-    }
+        fontSize: 18,
+    },
 });

@@ -5,6 +5,7 @@ import {
     Image,
     StatusBar,
     Platform,
+    TouchableOpacity
 } from 'react-native';
 
 import AppIntroSlider from 'react-native-app-intro-slider';
@@ -61,6 +62,26 @@ export default class Carousel extends React.Component {
                 // backgroundColor: 'cyan',
                 // borderWidth: 1, borderColor: 'red',
             }}>
+                <TouchableOpacity style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    margin: 20,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                }} onPress={() => {
+                    this.props.navigation.navigate("DGPayments");
+                }}>
+                    <DGText style={{
+                        fontSize: 14,
+                        textAlign: 'center',
+                        width: 80,
+                        paddingTop: 7,
+                        paddingBottom: 5,
+                        borderWidth: 1,
+                        borderRadius: 7,
+                    }}>PAYMENT</DGText>
+                </TouchableOpacity>
                 <DGLanguageToggle
                     textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                     onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}

@@ -172,12 +172,13 @@ class Notifications {
                             Config.i18n("notificationsPickedupTitle"),
                             Config.i18n("notificationsPickedupText"),
                             [
+                                // {
+                                //     text: Config.i18n("alertCancel"),
+                                //     onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                // },
                                 {
-                                    text: Config.i18n("alertCancel"),
-                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                },
-                                {
-                                    text: Config.i18n("notificationsPickedupButton"),
+                                    // text: Config.i18n("notificationsPickedupButton"),
+                                    text: Config.i18n("alertOk"),
                                     onPress: () => {
                                         Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 

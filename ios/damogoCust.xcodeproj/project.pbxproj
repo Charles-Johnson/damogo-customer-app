@@ -57,6 +57,9 @@
 		C3F63756045C4EF38F7B4E79 /* Gibson-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 19746AF5BE49474F95DA1EE8 /* Gibson-Bold.ttf */; };
 		E8E470F283FC9A41F52CCC68 /* libPods-damogoCust.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B5DB45E40E19B25B527F96D /* libPods-damogoCust.a */; };
 		EFECACC7E2CE463FBBF04CE1 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 039B96E49A324E8BA30EB98E /* libz.tbd */; };
+		F428529B22119C220055B01C /* libFirebaseAuth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529A22119C220055B01C /* libFirebaseAuth.a */; };
+		F428529D22119C220055B01C /* libFirebaseCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529C22119C220055B01C /* libFirebaseCore.a */; };
+		F428529F22119C220055B01C /* libFirebaseMessaging.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529E22119C220055B01C /* libFirebaseMessaging.a */; };
 		F4FC36DA21F5E8A200B60E63 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F4FC36D921F5E8A100B60E63 /* GoogleService-Info.plist */; };
 		FB579F2FF9814C8982912672 /* AppCenter-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C27B1A3BBEE54371B0BE0C5C /* AppCenter-Config.plist */; };
 		FD33390093A34437BAC8A25A /* libRNImagePicker.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B327B23A6729496383AFD3FB /* libRNImagePicker.a */; };
@@ -454,6 +457,9 @@
 		E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E940F26264C345329203D71F /* libAppCenterReactNative.a */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = archive.ar; path = libAppCenterReactNative.a; sourceTree = "<group>"; };
 		E941A3C41B5D454FACBE8D36 /* Gibson-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Gibson-BoldItalic.ttf"; path = "../assets/fonts/Gibson-BoldItalic.ttf"; sourceTree = "<group>"; };
+		F428529A22119C220055B01C /* libFirebaseAuth.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseAuth.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		F428529C22119C220055B01C /* libFirebaseCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		F428529E22119C220055B01C /* libFirebaseMessaging.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseMessaging.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F4FC36D921F5E8A100B60E63 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "damogoCust/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		F75AD3C1FCAC47F3B7F0CB35 /* libAppCenterReactNativeAnalytics.a */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = archive.ar; path = libAppCenterReactNativeAnalytics.a; sourceTree = "<group>"; };
 		F78EC604A5DC48EFB2DD06BB /* RNFirebase.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RNFirebase.xcodeproj; path = "../node_modules/react-native-firebase/ios/RNFirebase.xcodeproj"; sourceTree = "<group>"; };
@@ -474,6 +480,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9A09F657F6754238914163BC /* libAppCenterReactNative.a in Frameworks */,
+				A37C4A6E9FD9402190EDF6D5 /* libAppCenterReactNativeAnalytics.a in Frameworks */,
+				0A96515AE8874EEEB757CECB /* libAppCenterReactNativeCrashes.a in Frameworks */,
+				69C4DFEB172549B98A405AD6 /* libCodePush.a in Frameworks */,
+				F428529B22119C220055B01C /* libFirebaseAuth.a in Frameworks */,
+				F428529D22119C220055B01C /* libFirebaseCore.a in Frameworks */,
+				F428529F22119C220055B01C /* libFirebaseMessaging.a in Frameworks */,
+				72E63144120844C1B392FB4E /* libRNFirebase.a in Frameworks */,
+				FD33390093A34437BAC8A25A /* libRNImagePicker.a in Frameworks */,
 				ADBDB9381DFEBF1600ED6528 /* libRCTBlob.a in Frameworks */,
 				11D1A2F320CAFA9E000508D9 /* libRCTAnimation.a in Frameworks */,
 				146834051AC3E58100842450 /* libReact.a in Frameworks */,
@@ -486,14 +501,8 @@
 				832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */,
 				00C302EA1ABCBA2D00DB3ED1 /* libRCTVibration.a in Frameworks */,
 				139FDEF61B0652A700C62182 /* libRCTWebSocket.a in Frameworks */,
-				FD33390093A34437BAC8A25A /* libRNImagePicker.a in Frameworks */,
-				72E63144120844C1B392FB4E /* libRNFirebase.a in Frameworks */,
 				53CD3ED52B4F4CA6BEADF29C /* libAirMaps.a in Frameworks */,
-				69C4DFEB172549B98A405AD6 /* libCodePush.a in Frameworks */,
 				EFECACC7E2CE463FBBF04CE1 /* libz.tbd in Frameworks */,
-				9A09F657F6754238914163BC /* libAppCenterReactNative.a in Frameworks */,
-				A37C4A6E9FD9402190EDF6D5 /* libAppCenterReactNativeAnalytics.a in Frameworks */,
-				0A96515AE8874EEEB757CECB /* libAppCenterReactNativeCrashes.a in Frameworks */,
 				E8E470F283FC9A41F52CCC68 /* libPods-damogoCust.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -646,6 +655,9 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				F428529A22119C220055B01C /* libFirebaseAuth.a */,
+				F428529C22119C220055B01C /* libFirebaseCore.a */,
+				F428529E22119C220055B01C /* libFirebaseMessaging.a */,
 				2D16E6891FA4F8E400B85C8A /* libReact.a */,
 				039B96E49A324E8BA30EB98E /* libz.tbd */,
 				8B5DB45E40E19B25B527F96D /* libPods-damogoCust.a */,
@@ -939,6 +951,9 @@
 					00E356ED1AD99517003FC87E = {
 						CreatedOnToolsVersion = 6.2;
 						TestTargetID = 13B07F861A680F5B00A75B9A;
+					};
+					13B07F861A680F5B00A75B9A = {
+						DevelopmentTeam = S72ZFYP474;
 					};
 					2D02E47A1E0B4A5D006451C7 = {
 						CreatedOnToolsVersion = 8.2.1;
@@ -1625,6 +1640,7 @@
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1664,6 +1680,7 @@
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1682,6 +1699,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = NO;
+				DEVELOPMENT_TEAM = S72ZFYP474;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
@@ -1694,6 +1712,10 @@
 				);
 				INFOPLIST_FILE = damogoCust/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1711,6 +1733,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = S72ZFYP474;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-image-picker/ios",
@@ -1723,6 +1746,10 @@
 				);
 				INFOPLIST_FILE = damogoCust/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1761,6 +1788,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
@@ -1815,6 +1843,7 @@
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1861,6 +1890,7 @@
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -1900,6 +1930,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",

@@ -50,20 +50,24 @@ export default class Login extends React.Component {
 
         try {
 
-            if (this.state.fullName === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderFullName"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
+            if (this.state.fullName === "") throw { title: Config.i18n("signupCheckFullNameTitle"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPhone"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
+            if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckPhoneTitle"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.email === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderEmail"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
+            if (this.state.email === "") throw { title: Config.i18n("signupCheckEmailTitle"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.password === "") throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText") }
+            if (this.state.password === "") throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText") }
+
+            if (this.state.password.length < 8) throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordLength") }
 
             if (this.state.password !== this.state.confirm) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordMismatch") };
+                throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") };
             }
-
+            if ((this.state.password === this.state.confirm) && this.state.password.length < 8) {
+                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordLess") };
+            }
             if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderAgreements"), text: Config.i18n("signupMustAgree") };
+                throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") };
             }
 
             try {
@@ -144,7 +148,7 @@ export default class Login extends React.Component {
                     </TouchableOpacity>
                     <View style={styles.formWrapper}>
                         <View style={styles.createWrapper}>
-                            <DGText style={styles.createText}>Create new account</DGText>
+                            <DGText style={styles.createText}>{Config.i18n("signupCreateTitle")}</DGText>
                         </View>
                         <View style={styles.inputWrapper}>
                             <DGTextInput
@@ -153,6 +157,8 @@ export default class Login extends React.Component {
                                 onChangeText={(val) => this.setState({ fullName: val })}
                                 placeholder={Config.i18n("placeholderFullName")}
                                 icon={'\uf007'}
+                                autoCapitalize='words'
+                                textContentType='name'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -161,6 +167,7 @@ export default class Login extends React.Component {
                                 placeholder={Config.i18n("placeholderPhone")}
                                 keyboardType="numeric"
                                 icon={'\uf095'}
+                                textContentType='telephoneNumber'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -169,6 +176,7 @@ export default class Login extends React.Component {
                                 placeholder={Config.i18n("placeholderEmail")}
                                 icon={'\uf0e0'}
                                 autoCapitalize='none'
+                                textContentType='username'
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -176,19 +184,19 @@ export default class Login extends React.Component {
                                 onChangeText={(val) => this.setState({ password: val })}
                                 placeholder={Config.i18n("placeholderPassword")}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 icon={'\uf13e'}
                                 autoCapitalize='none'
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                             />
                             <DGTextInput
                                 style={styles.textInputs}
                                 value={this.state.confirm}
                                 onChangeText={(val) => this.setState({ confirm: val })}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 placeholder={Config.i18n("placeholderConfirm")}
                                 icon={'\uf13e'}
                                 autoCapitalize='none'
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
                             />
                             <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
                             {/* <DGButton
