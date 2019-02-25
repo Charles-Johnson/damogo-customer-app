@@ -9,9 +9,9 @@ const fonts = {
     // mainFontBold: 'GothicA1-SemiBold',
     // mainFontBold: 'GothicA1-Bold',
     // mainFontBoldItalic: 'Gibson-BoldItalic',
-    awesomeRegular: 'Font Awesome 5 Free Regular',
-    awesomeSolid: 'Font Awesome 5 Free Solid',
-    awesomeBrands: 'Font Awesome 5 Brands Regular',
+    awesomeRegular: 'FontAwesome5FreeRegular',
+    awesomeSolid: 'FontAwesome5FreeSolid',
+    awesomeBrands: 'FontAwesome5BrandsRegular',
 }
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.

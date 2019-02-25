@@ -5,8 +5,8 @@
         "minor": 3,
         "maintenance": 2
     },
-    "debug": 5,
-    "apiUrl": "https://damogoapi.wcoding.com:8844/",
+    "debug": 0,
+    "apiUrl": "https://damogoapi.wcoding.com:8844",
     "stub": false,
     "errorAlerts": false
 }

@@ -1,0 +1,44 @@
+# Uncomment the next line to define a global platform for your project
+platform :ios, '9.0'
+
+pod 'Firebase/Core', '~> 5.15.0'  # For react-native-firebase
+pod 'Firebase/Auth', '~> 5.15.0'
+pod 'Firebase/Messaging', '~> 5.15.0'
+
+
+target 'damogoCust' do
+  pod 'AppCenter/Crashes', '~> 1.12.0'
+  pod 'AppCenter/Analytics', '~> 1.12.0'
+  pod 'AppCenterReactNativeShared', '~> 1.11.0'
+  # Uncomment the next line if you're using Swift or would like to use dynamic frameworks
+  # use_frameworks!
+
+  # Pods for damogoCust
+
+  pod 'Firebase/Core' 
+  # target 'damogoCust-tvOSTests' do
+  #   inherit! :search_paths
+  #   # Pods for testing
+  # end
+
+  pod 'react-native-webview', :path => '../node_modules/react-native-webview'
+
+  target 'damogoCustTests' do
+    inherit! :search_paths
+    # Pods for testing
+  end
+
+end
+
+target 'damogoCust-tvOS' do
+  # Uncomment the next line if you're using Swift or would like to use dynamic frameworks
+  # use_frameworks!
+
+  # Pods for damogoCust-tvOS
+
+  target 'damogoCust-tvOSTests' do
+    inherit! :search_paths
+    # Pods for testing
+  end
+
+end

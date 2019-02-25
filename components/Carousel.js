@@ -4,6 +4,7 @@ import {
     Text,
     Image,
     StatusBar,
+    Platform,
     TouchableOpacity
 } from 'react-native';
 
@@ -104,7 +105,7 @@ export default class Carousel extends React.Component {
                 }}>
                     <Text style={{
                         // fontFamily: Styles.fonts.mainFontBold,
-                        fontFamily: 'sans-serif',
+                        fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
                         fontSize: 35,
                         fontWeight: '900',
                         color: Styles.colors.textBlue,

@@ -3,6 +3,8 @@ import {
     StatusBar,
     YellowBox,
     Text,
+    SafeAreaView,
+    Platform,
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
@@ -70,11 +72,22 @@ export default class App extends Component {
         // StatusBar.setBackgroundColor('transparent');  // Set status bar to white/light color.
         // StatusBar.setTranslucent(true);
 
+        if (Platform.OS === 'ios') {
+        return (
+            <SafeAreaView style={{ flex: 1, }}>
+                <MainStack ref={(navigatorRef) => {
+                    Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+                }} />
+            </SafeAreaView>
+        );
+        }
+        else {
         return (
             <MainStack ref={(navigatorRef) => {
                 Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
             }} />
-        )
+        );
+        }
     }
 }
 
