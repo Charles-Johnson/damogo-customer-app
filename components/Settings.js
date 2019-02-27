@@ -2,8 +2,8 @@ import React from 'react';
 import {
     View,
     ScrollView,
-    Text,
-    TextInput,
+    // Text,
+    // TextInput,
     TouchableOpacity,
     Switch,
     Dimensions,
@@ -43,6 +43,12 @@ export default class Settings extends React.Component {
             .then(() => {
                 this.setState({ refreshing: false, });
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
+
+                ApiConn.changeLanguage()
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
+                    });  // Not gonna wait for this one
             })
             .catch((error) => {
                 this.setState({ refreshing: false, });
@@ -111,13 +117,18 @@ export default class Settings extends React.Component {
         if (!enabled) { newVal = 0; }
         Config.setToStorage("notification_enable", "" + newVal)
             .then(() => {
-                ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
+                ApiConn.changeNotification(newVal)
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(5, "Settings: changeNotification: changeNotification: ERROR:", error);
+                    });  // Not gonna wait for this one.
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }
+
     // changeMute(enabled) {
     //     // For this one, seems better UX if the UI is updated before the backend.
     //     this.setState({ muteNotifications: enabled, });  // Update the UI

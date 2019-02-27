@@ -128,6 +128,8 @@ class Lang {
                 alertChangesMadeText: "Changes were made. Are you sure you want to go back?",
                 alertProfileSavedTitle: "Profile Saved",
                 alertProfileSavedText: "Your data has been successfully saved!",
+                alertNoChangesTitle: "No Changes",
+                alertNoChangesText: "No changes made.",
                 // DGUploadedImage
                 popupTitleSelectImage: "Select Image",
                 // Sign Out

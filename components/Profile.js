@@ -4,10 +4,10 @@ import {
     // KeyboardAvoidingView,
     View,
     ScrollView,
-    Text,
-    TextInput,
-    Image,
-    TouchableOpacity,
+    // Text,
+    // TextInput,
+    // Image,
+    // TouchableOpacity,
     Dimensions,
     Alert,
     BackHandler,
@@ -111,16 +111,21 @@ export default class Profile extends React.Component {
 
         this.setState({ refreshing: true, });  // Start the spinner!
 
-        ApiConn.updateProfile(this.state)
-            .then(() => {
-                this.setState({ refreshing: false, });  // Stop the spinner!
-                Alert.alert("Profile Saved", "Your data has been successfully saved!");
-                // this.props.navigation.navigate("Splash");
-                Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
-            })
-            .catch((error) => {
-                Config.log(5, "Profile: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
-            });
+        if (this.changesMade) {
+            ApiConn.updateProfile(this.state)
+                .then(() => {
+                    this.setState({ refreshing: false, });  // Stop the spinner!
+                    Alert.alert(Config.i18n("alertProfileSavedTitle"), Config.i18n("alertProfileSavedText"));
+                    // this.props.navigation.navigate("Splash");
+                    Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
+                })
+                .catch((error) => {
+                    Config.log(1, "Profile: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
+
+                    this.setState({ refreshing: false, });  // Stop the spinner!
+                    Alert.alert(Config.i18n("alertNoChangesTitle"), Config.i18n("alertNoChangesText"));
+                });
+        }
     }
 
     render() {
@@ -165,6 +170,7 @@ export default class Profile extends React.Component {
                                 icon={'\uf2bb'}
                                 autoCapitalize='words'
                                 textContentType='name'
+                                maxLength={45}
                             />
                             <DGTextInput
                                 style={styles.inputText}
@@ -174,6 +180,7 @@ export default class Profile extends React.Component {
                                 keyboardType="numeric"
                                 icon={'\uf095'}
                                 textContentType='telephoneNumber'
+                                maxLength={20}
                             />
                             {/* {this.renderStandardInput("Store", "user_name", false)}
                             {this.renderStandardInput("Owner", "owner_name")}

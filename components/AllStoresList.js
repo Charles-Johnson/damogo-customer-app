@@ -107,6 +107,7 @@ export default class AllStoresList extends React.Component {
                 iconRight={'\uf00d'}
                 iconRightWrapperStyle={{ width: 20, paddingRight: 0, }}
                 iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
+                maxLength={50}
             />
         );
     }

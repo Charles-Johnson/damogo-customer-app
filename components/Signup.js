@@ -159,6 +159,7 @@ export default class Login extends React.Component {
                                 icon={'\uf007'}
                                 autoCapitalize='words'
                                 textContentType='name'
+                                maxLength={45}
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -168,6 +169,7 @@ export default class Login extends React.Component {
                                 keyboardType="numeric"
                                 icon={'\uf095'}
                                 textContentType='telephoneNumber'
+                                maxLength={20}
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -177,6 +179,7 @@ export default class Login extends React.Component {
                                 icon={'\uf0e0'}
                                 autoCapitalize='none'
                                 textContentType='username'
+                                maxLength={100}
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -187,6 +190,7 @@ export default class Login extends React.Component {
                                 icon={'\uf13e'}
                                 autoCapitalize='none'
                                 textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                maxLength={36}
                             />
                             <DGTextInput
                                 style={styles.textInputs}
@@ -197,6 +201,7 @@ export default class Login extends React.Component {
                                 icon={'\uf13e'}
                                 autoCapitalize='none'
                                 textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                maxLength={36}
                             />
                             <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
                             {/* <DGButton
