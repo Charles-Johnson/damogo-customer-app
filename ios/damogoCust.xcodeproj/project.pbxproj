@@ -1751,7 +1751,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogocust;
+				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = damogoCust;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -1786,7 +1786,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogocust;
+				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = damogoCust;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
