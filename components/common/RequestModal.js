@@ -47,6 +47,10 @@ export default class RequestModal extends React.Component {
         Config.setToStorage("notification_enable", "" + newVal)
             .then(() => {
                 ApiConn.changeNotification(newVal)
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "RequestModal: closeAndSave: changeNotification: ERROR:", error);
+                    });
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });

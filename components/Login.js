@@ -4,7 +4,7 @@ import {
     Image,
     View,
     Text,
-    TextInput,
+    // TextInput,
     TouchableOpacity,
     Alert,
     Switch,
@@ -198,6 +198,7 @@ export default class Login extends React.Component {
                             icon={'\uf0e0'}
                             autoCapitalize='none'
                             textContentType='username'
+                            maxLength={50}
                         />
                         <DGTextInput
                             style={styles.inputPass}
@@ -208,6 +209,7 @@ export default class Login extends React.Component {
                             icon={'\uf13e'}
                             autoCapitalize='none'
                             textContentType="password"  // Allows autoentry of password from iOS keychain.
+                            maxLength={36}
                         />
                         <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
                             <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>

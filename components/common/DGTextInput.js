@@ -21,6 +21,7 @@ export default class DGTextInput extends React.Component {
                 </View>
             );
         }
+
         let iconRightWrapper = null;
         if (Config.exists("iconRight", this.props)) {
             if (Config.exists("iconRightClick", this.props)) {
@@ -47,11 +48,11 @@ export default class DGTextInput extends React.Component {
             <View style={[styles.inputWrapper, this.props.styleWrapper]}>
                 {iconWrapper}
                 <TextInput
-                    {...this.props}
-                    style={[styles.textInput, this.props.style]}
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     underlineColorAndroid="transparent"
                     maxLength={50}
+                    {...this.props}
+                    style={[styles.textInput, this.props.style]}
                 />
                 {iconRightWrapper}
             </View>

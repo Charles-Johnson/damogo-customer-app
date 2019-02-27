@@ -12,8 +12,8 @@ import Config from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
-import DGTextInput from './common/DGTextInput';
-import FilterModal from './common/FilterModal';
+// import DGTextInput from './common/DGTextInput';
+// import FilterModal from './common/FilterModal';
 
 import ApiConn from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
