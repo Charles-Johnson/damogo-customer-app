@@ -15,12 +15,14 @@ target 'damogoCust' do
 
   # Pods for damogoCust
 
-  pod 'Firebase/Core' 
+  # pod 'Firebase/Core' 
   # target 'damogoCust-tvOSTests' do
   #   inherit! :search_paths
   #   # Pods for testing
   # end
 
+  pod 'React', :path => '../node_modules/react-native'
+  pod 'yoga', :path => '../node_modules/react-native/ReactCommon/yoga'
   pod 'react-native-webview', :path => '../node_modules/react-native-webview'
 
   target 'damogoCustTests' do
@@ -42,3 +44,19 @@ target 'damogoCust-tvOS' do
   end
 
 end
+
+# post_install do |installer|
+#   installer.pods_project.targets.each do |target|
+#     # The following is needed to ensure the "archive" step works in XCode.
+#     # It removes React & Yoga from the Pods project, as it is already included in the main project.
+#     # Without this, you'd see errors when you archive like:
+#     # "Multiple commands produce ... libReact.a"
+#     # "Multiple commands produce ... libyoga.a"
+
+#     targets_to_ignore = %w(React yoga)
+
+#     if targets_to_ignore.include? target.name
+#       target.remove_from_project
+#     end
+#   end
+# end
