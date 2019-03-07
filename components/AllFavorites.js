@@ -144,7 +144,7 @@ export default class AllFavorites extends React.Component {
                 </View>
                 <View style={styles.itemRightWrapper}>
                     <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View>
@@ -248,7 +248,8 @@ const styles = StyleSheet.create({
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 16,
     },
     itemRightLowerWrapper: {
         flexDirection: 'row',

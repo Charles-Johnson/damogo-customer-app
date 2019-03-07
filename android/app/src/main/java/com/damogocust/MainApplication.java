@@ -14,6 +14,7 @@ import io.invertase.firebase.RNFirebasePackage;  // For react-native-firebase. (
 import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-firebase. (Auth)
 import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
 import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
+import com.reactnativecommunity.webview.RNCWebViewPackage;  // For react-native-webview.
 import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
@@ -45,13 +46,15 @@ public class MainApplication extends Application implements ReactApplication {
             new AppCenterReactNativePackage(MainApplication.this),
             new CodePush("brV7hbqG6cSBV4K1sOvvldF80jy9r1WAGfHVGN", getApplicationContext(), BuildConfig.DEBUG),  // Production
             // new CodePush("14FqS8Ew3uPgSlbg18lhyAGj3F4uSk0GzHNGE", getApplicationContext(), BuildConfig.DEBUG),  // Staging
+            // new CodePush(getResources().getString(R.string.reactNativeCodePush_androidDeploymentKey), getApplicationContext(), BuildConfig.DEBUG),
             new MapsPackage(),  // For react-native-maps.
             new ImagePickerPackage(),  // For react-native-image-picker.
             new RNFirebasePackage(),  // For react-native-firebase. (Core)
             new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
             new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
             new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
-            new ReactNativePushNotificationPackage()  // For react-native-push-notification.
+            new ReactNativePushNotificationPackage(), // For react-native-push-notification.
+            new RNCWebViewPackage()  // For react-native-webview.
       );
     }
 

@@ -2,13 +2,14 @@ import React from 'react';
 import {
     View,
     ScrollView,
-    Text,
-    TextInput,
+    // Text,
+    // TextInput,
     TouchableOpacity,
     Switch,
     Dimensions,
     Alert,
     StyleSheet,
+    Platform,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -42,6 +43,12 @@ export default class Settings extends React.Component {
             .then(() => {
                 this.setState({ refreshing: false, });
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
+
+                ApiConn.changeLanguage()
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
+                    });  // Not gonna wait for this one
             })
             .catch((error) => {
                 this.setState({ refreshing: false, });
@@ -110,13 +117,18 @@ export default class Settings extends React.Component {
         if (!enabled) { newVal = 0; }
         Config.setToStorage("notification_enable", "" + newVal)
             .then(() => {
-                ApiConn.changeNotification(newVal);  // Not gonna wait for this one.
+                ApiConn.changeNotification(newVal)
+                    .catch((error) => {
+                        // this.setState({ refreshing: false, });
+                        Config.log(5, "Settings: changeNotification: changeNotification: ERROR:", error);
+                    });  // Not gonna wait for this one.
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }
+
     // changeMute(enabled) {
     //     // For this one, seems better UX if the UI is updated before the backend.
     //     this.setState({ muteNotifications: enabled, });  // Update the UI
@@ -147,6 +159,11 @@ export default class Settings extends React.Component {
         let refreshSpinner = null;
         if (this.state.refreshing) { refreshSpinner = (<LoadingPopup />); }
 
+        let scaleUpSwitch = null;
+        if (Platform.OS === 'android') {
+            scaleUpSwitch = { transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], };
+        }
+
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
@@ -170,8 +187,10 @@ export default class Settings extends React.Component {
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
                                         onValueChange={(val) => { this.changeNotification(val); }}
-                                        thumbColor={Styles.colors.darkBlue1}
-                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        thumbColor={Styles.colors.buttonBackground}
+                                        trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
+                                        ios_backgroundColor={Styles.colors.disabledGrey}
+                                        style={scaleUpSwitch}
                                         value={this.state.enableNotifications}
                                     />
                                 </View>
@@ -184,7 +203,9 @@ export default class Settings extends React.Component {
                                     <Switch
                                         onValueChange={(val) => { this.changeMute(val); }}
                                         thumbColor={Styles.colors.buttonBackground}
-                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                        trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
+                                        ios_backgroundColor={Styles.colors.disabledGrey}
+                                        style={scaleUpSwitch}
                                         value={this.state.muteNotifications}
                                     />
                                 </View>

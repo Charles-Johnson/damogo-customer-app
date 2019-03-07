@@ -18,6 +18,8 @@ class Config {
 
     customerServiceEmail = "cs@damogo.co.kr";
 
+    paymentSecretUuid = 'f3606d20-3355-11e9-b210-d663bd873d93';
+
     LOG_LEVEL = 5;  // EDIT THIS VALUE IN build.json!
     // STUB_DATA = true;
     STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
@@ -57,6 +59,7 @@ class Config {
         // filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
         filterIconPin: require('../../assets/images/filterIcon-pin.png'),
         filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
+        filterIconPinNoOffers: require('../../assets/images/filterIcon-pin-noOffers.png'),
     };
 
     // Used by AllStoresList and StoreMaps.
@@ -370,6 +373,19 @@ class Config {
     //     return returnStr;
     // }
 
+    // Converts the strings split by a slash. It is assumed the second part of the slash is English.
+    i18nName = function (inString) {
+        let returnStr = "";
+
+        if (typeof inString !== 'undefined' && inString !== null) {
+            const nameSplit = inString.split("/");
+            if (this.lang === "en" && nameSplit.length > 1) returnStr = nameSplit[1].trim();
+            else returnStr = nameSplit[0].trim();
+        }
+
+        return returnStr;
+    }
+
     // Toggling between languages.
     toggleLanguage() {
         if (this.lang === "en") {
@@ -522,29 +538,31 @@ class Config {
             }
 
             if (!filterOut) {
-                // Determine language for store names. A bit hacky --- probably better stored separately, but works for now.
-                const nameSplit = thisStore.store_name.split("/");
-                if (this.lang === "en" && nameSplit.length > 1) thisStore.store_name = nameSplit[1].trim();
-                else thisStore.store_name = nameSplit[0].trim();
-                this.log(5, "this: applyFilters: Store name selected:", thisStore.store_name);
+                thisStore.store_name = this.i18nName(thisStore.store_name);  // Translate the store name before pushing, so sort works correctly by name.
 
                 if (thisStore.offer_qty > 0) listHasOffers.push(thisStore);
                 else listNoOffers.push(thisStore);
             }
         }
 
-        listHasOffers.sort();
+        listHasOffers.sort(this.storeNameSort);
 
         // Only include stores that have offers.
         if (filtersParsed.showAvailableOnly) {
             this.allOffers = listHasOffers;
         }
         else {
-            listNoOffers.sort();
+            listNoOffers.sort(this.storeNameSort);
 
             this.allOffers = [...listHasOffers, ...listNoOffers];
         }
     };
+
+    storeNameSort(a, b) {
+        if (a.store_name.toLowerCase() < b.store_name.toLowerCase()) { return -1; }
+        if (a.store_name.toLowerCase() > b.store_name.toLowerCase()) { return 1; }
+        return 0;
+    }
 
 
     // =======================================================================
@@ -690,6 +708,29 @@ class Config {
 
         return now;
     }
+
+    // Gets a v4 UUID.
+    getUUID(a) {
+        return a           // if the placeholder was passed, return
+            ? (              // a random number from 0 to 15
+                a ^            // unless b is 8,
+                Math.random()  // in which case
+                * 16           // a random number from
+                >> a / 4         // 8 to 11
+            ).toString(16) // in hexadecimal
+            : (
+                [1e7] +        // 10000000 +
+                -1e3 +         // -1000 +
+                -4e3 +         // -4000 +
+                -8e3 +         // -80000000 +
+                -1e11          // -100000000000,
+            ).replace(     // replacing
+                /[018]/g,    // zeroes, ones, and eights with
+                this.getUUID            // random hex digits
+            );
+    }
+
+
 
     // =======================================================================
     // STUB DATA

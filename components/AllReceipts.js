@@ -118,7 +118,8 @@ export default class AllReceipts extends React.Component {
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: thisItem.store_id, product_id: thisItem.product_id, order_id: thisItem.order_id, refresh: () => { }, })}
+                // onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: thisItem.store_id, product_id: thisItem.product_id, order_id: thisItem.order_id, refresh: () => { }, })}
+                onPress={() => this.props.navigation.navigate("OfferDetail", { receipt_code: thisItem.receipt_code, })}
             >
                 <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
@@ -128,10 +129,10 @@ export default class AllReceipts extends React.Component {
                         <DGText style={styles.itemNameText}>{thisItem.offer_qty}x {thisItem.product_name}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
-                        <View>
+                        <View style={styles.itemDetailsWrapper}>
                             {/* <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText> */}
                             <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText>
-                            <DGText style={styles.numOffersText}>{thisItem.store_name}</DGText>
+                            <DGText style={styles.numOffersText}>{Config.i18nName(thisItem.store_name)}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
@@ -219,21 +220,30 @@ const styles = StyleSheet.create({
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 16,
     },
     itemRightLowerWrapper: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        // backgroundColor: 'yellow',
+    },
+    itemDetailsWrapper: {
+        flex: 1,
     },
     itemPricesWrapper: {
         flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: 82,
+        // backgroundColor: 'pink',
     },
     itemPriceLeftWrapper: {
         // borderWidth: 1, borderColor: 'red',
     },
     itemPriceSale: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 18,
         color: Styles.colors.textBlue,
     },
     itemPriceRightWrapper: {

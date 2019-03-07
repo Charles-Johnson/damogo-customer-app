@@ -22,9 +22,9 @@ class Lang {
                 // currencySymbolPostfix: "₩",
                 // currencySymbol: "₩",
                 alertLoginToContinueTitle: "Login to Continue",
-                alertLoginToContinueText: "You'll have to login to use this function.",
+                alertLoginToContinueText: "You’ll have to login to use this function.",
                 alertServerErrorTitle: "Sorry!",
-                alertServerErrorText: "We're experiencing temporary difficulty with our servers. Please try again, later!",
+                alertServerErrorText: "We’re experiencing temporary difficulty with our servers. Please try again, later!",
                 alertBadLinkingTitle: "Link",
                 alertBadLinkingText: "{{0}}",
                 // Splash
@@ -111,7 +111,7 @@ class Lang {
                 buttonBuy: "BUY",
                 offerTotalTitle: "Total",
                 offerBoughtTitle: "BOUGHT!",
-                offerBoughtText: "Make sure to pick up your item within the store's pick up time. Click on the blue button on the right and show the QR code to the store.",
+                offerBoughtText: "Make sure to pick up your item within the store’s pick up time. Click on the blue button on the right and show the QR code to the store.",
                 offerPickedUpTitle: "REDEEMED",
                 offerPickedUpText: "This item was redeemed {{0}}.",
                 offerSoldOutTitle: "SOLD OUT!",
@@ -119,6 +119,8 @@ class Lang {
                 offerQtyAndPrice: "Total: {{0}}x {{1}} = {{2}}",
                 alertBuyButtonTitle: "Confirm purchase?",
                 alertBuyButtonText: "Are you sure you want to purchase? You MUST pay for item in store when you go pick up.",
+                alertBuyProblemTitle: "Problem with Payment",
+                alertBuyProblemText: "There was an unexpected problem processing your payment. Please try again.",
                 // Profile
                 placeholderName: "Name",
                 buttonSaveProfile: "SAVE PROFILE",
@@ -126,6 +128,8 @@ class Lang {
                 alertChangesMadeText: "Changes were made. Are you sure you want to go back?",
                 alertProfileSavedTitle: "Profile Saved",
                 alertProfileSavedText: "Your data has been successfully saved!",
+                alertNoChangesTitle: "No Changes",
+                alertNoChangesText: "No changes made.",
                 // DGUploadedImage
                 popupTitleSelectImage: "Select Image",
                 // Sign Out
@@ -143,6 +147,7 @@ class Lang {
                 overlaySoldOut: "SOLD OUT",
                 overlayNoOffers: "NO OFFERS",
                 emptyOffersList: "There are no available stores with the filters you are currently using.",
+                storeNoOffersList: "No current offers - follow this store to receive immediate notifications on new items!",
                 // AllReceipts
                 allReceiptsHeader: "All Receipts",
                 itemsSold: "Sold",
@@ -228,6 +233,7 @@ class Lang {
                 faqQuestion8: "Can someone else pick up my order?",
                 faqAnswer8: "Yes. Just take a screenshot of your receipt and send it to the person you want to pick up your order. Instruct them to show the receipt to the store at pickup. When the QR code is scanned, your receipt on your app will automatically be marked “redeemed”.",
                 aboutDamogo: "⅓ of all food in the world gets thrown away. It’s an alarming statistic that should not be happening when so many people around the world are starving. \n\nDamoGO is an app that helps put a dent in the problem. We help you to find delicious food at a huge discount before the stores throw their unsold food away. The icing on the cake is that you are helping the environment by reducing food waste! \n\nThis is a true case of a win-win situation. You save heaps on delicious food. Stores make extra money on food that would have actually COST them money to throw away. Our planet and environment win by reduced greenhouse gases from rotting food waste.",
+                aboutDamogoLegalInfo: "(주)다모고 대표자: HWANG SOO LYNN\n사업자등록번호: 880-87-01177\n통신판매업신고번호: 2018-서울강남-04431\n주소: 서울특별시 강남구 영동대로 513, 2층 A100호(삼성동, 코엑스)\n입금계좌: 389801-01-199016(KB Bank)\n전화번호: 010-2528-4281\n이메일: lin@damogo.co.kr",
                 howToUse1: "1. DISCOVER DISCOUNTED FOOD NEARBY",
                 howToUseAnswer1: "Receive instant push notifications for available discounted food from your favorite stores or browse stores nearby by location.",
                 howToUse2: "2. PURCHASE",
@@ -376,6 +382,8 @@ class Lang {
                 offerQtyAndPrice: "총 금액: {{0}}x {{1}} = {{2}}",
                 alertBuyButtonTitle: "메뉴를 구매하시겠어요?",
                 alertBuyButtonText: "확인 버튼 클릭 시 구매가 완료됩니다. 매장에서 현장 결제 후 픽업할 수 있어요.",
+                alertBuyProblemTitle: "결제 시스템 오류",
+                alertBuyProblemText: "예상치 못한 문제로 결제를 완료하지 못했어요. 다시 시도해주세요.",
                 // Profile
                 placeholderName: "이름",
                 buttonSaveProfile: "프로필 저장",
@@ -400,6 +408,7 @@ class Lang {
                 overlaySoldOut: "품절",
                 overlayNoOffers: "재고가 없어요",
                 emptyOffersList: "현재 사용중인 필터가있는 상점이 없습니다.",
+                storeNoOffersList: "모든 메뉴 품절 - 이 매장을 팔로우하면 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
                 // AllReceipts
                 allReceiptsHeader: "모든 영수증 표시하기",
                 itemsSold: "재고 없음",
@@ -485,6 +494,7 @@ class Lang {
                 faqQuestion8: "타인이 제품을 픽업할 수 있나요?",
                 faqAnswer8: "가능합니다. 영수증(QR코드) 화면 스크린샷을 상대방에게 전달합니다. 이후, 방문 픽업 시 영수증(QR코드)을 직원에게 보여줍니다. QR코드 스캔 후 영수증(구매자)은 “사용완료”로 표시됩니다.",
                 aboutDamogo: "통계에 따르면 전세계 음식물의 1/3은 버려진다고 해요 세계 곳곳, 먹을것이 없어 굶어 죽어가는 많은 사람들 이 있는 가운데 이런 낭비는 절대 있어서는 안되죠. \n\nDamoGO는 이러한 문제에 조금이나마 도움이 될 수 있는 어플리케이션입니다. DamoGO는 음식물 낭비를 줄일 수 있게 하죠. 매장의 미판매분의 음식은 당일에 판매되지 않았다는 이유만으로 영업이 끝나는 시점에 신 선하고 온전한채로 버려지게 됩니다. 소비자들은 어플리케이션을 통해 이런 음식들을 저렴하게 구입할 수 있 고, 이는 음식 폐기물을줄여 지구를 보호할 수 있습니다. \n\n이것은 윈-윈 시츄에이션입니다. 소비자는 맛있는 음식을 저렴하게 구입할수 있어서 좋고, 매장은 그만큼의 추 가 매출 올리며, 음식을 버리는데 드는 비용마저 절약할 수 있어서 좋죠. 그렇지만 더 중요하게는, 음식물을 썩 힐때 나오는 온실가스를 줄여 우리 모두가 지구 환경을 보존하는일에 동참할 수 있게 되요.",
+                aboutDamogoLegalInfo: "(주)다모고 대표자: HWANG SOO LYNN\n사업자등록번호: 880-87-01177\n통신판매업신고번호: 2018-서울강남-04431\n주소: 서울특별시 강남구 영동대로 513, 2층 A100호(삼성동, 코엑스)\n입금계좌: 389801-01-199016(KB Bank)\n전화번호: 010-2528-4281\n이메일: lin@damogo.co.kr",
                 howToUse1: "1) 내 주변 할인 메뉴 찾기",
                 howToUseAnswer1: "메뉴 혹은 매장명을 검색해주세요.(설정을 통해 주변 매장 혹은 모든 메장의 신메뉴 알림 받기도 가능해요)",
                 howToUse2: "2) 구매하기",

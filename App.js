@@ -3,6 +3,8 @@ import {
     StatusBar,
     YellowBox,
     Text,
+    SafeAreaView,
+    Platform,
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
@@ -13,28 +15,30 @@ import Styles from './components/common/Styles';
 
 // For MainStack
 import Splash from './components/Splash';
-import Login from './components/Login';
 import Carousel from './components/Carousel';
-import SideDrawer from './components/SideDrawer';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import SideDrawer from './components/SideDrawer';  // MainDrawer
+import StoreOffers from './components/StoreOffers';
+import OfferDetail from './components/OfferDetail';
+import TermsConditions from './components/TermsConditions';
 import PrivacyPolicy from './components/PrivacyPolicy'
-// For SideDrawer
+import DGPayments from './components/common/DGPayments'
+
+// For MainDrawer
 import Profile from './components/Profile'
 import Settings from './components/Settings';
 import CustomerSupport from './components/CustomerSupport';
 import HowToUse from './components/HowToUse';
 import Faq from './components/Faq';
-import TermsConditions from './components/TermsConditions';
-import SignOut from './components/SignOut';
-import Signup from './components/Signup';
 import AboutDamogo from './components/About';
+import SignOut from './components/SignOut';
+
 // For HomeNav
 import AllStoresList from './components/AllStoresList';
 import StoresMap from './components/StoresMap';
 import AllFavorites from './components/AllFavorites';
 import AllReceipts from './components/AllReceipts';
-
-import StoreOffers from './components/StoreOffers';
-import OfferDetail from './components/OfferDetail';
 
 import Notifications from './components/services/Notifications';
 
@@ -68,11 +72,22 @@ export default class App extends Component {
         // StatusBar.setBackgroundColor('transparent');  // Set status bar to white/light color.
         // StatusBar.setTranslucent(true);
 
-        return (
-            <MainStack ref={(navigatorRef) => {
-                Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-            }} />
-        )
+        if (Platform.OS === 'ios') {
+            return (
+                <SafeAreaView style={{ flex: 1, }}>
+                    <MainStack ref={(navigatorRef) => {
+                        Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+                    }} />
+                </SafeAreaView>
+            );
+        }
+        else {
+            return (
+                <MainStack ref={(navigatorRef) => {
+                    Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+                }} />
+            );
+        }
     }
 }
 
@@ -121,8 +136,10 @@ const HomeNav = createBottomTabNavigator(
         },
     }, {
         tabBarOptions: {
-            activeTintColor: Styles.colors.darkBlue2,
-            inactiveTintColor: Styles.colors.textWhite,
+            activeTintColor: Styles.colors.textWhite,
+            inactiveTintColor: Styles.colors.lightBlue1,
+            // activeTintColor: Styles.colors.darkBlue2,
+            // inactiveTintColor: Styles.colors.textWhite,
             // showLabel: false,
             showIcon: false,
             labelStyle: {
@@ -220,7 +237,8 @@ const MainStack = createStackNavigator(
         StoreOffers,
         OfferDetail,
         TermsConditions,
-        PrivacyPolicy
+        PrivacyPolicy,
+        DGPayments
     },
     {
         initialRouteName: "Splash",

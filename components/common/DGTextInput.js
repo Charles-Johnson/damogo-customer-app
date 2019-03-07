@@ -1,6 +1,7 @@
 import React from 'react';
 import {
     View,
+    TouchableOpacity,
     Text,
     TextInput,
     StyleSheet,
@@ -15,22 +16,45 @@ export default class DGTextInput extends React.Component {
         let iconWrapper = null;
         if (Config.exists("icon", this.props)) {
             iconWrapper = (
-                <View style={styles.iconWrapper}>
+                <View style={[styles.iconWrapper, this.props.iconWrapperStyle]}>
                     <Text style={styles.icon}>{this.props.icon}</Text>
                 </View>
             );
+        }
+
+        let iconRightWrapper = null;
+        if (Config.exists("iconRight", this.props)) {
+            if (Config.exists("iconRightClick", this.props)) {
+                iconRightWrapper = (
+                    <TouchableOpacity
+                        style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}
+                        onPress={() => this.props.iconRightClick()}
+                    >
+                        <Text style={styles.icon}>{this.props.iconRight}</Text>
+                    </TouchableOpacity>
+                );
+            }
+            else {
+
+                iconRightWrapper = (
+                    <View style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}>
+                        <Text style={styles.icon}>{this.props.iconRight}</Text>
+                    </View>
+                );
+            }
         }
 
         return (
             <View style={[styles.inputWrapper, this.props.styleWrapper]}>
                 {iconWrapper}
                 <TextInput
-                    {...this.props}
-                    style={[styles.textInput, this.props.style]}
                     placeholderTextColor={Styles.colors.textInputPlaceholder}
                     underlineColorAndroid="transparent"
                     maxLength={50}
+                    {...this.props}
+                    style={[styles.textInput, this.props.style]}
                 />
+                {iconRightWrapper}
             </View>
         );
     }
@@ -50,6 +74,12 @@ const styles = StyleSheet.create({
     iconWrapper: {
         width: 35,
         paddingLeft: 10,
+        // backgroundColor: 'pink',
+    },
+    iconRightWrapper: {
+        width: 35,
+        paddingRight: 10,
+        // backgroundColor: 'yellow',
     },
     icon: {
         fontFamily: Styles.fonts.awesomeSolid,
@@ -57,9 +87,10 @@ const styles = StyleSheet.create({
         color: Styles.colors.textBlue,
     },
     textInput: {
+        // flex: 1,
         fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 18,
-        width: '100%',
+        // width: '100%',
         // width: 200,
         // borderRadius: 5,
         padding: 7,

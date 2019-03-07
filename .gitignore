@@ -56,3 +56,6 @@ buck-out/
 *.jsbundle
 
 *.log
+
+# iOS Cocoapods Pods
+ios/Pods/*

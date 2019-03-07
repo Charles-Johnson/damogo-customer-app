@@ -37,8 +37,13 @@ export default class AllStoresList extends React.Component {
 
         Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
+        if (typeof Config.newStoreNotification === 'function') {
+            Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
+            Config.notificationNavigation = null;
+        }
+
         // Get templates from API server from beginning.
-        this.refreshList();
+        // this.refreshList();  // Moved this to the splash screen and login, to make the app appear more responsive when this screen loads.
     }
 
     componentWillUnmount() {
@@ -48,8 +53,6 @@ export default class AllStoresList extends React.Component {
 
         Config.removeFavoritesListener(this.favoritesUpdatedHandler);
     }
-
-
 
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
@@ -100,6 +103,11 @@ export default class AllStoresList extends React.Component {
                 onEndEditing={(evt) => { this.refreshList(); }}
                 value={Config.filterSearch}
                 icon={'\uf002'}
+                iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
+                iconRight={'\uf00d'}
+                iconRightWrapperStyle={{ width: 20, paddingRight: 0, }}
+                iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
+                maxLength={50}
             />
         );
     }
@@ -116,11 +124,14 @@ export default class AllStoresList extends React.Component {
         // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
+        let tileOverlay = null;
         let picOverlay = null;
-        if (parseInt(thisItem.discount) === 0) {
-            let totalText = Config.i18n("overlaySoldOut");
+        if (parseInt(thisItem.discount) === 0) {  // Using discount to see if the icon needs to be greyed out. Sold out offers have 0 discount.
+            let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
+            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); } // However, there may have never been offers to begin with.
 
-            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
+            tileOverlay = (<View style={styles.thisItemNoItemsOverlay}></View>);
+
             picOverlay = (
                 <View style={styles.thisPicNoItemsOverlay}>
                     <DGText style={styles.thisPicNoItemsText}>{totalText}</DGText>
@@ -130,7 +141,7 @@ export default class AllStoresList extends React.Component {
         else {
             // picOverlay = (
             //     <View style={styles.tilePicPriceOverlay}>
-            //         {/* <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText> */}
+            //         {/* <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText> */}
             //         <View style={styles.itemPriceLeftWrapper}>
             //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
             //         </View>
@@ -175,7 +186,7 @@ export default class AllStoresList extends React.Component {
                     <View style={styles.tileLower}>
                         <View style={styles.tileLowerTop}>
                             <View style={styles.tileStoreNameWrapper}>
-                                <DGText style={styles.tileStoreNameText}>{thisItem.store_name}</DGText>
+                                <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
                                 <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
@@ -215,6 +226,7 @@ export default class AllStoresList extends React.Component {
                         </View>
                     </View>
                 </View>
+                {tileOverlay}
             </TouchableOpacity>
         );
     }
@@ -275,6 +287,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     searchText: {
+        flex: 1,
         fontSize: 12,
     },
     mainBody: {
@@ -289,18 +302,19 @@ const styles = StyleSheet.create({
     },
     tileOuterWrapper: {
         flex: 1 / 2,  // To fix the last row, if there are not enough components to fill the row.
+        borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
+        elevation: 5,
+        margin: 3,
+    },
+    tileInnerWrapper: {
+        flex: 1,
         // margin: 5,
         // padding: 5,
         // width: '50%',
         // backgroundColor: 'cyan',
-        margin: 3,
         padding: 5,
         // borderWidth: 1, borderColor: Styles.colors.separatorGrey,
-        borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
-        elevation: 5,
         backgroundColor: Styles.colors.backgroundWhite,
-    },
-    tileInnerWrapper: {
     },
     tileUpper: {
         // height: 125,
@@ -312,11 +326,19 @@ const styles = StyleSheet.create({
         width: '100%',
         // backgroundColor: 'green',
     },
+    thisItemNoItemsOverlay: {
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
     thisPicNoItemsOverlay: {
         position: 'absolute',
         width: '100%',
         height: '100%',
-        backgroundColor: Styles.colors.whiteOverlay,
+        // backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
         justifyContent: 'center',
         alignItems: 'center',
     },
@@ -439,11 +461,14 @@ const styles = StyleSheet.create({
         // backgroundColor: 'pink',
     },
     tileLowerLeft: {
-        flex: 1,
+        // flex: 1,
+        width: 60,
         marginRight: 5,
+        // backgroundColor: 'yellow',
     },
     tileStoreLeftWrapper: {
         flexDirection: 'row',
+        justifyContent: 'space-between',
     },
     tileStoreHoursIcon: {
         fontFamily: Styles.fonts.awesomeRegular,
@@ -475,7 +500,7 @@ const styles = StyleSheet.create({
         // position: 'absolute',
         // top: 20,
         // right: 30,
-        marginLeft: 15,
+        // marginLeft: 15,
         justifyContent: 'center',
         alignItems: 'center',
         // backgroundColor: 'green',
@@ -490,13 +515,15 @@ const styles = StyleSheet.create({
         flex: 1,
         // height: '100%',
         flexDirection: 'row',
-        justifyContent: 'space-around',
+        // justifyContent: 'space-around',
+        justifyContent: 'flex-end',
         alignItems: 'center',
-        // backgroundColor: 'yellow',
+        // backgroundColor: 'cyan',
     },
     tileNumbersWrapper: {
-        flex: 1,
+        // flex: 1,
         // height: '100%',
+        marginLeft: 5,
         justifyContent: 'center',
         alignItems: 'center',
         // width: 30,
@@ -504,7 +531,8 @@ const styles = StyleSheet.create({
     },
     tileNumbersText: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
+        // fontSize: 20,
+        fontSize: 18,
     },
     tileCaptionText: {
         // fontFamily: Styles.fonts.mainFontBold,

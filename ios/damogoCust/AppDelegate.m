@@ -6,11 +6,19 @@
  */
 
 #import "AppDelegate.h"
+#import <AppCenterReactNativeCrashes/AppCenterReactNativeCrashes.h>
+#import <AppCenterReactNativeAnalytics/AppCenterReactNativeAnalytics.h>
 #import <AppCenterReactNative/AppCenterReactNative.h>
 #import <CodePush/CodePush.h>
 
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
+
+#import <Firebase.h>  // For react-native-firebase.
+#import "RNFirebaseNotifications.h"
+#import "RNFirebaseMessaging.h"
+
+#import <React/RCTPushNotificationManager.h>  // For react-native-push-notification.
 
 @implementation AppDelegate
 
@@ -18,7 +26,27 @@
 {
   NSURL *jsCodeLocation;
 
+//   To print out the real font names for the loaded fonts. Look in XCode logs for output.
+//    for (NSString* family in [UIFont familyNames])
+//    {
+//      NSLog(@"%@", family);
+//      for (NSString* name in [UIFont fontNamesForFamilyName: family])
+//      {
+//          NSLog(@" %@", name);
+//      }
+//    }
+
+  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];  // Initialize AppCenter crashes
+
+  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];  // Initialize AppCenter analytics
+
   [AppCenterReactNative register];  // Initialize AppCenter 
+
+  [FIRApp configure];  // For react-native-firebase
+  [RNFirebaseNotifications configure];
+  
+
+  // [AppCenterReactNative register];  // Initialize AppCenter
 
   
                 #ifdef DEBUG
@@ -40,5 +68,61 @@
   [self.window makeKeyAndVisible];
   return YES;
 }
+
+// Required for the localNotification event.
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
+  // For react-native-firebase.
+  [[RNFirebaseNotifications instance] didReceiveLocalNotification:notification];
+  
+  // For react-native-push-notification.
+  [RCTPushNotificationManager didReceiveLocalNotification:notification];
+}
+
+// Required for the notification event. You must call the completion handler after handling the remote notification.
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(nonnull NSDictionary *)userInfo
+fetchCompletionHandler:(nonnull void (^)(UIBackgroundFetchResult))completionHandler{
+  // For react-native-firebase.
+  [[RNFirebaseNotifications instance] didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+  
+  // For react-native-push-notification.
+  [RCTPushNotificationManager didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+}
+
+// Required to register for notifications
+- (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings {
+  
+  // For react-native-firebase.
+  [[RNFirebaseMessaging instance] didRegisterUserNotificationSettings:notificationSettings];
+  
+  // For react-native-push-notification.
+  [RCTPushNotificationManager didRegisterUserNotificationSettings:notificationSettings];
+}
+
+// Required to register for notifications
+//- (void)application:(UIApplication *)application didRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings
+//{
+//  [RCTPushNotificationManager didRegisterUserNotificationSettings:notificationSettings];
+//}
+// Required for the register event.
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken
+{
+  [RCTPushNotificationManager didRegisterForRemoteNotificationsWithDeviceToken:deviceToken];
+}
+// Required for the notification event. You must call the completion handler after handling the remote notification.
+//- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo
+//fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler
+//{
+//  [RCTPushNotificationManager didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+//}
+// Required for the registrationError event.
+- (void)application:(UIApplication *)application didFailToRegisterForRemoteNotificationsWithError:(NSError *)error
+{
+  [RCTPushNotificationManager didFailToRegisterForRemoteNotificationsWithError:error];
+}
+// Required for the localNotification event.
+//- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
+//{
+//  [RCTPushNotificationManager didReceiveLocalNotification:notification];
+//}
 
 @end

@@ -41,8 +41,8 @@ export default class SignOut extends React.Component {
                             this.setState({ refreshing: true, });
 
                             try {
-                                await Config.logout();
                                 await ApiConn.logout();
+                                await Config.logout();
                             }
                             catch (error) {
                                 Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);

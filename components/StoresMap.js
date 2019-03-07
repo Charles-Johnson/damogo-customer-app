@@ -17,7 +17,7 @@ import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGPopupView from './common/DGPopupView';
 // import DGFavorites from './common/DGFavorites';
-// import DGDraggableView from './common/DGDraggableView';
+import DGDraggableView from './common/DGDraggableView';
 // import LoadingPopup from './common/LoadingPopup';
 // import DGText from './common/DGText';
 // import DGTextInput from './common/DGTextInput';
@@ -28,6 +28,7 @@ import ApiConn from './services/ApiConn';
 
 import { Marker, Callout } from 'react-native-maps';
 import ClusteredMapView from 'react-native-maps-super-cluster'
+import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
 
 let { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
@@ -54,6 +55,7 @@ export default class StoreMap extends React.Component {
         refreshToggle: false,
         searchStr: "",
         filterVisible: false,
+        focusedItem: 1,
         // currLocationOpacity: new Animated.Value(1),
     }
 
@@ -152,7 +154,7 @@ export default class StoreMap extends React.Component {
             allPoints.push({
                 itemIdx: index,
                 id: thisItem.store_id,
-                name: thisItem.store_name,
+                name: Config.i18nName(thisItem.store_name),
                 type: thisItem.store_type,
                 numOffers: thisItem.offer_qty,
                 postalAddress: thisItem.postal_address,
@@ -189,10 +191,13 @@ export default class StoreMap extends React.Component {
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
-    markerClick(inIdx) {
+    markerClick(pin) {
         Config.log(3, "StoresMap: markerClick.");
+        Config.log(5, "StoresMap: markerClick: pin", pin);
 
-        this.flatListRef.scrollToIndex({ animated: true, index: inIdx, viewOffset: 0, viewPosition: 0.5 });
+        this.setState({ focusedItem: pin.id, refreshToggle: !this.state.refreshToggle, });
+
+        this.flatListRef.scrollToIndex({ animated: true, index: pin.itemIdx, viewOffset: 0, viewPosition: 0.5 });
     }
 
     viewabilityConfig = { itemVisiblePercentThreshold: 75, };
@@ -214,6 +219,26 @@ export default class StoreMap extends React.Component {
         this.map.getMapRef().animateToRegion(newRegion, 350);
     }
 
+    renderMyLocationButton() {
+        return (
+            <TouchableOpacity
+                style={styles.myLocationWrapper}
+                onPress={() => {
+                    Config.log(5, "StoresMap: renderMyLocationButton: onPress: Center on current position.");
+                    const newRegion = {
+                        latitude: Config.lat,
+                        longitude: Config.lon,
+                        latitudeDelta: LATITUDE_DELTA,
+                        longitudeDelta: LONGITUDE_DELTA,
+                    };
+                    setTimeout(() => this.map.mapview.animateToRegion(newRegion), 10);
+                }}
+            >
+                <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
+            </TouchableOpacity>
+        );
+    }
+
     renderCluster = (cluster, onPress) => {
         Config.log(5, "StoresMap: renderCluster: cluster:", cluster);
         // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
@@ -232,7 +257,11 @@ export default class StoreMap extends React.Component {
         let thisIcon = null;
         // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
         if (pin.numOffers === 0) {
-            thisIcon = (<View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}></View>);
+            thisIcon = (
+                <View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}>
+                    <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' />
+                </View>
+            );
         }
         else {
             thisIcon = (
@@ -252,7 +281,7 @@ export default class StoreMap extends React.Component {
                 description={pin.numOffers + " " + Config.i18n("storeOffers")}
                 coordinate={pin.location}
                 // pinColor={Styles.colors.textBlue}
-                onPress={() => this.markerClick(pin.itemIdx)}
+                onPress={() => this.markerClick(pin)}
                 onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }) }}
             >
                 {thisIcon}
@@ -278,6 +307,11 @@ export default class StoreMap extends React.Component {
                 onEndEditing={(evt) => { this.refreshList(); }}
                 value={Config.filterSearch}
                 icon={'\uf002'}
+                iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
+                iconRight={'\uf00d'}
+                iconRightWrapperStyle={{ width: 20, paddingRight: 0, }}
+                iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
+                maxLength={50}
             />
         );
     }
@@ -288,41 +322,71 @@ export default class StoreMap extends React.Component {
 
         const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
-        let rating = thisItem.rating;
-        if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
+        // let rating = thisItem.rating;
+        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "StoresMap: renderListItem: rating:", rating);
 
-        let priceArea = null;
-        let itemPicOverlay = null;
+        // let priceArea = null;
+        // let itemPicOverlay = null;
+        let itemOverlay = null;
         if (parseInt(thisItem.discount) === 0) {
-            let totalText = Config.i18n("overlaySoldOut");
-            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
+            // let totalText = Config.i18n("overlaySoldOut");
+            // if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
 
-            priceArea = (
-                <View style={styles.itemNoneWrapper}>
-                    <DGText style={styles.itemNoneText}>{totalText}</DGText>
-                </View>
-            );
+            // priceArea = (
+            //     <View style={styles.itemNoneWrapper}>
+            //         <DGText style={styles.itemNoneText}>{totalText}</DGText>
+            //     </View>
+            // );
 
-            itemPicOverlay = (<View style={styles.itemPicOverlay}></View>);
+            // itemPicOverlay = (<View style={styles.itemPicOverlay}></View>);
+            itemOverlay = (<View style={styles.itemOverlay}></View>);
         }
-        else {
-            priceArea = (
-                <View style={styles.itemPriceWrapper}>
-                    <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
-                    <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-                    <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
-                </View>
-            );
+        // else {
+        //     priceArea = (
+        //         <View style={styles.itemPriceWrapper}>
+        //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
+        //             <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
+        //             <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
+        //         </View>
+        //     );
+        // }
+
+        let focusedItemStyle = null;
+        let focusedTextStyle = null;
+        if (this.state.focusedItem === thisItem.store_id) {
+            focusedItemStyle = styles.itemFocused;
+            focusedTextStyle = styles.itemTextFocused;
         }
 
         return (
             <TouchableOpacity
-                style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
+                style={styles.itemWrapper}
                 onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
             >
-                <View style={styles.itemNameWrapper}>
-                    <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                {itemOverlay}
+                <View style={styles.itemPicWrapper}>
+                    {/* {itemPicOverlay} */}
+                    <Image
+                        style={[Styles.common.itemPic, styles.itemPic]}
+                        source={itemPic}
+                        resizeMode='cover'
+                    />
+                </View>
+                <View style={[styles.itemDetailsWrapper, focusedItemStyle]}>
+                    <View style={styles.itemNameWrapper}>
+                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
+                    </View>
+                    <View style={styles.itemInfoWrapper}>
+                        <DGText style={[styles.itemDistance, focusedTextStyle]}>{(thisItem.distance > 99) ? '99+' : thisItem.distance}{Config.i18n("storeDistance")}</DGText>
+                        <DGText style={[styles.itemOfferQtyIcon, focusedTextStyle]}>{'\uf02c'}</DGText>
+                        <DGText style={[styles.itemOfferQty, focusedTextStyle]}>{thisItem.offer_qty}</DGText>
+                        {/* {priceArea} */}
+                    </View>
+                </View>
+
+                {/* <View style={styles.itemNameWrapper}>
+                    <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                 </View>
                 <View style={styles.itemDetailsWrapper}>
                     <View style={styles.itemInfoWrapper}>
@@ -337,13 +401,13 @@ export default class StoreMap extends React.Component {
                             resizeMode='cover'
                         />
                     </View>
-                </View>
+                </View> */}
                 {/* <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
                 </View>
                 <View style={styles.itemRightWrapper}>
                     <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{thisItem.store_name}</DGText>
+                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemInfoWrapper}>
@@ -386,11 +450,13 @@ export default class StoreMap extends React.Component {
                     }}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    <DGPopupView
-                        initialDrawerPosition={200}
+                    {/* <DGPopupView */}
+                    <DGDraggableView
+                        initialDrawerPosition={400}
+                        allowLowerThanInitial={true}
+                        // allowHigherThanInitial={true}
                         offsetHeight={24 + 50}  // Statusbar + Header
                         renderContainerView={() => (
-                            // <View><Text>CONTAINER</Text></View>
                             <ClusteredMapView
                                 ref={(ref) => { this.map = ref; }}
                                 style={styles.mapWrapper}
@@ -402,6 +468,7 @@ export default class StoreMap extends React.Component {
                                 initialRegion={this.state.region}
                                 showsUserLocation={true}
                             // showsMyLocationButton={true}
+                            // mapPadding={{ top: 10, right: 20, bottom: 10, left: 20, }}
                             // showsCompass={true}
                             // showsScale={true}
                             >
@@ -415,7 +482,6 @@ export default class StoreMap extends React.Component {
                             </ClusteredMapView>
                         )}
                         renderDrawerView={() => ((Config.allOffers.length > 0) ?
-                            // <View><Text>DRAWER</Text></View>
                             (<FlatList
                                 ref={(ref) => { this.flatListRef = ref; }}
                                 style={styles.flatList}
@@ -440,6 +506,7 @@ export default class StoreMap extends React.Component {
                             </TouchableOpacity>)
                         )}
                     />
+                    {/* {this.renderMyLocationButton()} */}
                 </View>
                 {(this.state.filterVisible) ? (
                     <FilterModal
@@ -459,6 +526,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     searchText: {
+        flex: 1,
         fontSize: 12,
     },
     mainBody: {
@@ -495,9 +563,10 @@ const styles = StyleSheet.create({
     flatList: {
         // marginTop: 10,
         // paddingHorizontal: 5,
-        width: '100%',
+        // width: '100%',
         // backgroundColor: 'yellow',
         // backgroundColor: Styles.colors.backgroundWhite,
+        backgroundColor: Styles.colors.whiteOverlay,
     },
 
     gapWrapper: {
@@ -510,48 +579,90 @@ const styles = StyleSheet.create({
         position: 'relative',
         width: ITEM_WIDTH,
         // padding: 5,
-        margin: 5,
+        // margin: 5,
+        marginBottom: 5,
+        marginHorizontal: 5,
         borderRadius: 10,
         backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'pink',
     },
+    itemOverlay: {
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        borderRadius: 10,
+        zIndex: 500,
+        backgroundColor: Styles.colors.whiteOverlay,
+        // borderBottomRightRadius: 10,
+    },
+    itemDetailsWrapper: {
+        // flexDirection: 'row',
+        // height: '100%',
+        width: '100%',
+        flex: 2,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: Styles.colors.darkBlue2,
+        borderBottomRightRadius: 10,
+        borderBottomLeftRadius: 10,
+    },
+    itemFocused: {
+        backgroundColor: Styles.colors.medBlue1,
+    },
     itemNameWrapper: {
         // position: 'absolute',
         // top: 0,
-        backgroundColor: Styles.colors.darkBlue1,
-        borderTopLeftRadius: 10,
-        borderTopRightRadius: 10,
-        width: '100%',
-        height: 30,
+        // backgroundColor: Styles.colors.darkBlue1,
+        // borderTopLeftRadius: 10,
+        // borderTopRightRadius: 10,
+        // flex: 1,
+        // width: '100%',
+        // height: 30,
         justifyContent: 'center',
         alignItems: 'center',
+        // backgroundColor: 'pink',
     },
     itemNameText: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 16,
         color: Styles.colors.textWhite,
+        // backgroundColor: 'yellow',
     },
-    itemDetailsWrapper: {
-        flexDirection: 'row',
-        height: '100%',
-        flex: 1,
+    itemTextFocused: {
+        color: Styles.colors.lightBlue1,
     },
     itemInfoWrapper: {
         // position: 'absolute',
         // left: 0,
-        height: '100%',
-        width: 85,
+        // height: '100%',
+        // width: 85,
         paddingHorizontal: 10,
-        backgroundColor: Styles.colors.darkBlue1,
+        flexDirection: 'row',
+        marginTop: 5,
+        // backgroundColor: Styles.colors.darkBlue1,
         // borderTopLeftRadius: 10,
-        borderBottomLeftRadius: 10,
+        // borderBottomLeftRadius: 10,
     },
     itemDistance: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 12,
-        color: Styles.colors.textWhite,
+        // fontFamily: Styles.fonts.mainFontBold,
+        fontSize: 14,
+        color: Styles.colors.midGrey2,
         // marginTop: 30,
         textAlign: 'center',
+    },
+    itemOfferQtyIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 10,
+        color: Styles.colors.midGrey2,
+        paddingTop: 3,
+        marginLeft: 10,
+        marginRight: 5,
+    },
+    itemOfferQty: {
+        fontSize: 14,
+        color: Styles.colors.midGrey2,
     },
     itemNoneWrapper: {
         marginTop: 5,
@@ -561,16 +672,6 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: Styles.colors.textWhite,
         textAlign: 'center',
-    },
-    itemPicOverlay: {
-        position: 'absolute',
-        top: 0,
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: 500,
-        backgroundColor: Styles.colors.whiteOverlay,
-        borderBottomRightRadius: 10,
     },
     itemPriceWrapper: {
         marginTop: 5,
@@ -589,16 +690,18 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
     },
     itemPicWrapper: {
-        flex: 1,
+        flex: 3,
         width: '100%',
-        height: '100%',
-        borderBottomRightRadius: 10,
+        // height: '100%',
+        borderTopRightRadius: 10,
+        borderTopLeftRadius: 10,
     },
     itemPic: {
         flex: 1,
         width: '100%',
-        height: '100%',
-        borderBottomRightRadius: 10,
+        // height: '100%',
+        borderTopRightRadius: 10,
+        borderTopLeftRadius: 10,
     },
 
     pinMarkerWrapper: {
@@ -643,6 +746,10 @@ const styles = StyleSheet.create({
         color: Styles.colors.textWhite,
         fontSize: 14,
     },
+    pinMarkerNoOffersIcon: {
+        width: 20,
+        height: 19,
+    },
     pinCallout: {
         // width: 50,
         // flex: 1,
@@ -654,5 +761,22 @@ const styles = StyleSheet.create({
     },
     pinCalloutText: {
         fontSize: 12,
+    },
+
+    myLocationWrapper: {
+        position: 'absolute',
+        top: 20,
+        right: 10,
+        width: 40,
+        height: 40,
+        borderRadius: 10,
+        backgroundColor: Styles.colors.backgroundWhite,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    myLocationIcon: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        color: Styles.colors.backgroundBlue,
+        fontSize: 20,
     },
 });

@@ -1,15 +1,17 @@
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
-    mainFontRegular: 'Gibson-Regular',
+    mainFontRegular: 'GibsonRegular',
+    // mainFontRegular: 'GibsonLight',
     // mainFontRegular: 'GothicA1-Regular',
-    mainFontRegularItalic: 'Gibson-RegularItalic',
-    mainFontBold: 'Gibson-Bold',
+    // mainFontRegularItalic: 'Gibson-RegularItalic',
+    mainFontBold: 'GibsonSemibold',
+    // mainFontBold: 'GibsonRegular',
     // mainFontBold: 'GothicA1-SemiBold',
     // mainFontBold: 'GothicA1-Bold',
-    mainFontBoldItalic: 'Gibson-BoldItalic',
-    awesomeRegular: 'Font Awesome 5 Free Regular',
-    awesomeSolid: 'Font Awesome 5 Free Solid',
-    awesomeBrands: 'Font Awesome 5 Brands Regular',
+    // mainFontBoldItalic: 'Gibson-BoldItalic',
+    awesomeRegular: 'FontAwesome5FreeRegular',
+    awesomeSolid: 'FontAwesome5FreeSolid',
+    awesomeBrands: 'FontAwesome5BrandsRegular',
 }
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
