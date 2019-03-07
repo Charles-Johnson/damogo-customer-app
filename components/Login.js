@@ -79,7 +79,9 @@ export default class Login extends React.Component {
 
                 if (Config.setAppData(profileData)) {
 
-                    await ApiConn.loadFavorites();  // Load the user's favorites.
+                    ApiConn.getStores([]);
+
+                    await ApiConn.loadFavorites();  // Load the user favorites.
 
                     // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 

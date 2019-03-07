@@ -19,7 +19,7 @@ export default class DGPopupView extends Component {
 
         this.state = {
             viewHeight: new Animated.Value(this.props.initialDrawerPosition - this.props.offsetHeight),
-            arrowRotation: new Animated.Value(0),
+            // arrowRotation: new Animated.Value(0),
             drawerVisible: true,
         };
     }
@@ -29,10 +29,10 @@ export default class DGPopupView extends Component {
 
         // this.state.position.setValue(inPosition);  // setValue is for Animated components, to skip animations.
         let endHeight = 0;
-        let endRotation = 180;
+        // let endRotation = 180;
         if (!this.state.drawerVisible) {
             endHeight = this.props.initialDrawerPosition - this.props.offsetHeight;
-            endRotation = 0;
+            // endRotation = 0;
         }
 
         Animated.parallel([
@@ -43,14 +43,14 @@ export default class DGPopupView extends Component {
                     duration: 500,
                 }
             ),
-            Animated.timing(
-                this.state.arrowRotation,
-                {
-                    toValue: endRotation,
-                    duration: 250,
-                    useNativeDriver: true,
-                }
-            ),
+            // Animated.timing(
+            //     this.state.arrowRotation,
+            //     {
+            //         toValue: endRotation,
+            //         duration: 250,
+            //         useNativeDriver: true,
+            //     }
+            // ),
         ]).start();
 
         this.setState({ drawerVisible: !this.state.drawerVisible, });
@@ -66,13 +66,13 @@ export default class DGPopupView extends Component {
         }
         else {
             // New to use interpolation to make rotation work.
-            const newRotate = this.state.arrowRotation.interpolate({
-                inputRange: [0, 180],
-                outputRange: ['0deg', '180deg']
-            });
+            // const newRotate = this.state.arrowRotation.interpolate({
+            //     inputRange: [0, 180],
+            //     outputRange: ['0deg', '180deg']
+            // });
             initDrawerView = (
                 <View style={styles.toggleButtonWrapper}>
-                    <Animated.Text style={[styles.toggleButtonIcon, { transform: [{ rotate: newRotate }] }]}>{'\uf0ab'}</Animated.Text>
+                    {/* <Animated.Text style={[styles.toggleButtonIcon, { transform: [{ rotate: newRotate }] }]}>{'\uf0ab'}</Animated.Text> */}
                 </View>
             );
         }
@@ -126,24 +126,30 @@ var styles = StyleSheet.create({
         alignItems: 'center',
     },
     drawerToggle: {
-        height: 25,
-        // width: '100%',
-        width: 100,
+        height: 20,
+        width: '100%',
+        // width: 100,
         justifyContent: 'center',
         alignItems: 'center',
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-        justifyContent: 'center',
-        alignItems: 'center',
+        // borderTopLeftRadius: 20,
+        // borderTopRightRadius: 20,
+        // justifyContent: 'center',
+        // alignItems: 'center',
         // borderWidth: 0.5,
         // borderColor: Styles.colors.darkGrey,
-        backgroundColor: Styles.colors.backgroundBlue,
+        // backgroundColor: Styles.colors.backgroundBlue,
+        backgroundColor: Styles.colors.whiteOverlay,
     },
-    toggleButtonIcon: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 20,
-        color: Styles.colors.textWhite,
+    toggleButtonWrapper: {
+        width: 180,
+        height: 5,
+        backgroundColor: Styles.colors.lightBlue2,
     },
+    // toggleButtonIcon: {
+    //     fontFamily: Styles.fonts.awesomeSolid,
+    //     fontSize: 20,
+    //     color: Styles.colors.textWhite,
+    // },
     drawer: {
         flex: 1,
         // width: '100%',

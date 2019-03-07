@@ -11,6 +11,7 @@ export default class DGText extends React.Component {
     render() {
         return (
             <Text
+                // numberOfLines={1}
                 {...this.props}
                 style={[styles.text, this.props.style]}>
                 {this.props.children}

@@ -96,7 +96,7 @@ export default class SideDrawer extends React.Component {
         let editLink = () => { Config.log(5, "SideDrawer: render: editLink: blank!"); this.props.navigation.navigate("Login"); };
         let profileName = Config.i18n("drawerGuestName");
         let profileEmail = Config.i18n("drawerGuestEmail");
-        console.log("SideDrawer: render: profileName: " + profileName + " profileEmail:" + profileEmail)
+        // console.log("SideDrawer: render: profileName: " + profileName + " profileEmail:" + profileEmail)
         // if (Config.exists("email") && Config.name !== "" && Config.name !== undefined) {
         // if (Config.exists("email") && Config.exists("name",false)) {
         if (Config.sessionToken !== "") {
