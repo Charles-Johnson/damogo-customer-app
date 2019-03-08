@@ -63,7 +63,9 @@ export default class SignOut extends React.Component {
                             Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
                         }
                     },
-                ]);
+                ],
+                { cancelable: false },
+            );
         }
         catch (e) {
             Config.log(1, "SignOut: componentDidMount: CATCH: e:", e);
