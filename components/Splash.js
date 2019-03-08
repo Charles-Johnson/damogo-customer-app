@@ -26,7 +26,7 @@ export default class Splash extends React.Component {
         }
         catch (err) {
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);
-            this.waitAndMoveTo("Login");
+            this.moveTo("Login");
         }
 
         // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
@@ -40,10 +40,12 @@ export default class Splash extends React.Component {
                 if (Config.userDataMatchesAppConfig(custData)) { // See if profile cust names match up. Shallow test for session.
                     Config.setNonAsyncKeys(custData);  // Set the cust data into Config.
 
+                    ApiConn.getStores([]);
+
                     await ApiConn.loadFavorites();  // Load the user favorites.
 
                     // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
-                    this.waitAndMoveTo("MainDrawer");
+                    this.moveTo("MainDrawer");
                     return;  // Short-circuit return.
                 }
             }
@@ -54,7 +56,7 @@ export default class Splash extends React.Component {
                 const jsonObj = JSON.parse(err);
                 if (jsonObj !== null && jsonObj.status == "ERR_06") {
                     Alert.alert(Config.i18n("alertSessionErrorTitle"), Config.i18n("alertSessionErrorText"));
-                    this.waitAndMoveTo("Login");
+                    this.moveTo("Login");
                     return;  // Short-circuit return. 
                 }
             }
@@ -63,11 +65,11 @@ export default class Splash extends React.Component {
             }
         }
 
-        this.waitAndMoveTo("Carousel");  // All is good -- probably first launch.
+        this.moveTo("Carousel");  // All is good -- probably first launch.
     }
 
-    waitAndMoveTo(nextScreen) {
-        Config.log(3, "Splash: waitAndMoveTo: nextScreen:", nextScreen);
+    moveTo(nextScreen) {
+        Config.log(3, "Splash: moveTo: nextScreen:", nextScreen);
         // setTimeout(() => {
         // Config.log(5, "Splash: componentDidMount: this.props.navigation:", this.props.navigation);
         // Config.log(5, "Splash: componentDidMount: Config.mainNavigation:", Config.mainNavigation);

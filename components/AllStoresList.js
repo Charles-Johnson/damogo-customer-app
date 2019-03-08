@@ -43,7 +43,7 @@ export default class AllStoresList extends React.Component {
         }
 
         // Get templates from API server from beginning.
-        this.refreshList();
+        // this.refreshList();  // Moved this to the splash screen and login, to make the app appear more responsive when this screen loads.
     }
 
     componentWillUnmount() {

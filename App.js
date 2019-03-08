@@ -73,20 +73,20 @@ export default class App extends Component {
         // StatusBar.setTranslucent(true);
 
         if (Platform.OS === 'ios') {
-        return (
-            <SafeAreaView style={{ flex: 1, }}>
+            return (
+                <SafeAreaView style={{ flex: 1, }}>
+                    <MainStack ref={(navigatorRef) => {
+                        Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+                    }} />
+                </SafeAreaView>
+            );
+        }
+        else {
+            return (
                 <MainStack ref={(navigatorRef) => {
                     Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
                 }} />
-            </SafeAreaView>
-        );
-        }
-        else {
-        return (
-            <MainStack ref={(navigatorRef) => {
-                Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-            }} />
-        );
+            );
         }
     }
 }
@@ -136,8 +136,10 @@ const HomeNav = createBottomTabNavigator(
         },
     }, {
         tabBarOptions: {
-            activeTintColor: Styles.colors.darkBlue2,
-            inactiveTintColor: Styles.colors.textWhite,
+            activeTintColor: Styles.colors.textWhite,
+            inactiveTintColor: Styles.colors.lightBlue1,
+            // activeTintColor: Styles.colors.darkBlue2,
+            // inactiveTintColor: Styles.colors.textWhite,
             // showLabel: false,
             showIcon: false,
             labelStyle: {

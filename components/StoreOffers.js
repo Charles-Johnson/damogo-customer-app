@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     homepage: {
-        lineHeight: 14,
+        lineHeight: 16,
         textAlign: 'center',
     },
     descriptionText: {
