@@ -8,5 +8,6 @@
     "debug": 5,
     "apiUrl": "http://192.168.1.108/",
     "stub": false,
-    "errorAlerts": false
+    "errorAlerts": false,
+    "realPayments": false
 }

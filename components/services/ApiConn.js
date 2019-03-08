@@ -61,11 +61,21 @@ class ApiConn {
     getStores = function () {
         Config.log(3, "ApiConn: getStores.");
 
+        let filterObj = {};
+        if (Config.fliters !== "") {
+            try {
+                filterObj = JSON.parse(Config.filters);  // Converted back into an object for proper JSON format, without extra /'s
+            }
+            catch (err) {
+                Config.log(1, "ApiConn: getStores: JSON.parse: CATCH: Config.filters:", Config.filters, "err:", err);
+            }
+        }
+
         const jsonObj = {
             route: 'get_stores',
             session_id: Config.sessionToken,
             params: {
-                filter: Config.filters,
+                filter: filterObj,
                 search_entry: Config.filterSearch,
             }
         }

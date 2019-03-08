@@ -1,13 +1,16 @@
 import React from 'react';
 import {
+    View,
     BackHandler,
     StyleSheet,
+    Dimensions,
 } from 'react-native';
 
 // import Config from './Config';
 import Styles from './Styles';
 import Config from './Config';
 import DGText from './DGText';
+import Header from './Header';
 
 import encode64 from '../services/Base64';
 import MD5 from '../services/MD5';
@@ -20,18 +23,20 @@ export default class DGFavorites extends React.Component {
     paymentResultHandled = false;
 
     componentDidMount() {
-        this.backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-            Config.log(1, "DGPayments: componentDidMount: hardwareBackPress.");
-
-            if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
-            this.props.navigation.goBack();
-
-            return true;
-        });
+        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
     }
 
     componentWillUnmount() {
         this.backHandler.remove();
+    }
+
+    handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
+        Config.log(1, "Profile: handleBackPress.");
+
+        if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
+        this.props.navigation.goBack();
+
+        return true;  // Need this for the BackHandler to not propagate.
     }
 
     getEdiDate() {
@@ -68,10 +73,15 @@ export default class DGFavorites extends React.Component {
             // this.setState({ currentUrl: url })
             const urlArr = data.url.split("?");
 
+            if (urlArr[0].indexOf("payTrans.jsp") > -1) {  // We don't control this -- url name is controlled by the payment gateway!
+                this.handleBackPress = () => {  // Disable back button while payment is processing.
+                    Config.log(1, "DGPayments: onNavigationStateChange: Back button ignored!");
+                }
+            }
             // Tried branching with a boolean after reaching payResults.php, but it seems the header redirect in payResults.php
             // causes the browser to not even consider payResults in onNavigationStateChange(). So, make sure the two files
             // paySuccess.php and payFailure.php are handled and for random weird pages, the user is expected to just hit the back button.
-            if (urlArr[0].indexOf("paySuccess.php") > -1) {
+            else if (urlArr[0].indexOf("paySuccess.php") > -1) {
                 Config.log(3, "DGPayments: onNavigationStateChange: Payment received!");
 
                 if (!this.paymentResultHandled && Config.exists('success', this.props.navigation.state.params)) {
@@ -116,8 +126,18 @@ export default class DGFavorites extends React.Component {
 
     render() {
         const newEdiDate = this.getEdiDate();
-        const newMID = "testpay01m";
-        const newMKey = "Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==";
+
+        let newMID = "testpay01m";
+        let newMKey = "Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==";
+
+        if (Config.PROD_PAYMENTS) {
+            Config.log(5, "DGPayments: render: Using PROD_PAYMENTS.");
+            newMID = "pgdamogo1m";
+            newMKey = "vnXdiPeh1nyisRlLiRXeaI52fKf/eOc2kXOV1/6+AGx6Oo5MWMPnuaXjaZ83dji0HzpYDWA3dNjeOPiebKUUXg==";
+        }
+        else {
+            Config.log(5, "DGPayments: render: Using test keys.");
+        }
 
         const inOrder = this.props.navigation.state.params.order;
         const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
@@ -178,17 +198,26 @@ export default class DGFavorites extends React.Component {
         // let jsCode = `setTimeout(function() { window.ReactNativeWebView.postMessage(`<?php echo (json_encode($_REQUEST)); ?>`); }, 0);`;
 
         return (
-            <WebView
-                // source={{ uri: 'https://www.google.com/' }}
-                // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
-                source={{ uri: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?' + paramsStr }}
-                style={styles.webview}
-                onNavigationStateChange={this.onNavigationStateChange}
-                startInLoadingState={true}
-                useWebKit={true}
-            // injectedJavaScript={jsCode}
-            // onMessage={this.backFromWebView}  // Unfortunately not reliable for older browsers.
-            />
+            <View style={Styles.common.mainContainer}>
+                <Header
+                    style={styles.headerText}
+                    title={Config.i18n("buttonBuy")}
+                    left={{
+                        icon: '\uf053',
+                        onPress: this.handleBackPress,
+                    }} />
+                <WebView
+                    // source={{ uri: 'https://www.google.com/' }}
+                    // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
+                    source={{ uri: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?' + paramsStr }}
+                    style={styles.webview}
+                    onNavigationStateChange={this.onNavigationStateChange}
+                    startInLoadingState={true}
+                    useWebKit={true}
+                // injectedJavaScript={jsCode}
+                // onMessage={this.backFromWebView}  // Unfortunately not reliable for older browsers.
+                />
+            </View>
         );
     }
 }
@@ -197,5 +226,13 @@ const styles = StyleSheet.create({
     wrapper: {
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    webview: {
+        flex: 1,
+        // width: '100%',
+        width: Dimensions.get('window').width,
+        // flexGrow: 1,
+        // alignSelf: 'stretch',
+        borderWidth: 5, borderColor: 'red',
     },
 });

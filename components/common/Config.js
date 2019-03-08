@@ -6,7 +6,7 @@ import {
 
 import Lang from './Lang';
 
-import BuildVersion from '../../build.json';
+import BuildConfig from '../../build.json';
 
 class Config {
     versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
@@ -25,6 +25,7 @@ class Config {
     STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
     SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN build.json!
     // SHOW_ERROR_ALERTS = false;
+    PROD_PAYMENTS = false;  // EDIT THIS VALUE IN build.json!
 
     // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
     UPLOAD_IMAGE_MAX_HEIGHT = 1200;
@@ -112,18 +113,20 @@ class Config {
     initializeConfig = function () {
         this.log(3, "Config: initializeConfig.");
 
-        if (typeof BuildVersion !== "undefined" && BuildVersion !== null) {
-            if (this.exists("version", BuildVersion)) {
-                this.versionNum = `${BuildVersion.version.status}.${BuildVersion.version.major}.${BuildVersion.version.minor}.${BuildVersion.version.maintenance}`;
+        if (typeof BuildConfig !== "undefined" && BuildConfig !== null) {
+            if (this.exists("version", BuildConfig)) {
+                this.versionNum = `${BuildConfig.version.status}.${BuildConfig.version.major}.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`;
             }
 
-            if (this.exists("debug", BuildVersion)) { this.LOG_LEVEL = parseInt(BuildVersion.debug); }
+            if (this.exists("debug", BuildConfig)) { this.LOG_LEVEL = parseInt(BuildConfig.debug); }
 
-            if (this.exists("apiUrl", BuildVersion)) { this.apiUrl = BuildVersion.apiUrl; }
+            if (this.exists("apiUrl", BuildConfig)) { this.apiUrl = BuildConfig.apiUrl; }
 
-            if (this.exists("stub", BuildVersion)) { this.STUB_DATA = BuildVersion.stub; }
+            if (this.exists("stub", BuildConfig)) { this.STUB_DATA = BuildConfig.stub; }
 
-            if (this.exists("errorAlerts", BuildVersion)) { this.SHOW_ERROR_ALERTS = BuildVersion.errorAlerts; }
+            if (this.exists("errorAlerts", BuildConfig)) { this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts; }
+
+            if (this.exists("realPayments", BuildConfig)) { this.PROD_PAYMENTS = BuildConfig.realPayments; }
         }
 
 
