@@ -184,6 +184,8 @@ class ApiConn {
                     let newFaves = [];
                     for (let i = 0; i < result.length; i++) {
                         newFaves.push(result[i]['store_id']);
+
+                        Notifications.subscribeToFavorites(result[i]['store_id']);
                     }
                     Config.allFavorites = newFaves;
 
@@ -206,8 +208,11 @@ class ApiConn {
         const favPos = Config.allFavorites.indexOf(inStoreId);
         Config.allFavorites.splice(favPos, 1);
 
-        Config.notifyFavoritesListeners();  // Let everyone know of the update.
+        Notifications.unsubscribeFromFavorites(inStoreId);  // Stop getting store messages.
 
+        Config.notifyFavoritesListeners();  // Let app UI know of the update.
+
+        // Update database.
         const jsonObj = {
             route: 'remove_favorite',
             session_id: Config.sessionToken,
@@ -235,10 +240,13 @@ class ApiConn {
         Config.log(3, "ApiConn: addFavorite: inStoreId:", inStoreId);
 
         // For sake of responsiveness, we going to update the UI before updating the API.
-        Config.allFavorites.push(inStoreId);  // Add the favorite into Config.allFavorites
+        Config.allFavorites.push(inStoreId);  // Add the favorite into Config.allFavorites.
 
-        Config.notifyFavoritesListeners();  // Let everyone know of the update.
+        Notifications.subscribeToFavorites(inStoreId);  // Start receiving store messages.
 
+        Config.notifyFavoritesListeners();  // Let app UI know of the update.
+
+        // Update database.
         const jsonObj = {
             route: 'add_favorite',
             session_id: Config.sessionToken,

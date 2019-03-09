@@ -11,6 +11,15 @@ import Config from '../common/Config';
 // import apiConn from '../services/ApiConn';
 
 class Notifications {
+
+    subscribeToFavorites(store_id) {
+        firebase.messaging().subscribeToTopic('fav_' + store_id);
+    }
+
+    unsubscribeFromFavorites(store_id) {
+        firebase.messaging().unsubscribeFromTopic('fav_' + store_id);
+    }
+
     async getDeviceToken() {
         Config.log(3, "Notifications: getDeviceToken.");
 
