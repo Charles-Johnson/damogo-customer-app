@@ -263,6 +263,8 @@ class Lang {
                 },
                 // Customer Support
                 customerSupportText: "For any assistance, please don’t hesitate to contact us at:",
+                reminderAlertTitle: "DamoGO Reminder!",
+                reminderAlertText: "Please pick up your DamaGO order!",
         }
 
         ko = {
@@ -524,6 +526,8 @@ class Lang {
                 },
                 // Customer Support
                 customerSupportText: "도움이 필요하시면 아래로 연락 부탁드려요:",
+                reminderAlertTitle: "잊지 마세요!",
+                reminderAlertText: "주문하신 메뉴를 픽업할 시간이에요!",
         }
 }
 

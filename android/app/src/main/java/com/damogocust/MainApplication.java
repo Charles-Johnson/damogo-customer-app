@@ -3,7 +3,7 @@ package com.damogocust;
 import android.app.Application;
 
 import com.facebook.react.ReactApplication;
-import com.dieam.reactnativepushnotification.ReactNativePushNotificationPackage;
+// import com.dieam.reactnativepushnotification.ReactNativePushNotificationPackage;  // For react-native-push-notification.
 import com.microsoft.appcenter.reactnative.crashes.AppCenterReactNativeCrashesPackage;
 import com.microsoft.appcenter.reactnative.analytics.AppCenterReactNativeAnalyticsPackage;
 import com.microsoft.appcenter.reactnative.appcenter.AppCenterReactNativePackage;
@@ -53,7 +53,7 @@ public class MainApplication extends Application implements ReactApplication {
             new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
             new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
             new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
-            new ReactNativePushNotificationPackage(), // For react-native-push-notification.
+            // new ReactNativePushNotificationPackage(),  // For react-native-push-notification.
             new RNCWebViewPackage()  // For react-native-webview.
       );
     }

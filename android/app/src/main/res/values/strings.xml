@@ -3,4 +3,5 @@
     <string name="app_name">DamoGO</string>
     <string name="appCenterAnalytics_whenToEnableAnalytics" moduleConfig="true">ALWAYS_SEND</string>
     <string name="appCenterCrashes_whenToSendCrashes" moduleConfig="true">ALWAYS_SEND</string>
+    <string name="default_notification_channel_id">damogo-general</string>
 </resources>

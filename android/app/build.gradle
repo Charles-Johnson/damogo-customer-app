@@ -181,7 +181,7 @@ dependencies {
 
     implementation project(':react-native-code-push')  // For react-native-code-push.
 
-    implementation project(':react-native-push-notification')  // For react-native-push-notification.
+    // implementation project(':react-native-push-notification')  // For react-native-push-notification.
 
     implementation project(':react-native-webview')  // For react-native-webview.
 }

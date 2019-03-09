@@ -336,11 +336,11 @@ class ApiConn {
         });
     }
 
-    orderPaid = function (inReceiptCode, inType, inAmt, inTransID, inTransDate, inAuthCode, inResultCode, inResponse) {
-        Config.log(3, "ApiConn: orderPaid: inReceiptCode:", inReceiptCode);
+    createPayment = function (inReceiptCode, inType, inAmt, inTransID, inTransDate, inAuthCode, inResultCode, inResponse) {
+        Config.log(3, "ApiConn: createPayment: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
-            route: 'order_paid',
+            route: 'create_payment',
             session_id: Config.sessionToken,
             params: {
                 receipt_code: inReceiptCode,
@@ -357,7 +357,7 @@ class ApiConn {
         return new Promise((resolve, reject) => {
             this.fetchJson('damogo_cust/order', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: orderPaid: result:", result);
+                    Config.log(5, "ApiConn: createPayment: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {

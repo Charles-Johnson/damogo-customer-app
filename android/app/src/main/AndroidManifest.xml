@@ -23,11 +23,11 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <!-- For react-native-push-notification. -->
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- <uses-permission android:name="android.permission.WAKE_LOCK" />
     <permission
         android:name="${applicationId}.permission.C2D_MESSAGE"
         android:protectionLevel="signature" />
-    <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE" />
+    <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE" /> -->
 
     <!-- Remove unused default permissions for Google Play Store. -->
     <uses-permission tools:node="remove" android:name="android.permission.READ_PHONE_STATE" />
@@ -94,8 +94,13 @@
         android:name="com.google.firebase.messaging.default_notification_channel_id"
         android:value="@string/default_notification_channel_id"/> -->
 
+      <!-- (Optional) Notification Channels -->
+      <meta-data
+        android:name="com.google.firebase.messaging.default_notification_channel_id"
+        android:value="@string/default_notification_channel_id"/>
+
       <!-- For react-native-firebase. (Optional) Scheduled Notifications -->
-      <!-- <receiver android:name="io.invertase.firebase.notifications.RNFirebaseNotificationReceiver"/>
+      <receiver android:name="io.invertase.firebase.notifications.RNFirebaseNotificationReceiver"/>
       <receiver android:enabled="true" android:exported="true"  android:name="io.invertase.firebase.notifications.RNFirebaseNotificationsRebootReceiver">
         <intent-filter>
           <action android:name="android.intent.action.BOOT_COMPLETED"/>
@@ -103,19 +108,19 @@
           <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
           <category android:name="android.intent.category.DEFAULT" />
         </intent-filter>
-      </receiver> -->
+      </receiver>
 
 
       <!-- For react-native-push-notification. -->
-      <meta-data  android:name="com.dieam.reactnativepushnotification.notification_channel_name"
+      <!-- <meta-data  android:name="com.dieam.reactnativepushnotification.notification_channel_name"
         android:value="DamogoPickupAlerts"/>
       <meta-data  android:name="com.dieam.reactnativepushnotification.notification_channel_description"
-        android:value="Damogo pickup notifications."/>
+        android:value="Damogo pickup notifications."/> -->
       <!-- Change the resource name to your App's accent color - or any other color you want -->
-      <meta-data  android:name="com.dieam.reactnativepushnotification.notification_color"
-        android:resource="@color/damogoBlue"/>
+      <!-- <meta-data  android:name="com.dieam.reactnativepushnotification.notification_color"
+        android:resource="@color/damogoBlue"/> -->
 
-      <receiver
+      <!-- <receiver
           android:name="com.google.android.gms.gcm.GcmReceiver"
           android:exported="true"
           android:permission="com.google.android.c2dm.permission.SEND" >
@@ -139,16 +144,16 @@
           <intent-filter>
               <action android:name="com.google.android.c2dm.intent.RECEIVE" />
           </intent-filter>
-      </service>
+      </service> -->
 
       <!-- < Else > -->
-      <service
+      <!-- <service
           android:name="com.dieam.reactnativepushnotification.modules.RNPushNotificationListenerService"
           android:exported="false" >
           <intent-filter>
               <action android:name="com.google.firebase.MESSAGING_EVENT" />
           </intent-filter>
-      </service>
+      </service> -->
       <!-- </Else> -->
 
 
