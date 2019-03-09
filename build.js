@@ -26,6 +26,9 @@ fs.readFile('build.json', function (err, content) {
         console.log("Turning off ERROR_ALERTs...");
         jsonObj.errorAlerts = false;
 
+        console.log("Enable production PAYMENT GATEWAY...");
+        jsonObj.realPayments = true;
+
         writeBuildScript(jsonObj);
     }
     else {
@@ -40,6 +43,9 @@ fs.readFile('build.json', function (err, content) {
 
         console.log("Turning on ERROR_ALERTs...");
         jsonObj.errorAlerts = true;
+
+        console.log("Using test PAYMENT GATEWAY...");
+        jsonObj.realPayments = false;
 
         console.log("API URL set to debug endpoint...");
         // jsonObj.apiUrl = "http://192.168.1.101/";
