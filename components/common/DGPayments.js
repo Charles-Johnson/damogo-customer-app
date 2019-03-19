@@ -130,8 +130,8 @@ export default class DGFavorites extends React.Component {
         let newMID = "testpay01m";
         let newMKey = "Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==";
 
-        if (Config.PROD_PAYMENTS) {
-            Config.log(5, "DGPayments: render: Using PROD_PAYMENTS.");
+        if (Config.PAYMENT_MODE === "PROD") {
+            Config.log(5, "DGPayments: render: Using PROD keys for payments.");
             newMID = "pgdamogo1m";
             newMKey = "vnXdiPeh1nyisRlLiRXeaI52fKf/eOc2kXOV1/6+AGx6Oo5MWMPnuaXjaZ83dji0HzpYDWA3dNjeOPiebKUUXg==";
         }

@@ -194,6 +194,8 @@ class ApiConn {
                     let newFaves = [];
                     for (let i = 0; i < result.length; i++) {
                         newFaves.push(result[i]['store_id']);
+
+                        Notifications.subscribeToFavorites(result[i]['store_id']);
                     }
                     Config.allFavorites = newFaves;
 
@@ -216,8 +218,11 @@ class ApiConn {
         const favPos = Config.allFavorites.indexOf(inStoreId);
         Config.allFavorites.splice(favPos, 1);
 
-        Config.notifyFavoritesListeners();  // Let everyone know of the update.
+        Notifications.unsubscribeFromFavorites(inStoreId);  // Stop getting store messages.
 
+        Config.notifyFavoritesListeners();  // Let app UI know of the update.
+
+        // Update database.
         const jsonObj = {
             route: 'remove_favorite',
             session_id: Config.sessionToken,
@@ -245,10 +250,13 @@ class ApiConn {
         Config.log(3, "ApiConn: addFavorite: inStoreId:", inStoreId);
 
         // For sake of responsiveness, we going to update the UI before updating the API.
-        Config.allFavorites.push(inStoreId);  // Add the favorite into Config.allFavorites
+        Config.allFavorites.push(inStoreId);  // Add the favorite into Config.allFavorites.
 
-        Config.notifyFavoritesListeners();  // Let everyone know of the update.
+        Notifications.subscribeToFavorites(inStoreId);  // Start receiving store messages.
 
+        Config.notifyFavoritesListeners();  // Let app UI know of the update.
+
+        // Update database.
         const jsonObj = {
             route: 'add_favorite',
             session_id: Config.sessionToken,
@@ -328,11 +336,11 @@ class ApiConn {
         });
     }
 
-    orderPaid = function (inReceiptCode, inType, inAmt, inTransID, inTransDate, inAuthCode, inResultCode, inResponse) {
-        Config.log(3, "ApiConn: orderPaid: inReceiptCode:", inReceiptCode);
+    createPayment = function (inReceiptCode, inType, inAmt, inTransID, inTransDate, inAuthCode, inResultCode, inResponse) {
+        Config.log(3, "ApiConn: createPayment: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
-            route: 'order_paid',
+            route: 'create_payment',
             session_id: Config.sessionToken,
             params: {
                 receipt_code: inReceiptCode,
@@ -349,7 +357,7 @@ class ApiConn {
         return new Promise((resolve, reject) => {
             this.fetchJson('damogo_cust/order', 'POST', jsonObj)
                 .then((result) => {
-                    Config.log(5, "ApiConn: orderPaid: result:", result);
+                    Config.log(5, "ApiConn: createPayment: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {

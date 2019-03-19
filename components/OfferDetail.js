@@ -194,7 +194,7 @@ export default class OfferDetail extends React.Component {
 
         // Order payment will be called directly from the payment gateway.
         // We just need to make sure the order is fully paid.
-        // ApiConn.orderPaid(
+        // ApiConn.createPayment(
         //     payObj.MOID,
         //     payObj.PayMethod,
         //     payObj.Amt,
@@ -291,7 +291,40 @@ export default class OfferDetail extends React.Component {
                         callID: callID
                     }
 
-                    this.props.navigation.navigate("DGPayments", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });
+                    // For debug purposes, we're incuding the ability to enter a fake payment and continue.
+                    if (Config.PAYMENT_MODE === "SKIP") {
+                        const payObj = {
+                            MOID: this.receipt_code,
+                            PayMethod: 'SKIP',
+                            Amt: total_price,
+                            TID: '12345abcde',
+                            AuthDate: Config.formatISODate(),
+                            AuthCode: '12345abcde',
+                            ResultCode: '200',
+                            ResultMsg: 'SUCCESS',
+                        };
+
+                        ApiConn.createPayment(
+                            payObj.MOID,
+                            payObj.PayMethod,
+                            payObj.Amt,
+                            payObj.TID,
+                            payObj.AuthDate,
+                            payObj.AuthCode,
+                            payObj.ResultCode + ": " + payObj.ResultMsg,
+                            JSON.stringify(payObj)
+                        )
+                            .then((result) => {
+                                Config.log(5, "OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:", result);
+                                this.buySuccess();
+                            })
+                            .catch((error) => {
+                                Config.log(1, "OfferDetail: buyButtonPressed: createPayment: CATCH: error:", error, typeof error);
+                            });
+                    }
+                    else {
+                        this.props.navigation.navigate("DGPayments", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });
+                    }
 
                     // this.setState({ refreshing: false, });
 
@@ -576,11 +609,17 @@ export default class OfferDetail extends React.Component {
 
         let notificationModal = null;
         if (this.state.displayNotify) {
+            const newDate = new Date();
+            const hour = newDate.getHours();
+            const minute = newDate.getMinutes();
+            notifyTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+
             notificationModal = (
                 <NotificationModal
                     visible={this.state.displayNotify}
                     onRequestClose={() => this.closeModalNotify()}
                     notifyTime={notifyTime}
+                    notifyData={{ type: "REMINDER", receipt_code: receipt_code, }}
                     onTimeSubmit={(inTime) => this.newNotifyTime(inTime)}
                 />
             );

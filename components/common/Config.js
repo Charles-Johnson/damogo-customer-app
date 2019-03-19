@@ -25,7 +25,7 @@ class Config {
     STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
     SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN build.json!
     // SHOW_ERROR_ALERTS = false;
-    PROD_PAYMENTS = false;  // EDIT THIS VALUE IN build.json!
+    PAYMENT_MODE = "TEST";  // EDIT THIS VALUE IN build.json!
 
     // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
     UPLOAD_IMAGE_MAX_HEIGHT = 1200;
@@ -126,7 +126,7 @@ class Config {
 
             if (this.exists("errorAlerts", BuildConfig)) { this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts; }
 
-            if (this.exists("realPayments", BuildConfig)) { this.PROD_PAYMENTS = BuildConfig.realPayments; }
+            if (this.exists("paymentMode", BuildConfig)) { this.PAYMENT_MODE = BuildConfig.paymentMode; }
         }
 
 
@@ -699,17 +699,19 @@ class Config {
 
     // Returns a date (today) with the given String hh:mm time. The second parameter is option, if a certain Date
     // should be used for the time. The hours/minutes of the second parameter will be overwritten.
-    getDateForTime(inTime, inDate) {
-        let now = null;
-        if (typeof inDate !== 'undefined' && inDate !== null) now = inDate;
-        else now = new Date();
+    getDateWithTime(inTimeStr) {
+        let newDate = new Date();
 
-        if (inTime !== null && inTime !== "") {
-            const newHours = inTime.split(":");
-            now.setHours(newHours[0], newHours[1], newHours[2]);
+        if (typeof inTimeStr !== 'undefined' && inTimeStr !== null && inTimeStr !== "") {
+            const timeArr = inTimeStr.split(":");
+            const hour = parseInt(timeArr[0]);
+            const minute = parseInt(timeArr[1]);
+
+            newDate.setHours(hour);
+            newDate.setMinutes(minute);
         }
 
-        return now;
+        return newDate;
     }
 
     // Gets a v4 UUID.

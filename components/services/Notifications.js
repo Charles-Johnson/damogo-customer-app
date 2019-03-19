@@ -11,6 +11,15 @@ import Config from '../common/Config';
 // import apiConn from '../services/ApiConn';
 
 class Notifications {
+
+    subscribeToFavorites(store_id) {
+        firebase.messaging().subscribeToTopic('fav_' + store_id);
+    }
+
+    unsubscribeFromFavorites(store_id) {
+        firebase.messaging().unsubscribeFromTopic('fav_' + store_id);
+    }
+
     async getDeviceToken() {
         Config.log(3, "Notifications: getDeviceToken.");
 
@@ -36,15 +45,23 @@ class Notifications {
             }
         }
 
-        // If you want to manually add a notification into the status bar. 
-        //Build and create a channel.
-
-        if (Platform.OS == 'android') {
+        // Channel will be used by scheduled notifications. And maybe act as a default channel.
+        if (Platform.OS === 'android') {
             const damogoChannel = new firebase.notifications.Android.Channel(
                 'damogo-general',
                 'Damogo',
                 firebase.notifications.Android.Importance.Max
-            ).setDescription('Damogo general notifications.');
+            )
+                .setDescription('Damogo general notifications.')
+                .enableLights(true)
+                .setLightColor('-16776961')  // Doesn't seem to work -- set on the Notification, instead.
+                .enableVibration(true)
+                .setVibrationPattern([0, 500, 1500])  // Doesn't seem to work -- set on the Notification, instead.
+                .setSound('default')
+                .setLockScreenVisibility(firebase.notifications.Android.Visibility.Public)
+                ;
+
+            Config.log(5, "Notifications: getDeviceToken: Creating channel.");
             firebase.notifications().android.createChannel(damogoChannel);
         }
 
@@ -84,6 +101,9 @@ class Notifications {
         this.notificationListener = firebase.notifications().onNotification((inNotification) => {
             // Process your notification as required
             Config.log(5, 'Notifications: componentDidMount: onNotification:', inNotification);
+
+            inNotification.setSound('default');  // Force to play sound or vibrate.
+
             this.unpackNotification(inNotification, true);
 
             // Normally, if the app is already open and active,
@@ -270,9 +290,72 @@ class Notifications {
                             Config.notificationNavigation = () => { Config.mainNavigation.navigate("StoreOffers", { store_id: inNotification._data.store_id, }); }
                         }
                     }  // type === "NEWOFFER"
+                    else if (inNotification._data.type === "REMINDER") {
+                        if (alreadyRunning) {
+                            Alert.alert(
+                                Config.i18n("reminderAlertTitle"),
+                                Config.i18n("reminderAlertText"),
+                                [
+                                    {
+                                        text: Config.i18n("alertCancel"),
+                                        onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                    },
+                                    {
+                                        text: Config.i18n("alertOk"),
+                                        onPress: () => {
+                                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+
+                                            Config.mainNavigation.navigate(
+                                                "OfferDetail",
+                                                {
+                                                    receipt_code: inNotification._data.receipt_code,
+                                                }
+                                            )
+                                        }
+                                    }
+                                ],
+                            );
+                        }
+                        else {
+                            // If notification was opened from the background, don't show alert, just go to the page in question.
+                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, }); }
+                        }
+                    }  // type === "NEWOFFER"
                 }  // type
             }  // _data
         }
+    }
+
+    scheduleNotification(inDateMillis, inTitle, inBody, inData) {
+        Config.log(3, 'Notifications: scheduleNotification: inDateMillis:', inDateMillis);
+
+        // Build notification
+        const notification = new firebase.notifications.Notification()
+            .setNotificationId('' + inDateMillis)
+            .setSound('default')
+            .setTitle(inTitle)
+            .setBody(inBody)
+            .setData(inData)
+            ;
+
+        if (Platform.OS === 'android') {
+            notification
+                .android.setChannelId('damogo-general')
+                .android.setAutoCancel(true)
+                // .android.setDefaults(firebase.notifications.Android.Default.All)
+                // .android.setVisibility(firebase.notifications.Android.Visibility.Public)
+                // .android.setLights(0xFF0000FF, 250, 2000)
+                .android.setLights(-16776961, 250, 2000)  // https://developer.android.com/reference/android/graphics/Color#BLUE
+                .android.setVibrate([0, 500, 1500, 500, 1500, 500])
+                ;
+        }
+
+        firebase.notifications().scheduleNotification(
+            notification
+            , { fireDate: inDateMillis, }
+        );
     }
 }
 
