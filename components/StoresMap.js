@@ -15,7 +15,7 @@ import Config from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
-import DGPopupView from './common/DGPopupView';
+// import DGPopupView from './common/DGPopupView';
 // import DGFavorites from './common/DGFavorites';
 import DGDraggableView from './common/DGDraggableView';
 // import LoadingPopup from './common/LoadingPopup';
@@ -28,7 +28,7 @@ import ApiConn from './services/ApiConn';
 
 import { Marker, Callout } from 'react-native-maps';
 import ClusteredMapView from 'react-native-maps-super-cluster'
-import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
+// import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
 
 let { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
@@ -45,7 +45,8 @@ export default class StoreMap extends React.Component {
 
     state = {
         region: {
-            latitude: 37.56650,
+            // latitude: 37.56650,
+            latitude: 37.485789,  // To move the map view a little higher, we use a point a little south of typical Seoul center.
             longitude: 126.9780,
             latitudeDelta: LATITUDE_DELTA,
             longitudeDelta: LONGITUDE_DELTA,

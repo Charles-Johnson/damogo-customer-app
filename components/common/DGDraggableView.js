@@ -37,13 +37,16 @@ export default class DGDraggableView extends Component {
 
         this.touched = false;
         // this.adjustedOffset = this.props.offsetHeight - FINGER_OFFSET;
+        this.newHeight = LOWER_OFFSET_LIMIT - this.props.initialDrawerPosition - DRAWER_HANDLE_HEIGHT;
         this.halfwayPosition = this.props.initialDrawerPosition + ((LOWER_OFFSET_LIMIT - this.props.initialDrawerPosition) / 2);
         this.drawerHeight = LOWER_OFFSET_LIMIT - this.props.initialDrawerPosition;
 
         this.panGesture = PanResponder.create({
             onMoveShouldSetPanResponder: (evt, gestureState) => {
                 // Config.log(5, "DGDraggableView: componentWillMount: onMoveShouldSetPanResponder.");
+                console.log(">>>>>> GESTURE:", gestureState.moveY, " LOCATION:", evt.nativeEvent.locationY, "PAGE:", evt.nativeEvent.pageY);
                 if (this.touched && this.isAValidMovement(gestureState.dx, gestureState.dy)) {
+                    // if (gestureState.moveY > this.newHeight) {
                     this.moveDrawerView(gestureState);
                     return true;
                 }
@@ -86,8 +89,8 @@ export default class DGDraggableView extends Component {
         let position = gestureState.moveY;
         // Config.log(5, "DGDraggableView: moveFinis261hed: position:", position, "this.halfwayPosition:", this.halfwayPosition);
         if (position > this.halfwayPosition) {
-            let newHeight = LOWER_OFFSET_LIMIT - this.props.initialDrawerPosition - DRAWER_HANDLE_HEIGHT;
-            this.state.translationValue.setValue(newHeight);
+            this.newHeight = LOWER_OFFSET_LIMIT - this.props.initialDrawerPosition - DRAWER_HANDLE_HEIGHT;
+            this.state.translationValue.setValue(this.newHeight);
         }
         else {
             this.state.translationValue.setValue(0);
@@ -174,7 +177,7 @@ export default class DGDraggableView extends Component {
                 <Animated.View style={[styles.drawerWrapper, drawerPosition]} {...this.panGesture.panHandlers}>
                     <TouchableWithoutFeedback
                         onPressIn={() => {
-                            // Config.log(5, 'touch in');
+                            Config.log(5, 'touch in');
                             // this.setState({ touched: true });
                             this.touched = true;
                         }}
@@ -195,7 +198,8 @@ export default class DGDraggableView extends Component {
                         {drawerView}
                     </View>
                 </Animated.View>
-            </View >
+                {/* <View style={{ flex: 1, height: '100%', width: '100%', position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(255,0,0,0.5)', }} /> */}
+            </View>
         );
     }
 };
