@@ -4,6 +4,8 @@ import {
     BackHandler,
     StyleSheet,
     Dimensions,
+    Platform,
+    Linking,
 } from 'react-native';
 
 // import Config from './Config';
@@ -11,6 +13,7 @@ import Styles from './Styles';
 import Config from './Config';
 import DGText from './DGText';
 import Header from './Header';
+import ErrorBoundary from './ErrorBoundary';
 
 import encode64 from '../services/Base64';
 import MD5 from '../services/MD5';
@@ -21,6 +24,7 @@ import { WebView } from "react-native-webview";
 export default class DGFavorites extends React.Component {
 
     paymentResultHandled = false;
+    webview = null;
 
     componentDidMount() {
         this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
@@ -28,6 +32,10 @@ export default class DGFavorites extends React.Component {
 
     componentWillUnmount() {
         this.backHandler.remove();
+    }
+
+    componentDidCatch(error, info) {
+        Config.log(5, "DGPayments: componentDidCatch: error:", error, "info:", info);
     }
 
     handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
@@ -66,7 +74,7 @@ export default class DGFavorites extends React.Component {
     }
 
     onNavigationStateChange = (data) => {
-        // Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
+        Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
 
         if (!this.paymentResultHandled && data.loading === false) {
             Config.log(5, "DGPayments: onNavigationStateChange: Data loaded: data:", data);
@@ -100,7 +108,46 @@ export default class DGFavorites extends React.Component {
                 }
             }
         }
+        else
+            // To handle intents that try to open third-party apps for things like ACS.
+            if (data.url.indexOf("intent") === 0) {
+                Config.log(5, 'DGPayments: onNavigationStateChange: Trying to open web intent:', data.url);
+
+                if (this.webview !== null) {
+                    Config.log(5, 'DGPayments: onNavigationStateChange: Stopping page load.');
+                    this.webview.stopLoading();
+                    // Platform.select({  // SO DAMN HACKY.
+                    //     ios: () => this.webview.stopLoading(),
+                    //     android: () => this.webview.goBack()
+                    // })();
+                }  // Try to stop webview from trying to load web intents, since they don't work.
+
+                const startOfUrl = 6;
+                const endOfUrl = data.url.indexOf("#Intent");
+                const newUrl = data.url.substring(startOfUrl, endOfUrl);
+
+                const startOfScheme = data.url.indexOf("scheme=") + 7;
+                const endOfScheme = data.url.indexOf(";", startOfScheme);
+                const newScheme = data.url.substring(startOfScheme, endOfScheme);
+
+                let newLink = newScheme + newUrl;
+
+                Config.log(5, 'DGPayments: onNavigationStateChange: converted to deep link:', newLink);
+
+                Linking.canOpenURL(newLink)
+                    .then((supported) => {
+                        if (supported) {
+                            return Linking.openURL(newLink)
+                                .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: openURL: Linking error to [', newLink, ']:', err));
+                            // .catch(() => null);
+                        }
+                    })
+                    .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: canOpenURL: Not supported: [', newLink, ']:', err));
+
+                return false;  // For when this function is called onShouldStartLoadWithRequest, to keep the webview from trying to continue loading.
+            }
     }
+
 
     // backFromWebView = (event) => {
     //     // Don't try to print out the event by itself. It'll stall the WebView and component.
@@ -206,17 +253,21 @@ export default class DGFavorites extends React.Component {
                         icon: '\uf053',
                         onPress: this.handleBackPress,
                     }} />
+                {/* <ErrorBoundary> */}
                 <WebView
+                    ref={(me) => { this.webview = me; }}
                     // source={{ uri: 'https://www.google.com/' }}
                     // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
                     source={{ uri: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?' + paramsStr }}
                     style={styles.webview}
-                    onNavigationStateChange={this.onNavigationStateChange}
+                    onShouldStartLoadWithRequest={this.onNavigationStateChange}  // iOS
+                    onNavigationStateChange={this.onNavigationStateChange}  // Android
                     startInLoadingState={true}
                     useWebKit={true}
                 // injectedJavaScript={jsCode}
                 // onMessage={this.backFromWebView}  // Unfortunately not reliable for older browsers.
                 />
+                {/* </ErrorBoundary> */}
             </View>
         );
     }

@@ -159,7 +159,9 @@ export default class StoreOffers extends React.Component {
             return (
                 <View style={[styles.itemWrapper, Styles.common.dropShadowShallow]}>
                     <View style={styles.itemDisabledWrapper}>
-                        <DGText style={styles.itemPicSoldoutText}>{Config.i18n("overlaySoldOut")}</DGText>
+                        <View style={[Styles.common.itemPic, styles.itemPicSoldoutWrapper]}>
+                            <DGText style={styles.itemPicSoldoutText}>{Config.i18n("overlaySoldOut")}</DGText>
+                        </View>
                     </View>
                     {itemBody}
                 </View>
@@ -477,9 +479,17 @@ const styles = StyleSheet.create({
         zIndex: 500,
         backgroundColor: Styles.colors.whiteOverlay,
         justifyContent: 'center',
+        padding: 5,
+    },
+    itemPicSoldoutWrapper: {
+        alignSelf: 'flex-start',
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'yellow',
     },
     itemPicSoldoutText: {
-        paddingLeft: 17,
+        // textAlign: 'center',
+        // paddingLeft: 17,
         color: Styles.colors.textBlue,
     },
     itemBodyWrapper: {
