@@ -21,7 +21,7 @@ import sha256 from '../services/SHA256';
 
 import { WebView } from "react-native-webview";
 
-export default class DGFavorites extends React.Component {
+export default class DGPayments extends React.Component {
 
     paymentResultHandled = false;
     webview = null;
@@ -113,14 +113,14 @@ export default class DGFavorites extends React.Component {
             if (data.url.indexOf("intent") === 0) {
                 Config.log(5, 'DGPayments: onNavigationStateChange: Trying to open web intent:', data.url);
 
-                if (this.webview !== null) {
+                if (this.webview !== null) {  // Try to stop webview from trying to load web intents, since they don't work.
                     Config.log(5, 'DGPayments: onNavigationStateChange: Stopping page load.');
                     this.webview.stopLoading();
                     // Platform.select({  // SO DAMN HACKY.
                     //     ios: () => this.webview.stopLoading(),
                     //     android: () => this.webview.goBack()
                     // })();
-                }  // Try to stop webview from trying to load web intents, since they don't work.
+                }
 
                 const startOfUrl = 6;
                 const endOfUrl = data.url.indexOf("#Intent");
@@ -137,12 +137,16 @@ export default class DGFavorites extends React.Component {
                 Linking.canOpenURL(newLink)
                     .then((supported) => {
                         if (supported) {
+                            Config.log(5, 'DGPayments: onNavigationStateChange: canOpenURL: Linking supported:', newLink);
                             return Linking.openURL(newLink)
                                 .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: openURL: Linking error to [', newLink, ']:', err));
                             // .catch(() => null);
                         }
+                        else {
+                            Config.log(1, 'DGPayments: onNavigationStateChange: canOpenURL: Not supported: ', newLink);
+                        }
                     })
-                    .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: canOpenURL: Not supported: [', newLink, ']:', err));
+                    .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: canOpenURL: ERROR: [', newLink, ']:', err));
 
                 return false;  // For when this function is called onShouldStartLoadWithRequest, to keep the webview from trying to continue loading.
             }
@@ -264,6 +268,7 @@ export default class DGFavorites extends React.Component {
                     onNavigationStateChange={this.onNavigationStateChange}  // Android
                     startInLoadingState={true}
                     useWebKit={true}
+                    nativeConfig={{ props: { webContentsDebuggingEnabled: true } }}
                 // injectedJavaScript={jsCode}
                 // onMessage={this.backFromWebView}  // Unfortunately not reliable for older browsers.
                 />
