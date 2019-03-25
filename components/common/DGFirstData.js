@@ -21,7 +21,7 @@ import sha256 from '../services/SHA256';
 
 import { WebView } from "react-native-webview";
 
-export default class DGPayments extends React.Component {
+export default class DGFirstData extends React.Component {
 
     paymentResultHandled = false;
     webview = null;
@@ -35,7 +35,7 @@ export default class DGPayments extends React.Component {
     }
 
     componentDidCatch(error, info) {
-        Config.log(5, "DGPayments: componentDidCatch: error:", error, "info:", info);
+        Config.log(5, "DGFirstData: componentDidCatch: error:", error, "info:", info);
     }
 
     handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
@@ -48,24 +48,21 @@ export default class DGPayments extends React.Component {
     }
 
     getEdiDate() {
-        let dateObj = new Date();
-        let hours = dateObj.getHours();
-        let minutes = dateObj.getMinutes();
-        let seconds = dateObj.getSeconds();
+        var time = new Date();
+        var year = time.getFullYear() + "";
+        var month = time.getMonth() + 1;
+        var date = time.getDate();
+        var hour = time.getHours();
+        var min = time.getMinutes();
+        var sec = time.getSeconds();
 
-        hours = hours ? hours : 0; // the hour '0' should be '12'
-        hours = hours < 10 ? '0' + hours : hours;
-        minutes = minutes < 10 ? '0' + minutes : minutes;
-        seconds = seconds < 10 ? '0' + seconds : seconds;
+        if (month < 10) { month = "0" + month; }
+        if (date < 10) { date = "0" + date; }
+        if (hour < 10) { hour = "0" + hour; }
+        if (min < 10) { min = "0" + min; }
+        if (sec < 10) { sec = "0" + sec; }
 
-        let strTime = hours.toString() + minutes.toString() + seconds.toString();
-
-        let month = dateObj.getMonth() + 1;
-        month = month < 10 ? '0' + month.toString() : month.toString();
-        let date = dateObj.getDate();
-        date = date < 10 ? '0' + date.toString() : date.toString();
-
-        return dateObj.getFullYear() + month + date + strTime;
+        return year + month + date + hour + min + sec;
     }
 
     makeEncKey(ediDate, MID, Amt, merchantKey) {
@@ -74,23 +71,23 @@ export default class DGPayments extends React.Component {
     }
 
     onNavigationStateChange = (data) => {
-        Config.log(5, "DGPayments: onNavigationStateChange: data:", data);
+        Config.log(5, "DGFirstData: onNavigationStateChange: data:", data);
 
         if (!this.paymentResultHandled && data.loading === false) {
-            Config.log(5, "DGPayments: onNavigationStateChange: Data loaded: data:", data);
+            Config.log(5, "DGFirstData: onNavigationStateChange: Data loaded: data:", data);
             // this.setState({ currentUrl: url })
             const urlArr = data.url.split("?");
 
             if (urlArr[0].indexOf("payTrans.jsp") > -1) {  // We don't control this -- url name is controlled by the payment gateway!
                 this.handleBackPress = () => {  // Disable back button while payment is processing.
-                    Config.log(1, "DGPayments: onNavigationStateChange: Back button ignored!");
+                    Config.log(1, "DGFirstData: onNavigationStateChange: Back button ignored!");
                 }
             }
             // Tried branching with a boolean after reaching payResults.php, but it seems the header redirect in payResults.php
             // causes the browser to not even consider payResults in onNavigationStateChange(). So, make sure the two files
             // paySuccess.php and payFailure.php are handled and for random weird pages, the user is expected to just hit the back button.
             else if (urlArr[0].indexOf("paySuccess.php") > -1) {
-                Config.log(3, "DGPayments: onNavigationStateChange: Payment received!");
+                Config.log(3, "DGFirstData: onNavigationStateChange: Payment received!");
 
                 if (!this.paymentResultHandled && Config.exists('success', this.props.navigation.state.params)) {
                     this.paymentResultHandled = true;
@@ -99,7 +96,7 @@ export default class DGPayments extends React.Component {
                 }
             }
             else if (urlArr[0].indexOf("payFailure.php") > -1) {
-                Config.log(1, "DGPayments: onNavigationStateChange: Bad payment received.");
+                Config.log(1, "DGFirstData: onNavigationStateChange: Bad payment received.");
 
                 if (!this.paymentResultHandled && Config.exists('failure', this.props.navigation.state.params)) {
                     this.paymentResultHandled = true;
@@ -111,10 +108,10 @@ export default class DGPayments extends React.Component {
         else
             // To handle intents that try to open third-party apps for things like ACS.
             if (data.url.indexOf("intent") === 0) {
-                Config.log(5, 'DGPayments: onNavigationStateChange: Trying to open web intent:', data.url);
+                Config.log(5, 'DGFirstData: onNavigationStateChange: Trying to open web intent:', data.url);
 
                 if (this.webview !== null) {  // Try to stop webview from trying to load web intents, since they don't work.
-                    Config.log(5, 'DGPayments: onNavigationStateChange: Stopping page load.');
+                    Config.log(5, 'DGFirstData: onNavigationStateChange: Stopping page load.');
                     this.webview.stopLoading();
                     // Platform.select({  // SO DAMN HACKY.
                     //     ios: () => this.webview.stopLoading(),
@@ -132,21 +129,21 @@ export default class DGPayments extends React.Component {
 
                 let newLink = newScheme + newUrl;
 
-                Config.log(5, 'DGPayments: onNavigationStateChange: converted to deep link:', newLink);
+                Config.log(5, 'DGFirstData: onNavigationStateChange: converted to deep link:', newLink);
 
                 Linking.canOpenURL(newLink)
                     .then((supported) => {
                         if (supported) {
-                            Config.log(5, 'DGPayments: onNavigationStateChange: canOpenURL: Linking supported:', newLink);
+                            Config.log(5, 'DGFirstData: onNavigationStateChange: canOpenURL: Linking supported:', newLink);
                             return Linking.openURL(newLink)
-                                .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: openURL: Linking error to [', newLink, ']:', err));
+                                .catch((err) => Config.log(1, 'DGFirstData: onNavigationStateChange: openURL: Linking error to [', newLink, ']:', err));
                             // .catch(() => null);
                         }
                         else {
-                            Config.log(1, 'DGPayments: onNavigationStateChange: canOpenURL: Not supported: ', newLink);
+                            Config.log(1, 'DGFirstData: onNavigationStateChange: canOpenURL: Not supported: ', newLink);
                         }
                     })
-                    .catch((err) => Config.log(1, 'DGPayments: onNavigationStateChange: canOpenURL: ERROR: [', newLink, ']:', err));
+                    .catch((err) => Config.log(1, 'DGFirstData: onNavigationStateChange: canOpenURL: ERROR: [', newLink, ']:', err));
 
                 return false;  // For when this function is called onShouldStartLoadWithRequest, to keep the webview from trying to continue loading.
             }
@@ -155,18 +152,18 @@ export default class DGPayments extends React.Component {
 
     // backFromWebView = (event) => {
     //     // Don't try to print out the event by itself. It'll stall the WebView and component.
-    //     Config.log(5, "DGPayments: backFromWebView: event.nativeEvent: ", event.nativeEvent);
+    //     Config.log(5, "DGFirstData: backFromWebView: event.nativeEvent: ", event.nativeEvent);
 
     //     if (this.paymentResultsFound) {
     //         // alert("Receipt Detected!");
     //         try {
     //             const payObj = JSON.parse(event.nativeEvent.data);
-    //             Config.log(5, "DGPayments: backFromWebView: payObj: ", payObj);
+    //             Config.log(5, "DGFirstData: backFromWebView: payObj: ", payObj);
 
     //             if (Config.exists('success', this.props.navigation.state.params)) { this.props.navigation.state.params.success(payObj); }
     //         }
     //         catch (err) {
-    //             Config.log(1, "DGPayments: backFromWebView: JSON.parse: ERROR: ", err);
+    //             Config.log(1, "DGFirstData: backFromWebView: JSON.parse: ERROR: ", err);
 
     //             if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
     //         }
@@ -178,72 +175,66 @@ export default class DGPayments extends React.Component {
     render() {
         const newEdiDate = this.getEdiDate();
 
-        let newMID = "testpay01m";
-        let newMKey = "Ma29gyAFhvv/+e4/AHpV6pISQIvSKziLIbrNoXPbRS5nfTx2DOs8OJve+NzwyoaQ8p9Uy1AN4S1I0Um5v7oNUg==";
+        let newMID = "testcorp";
+        let newMKey = "6aMoJujE34XnL9gvUqdKGMqs9GzYaNo6";
 
         if (Config.PAYMENT_MODE === "PROD") {
-            Config.log(5, "DGPayments: render: Using PROD keys for payments.");
-            newMID = "pgdamogo1m";
-            newMKey = "vnXdiPeh1nyisRlLiRXeaI52fKf/eOc2kXOV1/6+AGx6Oo5MWMPnuaXjaZ83dji0HzpYDWA3dNjeOPiebKUUXg==";
+            Config.log(5, "DGFirstData: render: Using PROD keys for payments.");
+            newMID = "";
+            newMKey = "";
         }
         else {
-            Config.log(5, "DGPayments: render: Using test keys.");
+            Config.log(5, "DGFirstData: render: Using test keys.");
         }
 
-        const inOrder = this.props.navigation.state.params.order;
+        const inOrder = (Config.exists("order", this.props.navigation.state.params) ? this.props.navigation.state.params.order : null);
         const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
         const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
-        const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "1000");
+        const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "10");
         const newOrderID = (Config.exists("receipt_code", inOrder) ? "" + inOrder.receipt_code : "abcd1234");
         const newCustName = (Config.exists("cust_name", inOrder) ? "" + inOrder.cust_name : "John");
         const newCustPhone = (Config.exists("cust_phone", inOrder) ? "" + inOrder.cust_phone : "0123456789");
-        const newCustEmail = (Config.exists("cust_email", inOrder) ? "" + inOrder.cust_email : "gun1%40infinisoft.co.kr");
+        const newCustEmail = (Config.exists("cust_email", inOrder) ? "" + inOrder.cust_email : "john@doe.com");
 
-        const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
+        // const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
+        const connID = sha256("" + newMID + newOrderID + newAmt + newMKey)
 
         let paramsObj = {
-            PayMethod: "CARD",  // REQUIRED
-            GoodsCnt: newQty,  // REQUIRED
-            GoodsName: newItem,  // REQUIRED
-            Amt: newAmt,  // REQUIRED
-            Moid: newOrderID,
-            MID: newMID,  // REQUIRED
-            // ReturnURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",
-            ReturnURL: Config.apiUrl + "html/payResults.php?connID=" + connID,  // REQUIRED
-            ResultYN: "Y",
-            // RetryURL: "https%3A%2F%2Fpg.innopay.co.kr%2Fpay%2FreturnPay.jsp",
-            // mallUserID: "mn_test",
-            BuyerName: newCustName,  // REQUIRED
-            BuyerTel: newCustPhone,  // REQUIRED
-            BuyerEmail: newCustEmail,  // REQUIRED
-            // OfferingPeriod: "2016.1.25+%7E+2016.5.25",
-            EncodingType: "utf-8",
-            FORWARD: "N",  // REQUIRED
-            ediDate: newEdiDate,  // REQUIRED
-            MerchantKey: newMKey,  // REQUIRED
-            // EncryptData: "NDFhOTA5NTViMGNmNTdhOGEyYWM3ZTU1MTBiMzM0ODQ%3D",  // REQUIRED (ediDate + MID + Amt + MerchantKey)
-            EncryptData: this.makeEncKey(newEdiDate, newMID, newAmt, newMKey),  // REQUIRED (ediDate + MID + Amt + MerchantKey)
-            MallIP: "52.79.241.184",  // REQUIRED
-            UserIP: "127.0.0.1",  // REQUIRED
-            MallResultFWD: "Y",  // REQUIRED  // Whether to call your own result page or Innopay's
-            device: "mobile",  // REQUIRED
-            // BrowserType: "",
-            // MallReserved: "",
-            // SUB_ID: "",
-            // BuyerPostNo: "",
-            // BuyerAddr: "",
-            // BuyerAuthNum: "",
-            // ParentEmail: "",
+            // REQUIRED
+            MxID: newMID,
+            MxIssueNO: newOrderID,
+            MxIssueDate: newEdiDate,
+            CcProdDesc: newItem,
+            Amount: newAmt,
+            rtnUrl: Config.apiUrl + "html/payResults.php",
+            CallHash: connID,
+
+            // OPTIONAL
+            Currency: 'KRW',
+            SelectPayment: 'CRDT',
+            TMode: 'MOB',
+            LangType: 'ENG',
+            BillType: '00',
+            // CardSelect: '09',  // International
+            CardSelect: '01:02:03:04:05:07:12',  // Cards are colon-delimited
+            CcNameOnCard: newCustName,
+            PhoneNO: newCustPhone,
+            Email: newCustEmail,
+            // SupportDate:
+            EncodeType: 'U',
         }
 
-        let paramsArr = [];
+        // Turn the object into a url-encoded string.
+        // let paramsArr = [];
+        let paramsStr = "";
         for (var key in paramsObj) {
             if (paramsObj.hasOwnProperty(key)) {
-                paramsArr.push(key + "=" + paramsObj[key])
+                // paramsArr.push(key + "=" + paramsObj[key]):
+                paramsStr += (key + "=" + paramsObj[key] + "|");
             }
         }
-
-        const paramsStr = paramsArr.join("&");
+        paramsStr = "PAYDATA=" + encodeURIComponent(paramsStr);
+        Config.log(5, "DGFirstData: render: Sending paramsStr:", paramsStr);
 
         // let jsCode = `window.ReactNativeWebView.postMessage(document.body.innerHTML);`;
         // let jsCode = `setTimeout(function() { window.ReactNativeWebView.postMessage(`<?php echo (json_encode($_REQUEST)); ?>`); }, 0);`;
@@ -262,7 +253,7 @@ export default class DGPayments extends React.Component {
                     ref={(me) => { this.webview = me; }}
                     // source={{ uri: 'https://www.google.com/' }}
                     // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
-                    source={{ uri: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?' + paramsStr }}
+                    source={{ uri: 'https://testpg.firstpay.co.kr/jsp/mobile.jsp', method: 'POST', body: paramsStr }}
                     style={styles.webview}
                     onShouldStartLoadWithRequest={this.onNavigationStateChange}  // iOS
                     onNavigationStateChange={this.onNavigationStateChange}  // Android

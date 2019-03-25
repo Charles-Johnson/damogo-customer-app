@@ -323,7 +323,7 @@ export default class OfferDetail extends React.Component {
                             });
                     }
                     else {
-                        this.props.navigation.navigate("DGPayments", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });
+                        this.props.navigation.navigate("DGFirstData", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });
                     }
 
                     // this.setState({ refreshing: false, });

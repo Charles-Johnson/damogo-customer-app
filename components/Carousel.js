@@ -70,7 +70,7 @@ export default class Carousel extends React.Component {
                     justifyContent: 'center',
                     alignItems: 'center',
                 }} onPress={() => {
-                    this.props.navigation.navigate("DGPayments");
+                    this.props.navigation.navigate("DGFirstData");
                 }}>
                     <DGText style={{
                         fontSize: 14,
