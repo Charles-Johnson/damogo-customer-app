@@ -54,7 +54,8 @@ public class MainApplication extends Application implements ReactApplication {
             new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
             new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
             // new ReactNativePushNotificationPackage(),  // For react-native-push-notification.
-            new RNCWebViewPackage()  // For react-native-webview.
+            new RNCWebViewPackage(),  // For react-native-webview.
+            new CustomWebViewPackage()
       );
     }
 

@@ -122,7 +122,7 @@ export default class DGInnoPay extends React.Component {
                     // })();
                 }
 
-                const startOfUrl = 6;
+                const startOfUrl = 6;  // After the "intent" string at the beginning of the URL.
                 const endOfUrl = data.url.indexOf("#Intent");
                 const newUrl = data.url.substring(startOfUrl, endOfUrl);
 
