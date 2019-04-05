@@ -252,7 +252,7 @@ export default class OfferDetail extends React.Component {
         );
     }
 
-    buyButtonPressed() {
+    buyButtonPressed(inType) {
         if (Config.sessionToken !== "") {
 
             // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
@@ -323,7 +323,7 @@ export default class OfferDetail extends React.Component {
                             });
                     }
                     else {
-                        this.props.navigation.navigate("DGFirstData", { order: newOrder, success: this.buySuccess, failure: this.buyFailure, });
+                        this.props.navigation.navigate("DGFirstData", { order: newOrder, type: inType, success: this.buySuccess, failure: this.buyFailure, });
                     }
 
                     // this.setState({ refreshing: false, });
@@ -488,12 +488,23 @@ export default class OfferDetail extends React.Component {
                         <DGText style={styles.productBuyTitle}>{Config.i18n("offerTotalTitle")}: </DGText>
                         <DGText style={styles.productBuyPrice}>{Config.i18n("currencyFormat", [this.state.offer_qty * this.offer.sale_price])}</DGText>
                     </View>
-                    <View style={styles.productBuyButtonWrapper}>
-                        <DGButton
-                            style={styles.productBuyButton}
-                            text={Config.i18n("buttonBuy")}
-                            onPress={() => this.buyButtonPressed()}
-                        />
+                    <View style={styles.productBuyButtonView}>
+                        <View style={styles.productBuyButtonTitleWrapper}>
+                            <View style={styles.productBuyButtonTitleLines}></View>
+                            <DGText style={styles.productBuyButtonTitle}>{Config.i18n("buttonBuyTitle")}</DGText>
+                        </View>
+                        <View style={styles.productBuyButtonWrapper}>
+                            <DGButton
+                                style={styles.productBuyButton}
+                                text={Config.i18n("buttonBuyDomestic")}
+                                onPress={() => this.buyButtonPressed(0)}
+                            />
+                            <DGButton
+                                style={styles.productBuyButton}
+                                text={Config.i18n("buttonBuyForeign")}
+                                onPress={() => this.buyButtonPressed(1)}
+                            />
+                        </View>
                     </View>
                 </View>
             )
@@ -901,9 +912,21 @@ const styles = StyleSheet.create({
         paddingHorizontal: 30,
         // backgroundColor: 'cyan',
     },
+
+    lowerBodyNotBoughtWrapper: {
+        width: '100%',
+        flex: 1,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        // backgroundColor: 'pink',
+    },
     productBuyPriceWrapper: {
         flexDirection: 'row',
-        marginTop: 15,
+        justifyContent: 'center',
+        // alignItems: 'center',
+        marginTop: 20,
+        // backgroundColor: 'cyan',
     },
     productBuyTitle: {
         fontSize: 16,
@@ -914,11 +937,53 @@ const styles = StyleSheet.create({
         fontSize: 30,
         textAlign: 'center',
     },
-    productBuyButtonWrapper: {},
-    productBuyButton: {
-        height: 60,
+    productBuyButtonView: {
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 10,
+        // backgroundColor: 'lime',
     },
-
+    productBuyButtonTitleWrapper: {
+        height: 30,
+        width: 200,
+        display: 'flex',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        // backgroundColor: 'yellow',
+        // position: 'relative',
+    },
+    productBuyButtonTitleLines: {
+        height: '50%',
+        width: '100%',
+        borderTopWidth: 0.5,
+        // borderTopColor: 'black',
+        borderLeftWidth: 0.5,
+        // borderLeftColor: 'black',
+        borderRightWidth: 0.5,
+        // borderRightColor: 'black',
+        // backgroundColor: 'grey',
+    },
+    productBuyButtonTitle: {
+        alignSelf: 'center',
+        position: 'absolute',
+        top: 5,
+        backgroundColor: Styles.colors.backgroundWhite,
+        width: 80,
+        textAlign: 'center',
+        fontWeight: 'bold',
+    },
+    productBuyButton: {
+        marginVertical: 5,
+        marginHorizontal: 10,
+        width: 150,
+        height: 50,
+    },
+    productBuyButtonWrapper: {
+        flexDirection: 'row',
+        // backgroundColor: 'cyan',
+    },
     lowerBodyWrapper: {
         width: '100%',
         justifyContent: 'center',

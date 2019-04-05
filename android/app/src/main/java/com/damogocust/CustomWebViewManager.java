@@ -36,7 +36,7 @@ public class CustomWebViewManager extends RNCWebViewManager {
   protected static class CustomWebViewClient extends RNCWebViewClient {
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, String url) {
-      // Log.d(REACT_CLASS, "shouldOverrideUrlLoading.");
+      Log.d(REACT_CLASS, "shouldOverrideUrlLoading: url: " + url);
       // if (url.startsWith("intent://")) {
       //     try {
       //         Context context = view.getContext();
@@ -70,6 +70,11 @@ public class CustomWebViewManager extends RNCWebViewManager {
       //   return true;//do nothing in other cases
 
       if (url.startsWith("http")) return false; // Open web links as usual
+      // if (url.startsWith("http")) {
+      //   url = url.replace(":8442", "");
+      //   Log.d(REACT_CLASS, "shouldOverrideUrlLoading: Trying port removal: " + url);
+      //   return super.shouldOverrideUrlLoading(view, url);
+      // }
 
       // Try to find browse activity to handle uri
       Uri parsedUri = Uri.parse(url);

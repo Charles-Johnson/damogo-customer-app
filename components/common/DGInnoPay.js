@@ -108,48 +108,72 @@ export default class DGInnoPay extends React.Component {
                 }
             }
         }
-        else
-            // To handle intents that try to open third-party apps for things like ACS.
-            if (data.url.indexOf("intent") === 0) {
-                Config.log(5, 'DGInnoPay: onNavigationStateChange: Trying to open web intent:', data.url);
 
-                if (this.webview !== null) {  // Try to stop webview from trying to load web intents, since they don't work.
-                    Config.log(5, 'DGInnoPay: onNavigationStateChange: Stopping page load.');
-                    this.webview.stopLoading();
-                    // Platform.select({  // SO DAMN HACKY.
-                    //     ios: () => this.webview.stopLoading(),
-                    //     android: () => this.webview.goBack()
-                    // })();
-                }
+        // All of this is now handled natively, as it seems to only be a problem with Android.
+        //
+        // else {
+        //     // To handle intents that try to open third-party apps for things like ACS.
+        //     // First Data's intents look like:
+        //     // KB:      intent://pay?srCode=7755909&tcodeSeq=347650716&kb-acp://#Intent;scheme=kb-acp;package=com.kbcard.cxh.appcard;end;
+        //     // Shinhan: intent://pay?srCode=8225778#Intent;scheme=shinhan-sr-ansimclick;package=com.shcard.smartpay;end;
+        //     // Hyundai: intent:hdcardappcardansimclick://appcard?acctid=201903281334444645125147850091#Intent;package=com.hyundaicard.appcard;end;
+        //     // NH:      intent://appcard?ACCTID=201903281348579203752277775151&P1=3121088#Intent;scheme=nhallonepayansimclick;package=nh.smart.nhallonepay;end;
+        //     // Samsung: intent://?xid=4557709#Intent;scheme=mpocket.online.ansimclick;package=kr.co.samsungcard.mpocket;end;
+        //     // BC:      intent://TID=190328680000004927#Intent;scheme=ispmobile;package=kvp.jjy.MispAndroid320;end;
+        //     // Lotte:   intent://lottecard/data?sessionid=QUNTSUQ9d3hVNVAwVXY1c2lKSHhKR3JIWVlyRTlSdzBjbjZHV2lWQzdFZ2FIYWNFeFJEZzhMaXFhTCEtNDI1NTg1Nzg5ITE1NTM3NDg5OTE1MzA=
+        //     //              &url=https://sps.lottecard.co.kr/sps/initializePmtStt.top
+        //     //              &srv_cert=LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZaVENDQkUyZ0F3SUJBZ0lFSU9LQmNEQU5CZ2txaGtpRzl3MEJBUXNGQURCU01Rc3dDUVlEVlFRR0V3SnIKY2pFUU1BNEdBMVVFQ2d3SGVXVnpjMmxuYmpFVk1CTUdBMVVFQ3d3TVFXTmpjbVZrYVhSbFpFTkJNUm93R0FZRApWUVFEREJGNVpYTnphV2R1UTBFZ1EyeGhjM01nTWpBZUZ3MHhOekV5TWpjeE5UQXdNREJhRncweU1EQXhNRGd4Ck5EVTVOVGxhTUhReEN6QUpCZ05WQkFZVEFtdHlNUkF3RGdZRFZRUUtEQWQ1WlhOemFXZHVNUTh3RFFZRFZRUUwKREFaelpYSjJaWEl4RURBT0JnTlZCQXNNQjNsbGMzTnBaMjR4RWpBUUJnTlZCQXNNQ1V4UFZGUkZRMEZTUkRFYwpNQm9HQTFVRUF3d1RkM2QzTG14dmRIUmxZMkZ5WkM1amJ5NXJjakNDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTktBRVNhL2V1VGs2elA0NnJmcERKd2UrMTVTSUhQUWZ6UVdibk5hMlZWMnNMME0KOWkyeGZjR1RFUUVLTWVEMFk4R0Ira3o3am9CaldYdmFGZno1aXErcDZ0S0YrT0FBSVBHaTNsYUduZjJhcW9zVwpDeVFBbjF4OU1qSTlWaHhURitxY0RTS1FUeVNrd2duUEpTbVlSVTVENEJnVlNiTGJQdW95VkJ0c2MwckxrN2tDCnBoOFZjN3FvSGJvVDQvS05NNWxVQzJ5SWY4NnRJR3RRUUlPNkYrWFU2TUZOUGErRTBwMFBsQTcyZUZyS3U0VG4KVFdScHF1bUZGSFJWWHMwY29hZml6dFc0c29ZaS9TZnBGZkdkaG5MWXhBWHNmaUFYbTVaeUZhMUZJbVV2NmxPegp2Ti9IUjVyWVJjc2h4SVpPbkdUaTNqU2tTSWZDTUdGeGV6NDhWUjhDQXdFQUFhT0NBaDh3Z2dJYk1JR1BCZ05WCkhTTUVnWWN3Z1lTQUZPL2NSTkxHamNBT296akFmSlBHdzBHL1NvL3dvV2lrWmpCa01Rc3dDUVlEVlFRR0V3SkwKVWpFTk1Bc0dBMVVFQ2d3RVMwbFRRVEV1TUN3R0ExVUVDd3dsUzI5eVpXRWdRMlZ5ZEdsbWFXTmhkR2x2YmlCQgpkWFJvYjNKcGRIa2dRMlZ1ZEhKaGJERVdNQlFHQTFVRUF3d05TMGxUUVNCU2IyOTBRMEVnTklJQ0VCd3dIUVlEClZSME9CQllFRkpsWXRUdE80YVBrR0QycVFhRGxZcHB1MzhDN01BNEdBMVVkRHdFQi93UUVBd0lHd0RCNUJnTlYKSFNBQkFmOEViekJ0TUdzR0NTcURHb3lhUlFFQkF6QmVNQzRHQ0NzR0FRVUZCd0lDTUNJZUlNZDBBQ0RIZU1tZAp3Unl5bEFBZ3JQWEhlTWQ0eVozQkhBQWd4NFd5eUxMa01Dd0dDQ3NHQVFVRkJ3SUJGaUJvZEhSd09pOHZkM2QzCkxubGxjM05wWjI0dWIzSXVhM0l2WTNCekxtaDBiVEF2QmdOVkhSRUVLREFtb0NRR0NTcURHb3lhUkFvQkFhQVgKTUJVTUUzZDNkeTVzYjNSMFpXTmhjbVF1WTI4dWEzSXdjZ1lEVlIwZkJHc3dhVEJub0dXZ1k0WmhiR1JoY0RvdgpMMlJ6TG5sbGMzTnBaMjR1YjNJdWEzSTZNemc1TDI5MVBXUndOWEF5TWprd05DeHZkVDFCWTJOeVpXUnBkR1ZrClEwRXNiejE1WlhOemFXZHVMR005YTNJL1kyVnlkR2xtYVdOaGRHVlNaWFp2WTJGMGFXOXVUR2x6ZERBNEJnZ3IKQmdFRkJRY0JBUVFzTUNvd0tBWUlLd1lCQlFVSE1BR0dIR2gwZEhBNkx5OXZZM053TG5sbGMzTnBaMjR1YjNKbgpPalEyTVRJd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFEN1FpbFZqRGQwLzNGWDVmdy9xNWNZb1AwVlRTWXFPCnlhTElqaStiQ29VYitSVmpKQjNOalBMK3pEVWlWbWtGOU9VTzZYV0ZhdzA0T1A3czFSVlRSM0p4NTdzNnVHZUEKM3ErZGUxNEhoWFNnTlVPcjBXalpLMzNFVTFYV1Bab3NtMUJpSmYxYlhISEhEcmNvZy9qakFJNWhxdHU2NDlQRwoxTUFUVlY4d3VlQy9uYXNsSUNDb3NlV3NpU29iKys4bHpWNlYzQmJSbDVJWHhVSnhWcDQzK0tZVFdSTDNCK1hEClZUeXc2Y3M0MlEwR01ucGtsaDgzRHFVNUE4Z2dzMzhNejE5S1BKdVozdEg3SG9uZkdTRkZOemxmL3RkUGVma1YKTkpwZmpQU3Bsa0YxMUNvSWFSclJQTk9xZUV4YjIvZHREc280MnpvR3VYckhONG1Odm56K3liOD0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+        //     //              #Intent;scheme=lottesmartpay;package=com.lotte.lottesmartpay;end
 
-                const startOfUrl = 6;  // After the "intent" string at the beginning of the URL.
-                const endOfUrl = data.url.indexOf("#Intent");
-                const newUrl = data.url.substring(startOfUrl, endOfUrl);
+        //     if (data.url.indexOf("intent") === 0) {
+        //         Config.log(5, 'DGFirstData: onNavigationStateChange: Trying to open web intent:', data.url);
 
-                const startOfScheme = data.url.indexOf("scheme=") + 7;
-                const endOfScheme = data.url.indexOf(";", startOfScheme);
-                const newScheme = data.url.substring(startOfScheme, endOfScheme);
+        //         if (this.webview !== null) {  // Try to stop webview from trying to load web intents, since they don't work.
+        //             Config.log(5, 'DGFirstData: onNavigationStateChange: Stopping page load.');
+        //             this.webview.stopLoading();  // Doesn't always work, so you get Promise warnings, anyway.
+        //             // Platform.select({  // SO DAMN HACKY.
+        //             //     ios: () => this.webview.stopLoading(),
+        //             //     android: () => this.webview.goBack()
+        //             // })();
+        //         }
 
-                let newLink = newScheme + newUrl;
+        //         const startOfUrl = 6;  // After the "intent" string at the beginning of the URL.
+        //         const endOfUrl = data.url.indexOf("#Intent");
+        //         const newUrl = data.url.substring(startOfUrl, endOfUrl);
 
-                Config.log(5, 'DGInnoPay: onNavigationStateChange: converted to deep link:', newLink);
+        //         // Hyundai doesn't seem to separate the scheme, it just tacks it at the beginning of the intent.
+        //         // Seems like it's intent scheme overloading?
+        //         let newScheme = "";
+        //         const startOfScheme = data.url.indexOf("scheme=") + 7;
+        //         if (startOfScheme !== -1) {
+        //             const endOfScheme = data.url.indexOf(";", startOfScheme);
+        //             newScheme = data.url.substring(startOfScheme, endOfScheme);
+        //         }
+        //         else {
+        //             newUrl = newUrl.substr(1);  // Scheme included at beginning of URL, so remove the extra colon.
+        //         }
+        //         let newLink = newScheme + newUrl;
 
-                Linking.canOpenURL(newLink)
-                    .then((supported) => {
-                        if (supported) {
-                            Config.log(5, 'DGInnoPay: onNavigationStateChange: canOpenURL: Linking supported:', newLink);
-                            return Linking.openURL(newLink)
-                                .catch((err) => Config.log(1, 'DGInnoPay: onNavigationStateChange: openURL: Linking error to [', newLink, ']:', err));
-                            // .catch(() => null);
-                        }
-                        else {
-                            Config.log(1, 'DGInnoPay: onNavigationStateChange: canOpenURL: Not supported: ', newLink);
-                        }
-                    })
-                    .catch((err) => Config.log(1, 'DGInnoPay: onNavigationStateChange: canOpenURL: ERROR: [', newLink, ']:', err));
+        //         Config.log(5, 'DGFirstData: onNavigationStateChange: converted to deep link:', newLink);
 
-                return false;  // For when this function is called onShouldStartLoadWithRequest, to keep the webview from trying to continue loading.
-            }
+        //         Linking.canOpenURL(newLink)
+        //             .then((supported) => {
+        //                 if (supported) {
+        //                     Config.log(5, 'DGFirstData: onNavigationStateChange: canOpenURL: Linking supported:', newLink);
+        //                     return Linking.openURL(newLink)
+        //                         .catch((err) => Config.log(1, 'DGFirstData: onNavigationStateChange: openURL: Linking error to [', newLink, ']:', err));
+        //                     // .catch(() => null);
+        //                 }
+        //                 else {
+        //                     Config.log(1, 'DGFirstData: onNavigationStateChange: canOpenURL: Not supported: ', newLink);
+        //                 }
+        //             })
+        //             .catch((err) => Config.log(1, 'DGFirstData: onNavigationStateChange: canOpenURL: ERROR: [', newLink, ']:', err));
+
+        //         // return false;  // For when this function is called onShouldStartLoadWithRequest, to keep the webview from trying to continue loading.
+        //         return true;  // Still, some of the pages will not continue, after coming back from app.
+        //     }
+        // }
     }
 
 
@@ -264,8 +288,8 @@ export default class DGInnoPay extends React.Component {
                     // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
                     source={{ uri: 'https://pg.innopay.co.kr/pay/interfaceURL.jsp?' + paramsStr }}
                     style={styles.webview}
-                    onShouldStartLoadWithRequest={this.onNavigationStateChange}  // iOS
-                    onNavigationStateChange={this.onNavigationStateChange}  // Android
+                    onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
+                    onNavigationStateChange={this.onNavigationStateChange}
                     startInLoadingState={true}
                     useWebKit={true}
                     nativeConfig={{ props: { webContentsDebuggingEnabled: true } }}
