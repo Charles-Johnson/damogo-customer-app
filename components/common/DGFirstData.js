@@ -88,11 +88,13 @@ export default class DGFirstData extends React.Component {
 
         let newMID = "testcorp";
         let newMKey = "6aMoJujE34XnL9gvUqdKGMqs9GzYaNo6";
+        let apiPage = "https://testpg.firstpay.co.kr/jsp/mobile.jsp";
 
         if (Config.PAYMENT_MODE === "PROD") {
             Config.log(5, "DGFirstData: render: Using PROD keys for payments.");
             newMID = "damogo01";
             newMKey = "alFHqRfgZpXoPbiYT5wPq6xsNfTwXavo";
+            apiPage = "https://pg.firstpay.co.kr/jsp/mobile.jsp";
         }
         else {
             Config.log(5, "DGFirstData: render: Using test keys.");
@@ -168,7 +170,8 @@ export default class DGFirstData extends React.Component {
                 <DGWebView
                     // source={{ uri: 'https://www.google.com/' }}
                     // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
-                    source={{ uri: 'https://testpg.firstpay.co.kr/jsp/mobile.jsp', method: 'POST', body: paramsStr }}
+                    // source={{ uri: '', method: 'POST', body: paramsStr }}
+                    source={{ uri: apiPage, method: 'POST', body: paramsStr }}
                     // onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
                     onNavigationStateChange={this.onNavigationStateChange}
                     failure={this.failure}
