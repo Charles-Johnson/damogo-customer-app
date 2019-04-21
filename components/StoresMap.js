@@ -175,7 +175,7 @@ export default class StoreMap extends React.Component {
         this.setState({ region: inRegion, });
     }
 
-    filterPressed() {
+    filterPressed = () => {
         Config.log(3, "StoresMap: filterPressed.");
 
         this.setState({ filterVisible: true });
@@ -447,7 +447,7 @@ export default class StoreMap extends React.Component {
                     right={{
                         // icon: '\uf0b0',
                         icon: Config.images.filterIcon,
-                        onPress: () => this.filterPressed(),
+                        onPress: this.filterPressed,
                     }}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
@@ -501,7 +501,7 @@ export default class StoreMap extends React.Component {
                             />) :
                             (<TouchableOpacity
                                 style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
-                                onPress={() => this.filterPressed()}
+                                onPress={this.filterPressed}
                             >
                                 <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
                             </TouchableOpacity>)

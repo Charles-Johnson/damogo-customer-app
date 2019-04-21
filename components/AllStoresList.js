@@ -67,7 +67,7 @@ export default class AllStoresList extends React.Component {
         // this.refreshList();  // Update the list so that the numbers update, as well.
     }
 
-    refreshList() {
+    refreshList = () => {
         Config.log(3, "AllStoresList: refreshList.");
 
         this.setState({ refreshing: true, showEmpty: false, });  // Start the spinner!
@@ -75,13 +75,13 @@ export default class AllStoresList extends React.Component {
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
-    filterPressed() {
+    filterPressed = () => {
         Config.log(3, "AllStoresList: filterPressed.");
 
         this.setState({ filterVisible: true });
     }
 
-    closeFilter() {
+    closeFilter = () => {
         Config.log(3, "AllStoresList: closeFilter.");
         Config.log(5, "AllStoresList: closeFilter: filters:", JSON.parse(Config.filters));
 
@@ -100,7 +100,7 @@ export default class AllStoresList extends React.Component {
                 style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
-                onEndEditing={(evt) => { this.refreshList(); }}
+                onEndEditing={this.refreshList}
                 value={Config.filterSearch}
                 icon={'\uf002'}
                 iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
@@ -112,7 +112,7 @@ export default class AllStoresList extends React.Component {
         );
     }
 
-    renderListItem(listItem) {
+    renderListItem = (listItem) => {
         // Config.log(5, "AllStoresList: renderListItem: listItem.item:", listItem.item);
 
         const thisItem = listItem.item;
@@ -242,20 +242,20 @@ export default class AllStoresList extends React.Component {
                     right={{
                         // icon: '\uf0b0',
                         icon: Config.images.filterIcon,
-                        onPress: () => this.filterPressed(),
+                        onPress: this.filterPressed,
                     }}
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     {(this.state.filterVisible) ? (
                         <FilterModal
                             filters={this.allFilters}
-                            onClose={() => this.closeFilter()}
+                            onClose={this.closeFilter}
                         />
                     ) : null}
                     {(this.state.showEmpty) ? (
                         <TouchableOpacity
                             style={{ marginTop: 20 }}
-                            onPress={() => this.filterPressed()}>
+                            onPress={this.filterPressed}>
                             <View>
                                 <DGText style={styles.reminderText}>
                                     {Config.i18n("emptyOffersList")}
@@ -266,10 +266,10 @@ export default class AllStoresList extends React.Component {
                             <FlatList
                                 style={styles.flatList}
                                 data={Config.allOffers}
-                                renderItem={(item) => this.renderListItem(item)}
+                                renderItem={this.renderListItem}
                                 keyExtractor={(item, index) => index.toString()}
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                                onRefresh={() => this.refreshList()}  // For pull-down refreshing.
+                                onRefresh={this.refreshList}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
                                 numColumns={2}
                             />

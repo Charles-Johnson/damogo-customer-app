@@ -36,7 +36,7 @@ export default class Settings extends React.Component {
     }
 
 
-    toggleLanguage() {
+    toggleLanguage = () => {
         this.setState({ refreshing: true, });
 
         Config.toggleLanguage()
@@ -108,7 +108,7 @@ export default class Settings extends React.Component {
             });
     }
 
-    changeNotification(enabled) {
+    changeNotification = (enabled) => {
         // For this one, seems better UX if the UI is updated before the backend.
         this.setState({ enableNotifications: enabled, });  // Update the UI
 
@@ -173,7 +173,7 @@ export default class Settings extends React.Component {
                             <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText>
                             <View style={styles.languageToggleWrapper}>
                                 <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText>
-                                <TouchableOpacity onPress={() => this.toggleLanguage()}>
+                                <TouchableOpacity onPress={this.toggleLanguage}>
                                     <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
                                 </TouchableOpacity>
                             </View>
@@ -186,7 +186,7 @@ export default class Settings extends React.Component {
                                 </View>
                                 <View style={styles.settingsSwitchWrapper}>
                                     <Switch
-                                        onValueChange={(val) => { this.changeNotification(val); }}
+                                        onValueChange={this.changeNotification}
                                         thumbColor={Styles.colors.buttonBackground}
                                         trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
                                         ios_backgroundColor={Styles.colors.disabledGrey}

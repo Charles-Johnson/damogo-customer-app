@@ -91,8 +91,8 @@ export default class DGFirstData extends React.Component {
 
         if (Config.PAYMENT_MODE === "PROD") {
             Config.log(5, "DGFirstData: render: Using PROD keys for payments.");
-            newMID = "";
-            newMKey = "";
+            newMID = "damogo01";
+            newMKey = "alFHqRfgZpXoPbiYT5wPq6xsNfTwXavo";
         }
         else {
             Config.log(5, "DGFirstData: render: Using test keys.");
@@ -163,7 +163,7 @@ export default class DGFirstData extends React.Component {
                     title={Config.i18n("buttonBuy")}
                     left={{
                         icon: '\uf053',
-                        onPress: this.handleBackPress,
+                        onPress: this.failure,
                     }} />
                 <DGWebView
                     // source={{ uri: 'https://www.google.com/' }}

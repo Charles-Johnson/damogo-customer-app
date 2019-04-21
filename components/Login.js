@@ -7,7 +7,8 @@ import {
     // TextInput,
     TouchableOpacity,
     Alert,
-    Switch,
+    Platform,
+    KeyboardAvoidingView,
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -45,7 +46,7 @@ export default class Login extends React.Component {
         // sign in => allow notification => receive user and go on 
     }
 
-    resetToMainDrawer() {
+    resetToMainDrawer = () => {
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
             actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
@@ -115,7 +116,7 @@ export default class Login extends React.Component {
         // this.setState({ requestLoading: false });  // Always close this box after doing our work.  // Causes Promise warning if already navigated away, above.
     }
 
-    createAccount() {
+    createAccount = () => {
         Config.log(3, "Login: createAccount.");
         // const resetAction = StackActions.push({
         //     routeName: 'Signup'
@@ -125,8 +126,10 @@ export default class Login extends React.Component {
         // TODO: Go to sign up screens.
     }
 
-    continueWithoutLogin() {
+    continueWithoutLogin = () => {
         Config.log(3, "Login: continueWithoutLogin.");
+
+        ApiConn.getStores([]);
 
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
@@ -147,7 +150,7 @@ export default class Login extends React.Component {
         );
     }
 
-    showTerms() {
+    showTerms = () => {
         console.log("showTerms");
         const resetAction = StackActions.push({
             routeName: 'TermsConditions',
@@ -157,7 +160,7 @@ export default class Login extends React.Component {
         });
         this.props.navigation.dispatch(resetAction);
     }
-    showPrivacy() {
+    showPrivacy = () => {
         // this.props.navigation.push("PrivacyPolicy");
         const resetAction = StackActions.push({
             routeName: 'PrivacyPolicy',
@@ -173,25 +176,28 @@ export default class Login extends React.Component {
             return (<LoadingPopup />);
         }
         else {
+
+            const keyboardAvoid = (Platform.OS === "ios") ? true : false;
+
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                     <RequestModal
                         visible={this.state.modal}
                         onRequestClose={() => { this.setState({ modal: false, }); }}
-                        resetToMainDrawer={() => this.resetToMainDrawer()}
+                        resetToMainDrawer={this.resetToMainDrawer}
                     />
                     <DGLanguageToggle
                         textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                         onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
                     />
-                    <View style={styles.logoBannerWrapper}>
-                        <Image
-                            style={styles.logoImg}
-                            resizeMode='contain'
-                            source={Config.images.damogoLogo} />
-                        <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
-                    </View>
-                    <View style={styles.loginSection}>
+                    <KeyboardAvoidingView style={styles.loginSection} behavior="padding" enabled={keyboardAvoid}>
+                        <View style={styles.logoBannerWrapper}>
+                            <Image
+                                style={styles.logoImg}
+                                resizeMode='contain'
+                                source={Config.images.damogoLogo} />
+                            <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
+                        </View>
                         <DGTextInput
                             style={styles.inputEmail}
                             placeholder={Config.i18n("placeholderEmail")}
@@ -219,24 +225,25 @@ export default class Login extends React.Component {
                         <DGButton
                             style={styles.loginButton}
                             text={Config.i18n("buttonSignin")}
-                            onPress={() => {
-                                this.onLogin()
-                                    .catch((err) => { Config.log(1, "Login: loginButton: CATCH: err:", err); })
-                            }}
+                            onPress={this.onLogin}
                         />
                         <DGButton
                             style={styles.createButton}
                             textStyle={styles.createButtonText}
                             text={Config.i18n("buttonCreateAccount")}
-                            onPress={() => this.createAccount()}
+                            onPress={this.createAccount}
                         />
                         <View style={styles.disclaimerWrapper}>
                             <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                             <View style={styles.disclaimerLine}>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={() => this.showTerms()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText></TouchableOpacity>
+                                <TouchableOpacity style={styles.blueText} onPress={this.showTerms}>
+                                    <DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText>
+                                </TouchableOpacity>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={() => this.showPrivacy()}><DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText></TouchableOpacity>
+                                <TouchableOpacity style={styles.blueText} onPress={this.showPrivacy}>
+                                    <DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText>
+                                </TouchableOpacity>
                                 <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                             </View>
                         </View>
@@ -251,10 +258,10 @@ export default class Login extends React.Component {
                                 {this.renderSnsCircle('\uf099')}
                             </View>
                         </View> */}
-                    </View>
+                    </KeyboardAvoidingView>
                     <TouchableOpacity
                         style={styles.footerButton}
-                        onPress={() => this.continueWithoutLogin()}
+                        onPress={this.continueWithoutLogin}
                     >
                         <Text style={styles.withoutLogin}>{Config.i18n("viewWithoutLogin")}</Text>
                         <Text style={styles.arrowRight}>{'\uf061'}</Text>

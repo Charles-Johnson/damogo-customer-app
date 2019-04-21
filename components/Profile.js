@@ -153,7 +153,7 @@ export default class Profile extends React.Component {
                 <Header
                     style={styles.headerText}
                     title={thisName}
-                    left={{ icon: '\uf053', onPress: () => this.handleBackPress(), }}
+                    left={{ icon: '\uf053', onPress: this.handleBackPress, }}
                 />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={[Styles.common.mainBody, styles.mainBody]}>

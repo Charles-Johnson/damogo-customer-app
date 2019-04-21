@@ -42,7 +42,7 @@ class Header extends React.Component {
 
         return (
             <TouchableOpacity
-                onPress={() => iconClickHandler(null)}  // Need to use an empty parameter to make goBack() happy.
+                onPress={iconClickHandler}
                 style={{
                     height: '100%',
                     width: 60,
@@ -66,7 +66,7 @@ class Header extends React.Component {
         // if (Config.exists('navigation', this.props)) {  // First check if the icon can do anything. If it can't, I don't want to display it.
         if (Config.exists('left', this.props)) {  // Then see if one was requested.
             if (typeof this.props.left === 'string') {
-                if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', this.props.navigation.goBack); }
+                if (this.props.left === 'back') { leftIcon = this.renderNavIcon('\uf053', () => this.props.navigation.goBack()); }  // For some reason, the goBack needs to be called explicitly.
                 else if (this.props.left === 'drawer') { leftIcon = this.renderNavIcon('\uf0c9', this.props.navigation.openDrawer); }
             } else {
                 leftIcon = this.renderNavIcon(this.props.left.icon, this.props.left.onPress);
