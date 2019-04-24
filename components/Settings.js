@@ -46,12 +46,15 @@ export default class Settings extends React.Component {
 
                 ApiConn.changeLanguage()
                     .then(() => {
-                        ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
+                        Config.log(5, "Settings: toggleLanguage: changeLanguage: UPDATED!");
+                        // ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
                     })
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
                         Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
                     });  // Not gonna wait for this one
+
+                ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
             })
             .catch((error) => {
                 this.setState({ refreshing: false, });
