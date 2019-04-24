@@ -173,6 +173,8 @@ export default class AllStoresList extends React.Component {
             );
         }
 
+        const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
+
         return (
             <TouchableOpacity
                 style={styles.tileOuterWrapper}
@@ -189,12 +191,13 @@ export default class AllStoresList extends React.Component {
                                 <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
-                                <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
-                                {/* <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText> */}
+                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
+                                <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
                                 <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
                                 <DGText style={styles.tileStoreHoursText}> - </DGText>
                                 <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText>
-                                {/* <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText> */}
+                                <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText> */}
+                                <DGText style={styles.tileStoreHoursText} numberOfLines={1}>{pickupText}</DGText>
                             </View>
                         </View>
                         <View style={styles.tileLowerBottom}>
