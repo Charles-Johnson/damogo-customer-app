@@ -45,6 +45,9 @@ export default class Settings extends React.Component {
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
 
                 ApiConn.changeLanguage()
+                    .then(() => {
+                        ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
+                    })
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
                         Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
