@@ -441,8 +441,8 @@ class Lang {
                 filterOptionGROC: "식료품점",
                 filterOptionCOFF: "카페",
                 filterOptionBAKE: "베이커리",
-                buttonReset: "RESET",
-                buttonConfirm: "CONFIRM",
+                buttonReset: "재설정",
+                buttonConfirm: "확인",
                 // Notification Modal
                 notificationModalTitle: "픽업 알림",
                 notificationModalText: "픽업하기 전 미리 알림을 받을 시간 선택하세요.",
