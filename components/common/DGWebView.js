@@ -49,7 +49,7 @@ export default class DGWebView extends React.Component {
                 // onNavigationStateChange={this.onNavigationStateChange}
                 startInLoadingState={true}
                 useWebKit={true}
-                nativeConfig={{ component: RCTCustomWebView }}
+                nativeConfig={nativeWebView}
                 {...this.props}
                 ref={(me) => { this.webview = me; }}
                 style={[styles.webview, this.props.style]}
@@ -58,11 +58,12 @@ export default class DGWebView extends React.Component {
     }
 }
 
-const RCTCustomWebView = requireNativeComponent(
-    'RCTCustomWebView',
-    DGWebView,
-    WebView.extraNativeComponentConfig,
-);
+let nativeWebView = undefined;
+if (Platform.OS !== 'ios') {  // Android requires a custom WebView handler for errant Intent URI's.
+    nativeWebView = {
+        component: requireNativeComponent('RCTCustomWebView', DGWebView, WebView.extraNativeComponentConfig),
+    }
+}
 
 const styles = StyleSheet.create({
     webview: {
