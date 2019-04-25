@@ -696,6 +696,7 @@ const styles = StyleSheet.create({
         // height: '100%',
         borderTopRightRadius: 10,
         borderTopLeftRadius: 10,
+        overflow: 'hidden',  // Workaround: borderTopRightRadius and borderTopLeftRadius on Image for iOS.
     },
     itemPic: {
         flex: 1,

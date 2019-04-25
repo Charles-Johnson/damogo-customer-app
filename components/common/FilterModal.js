@@ -6,12 +6,14 @@ import {
     Modal,
     Image,
     Switch,
-    Picker,
+    // Picker,
     // TimePickerAndroid,
     Platform,
     Dimensions,
     ScrollView,
 } from 'react-native';
+
+import RNPickerSelect from 'react-native-picker-select'
 
 import Styles from './Styles';
 import Config from './Config';
@@ -40,7 +42,8 @@ export default class FilterModal extends React.Component {
         { code: "BAKE", icon: "\uf54e" },
     ];
 
-    allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
+    // allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
+    allUnits = [{ label: "Getting neighborhoods...", value: 0, }];  // For the neighborhood picker.
 
     componentDidMount() {
         Config.log(3, "FilterModal: componentDidMount.");
@@ -56,7 +59,8 @@ export default class FilterModal extends React.Component {
                         const value = unitOptions[i].id
                         Config.log(5, "VALUE: ", value);
                         // Config.log(5, "unitOptions[i]", unitOptions[i], "Config.lang", Config.lang, "newOption:", newOption);
-                        this.allUnits.push(<Picker.Item label={newOption} value={value} key={newOption} />);
+                        // this.allUnits.push(<Picker.Item label={newOption} value={value} key={newOption} />);
+                        this.allUnits.push({ label: newOption, value: value, });
                     }
                     this.setState({ toggleRefresh: !this.state.toggleRefresh });  // Force refresh.
                 }
@@ -265,7 +269,7 @@ export default class FilterModal extends React.Component {
                                     <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
                                 </TouchableOpacity>
                                 <View style={styles.showOnlyHoodPickerWrapper}>
-                                    <Picker
+                                    {/* <Picker
                                         selectedValue={this.state.showOnlyHood}
                                         style={styles.showOnlyHoodPicker}
                                         onValueChange={(itemValue, itemIndex) => { this.setState({ showOnlyHood: itemValue, }); }}
@@ -273,7 +277,18 @@ export default class FilterModal extends React.Component {
                                         mode='dropdown'
                                     >
                                         {this.allUnits}
-                                    </Picker>
+                                    </Picker> */}
+
+                                    <RNPickerSelect
+                                        value={this.state.showOnlyHood}
+                                        items={this.allUnits}
+                                        style={pickerSelectStyles}
+                                        onValueChange={(itemValue, itemIndex) => {
+                                            this.setState({ showOnlyHood: itemValue, });
+                                        }}
+                                        disabled={(this.state.filterLocationByMe) ? true : false}
+                                        Icon={() => { return (<DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>); }}
+                                    />
                                 </View>
                             </View>
                         </View>
@@ -443,16 +458,24 @@ const styles = StyleSheet.create({
         backgroundColor: Styles.colors.textBlue,
     },
     showOnlyHoodPickerWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 10,
         marginVertical: 7,
         width: '100%',
+        height: 35,
         backgroundColor: Styles.colors.textWhite,
         borderRadius: 5,
+        // backgroundColor: 'yellow',
         // borderWidth: 5, borderColor: 'red',
     },
-    showOnlyHoodPicker: {
-        width: '100%',
-        height: 35,
-    },
+    // showOnlyHoodPicker: {
+    //     width: '100%',
+    //     color: 'black',
+    //     // height: 35,
+    //     // backgroundColor: 'pink',
+    //     // borderWidth: 5, borderColor: 'red',
+    // },
     modalActionWrapper: {
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -460,4 +483,42 @@ const styles = StyleSheet.create({
     modalActionButton: {
         width: 125,
     }
+});
+
+const pickerSelectStyles = StyleSheet.create({
+    // underline: {
+    //     borderTopWidth: 0,
+    //     // borderTopColor: '#888988',
+    //     // marginHorizontal: 4,
+    //     // backgroundColor: 'pink',
+    // },
+    inputAndroid: {
+        width: '100%',
+        height: 35,
+        margin: 0,
+        // color: Styles.colors.textBlack,
+        color: 'black',
+        textAlign: 'center',
+        paddingRight: 30,
+        // backgroundColor: 'pink',
+    },
+    inputIOS: {
+        width: '100%',
+        height: 35,
+        margin: 0,
+        // color: Styles.colors.textBlack,
+        color: 'black',
+        textAlign: 'center',
+        paddingRight: 30,
+        // backgroundColor: 'pink',
+    },
+    viewContainer: {
+        margin: 0,
+        // backgroundColor: 'pink',
+    },
+    arrow: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 25,
+        // color: 'black',
+    },
 });
