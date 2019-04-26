@@ -274,7 +274,7 @@ class Lang {
                 updateOptionalIgnoreButtonLabel: "Ignore",
                 updateOptionalInstallButtonLabel: "Install",
                 updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
-                updateTitle: "Update available",
+                updateTitle: "Update available!",
         }
 
         ko = {
@@ -547,7 +547,7 @@ class Lang {
                 optionalIgnoreButtonLabel: "다음에 설치",
                 optionalInstallButtonLabel: "지금 설치",
                 optionalUpdateMessage: "새로운 버전 업데이트가 가능해요, 지금 설치할까요?",
-                title: "새로운 버전 설치가능",
+                title: "새로운 버전 설치가능!",
         }
 }
 
