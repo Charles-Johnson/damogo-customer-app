@@ -4,8 +4,8 @@ import { name as appName } from './app.json';
 
 import codePush from "react-native-code-push";
 
+// This won't work, because Config isn't loaded from AsyncStorage, yet. Moved to Splash page.
 // import Config from './components/common/Config';
-
 // const codePushOptions = {
 //     updateDialog: {
 //         appendReleaseDescription: false,
