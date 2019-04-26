@@ -49,6 +49,8 @@ export default class DGWebView extends React.Component {
                 // onNavigationStateChange={this.onNavigationStateChange}
                 startInLoadingState={true}
                 useWebKit={true}
+                // sharedCookiesEnabled={true}
+                // cacheEnabled={false}
                 nativeConfig={nativeWebView}
                 {...this.props}
                 ref={(me) => { this.webview = me; }}

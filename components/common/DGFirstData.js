@@ -173,6 +173,7 @@ export default class DGFirstData extends React.Component {
                     // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
                     // source={{ uri: '', method: 'POST', body: paramsStr }}
                     source={{ uri: apiPage, method: 'POST', body: paramsStr }}
+                    useWebKit={false}  // Stupid Korean cookies loving finance websites.
                     // onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
                     onNavigationStateChange={this.onNavigationStateChange}
                     failure={this.failure}
