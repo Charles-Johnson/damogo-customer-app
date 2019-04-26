@@ -20,6 +20,8 @@
 
 #import <React/RCTPushNotificationManager.h>  // For react-native-push-notification.
 
+#import <GoogleMaps/GoogleMaps.h>  // For react-native-maps to use GoogleMaps on iOS
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -48,6 +50,8 @@
 
   // [AppCenterReactNative register];  // Initialize AppCenter
 
+  [GMSServices provideAPIKey:@"AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI"];  // For react-native-maps to use GoogleMaps on iOS
+  
   
                 #ifdef DEBUG
                     jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];
