@@ -282,17 +282,6 @@ export default class OfferDetail extends React.Component {
                     // this.order_id = result;
                     this.receipt_code = result;
 
-                    const newOrder = {
-                        offer_qty: this.state.offer_qty,
-                        product_name: this.offer.product_name,
-                        total_price: total_price,
-                        receipt_code: this.receipt_code,
-                        cust_name: Config.name,
-                        cust_phone: Config.phone,
-                        cust_email: Config.email,
-                        callID: callID
-                    }
-
                     // For debug purposes, we're incuding the ability to enter a fake payment and continue.
                     if (Config.PAYMENT_MODE === "SKIP") {
                         const payObj = {
@@ -325,6 +314,20 @@ export default class OfferDetail extends React.Component {
                             });
                     }
                     else {
+                        const newOrder = {
+                            offer_qty: this.state.offer_qty,
+                            product_name: this.offer.product_name,
+                            total_price: total_price,
+                            receipt_code: this.receipt_code,
+                            cust_name: Config.name,
+                            cust_phone: Config.phone,
+                            cust_email: Config.email,
+                            callID: callID,
+                            store_name: this.offer.store_name,
+                            store_id: this.store_id,
+                            product_id: this.product_id,
+                        }
+
                         this.props.navigation.navigate("DGFirstData", { order: newOrder, type: inType, success: this.buySuccess, failure: this.buyFailure, });
                     }
 

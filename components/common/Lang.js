@@ -268,6 +268,7 @@ class Lang {
                 customerSupportText: "For any assistance, please don’t hesitate to contact us at:",
                 reminderAlertTitle: "DamoGO Reminder!",
                 reminderAlertText: "Please pick up your DamaGO order!",
+                // CodePush Update Dialog
                 updateDescriptionPrefix: " Description: ",
                 updateMandatoryContinueButtonLabel: "Continue",
                 updateMandatoryUpdateMessage: "An update is available that must be installed.",
@@ -541,13 +542,14 @@ class Lang {
                 customerSupportText: "도움이 필요하시면 아래로 연락 부탁드려요:",
                 reminderAlertTitle: "잊지 마세요!",
                 reminderAlertText: "주문하신 메뉴를 픽업할 시간이에요!",
-                descriptionPrefix: " 업데이트 내용: ",
-                mandatoryContinueButtonLabel: "계속하기",
-                mandatoryUpdateMessage: "새로운 버전 업데이트 후 사용 가능해요",
-                optionalIgnoreButtonLabel: "다음에 설치",
-                optionalInstallButtonLabel: "지금 설치",
-                optionalUpdateMessage: "새로운 버전 업데이트가 가능해요, 지금 설치할까요?",
-                title: "새로운 버전 설치가능!",
+                // CodePush Update Dialog
+                updateDescriptionPrefix: " 업데이트 내용: ",
+                updateMandatoryContinueButtonLabel: "계속하기",
+                updateMandatoryUpdateMessage: "새로운 버전 업데이트 후 사용 가능해요.",
+                updateOptionalIgnoreButtonLabel: "다음에 설치",
+                updateOptionalInstallButtonLabel: "지금 설치",
+                updateOptionalUpdateMessage: "새로운 버전 업데이트가 가능해요, 지금 설치할까요?",
+                updateTitle: "새로운 버전 설치가능!",
         }
 }
 

@@ -103,7 +103,14 @@ export default class DGFirstData extends React.Component {
 
         const inOrder = (Config.exists("order", this.props.navigation.state.params) ? this.props.navigation.state.params.order : null);
         const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
-        const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
+
+        // const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
+        let newItem = "";
+        const nameSplit = inOrder.store_name.split("/");
+        if (nameSplit.length > 1) newItem = nameSplit[1].trim();
+        else newItem = nameSplit[0].trim();
+        newItem += ":" + inOrder.store_id + ":" + inOrder.product_id;
+
         const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "10");
         const newOrderID = (Config.exists("receipt_code", inOrder) ? "" + inOrder.receipt_code : "abcd1234");
         const newCustName = (Config.exists("cust_name", inOrder) ? "" + inOrder.cust_name : "John");
@@ -126,6 +133,7 @@ export default class DGFirstData extends React.Component {
             MxIssueNO: newOrderID,
             MxIssueDate: newEdiDate,
             CcProdDesc: newItem,
+            // CcProdDesc: "팟카파오무쌈 Thai basil pork rice 2",
             Amount: newAmt,
             rtnUrl: Config.apiUrl + "html/payResults.php",
             CallHash: connID,
@@ -153,10 +161,13 @@ export default class DGFirstData extends React.Component {
         let paramsStr = "";
         for (var key in paramsObj) {
             if (paramsObj.hasOwnProperty(key)) {
-                paramsStr += (key + "=" + paramsObj[key] + "|");
+                // paramsStr += (key + "=" + paramsObj[key] + "|");
+                paramsStr += (key + "=" + encodeURIComponent(paramsObj[key]) + "|");
+                // paramsStr += (key + "=" + paramsObj[key] + "|");  // Seems we don't have to do any URL-encoding for this one. Risky.
             }
         }
-        paramsStr = "PAYDATA=" + encodeURIComponent(paramsStr);
+        // paramsStr = "PAYDATA=" + encodeURIComponent(paramsStr);
+        paramsStr = "PAYDATA=" + paramsStr;
         Config.log(5, "DGFirstData: render: Sending paramsStr:", paramsStr);
 
         return (
