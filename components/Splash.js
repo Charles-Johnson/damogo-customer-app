@@ -12,6 +12,8 @@ import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
+import codePush from "react-native-code-push";
+
 import DGText from './common/DGText';
 
 export default class Splash extends React.Component {
@@ -23,6 +25,22 @@ export default class Splash extends React.Component {
         // Just catching Config errors -- go to Carousel on errors.
         try {
             sessionToken = await Config.initializeConfig();  // Let the app start getting stuff...
+
+            // Check for app updates via CodePush.
+            codePush.sync({
+                updateDialog: {
+                    appendReleaseDescription: false,
+                    descriptionPrefix: Config.i18n("updateDescriptionPrefix"),
+                    mandatoryContinueButtonLabel: Config.i18n("updateMandatoryContinueButtonLabel"),
+                    mandatoryUpdateMessage: Config.i18n("updateMandatoryUpdateMessage"),
+                    optionalIgnoreButtonLabel: Config.i18n("updateOptionalIgnoreButtonLabel"),
+                    optionalInstallButtonLabel: Config.i18n("updateOptionalInstallButtonLabel"),
+                    optionalUpdateMessage: Config.i18n("updateOptionalUpdateMessage"),
+                    title: Config.i18n("updateTitle"),
+                },
+                installMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.ON_NEXT_RESTART
+                mandatoryInstallMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.IMMEDIATE
+            });
         }
         catch (err) {
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);
