@@ -201,8 +201,8 @@ export default class Login extends React.Component {
                         <DGTextInput
                             style={styles.inputEmail}
                             placeholder={Config.i18n("placeholderEmail")}
-                            // onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
-                            onChangeText={(inStr) => { this.setState({ email: inStr.trim() }); }}
+                            onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}  // Some phones add spaces after period without key events.
+                            // onChangeText={(inStr) => { this.setState({ email: inStr.trim() }); }}
                             onEndEditing={() => this.setState({ email: this.state.email.trim() })}
                             value={this.state.email}
                             icon={'\uf0e0'}
