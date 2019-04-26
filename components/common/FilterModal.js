@@ -288,6 +288,7 @@ export default class FilterModal extends React.Component {
                                         }}
                                         disabled={(this.state.filterLocationByMe) ? true : false}
                                         Icon={() => { return (<DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>); }}
+                                    // useNativeAndroidPickerStyle={false}
                                     />
                                 </View>
                             </View>
@@ -492,13 +493,18 @@ const pickerSelectStyles = StyleSheet.create({
     //     // marginHorizontal: 4,
     //     // backgroundColor: 'pink',
     // },
+    // inputAndroidContainer: {
+    //     flex: 1,
+    //     width: '100%',
+    //     // backgroundColor: 'green',
+    // },
     inputAndroid: {
         width: '100%',
         height: 35,
         margin: 0,
         // color: Styles.colors.textBlack,
         color: 'black',
-        textAlign: 'center',
+        // textAlign: 'center',  // Doesn't work on Android. Blegh.
         paddingRight: 30,
         // backgroundColor: 'pink',
     },

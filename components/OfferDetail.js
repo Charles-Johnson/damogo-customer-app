@@ -1078,7 +1078,7 @@ const pickerSelectStyles = StyleSheet.create({
         margin: 0,
         // color: Styles.colors.textBlack,
         color: 'black',
-        textAlign: 'center',
+        // textAlign: 'center',  // Doesn't work on Android. Blegh.
         paddingRight: 30,
         // backgroundColor: 'pink',
     },
