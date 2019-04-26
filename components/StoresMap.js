@@ -131,11 +131,13 @@ export default class StoreMap extends React.Component {
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
     }
 
-    refreshList() {
+    refreshList = () => {
         Config.log(3, "StoreMap: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+
+        Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
@@ -305,7 +307,7 @@ export default class StoreMap extends React.Component {
                 style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
-                onEndEditing={(evt) => { this.refreshList(); }}
+                onEndEditing={this.refreshList}
                 value={Config.filterSearch}
                 icon={'\uf002'}
                 iconWrapperStyle={{ width: 25, paddingLeft: 7, }}

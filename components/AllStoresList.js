@@ -72,6 +72,8 @@ export default class AllStoresList extends React.Component {
 
         this.setState({ refreshing: true, showEmpty: false, });  // Start the spinner!
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+
+        Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 

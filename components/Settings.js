@@ -221,6 +221,7 @@ export default class Settings extends React.Component {
                                 secureTextEntry={true}  // Obscures the letters (*'s).
                                 textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 onChangeText={(inStr) => { this.setState({ oldPassword: inStr }); }}
+                                onEndEditing={() => this.setState({ oldPassword: this.state.oldPassword.trim() })}
                                 value={this.state.oldPassword}
                                 autoCapitalize='none'
                             />
@@ -231,6 +232,7 @@ export default class Settings extends React.Component {
                                 secureTextEntry={true}  // Obscures the letters (*'s).
                                 textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 onChangeText={(inStr) => { this.setState({ newPassword: inStr }); }}
+                                onEndEditing={() => this.setState({ newPassword: this.state.newPassword.trim() })}
                                 value={this.state.newPassword}
                                 autoCapitalize='none'
                             />
@@ -241,6 +243,7 @@ export default class Settings extends React.Component {
                                 secureTextEntry={true}  // Obscures the letters (*'s).
                                 textContentType="password"  // Allows autoentry of password from iOS keychain.
                                 onChangeText={(inStr) => { this.setState({ confirmPassword: inStr }); }}
+                                onEndEditing={() => this.setState({ confirmPassword: this.state.confirmPassword.trim() })}
                                 value={this.state.confirmPassword}
                                 autoCapitalize='none'
                             />

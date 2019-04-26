@@ -201,7 +201,9 @@ export default class Login extends React.Component {
                         <DGTextInput
                             style={styles.inputEmail}
                             placeholder={Config.i18n("placeholderEmail")}
-                            onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                            // onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                            onChangeText={(inStr) => { this.setState({ email: inStr.trim() }); }}
+                            onEndEditing={() => this.setState({ email: this.state.email.trim() })}
                             value={this.state.email}
                             icon={'\uf0e0'}
                             autoCapitalize='none'
@@ -212,7 +214,8 @@ export default class Login extends React.Component {
                             style={styles.inputPass}
                             placeholder={Config.i18n("placeholderPassword")}
                             secureTextEntry={true}  // Obscures the letters (*'s).
-                            onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
+                            onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
+                            onEndEditing={() => this.setState({ password: this.state.password.trim() })}
                             value={this.state.pass}
                             icon={'\uf13e'}
                             autoCapitalize='none'
