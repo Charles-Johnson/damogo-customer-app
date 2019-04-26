@@ -177,7 +177,7 @@ export default class AllStoresList extends React.Component {
 
         return (
             <TouchableOpacity
-                style={styles.tileOuterWrapper}
+                style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
                 onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
             >
                 <View style={styles.tileInnerWrapper}>

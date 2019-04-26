@@ -548,14 +548,16 @@ class Config {
             }
         }
 
-        listHasOffers.sort(this.storeNameSort);
+        // listHasOffers.sort(this.storeNameSort);  // Sorting by name.
+        listHasOffers.sort(this.storeDistanceSort);  // Sorting by distance.
 
         // Only include stores that have offers.
         if (filtersParsed.showAvailableOnly) {
             this.allOffers = listHasOffers;
         }
         else {
-            listNoOffers.sort(this.storeNameSort);
+            // listNoOffers.sort(this.storeNameSort);  // Sorting by name.
+            listNoOffers.sort(this.storeDistanceSort);  // Sorting by distance.
 
             this.allOffers = [...listHasOffers, ...listNoOffers];
         }
@@ -567,6 +569,7 @@ class Config {
         return 0;
     }
 
+    storeDistanceSort(a, b) { return a.distance - b.distance; }
 
     // =======================================================================
     // FAVORITES

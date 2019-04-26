@@ -95,6 +95,7 @@ export default class DGFirstData extends React.Component {
             newMID = "damogo01";
             newMKey = "alFHqRfgZpXoPbiYT5wPq6xsNfTwXavo";
             apiPage = "https://pg.firstpay.co.kr/jsp/mobile.jsp";
+            // apiPage = "https://damogoapi.wcoding.com:8844/html/what.php";
         }
         else {
             Config.log(5, "DGFirstData: render: Using test keys.");
@@ -175,6 +176,7 @@ export default class DGFirstData extends React.Component {
                     // onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
                     onNavigationStateChange={this.onNavigationStateChange}
                     failure={this.failure}
+                    sharedCookiesEnabled={true}
                 />
             </View>
         );
