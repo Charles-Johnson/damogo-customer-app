@@ -215,7 +215,7 @@ export default class Login extends React.Component {
                             placeholder={Config.i18n("placeholderPassword")}
                             secureTextEntry={true}  // Obscures the letters (*'s).
                             onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
-                            onEndEditing={() => this.setState({ password: this.state.password.trim() })}
+                            onEndEditing={() => this.setState({ pass: this.state.pass.trim() })}
                             value={this.state.pass}
                             icon={'\uf13e'}
                             autoCapitalize='none'
