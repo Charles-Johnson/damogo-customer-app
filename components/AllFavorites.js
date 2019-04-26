@@ -147,9 +147,9 @@ export default class AllFavorites extends React.Component {
                         <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
-                        <View>
-                            <DGText style={styles.itemPickupText}>{thisItem.postal_address}</DGText>
-                            <DGText style={styles.itemPickupText}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
+                        <View style={styles.itemRightDetailsWrapper}>
+                            <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.postal_address}</DGText>
+                            <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
                             {/* <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText> */}
                             <View style={styles.ratingWrapper}>
                                 <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
@@ -161,6 +161,8 @@ export default class AllFavorites extends React.Component {
                                 {/* <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price)]}</DGText> */}
                                 <DGFavorites
                                     style={styles.favoritesWrapper}
+                                    // iconStyle={{ backgroundColor: 'pink', }}
+                                    // textStyle={{ backgroundColor: 'tan', }}
                                     store={thisItem}
                                     // store={thisItem}
                                     onPress={() => { this.favoritePressed(thisItem.store_id); }}
@@ -253,34 +255,40 @@ const styles = StyleSheet.create({
     },
     itemRightLowerWrapper: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        // justifyContent: 'space-between',
+    },
+    itemRightDetailsWrapper: {
+        flex: 1,
+        // backgroundColor: 'cyan',
     },
     itemPricesWrapper: {
         flexDirection: 'row',
-        marginRight: 10,
+        // marginRight: 10,
+        // width: 55,
+        // backgroundColor: 'yellow',
         // borderWidth: 1, borderColor: 'blue',
     },
-    itemPriceLeftWrapper: {
-        // borderWidth: 1, borderColor: 'red',
-    },
-    itemPriceSale: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 20,
-        color: Styles.colors.textBlue,
-    },
-    itemPriceRightWrapper: {
-        // borderWidth: 1, borderColor: 'green',
-    },
-    itemPriceDiscount: {
-        fontSize: 10,
-    },
-    itemPriceOriginal: {
-        fontSize: 14,
-        lineHeight: 14,
-        textDecorationLine: 'line-through',
-        textDecorationStyle: 'solid',
-        // textDecorationColor: 'red',
-    },
+    // itemPriceLeftWrapper: {
+    //     // borderWidth: 1, borderColor: 'red',
+    // },
+    // itemPriceSale: {
+    //     fontFamily: Styles.fonts.mainFontBold,
+    //     fontSize: 20,
+    //     color: Styles.colors.textBlue,
+    // },
+    // itemPriceRightWrapper: {
+    //     // borderWidth: 1, borderColor: 'green',
+    // },
+    // itemPriceDiscount: {
+    //     fontSize: 10,
+    // },
+    // itemPriceOriginal: {
+    //     fontSize: 14,
+    //     lineHeight: 14,
+    //     textDecorationLine: 'line-through',
+    //     textDecorationStyle: 'solid',
+    //     // textDecorationColor: 'red',
+    // },
     itemPickupText: {
         fontSize: 12,
     },
@@ -298,6 +306,10 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     favoritesWrapper: {
+        // width: 25,
+        flex: 1,
+        // justifyContent: 'flex-start',
+        // alignItems: 'flex-start',
         // backgroundColor: 'green',
     },
     noitemsText: {

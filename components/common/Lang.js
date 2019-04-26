@@ -268,6 +268,13 @@ class Lang {
                 customerSupportText: "For any assistance, please don’t hesitate to contact us at:",
                 reminderAlertTitle: "DamoGO Reminder!",
                 reminderAlertText: "Please pick up your DamaGO order!",
+                updateDescriptionPrefix: " Description: ",
+                updateMandatoryContinueButtonLabel: "Continue",
+                updateMandatoryUpdateMessage: "An update is available that must be installed.",
+                updateOptionalIgnoreButtonLabel: "Ignore",
+                updateOptionalInstallButtonLabel: "Install",
+                updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
+                updateTitle: "Update available",
         }
 
         ko = {
@@ -441,8 +448,8 @@ class Lang {
                 filterOptionGROC: "식료품점",
                 filterOptionCOFF: "카페",
                 filterOptionBAKE: "베이커리",
-                buttonReset: "RESET",
-                buttonConfirm: "CONFIRM",
+                buttonReset: "재설정",
+                buttonConfirm: "확인",
                 // Notification Modal
                 notificationModalTitle: "픽업 알림",
                 notificationModalText: "픽업하기 전 미리 알림을 받을 시간 선택하세요.",
@@ -534,6 +541,13 @@ class Lang {
                 customerSupportText: "도움이 필요하시면 아래로 연락 부탁드려요:",
                 reminderAlertTitle: "잊지 마세요!",
                 reminderAlertText: "주문하신 메뉴를 픽업할 시간이에요!",
+                updateDescriptionPrefix: " Description: ",
+                updateMandatoryContinueButtonLabel: "Continue",
+                updateMandatoryUpdateMessage: "An update is available that must be installed.",
+                updateOptionalIgnoreButtonLabel: "Ignore",
+                updateOptionalInstallButtonLabel: "Install",
+                updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
+                updateTitle: "Update available",
         }
 }
 
