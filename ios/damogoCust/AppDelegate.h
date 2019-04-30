@@ -6,6 +6,7 @@
  */
 
 #import <UIKit/UIKit.h>
+@import UserNotifications;  // For react-native-firebase
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UNUserNotificationCenterDelegate>  // Last parameter for react-native-firebase
 
