@@ -45,7 +45,7 @@
   [AppCenterReactNative register];  // Initialize AppCenter 
 
   [FIRApp configure];  // For react-native-firebase
-  [RNFirebaseNotifications configure];
+  [RNFirebaseNotifications configure]; //  For react-native-firebase
   
 
   // [AppCenterReactNative register];  // Initialize AppCenter
@@ -70,6 +70,9 @@
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
+
+  [[UNUserNotificationCenter currentNotificationCenter] setDelegate:self]; //  For react-native-firebase
+    
   return YES;
 }
 
