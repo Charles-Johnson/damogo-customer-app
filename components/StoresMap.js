@@ -462,6 +462,7 @@ export default class StoreMap extends React.Component {
                         renderContainerView={() => (
                             <ClusteredMapView
                                 ref={(ref) => { this.map = ref; }}
+                                provider={"google"}
                                 style={styles.mapWrapper}
                                 data={this.state.pins}
                                 renderMarker={this.renderMarker}

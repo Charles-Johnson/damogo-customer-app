@@ -82,11 +82,13 @@ PODS:
   - nanopb/decode (0.3.901)
   - nanopb/encode (0.3.901)
   - Protobuf (3.7.0)
-  - React (0.11.0):
-    - React/Core (= 0.11.0)
+  - React (0.57.7):
+    - React/Core (= 0.57.7)
   - react-native-webview (5.5.0):
     - React
-  - React/Core (0.11.0)
+  - React/Core (0.57.7):
+    - yoga (= 0.57.7.React)
+  - yoga (0.57.7.React)
 
 DEPENDENCIES:
   - AppCenter/Analytics (~> 1.12.0)
@@ -96,7 +98,9 @@ DEPENDENCIES:
   - Firebase/Core (~> 5.15.0)
   - Firebase/Messaging (~> 5.15.0)
   - GoogleMaps
+  - React (from `../node_modules/react-native`)
   - react-native-webview (from `../node_modules/react-native-webview`)
+  - yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
@@ -116,11 +120,14 @@ SPEC REPOS:
     - GTMSessionFetcher
     - nanopb
     - Protobuf
-    - React
 
 EXTERNAL SOURCES:
+  React:
+    :path: "../node_modules/react-native"
   react-native-webview:
     :path: "../node_modules/react-native-webview"
+  yoga:
+    :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
   AppCenter: 4d27bdafd74b1b3e90946b9989fd6011a7e39c5e
@@ -139,9 +146,10 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: 32aeca0aa144acea523e1c8e053089dec2cb98ca
   nanopb: 2901f78ea1b7b4015c860c2fdd1ea2fee1a18d48
   Protobuf: 7a877b7f3e5964e3fce995e2eb323dbc6831bb5a
-  React: ab1a2e21deb34965c38328d5ec40cc7d12c6050a
-  react-native-webview: a42108b827082f8f0333529b0772102031d5960d
+  React: 67899bbb285ceb9b4ee1c88b3991602ba5772ad2
+  react-native-webview: 964a008a311579f56d26cdb956d1860ad3d5ccfe
+  yoga: 192d724e53380b783e09b7d687a55cd8ed5188be
 
-PODFILE CHECKSUM: 19504a30dd595db55115757179c8dcf35bb553e2
+PODFILE CHECKSUM: 4a535b403778bd3d0585e5cfbfbfb2f16eb57eb2
 
-COCOAPODS: 1.5.3
+COCOAPODS: 1.6.1

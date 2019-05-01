@@ -20,6 +20,8 @@
 
 #import <React/RCTPushNotificationManager.h>  // For react-native-push-notification.
 
+#import <GoogleMaps/GoogleMaps.h>  // For react-native-maps to use GoogleMaps on iOS
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -43,11 +45,13 @@
   [AppCenterReactNative register];  // Initialize AppCenter 
 
   [FIRApp configure];  // For react-native-firebase
-  [RNFirebaseNotifications configure];
+  [RNFirebaseNotifications configure]; //  For react-native-firebase
   
 
   // [AppCenterReactNative register];  // Initialize AppCenter
 
+  [GMSServices provideAPIKey:@"AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI"];  // For react-native-maps to use GoogleMaps on iOS
+  
   
                 #ifdef DEBUG
                     jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];
@@ -66,6 +70,9 @@
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
+
+  [[UNUserNotificationCenter currentNotificationCenter] setDelegate:self]; //  For react-native-firebase
+    
   return YES;
 }
 
