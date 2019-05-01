@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
         // flex: 1,
         fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 18,
-        lineHeight: 18,
+        // lineHeight: 18,
         width: '100%',
         // width: 200,
         // borderRadius: 5,
