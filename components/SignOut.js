@@ -11,6 +11,7 @@ import Styles from './common/Styles';
 
 import LoadingPopup from './common/LoadingPopup';
 import ApiConn from './services/ApiConn';
+import Notifications from './services/Notifications';
 
 export default class SignOut extends React.Component {
     constructor() {
@@ -42,6 +43,7 @@ export default class SignOut extends React.Component {
 
                             try {
                                 await ApiConn.logout();
+                                Notifications.unsubscribeFromFavorites();
                                 await Config.logout();
                             }
                             catch (error) {
