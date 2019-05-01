@@ -13,11 +13,19 @@ import Config from '../common/Config';
 class Notifications {
 
     subscribeToFavorites(store_id) {
+        Config.log(5, "Notifications: subscribeToFavorites: store_id:", store_id);
         firebase.messaging().subscribeToTopic('fav_' + store_id);
     }
 
     unsubscribeFromFavorites(store_id) {
-        firebase.messaging().unsubscribeFromTopic('fav_' + store_id);
+        Config.log(5, "Notifications: unsubscribeFromFavorites: store_id:", store_id);
+
+        if (typeof store_id === 'undefined' || store_id === null || store_id === '') {
+            for (let i = 0; i < Config.allFavorites.length; i++) {
+                firebase.messaging().unsubscribeFromTopic('fav_' + Config.allFavorites[i]);
+            }
+        }
+        else firebase.messaging().unsubscribeFromTopic('fav_' + store_id);
     }
 
     async getDeviceToken() {
