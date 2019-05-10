@@ -137,9 +137,9 @@ export default class DGFirstData extends React.Component {
         // 23 Kwangju
         // 17 Shinhyup
 
-        // let newCardSelect = '00';
+        let newCardSelect = '00';
         // let newCardSelect = '09:01:02:03:04:05:07:12';  // Cards are colon-delimited.
-        let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
+        // let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
         if (Config.exists('type', this.props.navigation.state.params)) if (this.props.navigation.state.params.type === 1) newCardSelect = "09";
 
         // const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
