@@ -27,20 +27,22 @@ export default class Splash extends React.Component {
             sessionToken = await Config.initializeConfig();  // Let the app start getting stuff...
 
             // Check for app updates via CodePush.
-            codePush.sync({
-                updateDialog: {
-                    appendReleaseDescription: false,
-                    descriptionPrefix: Config.i18n("updateDescriptionPrefix"),
-                    mandatoryContinueButtonLabel: Config.i18n("updateMandatoryContinueButtonLabel"),
-                    mandatoryUpdateMessage: Config.i18n("updateMandatoryUpdateMessage"),
-                    optionalIgnoreButtonLabel: Config.i18n("updateOptionalIgnoreButtonLabel"),
-                    optionalInstallButtonLabel: Config.i18n("updateOptionalInstallButtonLabel"),
-                    optionalUpdateMessage: Config.i18n("updateOptionalUpdateMessage"),
-                    title: Config.i18n("updateTitle"),
-                },
-                installMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.ON_NEXT_RESTART
-                mandatoryInstallMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.IMMEDIATE
-            });
+            if (Config.CODEPUSH_ENABLED) {
+                codePush.sync({
+                    updateDialog: {
+                        appendReleaseDescription: false,
+                        descriptionPrefix: Config.i18n("updateDescriptionPrefix"),
+                        mandatoryContinueButtonLabel: Config.i18n("updateMandatoryContinueButtonLabel"),
+                        mandatoryUpdateMessage: Config.i18n("updateMandatoryUpdateMessage"),
+                        optionalIgnoreButtonLabel: Config.i18n("updateOptionalIgnoreButtonLabel"),
+                        optionalInstallButtonLabel: Config.i18n("updateOptionalInstallButtonLabel"),
+                        optionalUpdateMessage: Config.i18n("updateOptionalUpdateMessage"),
+                        title: Config.i18n("updateTitle"),
+                    },
+                    installMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.ON_NEXT_RESTART
+                    mandatoryInstallMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.IMMEDIATE
+                });
+            }
         }
         catch (err) {
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);

@@ -9,5 +9,6 @@
     "apiUrl": "https://damogoapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": false,
+    "codePushEnabled": true,
     "paymentMode": "PROD"
 }
