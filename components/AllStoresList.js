@@ -161,8 +161,8 @@ export default class AllStoresList extends React.Component {
                             <DGText style={styles.itemPriceDiscount}>{Math.round(thisItem.discount)}%</DGText>
                         </View>
                         <View style={styles.itemPriceRibbonBottom}>
-                            <View style={styles.itemPriceRibbonTail} />
-                            <View style={[styles.itemPriceRibbonTail, styles.itemPriceRibbonTailRight]} />
+                            {/* <View style={styles.itemPriceRibbonTail} />
+                            <View style={[styles.itemPriceRibbonTail, styles.itemPriceRibbonTailRight]} /> */}
                         </View>
                     </View>
                     <View style={styles.itemPriceOriginalWrapper}>
@@ -380,21 +380,31 @@ const styles = StyleSheet.create({
         backgroundColor: Styles.colors.backgroundBlue,
     },
     itemPriceRibbonBottom: {
-        flexDirection: 'row',
-    },
-    itemPriceRibbonTail: {
+        // flexDirection: 'row',
         width: 0,
         height: 0,
         backgroundColor: 'transparent',
         borderStyle: 'solid',
         borderRightWidth: 13,
-        borderTopWidth: 13,
-        borderRightColor: 'transparent',
-        borderTopColor: Styles.colors.backgroundBlue,
+        borderRightColor: Styles.colors.backgroundBlue,
+        borderLeftWidth: 13,
+        borderLeftColor: Styles.colors.backgroundBlue,
+        borderBottomWidth: 13,
+        borderBottomColor: 'transparent',
     },
-    itemPriceRibbonTailRight: {
-        transform: [{ rotate: '90deg' }],
-    },
+    // itemPriceRibbonTail: {
+    //     width: 0,
+    //     height: 0,
+    //     backgroundColor: 'transparent',
+    //     borderStyle: 'solid',
+    //     borderRightWidth: 13,
+    //     borderRightColor: 'transparent',
+    //     borderTopWidth: 13,
+    //     borderTopColor: Styles.colors.backgroundBlue,
+    // },
+    // itemPriceRibbonTailRight: {
+    //     transform: [{ rotate: '180deg' }],
+    // },
     itemPriceDiscount: {
         textAlign: 'center',
         fontSize: 11,

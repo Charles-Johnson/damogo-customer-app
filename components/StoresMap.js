@@ -281,13 +281,23 @@ export default class StoreMap extends React.Component {
             <Marker
                 key={pin.id}
                 title={pin.name}
-                description={pin.numOffers + " " + Config.i18n("storeOffers")}
+                // description={pin.numOffers + " " + Config.i18n("storeOffers")}
                 coordinate={pin.location}
                 // pinColor={Styles.colors.textBlue}
                 onPress={() => this.markerClick(pin)}
-                onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }) }}
+            // onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); }}
             >
                 {thisIcon}
+                <Callout
+                    style={styles.pinCallout}
+                    onPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); }}
+                >
+                    <View>
+                        <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
+                        {/* {(pin.postalAddress && pin.postalAddress !== "") ? <DGText style={styles.pinCalloutText}>{pin.postalAddress}</DGText> : null} */}
+                        <DGText style={styles.pinCalloutText}>{pin.numOffers} {Config.i18n("storeOffers")}</DGText>
+                    </View>
+                </Callout>
                 {/* <Callout style={styles.pinCallout}>
                     <View style={styles.pinCalloutText}>
                         <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
@@ -757,15 +767,16 @@ const styles = StyleSheet.create({
     },
     pinCallout: {
         // width: 50,
-        // flex: 1,
-        // position: 'relative',
+        flex: 1,
+        position: 'relative',
     },
     pinCalloutTitle: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 12,
+        fontSize: 16,
     },
     pinCalloutText: {
-        fontSize: 12,
+        fontSize: 16,
+        color: Styles.colors.darkGrey,
     },
 
     myLocationWrapper: {
