@@ -30,7 +30,7 @@ export default class Splash extends React.Component {
             if (Config.CODEPUSH_ENABLED) {
                 codePush.sync({
                     updateDialog: {
-                        appendReleaseDescription: false,
+                        appendReleaseDescription: true,
                         descriptionPrefix: Config.i18n("updateDescriptionPrefix"),
                         mandatoryContinueButtonLabel: Config.i18n("updateMandatoryContinueButtonLabel"),
                         mandatoryUpdateMessage: Config.i18n("updateMandatoryUpdateMessage"),

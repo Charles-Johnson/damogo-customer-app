@@ -269,7 +269,7 @@ class Lang {
                 reminderAlertTitle: "DamoGO Reminder!",
                 reminderAlertText: "Please pick up your DamaGO order!",
                 // CodePush Update Dialog
-                updateDescriptionPrefix: " Description: ",
+                updateDescriptionPrefix: " Changes: ",
                 updateMandatoryContinueButtonLabel: "Continue",
                 updateMandatoryUpdateMessage: "An update is available that must be installed.",
                 updateOptionalIgnoreButtonLabel: "Ignore",
