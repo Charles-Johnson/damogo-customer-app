@@ -6,8 +6,9 @@ import {
     Text,
     Image,
     FlatList,
-    Animated,
+    // Animated,
     Dimensions,
+    Platform,
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -277,17 +278,9 @@ export default class StoreMap extends React.Component {
         // if (pin.numOffers > 0) thisIcon = Config.images["filterIcon-" + pin.type + "-enabled"];
         // else thisIcon = Config.images["filterIcon-" + pin.type];
 
-        return (
-            <Marker
-                key={pin.id}
-                title={pin.name}
-                // description={pin.numOffers + " " + Config.i18n("storeOffers")}
-                coordinate={pin.location}
-                // pinColor={Styles.colors.textBlue}
-                onPress={() => this.markerClick(pin)}
-            // onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); }}
-            >
-                {thisIcon}
+        let iosCallOut = null;
+        if (Platform.OS === 'ios') {
+            iosCallOut = (
                 <Callout
                     style={styles.pinCallout}
                     onPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); }}
@@ -298,6 +291,21 @@ export default class StoreMap extends React.Component {
                         <DGText style={styles.pinCalloutText}>{pin.numOffers} {Config.i18n("storeOffers")}</DGText>
                     </View>
                 </Callout>
+            );
+        }
+
+        return (
+            <Marker
+                key={pin.id}
+                title={pin.name}
+                description={pin.numOffers + " " + Config.i18n("storeOffers")}
+                coordinate={pin.location}
+                // pinColor={Styles.colors.textBlue}
+                onPress={() => this.markerClick(pin)}
+                onCalloutPress={() => { if (Platform.OS === 'ios') return; else { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); } }}
+            >
+                {thisIcon}
+                {iosCallOut}
                 {/* <Callout style={styles.pinCallout}>
                     <View style={styles.pinCalloutText}>
                         <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>

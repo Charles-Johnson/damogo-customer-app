@@ -2,7 +2,9 @@ import {
     AsyncStorage,
     Alert,
     Platform,
-} from 'react-native'
+} from 'react-native';
+
+import { NavigationActions } from 'react-navigation';
 
 import Lang from './Lang';
 
@@ -258,7 +260,8 @@ class Config {
                     text: this.i18n("alertLogin"), onPress: () => {
                         this.log(5, "Config: promptForLogin: Logging in!");
 
-                        this.mainNavigation.navigate("Login");
+                        // this.mainNavigation.navigate("Login");
+                        this.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
                     }
                 },
             ]

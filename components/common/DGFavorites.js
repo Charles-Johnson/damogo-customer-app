@@ -15,6 +15,11 @@ export default class DGFavorites extends React.Component {
     onFavoritesPress() {
         Config.log(3, "DGFavorites: onFavoritesPress.");
 
+        // if (Config.sessionToken === "") {
+        //     Config.promptForLogin();
+        //     return;
+        // }
+
         if (this.isFavorite()) {
 
             this.props.store.num_favorites -= 1;  // Decrement the number under the heart.
