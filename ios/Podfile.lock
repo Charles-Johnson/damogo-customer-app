@@ -52,6 +52,11 @@ PODS:
     - GoogleUtilities/Network (~> 5.2)
     - "GoogleUtilities/NSData+zlib (~> 5.2)"
     - nanopb (~> 0.3)
+  - GoogleMaps (3.1.0):
+    - GoogleMaps/Maps (= 3.1.0)
+  - GoogleMaps/Base (3.1.0)
+  - GoogleMaps/Maps (3.1.0):
+    - GoogleMaps/Base
   - GoogleUtilities/AppDelegateSwizzler (5.3.7):
     - GoogleUtilities/Environment
     - GoogleUtilities/Logger
@@ -79,7 +84,7 @@ PODS:
   - Protobuf (3.7.0)
   - React (0.57.7):
     - React/Core (= 0.57.7)
-  - react-native-webview (5.1.0):
+  - react-native-webview (5.5.0):
     - React
   - React/Core (0.57.7):
     - yoga (= 0.57.7.React)
@@ -92,6 +97,7 @@ DEPENDENCIES:
   - Firebase/Auth (~> 5.15.0)
   - Firebase/Core (~> 5.15.0)
   - Firebase/Messaging (~> 5.15.0)
+  - GoogleMaps
   - React (from `../node_modules/react-native`)
   - react-native-webview (from `../node_modules/react-native-webview`)
   - yoga (from `../node_modules/react-native/ReactCommon/yoga`)
@@ -109,6 +115,7 @@ SPEC REPOS:
     - FirebaseInstanceID
     - FirebaseMessaging
     - GoogleAppMeasurement
+    - GoogleMaps
     - GoogleUtilities
     - GTMSessionFetcher
     - nanopb
@@ -134,14 +141,15 @@ SPEC CHECKSUMS:
   FirebaseInstanceID: e2fa4cb35ef5558c200f7f0ad8a53e212215f93e
   FirebaseMessaging: b412996f6a09337d232bb3a6676ce4d1f353d024
   GoogleAppMeasurement: 98b71f5e04142793729a5ef23e5b96651ff4b70f
+  GoogleMaps: 5c13302e6fe6bb6e686b267196586b91cd594225
   GoogleUtilities: 111a012f4c3a29c9e7c954c082fafd6ee3c999c0
   GTMSessionFetcher: 32aeca0aa144acea523e1c8e053089dec2cb98ca
   nanopb: 2901f78ea1b7b4015c860c2fdd1ea2fee1a18d48
   Protobuf: 7a877b7f3e5964e3fce995e2eb323dbc6831bb5a
-  React: 67899bbb285ceb9b4ee1c88b3991602ba5772ad2
-  react-native-webview: b38d4c8a1d8d08be2723300261d283d89bf349c2
-  yoga: 192d724e53380b783e09b7d687a55cd8ed5188be
+  React: 1fe0eb13d90b625d94c3b117c274dcfd2e760e11
+  react-native-webview: a42108b827082f8f0333529b0772102031d5960d
+  yoga: b1ce48b6cf950b98deae82838f5173ea7cf89e85
 
-PODFILE CHECKSUM: 2a2bc072d7c21abf52094cc0ba9591e05a6a7491
+PODFILE CHECKSUM: 4a535b403778bd3d0585e5cfbfbfb2f16eb57eb2
 
-COCOAPODS: 1.6.1
+COCOAPODS: 1.5.3

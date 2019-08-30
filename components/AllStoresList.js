@@ -72,6 +72,8 @@ export default class AllStoresList extends React.Component {
 
         this.setState({ refreshing: true, showEmpty: false, });  // Start the spinner!
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+
+        Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
@@ -159,8 +161,8 @@ export default class AllStoresList extends React.Component {
                             <DGText style={styles.itemPriceDiscount}>{Math.round(thisItem.discount)}%</DGText>
                         </View>
                         <View style={styles.itemPriceRibbonBottom}>
-                            <View style={styles.itemPriceRibbonTail} />
-                            <View style={[styles.itemPriceRibbonTail, styles.itemPriceRibbonTailRight]} />
+                            {/* <View style={styles.itemPriceRibbonTail} />
+                            <View style={[styles.itemPriceRibbonTail, styles.itemPriceRibbonTailRight]} /> */}
                         </View>
                     </View>
                     <View style={styles.itemPriceOriginalWrapper}>
@@ -177,7 +179,7 @@ export default class AllStoresList extends React.Component {
 
         return (
             <TouchableOpacity
-                style={styles.tileOuterWrapper}
+                style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
                 onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
             >
                 <View style={styles.tileInnerWrapper}>
@@ -378,21 +380,31 @@ const styles = StyleSheet.create({
         backgroundColor: Styles.colors.backgroundBlue,
     },
     itemPriceRibbonBottom: {
-        flexDirection: 'row',
-    },
-    itemPriceRibbonTail: {
+        // flexDirection: 'row',
         width: 0,
         height: 0,
         backgroundColor: 'transparent',
         borderStyle: 'solid',
         borderRightWidth: 13,
-        borderTopWidth: 13,
-        borderRightColor: 'transparent',
-        borderTopColor: Styles.colors.backgroundBlue,
+        borderRightColor: Styles.colors.backgroundBlue,
+        borderLeftWidth: 13,
+        borderLeftColor: Styles.colors.backgroundBlue,
+        borderBottomWidth: 13,
+        borderBottomColor: 'transparent',
     },
-    itemPriceRibbonTailRight: {
-        transform: [{ rotate: '90deg' }],
-    },
+    // itemPriceRibbonTail: {
+    //     width: 0,
+    //     height: 0,
+    //     backgroundColor: 'transparent',
+    //     borderStyle: 'solid',
+    //     borderRightWidth: 13,
+    //     borderRightColor: 'transparent',
+    //     borderTopWidth: 13,
+    //     borderTopColor: Styles.colors.backgroundBlue,
+    // },
+    // itemPriceRibbonTailRight: {
+    //     transform: [{ rotate: '180deg' }],
+    // },
     itemPriceDiscount: {
         textAlign: 'center',
         fontSize: 11,

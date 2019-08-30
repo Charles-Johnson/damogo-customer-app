@@ -9,9 +9,11 @@ import {
     Image,
     Alert,
     Linking,
-    Picker,
+    // Picker,
     Modal,
 } from 'react-native';
+
+import RNPickerSelect from 'react-native-picker-select';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
@@ -280,17 +282,6 @@ export default class OfferDetail extends React.Component {
                     // this.order_id = result;
                     this.receipt_code = result;
 
-                    const newOrder = {
-                        offer_qty: this.state.offer_qty,
-                        product_name: this.offer.product_name,
-                        total_price: total_price,
-                        receipt_code: this.receipt_code,
-                        cust_name: Config.name,
-                        cust_phone: Config.phone,
-                        cust_email: Config.email,
-                        callID: callID
-                    }
-
                     // For debug purposes, we're incuding the ability to enter a fake payment and continue.
                     if (Config.PAYMENT_MODE === "SKIP") {
                         const payObj = {
@@ -323,6 +314,20 @@ export default class OfferDetail extends React.Component {
                             });
                     }
                     else {
+                        const newOrder = {
+                            offer_qty: this.state.offer_qty,
+                            product_name: this.offer.product_name,
+                            total_price: total_price,
+                            receipt_code: this.receipt_code,
+                            cust_name: Config.name,
+                            cust_phone: Config.phone,
+                            cust_email: Config.email,
+                            callID: callID,
+                            store_name: this.offer.store_name,
+                            store_id: this.store_id,
+                            product_id: this.product_id,
+                        }
+
                         this.props.navigation.navigate("DGFirstData", { order: newOrder, type: inType, success: this.buySuccess, failure: this.buyFailure, });
                     }
 
@@ -384,19 +389,37 @@ export default class OfferDetail extends React.Component {
                 // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
                 //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
                 // }
-                for (let i = 1; i <= this.offer.offer_qty; i++) {  // To default to buying just one by default.
-                    allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
+                // for (let i = 1; i <= this.offer.offer_qty; i++) {  // To default to buying just one by default.
+                //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
+                // }
+
+                for (let i = 1; i <= this.offer.offer_qty; i++) {
+                    allQtys.push({
+                        label: "" + i,
+                        value: i,
+                        color: 'black',
+                    });
                 }
             }
             offerQty = (
-                <Picker
-                    selectedValue={this.state.offer_qty}
-                    style={styles.inputPicker}
+                // <Picker
+                //     selectedValue={this.state.offer_qty}
+                //     style={styles.inputPicker}
+                //     onValueChange={(itemValue, itemIndex) => {
+                //         this.setState({ offer_qty: itemValue, });
+                //     }}>
+                //     {allQtys}
+                // </Picker>
+
+                <RNPickerSelect
+                    value={this.state.offer_qty}
+                    items={allQtys}
+                    style={pickerSelectStyles}
                     onValueChange={(itemValue, itemIndex) => {
                         this.setState({ offer_qty: itemValue, });
-                    }}>
-                    {allQtys}
-                </Picker>
+                    }}
+                    Icon={() => { return (<DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>); }}
+                />
             );
         }
         else {
@@ -844,18 +867,19 @@ const styles = StyleSheet.create({
         width: 85,
         justifyContent: 'center',
         alignItems: 'center',  // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
+        paddingHorizontal: 5,
         borderRightWidth: 0.5,
         borderRightColor: Styles.colors.lightGrey,
     },
-    inputPicker: {
-        // flex: 1,
-        // width: '100%',
-        // height: '100%',
-        width: '100%',
-        height: 30,  // Making it smaller than default makes it disappear on some phones?
-        // borderWidth: 1, borderColor: 'red',
-        // backgroundColor: 'yellow',
-    },
+    // inputPicker: {
+    //     // flex: 1,
+    //     // width: '100%',
+    //     // height: '100%',
+    //     width: '100%',
+    //     height: 30,  // Making it smaller than default makes it disappear on some phones?
+    //     // borderWidth: 1, borderColor: 'red',
+    //     // backgroundColor: 'yellow',
+    // },
     itemQtyText: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 20,
@@ -1041,5 +1065,43 @@ const styles = StyleSheet.create({
     lowerBodyQRButtonText: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 80,
+    },
+});
+
+const pickerSelectStyles = StyleSheet.create({
+    // underline: {
+    //     borderTopWidth: 0,
+    //     // borderTopColor: '#888988',
+    //     // marginHorizontal: 4,
+    //     // backgroundColor: 'pink',
+    // },
+    inputAndroid: {
+        width: '100%',
+        height: 30,
+        margin: 0,
+        // color: Styles.colors.textBlack,
+        color: 'black',
+        // textAlign: 'center',  // Doesn't work on Android. Blegh.
+        paddingRight: 30,
+        // backgroundColor: 'pink',
+    },
+    inputIOS: {
+        width: '100%',
+        height: 30,
+        margin: 0,
+        // color: Styles.colors.textBlack,
+        color: 'black',
+        textAlign: 'center',
+        paddingRight: 30,
+        // backgroundColor: 'pink',
+    },
+    viewContainer: {
+        margin: 0,
+        // backgroundColor: 'pink',
+    },
+    arrow: {
+        fontFamily: Styles.fonts.awesomeSolid,
+        fontSize: 25,
+        // color: 'black',
     },
 });

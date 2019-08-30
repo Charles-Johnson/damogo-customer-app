@@ -2,7 +2,9 @@ import {
     AsyncStorage,
     Alert,
     Platform,
-} from 'react-native'
+} from 'react-native';
+
+import { NavigationActions } from 'react-navigation';
 
 import Lang from './Lang';
 
@@ -25,6 +27,7 @@ class Config {
     STUB_DATA = false;  // EDIT THIS VALUE IN build.json!
     SHOW_ERROR_ALERTS = true;  // EDIT THIS VALUE IN build.json!
     // SHOW_ERROR_ALERTS = false;
+    CODEPUSH_ENABLED = true;
     PAYMENT_MODE = "TEST";  // EDIT THIS VALUE IN build.json!
 
     // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
@@ -125,6 +128,8 @@ class Config {
             if (this.exists("stub", BuildConfig)) { this.STUB_DATA = BuildConfig.stub; }
 
             if (this.exists("errorAlerts", BuildConfig)) { this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts; }
+
+            if (this.exists("codePushEnabled", BuildConfig)) { this.CODEPUSH_ENABLED = BuildConfig.codePushEnabled; }
 
             if (this.exists("paymentMode", BuildConfig)) { this.PAYMENT_MODE = BuildConfig.paymentMode; }
         }
@@ -255,7 +260,8 @@ class Config {
                     text: this.i18n("alertLogin"), onPress: () => {
                         this.log(5, "Config: promptForLogin: Logging in!");
 
-                        this.mainNavigation.navigate("Login");
+                        // this.mainNavigation.navigate("Login");
+                        this.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
                     }
                 },
             ]

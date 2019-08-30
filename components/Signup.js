@@ -155,6 +155,7 @@ export default class Login extends React.Component {
                                 style={styles.textInputs}
                                 value={this.state.fullName}
                                 onChangeText={(val) => this.setState({ fullName: val })}
+                                onEndEditing={() => this.setState({ fullName: this.state.fullName.trim() })}
                                 placeholder={Config.i18n("placeholderFullName")}
                                 icon={'\uf007'}
                                 autoCapitalize='words'
@@ -165,6 +166,7 @@ export default class Login extends React.Component {
                                 style={styles.textInputs}
                                 value={this.state.phoneNum}
                                 onChangeText={(val) => this.setState({ phoneNum: val })}
+                                onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
                                 placeholder={Config.i18n("placeholderPhone")}
                                 keyboardType="numeric"
                                 icon={'\uf095'}
@@ -174,7 +176,9 @@ export default class Login extends React.Component {
                             <DGTextInput
                                 style={styles.textInputs}
                                 value={this.state.email}
-                                onChangeText={(val) => this.setState({ email: val })}
+                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}  // Some phones add spaces after period without key events.
+                                // onChangeText={(val) => this.setState({ email: val.trim() })}
+                                onEndEditing={() => this.setState({ email: this.state.email.trim() })}
                                 placeholder={Config.i18n("placeholderEmail")}
                                 icon={'\uf0e0'}
                                 autoCapitalize='none'
@@ -185,6 +189,7 @@ export default class Login extends React.Component {
                                 style={styles.textInputs}
                                 value={this.state.password}
                                 onChangeText={(val) => this.setState({ password: val })}
+                                onEndEditing={() => this.setState({ password: this.state.password.trim() })}
                                 placeholder={Config.i18n("placeholderPassword")}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
                                 icon={'\uf13e'}
@@ -196,6 +201,7 @@ export default class Login extends React.Component {
                                 style={styles.textInputs}
                                 value={this.state.confirm}
                                 onChangeText={(val) => this.setState({ confirm: val })}
+                                onEndEditing={() => this.setState({ confirm: this.state.confirm.trim() })}
                                 secureTextEntry={true}  // Obscures the letters (*'s).
                                 placeholder={Config.i18n("placeholderConfirm")}
                                 icon={'\uf13e'}

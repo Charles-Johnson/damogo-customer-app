@@ -6,8 +6,9 @@ import {
     Text,
     Image,
     FlatList,
-    Animated,
+    // Animated,
     Dimensions,
+    Platform,
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -131,11 +132,13 @@ export default class StoreMap extends React.Component {
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
     }
 
-    refreshList() {
+    refreshList = () => {
         Config.log(3, "StoreMap: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+
+        Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
@@ -275,6 +278,22 @@ export default class StoreMap extends React.Component {
         // if (pin.numOffers > 0) thisIcon = Config.images["filterIcon-" + pin.type + "-enabled"];
         // else thisIcon = Config.images["filterIcon-" + pin.type];
 
+        let iosCallOut = null;
+        if (Platform.OS === 'ios') {
+            iosCallOut = (
+                <Callout
+                    style={styles.pinCallout}
+                    onPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); }}
+                >
+                    <View>
+                        <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
+                        {/* {(pin.postalAddress && pin.postalAddress !== "") ? <DGText style={styles.pinCalloutText}>{pin.postalAddress}</DGText> : null} */}
+                        <DGText style={styles.pinCalloutText}>{pin.numOffers} {Config.i18n("storeOffers")}</DGText>
+                    </View>
+                </Callout>
+            );
+        }
+
         return (
             <Marker
                 key={pin.id}
@@ -283,9 +302,10 @@ export default class StoreMap extends React.Component {
                 coordinate={pin.location}
                 // pinColor={Styles.colors.textBlue}
                 onPress={() => this.markerClick(pin)}
-                onCalloutPress={() => { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }) }}
+                onCalloutPress={() => { if (Platform.OS === 'ios') return; else { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); } }}
             >
                 {thisIcon}
+                {iosCallOut}
                 {/* <Callout style={styles.pinCallout}>
                     <View style={styles.pinCalloutText}>
                         <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
@@ -305,7 +325,7 @@ export default class StoreMap extends React.Component {
                 style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
                 onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
-                onEndEditing={(evt) => { this.refreshList(); }}
+                onEndEditing={this.refreshList}
                 value={Config.filterSearch}
                 icon={'\uf002'}
                 iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
@@ -460,6 +480,7 @@ export default class StoreMap extends React.Component {
                         renderContainerView={() => (
                             <ClusteredMapView
                                 ref={(ref) => { this.map = ref; }}
+                                provider={"google"}
                                 style={styles.mapWrapper}
                                 data={this.state.pins}
                                 renderMarker={this.renderMarker}
@@ -696,6 +717,7 @@ const styles = StyleSheet.create({
         // height: '100%',
         borderTopRightRadius: 10,
         borderTopLeftRadius: 10,
+        overflow: 'hidden',  // Workaround: borderTopRightRadius and borderTopLeftRadius on Image for iOS.
     },
     itemPic: {
         flex: 1,
@@ -753,15 +775,16 @@ const styles = StyleSheet.create({
     },
     pinCallout: {
         // width: 50,
-        // flex: 1,
-        // position: 'relative',
+        flex: 1,
+        position: 'relative',
     },
     pinCalloutTitle: {
         fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 12,
+        fontSize: 16,
     },
     pinCalloutText: {
-        fontSize: 12,
+        fontSize: 16,
+        color: Styles.colors.darkGrey,
     },
 
     myLocationWrapper: {

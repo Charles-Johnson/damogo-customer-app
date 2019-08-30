@@ -95,6 +95,7 @@ export default class DGFirstData extends React.Component {
             newMID = "damogo01";
             newMKey = "alFHqRfgZpXoPbiYT5wPq6xsNfTwXavo";
             apiPage = "https://pg.firstpay.co.kr/jsp/mobile.jsp";
+            // apiPage = "https://damogoapi.wcoding.com:8844/html/what.php";
         }
         else {
             Config.log(5, "DGFirstData: render: Using test keys.");
@@ -102,7 +103,14 @@ export default class DGFirstData extends React.Component {
 
         const inOrder = (Config.exists("order", this.props.navigation.state.params) ? this.props.navigation.state.params.order : null);
         const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
-        const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
+
+        // const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
+        let newItem = "";
+        const nameSplit = inOrder.store_name.split("/");
+        if (nameSplit.length > 1) newItem = nameSplit[1].trim();
+        else newItem = nameSplit[0].trim();
+        newItem += ":" + inOrder.store_id + ":" + inOrder.product_id;
+
         const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "10");
         const newOrderID = (Config.exists("receipt_code", inOrder) ? "" + inOrder.receipt_code : "abcd1234");
         const newCustName = (Config.exists("cust_name", inOrder) ? "" + inOrder.cust_name : "John");
@@ -111,9 +119,27 @@ export default class DGFirstData extends React.Component {
 
         const newLang = (Config.lang === 'en') ? "ENG" : "HAN";
 
-        // let newCardSelect = '00';
+        // Cards:
+        // 01 BC
+        // 02 Shinhan
+        // 07 KB
+        // 03 Samsung
+        // 04 Hyundai
+        // 08 Hana
+        // 12 Nonghyup
+        // 05 Lotte
+        // 14 Woori
+        // 13 Citi
+        // 15 Citi
+        // 22 Jeju
+        // 11 Suhyup
+        // 24 Jeonbok
+        // 23 Kwangju
+        // 17 Shinhyup
+
+        let newCardSelect = '00';
         // let newCardSelect = '09:01:02:03:04:05:07:12';  // Cards are colon-delimited.
-        let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
+        // let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
         if (Config.exists('type', this.props.navigation.state.params)) if (this.props.navigation.state.params.type === 1) newCardSelect = "09";
 
         // const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
@@ -125,6 +151,7 @@ export default class DGFirstData extends React.Component {
             MxIssueNO: newOrderID,
             MxIssueDate: newEdiDate,
             CcProdDesc: newItem,
+            // CcProdDesc: "팟카파오무쌈 Thai basil pork rice 2",
             Amount: newAmt,
             rtnUrl: Config.apiUrl + "html/payResults.php",
             CallHash: connID,
@@ -152,10 +179,13 @@ export default class DGFirstData extends React.Component {
         let paramsStr = "";
         for (var key in paramsObj) {
             if (paramsObj.hasOwnProperty(key)) {
-                paramsStr += (key + "=" + paramsObj[key] + "|");
+                // paramsStr += (key + "=" + paramsObj[key] + "|");
+                paramsStr += (key + "=" + encodeURIComponent(paramsObj[key]) + "|");
+                // paramsStr += (key + "=" + paramsObj[key] + "|");  // Seems we don't have to do any URL-encoding for this one. Risky.
             }
         }
-        paramsStr = "PAYDATA=" + encodeURIComponent(paramsStr);
+        // paramsStr = "PAYDATA=" + encodeURIComponent(paramsStr);
+        paramsStr = "PAYDATA=" + paramsStr;
         Config.log(5, "DGFirstData: render: Sending paramsStr:", paramsStr);
 
         return (
@@ -172,9 +202,11 @@ export default class DGFirstData extends React.Component {
                     // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
                     // source={{ uri: '', method: 'POST', body: paramsStr }}
                     source={{ uri: apiPage, method: 'POST', body: paramsStr }}
+                    useWebKit={false}  // Stupid Korean cookies loving finance websites.
                     // onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
                     onNavigationStateChange={this.onNavigationStateChange}
                     failure={this.failure}
+                    sharedCookiesEnabled={true}
                 />
             </View>
         );

@@ -59,3 +59,6 @@ buck-out/
 
 # iOS Cocoapods Pods
 ios/Pods/*
+
+# AirGoogleMaps that needs to be grouped in the iOS project root.
+ios/AirGoogleMaps/
