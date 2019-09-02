@@ -224,7 +224,7 @@ export default class StoreMap extends React.Component {
 
         this.setState({ focusedItem: pin.id, refreshToggle: !this.state.refreshToggle, });
 
-        this.flatListRef.scrollToIndex({ animated: true, index: pin.itemIdx, viewOffset: 0, viewPosition: 0.5 });
+        // this.flatListRef.scrollToIndex({ animated: true, index: pin.itemIdx, viewOffset: 0, viewPosition: 0.5 });
     }
 
     viewabilityConfig = { itemVisiblePercentThreshold: 75, };
