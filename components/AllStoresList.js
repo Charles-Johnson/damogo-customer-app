@@ -135,8 +135,8 @@ export default class AllStoresList extends React.Component {
             tileOverlay = (<View style={styles.thisItemNoItemsOverlay}></View>);
 
             picOverlay = (
-                <View style={styles.thisPicNoItemsOverlay}>
-                    <DGText style={styles.thisPicNoItemsText}>{totalText}</DGText>
+                <View style={styles.noOffersOverlayWrapper}>
+                    <DGText style={styles.itemPriceSale}>{totalText}</DGText>
                 </View>
             );
         }
@@ -180,8 +180,7 @@ export default class AllStoresList extends React.Component {
         return (
             <TouchableOpacity
                 style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
-                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
-            >
+                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}>
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
                         <Image style={styles.tilePic} source={tilePic} />
@@ -214,6 +213,7 @@ export default class AllStoresList extends React.Component {
                                             style={styles.tileFavorites}
                                             iconStyle={styles.tileFavoritesIcon}
                                             store={thisItem}
+                                            refreshHandler={this.refreshList}
                                         />
                                     </View>
                                 </View>
@@ -231,7 +231,7 @@ export default class AllStoresList extends React.Component {
                         </View>
                     </View>
                 </View>
-                {tileOverlay}
+                {/* {tileOverlay} */}
             </TouchableOpacity>
         );
     }
@@ -323,6 +323,8 @@ const styles = StyleSheet.create({
     },
     tileUpper: {
         // height: 125,
+        justifyContent: 'center',
+        alignItems: 'center',
         // backgroundColor: 'pink',
     },
     tilePic: {
@@ -426,6 +428,16 @@ const styles = StyleSheet.create({
         // borderWidth: 1, borderColor: 'red',
         // justifyContent: 'flex-end',
         // alignItems: 'flex-end',
+    },
+    noOffersOverlayWrapper: {
+        position: 'absolute',
+        // transform: [{ rotate: '45deg' }],
+        backgroundColor: 'red',
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 12,
+        paddingVertical: 2,
+        borderRadius: 20,
     },
     itemPriceSale: {
         // fontFamily: Styles.fonts.mainFontBold,

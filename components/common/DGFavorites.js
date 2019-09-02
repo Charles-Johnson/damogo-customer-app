@@ -46,6 +46,7 @@ export default class DGFavorites extends React.Component {
         }
 
         if (Config.exists('onPress', this.props)) this.props.onPress();
+        if (Config.exists('refreshHandler', this.props)) this.props.refreshHandler();
     }
 
     isFavorite() {
@@ -58,10 +59,11 @@ export default class DGFavorites extends React.Component {
             <TouchableOpacity
                 {...this.props}
                 style={[styles.wrapper, this.props.style]}
-                onPress={() => this.onFavoritesPress()}
-            >
+                onPress={() => this.onFavoritesPress()}>
                 <DGText style={[styles.icon, (this.isFavorite() ? styles.iconFilled : null), this.props.iconStyle]}>{'\uf004'}</DGText>
-                <DGText style={[styles.text, this.props.textStyle]}>{this.props.store.num_favorites}</DGText>
+                {this.props.simpleWord ?
+                    <DGText style={[styles.text, this.props.textStyle]}>{this.isFavorite() ? Config.i18n('following') : Config.i18n('follow')}</DGText> :
+                    <DGText style={[styles.text, this.props.textStyle]}>{this.props.store.num_favorites}</DGText>}
             </TouchableOpacity >
         );
     }

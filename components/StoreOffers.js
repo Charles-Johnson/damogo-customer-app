@@ -5,6 +5,9 @@ import {
     View,
     FlatList,
     Image,
+    Linking,
+    Platform,
+    Alert
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -169,7 +172,86 @@ export default class StoreOffers extends React.Component {
         }
 
     }
+    detectSNS(link) {
+        if (link.includes('instagram')) return <DGText style={styles.homepageBrand}>{'\uf16d'}</DGText>
+        else if (link.includes('facebook')) return <DGText style={styles.homepageBrand}>{'\uf09a'}</DGText>
+        else return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
+    }
+    linkingHandlerPhone(url) {
+        let handledUrl = ""
+        if (Platform.OS === 'android') {
+            handledUrl = `tel:${url.replace(/\D+/g, "")}`
+        }
+        else {
+            handledUrl = `telprompt:${url.replace(/\D+/g, "")}`
+        }
+        Linking.openURL(handledUrl).catch(err => {
+            Config.log(3, "Catched openURL url: ", err);
+        });
+    }
+    linkingHandlerApps(url) {
+        // 3 ways to open FB application:
+        // appLink = `fb://profile/${faceBookId}`
+        // appLink = `fb://facewebmodal/f?href=https://www.facebook.com/pages/Arabic-House/535388983181812`
+        // appLink = `fb://page/535388983181812`
 
+        let appLink = url;
+        // if (url.includes('instagram')) {
+        //     let lastSlash = url.replace(/\/$/, "");
+        //     let splitted = lastSlash.split('/');
+        //     let username = splitted[splitted.length - 1];
+        //     appLink = `instagram://user?username=${username}` // Android works
+        // }
+        // else if (url.includes('facebook')) {
+        //     if (url.includes('id=')) {
+        //         let sliced = url.slice(url.indexOf('id='))
+        //         let faceBookId = sliced.replace(/\D+/, "");
+        //         appLink = `fb://profile/${faceBookId}` // android works
+        //     } else if (url.includes('pages')) {
+        //         let lastSlash = url.replace(/\/$/, "");
+        //         let splitted = lastSlash.split('/');
+        //         let username = splitted[splitted.length - 1];
+        //         appLink = `fb://page/${username}` // android works
+        //     }
+        //     else if (url.includes('https')) {
+        //         appLink = `fb://facewebmodal/f?href=${url}` // android works
+        //     }
+        //     // other ways most likely will fail
+        // } else {
+        //     if (appLink) {
+        //         if (appLink.includes('http://')) { }
+        //         else if (appLink.includes('https://')) { }
+        //         else {
+        //             appLink = `http://${appLink}`
+        //         }
+        //     }
+        // }
+        // console.log("OPEN final? appLink: ", appLink)
+        if (url.includes('instagram') || url.includes('facebook')) {
+            if (url.includes('https://')) { }
+            else appLink = `https://${url}`
+        }
+        else {
+            if (url.includes('http://') || url.includes('https://')) { }
+            else {
+                appLink = `https://${appLink}`
+            }
+        }
+        Linking.canOpenURL(appLink)
+            .then(supported => {
+                if (!supported) {
+                    Config.log(3, "Not supported url: ", appLink);
+                } else {
+                    Linking.openURL(appLink).catch(err => {
+                        Config.log(3, "Catched openURL url: ", err);
+                    });
+                }
+            })
+            .catch(error => {
+                Config.log(3, "Catched canopen error: ", error);
+            });
+
+    }
     renderStoreDetails() {
         // Store pic or default pic.        
         const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
@@ -220,26 +302,48 @@ export default class StoreOffers extends React.Component {
                                 style={styles.favorites}
                                 iconStyle={styles.favoritesIcon}
                                 store={this.store}
+                                simpleWord={true}
                             // onPress={(newNum) => { this.store.num_favorites = newNum; }}
                             />
                         </View>
                     </View>
                 </View>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
-                    <View style={styles.midLeft}>
+                    <TouchableOpacity
+                        style={styles.midLeft}
+                        onPress={() => {
+                            Config.newLat = parseFloat(this.store.lat);
+                            Config.newLon = parseFloat(this.store.lon);
+                            this.props.navigation.navigate('StoresMap')
+                        }}>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
                             <DGText style={styles.distanceText}>{this.store.distance}{Config.i18n("storeDistance")}</DGText>
                         </View>
                         <DGText style={styles.postalAddressText}>{this.store.postal_address}</DGText>
-                    </View>
+                    </TouchableOpacity>
                     <View style={styles.midRight}>
-                        <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText>
-                        <DGText style={styles.homepage}>{this.store.homepage}</DGText>
+                        {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
+                        <TouchableOpacity
+                            style={{ flex: 1, justifyContent: 'center' }}
+                            onPress={() => this.linkingHandlerPhone(this.store.phone_num)}>
+                            <DGText style={styles.homepageSolid}>
+                                {'\uf095'}
+                            </DGText>
+                        </TouchableOpacity>
+
+                        {/* <DGText style={styles.homepage}>{this.store.homepage}</DGText> */}
+
+                        <TouchableOpacity
+                            style={{ flex: 1, justifyContent: 'center' }}
+                            onPress={() => this.linkingHandlerApps(this.store.homepage)}>
+                            {this.detectSNS(this.store.homepage)}
+                        </TouchableOpacity>
+
                     </View>
                 </View>
                 {descriptionWrapper}
-            </View>
+            </View >
         );
 
         let noOffersText = null;
@@ -433,12 +537,24 @@ const styles = StyleSheet.create({
     },
     midRight: {
         flex: 1,
-        justifyContent: 'center',
+        justifyContent: 'space-around',
         alignItems: 'center',
+        flexDirection: 'row'
     },
-    homepage: {
+    homepageRegular: {
         lineHeight: 16,
         textAlign: 'center',
+        fontFamily: Styles.fonts.awesomeRegular,
+    },
+    homepageSolid: {
+        lineHeight: 16,
+        textAlign: 'center',
+        fontFamily: Styles.fonts.awesomeSolid,
+    },
+    homepageBrand: {
+        lineHeight: 16,
+        textAlign: 'center',
+        fontFamily: Styles.fonts.awesomeBrands,
     },
     descriptionText: {
         textAlign: 'center',

@@ -79,6 +79,13 @@ class Lang {
                 alertLoginErrorText: "Check your internet connection and please try again.",
                 notLoggedInTitle: "LOGIN!",
                 notLoggedInText: "Please login to use this feature.",
+                // Fogot Password
+                alertEmptyEmail: 'Please fill in your email address!',
+                alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
+                contactUs: 'Contact Us',
+                alertSentEmail: 'Email sent!',
+                alertSentEmailText: 'Please check your mail inbox!',
+                alertErrorEmail: 'Oh snap! There was an error:( Try again!',
                 // Carousel
                 slideOneTitle: "Save",
                 slideOneText: "Save up to 80% on unsold food from \nrestaurants, food stores, and bakeries \nthat would otherwise go to waste. \nSave money on delicious food while \nfighting food waste!",
@@ -151,6 +158,8 @@ class Lang {
                 overlayNoOffers: "NO OFFERS",
                 emptyOffersList: "There are no available stores with the filters you are currently using.",
                 storeNoOffersList: "No current offers - follow this store to receive immediate notifications on new items!",
+                follow: "Follow",
+                following: "Following",
                 // AllReceipts
                 allReceiptsHeader: "All Receipts",
                 itemsSold: "Sold",
@@ -355,6 +364,13 @@ class Lang {
                 alertBadLoginText: "다시 시도하거나 고객 지원팀에 문의해주세요",
                 alertLoginErrorTitle: "로그인 실패!",
                 alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
+                // Fogot Password
+                alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
+                alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',
+                contactUs: '메일 보내기',
+                alertSentEmail: '이메일이 발송되었습니다!',
+                alertSentEmailText: '메일 받은 편지함을 확인하세요!',
+                alertErrorEmail: '앗 죄송합니다 :( 다시 한 번 시도해주세요!',
                 // Carousel
                 slideOneTitle: "식비 줄이기",
                 slideOneText: "매장(일반 음식점, 식료품점, 베이커리 등)에서 \n당일에 소진되지 못한 신선한 음식을 \n최대 80%까지 할인된 가격으로 만나보세요. \n맛있는 음식을 할인받고 먹으면서 \n버려질 위기에 처한 음식을 구하세요!",
@@ -425,6 +441,8 @@ class Lang {
                 overlayNoOffers: "재고가 없어요",
                 emptyOffersList: "현재 사용중인 필터가있는 상점이 없습니다.",
                 storeNoOffersList: "모든 메뉴 품절 - 이 매장을 팔로우하면 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!",
+                follow: "알림 신청",
+                following: "알림 끄기",
                 // AllReceipts
                 allReceiptsHeader: "모든 영수증 표시하기",
                 itemsSold: "재고 없음",

@@ -121,11 +121,15 @@ export default class Profile extends React.Component {
                 })
                 .catch((error) => {
                     Config.log(1, "Profile: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
-
+                    this.changesMade = false // No changes made dont let it try to update profile next time. Otherwise infinite loop if you change and change back to original one.
                     this.setState({ refreshing: false, });  // Stop the spinner!
                     Alert.alert(Config.i18n("alertNoChangesTitle"), Config.i18n("alertNoChangesText"));
                 });
         }
+        else {
+            this.setState({ refreshing: false, });
+        }
+
     }
 
     render() {

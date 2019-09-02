@@ -9,8 +9,11 @@ import {
     Alert,
     Platform,
     KeyboardAvoidingView,
+    ScrollView,
+    Linking
 } from 'react-native'
 
+// import { AccessToken, LoginManager } from 'react-native-fbsdk';
 import firebase from 'react-native-firebase';
 
 import Config from './common/Config';
@@ -56,13 +59,13 @@ export default class Login extends React.Component {
 
     onLogin = async () => {
         Config.log(3, "Login: onLogin.");
-        this.setState({ requestLoading: true })
 
         const trimmedEmail = this.state.email.trim();
         const trimmedPass = this.state.pass.trim();
 
         if (trimmedEmail === "" || trimmedPass === "") { Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText")); }
         else {
+            this.setState({ requestLoading: true })
             try {
                 var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
                 Config.log(5, "Login: onLogin: userCredential:", userCredential);
@@ -139,19 +142,96 @@ export default class Login extends React.Component {
         });
         this.props.navigation.dispatch(resetAction);
     }
-
+    emailToDamoGo = () => {
+        // TODO check behavior of iOS ? vs & on iOS
+        Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
+            Config.log(3, "Catched openURL url: ", err);
+        });
+    }
     forgotPassword = () => {
         Config.log(3, "Login: forgotPassword.");
+        if (this.state.email.trim() === '') {
+            Alert.alert(
+                Config.i18n('alertEmptyEmail'),
+                Config.i18n('alertContactUs'),
+                [
+                    { text: Config.i18n('contactUs'), onPress: () => { this.emailToDamoGo() } },
+                    { text: Config.i18n('alertOk'), onPress: () => { } }
+                ],
+                { cancelable: true }
+            );
+        } else {
+            let trimmedEmail = this.state.email.trim()
+            firebase.auth().sendPasswordResetEmail(trimmedEmail).then(() => {
+                Alert.alert(
+                    Config.i18n('alertSentEmail'),
+                    Config.i18n('alertSentEmailText'),
+                    [
+                        { text: Config.i18n('contactUs'), onPress: () => { this.emailToDamoGo() } },
+                        { text: Config.i18n('alertOk'), onPress: () => { } }
+                    ],
+                    { cancelable: true }
+                )
+            }).catch((error) => {
+                Alert.alert(
+                    Config.i18n('alertErrorEmail'),
+                    Config.i18n('alertContactUs'),
+                    [
+                        { text: Config.i18n('contactUs'), onPress: () => { this.emailToDamoGo() } },
+                        { text: Config.i18n('alertOk'), onPress: () => { } }
+                    ],
+                    { cancelable: true })
+            });
+        }
+
+
+
     }
 
-    renderSnsCircle(inIcon) {
+    renderSnsCircle = (inIcon, onPress) => {
         return (
-            <View style={styles.snsIconWrapper}>
+            <TouchableOpacity
+                style={styles.snsIconWrapper}
+                onPress={onPress}>
                 <Text style={styles.snsIcon}>{inIcon}</Text>
-            </View>
+            </TouchableOpacity>
         );
     }
+    loginWithFacebook = async () => {
+        console.log("facebook login clicked")
+        try {
+            // const result = await LoginManager.logInWithReadPermissions(['public_profile', 'email']);
+            // console.log("facebook login clicked: result: ", result)
+            //     if (result.isCancelled) {
+            //         // handle this however suites the flow of your app
+            //         throw new Error('User cancelled request');
+            //     }
 
+            //     console.log(`Login success with permissions: ${result.grantedPermissions.toString()}`);
+
+            //     // get the access token
+            //     const data = await AccessToken.getCurrentAccessToken();
+
+            //     if (!data) {
+            //         // handle this however suites the flow of your app
+            //         throw new Error('Something went wrong obtaining the users access token');
+            //     }
+
+            //     // create a new firebase credential with the token
+            //     const credential = firebase.auth.FacebookAuthProvider.credential(data.accessToken);
+            //     console.warn('credential', credential)
+
+            //     // login with credential
+            //     const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
+
+            //     console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
+        } catch (e) {
+            console.error(e);
+        }
+    }
+    loginWithGoogle = () => {
+        console.log("google login clicked")
+    }
     showTerms = () => {
         this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
     }
@@ -170,87 +250,86 @@ export default class Login extends React.Component {
 
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                    <RequestModal
-                        visible={this.state.modal}
-                        onRequestClose={() => { this.setState({ modal: false, }); }}
-                        resetToMainDrawer={this.resetToMainDrawer}
-                    />
-                    <DGLanguageToggle
-                        textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
-                        onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
-                    />
-                    <KeyboardAvoidingView style={styles.loginSection} behavior="padding" enabled={keyboardAvoid}>
-                        <View style={styles.logoBannerWrapper}>
-                            <Image
-                                style={styles.logoImg}
-                                resizeMode='contain'
-                                source={Config.images.damogoLogo} />
-                            <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
-                        </View>
-                        <DGTextInput
-                            style={styles.inputEmail}
-                            placeholder={Config.i18n("placeholderEmail")}
-                            onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}  // Some phones add spaces after period without key events.
-                            // onChangeText={(inStr) => { this.setState({ email: inStr.trim() }); }}
-                            onEndEditing={() => this.setState({ email: this.state.email.trim() })}
-                            value={this.state.email}
-                            icon={'\uf0e0'}
-                            autoCapitalize='none'
-                            textContentType='username'
-                            maxLength={50}
+                    <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps='handled' >
+                        <RequestModal
+                            visible={this.state.modal}
+                            onRequestClose={() => { this.setState({ modal: false, }); }}
+                            resetToMainDrawer={this.resetToMainDrawer}
                         />
-                        <DGTextInput
-                            style={styles.inputPass}
-                            placeholder={Config.i18n("placeholderPassword")}
-                            secureTextEntry={true}  // Obscures the letters (*'s).
-                            onChangeText={(inStr) => { this.setState({ pass: inStr }); }}
-                            onEndEditing={() => this.setState({ pass: this.state.pass.trim() })}
-                            value={this.state.pass}
-                            icon={'\uf13e'}
-                            autoCapitalize='none'
-                            textContentType="password"  // Allows autoentry of password from iOS keychain.
-                            maxLength={36}
-                        />
-                        <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
-                            <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
-                        </TouchableOpacity>
-                        <DGButton
-                            style={styles.loginButton}
-                            text={Config.i18n("buttonSignin")}
-                            onPress={this.onLogin}
-                        />
-                        <DGButton
-                            style={styles.createButton}
-                            textStyle={styles.createButtonText}
-                            text={Config.i18n("buttonCreateAccount")}
-                            onPress={this.createAccount}
-                        />
-                        <View style={styles.disclaimerWrapper}>
-                            <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
-                            <View style={styles.disclaimerLine}>
-                                <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={this.showTerms}>
-                                    <DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText>
-                                </TouchableOpacity>
-                                <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
-                                <TouchableOpacity style={styles.blueText} onPress={this.showPrivacy}>
-                                    <DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText>
-                                </TouchableOpacity>
-                                <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
+                        <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, }]} behavior="padding" enabled={keyboardAvoid}>
+                            <DGLanguageToggle
+                                textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
+                                onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
+                            />
+                            <View style={styles.logoBannerWrapper}>
+                                <Image
+                                    style={styles.logoImg}
+                                    resizeMode='contain'
+                                    source={Config.images.damogoLogo} />
+                                <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
                             </View>
-                        </View>
-                        {/* <View style={styles.snsWrapper}>
-                            <View style={styles.snsTitle}>
-                                <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
+                            <DGTextInput
+                                style={styles.inputEmail}
+                                placeholder={Config.i18n("placeholderEmail")}
+                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                                value={this.state.email}
+                                icon={'\uf0e0'}
+                                autoCapitalize='none'
+                                textContentType='username'
+                                maxLength={50}
+                            />
+                            <DGTextInput
+                                style={styles.inputPass}
+                                placeholder={Config.i18n("placeholderPassword")}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
+                                value={this.state.pass}
+                                icon={'\uf13e'}
+                                autoCapitalize='none'
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                maxLength={36}
+                            />
+                            <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                                <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
+                            </TouchableOpacity>
+                            <DGButton
+                                style={styles.loginButton}
+                                text={Config.i18n("buttonSignin")}
+                                onPress={this.onLogin}
+                            />
+                            <DGButton
+                                style={styles.createButton}
+                                textStyle={styles.createButtonText}
+                                text={Config.i18n("buttonCreateAccount")}
+                                onPress={this.createAccount}
+                            />
+                            <View style={styles.disclaimerWrapper}>
+                                <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
+                                <View style={styles.disclaimerLine}>
+                                    <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
+                                    <TouchableOpacity style={styles.blueText} onPress={this.showTerms}>
+                                        <DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("termsAndConditions")} </DGText>
+                                    </TouchableOpacity>
+                                    <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2b")}</DGText>
+                                    <TouchableOpacity style={styles.blueText} onPress={this.showPrivacy}>
+                                        <DGText style={[styles.disclaimerText, styles.blueText]}> {Config.i18n("privacyPolicy")} </DGText>
+                                    </TouchableOpacity>
+                                    <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
+                                </View>
                             </View>
-                            <View style={styles.snsRow}>
-                                {this.renderSnsCircle('\uf39e')}
-                                {this.renderSnsCircle('\uf1a0')}
-                                {this.renderSnsCircle('\uf16d')}
-                                {this.renderSnsCircle('\uf099')}
-                            </View>
-                        </View> */}
-                    </KeyboardAvoidingView>
+                            {/* <View style={styles.snsWrapper}>
+                                <View style={styles.snsTitle}>
+                                    <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
+                                </View>
+                                <View style={styles.snsRow}>
+                                    {this.renderSnsCircle('\uf39e', this.loginWithFacebook)}
+                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
+                                    {this.renderSnsCircle('\uf16d')}
+                                    {this.renderSnsCircle('\uf099')}
+                                </View>
+                            </View> */}
+                        </KeyboardAvoidingView>
+                    </ScrollView>
                     <TouchableOpacity
                         style={styles.footerButton}
                         onPress={this.continueWithoutLogin}
@@ -258,7 +337,7 @@ export default class Login extends React.Component {
                         <Text style={styles.withoutLogin}>{Config.i18n("viewWithoutLogin")}</Text>
                         <Text style={styles.arrowRight}>{'\uf061'}</Text>
                     </TouchableOpacity>
-                </View>
+                </View >
             )
         }
     }
@@ -282,7 +361,7 @@ const styles = StyleSheet.create({
         // marginTop: 50,
         justifyContent: 'center',
         alignItems: 'center',
-        marginBottom: 15,
+        paddingBottom: 15,
     },
     logoImg: {
         height: 70,
@@ -350,7 +429,7 @@ const styles = StyleSheet.create({
     snsRow: {
         marginTop: 20,
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'space-around',
         width: 275,
     },
     snsIconWrapper: {
