@@ -183,7 +183,7 @@ export default class DGDraggableView extends Component {
                 {/* <View style={[styles.container, containerHeight]}>
                     {containerView}
                 </View> */}
-                <Animated.View style={[styles.drawerWrapper, drawerPosition]} {...this.panGesture.panHandlers}>
+                {/* <Animated.View style={[styles.drawerWrapper, drawerPosition]} {...this.panGesture.panHandlers}>
                     <TouchableWithoutFeedback
                         onPressIn={() => {
                             Config.log(5, 'touch in');
@@ -206,7 +206,7 @@ export default class DGDraggableView extends Component {
                     >
                         {drawerView}
                     </View>
-                </Animated.View>
+                </Animated.View> */}
                 {/* <View style={{ flex: 1, height: '100%', width: '100%', position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(255,0,0,0.5)', }} /> */}
             </View>
         );
