@@ -101,27 +101,28 @@ export default class StoreMap extends React.Component {
                     //         longitudeDelta: LONGITUDE_DELTA,
                     //     }
                     // });
-                    if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
-                        this.map.getMapRef().animateToRegion({
-                            latitude: Config.newLat,
-                            longitude: Config.newLon,
-                            latitudeDelta: ZOOMED_LATITUDE_DELTA,
-                            longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                        }, 1000);
-                        Config.newLat = 0;
-                        Config.newLon = 0;
-                        // console.log("RESETTED latlon to 0:", Config.newLat, Config.newLon)
-                    }
-                    // else if (this.map && Config.newLat === 0 && Config.newLon === 0) {
-                    //     this.map.getMapRef().animateToRegion({
-                    //         latitude: Config.lat,
-                    //         longitude: Config.lon,
-                    //         latitudeDelta: ZOOMED_LATITUDE_DELTA,
-                    //         longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                    //     }, 1000);
-                    // }
+
                 }
             );
+            if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
+                this.map.getMapRef().animateToRegion({
+                    latitude: Config.newLat,
+                    longitude: Config.newLon,
+                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+                }, 1000);
+                Config.newLat = 0;
+                Config.newLon = 0;
+                // console.log("RESETTED latlon to 0:", Config.newLat, Config.newLon)
+            }
+            // else if (this.map && Config.newLat === 0 && Config.newLon === 0) {
+            //     this.map.getMapRef().animateToRegion({
+            //         latitude: Config.lat,
+            //         longitude: Config.lon,
+            //         latitudeDelta: ZOOMED_LATITUDE_DELTA,
+            //         longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+            //     }, 1000);
+            // }
 
         });
 
