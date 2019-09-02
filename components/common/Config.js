@@ -103,6 +103,8 @@ class Config {
     ];
 
     // Other data that's not part of the user data
+    newLat = 0;
+    newLon = 0;
     lat = 0;
     lon = 0;
     deviceToken = "";
@@ -147,17 +149,17 @@ class Config {
         }
 
         // Use GPS to get the current location of the user.
-        // navigator.geolocation.getCurrentPosition(
-        //     (position) => {
-        //         this.log(5, "Config: getCurrentPosition: position:", position);
-        //         this.lat = position.coords.latitude;
-        //         this.lon = position.coords.longitude;
-        //     },
-        //     (error) => {
-        //         this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
-        //     },
-        //     positionOptions
-        // );
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                this.log(5, "Config: getCurrentPosition: position:", position);
+                this.lat = position.coords.latitude;
+                this.lon = position.coords.longitude;
+            },
+            (error) => {
+                this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
+            },
+            positionOptions
+        );
 
 
         return new Promise(async (resolve, reject) => {

@@ -194,38 +194,49 @@ export default class StoreOffers extends React.Component {
         // appLink = `fb://profile/${faceBookId}`
         // appLink = `fb://facewebmodal/f?href=https://www.facebook.com/pages/Arabic-House/535388983181812`
         // appLink = `fb://page/535388983181812`
+
         let appLink = url;
-        if (url.includes('instagram')) {
-            let lastSlash = url.replace(/\/$/, "");
-            let splitted = lastSlash.split('/');
-            let username = splitted[splitted.length - 1];
-            appLink = `instagram://user?username=${username}` // Android works
-        }
-        else if (url.includes('facebook')) {
-            if (url.includes('id=')) {
-                let sliced = url.slice(url.indexOf('id='))
-                let faceBookId = sliced.replace(/\D+/, "");
-                appLink = `fb://profile/${faceBookId}` // android works
-            } else if (url.includes('pages')) {
-                let lastSlash = url.replace(/\/$/, "");
-                let splitted = lastSlash.split('/');
-                let username = splitted[splitted.length - 1];
-                appLink = `fb://page/${username}` // android works
-            }
-            else if (url.includes('https')) {
-                appLink = `fb://facewebmodal/f?href=${url}` // android works
-            }
-            // other ways most likely will fail
-        } else {
-            if (appLink) {
-                if (appLink.includes('http://')) { }
-                else if (appLink.includes('https://')) { }
-                else {
-                    appLink = `http://${appLink}`
-                }
-            }
-        }
+        // if (url.includes('instagram')) {
+        //     let lastSlash = url.replace(/\/$/, "");
+        //     let splitted = lastSlash.split('/');
+        //     let username = splitted[splitted.length - 1];
+        //     appLink = `instagram://user?username=${username}` // Android works
+        // }
+        // else if (url.includes('facebook')) {
+        //     if (url.includes('id=')) {
+        //         let sliced = url.slice(url.indexOf('id='))
+        //         let faceBookId = sliced.replace(/\D+/, "");
+        //         appLink = `fb://profile/${faceBookId}` // android works
+        //     } else if (url.includes('pages')) {
+        //         let lastSlash = url.replace(/\/$/, "");
+        //         let splitted = lastSlash.split('/');
+        //         let username = splitted[splitted.length - 1];
+        //         appLink = `fb://page/${username}` // android works
+        //     }
+        //     else if (url.includes('https')) {
+        //         appLink = `fb://facewebmodal/f?href=${url}` // android works
+        //     }
+        //     // other ways most likely will fail
+        // } else {
+        //     if (appLink) {
+        //         if (appLink.includes('http://')) { }
+        //         else if (appLink.includes('https://')) { }
+        //         else {
+        //             appLink = `http://${appLink}`
+        //         }
+        //     }
+        // }
         // console.log("OPEN final? appLink: ", appLink)
+        if (url.includes('instagram') || url.includes('facebook')) {
+            if (url.includes('https://')) { }
+            else appLink = `https://${url}`
+        }
+        else {
+            if (url.includes('http://') || url.includes('https://')) { }
+            else {
+                appLink = `https://${appLink}`
+            }
+        }
         Linking.canOpenURL(appLink)
             .then(supported => {
                 if (!supported) {
@@ -301,8 +312,8 @@ export default class StoreOffers extends React.Component {
                     <TouchableOpacity
                         style={styles.midLeft}
                         onPress={() => {
-                            Config.lat = parseFloat(this.store.lat);
-                            Config.lon = parseFloat(this.store.lon);
+                            Config.newLat = parseFloat(this.store.lat);
+                            Config.newLon = parseFloat(this.store.lon);
                             this.props.navigation.navigate('StoresMap')
                         }}>
                         <View style={styles.distanceWrapper}>
@@ -312,22 +323,22 @@ export default class StoreOffers extends React.Component {
                         <DGText style={styles.postalAddressText}>{this.store.postal_address}</DGText>
                     </TouchableOpacity>
                     <View style={styles.midRight}>
-                        <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText>
-                        {/* <TouchableOpacity
+                        {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
+                        <TouchableOpacity
                             style={{ flex: 1, justifyContent: 'center' }}
                             onPress={() => this.linkingHandlerPhone(this.store.phone_num)}>
                             <DGText style={styles.homepageSolid}>
                                 {'\uf095'}
                             </DGText>
-                        </TouchableOpacity> */}
+                        </TouchableOpacity>
 
-                        <DGText style={styles.homepage}>{this.store.homepage}</DGText>
+                        {/* <DGText style={styles.homepage}>{this.store.homepage}</DGText> */}
 
-                        {/* <TouchableOpacity
+                        <TouchableOpacity
                             style={{ flex: 1, justifyContent: 'center' }}
                             onPress={() => this.linkingHandlerApps(this.store.homepage)}>
                             {this.detectSNS(this.store.homepage)}
-                        </TouchableOpacity> */}
+                        </TouchableOpacity>
 
                     </View>
                 </View>
@@ -528,7 +539,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'space-around',
         alignItems: 'center',
-        flexDirection: 'column'
+        flexDirection: 'row'
     },
     homepageRegular: {
         lineHeight: 16,

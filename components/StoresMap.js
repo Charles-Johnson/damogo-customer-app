@@ -72,46 +72,50 @@ export default class StoreMap extends React.Component {
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
-        // this.blurListener = this.props.navigation.addListener('willBlur', () => {
-        //     Config.log(3, "StoreMap: willBlur.");
-        //     if (this.locationWatcher !== null) {
-        //         // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
-        //         navigator.geolocation.clearWatch(this.locationWatcher);
-        //         navigator.geolocation.stopObserving();
-        //         this.locationWatcher = null;
-        //     }
-        // });
+        this.blurListener = this.props.navigation.addListener('willBlur', () => {
+            Config.log(3, "StoreMap: willBlur.");
+            if (this.locationWatcher !== null) {
+                // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
+                navigator.geolocation.clearWatch(this.locationWatcher);
+                navigator.geolocation.stopObserving();
+                this.locationWatcher = null;
+            }
+        });
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
             Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
-            if (Config.lat !== 0 && Config.lon !== 0 && this.map) {
+            this.locationWatcher = navigator.geolocation.watchPosition(
+                (position) => {
+                    Config.log(5, "StoreMap: watchPosition: position:", position);
+                    // Update the app's copies of the lat/lon.
+                    Config.lat = position.coords.latitude;
+                    Config.lon = position.coords.longitude;
+
+                    // Update the map.
+                    // this.setState({
+                    //     region: {
+                    //         latitude: position.coords.latitude,
+                    //         longitude: position.coords.longitude,
+                    //         latitudeDelta: LATITUDE_DELTA,
+                    //         longitudeDelta: LONGITUDE_DELTA,
+                    //     }
+                    // });
+                }
+            );
+            if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
                 this.map.getMapRef().animateToRegion({
-                    latitude: Config.lat,
-                    longitude: Config.lon,
+                    latitude: Config.newLat,
+                    longitude: Config.newLon,
                     latitudeDelta: ZOOMED_LATITUDE_DELTA,
                     longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                }, 1000)
+                }, 1000);
+                Config.newLat = 0;
+                Config.newLon = 0;
+                // console.log("RESETTED latlon to 0:", Config.newLat, Config.newLon)
             }
         });
-        // this.locationWatcher = navigator.geolocation.watchPosition(
-        //     (position) => {
-        //         Config.log(5, "StoreMap: watchPosition: position:", position);
-        //         // Update the app's copies of the lat/lon.
-        //         Config.lat = position.coords.latitude;
-        //         Config.lon = position.coords.longitude;
 
-        //         // Update the map.
-        //         // this.setState({
-        //         //     region: {
-        //         //         latitude: position.coords.latitude,
-        //         //         longitude: position.coords.longitude,
-        //         //         latitudeDelta: LATITUDE_DELTA,
-        //         //         longitudeDelta: LONGITUDE_DELTA,
-        //         //     }
-        //         // });
-        //     }
-        // );
-        // Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
+        Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
 
         this.generatePoints();
 
