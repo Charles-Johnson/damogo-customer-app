@@ -228,6 +228,7 @@ class Styles {
             shadowOffset: { width: 3, height: 3 },
             shadowColor: "grey",
             shadowOpacity: 0.5,
+            backgroundColor: 'white',
             shadowRadius: 3,
         },
         filterToggleWrapper: {

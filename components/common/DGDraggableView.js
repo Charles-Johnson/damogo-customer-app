@@ -10,6 +10,7 @@ import {
     PanResponder,
     Dimensions,
     TouchableOpacity,
+    Easing,
 } from 'react-native';
 import Config from './Config';
 import Styles from './Styles';
@@ -44,7 +45,7 @@ export default class DGDraggableView extends Component {
         this.panGesture = PanResponder.create({
             onMoveShouldSetPanResponder: (evt, gestureState) => {
                 // Config.log(5, "DGDraggableView: componentWillMount: onMoveShouldSetPanResponder.");
-                console.log(">>>>>> GESTURE:", gestureState.moveY, " LOCATION:", evt.nativeEvent.locationY, "PAGE:", evt.nativeEvent.pageY);
+                // console.log(">>>>>> GESTURE:", gestureState.moveY, " LOCATION:", evt.nativeEvent.locationY, "PAGE:", evt.nativeEvent.pageY);
                 if (this.touched && this.isAValidMovement(gestureState.dx, gestureState.dy)) {
                     // if (gestureState.moveY > this.newHeight) {
                     this.moveDrawerView(gestureState);
@@ -90,10 +91,18 @@ export default class DGDraggableView extends Component {
         // Config.log(5, "DGDraggableView: moveFinis261hed: position:", position, "this.halfwayPosition:", this.halfwayPosition);
         if (position > this.halfwayPosition) {
             this.newHeight = LOWER_OFFSET_LIMIT - this.props.initialDrawerPosition - DRAWER_HANDLE_HEIGHT;
-            this.state.translationValue.setValue(this.newHeight);
+            // this.state.translationValue.setValue(this.newHeight);
+            Animated.timing(this.state.translationValue, {
+                toValue: this.newHeight,
+                duration: 100,
+            }).start();
         }
         else {
-            this.state.translationValue.setValue(0);
+            // this.state.translationValue.setValue(0);
+            Animated.timing(this.state.translationValue, {
+                toValue: 0,
+                duration: 100,
+            }).start();
         }
     }
 

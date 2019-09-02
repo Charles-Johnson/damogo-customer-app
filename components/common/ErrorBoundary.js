@@ -10,7 +10,7 @@ export default class ErrorBoundary extends React.Component {
     }
 
     static getDerivedStateFromError(error) {
-        console.log('ErrorBoundary: getDerivedStateFromError: error', error);
+        // console.log('ErrorBoundary: getDerivedStateFromError: error', error);
         return { hasError: true };
     }
 

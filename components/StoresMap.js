@@ -34,7 +34,7 @@ import ClusteredMapView from 'react-native-maps-super-cluster'
 let { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
 // const LATITUDE_DELTA = 0.0922;
-const LATITUDE_DELTA = 0.45;  // Higher numbers zoom out.
+const LATITUDE_DELTA = 0.2;  // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 
 const ZOOMED_LATITUDE_DELTA = 0.005;
@@ -72,38 +72,46 @@ export default class StoreMap extends React.Component {
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
-        this.blurListener = this.props.navigation.addListener('willBlur', () => {
-            Config.log(3, "StoreMap: willBlur.");
-            if (this.locationWatcher !== null) {
-                // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
-                navigator.geolocation.clearWatch(this.locationWatcher);
-                navigator.geolocation.stopObserving();
-                this.locationWatcher = null;
-            }
-        });
+        // this.blurListener = this.props.navigation.addListener('willBlur', () => {
+        //     Config.log(3, "StoreMap: willBlur.");
+        //     if (this.locationWatcher !== null) {
+        //         // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
+        //         navigator.geolocation.clearWatch(this.locationWatcher);
+        //         navigator.geolocation.stopObserving();
+        //         this.locationWatcher = null;
+        //     }
+        // });
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
-            Config.log(3, "StoreMap: didFocus.");
-            this.locationWatcher = navigator.geolocation.watchPosition(
-                (position) => {
-                    Config.log(5, "StoreMap: watchPosition: position:", position);
-                    // Update the app's copies of the lat/lon.
-                    Config.lat = position.coords.latitude;
-                    Config.lon = position.coords.longitude;
-
-                    // Update the map.
-                    // this.setState({
-                    //     region: {
-                    //         latitude: position.coords.latitude,
-                    //         longitude: position.coords.longitude,
-                    //         latitudeDelta: LATITUDE_DELTA,
-                    //         longitudeDelta: LONGITUDE_DELTA,
-                    //     }
-                    // });
-                }
-            );
-            // Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
+            Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
+            if (Config.lat !== 0 && Config.lon !== 0 && this.map) {
+                this.map.getMapRef().animateToRegion({
+                    latitude: Config.lat,
+                    longitude: Config.lon,
+                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+                }, 1000)
+            }
         });
+        // this.locationWatcher = navigator.geolocation.watchPosition(
+        //     (position) => {
+        //         Config.log(5, "StoreMap: watchPosition: position:", position);
+        //         // Update the app's copies of the lat/lon.
+        //         Config.lat = position.coords.latitude;
+        //         Config.lon = position.coords.longitude;
+
+        //         // Update the map.
+        //         // this.setState({
+        //         //     region: {
+        //         //         latitude: position.coords.latitude,
+        //         //         longitude: position.coords.longitude,
+        //         //         latitudeDelta: LATITUDE_DELTA,
+        //         //         longitudeDelta: LONGITUDE_DELTA,
+        //         //     }
+        //         // });
+        //     }
+        // );
+        // Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
 
         this.generatePoints();
 
@@ -220,7 +228,7 @@ export default class StoreMap extends React.Component {
         // Config.log(5, "StoresMap: onViewableItemsChanged: this.map:", this.map);
 
         // Config.log(5, "StoresMap: onViewableItemsChanged: animateToRegion newRegion:", newRegion);
-        this.map.getMapRef().animateToRegion(newRegion, 350);
+        this.map.getMapRef().animateToRegion(newRegion, 500);
     }
 
     renderMyLocationButton() {
@@ -232,8 +240,8 @@ export default class StoreMap extends React.Component {
                     const newRegion = {
                         latitude: Config.lat,
                         longitude: Config.lon,
-                        latitudeDelta: LATITUDE_DELTA,
-                        longitudeDelta: LONGITUDE_DELTA,
+                        latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                        longitudeDelta: ZOOMED_LONGITUDE_DELTA,
                     };
                     setTimeout(() => this.map.mapview.animateToRegion(newRegion), 10);
                 }}
@@ -336,7 +344,23 @@ export default class StoreMap extends React.Component {
             />
         );
     }
+    navigateToPressedStore = (store) => {
+        this.map.mapview.animateToRegion({
+            latitude: parseFloat(store.lat),
+            longitude: parseFloat(store.lon),
+            latitudeDelta: ZOOMED_LATITUDE_DELTA,
+            longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+        }, 1000)
+        // console.log(store)
+        // console.log("MAP?: ", this.map)
 
+        // this.map.getMapRef().animateToRegion({
+        //     latitude: parseFloat(store.lat),
+        //     longitude: parseFloat(store.lon),
+        //     latitudeDelta: ZOOMED_LATITUDE_DELTA,
+        //     longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+        // }, 1000);
+    }
     renderListItem = (inItem) => {
         const thisItem = inItem.item;
         // Config.log(5, "StoresMap: renderListItem: thisItem:", thisItem);
@@ -383,7 +407,8 @@ export default class StoreMap extends React.Component {
         return (
             <TouchableOpacity
                 style={styles.itemWrapper}
-                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
+                // onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
+                onPress={() => this.navigateToPressedStore(thisItem)}
             >
                 {itemOverlay}
                 <View style={styles.itemPicWrapper}>
@@ -501,8 +526,7 @@ export default class StoreMap extends React.Component {
                                         { opacity: this.state.currLocationOpacity, }
                                     ]}></Animated.View>
                                 </Marker> */}
-                            </ClusteredMapView>
-                        )}
+                            </ClusteredMapView>)}
                         renderDrawerView={() => ((Config.allOffers.length > 0) ?
                             (<FlatList
                                 ref={(ref) => { this.flatListRef = ref; }}
@@ -518,12 +542,10 @@ export default class StoreMap extends React.Component {
                                 onRefresh={this.generatePoints}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
                                 ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                                ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                            />) :
-                            (<TouchableOpacity
+                                ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }} />)
+                            : (<TouchableOpacity
                                 style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
-                                onPress={this.filterPressed}
-                            >
+                                onPress={this.filterPressed}>
                                 <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
                             </TouchableOpacity>)
                         )}

@@ -147,17 +147,17 @@ class Config {
         }
 
         // Use GPS to get the current location of the user.
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                this.log(5, "Config: getCurrentPosition: position:", position);
-                this.lat = position.coords.latitude;
-                this.lon = position.coords.longitude;
-            },
-            (error) => {
-                this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
-            },
-            positionOptions
-        );
+        // navigator.geolocation.getCurrentPosition(
+        //     (position) => {
+        //         this.log(5, "Config: getCurrentPosition: position:", position);
+        //         this.lat = position.coords.latitude;
+        //         this.lon = position.coords.longitude;
+        //     },
+        //     (error) => {
+        //         this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
+        //     },
+        //     positionOptions
+        // );
 
 
         return new Promise(async (resolve, reject) => {
