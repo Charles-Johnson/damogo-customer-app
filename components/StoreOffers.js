@@ -528,7 +528,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'space-around',
         alignItems: 'center',
-        flexDirection: 'row'
+        flexDirection: 'column'
     },
     homepageRegular: {
         lineHeight: 16,
