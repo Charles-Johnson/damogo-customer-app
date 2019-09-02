@@ -34,10 +34,10 @@ import ClusteredMapView from 'react-native-maps-super-cluster'
 let { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
 // const LATITUDE_DELTA = 0.0922;
-const LATITUDE_DELTA = 0.45;  // Higher numbers zoom out.
+const LATITUDE_DELTA = 0.2;  // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 
-const ZOOMED_LATITUDE_DELTA = 0.005;
+const ZOOMED_LATITUDE_DELTA = 0.001;
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO;
 
 const ITEM_WIDTH = 200;
@@ -83,13 +83,14 @@ export default class StoreMap extends React.Component {
         });
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
-            Config.log(3, "StoreMap: didFocus.");
+            Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
             this.locationWatcher = navigator.geolocation.watchPosition(
                 (position) => {
                     Config.log(5, "StoreMap: watchPosition: position:", position);
                     // Update the app's copies of the lat/lon.
                     Config.lat = position.coords.latitude;
                     Config.lon = position.coords.longitude;
+
 
                     // Update the map.
                     // this.setState({
@@ -100,10 +101,32 @@ export default class StoreMap extends React.Component {
                     //         longitudeDelta: LONGITUDE_DELTA,
                     //     }
                     // });
+
                 }
             );
-            // Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
+            if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
+                this.map.getMapRef().animateToRegion({
+                    latitude: Config.newLat,
+                    longitude: Config.newLon,
+                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+                }, 1000);
+                Config.newLat = 0;
+                Config.newLon = 0;
+                // console.log("RESETTED latlon to 0:", Config.newLat, Config.newLon)
+            }
+            // else if (this.map && Config.newLat === 0 && Config.newLon === 0) {
+            //     this.map.getMapRef().animateToRegion({
+            //         latitude: Config.lat,
+            //         longitude: Config.lon,
+            //         latitudeDelta: ZOOMED_LATITUDE_DELTA,
+            //         longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+            //     }, 1000);
+            // }
+
         });
+
+        Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
 
         this.generatePoints();
 
@@ -201,7 +224,7 @@ export default class StoreMap extends React.Component {
 
         this.setState({ focusedItem: pin.id, refreshToggle: !this.state.refreshToggle, });
 
-        this.flatListRef.scrollToIndex({ animated: true, index: pin.itemIdx, viewOffset: 0, viewPosition: 0.5 });
+        // this.flatListRef.scrollToIndex({ animated: true, index: pin.itemIdx, viewOffset: 0, viewPosition: 0.5 });
     }
 
     viewabilityConfig = { itemVisiblePercentThreshold: 75, };
@@ -220,7 +243,7 @@ export default class StoreMap extends React.Component {
         // Config.log(5, "StoresMap: onViewableItemsChanged: this.map:", this.map);
 
         // Config.log(5, "StoresMap: onViewableItemsChanged: animateToRegion newRegion:", newRegion);
-        this.map.getMapRef().animateToRegion(newRegion, 350);
+        this.map.getMapRef().animateToRegion(newRegion, 500);
     }
 
     renderMyLocationButton() {
@@ -232,10 +255,10 @@ export default class StoreMap extends React.Component {
                     const newRegion = {
                         latitude: Config.lat,
                         longitude: Config.lon,
-                        latitudeDelta: LATITUDE_DELTA,
-                        longitudeDelta: LONGITUDE_DELTA,
+                        latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                        longitudeDelta: ZOOMED_LONGITUDE_DELTA,
                     };
-                    setTimeout(() => this.map.mapview.animateToRegion(newRegion), 10);
+                    setTimeout(() => this.map.mapview.animateToRegion(newRegion, 500), 10);
                 }}
             >
                 <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
@@ -336,7 +359,23 @@ export default class StoreMap extends React.Component {
             />
         );
     }
+    navigateToPressedStore = (store) => {
+        this.map.mapview.animateToRegion({
+            latitude: parseFloat(store.lat),
+            longitude: parseFloat(store.lon),
+            latitudeDelta: ZOOMED_LATITUDE_DELTA,
+            longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+        }, 1000)
+        // console.log(store)
+        // console.log("MAP?: ", this.map)
 
+        // this.map.getMapRef().animateToRegion({
+        //     latitude: parseFloat(store.lat),
+        //     longitude: parseFloat(store.lon),
+        //     latitudeDelta: ZOOMED_LATITUDE_DELTA,
+        //     longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+        // }, 1000);
+    }
     renderListItem = (inItem) => {
         const thisItem = inItem.item;
         // Config.log(5, "StoresMap: renderListItem: thisItem:", thisItem);
@@ -383,7 +422,8 @@ export default class StoreMap extends React.Component {
         return (
             <TouchableOpacity
                 style={styles.itemWrapper}
-                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
+                // onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
+                onPress={() => this.navigateToPressedStore(thisItem)}
             >
                 {itemOverlay}
                 <View style={styles.itemPicWrapper}>
@@ -501,34 +541,31 @@ export default class StoreMap extends React.Component {
                                         { opacity: this.state.currLocationOpacity, }
                                     ]}></Animated.View>
                                 </Marker> */}
-                            </ClusteredMapView>
-                        )}
-                        renderDrawerView={() => ((Config.allOffers.length > 0) ?
-                            (<FlatList
-                                ref={(ref) => { this.flatListRef = ref; }}
-                                style={styles.flatList}
-                                horizontal={true}
-                                showsHorizontalScrollIndicator={false}
-                                // onViewableItemsChanged={this.onViewableItemsChanged}
-                                // viewabilityConfig={this.viewabilityConfig}
-                                data={Config.allOffers}
-                                renderItem={this.renderListItem}
-                                keyExtractor={(item, index) => index.toString()}
-                                extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                                onRefresh={this.generatePoints}  // For pull-down refreshing.
-                                refreshing={this.state.refreshing}
-                                ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                                ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                            />) :
-                            (<TouchableOpacity
-                                style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
-                                onPress={this.filterPressed}
-                            >
-                                <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
-                            </TouchableOpacity>)
-                        )}
+                            </ClusteredMapView>)}
+                    // renderDrawerView={() => ((Config.allOffers.length > 0) ?
+                    //     (<FlatList
+                    //         ref={(ref) => { this.flatListRef = ref; }}
+                    //         style={styles.flatList}
+                    //         horizontal={true}
+                    //         showsHorizontalScrollIndicator={false}
+                    //         // onViewableItemsChanged={this.onViewableItemsChanged}
+                    //         // viewabilityConfig={this.viewabilityConfig}
+                    //         data={Config.allOffers}
+                    //         renderItem={this.renderListItem}
+                    //         keyExtractor={(item, index) => index.toString()}
+                    //         extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
+                    //         onRefresh={this.generatePoints}  // For pull-down refreshing.
+                    //         refreshing={this.state.refreshing}
+                    //         ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
+                    //         ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }} />)
+                    //     : (<TouchableOpacity
+                    //         style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
+                    //         onPress={this.filterPressed}>
+                    //         <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
+                    //     </TouchableOpacity>)
+                    // )}
                     />
-                    {/* {this.renderMyLocationButton()} */}
+                    {this.renderMyLocationButton()}
                 </View>
                 {(this.state.filterVisible) ? (
                     <FilterModal

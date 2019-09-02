@@ -99,7 +99,7 @@ export default class Settings extends React.Component {
                 user.updatePassword(newPassword)
                     .then(() => {
                         Config.log(5, "Settings: changePassword: reauthenticate: updatePassword: SUCCESS.");
-                        console.log("Password updated!");
+                        // console.log("Password updated!");
                     })
                     .catch((error) => {
                         // if (error.code)

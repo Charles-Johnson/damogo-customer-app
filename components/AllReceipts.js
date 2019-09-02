@@ -96,7 +96,7 @@ export default class AllReceipts extends React.Component {
             .then((results) => {
                 Config.log(5, "AllReceipts: refreshList: results:", results);
 
-                this.allReceipts = results.reverse();  // Reverse to have the newer ones on top.
+                this.allReceipts = results.reverse().filter((item) => item.order_status_code !== "C");  // Reverse to have the newer ones on top.
 
                 this.setState({
                     refreshing: false,

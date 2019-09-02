@@ -103,6 +103,8 @@ class Config {
     ];
 
     // Other data that's not part of the user data
+    newLat = 0;
+    newLon = 0;
     lat = 0;
     lon = 0;
     deviceToken = "";

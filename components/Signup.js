@@ -6,6 +6,10 @@ import {
     TouchableOpacity,
     Alert,
     Switch,
+    KeyboardAvoidingView,
+    ScrollView,
+    Platform
+
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
@@ -137,85 +141,93 @@ export default class Login extends React.Component {
 
 
     render() {
+        const keyboardAvoid = (Platform.OS === "ios") ? true : false;
         if (this.state.requestLoading) {
             return (<LoadingPopup />);
         }
         else {
             return (
-                <View style={styles.mainContainer}>
+                <KeyboardAvoidingView
+                    style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}
+                    behavior="padding"
+                    enabled={keyboardAvoid}>
                     <TouchableOpacity style={styles.header} onPress={() => this.props.navigation.goBack()}>
                         <DGText style={styles.headerText}>{'\uf053'}</DGText>
                     </TouchableOpacity>
-                    <View style={styles.formWrapper}>
-                        <View style={styles.createWrapper}>
-                            <DGText style={styles.createText}>{Config.i18n("signupCreateTitle")}</DGText>
-                        </View>
-                        <View style={styles.inputWrapper}>
-                            <DGTextInput
-                                style={styles.textInputs}
-                                value={this.state.fullName}
-                                onChangeText={(val) => this.setState({ fullName: val })}
-                                onEndEditing={() => this.setState({ fullName: this.state.fullName.trim() })}
-                                placeholder={Config.i18n("placeholderFullName")}
-                                icon={'\uf007'}
-                                autoCapitalize='words'
-                                textContentType='name'
-                                maxLength={45}
-                            />
-                            <DGTextInput
-                                style={styles.textInputs}
-                                value={this.state.phoneNum}
-                                onChangeText={(val) => this.setState({ phoneNum: val })}
-                                onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
-                                placeholder={Config.i18n("placeholderPhone")}
-                                keyboardType="numeric"
-                                icon={'\uf095'}
-                                textContentType='telephoneNumber'
-                                maxLength={20}
-                            />
-                            <DGTextInput
-                                style={styles.textInputs}
-                                value={this.state.email}
-                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}  // Some phones add spaces after period without key events.
-                                // onChangeText={(val) => this.setState({ email: val.trim() })}
-                                onEndEditing={() => this.setState({ email: this.state.email.trim() })}
-                                placeholder={Config.i18n("placeholderEmail")}
-                                icon={'\uf0e0'}
-                                autoCapitalize='none'
-                                textContentType='username'
-                                maxLength={100}
-                            />
-                            <DGTextInput
-                                style={styles.textInputs}
-                                value={this.state.password}
-                                onChangeText={(val) => this.setState({ password: val })}
-                                onEndEditing={() => this.setState({ password: this.state.password.trim() })}
-                                placeholder={Config.i18n("placeholderPassword")}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                icon={'\uf13e'}
-                                autoCapitalize='none'
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                maxLength={36}
-                            />
-                            <DGTextInput
-                                style={styles.textInputs}
-                                value={this.state.confirm}
-                                onChangeText={(val) => this.setState({ confirm: val })}
-                                onEndEditing={() => this.setState({ confirm: this.state.confirm.trim() })}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                placeholder={Config.i18n("placeholderConfirm")}
-                                icon={'\uf13e'}
-                                autoCapitalize='none'
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                maxLength={36}
-                            />
-                            <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
-                            {/* <DGButton
+                    <ScrollView
+                        contentContainerStyle={{ flexGrow: 1 }}
+                        keyboardShouldPersistTaps='handled'
+                        showsVerticalScrollIndicator={false}>
+                        <View style={styles.formWrapper}>
+                            <View style={styles.createWrapper}>
+                                <DGText style={styles.createText}>{Config.i18n("signupCreateTitle")}</DGText>
+                            </View>
+                            <View style={styles.inputWrapper}>
+                                <DGTextInput
+                                    style={styles.textInputs}
+                                    value={this.state.fullName}
+                                    onChangeText={(val) => this.setState({ fullName: val })}
+                                    onEndEditing={() => this.setState({ fullName: this.state.fullName.trim() })}
+                                    placeholder={Config.i18n("placeholderFullName")}
+                                    icon={'\uf007'}
+                                    autoCapitalize='words'
+                                    textContentType='name'
+                                    maxLength={45}
+                                />
+                                <DGTextInput
+                                    style={styles.textInputs}
+                                    value={this.state.phoneNum}
+                                    onChangeText={(val) => this.setState({ phoneNum: val })}
+                                    onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
+                                    placeholder={Config.i18n("placeholderPhone")}
+                                    keyboardType="numeric"
+                                    icon={'\uf095'}
+                                    textContentType='telephoneNumber'
+                                    maxLength={20}
+                                />
+                                <DGTextInput
+                                    style={styles.textInputs}
+                                    value={this.state.email}
+                                    onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}  // Some phones add spaces after period without key events.
+                                    // onChangeText={(val) => this.setState({ email: val.trim() })}
+                                    onEndEditing={() => this.setState({ email: this.state.email.trim() })}
+                                    placeholder={Config.i18n("placeholderEmail")}
+                                    icon={'\uf0e0'}
+                                    autoCapitalize='none'
+                                    textContentType='username'
+                                    maxLength={100}
+                                />
+                                <DGTextInput
+                                    style={styles.textInputs}
+                                    value={this.state.password}
+                                    onChangeText={(val) => this.setState({ password: val })}
+                                    onEndEditing={() => this.setState({ password: this.state.password.trim() })}
+                                    placeholder={Config.i18n("placeholderPassword")}
+                                    secureTextEntry={true}  // Obscures the letters (*'s).
+                                    icon={'\uf13e'}
+                                    autoCapitalize='none'
+                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                    maxLength={36}
+                                />
+                                <DGTextInput
+                                    style={styles.textInputs}
+                                    value={this.state.confirm}
+                                    onChangeText={(val) => this.setState({ confirm: val })}
+                                    onEndEditing={() => this.setState({ confirm: this.state.confirm.trim() })}
+                                    secureTextEntry={true}  // Obscures the letters (*'s).
+                                    placeholder={Config.i18n("placeholderConfirm")}
+                                    icon={'\uf13e'}
+                                    autoCapitalize='none'
+                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                    maxLength={36}
+                                />
+                                <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
+                                {/* <DGButton
                             text={Config.i18n("sendcode")}
                             onPress={() => this.sendCode()}
                         /> */}
-                        </View>
-                        {/* <View>
+                            </View>
+                            {/* <View>
                         <DGTextInput
                             value={this.state.confirm}
                             onChangeText={(val) => this.setState({ confirm: val })}
@@ -228,41 +240,42 @@ export default class Login extends React.Component {
                         />
                         <DGText>I also own a Business that I want to manageon this account</DGText>
                     </View> */}
-                        <View style={styles.agreements}>
-                            <View style={styles.settingsRowWrapper}>
-                                <View style={styles.settingsTextWrapper}>
-                                    <DGText style={styles.settingsText}>{Config.i18n("signupAgreeTerms")}</DGText>
+                            <View style={styles.agreements}>
+                                <View style={styles.settingsRowWrapper}>
+                                    <View style={styles.settingsTextWrapper}>
+                                        <DGText style={styles.settingsText}>{Config.i18n("signupAgreeTerms")}</DGText>
+                                    </View>
+                                    <View style={styles.settingsSwitchWrapper}>
+                                        <Switch
+                                            onValueChange={(val) => { this.setState({ agreeTerms: val }); }}
+                                            // thumbColor={Styles.colors.darkBlue1}
+                                            style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                            value={this.state.agreeTerms}
+                                        />
+                                    </View>
                                 </View>
-                                <View style={styles.settingsSwitchWrapper}>
-                                    <Switch
-                                        onValueChange={(val) => { this.setState({ agreeTerms: val }); }}
-                                        // thumbColor={Styles.colors.darkBlue1}
-                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                        value={this.state.agreeTerms}
-                                    />
+                                <View style={styles.settingsRowWrapper}>
+                                    <View style={styles.settingsTextWrapper}>
+                                        <DGText style={styles.settingsText}>{Config.i18n("signupAgreePrivacy")}</DGText>
+                                    </View>
+                                    <View style={styles.settingsSwitchWrapper}>
+                                        <Switch
+                                            onValueChange={(val) => { this.setState({ agreePrivacy: val }); }}
+                                            // thumbColor={Styles.colors.buttonBackground}
+                                            style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                            value={this.state.agreePrivacy}
+                                        />
+                                    </View>
                                 </View>
                             </View>
-                            <View style={styles.settingsRowWrapper}>
-                                <View style={styles.settingsTextWrapper}>
-                                    <DGText style={styles.settingsText}>{Config.i18n("signupAgreePrivacy")}</DGText>
-                                </View>
-                                <View style={styles.settingsSwitchWrapper}>
-                                    <Switch
-                                        onValueChange={(val) => { this.setState({ agreePrivacy: val }); }}
-                                        // thumbColor={Styles.colors.buttonBackground}
-                                        style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                        value={this.state.agreePrivacy}
-                                    />
-                                </View>
-                            </View>
+                            <DGButton
+                                style={styles.signupButton}
+                                text={Config.i18n("signup")}
+                                onPress={() => this.onSubmit()}
+                            />
                         </View>
-                        <DGButton
-                            style={styles.signupButton}
-                            text={Config.i18n("signup")}
-                            onPress={() => this.onSubmit()}
-                        />
-                    </View>
-                </View>
+                    </ScrollView>
+                </KeyboardAvoidingView>
             )
         }
     }
