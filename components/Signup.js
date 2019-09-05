@@ -20,6 +20,7 @@ import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGButton from './common/DGButton';
+import DGPhoneVerification from './common/DGPhoneVerification';
 
 import ApiConn from './services/ApiConn';
 
@@ -175,6 +176,9 @@ export default class Login extends React.Component {
                                     textContentType='name'
                                     maxLength={45}
                                 />
+                                {/* <DGPhoneVerification
+                                    verifiedPhone={(val) => { this.setState({ phoneNum: val }) }}
+                                /> */}
                                 <DGTextInput
                                     style={styles.textInputs}
                                     value={this.state.phoneNum}
@@ -327,6 +331,10 @@ const styles = StyleSheet.create({
     textInputs: {
         flex: 1,
         // backgroundColor: 'yellow',
+    },
+    textInputsDisabled: {
+        flex: 1,
+        backgroundColor: Styles.colors.midGrey1,
     },
     passwordHint: {
         fontSize: 10,
