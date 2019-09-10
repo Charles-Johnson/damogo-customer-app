@@ -20,6 +20,7 @@ import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGButton from './common/DGButton';
+// import DGPhoneVerification from './common/DGPhoneVerification';
 
 import ApiConn from './services/ApiConn';
 
@@ -147,17 +148,18 @@ export default class Login extends React.Component {
         }
         else {
             return (
-                <KeyboardAvoidingView
-                    style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}
-                    behavior="padding"
-                    enabled={keyboardAvoid}>
-                    <TouchableOpacity style={styles.header} onPress={() => this.props.navigation.goBack()}>
-                        <DGText style={styles.headerText}>{'\uf053'}</DGText>
-                    </TouchableOpacity>
-                    <ScrollView
-                        contentContainerStyle={{ flexGrow: 1 }}
-                        keyboardShouldPersistTaps='handled'
-                        showsVerticalScrollIndicator={false}>
+                <ScrollView
+                    contentContainerStyle={{ flexGrow: 1 }}
+                    keyboardShouldPersistTaps='handled'
+                    showsVerticalScrollIndicator={false}>
+                    <KeyboardAvoidingView
+                        style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }}
+                        behavior="padding"
+                        enabled={keyboardAvoid}>
+                        <TouchableOpacity style={styles.header} onPress={() => this.props.navigation.goBack()}>
+                            <DGText style={styles.headerText}>{'\uf053'}</DGText>
+                        </TouchableOpacity>
+
                         <View style={styles.formWrapper}>
                             <View style={styles.createWrapper}>
                                 <DGText style={styles.createText}>{Config.i18n("signupCreateTitle")}</DGText>
@@ -174,6 +176,9 @@ export default class Login extends React.Component {
                                     textContentType='name'
                                     maxLength={45}
                                 />
+                                {/* <DGPhoneVerification
+                                    verifiedPhone={(val) => { this.setState({ phoneNum: val }) }}
+                                /> */}
                                 <DGTextInput
                                     style={styles.textInputs}
                                     value={this.state.phoneNum}
@@ -274,8 +279,8 @@ export default class Login extends React.Component {
                                 onPress={() => this.onSubmit()}
                             />
                         </View>
-                    </ScrollView>
-                </KeyboardAvoidingView>
+                    </KeyboardAvoidingView >
+                </ScrollView >
             )
         }
     }
@@ -291,7 +296,7 @@ const styles = StyleSheet.create({
     },
     header: {
         height: 50,
-        width: '100%',
+        width: 50,
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 20,
@@ -326,6 +331,10 @@ const styles = StyleSheet.create({
     textInputs: {
         flex: 1,
         // backgroundColor: 'yellow',
+    },
+    textInputsDisabled: {
+        flex: 1,
+        backgroundColor: Styles.colors.midGrey1,
     },
     passwordHint: {
         fontSize: 10,
