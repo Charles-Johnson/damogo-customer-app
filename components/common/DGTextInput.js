@@ -28,9 +28,9 @@ export default class DGTextInput extends React.Component {
                 iconRightWrapper = (
                     <TouchableOpacity
                         style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}
-                        onPress={() => this.props.iconRightClick()}
-                    >
-                        <Text style={styles.icon}>{this.props.iconRight}</Text>
+                        onPress={() => this.props.iconRightClick()}>
+                        <Text style={[styles.icon, this.props.iconRightStyle]}>{this.props.iconRight}</Text>
+                        {/* <Text style={{ alignSelf: 'center', marginVertical: 'auto', backgroundColor: 'red' }}>ASD</Text> */}
                     </TouchableOpacity>
                 );
             }
@@ -38,7 +38,7 @@ export default class DGTextInput extends React.Component {
 
                 iconRightWrapper = (
                     <View style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}>
-                        <Text style={styles.icon}>{this.props.iconRight}</Text>
+                        <Text style={[styles.icon, this.props.iconRightStyle]}>{this.props.iconRight}</Text>
                     </View>
                 );
             }
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     },
     iconRightWrapper: {
         width: 35,
-        paddingRight: 10,
+        // paddingRight: 10,
         // backgroundColor: 'yellow',
     },
     icon: {
