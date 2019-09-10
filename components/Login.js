@@ -202,7 +202,7 @@ export default class Login extends React.Component {
         );
     }
     loginWithFacebook = async () => {
-        console.log("facebook login clicked")
+        // console.log("facebook login clicked")
         try {
             // const result = await LoginManager.logInWithReadPermissions(['public_profile', 'email']);
             // console.log("facebook login clicked: result: ", result)
@@ -280,7 +280,7 @@ export default class Login extends React.Component {
                 this.loginWithGoogle(true)
             }
             this.setState({ phoneNumGoogle: '', requestLoading: false })
-            console.log(error)
+            // console.log(error)
         }
     }
 
