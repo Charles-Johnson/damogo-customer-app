@@ -20,7 +20,7 @@ import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGButton from './common/DGButton';
-import DGPhoneVerification from './common/DGPhoneVerification';
+// import DGPhoneVerification from './common/DGPhoneVerification';
 
 import ApiConn from './services/ApiConn';
 
