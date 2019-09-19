@@ -598,6 +598,8 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
+                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText> */}
+                            <DGText style={styles.sellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText>
                             <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
                             {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
@@ -897,6 +899,9 @@ const styles = StyleSheet.create({
     pickupText: {
         fontSize: 14,
         // flex: 1,
+    },
+    sellByDateText : {
+        fontSize : 14
     },
     pickupIconWrapper: {
         justifyContent: 'center',
