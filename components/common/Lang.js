@@ -29,6 +29,10 @@ class Lang {
                 alertServerErrorText: "We’re experiencing temporary difficulty with our servers. Please try again, later!",
                 alertBadLinkingTitle: "Link",
                 alertBadLinkingText: "{{0}}",
+                alertGPSOnTitle: "Turn on GPS",
+                alertGPSOnText: "Please turn on GPS",
+                alertGPSPermissionTitle : "Location Permission",
+                alertGPSPermissionText : "Please grant location permission and try again",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
@@ -153,6 +157,7 @@ class Lang {
                 // Store and Offers
                 headerSearchPlaceholder: "Search by store name or food item",
                 storePickup: "Pick up",
+                storeOpenHours : "Open",
                 storeOffers: "Offers",
                 storeDistance: "km",
                 storePickupUntil: "Pick up until",
@@ -320,6 +325,10 @@ class Lang {
                 alertServerErrorText: "서버에 일시적인 문제가 있어요. 잠시 후 다시 시도해 주세요!",
                 alertBadLinkingTitle: "Link",
                 alertBadLinkingText: "{{0}}",
+                alertGPSOnTitle: "위치 기능 꺼짐",
+                alertGPSOnText: "핸드폰의 위치 기능을 켜주세요",
+                alertGPSPermissionTitle : "위치 접근 권한",
+                alertGPSPermissionText : "위치 접근 권한을 허용 후 다시 시도해주세요",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
@@ -439,6 +448,7 @@ class Lang {
                 // Store and Offers
                 headerSearchPlaceholder: "매장명 또는 식품별로 검색하기",
                 storePickup: "픽업",
+                storeOpenHours : "영업",
                 storeOffers: "구매 가능",
                 storeDistance: "km",
                 storePickupUntil: "픽업 시간 설정",

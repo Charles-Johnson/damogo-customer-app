@@ -9,6 +9,8 @@ import {
     // Animated,
     Dimensions,
     Platform,
+    PermissionsAndroid,
+    Alert
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -84,26 +86,30 @@ export default class StoreMap extends React.Component {
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
             Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
-            this.locationWatcher = navigator.geolocation.watchPosition(
-                (position) => {
-                    Config.log(5, "StoreMap: watchPosition: position:", position);
-                    // Update the app's copies of the lat/lon.
-                    Config.lat = position.coords.latitude;
-                    Config.lon = position.coords.longitude;
+            // this.startWatchPosition()
+            // this.locationWatcher = navigator.geolocation.watchPosition(
+            //     (position) => {
+            //         Config.log(5, "StoreMap: watchPosition: position:", position);
+            //         // Update the app's copies of the lat/lon.
+            //         Config.lat = position.coords.latitude;
+            //         Config.lon = position.coords.longitude;
 
+            //         // Update the map.
+            //         // this.setState({
+            //         //     region: {
+            //         //         latitude: position.coords.latitude,
+            //         //         longitude: position.coords.longitude,
+            //         //         latitudeDelta: LATITUDE_DELTA,
+            //         //         longitudeDelta: LONGITUDE_DELTA,
+            //         //     }
+            //         // });
 
-                    // Update the map.
-                    // this.setState({
-                    //     region: {
-                    //         latitude: position.coords.latitude,
-                    //         longitude: position.coords.longitude,
-                    //         latitudeDelta: LATITUDE_DELTA,
-                    //         longitudeDelta: LONGITUDE_DELTA,
-                    //     }
-                    // });
-
-                }
-            );
+            //     },
+            //     (error)=>{
+            //         Config.log(1, "StoreMap: watchPosition: error:", error);
+            //         // this.handleGPSError(error)
+            //     }
+            // );
             if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
                 this.map.getMapRef().animateToRegion({
                     latitude: Config.newLat,
@@ -246,20 +252,52 @@ export default class StoreMap extends React.Component {
         this.map.getMapRef().animateToRegion(newRegion, 500);
     }
 
+    focusMapToUserPosition(){
+        if (this.locationWatcher !== null) {
+            // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
+            navigator.geolocation.clearWatch(this.locationWatcher);
+            navigator.geolocation.stopObserving();
+            this.locationWatcher = null;
+        }
+        this.locationWatcher = navigator.geolocation.watchPosition(
+            (position) => {
+                // Update the app's copies of the lat/lon.
+                Config.lat = position.coords.latitude;
+                Config.lon = position.coords.longitude;
+                const newRegion = {
+                    latitude: Config.lat,
+                    longitude: Config.lon,
+                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+                };
+                setTimeout(() => this.map.mapview.animateToRegion(newRegion, 500), 10);
+            },
+            (error)=>{
+                Config.log(1, "StoreMap: focusMapToUserPosition: CATCH:", error);
+                this.handleGPSError(error)
+            }
+        );
+    }
+
+    async startWatchPosition(){
+        if(Platform.OS==='android'){
+            const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
+            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+                this.focusMapToUserPosition()
+            } else {
+                // this.promptForGPSPermission()
+            }
+        }else{
+            this.focusMapToUserPosition()           
+        }
+        
+    }
+
     renderMyLocationButton() {
         return (
             <TouchableOpacity
                 style={styles.myLocationWrapper}
-                onPress={() => {
-                    Config.log(5, "StoresMap: renderMyLocationButton: onPress: Center on current position.");
-                    const newRegion = {
-                        latitude: Config.lat,
-                        longitude: Config.lon,
-                        latitudeDelta: ZOOMED_LATITUDE_DELTA,
-                        longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                    };
-                    setTimeout(() => this.map.mapview.animateToRegion(newRegion, 500), 10);
-                }}
+                onPress={() => {this.startWatchPosition()}}
             >
                 <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
             </TouchableOpacity>
@@ -494,6 +532,56 @@ export default class StoreMap extends React.Component {
                 </View> */}
             </TouchableOpacity>
         );
+    }
+
+    promptForGPSOn() {
+        Alert.alert(
+            Config.i18n("alertGPSOnTitle"),
+            Config.i18n("alertGPSOnText"),
+            [
+                {
+                    text: Config.i18n("alertOk"), onPress: () => {}
+                },
+            ]
+        )
+    }
+
+    promptForGPSPermission() {
+        Alert.alert(
+            Config.i18n("alertGPSPermissionTitle"),
+            Config.i18n("alertGPSPermissionText"),
+            [
+                {
+                    text: Config.i18n("alertOk"), onPress: () => {}
+                },
+            ]
+        )
+    }
+
+    handleGPSError = async error=>{
+        switch(error.code){
+            case 1:{
+                // error code 1 : PERMISSION_DENIED
+                if(Platform.OS==='android'){
+                    this.startWatchPosition()
+                }else{
+                    this.promptForGPSPermission()
+                }
+                break;
+            }
+            case 2:{
+                // error code 2 : POSITION_UNAVAILABLE
+                this.promptForGPSOn()
+                break;
+            }
+            case 3:{
+                // error code 3 : TIMEOUT
+                break;
+            }
+            default:{
+                break;
+            }
+        }
     }
 
     render() {

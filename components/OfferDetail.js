@@ -103,6 +103,9 @@ export default class OfferDetail extends React.Component {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
+                    // Datetime string from the server is in UTC but the app assumes it's local time
+                    // You need to add time zone manually
+                    this.offer.sell_by_date =Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
 
                     // If you want to default to choosing all of the offers for purchase.
                     // let newNum = 0;
@@ -598,9 +601,9 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
-                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText> */}
-                            <DGText style={styles.sellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText>
-                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
+                            <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText>
+                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
+                            {/*PICKUPTIME <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText> */}
                             {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>

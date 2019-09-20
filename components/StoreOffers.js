@@ -89,6 +89,9 @@ export default class StoreOffers extends React.Component {
 
                     this.total_offers = 0;
                     for (let i = 0; i < this.offers.length; i++) {
+                        // Datetime string from the server is in UTC but the app assumes it's local time
+                        // You need to add time zone manually
+                        this.offers[i].sell_by_date =Config.convertUTCDateToLocalDate(this.offers[i].sell_by_date)
                         this.total_offers += this.offers[i].offer_qty;
                     }
 
@@ -131,9 +134,9 @@ export default class StoreOffers extends React.Component {
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View>
-                             {/* <DGText style={styles.itemSellByDateText}>{Config.i18nDateTime(thisItem.sell_by_date, true)}</DGText> */}
-                             <DGText style={styles.itemSellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText>
-                            <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText>
+                             <DGText style={styles.itemSellByDateText}>{Config.i18nDateTime(thisItem.sell_by_date, true)}</DGText>
+                             {/* <DGText style={styles.itemSellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
+                            {/*PICKUPTIME <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText> */}
                             <DGText style={styles.numOffersText}>{thisItem.offer_qty} {Config.i18n("itemsAvailable")}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>

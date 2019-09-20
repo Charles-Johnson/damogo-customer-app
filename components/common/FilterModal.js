@@ -25,8 +25,8 @@ import ApiConn from '../services/ApiConn';
 export default class FilterModal extends React.Component {
     state = {
         refreshToggle: false,
-        pickup_start_time: "18:00",  // Starting values.
-        pickup_end_time: "22:00",  // Starting values.
+        //PICKUPTIME pickup_start_time: "18:00",  // Starting values.
+        //PICKUPTIME pickup_end_time: "22:00",  // Starting values.
         storesEnabled: ["REST", "GROC", "COFF", "BAKE"],  // Starting values.
         showFavoritesOnly: false,
         showAvailableOnly: false,

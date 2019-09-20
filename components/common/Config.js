@@ -751,6 +751,16 @@ class Config {
         return newDate;
     }
 
+    /**
+    * @param {string} UTCTimeStr : "YYYY-MM-DD hh:mm:ss"
+    * @description : convert UTC time to local time
+    */
+    convertUTCDateToLocalDate(UTCTimeStr) {
+        // Datetime string from the server is in UTC but the app assumes it's local time
+        // So you have to add time zone first and then format it into ISO8601.
+        return new Date(UTCTimeStr.trim()+ " UTC").toJSON()
+    }
+
     // Gets a v4 UUID.
     getUUID(a) {
         return a           // if the placeholder was passed, return

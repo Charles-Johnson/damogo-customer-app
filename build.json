@@ -5,10 +5,10 @@
         "minor": 3,
         "maintenance": 0
     },
-    "debug": 0,
-    "apiUrl": "https://damogoapi.damogo.co.kr/",
+    "debug": 5,
+    "apiUrl": "https://damogoapi.wcoding.net:8844/", 
     "stub": false,
     "errorAlerts": false,
     "codePushEnabled": true,
-    "paymentMode": "PROD"
+    "paymentMode": "SKIP" 
 }
