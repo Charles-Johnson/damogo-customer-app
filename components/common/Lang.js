@@ -29,10 +29,10 @@ class Lang {
                 alertServerErrorText: "We’re experiencing temporary difficulty with our servers. Please try again, later!",
                 alertBadLinkingTitle: "Link",
                 alertBadLinkingText: "{{0}}",
-                alertGPSOnTitle: "Turn on GPS",
-                alertGPSOnText: "Please turn on GPS",
-                alertGPSPermissionTitle : "Location Permission",
-                alertGPSPermissionText : "Please grant location permission and try again",
+                alertLocationOffTitle: "Location is off",
+                alertLocationOffText: "Please turn on location on your device",
+                alertLocationPermissionTitle : "Location Permission",
+                alertLocationPermissionText : "Please grant location permission and try again",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
@@ -325,10 +325,10 @@ class Lang {
                 alertServerErrorText: "서버에 일시적인 문제가 있어요. 잠시 후 다시 시도해 주세요!",
                 alertBadLinkingTitle: "Link",
                 alertBadLinkingText: "{{0}}",
-                alertGPSOnTitle: "위치 기능 꺼짐",
-                alertGPSOnText: "핸드폰의 위치 기능을 켜주세요",
-                alertGPSPermissionTitle : "위치 접근 권한",
-                alertGPSPermissionText : "위치 접근 권한을 허용 후 다시 시도해주세요",
+                alertLocationOffTitle: "위치 기능 꺼짐",
+                alertLocationOffText: "핸드폰의 위치 기능을 켜주세요",
+                alertLocationPermissionTitle : "위치 접근 권한",
+                alertLocationPermissionText : "위치 접근 권한을 허용 후 다시 시도해주세요",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login

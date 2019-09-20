@@ -38,8 +38,8 @@ const ASPECT_RATIO = width / height;
 // const LATITUDE_DELTA = 0.0922;
 const LATITUDE_DELTA = 0.2;  // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
-
-const ZOOMED_LATITUDE_DELTA = 0.001;
+// const ZOOMED_LATITUDE_DELTA = 0.001;
+const ZOOMED_LATITUDE_DELTA = 0.01; // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO;
 
 const ITEM_WIDTH = 200;
@@ -48,8 +48,8 @@ export default class StoreMap extends React.Component {
 
     state = {
         region: {
-            // latitude: 37.56650,
-            latitude: 37.485789,  // To move the map view a little higher, we use a point a little south of typical Seoul center.
+            latitude: 37.56650, // center of seoul latitude
+            // latitude: 37.485789,  // To move the map view a little higher, we use a point a little south of typical Seoul center.
             longitude: 126.9780,
             latitudeDelta: LATITUDE_DELTA,
             longitudeDelta: LONGITUDE_DELTA,
@@ -86,7 +86,8 @@ export default class StoreMap extends React.Component {
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
             Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
-            // this.startWatchPosition()
+
+            // Moved this part to renderMyLocationButton
             // this.locationWatcher = navigator.geolocation.watchPosition(
             //     (position) => {
             //         Config.log(5, "StoreMap: watchPosition: position:", position);
@@ -107,7 +108,7 @@ export default class StoreMap extends React.Component {
             //     },
             //     (error)=>{
             //         Config.log(1, "StoreMap: watchPosition: error:", error);
-            //         // this.handleGPSError(error)
+            //         // this.handleLocationError(error)
             //     }
             // );
             if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
@@ -274,30 +275,35 @@ export default class StoreMap extends React.Component {
             },
             (error)=>{
                 Config.log(1, "StoreMap: focusMapToUserPosition: CATCH:", error);
-                this.handleGPSError(error)
+                this.handleLocationError(error)
             }
         );
     }
 
     async startWatchPosition(){
         if(Platform.OS==='android'){
+            // If you try to access user's location when you don't have a permission,
+            // the app sometimes crashes on Android. Check if you have the permission first.
             const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
             if (granted === PermissionsAndroid.RESULTS.GRANTED) {
                 this.focusMapToUserPosition()
             } else {
-                // this.promptForGPSPermission()
+                this.promptForLocationPermission()
             }
         }else{
+            // If the os is IOS, just try to access the user's location.
             this.focusMapToUserPosition()           
         }
-        
     }
 
     renderMyLocationButton() {
         return (
             <TouchableOpacity
                 style={styles.myLocationWrapper}
-                onPress={() => {this.startWatchPosition()}}
+                onPress={()=>{
+                    // start watching user's position when he clicks the GPS button
+                    this.startWatchPosition()
+                }}
             >
                 <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
             </TouchableOpacity>
@@ -534,10 +540,10 @@ export default class StoreMap extends React.Component {
         );
     }
 
-    promptForGPSOn() {
+    promptForLocationOff() {
         Alert.alert(
-            Config.i18n("alertGPSOnTitle"),
-            Config.i18n("alertGPSOnText"),
+            Config.i18n("alertLocationOffTitle"),
+            Config.i18n("alertLocationOffText"),
             [
                 {
                     text: Config.i18n("alertOk"), onPress: () => {}
@@ -546,10 +552,10 @@ export default class StoreMap extends React.Component {
         )
     }
 
-    promptForGPSPermission() {
+    promptForLocationPermission() {
         Alert.alert(
-            Config.i18n("alertGPSPermissionTitle"),
-            Config.i18n("alertGPSPermissionText"),
+            Config.i18n("alertLocationPermissionTitle"),
+            Config.i18n("alertLocationPermissionText"),
             [
                 {
                     text: Config.i18n("alertOk"), onPress: () => {}
@@ -558,20 +564,20 @@ export default class StoreMap extends React.Component {
         )
     }
 
-    handleGPSError = async error=>{
+    handleLocationError = async error=>{
         switch(error.code){
             case 1:{
                 // error code 1 : PERMISSION_DENIED
                 if(Platform.OS==='android'){
                     this.startWatchPosition()
                 }else{
-                    this.promptForGPSPermission()
+                    this.promptForLocationPermission()
                 }
                 break;
             }
             case 2:{
                 // error code 2 : POSITION_UNAVAILABLE
-                this.promptForGPSOn()
+                this.promptForLocationOff()
                 break;
             }
             case 3:{
