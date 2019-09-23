@@ -568,11 +568,11 @@ export default class StoreMap extends React.Component {
         switch(error.code){
             case 1:{
                 // error code 1 : PERMISSION_DENIED
-                if(Platform.OS==='android'){
-                    this.startWatchPosition()
-                }else{
+                // if(Platform.OS==='android'){
+                    // this.startWatchPosition()
+                // }else{
                     this.promptForLocationPermission()
-                }
+                // }
                 break;
             }
             case 2:{
