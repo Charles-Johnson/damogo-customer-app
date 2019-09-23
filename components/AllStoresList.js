@@ -177,7 +177,7 @@ export default class AllStoresList extends React.Component {
 
         //PICKUPTIME const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
 
-        const storeOpenHoursText = thisItem.open_hours? Config.i18n("storeOpenHours") + " " + thisItem.open_hours : ''
+        const storeOpenHoursText = Config.exists('open_hours',thisItem) ? Config.i18n("storeOpenHours") + " " + thisItem.open_hours : ''
 
         return (
             <TouchableOpacity

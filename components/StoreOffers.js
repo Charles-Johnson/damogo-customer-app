@@ -283,6 +283,27 @@ export default class StoreOffers extends React.Component {
             descriptionWrapper = (<DGText style={styles.descriptionText}>{this.store.description}</DGText>);
         }
 
+        // Business hours
+        let timesIcon = null;
+        let openHoursString = '';
+        let openDaysString = '';
+        if(Config.exists('open_hours', this.store)) openHoursString = this.store.open_hours;
+        if(Config.exists('open_days', this.store)){
+            if(openHoursString === ''){
+                openDaysString = this.store.open_days;
+            }else{
+                // add a bar separator only when open_hours exists
+                openDaysString = ' | ' + this.store.open_days;
+            }
+        }
+        // if this store has open_hours or open_days prop, show the timer icon
+        if(openHoursString!=='' || openDaysString!=='') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
+        let openTimeText =
+            <React.Fragment>
+                {timesIcon}
+                <DGText style={styles.timesText}>{openHoursString}{openDaysString}</DGText>                
+            </React.Fragment>
+
         const flatListHeader = (
             <View style={styles.listHeader}>
                 <View style={styles.upper}>
@@ -294,8 +315,9 @@ export default class StoreOffers extends React.Component {
                         </View>
                     </View>
                     <View style={styles.timesWrapper}>
-                        <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
-                        <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText>
+                        {openTimeText}
+                        {/* <DGText style={styles.timesIcon}>{'\uf017'}</DGText> */}
+                        {/* <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText> */}
                     </View>
                     <View style={styles.ratingAndFavsWrapper}>
                         <View style={styles.ratingWrapper}>
