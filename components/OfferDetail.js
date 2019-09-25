@@ -32,6 +32,7 @@ export default class OfferDetail extends React.Component {
     store_id = (Config.exists('store_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.store_id : "";
     product_id = (Config.exists('product_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.product_id : "";;
     order_id = (Config.exists('order_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.order_id : "";
+    sell_by_date = (Config.exists('sell_by_date', this.props.navigation.state.params)) ? this.props.navigation.state.params.sell_by_date : "";
     receipt_code = (Config.exists('receipt_code', this.props.navigation.state.params)) ? this.props.navigation.state.params.receipt_code : "";
 
     offer = null;
@@ -98,14 +99,15 @@ export default class OfferDetail extends React.Component {
 
         if (this.receipt_code === "") {
             // ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
-            ApiConn.getOfferDetails(this.store_id, this.product_id)
+            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, this.sell_by_date)
                 .then((results) => {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
                     // Datetime string from the server is in UTC but the app assumes it's local time
                     // You need to add time zone manually
-                    this.offer.sell_by_date =Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
+                    this.offer.sell_by_date = this.sell_by_date
+                    // this.offer.sell_by_date =Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
 
                     // If you want to default to choosing all of the offers for purchase.
                     // let newNum = 0;
@@ -259,6 +261,7 @@ export default class OfferDetail extends React.Component {
 
     buyButtonPressed(inType) {
         if (Config.sessionToken !== "") {
+            Config.log(3, "OfferDetail: buyButtonPressed: this.offer.sell_by_date:", this.offer.sell_by_date);
 
             // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
             //     [
@@ -277,7 +280,8 @@ export default class OfferDetail extends React.Component {
                 this.state.offer_qty,
                 total_price,
                 this.offer.distance,
-                callID
+                callID,
+                this.offer.sell_by_date
             )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);

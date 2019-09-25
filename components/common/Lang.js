@@ -172,6 +172,7 @@ class Lang {
                 // AllReceipts
                 allReceiptsHeader: "All Receipts",
                 itemsSold: "Sold",
+                purchasedDate : "Purchase date",
                 allReceiptsNoItemsText: "You have no purchases. Once you make a purchase, your receipts will show here.",
                 notLoggedInReceiptsTitle: "Login",
                 notLoggedInReceiptsText: "Log in to view your receipts!",
@@ -463,6 +464,7 @@ class Lang {
                 // AllReceipts
                 allReceiptsHeader: "모든 영수증 표시하기",
                 itemsSold: "재고 없음",
+                purchasedDate : "구매 일자",
                 allReceiptsNoItemsText: "현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.",
                 notLoggedInReceiptsTitle: "로그인이",
                 notLoggedInReceiptsText: "영수증을 확인하려면 로그인이 필요해요!",

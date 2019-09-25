@@ -379,8 +379,7 @@ class Config {
      * @param useShortMonthName If true, use shorted month names such as "Jan", "Aug"
      */
     i18nDateTime = function(dateTimeString, useShortMonthName){
-        const dateObj = new Date(dateTimeString) // Make a Date object
-
+        const dateObj = new Date(dateTimeString.replace(' ','T')) // Make a Date object
         const month = dateObj.getMonth();
         const date = dateObj.getDate();
         const year = dateObj.getFullYear();
@@ -758,7 +757,7 @@ class Config {
     convertUTCDateToLocalDate(UTCTimeStr) {
         // Datetime string from the server is in UTC but the app assumes it's local time
         // So you have to add time zone first and then format it into ISO8601.
-        return new Date(UTCTimeStr.trim()+ " UTC").toJSON()
+        return new Date(UTCTimeStr.trim().replace(' ', 'T')+ "Z").toJSON()
     }
 
     // Gets a v4 UUID.

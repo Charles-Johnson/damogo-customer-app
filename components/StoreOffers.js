@@ -157,7 +157,7 @@ export default class StoreOffers extends React.Component {
             return (
                 <TouchableOpacity
                     style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refreshStoreOffers: () => this.refreshList(), })}
+                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, sell_by_date: thisItem.sell_by_date, refreshStoreOffers: () => this.refreshList(), })}
                 >
                     {itemBody}
                 </TouchableOpacity>
