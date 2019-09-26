@@ -104,10 +104,10 @@ export default class OfferDetail extends React.Component {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
+                    // this.offer.sell_by_date = this.sell_by_date
                     // Datetime string from the server is in UTC but the app assumes it's local time
                     // You need to add time zone manually
-                    this.offer.sell_by_date = this.sell_by_date
-                    // this.offer.sell_by_date =Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
+                    this.offer.sell_by_date =Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
 
                     // If you want to default to choosing all of the offers for purchase.
                     // let newNum = 0;
