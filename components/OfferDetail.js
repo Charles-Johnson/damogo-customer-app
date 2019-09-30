@@ -99,15 +99,15 @@ export default class OfferDetail extends React.Component {
 
         if (this.receipt_code === "") {
             // ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
-            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, Config.convertISO8601ToSQLDate(this.sell_by_date)) // format sell_by_date before sending it
+
+            // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+            // Config.convertISO8601ToSQLDate does the work.
+            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, Config.convertISO8601ToSQLDate(this.sell_by_date))
                 .then((results) => {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
                     this.offer.sell_by_date = this.sell_by_date
-                    // Datetime string from the server is in UTC but the app assumes it's local time
-                    // You need to add time zone manually
-                    // this.offer.sell_by_date = Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
 
                     // If you want to default to choosing all of the offers for purchase.
                     // let newNum = 0;
@@ -274,6 +274,8 @@ export default class OfferDetail extends React.Component {
 
             const callID = Config.getUUID();
 
+            // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+            // Config.convertISO8601ToSQLDate does the work.
             ApiConn.createOrder(
                 this.offer.store_id,
                 this.offer.product_id,
@@ -281,7 +283,7 @@ export default class OfferDetail extends React.Component {
                 total_price,
                 this.offer.distance,
                 callID,
-                Config.convertISO8601ToSQLDate(this.offer.sell_by_date) // format the date string first
+                Config.convertISO8601ToSQLDate(this.offer.sell_by_date)
             )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);

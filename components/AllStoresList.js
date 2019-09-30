@@ -175,9 +175,8 @@ export default class AllStoresList extends React.Component {
             );
         }
         
-        // pickup_start_time and pickup_end_time is per offer now, not store. So pickupText was replaced by storeOpenHoursText, which is per store.s
-        //const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
-
+        // pickup_start_time and pickup_end_time is per offer now, not store. So pickupText was replaced by storeOpenHoursText, which is per store.
+        // const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
         const storeOpenHoursText = Config.exists('open_hours',thisItem)
         ? 
         (<React.Fragment>
