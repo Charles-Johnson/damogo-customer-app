@@ -50,7 +50,7 @@ export default class OfferDetail extends React.Component {
 
     componentDidMount() {
         Config.log(3, "OfferDetail: componentDidMount.");
-        Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code);
+        Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code, "this.sell_by_date", this.sell_by_date);
 
         if (Config.exists('action', this.props.navigation.state.params)) {
             if (this.props.navigation.state.params.action === "REVIEW") {
@@ -99,15 +99,15 @@ export default class OfferDetail extends React.Component {
 
         if (this.receipt_code === "") {
             // ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
-            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, this.sell_by_date)
+            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, Config.convertISO8601ToSQLDate(this.sell_by_date)) // format sell_by_date before sending it
                 .then((results) => {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
-                    // this.offer.sell_by_date = this.sell_by_date
+                    this.offer.sell_by_date = this.sell_by_date
                     // Datetime string from the server is in UTC but the app assumes it's local time
                     // You need to add time zone manually
-                    this.offer.sell_by_date =Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
+                    // this.offer.sell_by_date = Config.convertUTCDateToLocalDate(this.offer.sell_by_date)
 
                     // If you want to default to choosing all of the offers for purchase.
                     // let newNum = 0;
@@ -281,7 +281,7 @@ export default class OfferDetail extends React.Component {
                 total_price,
                 this.offer.distance,
                 callID,
-                this.offer.sell_by_date
+                Config.convertISO8601ToSQLDate(this.offer.sell_by_date) // format the date string first
             )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
@@ -605,9 +605,9 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
-                            <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText>
+                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText> */}
                             {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
-                            {/*PICKUPTIME <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText> */}
+                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
                             {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>

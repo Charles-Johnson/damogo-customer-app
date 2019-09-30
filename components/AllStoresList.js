@@ -174,10 +174,18 @@ export default class AllStoresList extends React.Component {
                 </View>
             );
         }
+        
+        // pickup_start_time and pickup_end_time is per offer now, not store. So pickupText was replaced by storeOpenHoursText, which is per store.s
+        //const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
 
-        //PICKUPTIME const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
-
-        const storeOpenHoursText = Config.exists('open_hours',thisItem) ? Config.i18n("storeOpenHours") + " " + thisItem.open_hours : ''
+        const storeOpenHoursText = Config.exists('open_hours',thisItem)
+        ? 
+        (<React.Fragment>
+            <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
+            <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText>
+        </React.Fragment>
+        )
+        : null;
 
         return (
             <TouchableOpacity
@@ -194,13 +202,13 @@ export default class AllStoresList extends React.Component {
                                 <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
-                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText>
-                                <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-                                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
+                                {storeOpenHoursText}
+                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText> */}
+                                {/* <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText> */}
+                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
                                 <DGText style={styles.tileStoreHoursText}> - </DGText>
                                 <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText> */}
-                                <DGText style={styles.tileStoreHoursText}>{storeOpenHoursText}</DGText>
-                                {/*PICKUPTIME <DGText style={styles.tileStoreHoursText} numberOfLines={1}>{pickupText}</DGText> */}
+                                {/* <DGText style={styles.tileStoreHoursText} numberOfLines={1}>{pickupText}</DGText> */}
                             </View>
                         </View>
                         <View style={styles.tileLowerBottom}>

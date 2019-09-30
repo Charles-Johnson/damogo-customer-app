@@ -760,6 +760,16 @@ class Config {
         return new Date(UTCTimeStr.trim().replace(' ', 'T')+ "Z").toJSON()
     }
 
+    /**
+     * @param {string} dateString
+     * @description : convert ISO8601 date to SQL format one
+     */
+    convertISO8601ToSQLDate(dateString){
+        this.log(5, "Config: convertISO8601ToSQLDate: dateString",dateString)
+        let dateObj = new Date(dateString);
+        return dateObj.toISOString().slice(0, 19).replace('T', ' ').trim()
+    }
+
     // Gets a v4 UUID.
     getUUID(a) {
         return a           // if the placeholder was passed, return
