@@ -175,13 +175,14 @@ export default class AllStoresList extends React.Component {
             );
         }
         
-        // pickup_start_time and pickup_end_time is per offer now, not store. So pickupText was replaced by storeOpenHoursText, which is per store.
         // const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
-        const storeOpenHoursText = Config.exists('open_hours',thisItem)
+        const pickupText = Config.exists('pickup_start_time',thisItem) && Config.exists('pickup_end_time', thisItem)
         ? 
         (<React.Fragment>
             <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-            <DGText style={styles.tileStoreHoursText}>{thisItem.open_hours}</DGText>
+            <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
+            <DGText style={styles.tileStoreHoursText}> - </DGText>
+            <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText>
         </React.Fragment>
         )
         : null;
@@ -201,7 +202,7 @@ export default class AllStoresList extends React.Component {
                                 <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
-                                {storeOpenHoursText}
+                                {pickupText}
                                 {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText> */}
                                 {/* <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText> */}
                                 {/* <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
