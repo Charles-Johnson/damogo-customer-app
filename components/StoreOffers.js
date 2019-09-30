@@ -136,7 +136,6 @@ export default class StoreOffers extends React.Component {
                         <View>
                              {/* <DGText style={styles.itemSellByDateText}>{Config.i18nDateTime(thisItem.sell_by_date, true)}</DGText> */}
                              {/* <DGText style={styles.itemSellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
-                            {/* PICKUPSERVER <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText> */}
                             <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText>
                             <DGText style={styles.numOffersText}>{thisItem.offer_qty} {Config.i18n("itemsAvailable")}</DGText>
                         </View>
