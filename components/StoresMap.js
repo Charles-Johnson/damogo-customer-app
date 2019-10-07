@@ -353,7 +353,7 @@ export default class StoreMap extends React.Component {
                 icon={'\uf002'}
                 iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
                 iconRight={'\uf00d'}
-                iconRightWrapperStyle={{ width: 20, paddingRight: 0, }}
+                iconRightWrapperStyle={{ width: 20, }}
                 iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
                 maxLength={50}
             />
