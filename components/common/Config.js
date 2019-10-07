@@ -1,9 +1,8 @@
 import {
-    AsyncStorage,
     Alert,
     Platform,
 } from 'react-native';
-
+import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 
 import Lang from './Lang';
@@ -414,7 +413,7 @@ class Config {
 
     //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate, valToUpdate) {
-        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
+        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate, 'AsyncStorage: ', AsyncStorage);
 
         return new Promise((resolve, reject) => {
             if (typeof keyToUpdate === 'string') {
