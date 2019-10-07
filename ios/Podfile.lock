@@ -82,13 +82,15 @@ PODS:
   - nanopb/decode (0.3.901)
   - nanopb/encode (0.3.901)
   - Protobuf (3.7.0)
-  - React (0.57.7):
-    - React/Core (= 0.57.7)
+  - React (0.59.10):
+    - React/Core (= 0.59.10)
   - react-native-webview (5.5.0):
     - React
-  - React/Core (0.57.7):
-    - yoga (= 0.57.7.React)
-  - yoga (0.57.7.React)
+  - React/Core (0.59.10):
+    - yoga (= 0.59.10.React)
+  - RNCAsyncStorage (1.6.2):
+    - React
+  - yoga (0.59.10.React)
 
 DEPENDENCIES:
   - AppCenter/Analytics (~> 1.12.0)
@@ -100,6 +102,7 @@ DEPENDENCIES:
   - GoogleMaps
   - React (from `../node_modules/react-native`)
   - react-native-webview (from `../node_modules/react-native-webview`)
+  - "RNCAsyncStorage (from `../node_modules/@react-native-community/async-storage`)"
   - yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -126,6 +129,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native"
   react-native-webview:
     :path: "../node_modules/react-native-webview"
+  RNCAsyncStorage:
+    :path: "../node_modules/@react-native-community/async-storage"
   yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -146,10 +151,11 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: 32aeca0aa144acea523e1c8e053089dec2cb98ca
   nanopb: 2901f78ea1b7b4015c860c2fdd1ea2fee1a18d48
   Protobuf: 7a877b7f3e5964e3fce995e2eb323dbc6831bb5a
-  React: 67899bbb285ceb9b4ee1c88b3991602ba5772ad2
+  React: 36d0768f9e93be2473b37e7fa64f92c1d5341eef
   react-native-webview: 964a008a311579f56d26cdb956d1860ad3d5ccfe
-  yoga: 192d724e53380b783e09b7d687a55cd8ed5188be
+  RNCAsyncStorage: 5ae4d57458804e99f73d427214442a6b10a53856
+  yoga: 684513b14b03201579ba3cee20218c9d1298b0cc
 
-PODFILE CHECKSUM: 4a535b403778bd3d0585e5cfbfbfb2f16eb57eb2
+PODFILE CHECKSUM: 02048569f788df6e96d93f9b4f0d2665a6ce20ea
 
 COCOAPODS: 1.6.1
