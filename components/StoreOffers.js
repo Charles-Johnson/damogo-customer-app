@@ -7,7 +7,8 @@ import {
     Image,
     Linking,
     Platform,
-    Alert
+    Alert,
+    ActionSheetIOS
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -309,6 +310,87 @@ export default class StoreOffers extends React.Component {
                     </View>
                 </View>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
+                    <TouchableOpacity
+                        style={{
+                            justifyContent: 'center',
+                            alignItems: 'center'
+                        }}
+                        onPress={() => {
+                            // var url = Platform.OS === 'android' ? `geo:${this.store.lat},${this.store.lon}` : `maps:${this.store.lat},${this.store.lon}?q='Label'`;
+                            // Linking.canOpenURL(url)
+                            //     .then(supported => {
+                            //         if (supported) {
+                            //             Linking.openURL(url);
+                            //         } else {
+                            //             console.log('Don\'t know how to open URI: ' + url);
+                            //         }
+                            //     })
+                            //     .catch(error => {
+                            //         Config.log(3, "Catched canopen error: ", error);
+                            //     });
+
+                            ActionSheetIOS.showActionSheetWithOptions(
+                                {
+                                    options: ['Cancel', 'KakaoMap', 'Naver Maps', 'T Map', 'Apple Maps'],
+                                    // destructiveButtonIndex: 1,
+                                    cancelButtonIndex: 0,
+                                },
+                                (buttonIndex) => {
+                                    if (buttonIndex === 1) {
+                                        Linking.canOpenURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
+                                            .then(supported => {
+                                                if (supported) {
+                                                    Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`);
+                                                } else {
+                                                    Config.log(3, 'Don\'t know how to open URI: ');
+                                                }
+                                            })
+                                            .catch(error => {
+                                                Config.log(3, "Catched canopen error: ", error);
+                                            });
+                                    } else if (buttonIndex === 2) {
+                                        Linking.canOpenURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${this.store.store_name}`)
+                                            .then(supported => {
+                                                if (supported) {
+                                                    Linking.openURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${this.store.store_name}`);
+                                                } else {
+                                                    Config.log(3, 'Don\'t know how to open URI: ');
+                                                }
+                                            })
+                                            .catch(error => {
+                                                Config.log(3, "Catched canopen error: ", error);
+                                            });
+                                    } else if (buttonIndex === 3) {
+                                        Linking.canOpenURL(`tmap://${this.store.lat},${this.store.lon}`)
+                                            .then(supported => {
+                                                if (supported) {
+                                                    Linking.openURL(`tmap://search?query=강남역`);
+                                                } else {
+                                                    Config.log(3, 'Don\'t know how to open URI: ');
+                                                }
+                                            })
+                                            .catch(error => {
+                                                Config.log(3, "Catched canopen error: ", error);
+                                            });
+                                    } else if (buttonIndex === 4) {
+                                        Linking.canOpenURL(`maps:${this.store.lat},${this.store.lon}`)
+                                            .then(supported => {
+                                                if (supported) {
+                                                    Linking.openURL(`maps:${this.store.lat},${this.store.lon}?q=${this.store.store_name}`);
+                                                } else {
+                                                    Config.log(3, 'Don\'t know how to open URI: ');
+                                                }
+                                            })
+                                            .catch(error => {
+                                                Config.log(3, "Catched canopen error: ", error);
+                                            });
+                                        // `maps:${this.store.lat},${this.store.lon}?q='Label'`
+                                    }
+                                },
+                            );
+                        }}>
+                        <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 15 }}>{'\uf5eb'}</DGText>
+                    </TouchableOpacity>
                     <TouchableOpacity
                         style={styles.midLeft}
                         onPress={() => {
