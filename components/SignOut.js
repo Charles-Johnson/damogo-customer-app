@@ -5,7 +5,7 @@ import {
 } from 'react-native'
 
 import { NavigationActions, StackActions } from 'react-navigation';
-import { GoogleSignin, statusCodes } from 'react-native-google-signin';
+// import { GoogleSignin, statusCodes } from 'react-native-google-signin';
 
 import Config from './common/Config';
 import Styles from './common/Styles';

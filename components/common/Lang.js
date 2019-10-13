@@ -32,7 +32,7 @@ class Lang {
                 // Login
                 signInText: "Sign in with your current account",
                 placeholderFullName: "Full Name",
-                placeholderPhone: "Phone",
+                placeholderPhone: "ex. ",
                 placeholderPhoneVerification: "Verification Code",
                 placeholderEmail: "Email",
                 placeholderPassword: "Password",
@@ -322,7 +322,7 @@ class Lang {
                 // Login
                 signInText: "기존 계정으로 로그인하기",
                 placeholderFullName: "이름",
-                placeholderPhone: "핸드폰 번호",
+                placeholderPhone: "",
                 placeholderPhoneVerification: "휴대폰본인인증 발생",
                 placeholderEmail: "이메일",
                 placeholderPassword: "비밀번호",

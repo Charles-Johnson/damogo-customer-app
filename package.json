@@ -17,7 +17,6 @@
     "react-native-app-intro-slider": "^1.0.1",
     "react-native-code-push": "^5.5.1",
     "react-native-firebase": "^5.1.1",
-    "react-native-google-signin": "^2.0.0",
     "react-native-image-picker": "^0.27.2",
     "react-native-maps": "0.24.2",
     "react-native-maps-super-cluster": "^1.5.0",

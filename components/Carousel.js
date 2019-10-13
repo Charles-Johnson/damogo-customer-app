@@ -22,7 +22,7 @@ export default class Carousel extends React.Component {
     };
 
     _onDone = () => {
-        this.props.navigation.navigate("Login");
+        this.props.navigation.navigate("MainDrawer");
     }
 
     _renderItem = (props) => {

@@ -16,7 +16,7 @@ import {
 } from 'react-native'
 
 // import { AccessToken, LoginManager } from 'react-native-fbsdk';
-import { GoogleSignin, statusCodes } from 'react-native-google-signin';
+// import { GoogleSignin, statusCodes } from 'react-native-google-signin';
 import firebase from 'react-native-firebase';
 
 import Config from './common/Config';
@@ -30,6 +30,7 @@ import RequestModal from './common/RequestModal';
 import ApiConn from './services/ApiConn';
 
 import { StackActions, NavigationActions } from 'react-navigation';
+import DGPhoneVerification from './common/DGPhoneVerification';
 
 
 export default class Login extends React.Component {
@@ -39,12 +40,8 @@ export default class Login extends React.Component {
         this.state = {
             toggleRefresh: false,
             requestLoading: false,  // Loading spinner.
-            email: "",
-            pass: "",
             modal: false,
-            phoneNumGoogle: ''
-            // email: "smilingkis@gmail.com",  // TODO: Remove. Hard-coded for testing.
-            // pass: "qwe123",  // TODO: Remove. Hard-coded for testing.
+            allowConfirm: false
         }
     }
 
@@ -53,15 +50,15 @@ export default class Login extends React.Component {
         // sign in => allow notification => receive user and go on 
     }
 
-    resetToMainDrawer = () => {
+    resetToCarousel = () => {
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
-            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+            actions: [NavigationActions.navigate({ routeName: 'Carousel' })],
         });
         this.props.navigation.dispatch(resetAction);
     }
 
-    onLogin = async () => {
+    onLogin = async (sessionReceived) => {
         Config.log(3, "Login: onLogin.");
 
         const trimmedEmail = this.state.email.trim();
@@ -69,17 +66,17 @@ export default class Login extends React.Component {
 
         if (trimmedEmail === "" || trimmedPass === "") { Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText")); }
         else {
-            this.setState({ requestLoading: true })
+            // this.setState({ requestLoading: true })
             try {
-                var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
-                Config.log(5, "Login: onLogin: userCredential:", userCredential);
+                // var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
+                // Config.log(5, "Login: onLogin: userCredential:", userCredential);
 
-                var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
-                Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
+                // var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+                // Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
                 // Use the API to get the sessionToken!
-                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-                Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
+                // var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
+                // Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
                 if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
                     await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
@@ -95,7 +92,7 @@ export default class Login extends React.Component {
 
                         // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-                        this.resetToMainDrawer();
+                        this.resetToCarousel();
 
                         // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                     }
@@ -201,88 +198,6 @@ export default class Login extends React.Component {
             </TouchableOpacity>
         );
     }
-    loginWithFacebook = async () => {
-        // console.log("facebook login clicked")
-        try {
-            // const result = await LoginManager.logInWithReadPermissions(['public_profile', 'email']);
-            // console.log("facebook login clicked: result: ", result)
-            //     if (result.isCancelled) {
-            //         // handle this however suites the flow of your app
-            //         throw new Error('User cancelled request');
-            //     }
-
-            //     console.log(`Login success with permissions: ${result.grantedPermissions.toString()}`);
-
-            //     // get the access token
-            //     const data = await AccessToken.getCurrentAccessToken();
-
-            //     if (!data) {
-            //         // handle this however suites the flow of your app
-            //         throw new Error('Something went wrong obtaining the users access token');
-            //     }
-
-            //     // create a new firebase credential with the token
-            //     const credential = firebase.auth.FacebookAuthProvider.credential(data.accessToken);
-            //     console.warn('credential', credential)
-
-            //     // login with credential
-            //     const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
-
-            //     console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
-        } catch (e) {
-            console.error(e);
-        }
-    }
-    loginWithGoogle = async (signUpStatus) => {
-        if (!this.state.phoneNumGoogle && signUpStatus) {
-            this.setState({ phoneModal: true, requestLoading: false });
-            return;
-        }
-
-        this.setState({ phoneModal: false, requestLoading: true });
-        try {
-            await GoogleSignin.hasPlayServices();
-            await GoogleSignin.configure({
-                scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
-                webClientId: '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
-                forceConsentPrompt: false, // [Android] if you want to show the authorization prompt at each login.
-            });
-
-            const data = await GoogleSignin.signIn();
-            const credential = firebase.auth.GoogleAuthProvider.credential(data.idToken, data.accessToken)
-            const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
-            var idTokenResult = await firebaseUserCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
-
-            if (signUpStatus && this.state.phoneNumGoogle) {
-                await ApiConn.signUp(idTokenResult.claims.name, this.state.phoneNumGoogle, idTokenResult.claims.email);
-            }
-
-            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
-                await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
-                var profileData = await ApiConn.checkinAndGetProfile();
-                if (Config.setAppData(profileData)) {
-                    ApiConn.getStores([]);
-                    await ApiConn.loadFavorites();  // Load the user favorites.
-                    this.resetToMainDrawer();
-                }
-                else {
-                    this.setState({ requestLoading: false, });
-                    throw { message: "Could not determine user." };
-                }
-            }
-            else {  // User exists, but the login already exists?
-                this.setState({ requestLoading: false });  // Always close this box after doing our work.
-                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-            }
-        } catch (error) {
-            if (error === '{"status":"ERR_05","message":"Session Error","result":[]}') {
-                this.loginWithGoogle(true)
-            }
-            this.setState({ phoneNumGoogle: '', requestLoading: false })
-            // console.log(error)
-        }
-    }
 
     showTerms = () => {
         this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
@@ -306,39 +221,12 @@ export default class Login extends React.Component {
 
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                    {this.state.phoneModal ?
-                        <Modal
-                            animationType="slide"
-                            transparent={false}
-                            visible={this.state.phoneModal}
-                            onRequestClose={() => this.closeModal()}>
-                            <SafeAreaView style={{ flex: 1, justifyContent: 'center', alignItems: 'center', marginHorizontal: 50 }}>
-                                <DGText>
-                                    {Config.I18n('verifyPhonePlease')}
-                                </DGText>
-                                <DGTextInput
-                                    // style={styles.textInputs}
-                                    value={this.state.phoneNumGoogle}
-                                    onChangeText={(val) => this.setState({ phoneNumGoogle: val })}
-                                    onEndEditing={() => this.setState({ phoneNumGoogle: this.state.phoneNumGoogle.trim() })}
-                                    placeholder={`${Config.i18n("placeholderPhone")} ex. 010-1234-1234`}
-                                    keyboardType="numeric"
-                                    icon={'\uf095'}
-                                    textContentType='telephoneNumber'
-                                    maxLength={20} />
-                                <DGButton
-                                    // style={styles.signupButton}
-                                    text={Config.i18n("alertSubmit")}
-                                    onPress={() => this.loginWithGoogle(true)}
-                                />
-                            </SafeAreaView>
-                        </Modal> : null}
                     <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps='handled' >
-                        <RequestModal
+                        {/* <RequestModal
                             visible={this.state.modal}
                             onRequestClose={() => { this.setState({ modal: false, }); }}
-                            resetToMainDrawer={this.resetToMainDrawer}
-                        />
+                            resetToCarousel={this.resetToCarousel}
+                        /> */}
                         <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, }]} behavior="padding" enabled={keyboardAvoid}>
                             <DGLanguageToggle
                                 textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
@@ -351,41 +239,17 @@ export default class Login extends React.Component {
                                     source={Config.images.damogoLogo} />
                                 <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
                             </View>
-                            <DGTextInput
-                                style={styles.inputEmail}
-                                placeholder={Config.i18n("placeholderEmail")}
-                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
-                                value={this.state.email}
-                                icon={'\uf0e0'}
-                                autoCapitalize='none'
-                                textContentType='username'
-                                maxLength={50}
-                            />
-                            <DGTextInput
-                                style={styles.inputPass}
-                                placeholder={Config.i18n("placeholderPassword")}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
-                                value={this.state.pass}
-                                icon={'\uf13e'}
-                                autoCapitalize='none'
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                maxLength={36}
-                            />
-                            <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                            <DGPhoneVerification
+                                onDone={(sessionId) => { this.onLogin(sessionId) }}
+                                setLoading={(val) => { this.setState({ requestLoading: val }) }} />
+                            {/* <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
                                 <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
-                            </TouchableOpacity>
-                            <DGButton
-                                style={styles.loginButton}
-                                text={Config.i18n("buttonSignin")}
-                                onPress={this.onLogin}
-                            />
-                            <DGButton
-                                style={styles.createButton}
-                                textStyle={styles.createButtonText}
-                                text={Config.i18n("buttonCreateAccount")}
-                                onPress={this.createAccount}
-                            />
+                            </TouchableOpacity> */}
+                            {/* <DGButton
+                                style={this.state.allowConfirm ? styles.loginButton : styles.loginButtonDisabled}
+                                text={Config.i18n("buttonConfirm")}
+                                onPress={this.state.allowConfirm ? this.onLogin : null}
+                            /> */}
                             <View style={styles.disclaimerWrapper}>
                                 <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                                 <View style={styles.disclaimerLine}>
@@ -400,17 +264,18 @@ export default class Login extends React.Component {
                                     <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                                 </View>
                             </View>
-                            <View style={styles.snsWrapper}>
+
+                            {/* <View style={styles.snsWrapper}>
                                 <View style={styles.snsTitle}>
                                     <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
                                 </View>
-                                <View style={styles.snsRow}>
-                                    {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                                    {/* {this.renderSnsCircle('\uf16d')} */}
-                                    {/* {this.renderSnsCircle('\uf099')} */}
-                                </View>
-                            </View>
+                                <View style={styles.snsRow}> */}
+                            {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                            {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
+                            {/* {this.renderSnsCircle('\uf16d')} */}
+                            {/* {this.renderSnsCircle('\uf099')} */}
+                            {/* </View>
+                            </View> */}
                         </KeyboardAvoidingView>
                     </ScrollView>
                     <TouchableOpacity
@@ -480,6 +345,12 @@ const styles = StyleSheet.create({
         marginTop: 15,
         marginBottom: 10,
         width: 275,
+    },
+    loginButtonDisabled: {
+        marginTop: 15,
+        marginBottom: 10,
+        width: 275,
+        backgroundColor: Styles.colors.disabledGrey
     },
     createButton: {
         marginTop: 30,
