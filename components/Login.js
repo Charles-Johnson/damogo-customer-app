@@ -400,17 +400,17 @@ export default class Login extends React.Component {
                                     <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                                 </View>
                             </View>
-                            <View style={styles.snsWrapper}>
+                            {/* <View style={styles.snsWrapper}>
                                 <View style={styles.snsTitle}>
                                     <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
                                 </View>
-                                <View style={styles.snsRow}>
-                                    {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                                    {/* {this.renderSnsCircle('\uf16d')} */}
-                                    {/* {this.renderSnsCircle('\uf099')} */}
-                                </View>
-                            </View>
+                                <View style={styles.snsRow}> */}
+                            {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                            {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
+                            {/* {this.renderSnsCircle('\uf16d')} */}
+                            {/* {this.renderSnsCircle('\uf099')} */}
+                            {/* </View>
+                            </View> */}
                         </KeyboardAvoidingView>
                     </ScrollView>
                     <TouchableOpacity
