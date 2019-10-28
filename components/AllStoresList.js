@@ -6,6 +6,7 @@ import {
     FlatList,
     Image,
 } from 'react-native';
+import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
@@ -15,6 +16,7 @@ import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
+import DGPopUpNews from "./common/DGPopUpNews";
 
 import ApiConn from './services/ApiConn';
 
@@ -37,6 +39,7 @@ export default class AllStoresList extends React.Component {
 
         Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
+        // TODO:
         if (typeof Config.newStoreNotification === 'function') {
             Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
             Config.notificationNavigation = null;
@@ -58,14 +61,14 @@ export default class AllStoresList extends React.Component {
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, showEmpty: (Config.allOffers.length === 0) });  // Stop the spinner! Refresh page with results!
-    }
+    };
 
     favoritesUpdatedHandler = () => {
         Config.log(3, "AllStoresList: favoritesUpdatedHandler: handler: List updated.");
 
         this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
         // this.refreshList();  // Update the list so that the numbers update, as well.
-    }
+    };
 
     refreshList = () => {
         Config.log(3, "AllStoresList: refreshList.");
@@ -75,13 +78,13 @@ export default class AllStoresList extends React.Component {
 
         Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
-    }
+    };
 
     filterPressed = () => {
         Config.log(3, "AllStoresList: filterPressed.");
 
         this.setState({ filterVisible: true });
-    }
+    };
 
     closeFilter = () => {
         Config.log(3, "AllStoresList: closeFilter.");
@@ -92,7 +95,7 @@ export default class AllStoresList extends React.Component {
         this.setState({ filterVisible: false });
 
         this.refreshList();
-    }
+    };
 
     renderHeaderTitle() {
         // Config.log(3, "AllStoresList: renderHeaderTitle.");
@@ -132,7 +135,7 @@ export default class AllStoresList extends React.Component {
             let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
             if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); } // However, there may have never been offers to begin with.
 
-            tileOverlay = (<View style={styles.thisItemNoItemsOverlay}></View>);
+            tileOverlay = (<View style={styles.thisItemNoItemsOverlay} />);
 
             picOverlay = (
                 <View style={styles.noOffersOverlayWrapper}>
@@ -180,7 +183,11 @@ export default class AllStoresList extends React.Component {
         return (
             <TouchableOpacity
                 style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
-                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}>
+                onPress={() => {
+                    this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, });
+                    // Analytics.trackEvent("Store clicked ", { "store name": thisItem.store_name });
+                    Analytics.track
+                }}>
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
                         <Image style={styles.tilePic} source={tilePic} />
@@ -250,6 +257,8 @@ export default class AllStoresList extends React.Component {
                         onPress: this.filterPressed,
                     }}
                 />
+                {/* TODO: detect visible or not */}
+
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     {(this.state.filterVisible) ? (
                         <FilterModal

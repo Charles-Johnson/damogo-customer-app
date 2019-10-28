@@ -56,7 +56,7 @@ export default class Login extends React.Component {
             actions: [NavigationActions.navigate({ routeName: 'Carousel' })],
         });
         this.props.navigation.dispatch(resetAction);
-    }
+    };
 
     onLogin = async (sessionReceived) => {
         Config.log(3, "Login: onLogin.");
@@ -120,7 +120,7 @@ export default class Login extends React.Component {
             }
         }
         // this.setState({ requestLoading: false });  // Always close this box after doing our work.  // Causes Promise warning if already navigated away, above.
-    }
+    };
 
     createAccount = () => {
         Config.log(3, "Login: createAccount.");
@@ -130,7 +130,7 @@ export default class Login extends React.Component {
         // this.props.navigation.dispatch(resetAction);
         this.props.navigation.navigate("Signup")
         // TODO: Go to sign up screens.
-    }
+    };
 
     continueWithoutLogin = () => {
         Config.log(3, "Login: continueWithoutLogin.");
@@ -142,13 +142,13 @@ export default class Login extends React.Component {
             actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
         });
         this.props.navigation.dispatch(resetAction);
-    }
+    };
     emailToDamoGo = () => {
-        // TODO check behavior of iOS ? vs & on iOS
+        // TODO: check behavior of iOS ? vs & on iOS
         Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
             Config.log(3, "Catched openURL url: ", err);
         });
-    }
+    };
     forgotPassword = () => {
         Config.log(3, "Login: forgotPassword.");
         if (this.state.email.trim() === '') {
@@ -162,7 +162,7 @@ export default class Login extends React.Component {
                 { cancelable: true }
             );
         } else {
-            let trimmedEmail = this.state.email.trim()
+            let trimmedEmail = this.state.email.trim();
             firebase.auth().sendPasswordResetEmail(trimmedEmail).then(() => {
                 Alert.alert(
                     Config.i18n('alertSentEmail'),
@@ -187,7 +187,7 @@ export default class Login extends React.Component {
 
 
 
-    }
+    };
 
     renderSnsCircle = (inIcon, onPress) => {
         return (
@@ -197,19 +197,19 @@ export default class Login extends React.Component {
                 <Text style={styles.snsIcon}>{inIcon}</Text>
             </TouchableOpacity>
         );
-    }
+    };
 
     showTerms = () => {
         this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
-    }
+    };
 
     showPrivacy = () => {
         this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") });
-    }
+    };
 
     closeModal = () => {
         this.setState({ phoneModal: false })
-    }
+    };
 
     render() {
         if (this.state.requestLoading) {
@@ -217,7 +217,7 @@ export default class Login extends React.Component {
         }
         else {
 
-            const keyboardAvoid = (Platform.OS === "ios") ? true : false;
+            const keyboardAvoid = (Platform.OS === "ios");
 
             return (
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
@@ -301,7 +301,6 @@ const styles = StyleSheet.create({
         // left: 0,
         // bottom: 0,
         // right: 0,
-        alignItems: 'center',
         backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'blue',
     },

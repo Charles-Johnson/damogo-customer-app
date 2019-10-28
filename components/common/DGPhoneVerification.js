@@ -28,7 +28,7 @@ import DGButton from './DGButton';
 // phoneNum for signup
 // 
 
-// TODO add picker for country
+// TODO: add picker for country
 // with countryCode.{values}
 export default class DGPhoneVerification extends React.Component {
     constructor(props) {
@@ -74,7 +74,7 @@ export default class DGPhoneVerification extends React.Component {
                     })
             }
             else {
-                // TODO wrong phoneNumVerification
+                // TODO: wrong phoneNumVerification
             }
 
         }

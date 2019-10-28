@@ -9,6 +9,7 @@ import {
     // Animated,
     Dimensions,
     Platform,
+    ImageBackground
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -267,14 +268,18 @@ export default class StoreMap extends React.Component {
     }
 
     renderCluster = (cluster, onPress) => {
-        Config.log(5, "StoresMap: renderCluster: cluster:", cluster);
+        Config.log(5, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!StoresMap: renderCluster: cluster:", cluster);
         // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
 
         return (
-            <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress}>
-                <View style={styles.clusterContainer}>
+            <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress} image={Config.images.filterIconPinClusterOffers}>
+                {/* <ImageBackground style={styles.pinMarkerClusterIcon} source={Config.images.filterIconPinClusterOffers} resizeMode='contain' > */}
+                {/* <Text style={styles.clusterText}>{cluster.pointCount}</Text> */}
+                {/* </ImageBackground> */}
+
+                {/* <View style={styles.clusterContainer}>
                     <Text style={styles.clusterText}>{cluster.pointCount}</Text>
-                </View>
+                </View> */}
             </Marker>
         );
     }
@@ -286,14 +291,14 @@ export default class StoreMap extends React.Component {
         if (pin.numOffers === 0) {
             thisIcon = (
                 <View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}>
-                    <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' />
+                    {/* <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' /> */}
                 </View>
             );
         }
         else {
             thisIcon = (
                 <View style={styles.pinMarkerWrapper}>
-                    <Image style={styles.pinMarkerIcon} source={Config.images.filterIconPin} resizeMode='contain' />
+                    {/* <Image style={styles.pinMarkerIcon} source={Config.images.filterIconPin} resizeMode='contain' /> */}
                     <DGText style={styles.pinMarkerIconText}>{pin.numOffers}</DGText>
                 </View>
             );
@@ -573,15 +578,16 @@ const styles = StyleSheet.create({
     },
 
     clusterContainer: {
-        width: 30,
-        height: 30,
-        padding: 6,
+        width: 34,
+        height: 34,
+        padding: 8,
         borderWidth: 1,
-        borderRadius: 15,
+        borderRadius: 17,
         alignItems: 'center',
         justifyContent: 'center',
         borderColor: Styles.colors.textBlue,
         backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: "red",
     },
     clusterText: {
         fontSize: 13,
@@ -780,6 +786,10 @@ const styles = StyleSheet.create({
     pinMarkerNoOffersIcon: {
         width: 20,
         height: 19,
+    },
+    pinMarkerClusterIcon: {
+        width: 40,
+        height: 38,
     },
     pinCallout: {
         // width: 50,

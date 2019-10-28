@@ -115,6 +115,7 @@ class Lang {
                 // Offer Details
                 offerDetailsHeader: "Offer Details",
                 offerQty: "Qty:",
+                selectQty: "Select Quantity",
                 alertOrderErrorTitle: "Sorry",
                 alertInsufficientItemsText: "There are not enuogh items to fulfill your order. Please check your quantity and try again.",
                 buttonBuy: "BUY",
@@ -402,6 +403,7 @@ class Lang {
                 // Offer Details
                 offerDetailsHeader: "제품 설명",
                 offerQty: "수량:",
+                selectQty: "수량 선택",
                 alertOrderErrorTitle: "죄송해요",
                 alertInsufficientItemsText: "매장에 재고가 부족해요. 수량을 확인 후 다시 주문해주세요",
                 buttonBuy: "구매",

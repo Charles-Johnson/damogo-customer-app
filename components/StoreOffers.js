@@ -10,7 +10,8 @@ import {
     Alert,
     ActionSheetIOS
 } from 'react-native';
-
+import Analytics from 'appcenter-analytics';
+import DGToastMessage from './common/DGToastMessage';
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
@@ -27,6 +28,8 @@ export default class StoreOffers extends React.Component {
         refreshing: false,
         refreshToggle: false,
         refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
+        toastVisible: false,
+        toastMessage: ''
     }
 
     store_id = this.props.navigation.state.params.store_id;
@@ -34,6 +37,7 @@ export default class StoreOffers extends React.Component {
     store = {};
     offers = [];
     total_offers = 0;
+    timeOut;
 
     componentDidMount() {
         Config.log(3, "StoreOffers: componentDidMount. this.store_id:", this.store_id);
@@ -191,43 +195,7 @@ export default class StoreOffers extends React.Component {
         });
     }
     linkingHandlerApps(url) {
-        // 3 ways to open FB application:
-        // appLink = `fb://profile/${faceBookId}`
-        // appLink = `fb://facewebmodal/f?href=https://www.facebook.com/pages/Arabic-House/535388983181812`
-        // appLink = `fb://page/535388983181812`
-
         let appLink = url;
-        // if (url.includes('instagram')) {
-        //     let lastSlash = url.replace(/\/$/, "");
-        //     let splitted = lastSlash.split('/');
-        //     let username = splitted[splitted.length - 1];
-        //     appLink = `instagram://user?username=${username}` // Android works
-        // }
-        // else if (url.includes('facebook')) {
-        //     if (url.includes('id=')) {
-        //         let sliced = url.slice(url.indexOf('id='))
-        //         let faceBookId = sliced.replace(/\D+/, "");
-        //         appLink = `fb://profile/${faceBookId}` // android works
-        //     } else if (url.includes('pages')) {
-        //         let lastSlash = url.replace(/\/$/, "");
-        //         let splitted = lastSlash.split('/');
-        //         let username = splitted[splitted.length - 1];
-        //         appLink = `fb://page/${username}` // android works
-        //     }
-        //     else if (url.includes('https')) {
-        //         appLink = `fb://facewebmodal/f?href=${url}` // android works
-        //     }
-        //     // other ways most likely will fail
-        // } else {
-        //     if (appLink) {
-        //         if (appLink.includes('http://')) { }
-        //         else if (appLink.includes('https://')) { }
-        //         else {
-        //             appLink = `http://${appLink}`
-        //         }
-        //     }
-        // }
-        // console.log("OPEN final? appLink: ", appLink)
         if (url.includes('instagram') || url.includes('facebook')) {
             if (url.includes('https://')) { }
             else appLink = `https://${url}`
@@ -252,6 +220,43 @@ export default class StoreOffers extends React.Component {
                 Config.log(3, "Catched canopen error: ", error);
             });
 
+    }
+    getDirectionAndroid = () => {
+        Linking.openURL(`geo:${this.store.lat},${this.store.lon}`)
+            .catch((e) => this.toast2Seconds())
+    }
+    getDirectionIOS = () => {
+        ActionSheetIOS.showActionSheetWithOptions(
+            {
+                options: ['Cancel', 'KakaoMap', 'Naver Maps', 'T Map', 'Google Maps'],
+                // destructiveButtonIndex: 1,
+                cancelButtonIndex: 0,
+            },
+            (buttonIndex) => {
+                // TODO: messages per map
+                if (buttonIndex === 1) {
+                    Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
+                        .catch((e) => this.toast2Seconds())
+                } else if (buttonIndex === 2) {
+                    Linking.openURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${Config.i18nName(this.store.store_name)}`)
+                        .catch((e) => this.toast2Seconds())
+                } else if (buttonIndex === 3) {
+                    Linking.openURL(`tmap://?rGoName=${Config.i18nName(this.store.store_name)}&rGoX=${this.store.lon}&rGoY=${this.store.lat}`)
+                        .catch((e) => this.toast2Seconds())
+                } else if (buttonIndex === 4) {
+                    Linking.openURL(`comgooglemaps://?q=${this.store.postal_address}`)
+                        .catch((e) => this.toast2Seconds())
+                }
+            },
+        );
+    }
+    // TODO: i18n
+    toast2Seconds = (message = "Can't open the app") => {
+        this.setState({ toastMessage: message, toastVisible: true })
+        if (this.timeOut) clearTimeout(this.timeOut)
+        this.timeOut = setTimeout(() => {
+            this.setState({ toastVisible: false, toastMessage: '' })
+        }, 2500);
     }
     renderStoreDetails() {
         // Store pic or default pic.        
@@ -313,83 +318,17 @@ export default class StoreOffers extends React.Component {
                     <TouchableOpacity
                         style={{
                             justifyContent: 'center',
-                            alignItems: 'center'
+                            alignItems: 'center',
+                            flex: 1,
+                            borderRightWidth: 0.5,
+                            borderRightColor: Styles.colors.lightGrey,
                         }}
                         onPress={() => {
-                            // var url = Platform.OS === 'android' ? `geo:${this.store.lat},${this.store.lon}` : `maps:${this.store.lat},${this.store.lon}?q='Label'`;
-                            // Linking.canOpenURL(url)
-                            //     .then(supported => {
-                            //         if (supported) {
-                            //             Linking.openURL(url);
-                            //         } else {
-                            //             console.log('Don\'t know how to open URI: ' + url);
-                            //         }
-                            //     })
-                            //     .catch(error => {
-                            //         Config.log(3, "Catched canopen error: ", error);
-                            //     });
-
-                            ActionSheetIOS.showActionSheetWithOptions(
-                                {
-                                    options: ['Cancel', 'KakaoMap', 'Naver Maps', 'T Map', 'Apple Maps'],
-                                    // destructiveButtonIndex: 1,
-                                    cancelButtonIndex: 0,
-                                },
-                                (buttonIndex) => {
-                                    if (buttonIndex === 1) {
-                                        Linking.canOpenURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
-                                            .then(supported => {
-                                                if (supported) {
-                                                    Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`);
-                                                } else {
-                                                    Config.log(3, 'Don\'t know how to open URI: ');
-                                                }
-                                            })
-                                            .catch(error => {
-                                                Config.log(3, "Catched canopen error: ", error);
-                                            });
-                                    } else if (buttonIndex === 2) {
-                                        Linking.canOpenURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${this.store.store_name}`)
-                                            .then(supported => {
-                                                if (supported) {
-                                                    Linking.openURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${this.store.store_name}`);
-                                                } else {
-                                                    Config.log(3, 'Don\'t know how to open URI: ');
-                                                }
-                                            })
-                                            .catch(error => {
-                                                Config.log(3, "Catched canopen error: ", error);
-                                            });
-                                    } else if (buttonIndex === 3) {
-                                        Linking.canOpenURL(`tmap://${this.store.lat},${this.store.lon}`)
-                                            .then(supported => {
-                                                if (supported) {
-                                                    Linking.openURL(`tmap://search?query=강남역`);
-                                                } else {
-                                                    Config.log(3, 'Don\'t know how to open URI: ');
-                                                }
-                                            })
-                                            .catch(error => {
-                                                Config.log(3, "Catched canopen error: ", error);
-                                            });
-                                    } else if (buttonIndex === 4) {
-                                        Linking.canOpenURL(`maps:${this.store.lat},${this.store.lon}`)
-                                            .then(supported => {
-                                                if (supported) {
-                                                    Linking.openURL(`maps:${this.store.lat},${this.store.lon}?q=${this.store.store_name}`);
-                                                } else {
-                                                    Config.log(3, 'Don\'t know how to open URI: ');
-                                                }
-                                            })
-                                            .catch(error => {
-                                                Config.log(3, "Catched canopen error: ", error);
-                                            });
-                                        // `maps:${this.store.lat},${this.store.lon}?q='Label'`
-                                    }
-                                },
-                            );
+                            // this.toast2Seconds()
+                            Platform.OS === 'android' ?
+                                this.getDirectionAndroid() : this.getDirectionIOS()
                         }}>
-                        <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 15 }}>{'\uf5eb'}</DGText>
+                        <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20 }}>{'\uf5eb'}</DGText>
                     </TouchableOpacity>
                     <TouchableOpacity
                         style={styles.midLeft}
@@ -471,6 +410,7 @@ export default class StoreOffers extends React.Component {
 
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
                 <Header style={styles.headerText}
                     left="back"
                     title={Config.i18nName(this.store.store_name)}
@@ -556,12 +496,12 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     ratingWrapper: {
-        width: 114,
+        minWidth: 114,
         // backgroundColor: 'green',
     },
     ratingStars: {
         fontFamily: Styles.fonts.awesomeSolid,
-        height: 20,
+        minHeight: 20,
         width: '100%',
         color: Styles.colors.disabledGrey,
         fontSize: 20,
@@ -598,11 +538,12 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     midLeft: {
-        flex: 1,
+        flex: 3,
         justifyContent: 'center',
         alignItems: 'center',
         borderRightWidth: 0.5,
         borderRightColor: Styles.colors.lightGrey,
+        paddingHorizontal: 10
     },
     distanceWrapper: {
         flexDirection: 'row',
@@ -618,7 +559,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     midRight: {
-        flex: 1,
+        flex: 2,
         justifyContent: 'space-around',
         alignItems: 'center',
         flexDirection: 'row'

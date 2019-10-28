@@ -64,6 +64,8 @@
 		<string>nmap</string>
 		<string>tmap</string>
 		<string>kakaomap</string>
+		<string>googlechromes</string>
+    	<string>comgooglemaps</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

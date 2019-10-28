@@ -412,6 +412,10 @@ export default class OfferDetail extends React.Component {
                 // </Picker>
 
                 <RNPickerSelect
+                    placeholder={{
+                        label: Config.i18n("selectQty"),
+                        value: null,
+                    }}
                     value={this.state.offer_qty}
                     items={allQtys}
                     style={pickerSelectStyles}
