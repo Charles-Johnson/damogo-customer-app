@@ -5,7 +5,7 @@ import {
 } from 'react-native'
 
 import { NavigationActions, StackActions } from 'react-navigation';
-import { GoogleSignin, statusCodes } from 'react-native-google-signin';
+// import { GoogleSignin, statusCodes } from 'react-native-google-signin';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -47,7 +47,7 @@ export default class SignOut extends React.Component {
                                 Notifications.unsubscribeFromFavorites();
                                 await Config.logout();
                                 // await GoogleSignin.revokeAccess();
-                                await GoogleSignin.signOut();
+                                // await GoogleSignin.signOut();
                             }
                             catch (error) {
                                 Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);
