@@ -44,9 +44,13 @@ class Config {
 
     // Default images.
     images = {
-        carouselIcon1: require('../../assets/images/carousel1.png'),
-        carouselIcon2: require('../../assets/images/carousel2.png'),
-        carouselIcon3: require('../../assets/images/carousel3.png'),
+        carouselIcon1: require('../../assets/images/carousel1.gif'),
+        carouselIcon2: require('../../assets/images/carousel2.gif'),
+        carouselIcon3: require('../../assets/images/carousel3.gif'),
+        howToIcon1: require('../../assets/images/howtouse1.png'),
+        howToIcon2: require('../../assets/images/howtouse2.png'),
+        howToIconKor2: require('../../assets/images/howtousekor2.png'),
+        howToIcon3: require('../../assets/images/howtouse3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogreyblue.png'),

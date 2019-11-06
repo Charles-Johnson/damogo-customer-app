@@ -41,7 +41,10 @@ export default class Carousel extends React.Component {
                 <Image
                     style={{
                         // width: 200,
-                        height: 200,
+                        flex: 1,
+                        minHeight: 200,
+                        maxHeight: 400
+                        // backgroundColor: 'red'
                     }}
                     resizeMode='contain'
                     source={props.icon}
@@ -86,6 +89,18 @@ export default class Carousel extends React.Component {
                     textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                     onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
                 />
+                <View
+                    style={{ position: 'absolute', top: 40, left: 35 }}>
+                    <Text
+                        style={{
+                            fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
+                            fontSize: 35,
+                            fontWeight: '900',
+                            color: Styles.colors.darkBlue2,
+                        }}>
+                        {props.position}
+                    </Text>
+                </View>
                 <View style={{
                     // height: 250,
                     // marginTop: 100,
@@ -130,6 +145,7 @@ export default class Carousel extends React.Component {
                 text: Config.i18n("slideOneText"),
                 icon: Config.images.carouselIcon1,
                 backgroundColor: Styles.colors.carouselSlide1Background,
+                position: 1
             },
             {
                 key: 'carouselTwo',
@@ -137,6 +153,7 @@ export default class Carousel extends React.Component {
                 text: Config.i18n("slideTwoText"),
                 icon: Config.images.carouselIcon2,
                 backgroundColor: Styles.colors.carouselSlide2Background,
+                position: 2
             },
             {
                 key: 'carouselThree',
@@ -144,6 +161,7 @@ export default class Carousel extends React.Component {
                 text: Config.i18n("slideThreeText"),
                 icon: Config.images.carouselIcon3,
                 backgroundColor: Styles.colors.carouselSlide3Background,
+                position: 3
             },
         ];
 
