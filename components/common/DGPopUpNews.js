@@ -5,6 +5,7 @@ import {
     TouchableOpacity,
     StyleSheet
 } from 'react-native';
+import Config from './Config';
 
 export default class DGPopUpNews extends React.Component {
 
@@ -17,11 +18,14 @@ export default class DGPopUpNews extends React.Component {
 
                     </View>
                     <View style={{ height: 75, flexDirection: 'row' }}>
-                        <TouchableOpacity style={{ flex: 1, backgroundColor: 'white', borderRightWidth: 1, borderRightColor: 'grey', zIndex: 20 }}>
-
+                        <TouchableOpacity style={{ flex: 1, backgroundColor: 'white', borderRightWidth: 1, borderRightColor: 'grey', zIndex: 20 }}
+                            onPress={() => { this.props.closeNews() }}>
+                            CLOSE
                         </TouchableOpacity>
-                        <TouchableOpacity style={{ flex: 1, backgroundColor: 'white', zIndex: 20 }}>
-
+                        <TouchableOpacity
+                            style={{ flex: 1, backgroundColor: 'white', zIndex: 20 }}
+                            onPress={() => { }}>
+                            NEVER AGAIN
                         </TouchableOpacity>
                     </View>
                 </View>

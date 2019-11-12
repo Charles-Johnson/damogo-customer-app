@@ -9,6 +9,7 @@ import {
     Linking,
     Alert,
 } from 'react-native';
+import Analytics from 'appcenter-analytics';
 
 // import { DrawerItems } from 'react-navigation';
 
@@ -35,6 +36,8 @@ export default class SideDrawer extends React.Component {
 
     // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
     gotoDrawerRoute(inRoute, inName) {
+        Analytics.trackEvent("Drawer Go To", { "To": inName });
+
         this.props.navigation.navigate(inRoute, { name: inName, });
     }
 
@@ -140,6 +143,13 @@ export default class SideDrawer extends React.Component {
                             <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSInstagram")); }}>
                                 <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
                             </TouchableOpacity>
+                        </View>
+                        <View style={{ flex: 1, justifyContent: 'flex-end', }}>
+                            <View style={{ backgroundColor: 'green', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textWhite, padding: 10 }}>
+                                <DGText style={{ color: Styles.colors.textWhite, }}>
+                                    {Config.i18n("drawerBetaMessage")}
+                                </DGText>
+                            </View>
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}

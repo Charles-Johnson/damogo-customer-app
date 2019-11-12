@@ -63,7 +63,9 @@ export default class Splash extends React.Component {
                     ApiConn.getStores([]);
 
                     await ApiConn.loadFavorites();  // Load the user favorites.
-
+                    if (await ApiConn.checkLatestNews()) {
+                        await ApiConn.loadNews();
+                    }
                     // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
                     this.moveTo("MainDrawer");
                     return;  // Short-circuit return.
@@ -88,7 +90,7 @@ export default class Splash extends React.Component {
         this.moveTo("Login");  // All is good -- probably first launch.
     }
 
-    moveTo(nextScreen) {
+    moveTo(nextScreen, props) {
         Config.log(3, "Splash: moveTo: nextScreen:", nextScreen);
         // setTimeout(() => {
         // Config.log(5, "Splash: componentDidMount: this.props.navigation:", this.props.navigation);
@@ -97,7 +99,7 @@ export default class Splash extends React.Component {
         // Go to the next page. However, don't make it possible to come back to the splash screen.
         const resetAction = StackActions.reset({
             index: 0,
-            actions: [NavigationActions.navigate({ routeName: nextScreen })],
+            actions: [NavigationActions.navigate({ routeName: nextScreen, params: props })],
         });
         this.props.navigation.dispatch(resetAction);
         // }, 500);

@@ -12,6 +12,7 @@ import {
     // Picker,
     Modal,
 } from 'react-native';
+import Analytics from 'appcenter-analytics';
 
 import RNPickerSelect from 'react-native-picker-select';
 
@@ -255,6 +256,7 @@ export default class OfferDetail extends React.Component {
     }
 
     buyButtonPressed(inType) {
+        Analytics.trackEvent("Buy button", { "type": inType === 0 ? "Korean FirstData" : inType === 1 ? "Foreign FirstData" : "TBD" });
         if (Config.sessionToken !== "") {
 
             // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
@@ -581,6 +583,7 @@ export default class OfferDetail extends React.Component {
                     </View> */}
                     <TouchableOpacity style={styles.distanceAndAddressWrapper}
                         onPress={() => {
+                            Analytics.trackEvent("Address clicked from Receipts", { "Store": Config.i18nName(this.offer.store_name) });
                             Config.newLat = parseFloat(this.offer.lat);
                             Config.newLon = parseFloat(this.offer.lon);
                             this.props.navigation.navigate('StoresMap')

@@ -157,7 +157,10 @@ export default class StoreOffers extends React.Component {
             return (
                 <TouchableOpacity
                     style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refreshStoreOffers: () => this.refreshList(), })}
+                    onPress={() => {
+                        Analytics.trackEvent("Item pressed", { "Item": `${this.store_id} ${thisItem.product_name}` });
+                        this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refreshStoreOffers: () => this.refreshList(), })
+                    }}
                 >
                     {itemBody}
                 </TouchableOpacity>
@@ -183,6 +186,8 @@ export default class StoreOffers extends React.Component {
         else return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
     }
     linkingHandlerPhone(url) {
+        Analytics.trackEvent("Call clicked", { "Phone Number": url });
+
         let handledUrl = ""
         if (Platform.OS === 'android') {
             handledUrl = `tel:${url.replace(/\D+/g, "")}`
@@ -195,6 +200,10 @@ export default class StoreOffers extends React.Component {
         });
     }
     linkingHandlerApps(url) {
+        Analytics.trackEvent("SNS clicked", { "URL": url ? url : `No address. Store id: ${this.store_id}` });
+        if (!url) {
+            return
+        }
         let appLink = url;
         if (url.includes('instagram') || url.includes('facebook')) {
             if (url.includes('https://')) { }
@@ -221,7 +230,17 @@ export default class StoreOffers extends React.Component {
             });
 
     }
+    // TODO: i18n
+    toast2Seconds = (message = "Can't open the app") => {
+        this.setState({ toastMessage: message, toastVisible: true })
+        if (this.timeOut) clearTimeout(this.timeOut)
+        this.timeOut = setTimeout(() => {
+            this.setState({ toastVisible: false, toastMessage: '' })
+        }, 2500);
+    }
     getDirectionAndroid = () => {
+        Analytics.trackEvent("Get direction Android");
+
         Linking.openURL(`geo:${this.store.lat},${this.store.lon}`)
             .catch((e) => this.toast2Seconds())
     }
@@ -234,6 +253,8 @@ export default class StoreOffers extends React.Component {
             },
             (buttonIndex) => {
                 // TODO: messages per map
+                var forAnalytics = ['Cancel', 'KakaoMap', 'Naver Maps', 'T Map', 'Google Maps']
+                Analytics.trackEvent("Get direction iOS", { "type": forAnalytics[buttonIndex] });
                 if (buttonIndex === 1) {
                     Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
                         .catch((e) => this.toast2Seconds())
@@ -250,14 +271,7 @@ export default class StoreOffers extends React.Component {
             },
         );
     }
-    // TODO: i18n
-    toast2Seconds = (message = "Can't open the app") => {
-        this.setState({ toastMessage: message, toastVisible: true })
-        if (this.timeOut) clearTimeout(this.timeOut)
-        this.timeOut = setTimeout(() => {
-            this.setState({ toastVisible: false, toastMessage: '' })
-        }, 2500);
-    }
+
     renderStoreDetails() {
         // Store pic or default pic.        
         const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
@@ -333,6 +347,8 @@ export default class StoreOffers extends React.Component {
                     <TouchableOpacity
                         style={styles.midLeft}
                         onPress={() => {
+                            Analytics.trackEvent("Address clicked from Offers", { "Store": Config.i18nName(this.store.store_name) });
+
                             Config.newLat = parseFloat(this.store.lat);
                             Config.newLon = parseFloat(this.store.lon);
                             this.props.navigation.navigate('StoresMap')

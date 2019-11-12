@@ -272,14 +272,20 @@ export default class StoreMap extends React.Component {
         // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
 
         return (
-            <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress} image={Config.images.filterIconPinClusterOffers}>
-                {/* <ImageBackground style={styles.pinMarkerClusterIcon} source={Config.images.filterIconPinClusterOffers} resizeMode='contain' > */}
-                {/* <Text style={styles.clusterText}>{cluster.pointCount}</Text> */}
-                {/* </ImageBackground> */}
+            // <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress} image={Config.images.filterIconPinClusterOffers}>
+            //     <ImageBackground style={styles.pinMarkerClusterIcon} source={Config.images.filterIconPinClusterOffers} resizeMode='contain' >
+            //         <Text style={styles.clusterText}>{cluster.pointCount}</Text>
+            //     </ImageBackground>
 
-                {/* <View style={styles.clusterContainer}>
+            //     <View style={styles.clusterContainer}>
+            //         <Text style={styles.clusterText}>{cluster.pointCount}</Text>
+            //     </View>
+            // </Marker>
+
+            <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress}>
+                <View style={styles.clusterContainer}>
                     <Text style={styles.clusterText}>{cluster.pointCount}</Text>
-                </View> */}
+                </View>
             </Marker>
         );
     }
@@ -291,14 +297,14 @@ export default class StoreMap extends React.Component {
         if (pin.numOffers === 0) {
             thisIcon = (
                 <View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}>
-                    {/* <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' /> */}
+                    <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' />
                 </View>
             );
         }
         else {
             thisIcon = (
                 <View style={styles.pinMarkerWrapper}>
-                    {/* <Image style={styles.pinMarkerIcon} source={Config.images.filterIconPin} resizeMode='contain' /> */}
+                    <Image style={styles.pinMarkerIcon} source={Config.images.filterIconPin} resizeMode='contain' />
                     <DGText style={styles.pinMarkerIconText}>{pin.numOffers}</DGText>
                 </View>
             );

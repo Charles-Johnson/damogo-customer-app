@@ -14,7 +14,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
 import DGLanguageToggle from './common/DGLanguageToggle';
-
+import { StackActions, NavigationActions } from 'react-navigation';
 
 export default class Carousel extends React.Component {
     state = {
@@ -22,7 +22,13 @@ export default class Carousel extends React.Component {
     };
 
     _onDone = () => {
-        this.props.navigation.navigate("MainDrawer");
+        // ApiConn.getStores([]);
+        // this.props.navigation.navigate("MainDrawer");
+        const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+            index: 0,
+            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+        });
+        this.props.navigation.dispatch(resetAction);
     }
 
     _renderItem = (props) => {

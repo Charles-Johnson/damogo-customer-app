@@ -112,6 +112,7 @@ class Lang {
                 drawerGuestName: "Guest",
                 drawerGuestEmail: "Sign in or create account!",
                 drawerSNSTitle: "Find us also on...",
+                drawerBetaMessage: "We’re still here! We’re working on making some necessary changes. You can continue to use our app to purchase food but please bear with us as we will have a better experience for you soon!",
                 // Offer Details
                 offerDetailsHeader: "Offer Details",
                 offerQty: "Qty:",
@@ -400,6 +401,7 @@ class Lang {
                 drawerGuestName: "둘러보기",
                 drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
                 drawerSNSTitle: "팔로우하러 가기:",
+                drawerBetaMessage: "음식 구조대 다모고팀은 서비스 안정화를 위해 업데이트를 진행하고 있습니다. 물론, 업데이트 기간에도 다모고 앱은 사용 가능합니다. 오늘도 저희와 함께해줘서 고맙습니다. 그럼 내일 또 만나요!",
                 // Offer Details
                 offerDetailsHeader: "제품 설명",
                 offerQty: "수량:",

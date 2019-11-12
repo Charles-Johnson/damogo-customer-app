@@ -66,17 +66,17 @@ export default class Login extends React.Component {
 
         if (trimmedEmail === "" || trimmedPass === "") { Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText")); }
         else {
-            // this.setState({ requestLoading: true })
+            this.setState({ requestLoading: true })
             try {
-                // var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
-                // Config.log(5, "Login: onLogin: userCredential:", userCredential);
+                var userCredential = await firebase.auth().signInWithEmailAndPassword(trimmedEmail, trimmedPass);  // Try to sign in with FB.
+                Config.log(5, "Login: onLogin: userCredential:", userCredential);
 
-                // var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
-                // Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
+                var idTokenResult = await userCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+                Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
                 // Use the API to get the sessionToken!
-                // var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-                // Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
+                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
+                Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
                 if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
                     await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
@@ -90,6 +90,7 @@ export default class Login extends React.Component {
 
                         await ApiConn.loadFavorites();  // Load the user favorites.
 
+                        await ApiConn.loadNews();
                         // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
                         this.resetToCarousel();
@@ -220,8 +221,8 @@ export default class Login extends React.Component {
             const keyboardAvoid = (Platform.OS === "ios");
 
             return (
-                <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                    <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps='handled' >
+                <View style={[Styles.common.mainContainer, styles.mainContainer,]}>
+                    <ScrollView contentContainerStyle={{ flexGrow: 1 }} style={{ width: '100%' }} keyboardShouldPersistTaps='handled' >
                         {/* <RequestModal
                             visible={this.state.modal}
                             onRequestClose={() => { this.setState({ modal: false, }); }}
@@ -239,17 +240,44 @@ export default class Login extends React.Component {
                                     source={Config.images.damogoLogo} />
                                 <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
                             </View>
-                            <DGPhoneVerification
+                            {/* <DGPhoneVerification
                                 onDone={(sessionId) => { this.onLogin(sessionId) }}
-                                setLoading={(val) => { this.setState({ requestLoading: val }) }} />
-                            {/* <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                                setLoading={(val) => { this.setState({ requestLoading: val }) }} /> */}
+                            <DGTextInput
+                                style={styles.inputEmail}
+                                placeholder={Config.i18n("placeholderEmail")}
+                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                                value={this.state.email}
+                                icon={'\uf0e0'}
+                                autoCapitalize='none'
+                                textContentType='username'
+                                maxLength={50}
+                            />
+                            <DGTextInput
+                                style={styles.inputPass}
+                                placeholder={Config.i18n("placeholderPassword")}
+                                secureTextEntry={true}  // Obscures the letters (*'s).
+                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
+                                value={this.state.pass}
+                                icon={'\uf13e'}
+                                autoCapitalize='none'
+                                textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                maxLength={36}
+                            />
+                            <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
                                 <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
-                            </TouchableOpacity> */}
-                            {/* <DGButton
-                                style={this.state.allowConfirm ? styles.loginButton : styles.loginButtonDisabled}
-                                text={Config.i18n("buttonConfirm")}
-                                onPress={this.state.allowConfirm ? this.onLogin : null}
-                            /> */}
+                            </TouchableOpacity>
+                            <DGButton
+                                style={styles.loginButton}
+                                text={Config.i18n("buttonSignin")}
+                                onPress={this.onLogin}
+                            />
+                            <DGButton
+                                style={styles.createButton}
+                                textStyle={styles.createButtonText}
+                                text={Config.i18n("buttonCreateAccount")}
+                                onPress={this.createAccount}
+                            />
                             <View style={styles.disclaimerWrapper}>
                                 <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                                 <View style={styles.disclaimerLine}>

@@ -5,6 +5,7 @@ import {
     View,
     FlatList,
     Image,
+    BackHandler,
 } from 'react-native';
 import Analytics from 'appcenter-analytics';
 
@@ -30,10 +31,22 @@ export default class AllStoresList extends React.Component {
     }
 
     allFilters = null;
+    backHandler = null;
+
+    handleBackPress = () => {
+        if (Config.filterSearch) {
+            Config.filterSearch = "";
+            this.setState({ refreshToggle: !this.state.refreshToggle }, () => { this.refreshList(); })
+            return true;
+        }
+        BackHandler.exitApp();
+        return true;
+    }
 
     componentDidMount() {
         Config.log(3, "AllStoresList: componentDidMount.");
-
+        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+        // console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ", Config.news.article_seen)
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
@@ -51,6 +64,7 @@ export default class AllStoresList extends React.Component {
 
     componentWillUnmount() {
         Config.log(3, "AllStoresList: componentWillUnmount.");
+        this.backHandler.remove()
 
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
 
@@ -82,6 +96,7 @@ export default class AllStoresList extends React.Component {
 
     filterPressed = () => {
         Config.log(3, "AllStoresList: filterPressed.");
+        Analytics.trackEvent("Filter clicked");
 
         this.setState({ filterVisible: true });
     };
@@ -89,6 +104,7 @@ export default class AllStoresList extends React.Component {
     closeFilter = () => {
         Config.log(3, "AllStoresList: closeFilter.");
         Config.log(5, "AllStoresList: closeFilter: filters:", JSON.parse(Config.filters));
+        Analytics.trackEvent("Filter closed", { "Filters": Config.filters });
 
         // this.allFilters = inFilters;
 
@@ -185,8 +201,7 @@ export default class AllStoresList extends React.Component {
                 style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
                 onPress={() => {
                     this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, });
-                    // Analytics.trackEvent("Store clicked ", { "store name": thisItem.store_name });
-                    Analytics.track
+                    Analytics.trackEvent("Store clicked", { "store name": thisItem.store_name, "orders": thisItem.offer_qty });
                 }}>
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
@@ -258,7 +273,8 @@ export default class AllStoresList extends React.Component {
                     }}
                 />
                 {/* TODO: detect visible or not */}
-
+                {/* 2 condition screen seen and article seen for close and close forever */}
+                {/* {(JSON.parse(Config.news).article_seen === "no") ? < DGPopUpNews /> : null} */}
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     {(this.state.filterVisible) ? (
                         <FilterModal

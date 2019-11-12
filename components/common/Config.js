@@ -4,6 +4,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
+import Analytics from 'appcenter-analytics';
 
 import Lang from './Lang';
 
@@ -82,7 +83,8 @@ class Config {
         "gps",
         "mute",
         "notification_enable",
-        "filters"
+        "filters",
+        "news"
     ];
 
     // default filters for "reset" buttonandfor initializing config
@@ -120,6 +122,7 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = function () {
         this.log(3, "Config: initializeConfig.");
+        Analytics.trackEvent("App launched");
 
         if (typeof BuildConfig !== "undefined" && BuildConfig !== null) {
             if (this.exists("version", BuildConfig)) {
@@ -205,7 +208,7 @@ class Config {
                     this.log(1, "Config: Initializing: filters: ", this.filters)
                 }
 
-
+                Analytics.trackEvent("App launched, Logged In", { "User": `${this['user_id']} ${this['email']}` });
                 resolve(this['sessionToken']);
             } catch (e) {
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
