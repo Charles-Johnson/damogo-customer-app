@@ -303,8 +303,8 @@ class ApiConn {
         });
     }
 
-    createOrder = function (inStoreId, inProductId, inQty, inTotalPrice, inDistance) {
-        Config.log(3, "ApiConn: createOrder: inProductId:", inProductId, "inQty:", inQty);
+    createOrder = function (inStoreId, inProductId, inQty, inTotalPrice, inDistance, callID, inSellByDate) {
+        Config.log(3, "ApiConn: createOrder: inProductId:", inProductId, "inQty:", inQty, "inSellByDate", inSellByDate);
 
         const jsonObj = {
             route: 'create_order',
@@ -316,7 +316,8 @@ class ApiConn {
                 lat: Config.lat,
                 lon: Config.lon,
                 distance: inDistance,
-                total_price: inTotalPrice
+                total_price: inTotalPrice,
+                sell_by_date : inSellByDate
             }
         }
 
@@ -418,8 +419,8 @@ class ApiConn {
         });
     }
 
-    getOfferDetails = function (inStoreId, inProductId, inOrderId) {
-        Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId);
+    getOfferDetails = function (inStoreId, inProductId, inOrderId, inSellByDate) {
+        Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId, "inSellByDate", inSellByDate);
 
         const jsonObj = {
             route: 'get_store_offer_by_id',
@@ -428,6 +429,7 @@ class ApiConn {
                 store_id: inStoreId,
                 product_id: inProductId,
                 order_id: inOrderId,
+                sell_by_date : inSellByDate
             }
         }
 

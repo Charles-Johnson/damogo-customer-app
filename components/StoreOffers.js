@@ -89,6 +89,9 @@ export default class StoreOffers extends React.Component {
 
                     this.total_offers = 0;
                     for (let i = 0; i < this.offers.length; i++) {
+                        // Datetime string from the server is in UTC but the app assumes it's local time
+                        // You need to add time zone manually
+                        this.offers[i].sell_by_date =Config.convertUTCDateToLocalDate(this.offers[i].sell_by_date)
                         this.total_offers += this.offers[i].offer_qty;
                     }
 
@@ -152,7 +155,7 @@ export default class StoreOffers extends React.Component {
             return (
                 <TouchableOpacity
                     style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, refreshStoreOffers: () => this.refreshList(), })}
+                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, sell_by_date: thisItem.sell_by_date, refreshStoreOffers: () => this.refreshList(), })}
                 >
                     {itemBody}
                 </TouchableOpacity>
@@ -277,6 +280,27 @@ export default class StoreOffers extends React.Component {
         if (this.store.description !== null && this.store.description !== '') {
             descriptionWrapper = (<DGText style={styles.descriptionText}>{this.store.description}</DGText>);
         }
+
+        // Business hours
+        let timesIcon = null;
+        let openHoursString = '';
+        let openDaysString = '';
+        if(Config.exists('open_hours', this.store)) openHoursString = this.store.open_hours;
+        if(Config.exists('open_days', this.store)){
+            if(openHoursString === ''){
+                openDaysString = this.store.open_days;
+            }else{
+                // add a bar separator only when open_hours exists
+                openDaysString = ' | ' + this.store.open_days;
+            }
+        }
+        // if this store has open_hours or open_days prop, show the timer icon
+        if(openHoursString!=='' || openDaysString!=='') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
+        let openTimeText =
+            <React.Fragment>
+                {timesIcon}
+                <DGText style={styles.timesText}>{openHoursString}{openDaysString}</DGText>                
+            </React.Fragment>
 
         const flatListHeader = (
             <View style={styles.listHeader}>
@@ -664,6 +688,9 @@ const styles = StyleSheet.create({
     },
     itemPickupText: {
         fontSize: 12,
+    },
+    itemSellByDateText : {
+        fontSize : 12
     },
     noOffersWrapper: {
         marginTop: 20,
