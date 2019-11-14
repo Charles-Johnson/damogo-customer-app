@@ -313,9 +313,8 @@ export default class StoreOffers extends React.Component {
                         </View>
                     </View>
                     <View style={styles.timesWrapper}>
-                        {openTimeText}
-                        {/* <DGText style={styles.timesIcon}>{'\uf017'}</DGText> */}
-                        {/* <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText> */}
+                        {/* <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
+                        <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText> */}
                     </View>
                     <View style={styles.ratingAndFavsWrapper}>
                         <View style={styles.ratingWrapper}>
