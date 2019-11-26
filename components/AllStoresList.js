@@ -174,18 +174,18 @@ export default class AllStoresList extends React.Component {
                 </View>
             );
         }
-        
+
         // const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
-        const pickupText = Config.exists('pickup_start_time',thisItem) && Config.exists('pickup_end_time', thisItem)
-        ? 
-        (<React.Fragment>
-            <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-            <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
-            <DGText style={styles.tileStoreHoursText}> - </DGText>
-            <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText>
-        </React.Fragment>
-        )
-        : null;
+        const pickupText = Config.exists('pickup_start_time', thisItem) && Config.exists('pickup_end_time', thisItem)
+            ?
+            (<React.Fragment>
+                <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
+                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
+                <DGText style={styles.tileStoreHoursText}> - </DGText>
+                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText>
+            </React.Fragment>
+            )
+            : null;
 
         return (
             <TouchableOpacity

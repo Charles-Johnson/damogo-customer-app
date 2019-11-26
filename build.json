@@ -2,13 +2,13 @@
     "version": {
         "status": "v",
         "major": 1,
-        "minor": 3,
-        "maintenance": 3
+        "minor": 2,
+        "maintenance": 9
     },
     "debug": 0,
-    "apiUrl": "https://damogoapi.damogo.co.kr/", 
+    "apiUrl": "https://damogoapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": false,
     "codePushEnabled": true,
-    "paymentMode": "PROD" 
+    "paymentMode": "PROD"
 }

@@ -91,7 +91,7 @@ export default class StoreOffers extends React.Component {
                     for (let i = 0; i < this.offers.length; i++) {
                         // Datetime string from the server is in UTC but the app assumes it's local time
                         // You need to add time zone manually
-                        this.offers[i].sell_by_date =Config.convertUTCDateToLocalDate(this.offers[i].sell_by_date)
+                        this.offers[i].sell_by_date = Config.convertUTCDateToLocalDate(this.offers[i].sell_by_date)
                         this.total_offers += this.offers[i].offer_qty;
                     }
 
@@ -285,21 +285,21 @@ export default class StoreOffers extends React.Component {
         let timesIcon = null;
         let openHoursString = '';
         let openDaysString = '';
-        if(Config.exists('open_hours', this.store)) openHoursString = this.store.open_hours;
-        if(Config.exists('open_days', this.store)){
-            if(openHoursString === ''){
+        if (Config.exists('open_hours', this.store)) openHoursString = this.store.open_hours;
+        if (Config.exists('open_days', this.store)) {
+            if (openHoursString === '') {
                 openDaysString = this.store.open_days;
-            }else{
+            } else {
                 // add a bar separator only when open_hours exists
                 openDaysString = ' | ' + this.store.open_days;
             }
         }
         // if this store has open_hours or open_days prop, show the timer icon
-        if(openHoursString!=='' || openDaysString!=='') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
+        if (openHoursString !== '' || openDaysString !== '') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
         let openTimeText =
             <React.Fragment>
                 {timesIcon}
-                <DGText style={styles.timesText}>{openHoursString}{openDaysString}</DGText>                
+                <DGText style={styles.timesText}>{openHoursString}{openDaysString}</DGText>
             </React.Fragment>
 
         const flatListHeader = (
@@ -689,8 +689,8 @@ const styles = StyleSheet.create({
     itemPickupText: {
         fontSize: 12,
     },
-    itemSellByDateText : {
-        fontSize : 12
+    itemSellByDateText: {
+        fontSize: 12
     },
     noOffersWrapper: {
         marginTop: 20,
