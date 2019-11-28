@@ -289,6 +289,13 @@ class Lang {
                 updateOptionalInstallButtonLabel: "Install",
                 updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
                 updateTitle: "Update available!",
+                // Get Directions
+                toastMessageInstall: "Please install {{0}} to use this feature!",
+                actionSheetCancel: "Cancel",
+                actionSheetKakaoMap: "KakaoMap ",
+                actionSheetNaverMap: "NAVER Map",
+                actionSheetTMap: "T Map",
+                actionSheetGoogleMap: "Google Maps",
         }
 
         ko = {
@@ -576,6 +583,15 @@ class Lang {
                 updateOptionalInstallButtonLabel: "지금 설치",
                 updateOptionalUpdateMessage: "새로운 버전 업데이트가 가능해요, 지금 설치할까요?",
                 updateTitle: "새로운 버전 설치가능!",
+                // Get Directions
+                toastMessageInstall: "길찾기를 이용하시려면 {{0}} 앱이 필요해요!",
+                toastMessageAndroid: "길찾기를 이용하시려면 지도 앱을 설치해주세요!",
+                actionSheetCancel: "취소",
+                actionSheetKakaoMap: "카카오맵",
+                actionSheetNaverMap: "네이버 지도",
+                actionSheetTMap: "티맵",
+                actionSheetGoogleMap: "Google 지도",
+
         }
 }
 
