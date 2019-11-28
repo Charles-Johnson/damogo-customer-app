@@ -145,7 +145,7 @@ export default class SideDrawer extends React.Component {
                             </TouchableOpacity>
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', }}>
-                            <View style={{ backgroundColor: 'green', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textWhite, padding: 10 }}>
+                            <View style={{ backgroundColor: '#DB8733', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textWhite, padding: 10 }}>
                                 <DGText style={{ color: Styles.colors.textWhite, }}>
                                     {Config.i18n("drawerBetaMessage")}
                                 </DGText>
