@@ -90,7 +90,7 @@ export default class Login extends React.Component {
 
                         await ApiConn.loadFavorites();  // Load the user favorites.
 
-                        await ApiConn.loadNews();
+                        // await ApiConn.loadNews();
                         // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
                         this.resetToCarousel();

@@ -63,9 +63,9 @@ export default class Splash extends React.Component {
                     ApiConn.getStores([]);
 
                     await ApiConn.loadFavorites();  // Load the user favorites.
-                    if (await ApiConn.checkLatestNews()) {
-                        await ApiConn.loadNews();
-                    }
+                    // if (await ApiConn.checkLatestNews()) {
+                    // await ApiConn.loadNews();
+                    // }
                     // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
                     this.moveTo("MainDrawer");
                     return;  // Short-circuit return.
