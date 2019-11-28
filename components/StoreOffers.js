@@ -230,10 +230,13 @@ export default class StoreOffers extends React.Component {
             });
 
     }
-    // TODO: i18n
-    toast2Seconds = (message = "Can't open the app") => {
+    // TODO i18n
+    toast2Seconds = (message = Config.i18n("alertErrorEmail")) => {
+        if (this.timeOut) {
+            clearTimeout(this.timeOut);
+            this.setState({ toastMessage: "", toastVisible: false })
+        }
         this.setState({ toastMessage: message, toastVisible: true })
-        if (this.timeOut) clearTimeout(this.timeOut)
         this.timeOut = setTimeout(() => {
             this.setState({ toastVisible: false, toastMessage: '' })
         }, 2500);
@@ -242,31 +245,30 @@ export default class StoreOffers extends React.Component {
         Analytics.trackEvent("Get direction Android");
 
         Linking.openURL(`geo:${this.store.lat},${this.store.lon}`)
-            .catch((e) => this.toast2Seconds())
+            .catch((e) => this.toast2Seconds(Config.i18n("toastMessageAndroid")))
     }
     getDirectionIOS = () => {
+        const allMapOptions = [Config.i18n('actionSheetCancel'), Config.i18n('actionSheetKakaoMap'), Config.i18n('actionSheetNaverMap'), Config.i18n('actionSheetTMap'), Config.i18n('actionSheetGoogleMap')]
         ActionSheetIOS.showActionSheetWithOptions(
             {
-                options: ['Cancel', 'KakaoMap', 'Naver Maps', 'T Map', 'Google Maps'],
+                options: allMapOptions,
                 // destructiveButtonIndex: 1,
                 cancelButtonIndex: 0,
             },
             (buttonIndex) => {
-                // TODO: messages per map
-                var forAnalytics = ['Cancel', 'KakaoMap', 'Naver Maps', 'T Map', 'Google Maps']
-                Analytics.trackEvent("Get direction iOS", { "type": forAnalytics[buttonIndex] });
+                Analytics.trackEvent("Get direction iOS", { "type": allMapOptions[buttonIndex] });
                 if (buttonIndex === 1) {
                     Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
-                        .catch((e) => this.toast2Seconds())
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 2) {
                     Linking.openURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${Config.i18nName(this.store.store_name)}`)
-                        .catch((e) => this.toast2Seconds())
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 3) {
                     Linking.openURL(`tmap://?rGoName=${Config.i18nName(this.store.store_name)}&rGoX=${this.store.lon}&rGoY=${this.store.lat}`)
-                        .catch((e) => this.toast2Seconds())
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 4) {
                     Linking.openURL(`comgooglemaps://?q=${this.store.postal_address}`)
-                        .catch((e) => this.toast2Seconds())
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 }
             },
         );

@@ -51,7 +51,7 @@ export default class DGToastMessage extends React.Component {
         return (
             <Animated.View
                 style={{ backgroundColor: 'rgba(52, 52, 52, 0.8)', position: 'absolute', bottom: this.moveAnimation, zIndex: 1, opacity: this.fadeAnim, width: '50%', paddingVertical: 10, borderRadius: 13, alignItems: 'center' }}>
-                <Text style={{ color: Styles.colors.textWhite, paddingHorizontal: 15 }}>
+                <Text style={{ color: Styles.colors.textWhite, paddingHorizontal: 15, textAlign: 'center' }}>
                     {this.props.message}
                 </Text>
             </Animated.View >
