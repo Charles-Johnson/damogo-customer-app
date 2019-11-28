@@ -583,7 +583,7 @@ export default class OfferDetail extends React.Component {
                     </View> */}
                     <TouchableOpacity style={styles.distanceAndAddressWrapper}
                         onPress={() => {
-                            Analytics.trackEvent("Address clicked from Receipts", { "Store": Config.i18nName(this.offer.store_name) });
+                            Analytics.trackEvent("Address clicked from Receipts/Offers", { "Store": Config.i18nName(this.offer.store_name) });
                             Config.newLat = parseFloat(this.offer.lat);
                             Config.newLon = parseFloat(this.offer.lon);
                             this.props.navigation.navigate('StoresMap')
