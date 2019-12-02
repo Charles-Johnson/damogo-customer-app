@@ -38,7 +38,7 @@ class Lang {
                 // Login
                 signInText: "Sign in with your current account",
                 placeholderFullName: "Full Name",
-                placeholderPhone: "Phone",
+                placeholderPhone: "ex. ",
                 placeholderPhoneVerification: "Verification Code",
                 placeholderEmail: "Email",
                 placeholderPassword: "Password",
@@ -95,12 +95,12 @@ class Lang {
                 alertSentEmailText: 'Please check your mail inbox!',
                 alertErrorEmail: 'Oh snap! There was an error:( Try again!',
                 // Carousel
-                slideOneTitle: "Save",
-                slideOneText: "Save up to 80% on unsold food from \nrestaurants, food stores, and bakeries \nthat would otherwise go to waste. \nSave money on delicious food while \nfighting food waste!",
-                slideTwoTitle: "Easy",
-                slideTwoText: "Easily find great food near you and \nsave money! \n Choose from a number of \nrestaurants, bakeries, grocery stores, \nconvenience stores, and café/coffee\n shops by location.",
-                slideThreeTitle: "Convenient",
-                slideThreeText: "Make purchases directly on our app\n and pick up your food during the\n allotted time. Save the planet and \nmoney with every single bite!",
+                slideOneTitle: "Follow",
+                slideOneText: "Follow❤️ your favorite stores\nto receive immediate\nnotifications on new food!",
+                slideTwoTitle: "Pick-up time",
+                slideTwoText: "Buy now and pick-up anytime\nduring store's pick-up time!",
+                slideThreeTitle: "QR Code Receipt",
+                slideThreeText: "After purchase,\nshow the store your QR code receipt!",
                 slideSkip: "Skip",
                 slideDone: "Done",
                 // SlideDrawer
@@ -115,12 +115,15 @@ class Lang {
                 drawerItemSignUp: "Sign Up",
                 drawerItemAbout: "About DamoGO",
                 drawerItemPrivacy: "Privacy Policy",
+                drawerItemShare: "Share Me!",
                 drawerGuestName: "Guest",
                 drawerGuestEmail: "Sign in or create account!",
                 drawerSNSTitle: "Find us also on...",
+                drawerBetaMessage: "We’re working on making some necessary changes. You can continue to use our app to purchase food but please bear with us as we will have a better experience for you soon!",
                 // Offer Details
                 offerDetailsHeader: "Offer Details",
                 offerQty: "Qty:",
+                selectQty: "Select Quantity",
                 alertOrderErrorTitle: "Sorry",
                 alertInsufficientItemsText: "There are not enuogh items to fulfill your order. Please check your quantity and try again.",
                 buttonBuy: "BUY",
@@ -295,6 +298,13 @@ class Lang {
                 updateOptionalInstallButtonLabel: "Install",
                 updateOptionalUpdateMessage: "An update is available. Would you like to install it?",
                 updateTitle: "Update available!",
+                // Get Directions
+                toastMessageInstall: "Please install {{0}} to use this feature!",
+                actionSheetCancel: "Cancel",
+                actionSheetKakaoMap: "KakaoMap ",
+                actionSheetNaverMap: "NAVER Map",
+                actionSheetTMap: "T Map",
+                actionSheetGoogleMap: "Google Maps",
         }
 
         ko = {
@@ -335,7 +345,7 @@ class Lang {
                 // Login
                 signInText: "기존 계정으로 로그인하기",
                 placeholderFullName: "이름",
-                placeholderPhone: "핸드폰 번호",
+                placeholderPhone: "",
                 placeholderPhoneVerification: "휴대폰본인인증 발생",
                 placeholderEmail: "이메일",
                 placeholderPassword: "비밀번호",
@@ -389,12 +399,12 @@ class Lang {
                 alertSentEmailText: '메일 받은 편지함을 확인하세요!',
                 alertErrorEmail: '앗 죄송합니다 :( 다시 한 번 시도해주세요!',
                 // Carousel
-                slideOneTitle: "식비 줄이기",
-                slideOneText: "매장(일반 음식점, 식료품점, 베이커리 등)에서 \n당일에 소진되지 못한 신선한 음식을 \n최대 80%까지 할인된 가격으로 만나보세요. \n맛있는 음식을 할인받고 먹으면서 \n버려질 위기에 처한 음식을 구하세요!",
-                slideTwoTitle: "쉽게",
-                slideTwoText: "내 주변에 있는 많은 매장에서 \n맛있는 음식들을 쉽게 만나고! \n식비도 줄일 수 있어요!",
-                slideThreeTitle: "간편하게",
-                slideThreeText: "앱에서 간편하게 구매하고 \n최대한 당일에 드세요. \n다모고를 사용하는 것만으로도 \n환경을 살릴 수 있어요.",
+                slideOneTitle: "알림신청",
+                slideOneText: "❤️ 버튼을 눌러두면,\n내가 좋아하는 매장에서 아이템이\n등록되는 즉시 알림을 받을 수 있어요!",
+                slideTwoTitle: "픽업 시간 확인",
+                slideTwoText: "앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!",
+                slideThreeTitle: "QR코드 영수증",
+                slideThreeText: "매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!",
                 slideSkip: "건너뛰기",
                 slideDone: "완료",
                 // SlideDrawer
@@ -409,12 +419,15 @@ class Lang {
                 drawerItemSignUp: "가입하기",
                 drawerItemAbout: "About DamoGO",
                 drawerItemPrivacy: "개인정보 처리방침",
+                drawerItemShare: "친구에게 공유하기",
                 drawerGuestName: "둘러보기",
                 drawerGuestEmail: "로그인하거나 신규 가입해주세요!",
                 drawerSNSTitle: "팔로우하러 가기:",
+                drawerBetaMessage: "음식 구조대 다모고팀은 서비스 안정화를 위해 업데이트를 진행하고 있습니다. 물론, 업데이트 기간에도 다모고 앱은 사용 가능합니다. 오늘도 저희와 함께해줘서 고맙습니다. 그럼 내일 또 만나요!",
                 // Offer Details
                 offerDetailsHeader: "제품 설명",
                 offerQty: "수량:",
+                selectQty: "수량 선택",
                 alertOrderErrorTitle: "죄송해요",
                 alertInsufficientItemsText: "매장에 재고가 부족해요. 수량을 확인 후 다시 주문해주세요",
                 buttonBuy: "구매",
@@ -587,6 +600,15 @@ class Lang {
                 updateOptionalInstallButtonLabel: "지금 설치",
                 updateOptionalUpdateMessage: "새로운 버전 업데이트가 가능해요, 지금 설치할까요?",
                 updateTitle: "새로운 버전 설치가능!",
+                // Get Directions
+                toastMessageInstall: "길찾기를 이용하시려면 {{0}} 앱이 필요해요!",
+                toastMessageAndroid: "길찾기를 이용하시려면 지도 앱을 설치해주세요!",
+                actionSheetCancel: "취소",
+                actionSheetKakaoMap: "카카오맵",
+                actionSheetNaverMap: "네이버 지도",
+                actionSheetTMap: "티맵",
+                actionSheetGoogleMap: "Google 지도",
+
         }
 }
 

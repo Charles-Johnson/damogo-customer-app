@@ -11,6 +11,7 @@ import {
     Platform,
     PermissionsAndroid,
     Alert
+    ImageBackground
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -311,10 +312,20 @@ export default class StoreMap extends React.Component {
     }
 
     renderCluster = (cluster, onPress) => {
-        Config.log(5, "StoresMap: renderCluster: cluster:", cluster);
+        Config.log(5, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!StoresMap: renderCluster: cluster:", cluster);
         // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
 
         return (
+            // <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress} image={Config.images.filterIconPinClusterOffers}>
+            //     <ImageBackground style={styles.pinMarkerClusterIcon} source={Config.images.filterIconPinClusterOffers} resizeMode='contain' >
+            //         <Text style={styles.clusterText}>{cluster.pointCount}</Text>
+            //     </ImageBackground>
+
+            //     <View style={styles.clusterContainer}>
+            //         <Text style={styles.clusterText}>{cluster.pointCount}</Text>
+            //     </View>
+            // </Marker>
+
             <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress}>
                 <View style={styles.clusterContainer}>
                     <Text style={styles.clusterText}>{cluster.pointCount}</Text>
@@ -606,59 +617,30 @@ export default class StoreMap extends React.Component {
                 />
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     {/* <DGPopupView */}
-                    <DGDraggableView
-                        initialDrawerPosition={400}
-                        allowLowerThanInitial={true}
-                        // allowHigherThanInitial={true}
-                        offsetHeight={24 + 50}  // Statusbar + Header
-                        renderContainerView={() => (
-                            <ClusteredMapView
-                                ref={(ref) => { this.map = ref; }}
-                                provider={"google"}
-                                style={styles.mapWrapper}
-                                data={this.state.pins}
-                                renderMarker={this.renderMarker}
-                                renderCluster={this.renderCluster}
-                                // region={this.state.region}
-                                // onRegionChange={this.onRegionChange}
-                                initialRegion={this.state.region}
-                                showsUserLocation={true}
-                            // showsMyLocationButton={true}
-                            // mapPadding={{ top: 10, right: 20, bottom: 10, left: 20, }}
-                            // showsCompass={true}
-                            // showsScale={true}
-                            >
-                                {/* <Marker coordinate={{ latitude: Config.lat, longitude: Config.lon }}>
+                    <ClusteredMapView
+                        ref={(ref) => { this.map = ref; }}
+                        provider={"google"}
+                        style={styles.mapWrapper}
+                        data={this.state.pins}
+                        renderMarker={this.renderMarker}
+                        renderCluster={this.renderCluster}
+                        // region={this.state.region}
+                        // onRegionChange={this.onRegionChange}
+                        initialRegion={this.state.region}
+                        showsUserLocation={true}
+                    // showsMyLocationButton={true}
+                    // mapPadding={{ top: 10, right: 20, bottom: 10, left: 20, }}
+                    // showsCompass={true}
+                    // showsScale={true}
+                    >
+                        {/* <Marker coordinate={{ latitude: Config.lat, longitude: Config.lon }}>
                                     <Animated.View style={[
                                         styles.pinMarkerWrapper,
                                         styles.pinMarkerWrapperEnabled,
                                         { opacity: this.state.currLocationOpacity, }
                                     ]}></Animated.View>
                                 </Marker> */}
-                            </ClusteredMapView>)}
-                    // renderDrawerView={() => ((Config.allOffers.length > 0) ?
-                    //     (<FlatList
-                    //         ref={(ref) => { this.flatListRef = ref; }}
-                    //         style={styles.flatList}
-                    //         horizontal={true}
-                    //         showsHorizontalScrollIndicator={false}
-                    //         // onViewableItemsChanged={this.onViewableItemsChanged}
-                    //         // viewabilityConfig={this.viewabilityConfig}
-                    //         data={Config.allOffers}
-                    //         renderItem={this.renderListItem}
-                    //         keyExtractor={(item, index) => index.toString()}
-                    //         extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                    //         onRefresh={this.generatePoints}  // For pull-down refreshing.
-                    //         refreshing={this.state.refreshing}
-                    //         ListHeaderComponent={() => { return (<View style={styles.gapWrapper}></View>); }}
-                    //         ListFooterComponent={() => { return (<View style={styles.gapWrapper}></View>); }} />)
-                    //     : (<TouchableOpacity
-                    //         style={[styles.itemWrapper, Styles.common.dropShadowShallow, { flex: 1, backgroundColor: Styles.colors.darkBlue1, alignItems: 'center', justifyContent: 'center' }]}
-                    //         onPress={this.filterPressed}>
-                    //         <DGText style={[styles.itemNameText, { textAlign: 'center', }]}>{Config.i18n("emptyOffersList")}</DGText>
-                    //     </TouchableOpacity>)
-                    // )}
-                    />
+                    </ClusteredMapView>
                     {this.renderMyLocationButton()}
                 </View>
                 {(this.state.filterVisible) ? (
@@ -696,15 +678,16 @@ const styles = StyleSheet.create({
     },
 
     clusterContainer: {
-        width: 30,
-        height: 30,
-        padding: 6,
+        width: 34,
+        height: 34,
+        padding: 8,
         borderWidth: 1,
-        borderRadius: 15,
+        borderRadius: 17,
         alignItems: 'center',
         justifyContent: 'center',
         borderColor: Styles.colors.textBlue,
         backgroundColor: Styles.colors.backgroundWhite,
+        // backgroundColor: "red",
     },
     clusterText: {
         fontSize: 13,
@@ -903,6 +886,10 @@ const styles = StyleSheet.create({
     pinMarkerNoOffersIcon: {
         width: 20,
         height: 19,
+    },
+    pinMarkerClusterIcon: {
+        width: 40,
+        height: 38,
     },
     pinCallout: {
         // width: 50,

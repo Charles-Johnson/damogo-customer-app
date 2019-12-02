@@ -7,9 +7,11 @@ import {
     Image,
     Linking,
     Platform,
-    Alert
+    Alert,
+    ActionSheetIOS
 } from 'react-native';
-
+import Analytics from 'appcenter-analytics';
+import DGToastMessage from './common/DGToastMessage';
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
@@ -26,6 +28,8 @@ export default class StoreOffers extends React.Component {
         refreshing: false,
         refreshToggle: false,
         refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
+        toastVisible: false,
+        toastMessage: ''
     }
 
     store_id = this.props.navigation.state.params.store_id;
@@ -33,6 +37,7 @@ export default class StoreOffers extends React.Component {
     store = {};
     offers = [];
     total_offers = 0;
+    timeOut;
 
     componentDidMount() {
         Config.log(3, "StoreOffers: componentDidMount. this.store_id:", this.store_id);
@@ -155,7 +160,10 @@ export default class StoreOffers extends React.Component {
             return (
                 <TouchableOpacity
                     style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                    onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, sell_by_date: thisItem.sell_by_date, refreshStoreOffers: () => this.refreshList(), })}
+                    onPress={() => {
+                        Analytics.trackEvent("Item pressed", { "Item": `${this.store_id} ${thisItem.product_name}` });
+                        this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, sell_by_date: thisItem.sell_by_date, refreshStoreOffers: () => this.refreshList(), })}
+                    }
                 >
                     {itemBody}
                 </TouchableOpacity>
@@ -181,6 +189,8 @@ export default class StoreOffers extends React.Component {
         else return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
     }
     linkingHandlerPhone(url) {
+        Analytics.trackEvent("Call clicked", { "Phone Number": url });
+
         let handledUrl = ""
         if (Platform.OS === 'android') {
             handledUrl = `tel:${url.replace(/\D+/g, "")}`
@@ -193,43 +203,11 @@ export default class StoreOffers extends React.Component {
         });
     }
     linkingHandlerApps(url) {
-        // 3 ways to open FB application:
-        // appLink = `fb://profile/${faceBookId}`
-        // appLink = `fb://facewebmodal/f?href=https://www.facebook.com/pages/Arabic-House/535388983181812`
-        // appLink = `fb://page/535388983181812`
-
+        Analytics.trackEvent("SNS clicked", { "URL": url ? url : `No address. Store id: ${this.store_id}` });
+        if (!url) {
+            return
+        }
         let appLink = url;
-        // if (url.includes('instagram')) {
-        //     let lastSlash = url.replace(/\/$/, "");
-        //     let splitted = lastSlash.split('/');
-        //     let username = splitted[splitted.length - 1];
-        //     appLink = `instagram://user?username=${username}` // Android works
-        // }
-        // else if (url.includes('facebook')) {
-        //     if (url.includes('id=')) {
-        //         let sliced = url.slice(url.indexOf('id='))
-        //         let faceBookId = sliced.replace(/\D+/, "");
-        //         appLink = `fb://profile/${faceBookId}` // android works
-        //     } else if (url.includes('pages')) {
-        //         let lastSlash = url.replace(/\/$/, "");
-        //         let splitted = lastSlash.split('/');
-        //         let username = splitted[splitted.length - 1];
-        //         appLink = `fb://page/${username}` // android works
-        //     }
-        //     else if (url.includes('https')) {
-        //         appLink = `fb://facewebmodal/f?href=${url}` // android works
-        //     }
-        //     // other ways most likely will fail
-        // } else {
-        //     if (appLink) {
-        //         if (appLink.includes('http://')) { }
-        //         else if (appLink.includes('https://')) { }
-        //         else {
-        //             appLink = `http://${appLink}`
-        //         }
-        //     }
-        // }
-        // console.log("OPEN final? appLink: ", appLink)
         if (url.includes('instagram') || url.includes('facebook')) {
             if (url.includes('https://')) { }
             else appLink = `https://${url}`
@@ -255,6 +233,50 @@ export default class StoreOffers extends React.Component {
             });
 
     }
+
+    toast2Seconds = (message = Config.i18n("alertErrorEmail")) => {
+        if (this.timeOut) {
+            clearTimeout(this.timeOut);
+            this.setState({ toastMessage: "", toastVisible: false })
+        }
+        this.setState({ toastMessage: message, toastVisible: true })
+        this.timeOut = setTimeout(() => {
+            this.setState({ toastVisible: false, toastMessage: '' })
+        }, 2500);
+    }
+    getDirectionAndroid = () => {
+        Analytics.trackEvent("Get direction Android");
+
+        Linking.openURL(`geo:${this.store.lat},${this.store.lon}`)
+            .catch((e) => this.toast2Seconds(Config.i18n("toastMessageAndroid")))
+    }
+    getDirectionIOS = () => {
+        const allMapOptions = [Config.i18n('actionSheetCancel'), Config.i18n('actionSheetKakaoMap'), Config.i18n('actionSheetNaverMap'), Config.i18n('actionSheetTMap'), Config.i18n('actionSheetGoogleMap')]
+        ActionSheetIOS.showActionSheetWithOptions(
+            {
+                options: allMapOptions,
+                // destructiveButtonIndex: 1,
+                cancelButtonIndex: 0,
+            },
+            (buttonIndex) => {
+                Analytics.trackEvent("Get direction iOS", { "type": allMapOptions[buttonIndex] });
+                if (buttonIndex === 1) {
+                    Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
+                } else if (buttonIndex === 2) {
+                    Linking.openURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${Config.i18nName(this.store.store_name)}`)
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
+                } else if (buttonIndex === 3) {
+                    Linking.openURL(`tmap://?rGoName=${Config.i18nName(this.store.store_name)}&rGoX=${this.store.lon}&rGoY=${this.store.lat}`)
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
+                } else if (buttonIndex === 4) {
+                    Linking.openURL(`comgooglemaps://?q=${this.store.postal_address}`)
+                        .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
+                }
+            },
+        );
+    }
+
     renderStoreDetails() {
         // Store pic or default pic.        
         const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
@@ -334,8 +356,25 @@ export default class StoreOffers extends React.Component {
                 </View>
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <TouchableOpacity
+                        style={{
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            flex: 1,
+                            borderRightWidth: 0.5,
+                            borderRightColor: Styles.colors.lightGrey,
+                        }}
+                        onPress={() => {
+                            // this.toast2Seconds()
+                            Platform.OS === 'android' ?
+                                this.getDirectionAndroid() : this.getDirectionIOS()
+                        }}>
+                        <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20 }}>{'\uf5eb'}</DGText>
+                    </TouchableOpacity>
+                    <TouchableOpacity
                         style={styles.midLeft}
                         onPress={() => {
+                            Analytics.trackEvent("Address clicked from Offers", { "Store": Config.i18nName(this.store.store_name) });
+
                             Config.newLat = parseFloat(this.store.lat);
                             Config.newLon = parseFloat(this.store.lon);
                             this.props.navigation.navigate('StoresMap')
@@ -413,6 +452,7 @@ export default class StoreOffers extends React.Component {
 
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
                 <Header style={styles.headerText}
                     left="back"
                     title={Config.i18nName(this.store.store_name)}
@@ -498,12 +538,12 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     ratingWrapper: {
-        width: 114,
+        minWidth: 114,
         // backgroundColor: 'green',
     },
     ratingStars: {
         fontFamily: Styles.fonts.awesomeSolid,
-        height: 20,
+        minHeight: 20,
         width: '100%',
         color: Styles.colors.disabledGrey,
         fontSize: 20,
@@ -540,11 +580,12 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     midLeft: {
-        flex: 1,
+        flex: 3,
         justifyContent: 'center',
         alignItems: 'center',
         borderRightWidth: 0.5,
         borderRightColor: Styles.colors.lightGrey,
+        paddingHorizontal: 10
     },
     distanceWrapper: {
         flexDirection: 'row',
@@ -560,7 +601,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     midRight: {
-        flex: 1,
+        flex: 2,
         justifyContent: 'space-around',
         alignItems: 'center',
         flexDirection: 'row'

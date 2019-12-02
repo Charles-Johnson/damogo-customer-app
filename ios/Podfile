@@ -48,7 +48,7 @@ target 'damogoCust' do
   # pod 'react-native-maps', :path => '../node_modules/react-native-maps'
   # pod 'react-native-google-maps', :path => '../node_modules/react-native-maps'
 
-  pod 'RNGoogleSignin', :path => '../node_modules/react-native-google-signin'
+  pod 'RNCAsyncStorage', :path => '../node_modules/@react-native-community/async-storage'
 
   target 'damogoCustTests' do
     inherit! :search_paths

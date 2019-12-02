@@ -1,10 +1,10 @@
 import {
-    AsyncStorage,
     Alert,
     Platform,
 } from 'react-native';
-
+import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
+import Analytics from 'appcenter-analytics';
 
 import Lang from './Lang';
 
@@ -45,9 +45,13 @@ class Config {
 
     // Default images.
     images = {
-        carouselIcon1: require('../../assets/images/carousel1.png'),
-        carouselIcon2: require('../../assets/images/carousel2.png'),
-        carouselIcon3: require('../../assets/images/carousel3.png'),
+        carouselIcon1: require('../../assets/images/carousel1.gif'),
+        carouselIcon2: require('../../assets/images/carousel2.gif'),
+        carouselIcon3: require('../../assets/images/carousel3.gif'),
+        howToIcon1: require('../../assets/images/howtouse1.png'),
+        howToIcon2: require('../../assets/images/howtouse2.png'),
+        howToIconKor2: require('../../assets/images/howtousekor2.png'),
+        howToIcon3: require('../../assets/images/howtouse3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogreyblue.png'),
@@ -70,7 +74,7 @@ class Config {
     fliters = [];
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
-    // TODO change notifications, gps to notification_enable in other files
+    // TODO: change notifications, gps to notification_enable in other files
     allAsyncKeys = [
         "sessionToken",
         "user_id",
@@ -79,7 +83,8 @@ class Config {
         "gps",
         "mute",
         "notification_enable",
-        "filters"
+        "filters",
+        "news"
     ];
 
     // default filters for "reset" buttonandfor initializing config
@@ -117,6 +122,7 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = function () {
         this.log(3, "Config: initializeConfig.");
+        Analytics.trackEvent("App launched");
 
         if (typeof BuildConfig !== "undefined" && BuildConfig !== null) {
             if (this.exists("version", BuildConfig)) {
@@ -202,7 +208,7 @@ class Config {
                     this.log(1, "Config: Initializing: filters: ", this.filters)
                 }
 
-
+                Analytics.trackEvent("App launched, Logged In", { "User": `${this['user_id']} ${this['email']}` });
                 resolve(this['sessionToken']);
             } catch (e) {
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
@@ -439,7 +445,7 @@ class Config {
 
     //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate, valToUpdate) {
-        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
+        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate, 'AsyncStorage: ', AsyncStorage);
 
         return new Promise((resolve, reject) => {
             if (typeof keyToUpdate === 'string') {

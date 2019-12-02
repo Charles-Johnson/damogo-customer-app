@@ -8,7 +8,9 @@ import {
     Image,
     Linking,
     Alert,
+    Share
 } from 'react-native';
+import Analytics from 'appcenter-analytics';
 
 // import { DrawerItems } from 'react-navigation';
 
@@ -35,6 +37,8 @@ export default class SideDrawer extends React.Component {
 
     // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
     gotoDrawerRoute(inRoute, inName) {
+        Analytics.trackEvent("Drawer Go To", { "To": inName });
+
         this.props.navigation.navigate(inRoute, { name: inName, });
     }
 
@@ -87,6 +91,25 @@ export default class SideDrawer extends React.Component {
         );
     }
 
+    shareApp = async () => {
+        try {
+            Share.share({ message: 'test message' })
+                .then((result) => {
+                    if (result.action === Share.sharedAction) {
+                        if (result.activityType) {
+                            // shared with activity type of result.activityType
+                        } else {
+                            // shared
+                        }
+                    } else if (result.action === Share.dismissedAction) {
+                        // dismissed
+                    }
+                })
+        } catch (e) {
+            alert(e)
+        }
+    }
+
     render() {
         // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
@@ -131,6 +154,14 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('AboutDamogo')}
                             {this.renderDrawerItem('TermsConditions')}
                             {this.renderDrawerItem('PrivacyPolicy')}
+
+                            <TouchableOpacity style={styles.drawerItemWrapper} onPress={this.shareApp}>
+                                <View style={styles.drawerItemIconWrapper}>
+                                    <DGText style={styles.drawerItemIcon}>{'\uf1e0'}</DGText>
+                                </View>
+                                <DGText style={styles.drawerItemText}>{Config.i18n('drawerItemShare')}</DGText>
+                            </TouchableOpacity>
+
                         </View>
                         <View style={styles.linkDrawers}>
                             <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>
@@ -140,6 +171,17 @@ export default class SideDrawer extends React.Component {
                             <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSInstagram")); }}>
                                 <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
                             </TouchableOpacity>
+                        </View>
+                        <View style={{ flex: 1, justifyContent: 'flex-end', }}>
+                            {/* // TODO Refactor to API call */}
+                            <View style={{ backgroundColor: 'white', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textBlue, padding: 10, }}>
+                                <DGText style={{ color: Styles.colors.textBlue, fontWeight: '800' }}>
+                                    We are still here!
+                                </DGText>
+                                <DGText style={{ color: Styles.colors.textBlue, }}>
+                                    {Config.i18n("drawerBetaMessage")}
+                                </DGText>
+                            </View>
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}

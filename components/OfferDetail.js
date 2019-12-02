@@ -12,6 +12,7 @@ import {
     // Picker,
     Modal,
 } from 'react-native';
+import Analytics from 'appcenter-analytics';
 
 import RNPickerSelect from 'react-native-picker-select';
 
@@ -260,6 +261,7 @@ export default class OfferDetail extends React.Component {
     }
 
     buyButtonPressed(inType) {
+        Analytics.trackEvent("Buy button", { "type": inType === 0 ? "Korean FirstData" : inType === 1 ? "Foreign FirstData" : "TBD" });
         if (Config.sessionToken !== "") {
             Config.log(3, "OfferDetail: buyButtonPressed: this.offer.sell_by_date:", this.offer.sell_by_date);
 
@@ -421,6 +423,10 @@ export default class OfferDetail extends React.Component {
                 // </Picker>
 
                 <RNPickerSelect
+                    placeholder={{
+                        label: Config.i18n("selectQty"),
+                        value: null,
+                    }}
                     value={this.state.offer_qty}
                     items={allQtys}
                     style={pickerSelectStyles}
@@ -584,7 +590,13 @@ export default class OfferDetail extends React.Component {
                         <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                         <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                     </View> */}
-                    <View style={styles.distanceAndAddressWrapper}>
+                    <TouchableOpacity style={styles.distanceAndAddressWrapper}
+                        onPress={() => {
+                            Analytics.trackEvent("Address clicked from Receipts/Offers", { "Store": Config.i18nName(this.offer.store_name) });
+                            Config.newLat = parseFloat(this.offer.lat);
+                            Config.newLon = parseFloat(this.offer.lon);
+                            this.props.navigation.navigate('StoresMap')
+                        }}>
                         <View style={styles.storeAndDistanceWrapper}>
                             <DGText style={styles.storeNameText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.postalAddressText}>{this.offer.postal_address}</DGText>
@@ -593,7 +605,7 @@ export default class OfferDetail extends React.Component {
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
                             <DGText style={styles.distanceText}>{this.offer.distance}{Config.i18n("storeDistance")}</DGText>
                         </View>
-                    </View>
+                    </TouchableOpacity>
                 </View>
                 <View style={styles.productNameWrapper}>
                     <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
