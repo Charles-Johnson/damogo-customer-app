@@ -9,6 +9,8 @@ import {
     // Animated,
     Dimensions,
     Platform,
+    PermissionsAndroid,
+    Alert
     ImageBackground
 } from 'react-native';
 
@@ -37,8 +39,8 @@ const ASPECT_RATIO = width / height;
 // const LATITUDE_DELTA = 0.0922;
 const LATITUDE_DELTA = 0.2;  // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
-
-const ZOOMED_LATITUDE_DELTA = 0.001;
+// const ZOOMED_LATITUDE_DELTA = 0.001;
+const ZOOMED_LATITUDE_DELTA = 0.01; // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO;
 
 const ITEM_WIDTH = 200;
@@ -47,8 +49,8 @@ export default class StoreMap extends React.Component {
 
     state = {
         region: {
-            // latitude: 37.56650,
-            latitude: 37.485789,  // To move the map view a little higher, we use a point a little south of typical Seoul center.
+            latitude: 37.56650, // center of seoul latitude
+            // latitude: 37.485789,  // To move the map view a little higher, we use a point a little south of typical Seoul center.
             longitude: 126.9780,
             latitudeDelta: LATITUDE_DELTA,
             longitudeDelta: LONGITUDE_DELTA,
@@ -85,26 +87,31 @@ export default class StoreMap extends React.Component {
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
             Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
-            this.locationWatcher = navigator.geolocation.watchPosition(
-                (position) => {
-                    Config.log(5, "StoreMap: watchPosition: position:", position);
-                    // Update the app's copies of the lat/lon.
-                    Config.lat = position.coords.latitude;
-                    Config.lon = position.coords.longitude;
 
+            // Moved this part to renderMyLocationButton
+            // this.locationWatcher = navigator.geolocation.watchPosition(
+            //     (position) => {
+            //         Config.log(5, "StoreMap: watchPosition: position:", position);
+            //         // Update the app's copies of the lat/lon.
+            //         Config.lat = position.coords.latitude;
+            //         Config.lon = position.coords.longitude;
 
-                    // Update the map.
-                    // this.setState({
-                    //     region: {
-                    //         latitude: position.coords.latitude,
-                    //         longitude: position.coords.longitude,
-                    //         latitudeDelta: LATITUDE_DELTA,
-                    //         longitudeDelta: LONGITUDE_DELTA,
-                    //     }
-                    // });
+            //         // Update the map.
+            //         // this.setState({
+            //         //     region: {
+            //         //         latitude: position.coords.latitude,
+            //         //         longitude: position.coords.longitude,
+            //         //         latitudeDelta: LATITUDE_DELTA,
+            //         //         longitudeDelta: LONGITUDE_DELTA,
+            //         //     }
+            //         // });
 
-                }
-            );
+            //     },
+            //     (error)=>{
+            //         Config.log(1, "StoreMap: watchPosition: error:", error);
+            //         // this.handleLocationError(error)
+            //     }
+            // );
             if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
                 this.map.getMapRef().animateToRegion({
                     latitude: Config.newLat,
@@ -247,19 +254,56 @@ export default class StoreMap extends React.Component {
         this.map.getMapRef().animateToRegion(newRegion, 500);
     }
 
+    focusMapToUserPosition(){
+        if (this.locationWatcher !== null) {
+            // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
+            navigator.geolocation.clearWatch(this.locationWatcher);
+            navigator.geolocation.stopObserving();
+            this.locationWatcher = null;
+        }
+        this.locationWatcher = navigator.geolocation.watchPosition(
+            (position) => {
+                // Update the app's copies of the lat/lon.
+                Config.lat = position.coords.latitude;
+                Config.lon = position.coords.longitude;
+                const newRegion = {
+                    latitude: Config.lat,
+                    longitude: Config.lon,
+                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+                };
+                setTimeout(() => this.map.mapview.animateToRegion(newRegion, 500), 10);
+            },
+            (error)=>{
+                Config.log(1, "StoreMap: focusMapToUserPosition: CATCH:", error);
+                this.handleLocationError(error)
+            }
+        );
+    }
+
+    async startWatchPosition(){
+        if(Platform.OS==='android'){
+            // If you try to access user's location when you don't have a permission,
+            // the app sometimes crashes on Android. Check if you have the permission first.
+            const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
+            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+                this.focusMapToUserPosition()
+            } else {
+                this.promptForLocationPermission()
+            }
+        }else{
+            // If the os is IOS, just try to access the user's location.
+            this.focusMapToUserPosition()           
+        }
+    }
+
     renderMyLocationButton() {
         return (
             <TouchableOpacity
                 style={styles.myLocationWrapper}
-                onPress={() => {
-                    Config.log(5, "StoresMap: renderMyLocationButton: onPress: Center on current position.");
-                    const newRegion = {
-                        latitude: Config.lat,
-                        longitude: Config.lon,
-                        latitudeDelta: ZOOMED_LATITUDE_DELTA,
-                        longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                    };
-                    setTimeout(() => this.map.mapview.animateToRegion(newRegion, 500), 10);
+                onPress={()=>{
+                    // start watching user's position when he clicks the GPS button
+                    this.startWatchPosition()
                 }}
             >
                 <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
@@ -505,6 +549,56 @@ export default class StoreMap extends React.Component {
                 </View> */}
             </TouchableOpacity>
         );
+    }
+
+    promptForLocationOff() {
+        Alert.alert(
+            Config.i18n("alertLocationOffTitle"),
+            Config.i18n("alertLocationOffText"),
+            [
+                {
+                    text: Config.i18n("alertOk"), onPress: () => {}
+                },
+            ]
+        )
+    }
+
+    promptForLocationPermission() {
+        Alert.alert(
+            Config.i18n("alertLocationPermissionTitle"),
+            Config.i18n("alertLocationPermissionText"),
+            [
+                {
+                    text: Config.i18n("alertOk"), onPress: () => {}
+                },
+            ]
+        )
+    }
+
+    handleLocationError = async error=>{
+        switch(error.code){
+            case 1:{
+                // error code 1 : PERMISSION_DENIED
+                // if(Platform.OS==='android'){
+                    // this.startWatchPosition()
+                // }else{
+                    this.promptForLocationPermission()
+                // }
+                break;
+            }
+            case 2:{
+                // error code 2 : POSITION_UNAVAILABLE
+                this.promptForLocationOff()
+                break;
+            }
+            case 3:{
+                // error code 3 : TIMEOUT
+                break;
+            }
+            default:{
+                break;
+            }
+        }
     }
 
     render() {

@@ -33,6 +33,7 @@ export default class OfferDetail extends React.Component {
     store_id = (Config.exists('store_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.store_id : "";
     product_id = (Config.exists('product_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.product_id : "";;
     order_id = (Config.exists('order_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.order_id : "";
+    sell_by_date = (Config.exists('sell_by_date', this.props.navigation.state.params)) ? this.props.navigation.state.params.sell_by_date : "";
     receipt_code = (Config.exists('receipt_code', this.props.navigation.state.params)) ? this.props.navigation.state.params.receipt_code : "";
 
     offer = null;
@@ -50,7 +51,7 @@ export default class OfferDetail extends React.Component {
 
     componentDidMount() {
         Config.log(3, "OfferDetail: componentDidMount.");
-        Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code);
+        Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code, "this.sell_by_date", this.sell_by_date);
 
         if (Config.exists('action', this.props.navigation.state.params)) {
             if (this.props.navigation.state.params.action === "REVIEW") {
@@ -99,11 +100,15 @@ export default class OfferDetail extends React.Component {
 
         if (this.receipt_code === "") {
             // ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
-            ApiConn.getOfferDetails(this.store_id, this.product_id)
+
+            // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+            // Config.convertISO8601ToSQLDate does the work.
+            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, Config.convertISO8601ToSQLDate(this.sell_by_date))
                 .then((results) => {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
+                    this.offer.sell_by_date = this.sell_by_date
 
                     // If you want to default to choosing all of the offers for purchase.
                     // let newNum = 0;
@@ -258,6 +263,7 @@ export default class OfferDetail extends React.Component {
     buyButtonPressed(inType) {
         Analytics.trackEvent("Buy button", { "type": inType === 0 ? "Korean FirstData" : inType === 1 ? "Foreign FirstData" : "TBD" });
         if (Config.sessionToken !== "") {
+            Config.log(3, "OfferDetail: buyButtonPressed: this.offer.sell_by_date:", this.offer.sell_by_date);
 
             // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
             //     [
@@ -270,13 +276,16 @@ export default class OfferDetail extends React.Component {
 
             const callID = Config.getUUID();
 
+            // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+            // Config.convertISO8601ToSQLDate does the work.
             ApiConn.createOrder(
                 this.offer.store_id,
                 this.offer.product_id,
                 this.state.offer_qty,
                 total_price,
                 this.offer.distance,
-                callID
+                callID,
+                Config.convertISO8601ToSQLDate(this.offer.sell_by_date)
             )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
@@ -610,6 +619,8 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
+                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText> */}
+                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
                             <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
                             {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
@@ -909,6 +920,9 @@ const styles = StyleSheet.create({
     pickupText: {
         fontSize: 14,
         // flex: 1,
+    },
+    sellByDateText : {
+        fontSize : 14
     },
     pickupIconWrapper: {
         justifyContent: 'center',
