@@ -230,7 +230,7 @@ export default class StoreOffers extends React.Component {
             });
 
     }
-    // TODO i18n
+
     toast2Seconds = (message = Config.i18n("alertErrorEmail")) => {
         if (this.timeOut) {
             clearTimeout(this.timeOut);
