@@ -174,7 +174,7 @@ export default class SideDrawer extends React.Component {
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', }}>
                             {/* // TODO Refactor to API call */}
-                            <View style={{ backgroundColor: 'white', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textBlue, padding: 10, }}>
+                            <View style={{ backgroundColor: 'white', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textBlue, padding: 10, marginVertical: 10 }}>
                                 <DGText style={{ color: Styles.colors.textBlue, fontWeight: '800' }}>
                                     We are still here!
                                 </DGText>
