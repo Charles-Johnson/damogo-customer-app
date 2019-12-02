@@ -18,6 +18,7 @@ import DGTextInput from './common/DGTextInput';
 import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
 import DGPopUpNews from "./common/DGPopUpNews";
+import DGToastMessage from './common/DGToastMessage';
 
 import ApiConn from './services/ApiConn';
 
@@ -28,18 +29,28 @@ export default class AllStoresList extends React.Component {
         refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
         filterVisible: false,
         showEmpty: false,
-    }
+        toastVisible: false,
+        toastMessage: ''
 
+    }
+    exitAllow = false;
     allFilters = null;
     backHandler = null;
+    timeOut;
 
     handleBackPress = () => {
         if (Config.filterSearch) {
             Config.filterSearch = "";
             this.setState({ refreshToggle: !this.state.refreshToggle }, () => { this.refreshList(); })
             return true;
+        } else if (this.exitAllow) {
+            BackHandler.exitApp();
         }
-        BackHandler.exitApp();
+        this.toast2Seconds();
+        this.exitAllow = true;
+        setTimeout(() => {
+            this.exitAllow = false
+        }, 3000);
         return true;
     }
 
@@ -93,6 +104,17 @@ export default class AllStoresList extends React.Component {
         Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     };
+    // TODO i18n
+    toast2Seconds = (message = 'Press back one more time to exit the app') => {
+        if (this.timeOut) {
+            clearTimeout(this.timeOut);
+            this.setState({ toastMessage: "", toastVisible: false })
+        }
+        this.setState({ toastMessage: message, toastVisible: true })
+        this.timeOut = setTimeout(() => {
+            this.setState({ toastVisible: false, toastMessage: '' })
+        }, 2500);
+    }
 
     filterPressed = () => {
         Config.log(3, "AllStoresList: filterPressed.");
@@ -275,6 +297,7 @@ export default class AllStoresList extends React.Component {
                 {/* TODO: detect visible or not */}
                 {/* 2 condition screen seen and article seen for close and close forever */}
                 {/* {(JSON.parse(Config.news).article_seen === "no") ? < DGPopUpNews /> : null} */}
+                {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     {(this.state.filterVisible) ? (
                         <FilterModal
