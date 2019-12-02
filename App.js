@@ -3,11 +3,11 @@ import {
     StatusBar,
     YellowBox,
     Text,
-    SafeAreaView,
+    // SafeAreaView,
     Platform,
 } from 'react-native';
 
-import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
+import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator, SafeAreaView } from 'react-navigation'
 // import firebase from 'react-native-firebase';
 
 import Config from './components/common/Config';
@@ -74,7 +74,7 @@ export default class App extends Component {
 
         if (Platform.OS === 'ios') {
             return (
-                <SafeAreaView style={{ flex: 1, }}>
+                <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
                     <MainStack ref={(navigatorRef) => {
                         Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
                     }} />
