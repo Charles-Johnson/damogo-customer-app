@@ -8,6 +8,7 @@ import {
     Image,
     Linking,
     Alert,
+    Share
 } from 'react-native';
 import Analytics from 'appcenter-analytics';
 
@@ -90,6 +91,25 @@ export default class SideDrawer extends React.Component {
         );
     }
 
+    shareApp = async () => {
+        try {
+            Share.share({ message: 'test message' })
+                .then((result) => {
+                    if (result.action === Share.sharedAction) {
+                        if (result.activityType) {
+                            // shared with activity type of result.activityType
+                        } else {
+                            // shared
+                        }
+                    } else if (result.action === Share.dismissedAction) {
+                        // dismissed
+                    }
+                })
+        } catch (e) {
+            alert(e)
+        }
+    }
+
     render() {
         // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
@@ -134,6 +154,14 @@ export default class SideDrawer extends React.Component {
                             {this.renderDrawerItem('AboutDamogo')}
                             {this.renderDrawerItem('TermsConditions')}
                             {this.renderDrawerItem('PrivacyPolicy')}
+
+                            <TouchableOpacity style={styles.drawerItemWrapper} onPress={this.shareApp}>
+                                <View style={styles.drawerItemIconWrapper}>
+                                    <DGText style={styles.drawerItemIcon}>{'\uf1e0'}</DGText>
+                                </View>
+                                <DGText style={styles.drawerItemText}>{Config.i18n('drawerItemShare')}</DGText>
+                            </TouchableOpacity>
+
                         </View>
                         <View style={styles.linkDrawers}>
                             <DGText style={styles.linkDrawersTitle}>{Config.i18n("drawerSNSTitle")}</DGText>
@@ -145,8 +173,12 @@ export default class SideDrawer extends React.Component {
                             </TouchableOpacity>
                         </View>
                         <View style={{ flex: 1, justifyContent: 'flex-end', }}>
-                            <View style={{ backgroundColor: '#DB8733', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textWhite, padding: 10 }}>
-                                <DGText style={{ color: Styles.colors.textWhite, }}>
+                            {/* // TODO Refactor to API call */}
+                            <View style={{ backgroundColor: 'white', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textBlue, padding: 10, }}>
+                                <DGText style={{ color: Styles.colors.textBlue, fontWeight: '800' }}>
+                                    We are still here!
+                                </DGText>
+                                <DGText style={{ color: Styles.colors.textBlue, }}>
                                     {Config.i18n("drawerBetaMessage")}
                                 </DGText>
                             </View>
