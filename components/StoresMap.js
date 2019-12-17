@@ -10,7 +10,7 @@ import {
     Dimensions,
     Platform,
     PermissionsAndroid,
-    Alert
+    Alert,
     ImageBackground
 } from 'react-native';
 
