@@ -44,9 +44,9 @@ export default class Login extends React.Component {
     // sendCode = async () => {
     //     var verifyPhone = await firebase.auth().verifyPhoneNumber(this.state.phone, 10000)
 
-    //     // erifyPhoneNumber(phoneNumber, autoVerifyTimeoutOrForceResend?: number | boolean, forceResend?: boolean) returns TODO;
-    //     // returns TODO??
-    //     // TODO phone verification docs not clear
+    //     // erifyPhoneNumber(phoneNumber, autoVerifyTimeoutOrForceResend?: number | boolean, forceResend?: boolean) returns TODO:;
+    //     // returns TODO:??
+    //     // TODO: phone verification docs not clear
     // }
 
     onSubmit = async () => {
@@ -115,7 +115,7 @@ export default class Login extends React.Component {
                 );
             }
             catch (err) {
-                // TODO change Alerts
+                // TODO: change Alerts
                 Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
 
@@ -130,7 +130,7 @@ export default class Login extends React.Component {
             // });
             // this.props.navigation.dispatch(resetAction);
 
-            // TODO change Alert
+            // TODO: change Alert
             // Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
             // Config.log(5, "SignUp: onSubmit: endofTry:");
         }

@@ -24,7 +24,6 @@ import DGButton from './common/DGButton';
 import DGUploadedImage from './common/DGUploadedImage';
 
 import ApiConn from './services/ApiConn';
-import firebase from 'react-native-firebase';
 
 export default class Profile extends React.Component {
     static navigationOptions = { header: null, }

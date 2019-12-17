@@ -22,7 +22,7 @@ export default class DGLanguageToggle extends React.Component {
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
             })
             .catch((error) => {
-                this.log(5, "Config: toggleLanguage: error:", error);
+                Config.log(5, "Config: toggleLanguage: error:", error);
             });
     }
 

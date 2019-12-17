@@ -1,10 +1,10 @@
 import {
-    AsyncStorage,
     Alert,
     Platform,
 } from 'react-native';
-
+import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
+import Analytics from 'appcenter-analytics';
 
 import Lang from './Lang';
 
@@ -45,9 +45,13 @@ class Config {
 
     // Default images.
     images = {
-        carouselIcon1: require('../../assets/images/carousel1.png'),
-        carouselIcon2: require('../../assets/images/carousel2.png'),
-        carouselIcon3: require('../../assets/images/carousel3.png'),
+        carouselIcon1: require('../../assets/images/carousel1.gif'),
+        carouselIcon2: require('../../assets/images/carousel2.gif'),
+        carouselIcon3: require('../../assets/images/carousel3.gif'),
+        howToIcon1: require('../../assets/images/howtouse1.png'),
+        howToIcon2: require('../../assets/images/howtouse2.png'),
+        howToIconKor2: require('../../assets/images/howtousekor2.png'),
+        howToIcon3: require('../../assets/images/howtouse3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogreyblue.png'),
@@ -70,7 +74,7 @@ class Config {
     fliters = [];
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
-    // TODO change notifications, gps to notification_enable in other files
+    // TODO: change notifications, gps to notification_enable in other files
     allAsyncKeys = [
         "sessionToken",
         "user_id",
@@ -79,7 +83,8 @@ class Config {
         "gps",
         "mute",
         "notification_enable",
-        "filters"
+        "filters",
+        "news"
     ];
 
     // default filters for "reset" buttonandfor initializing config
@@ -117,6 +122,7 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = function () {
         this.log(3, "Config: initializeConfig.");
+        Analytics.trackEvent("App launched");
 
         if (typeof BuildConfig !== "undefined" && BuildConfig !== null) {
             if (this.exists("version", BuildConfig)) {
@@ -202,7 +208,7 @@ class Config {
                     this.log(1, "Config: Initializing: filters: ", this.filters)
                 }
 
-
+                Analytics.trackEvent("App launched, Logged In", { "User": `${this['user_id']} ${this['email']}` });
                 resolve(this['sessionToken']);
             } catch (e) {
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
@@ -354,18 +360,43 @@ class Config {
     }
 
     // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
-    i18nDate = function (inMonth, inDay, inYear) {
+    i18nDate = function (inMonth, inDay, inYear, useShortMonthName=false) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists("dateFormat", Lang[this.lang])) {
             // if (this.lang === "en") {
-            inMonth = this.i18n("monthNames")[inMonth];
+            // use shortened month names such as "Jan".
+            if(this.lang === "en" && useShortMonthName===true){
+                inMonth = this.i18n("shortMonthNames")[inMonth]
+            }else{
+                inMonth = this.i18n("monthNames")[inMonth];
+            }
             // }
         }
 
         let returnStr = this.i18n("dateFormat", [inMonth, inDay, inYear]);
 
         return returnStr;
+    }
+
+     /**
+     * Formats date and time
+     * @param dateTimeString DateTime string in ISO 8601 format. ex) "2019-09-19T05:06:51.364Z"
+     * @param useShortMonthName If true, use shorted month names such as "Jan", "Aug"
+     */
+    i18nDateTime = function(dateTimeString, useShortMonthName){
+        const dateObj = new Date(dateTimeString.replace(' ','T')) // Make a Date object
+        const month = dateObj.getMonth();
+        const date = dateObj.getDate();
+        const year = dateObj.getFullYear();
+        const dateString = this.i18nDate(month, date, year, useShortMonthName);
+
+        const hour = dateObj.getHours();
+        const minute = dateObj.getMinutes();
+        let timeString = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
+        timeString = this.i18nTime(timeString)
+
+        return timeString + ", " + dateString
     }
 
     // Formats time in the regional preference.
@@ -414,7 +445,7 @@ class Config {
 
     //Setting to AsyncStorage regardless of its existence
     setToStorage = function (keyToUpdate, valToUpdate) {
-        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate);
+        this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate, 'AsyncStorage: ', AsyncStorage);
 
         return new Promise((resolve, reject) => {
             if (typeof keyToUpdate === 'string') {
@@ -723,6 +754,26 @@ class Config {
         }
 
         return newDate;
+    }
+
+    /**
+    * @param {string} UTCTimeStr : "YYYY-MM-DD hh:mm:ss"
+    * @description : convert UTC time to local time
+    */
+    convertUTCDateToLocalDate(UTCTimeStr) {
+        // Datetime string from the server is in UTC but the app assumes it's local time
+        // So you have to add time zone first and then format it into ISO8601.
+        return new Date(UTCTimeStr.trim().replace(' ', 'T')+ "Z").toJSON()
+    }
+
+    /**
+     * @param {string} dateString
+     * @description : convert ISO8601 date to SQL format one
+     */
+    convertISO8601ToSQLDate(dateString){
+        this.log(5, "Config: convertISO8601ToSQLDate: dateString",dateString)
+        let dateObj = new Date(dateString);
+        return dateObj.toISOString().slice(0, 19).replace('T', ' ').trim()
     }
 
     // Gets a v4 UUID.
