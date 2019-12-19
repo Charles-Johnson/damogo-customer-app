@@ -225,9 +225,9 @@ class Styles {
             borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
 
             // For iOS.
-            shadowOffset: { width: 3, height: 3 },
+            shadowOffset: { width: 1, height: 1 },
             shadowColor: "grey",
-            shadowOpacity: 0.5,
+            shadowOpacity: .5,
             backgroundColor: 'white',
             shadowRadius: 3,
         },

@@ -37,8 +37,10 @@ export default class AllStoresList extends React.Component {
     allFilters = null;
     backHandler = null;
     timeOut;
+    blurListener;
 
     handleBackPress = () => {
+        console.log("handleBackPress: this.exitAllow: ", this.exitAllow)
         if (Config.filterSearch) {
             Config.filterSearch = "";
             this.setState({ refreshToggle: !this.state.refreshToggle }, () => { this.refreshList(); })
@@ -53,10 +55,14 @@ export default class AllStoresList extends React.Component {
         }, 3000);
         return true;
     }
-
+    componentWillBlur = () => {
+        Config.log(5, "AllStoresList: componentWillBlur")
+        this.backHandler.remove()
+    }
     componentDidMount() {
         Config.log(3, "AllStoresList: componentDidMount.");
         this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+        this.blurListener = this.props.navigation.addListener('willBlur', this.componentWillBlur)
         // console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ", Config.news.article_seen)
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
@@ -76,7 +82,7 @@ export default class AllStoresList extends React.Component {
     componentWillUnmount() {
         Config.log(3, "AllStoresList: componentWillUnmount.");
         this.backHandler.remove()
-
+        this.blurListener.remove()
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
 
         Config.removeFavoritesListener(this.favoritesUpdatedHandler);
@@ -148,7 +154,7 @@ export default class AllStoresList extends React.Component {
                 icon={'\uf002'}
                 iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
                 iconRight={'\uf00d'}
-                iconRightWrapperStyle={{ width: 20, }}
+                iconRightWrapperStyle={{ width: 20 }}
                 iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
                 maxLength={50}
             />
@@ -176,7 +182,7 @@ export default class AllStoresList extends React.Component {
             tileOverlay = (<View style={styles.thisItemNoItemsOverlay} />);
 
             picOverlay = (
-                <View style={styles.noOffersOverlayWrapper}>
+                <View style={styles.thisPicNoItemsOverlay}>
                     <DGText style={styles.itemPriceSale}>{totalText}</DGText>
                 </View>
             );
@@ -258,10 +264,10 @@ export default class AllStoresList extends React.Component {
                         <View style={styles.tileLowerBottom}>
                             <View style={styles.tileLowerLeft}>
                                 <View style={styles.tileStoreLeftWrapper}>
-                                    <View style={styles.tileStoreRatingWrapper}>
+                                    {/* <View style={styles.tileStoreRatingWrapper}>
                                         <DGText style={styles.tileStoreRatingIcon}>{'\uf005'}</DGText>
                                         <DGText style={styles.tileStoreRatingText}>{rating}</DGText>
-                                    </View>
+                                    </View> */}
                                     <View style={styles.tileFavoritesWrapper}>
                                         <DGFavorites
                                             style={styles.tileFavorites}
@@ -285,7 +291,7 @@ export default class AllStoresList extends React.Component {
                         </View>
                     </View>
                 </View>
-                {/* {tileOverlay} */}
+                {tileOverlay}
             </TouchableOpacity>
         );
     }
@@ -334,7 +340,7 @@ export default class AllStoresList extends React.Component {
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                                 onRefresh={this.refreshList}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
-                                numColumns={2}
+                                numColumns={1}
                             />
                         )}
                 </View>
@@ -344,6 +350,9 @@ export default class AllStoresList extends React.Component {
 }
 
 const styles = StyleSheet.create({
+    mainContainer: {
+        backgroundColor: 'rgb(240, 255, 255)'
+    },
     searchHeader: {
         flex: 1,
         // width: '100%',
@@ -367,7 +376,8 @@ const styles = StyleSheet.create({
         flex: 1 / 2,  // To fix the last row, if there are not enough components to fill the row.
         borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
         elevation: 5,
-        margin: 3,
+        margin: 10,
+        // marginVertical: 5,
     },
     tileInnerWrapper: {
         flex: 1,
@@ -386,7 +396,7 @@ const styles = StyleSheet.create({
         // backgroundColor: 'pink',
     },
     tilePic: {
-        height: 100,
+        height: 150,
         // height: 200,
         width: '100%',
         // backgroundColor: 'green',

@@ -162,7 +162,8 @@ export default class StoreOffers extends React.Component {
                     style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
                     onPress={() => {
                         Analytics.trackEvent("Item pressed", { "Item": `${this.store_id} ${thisItem.product_name}` });
-                        this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, sell_by_date: thisItem.sell_by_date, refreshStoreOffers: () => this.refreshList(), })}
+                        this.props.navigation.navigate("OfferDetail", { store_id: this.store_id, product_id: thisItem.product_id, sell_by_date: thisItem.sell_by_date, refreshStoreOffers: () => this.refreshList(), })
+                    }
                     }
                 >
                     {itemBody}

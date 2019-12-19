@@ -33,7 +33,7 @@ export default class Profile extends React.Component {
 
         this.state = {
             // Fill with values from Config.
-            name: Config.name,
+            name: Config.name === Config.phone ? '' : Config.name,
             phone: Config.phone,
             image_path: Config.image_path,
 
@@ -175,7 +175,7 @@ export default class Profile extends React.Component {
                                 textContentType='name'
                                 maxLength={45}
                             />
-                            <DGTextInput
+                            {/* <DGTextInput
                                 style={styles.inputText}
                                 placeholder={Config.i18n("placeholderPhone")}
                                 onChangeText={(inStr) => { this.changesMade = true; this.setState({ phone: inStr }); }}
@@ -184,7 +184,7 @@ export default class Profile extends React.Component {
                                 icon={'\uf095'}
                                 textContentType='telephoneNumber'
                                 maxLength={20}
-                            />
+                            /> */}
                             {/* {this.renderStandardInput("Store", "user_name", false)}
                             {this.renderStandardInput("Owner", "owner_name")}
                             {this.renderStandardInput("Address", "postal_address")}

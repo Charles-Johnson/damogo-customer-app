@@ -22,9 +22,9 @@ import SideDrawer from './components/SideDrawer';  // MainDrawer
 import StoreOffers from './components/StoreOffers';
 import OfferDetail from './components/OfferDetail';
 import TermsConditions from './components/TermsConditions';
-import PrivacyPolicy from './components/PrivacyPolicy'
-import DGFirstData from './components/common/DGFirstData'
-
+import PrivacyPolicy from './components/PrivacyPolicy';
+import DGFirstData from './components/common/DGFirstData';
+// import WelcomeBack from './components/WelcomeBack';
 // For MainDrawer
 import Profile from './components/Profile'
 import Settings from './components/Settings';
@@ -238,7 +238,8 @@ const MainStack = createStackNavigator(
         OfferDetail,
         TermsConditions,
         PrivacyPolicy,
-        DGFirstData
+        DGFirstData,
+        // WelcomeBack,
     },
     {
         initialRouteName: "Splash",

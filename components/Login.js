@@ -41,7 +41,9 @@ export default class Login extends React.Component {
             toggleRefresh: false,
             requestLoading: false,  // Loading spinner.
             modal: false,
-            allowConfirm: false
+            allowConfirm: false,
+            phoneLoginToggle: true,
+
         }
     }
 
@@ -57,8 +59,55 @@ export default class Login extends React.Component {
         });
         this.props.navigation.dispatch(resetAction);
     };
+    onLoginWithPhone = async (sessionReceived) => {
+        this.setState({ requestLoading: true })
+        console.log('sessionReceived', sessionReceived)
+        try {
 
-    onLogin = async (sessionReceived) => {
+            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
+
+                var profileData = await ApiConn.checkinAndGetProfile(); // Update session last active to now() and return profile
+                console.log('profileData', profileData)
+                if (Config.setAppData(profileData)) {
+
+                    ApiConn.getStores([]);
+
+                    await ApiConn.loadFavorites();  // Load the user favorites.
+
+                    // await ApiConn.loadNews();
+                    // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
+
+                    this.resetToCarousel();
+
+                    // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
+                }
+                else {
+                    this.setState({ requestLoading: false, });
+                    throw { message: "Could not determine user." };
+                }
+            }
+            else {  // User exists, but the login already exists?
+                this.setState({ requestLoading: false });  // Always close this box after doing our work.
+                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+            }
+        }
+        catch (err) {
+            Config.log(1, "Login: onLoginWithPhone: CATCH: err:", err);
+
+            this.setState({ requestLoading: false });  // Always close this box after doing our work.
+
+            // if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+            //     Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
+            // }
+            // else {
+            Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+            // }
+        }
+    }
+
+    onLogin = async () => {
         Config.log(3, "Login: onLogin.");
 
         const trimmedEmail = this.state.email.trim();
@@ -75,14 +124,14 @@ export default class Login extends React.Component {
                 Config.log(5, "Login: onLogin: claims:", idTokenResult.claims);
 
                 // Use the API to get the sessionToken!
-                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
+                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token); // creating session or updating existing one
                 Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
                 if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
                     await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                     // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                    var profileData = await ApiConn.checkinAndGetProfile();
+                    var profileData = await ApiConn.checkinAndGetProfile(); // Update session last active to now() and return profile
 
                     if (Config.setAppData(profileData)) {
 
@@ -145,7 +194,6 @@ export default class Login extends React.Component {
         this.props.navigation.dispatch(resetAction);
     };
     emailToDamoGo = () => {
-        // TODO: check behavior of iOS ? vs & on iOS
         Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
             Config.log(3, "Catched openURL url: ", err);
         });
@@ -320,46 +368,55 @@ export default class Login extends React.Component {
                                     style={styles.logoImg}
                                     resizeMode='contain'
                                     source={Config.images.damogoLogo} />
-                                <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text>
+                                {/* <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text> */}
                             </View>
-                            {/* <DGPhoneVerification
-                                onDone={(sessionId) => { this.onLogin(sessionId) }}
-                                setLoading={(val) => { this.setState({ requestLoading: val }) }} /> */}
-                            <DGTextInput
-                                style={styles.inputEmail}
-                                placeholder={Config.i18n("placeholderEmail")}
-                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
-                                value={this.state.email}
-                                icon={'\uf0e0'}
-                                autoCapitalize='none'
-                                textContentType='username'
-                                maxLength={50}
-                            />
-                            <DGTextInput
-                                style={styles.inputPass}
-                                placeholder={Config.i18n("placeholderPassword")}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
-                                value={this.state.pass}
-                                icon={'\uf13e'}
-                                autoCapitalize='none'
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                maxLength={36}
-                            />
-                            <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
-                                <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
-                            </TouchableOpacity>
-                            <DGButton
-                                style={styles.loginButton}
-                                text={Config.i18n("buttonSignin")}
-                                onPress={this.onLogin}
-                            />
-                            <DGButton
-                                style={styles.createButton}
-                                textStyle={styles.createButtonText}
-                                text={Config.i18n("buttonCreateAccount")}
-                                onPress={this.createAccount}
-                            />
+                            {this.state.phoneLoginToggle ?
+                                <DGPhoneVerification
+                                    onDone={(sessionId) => { this.onLoginWithPhone(sessionReceived) }}
+                                    setLoading={(val) => { this.setState({ requestLoading: val }) }} /> :
+                                <React.Fragment>
+                                    <DGTextInput
+                                        style={styles.inputEmail}
+                                        placeholder={Config.i18n("placeholderEmail")}
+                                        onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                                        value={this.state.email}
+                                        icon={'\uf0e0'}
+                                        autoCapitalize='none'
+                                        textContentType='username'
+                                        maxLength={50}
+                                    />
+                                    <DGTextInput
+                                        style={styles.inputPass}
+                                        placeholder={Config.i18n("placeholderPassword")}
+                                        secureTextEntry={true}  // Obscures the letters (*'s).
+                                        onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
+                                        value={this.state.pass}
+                                        icon={'\uf13e'}
+                                        autoCapitalize='none'
+                                        textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                        maxLength={36}
+                                    />
+                                </React.Fragment>}
+
+                            {this.state.phoneLoginToggle ?
+                                null :
+                                <React.Fragment>
+                                    <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                                        <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
+                                    </TouchableOpacity>
+                                    <DGButton
+                                        style={styles.loginButton}
+                                        text={Config.i18n("buttonSignin")}
+                                        onPress={this.onLogin}
+                                    // onPress={() => { this.props.navigation.navigate('WelcomeBack') }}
+                                    />
+                                    <DGButton
+                                        style={styles.createButton}
+                                        textStyle={styles.createButtonText}
+                                        text={Config.i18n("buttonCreateAccount")}
+                                        onPress={this.createAccount}
+                                    />
+                                </React.Fragment>}
                             <View style={styles.disclaimerWrapper}>
                                 <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                                 <View style={styles.disclaimerLine}>
@@ -374,17 +431,27 @@ export default class Login extends React.Component {
                                     <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                                 </View>
                             </View>
-                            {/* <View style={styles.snsWrapper}>
+                            <View style={styles.snsWrapper}>
                                 <View style={styles.snsTitle}>
                                     <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
                                 </View>
-                                <View style={styles.snsRow}> */}
-                            {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                            {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
-                            {/* {this.renderSnsCircle('\uf16d')} */}
-                            {/* {this.renderSnsCircle('\uf099')} */}
-                            {/* </View>
-                            </View> */}
+                                <View style={styles.snsRow}>
+                                    <TouchableOpacity
+                                        style={this.state.phoneLoginToggle ? styles.snsIconWrapper : styles.snsIconWrapperEnabled}
+                                        onPress={() => {
+                                            this.setState({
+                                                phoneLoginToggle: !this.state.phoneLoginToggle,
+                                                email: ""
+                                            })
+                                        }}>
+                                        <Text style={this.state.phoneLoginToggle ? styles.snsNobrand : styles.snsNobrandEnabled}>{'\uf0e0'}</Text>
+                                    </TouchableOpacity>
+                                    {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
+                                    {/* {this.renderSnsCircle('\uf16d')} */}
+                                    {/* {this.renderSnsCircle('\uf099')} */}
+                                </View>
+                            </View>
                         </KeyboardAvoidingView>
                     </ScrollView>
                     <TouchableOpacity
@@ -503,10 +570,30 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
+    snsIconWrapperEnabled: {
+        borderWidth: 1,
+        borderColor: Styles.colors.separatorGrey,
+        borderRadius: 50,
+        padding: 15,
+        width: 55,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: Styles.colors.textBlue
+    },
     snsIcon: {
         fontFamily: Styles.fonts.awesomeBrands,
         fontSize: 20,
         color: Styles.colors.textBlue,
+    },
+    snsNobrand: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 20,
+        color: Styles.colors.textBlue,
+    },
+    snsNobrandEnabled: {
+        fontFamily: Styles.fonts.awesomeRegular,
+        fontSize: 20,
+        color: Styles.colors.textWhite,
     },
     footerButton: {
         position: 'absolute',

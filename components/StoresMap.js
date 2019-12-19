@@ -11,7 +11,8 @@ import {
     Platform,
     PermissionsAndroid,
     Alert,
-    ImageBackground
+    ImageBackground,
+    BackHandler
 } from 'react-native';
 
 import Styles from './common/Styles';
@@ -27,6 +28,7 @@ import DGDraggableView from './common/DGDraggableView';
 // import DGTextInput from './common/DGTextInput';
 // import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
+import DGToastMessage from './common/DGToastMessage';
 
 import ApiConn from './services/ApiConn';
 
@@ -61,18 +63,51 @@ export default class StoreMap extends React.Component {
         searchStr: "",
         filterVisible: false,
         focusedItem: 1,
+        toastVisible: false,
         // currLocationOpacity: new Animated.Value(1),
     }
-
+    exitAllow = false;
     blurListener = null;
     focusListener = null;
     locationWatcher = null;
     map = null;
 
+
+    handleBackPress = () => {
+        if (Config.filterSearch) {
+            Config.filterSearch = "";
+            this.refreshList()
+            return true;
+        } else if (this.exitAllow) {
+            BackHandler.exitApp();
+        }
+        this.toast2Seconds();
+        this.exitAllow = true;
+        setTimeout(() => {
+            this.exitAllow = false
+        }, 3000);
+        return true;
+    }
+    // TODO i18n
+    toast2Seconds = (message = 'Press back one more time to exit the app') => {
+        if (this.timeOut) {
+            clearTimeout(this.timeOut);
+            this.setState({ toastMessage: "", toastVisible: false })
+        }
+        this.setState({ toastMessage: message, toastVisible: true })
+        this.timeOut = setTimeout(() => {
+            this.setState({ toastVisible: false, toastMessage: '' })
+        }, 2500);
+    }
+    componentWillBlur = () => {
+        Config.log(5, "AllStoresList: componentWillBlur")
+        this.backHandler.remove()
+    }
     componentDidMount() {
         Config.log(3, "StoreMap: componentDidMount.");
 
         // Listen for any changes in the templates list.
+        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
         this.blurListener = this.props.navigation.addListener('willBlur', () => {
@@ -82,6 +117,7 @@ export default class StoreMap extends React.Component {
                 navigator.geolocation.clearWatch(this.locationWatcher);
                 navigator.geolocation.stopObserving();
                 this.locationWatcher = null;
+                this.componentWillBlur
             }
         });
 
@@ -615,6 +651,8 @@ export default class StoreMap extends React.Component {
                         onPress: this.filterPressed,
                     }}
                 />
+                {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
+
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
                     {/* <DGPopupView */}
                     <ClusteredMapView

@@ -15,6 +15,7 @@ export default class DGToastMessage extends React.Component {
         this.fadeAnim = new Animated.Value(0) // init opacity 0
     }
     componentDidMount() {
+        console.log("DGToastMessage: componentDidMount")
         Animated.spring(this.moveAnimation, {
             toValue: 75,
             duration: 500
