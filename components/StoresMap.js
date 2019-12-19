@@ -4,29 +4,19 @@ import {
     TouchableOpacity,
     View,
     Text,
-    Image,
-    FlatList,
-    // Animated,
     Dimensions,
     Platform,
     PermissionsAndroid,
     Alert,
-    ImageBackground,
     BackHandler
 } from 'react-native';
+import Svg, { G, Path, ClipPath, Rect, Text as SVGText } from 'react-native-svg';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
-// import DGPopupView from './common/DGPopupView';
-// import DGFavorites from './common/DGFavorites';
-import DGDraggableView from './common/DGDraggableView';
-// import LoadingPopup from './common/LoadingPopup';
-// import DGText from './common/DGText';
-// import DGTextInput from './common/DGTextInput';
-// import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
 import DGToastMessage from './common/DGToastMessage';
 
@@ -47,12 +37,39 @@ const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO;
 
 const ITEM_WIDTH = 200;
 
+const emptyRiceBowl = <Svg width="20" height="20" viewBox="0 0 151.842 143.115">
+    <G id="Group_5" data-name="Group 5" transform="translate(-546.005 -49.217)">
+        <G id="Group_4" data-name="Group 4" transform="translate(-5)">
+            <Path id="Path_1" data-name="Path 1" d="M301.009,701.985c2.052-21.836,14.709-36.445,33.312-45.965,28.845-14.761,58.234-14.553,86.653.944,21.742,11.856,33.517,30.251,31.688,56.028-.875,12.342-2.109,24.516-6.842,36.126-6.676,16.376-18.179,27.866-34.867,33.463-22.8,7.647-45.845,7.51-68.691-.076-11.718-3.89-23.534-11.777-30.018-22.338-8.566-15.085-8.856-18.569-10.191-25.939C301.246,729.769,300.968,728.485,301.009,701.985Z" transform="translate(250 -595.924)" fill="#fff" />
+        </G>
+        <G id="Group_1" data-name="Group 1" transform="translate(415 -595.924)">
+            <Path id="Path_1-2" data-name="Path 1" d="M301.009,701.985c2.052-21.836,14.709-36.445,33.312-45.965,28.845-14.761,58.234-14.553,86.653.944,21.742,11.856,33.517,30.251,31.688,56.028-.875,12.342-2.109,24.516-6.842,36.126-6.676,16.376-18.179,27.866-34.867,33.463-22.8,7.647-45.845,7.51-68.691-.076-11.718-3.89-23.534-11.777-30.018-22.338-8.566-15.085-8.856-18.569-10.191-25.939C301.246,729.769,300.968,728.485,301.009,701.985Zm77.257,22.708c2.568-.136,6.76-.091,10.875-.626,13-1.689,25.643-4.578,35.867-13.539,8.865-7.77,9.064-17.319.724-25.538a14.391,14.391,0,0,1-4.013-5.569c-2.4-7.013-7.439-10.878-14.8-11.407a7.656,7.656,0,0,1-5.539-2.658c-7.188-7.654-17.114-8.08-24.771-.933-2.155,2.011-3.523,1.91-5.986.65-5.733-2.932-11.664-2.776-17.044.967A11.118,11.118,0,0,1,346.206,668a16.277,16.277,0,0,0-16.958,12.594,19.925,19.925,0,0,1-4.006,7.316c-4.7,6-4.756,12.132-.493,18.433a27.172,27.172,0,0,0,8.771,8C346.81,722.323,361.481,724.592,378.266,724.693Z" transform="translate(-170)" fill="#817d7d" />
+        </G>
+    </G>
+</Svg>
+
+const offerNumberLabel = (numberOffers) => <Svg width="35" height="35" viewBox="0 0 47 43.678">
+    <ClipPath id="clip-path">
+        <Path id="Path_6" data-name="Path 6" d="M26.482-26H14.433c-3.327,0-7.2,1.72-8.645,3.841L.547-14.478c-1.447,2.121.077,3.841,3.4,3.841H16L19.4-6.8,29.886-22.159C31.333-24.28,29.809-26,26.482-26Z" transform="translate(0 26)" fill="#032e4a" clip-rule="evenodd" />
+    </ClipPath>
+    <ClipPath id="clip-path-2">
+        <Path id="Path_3" data-name="Path 3" d="M191.11,286H173.037A9.063,9.063,0,0,0,164,295.037h0V313.11a9.063,9.063,0,0,0,9.037,9.037H191.11l9.037,7.531V295.037A9.063,9.063,0,0,0,191.11,286Z" transform="translate(-164 -286)" fill="#032e4a" />
+    </ClipPath>
+    <G id="shadow" transform="translate(16.567 24.098)" opacity="0.23" clipPath="url(#clip-path)">
+        <Rect id="Rectangle_5" data-name="Rectangle 5" width="33.135" height="21.086" transform="translate(-2.259 1.506)" />
+    </G>
+    <G id="mark-2" data-name="mark" transform="translate(0 0)" clipPath="url(#clip-path-2)">
+        <Rect id="Rectangle_4" data-name="Rectangle 4" width="39.912" height="49.702" transform="translate(-1.506 -2.259)" fill="#032e4a" />
+    </G>
+    <SVGText textAnchor="middle"
+        x="18" y="24" fill={Styles.colors.textWhite} fontSize="18" fontFamily={Styles.fonts.mainFontRegular}>{numberOffers}</SVGText>
+</Svg>
+
 export default class StoreMap extends React.Component {
 
     state = {
         region: {
             latitude: 37.56650, // center of seoul latitude
-            // latitude: 37.485789,  // To move the map view a little higher, we use a point a little south of typical Seoul center.
             longitude: 126.9780,
             latitudeDelta: LATITUDE_DELTA,
             longitudeDelta: LONGITUDE_DELTA,
@@ -64,13 +81,13 @@ export default class StoreMap extends React.Component {
         filterVisible: false,
         focusedItem: 1,
         toastVisible: false,
-        // currLocationOpacity: new Animated.Value(1),
     }
     exitAllow = false;
     blurListener = null;
     focusListener = null;
     locationWatcher = null;
     map = null;
+    granted = null;
 
 
     handleBackPress = () => {
@@ -105,6 +122,14 @@ export default class StoreMap extends React.Component {
     }
     componentDidMount() {
         Config.log(3, "StoreMap: componentDidMount.");
+        if (Platform.OS === 'android') {
+            PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION).then((granted) => {
+                this.granted = granted === PermissionsAndroid.RESULTS.GRANTED;
+            }).catch(() => this.granted = false);
+        } else {
+            // If the os is IOS, don't need to check permissions
+            this.granted = true;
+        }
 
         // Listen for any changes in the templates list.
         this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
@@ -113,7 +138,6 @@ export default class StoreMap extends React.Component {
         this.blurListener = this.props.navigation.addListener('willBlur', () => {
             Config.log(3, "StoreMap: willBlur.");
             if (this.locationWatcher !== null) {
-                // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
                 navigator.geolocation.clearWatch(this.locationWatcher);
                 navigator.geolocation.stopObserving();
                 this.locationWatcher = null;
@@ -123,31 +147,6 @@ export default class StoreMap extends React.Component {
 
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
             Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
-
-            // Moved this part to renderMyLocationButton
-            // this.locationWatcher = navigator.geolocation.watchPosition(
-            //     (position) => {
-            //         Config.log(5, "StoreMap: watchPosition: position:", position);
-            //         // Update the app's copies of the lat/lon.
-            //         Config.lat = position.coords.latitude;
-            //         Config.lon = position.coords.longitude;
-
-            //         // Update the map.
-            //         // this.setState({
-            //         //     region: {
-            //         //         latitude: position.coords.latitude,
-            //         //         longitude: position.coords.longitude,
-            //         //         latitudeDelta: LATITUDE_DELTA,
-            //         //         longitudeDelta: LONGITUDE_DELTA,
-            //         //     }
-            //         // });
-
-            //     },
-            //     (error)=>{
-            //         Config.log(1, "StoreMap: watchPosition: error:", error);
-            //         // this.handleLocationError(error)
-            //     }
-            // );
             if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
                 this.map.getMapRef().animateToRegion({
                     latitude: Config.newLat,
@@ -157,37 +156,13 @@ export default class StoreMap extends React.Component {
                 }, 1000);
                 Config.newLat = 0;
                 Config.newLon = 0;
-                // console.log("RESETTED latlon to 0:", Config.newLat, Config.newLon)
             }
-            // else if (this.map && Config.newLat === 0 && Config.newLon === 0) {
-            //     this.map.getMapRef().animateToRegion({
-            //         latitude: Config.lat,
-            //         longitude: Config.lon,
-            //         latitudeDelta: ZOOMED_LATITUDE_DELTA,
-            //         longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-            //     }, 1000);
-            // }
-
         });
 
         Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
 
         this.generatePoints();
-
-        // this.pulseCurrLocation(0);
     }
-
-    // pulseCurrLocation(direction) {
-    //     Animated.timing(this.state.currLocationOpacity, {
-    //         toValue: direction,
-    //         duration: 500,
-    //         useNativeDriver: true,
-    //     })
-    //         .start(() => {
-    //             if (direction === 1) this.pulseCurrLocation(0);
-    //             else this.pulseCurrLocation(1);
-    //         });
-    // }
 
     componentWillUnmount() {
         Config.log(3, "StoreMap: componentWillUnmount.");
@@ -203,7 +178,6 @@ export default class StoreMap extends React.Component {
         Config.log(3, "StoreMap: refreshList.");
 
         this.setState({ refreshing: true, });  // Start the spinner!
-        // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
 
         Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
@@ -215,7 +189,6 @@ export default class StoreMap extends React.Component {
         this.generatePoints();
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, });  // Stop the spinner! Refresh page with results!
-        // this.map.forceUpdate();  // Force map to redraw. (Kludgy.)
     }
 
     generatePoints = () => {
@@ -241,7 +214,6 @@ export default class StoreMap extends React.Component {
 
     onRegionChange = (inRegion) => {
         Config.log(3, "StoresMap: onRegionChange.");
-        // this.state.region.setValue(region);
         this.setState({ region: inRegion, });
     }
 
@@ -253,12 +225,8 @@ export default class StoreMap extends React.Component {
 
     closeFilter = (inFilters) => {
         Config.log(3, "StoresMap: closeFilter.");
-
-        // this.allFilters = inFilters;
-
         this.setState({ filterVisible: false, refreshing: true, });
 
-        // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     }
 
@@ -267,10 +235,7 @@ export default class StoreMap extends React.Component {
         Config.log(5, "StoresMap: markerClick: pin", pin);
 
         this.setState({ focusedItem: pin.id, refreshToggle: !this.state.refreshToggle, });
-
-        // this.flatListRef.scrollToIndex({ animated: true, index: pin.itemIdx, viewOffset: 0, viewPosition: 0.5 });
     }
-
     viewabilityConfig = { itemVisiblePercentThreshold: 75, };
     onViewableItemsChanged = ({ viewableItems, changed }) => {
         Config.log(3, "StoresMap: onViewableItemsChanged.");
@@ -290,46 +255,42 @@ export default class StoreMap extends React.Component {
         this.map.getMapRef().animateToRegion(newRegion, 500);
     }
 
+    moveToUserPosition() {
+        const newRegion = {
+            latitude: Config.lat,
+            longitude: Config.lon,
+            latitudeDelta: ZOOMED_LATITUDE_DELTA,
+            longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+        };
+        this.map.mapview.animateToRegion(newRegion, 500);
+    }
+
     focusMapToUserPosition() {
-        if (this.locationWatcher !== null) {
-            // Config.log(5, "StoreMap: willBlur: clearing out the locationWatcher:", this.locationWatcher);
-            navigator.geolocation.clearWatch(this.locationWatcher);
-            navigator.geolocation.stopObserving();
-            this.locationWatcher = null;
+        if (this.locationWatcher) {
+            this.moveToUserPosition();
+        } else {
+            this.locationWatcher = navigator.geolocation.watchPosition(
+                (position) => {
+                    // Update the app's copies of the lat/lon.
+                    Config.lat = position.coords.latitude;
+                    Config.lon = position.coords.longitude;
+                    this.moveToUserPosition();
+                },
+                (error) => {
+                    Config.log(1, "StoreMap: focusMapToUserPosition: CATCH:", error);
+                    this.handleLocationError(error)
+                }
+            );
         }
-        this.locationWatcher = navigator.geolocation.watchPosition(
-            (position) => {
-                // Update the app's copies of the lat/lon.
-                Config.lat = position.coords.latitude;
-                Config.lon = position.coords.longitude;
-                const newRegion = {
-                    latitude: Config.lat,
-                    longitude: Config.lon,
-                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
-                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                };
-                setTimeout(() => this.map.mapview.animateToRegion(newRegion, 500), 10);
-            },
-            (error) => {
-                Config.log(1, "StoreMap: focusMapToUserPosition: CATCH:", error);
-                this.handleLocationError(error)
-            }
-        );
     }
 
     async startWatchPosition() {
-        if (Platform.OS === 'android') {
+        if (this.granted) {
+            this.focusMapToUserPosition()
+        } else {
             // If you try to access user's location when you don't have a permission,
             // the app sometimes crashes on Android. Check if you have the permission first.
-            const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
-            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-                this.focusMapToUserPosition()
-            } else {
-                this.promptForLocationPermission()
-            }
-        } else {
-            // If the os is IOS, just try to access the user's location.
-            this.focusMapToUserPosition()
+            this.promptForLocationPermission()
         }
     }
 
@@ -348,21 +309,14 @@ export default class StoreMap extends React.Component {
     }
 
     renderCluster = (cluster, onPress) => {
-        Config.log(5, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!StoresMap: renderCluster: cluster:", cluster);
-        // You can use pointCount to calculate cluster size scaling and apply it to "style" prop?
 
         return (
-            // <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress} image={Config.images.filterIconPinClusterOffers}>
-            //     <ImageBackground style={styles.pinMarkerClusterIcon} source={Config.images.filterIconPinClusterOffers} resizeMode='contain' >
-            //         <Text style={styles.clusterText}>{cluster.pointCount}</Text>
-            //     </ImageBackground>
-
-            //     <View style={styles.clusterContainer}>
-            //         <Text style={styles.clusterText}>{cluster.pointCount}</Text>
-            //     </View>
-            // </Marker>
-
-            <Marker identifier={`cluster-${cluster.clusterId}`} coordinate={cluster.coordinate} onPress={onPress}>
+            <Marker
+                identifier={`cluster-${cluster.clusterId}`}
+                coordinate={cluster.coordinate}
+                onPress={onPress}
+                tracksViewChanges={false}
+            >
                 <View style={styles.clusterContainer}>
                     <Text style={styles.clusterText}>{cluster.pointCount}</Text>
                 </View>
@@ -375,23 +329,11 @@ export default class StoreMap extends React.Component {
         let thisIcon = null;
         // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
         if (pin.numOffers === 0) {
-            thisIcon = (
-                <View style={[styles.pinMarkerWrapper, styles.pinMarkerWrapperDisabled]}>
-                    <Image style={styles.pinMarkerNoOffersIcon} source={Config.images.filterIconPinNoOffers} resizeMode='contain' />
-                </View>
-            );
+            thisIcon = emptyRiceBowl;
         }
         else {
-            thisIcon = (
-                <View style={styles.pinMarkerWrapper}>
-                    <Image style={styles.pinMarkerIcon} source={Config.images.filterIconPin} resizeMode='contain' />
-                    <DGText style={styles.pinMarkerIconText}>{pin.numOffers}</DGText>
-                </View>
-            );
+            thisIcon = offerNumberLabel(pin.numOffers);
         }
-        // if (pin.numOffers > 0) thisIcon = Config.images["filterIcon-" + pin.type + "-enabled"];
-        // else thisIcon = Config.images["filterIcon-" + pin.type];
-
         let iosCallOut = null;
         if (Platform.OS === 'ios') {
             iosCallOut = (
@@ -407,32 +349,23 @@ export default class StoreMap extends React.Component {
                 </Callout>
             );
         }
-
         return (
             <Marker
                 key={pin.id}
                 title={pin.name}
                 description={pin.numOffers + " " + Config.i18n("storeOffers")}
                 coordinate={pin.location}
-                // pinColor={Styles.colors.textBlue}
+                tracksViewChanges={false}
                 onPress={() => this.markerClick(pin)}
                 onCalloutPress={() => { if (Platform.OS === 'ios') return; else { this.props.navigation.navigate("StoreOffers", { store_id: pin.id, }); } }}
             >
                 {thisIcon}
                 {iosCallOut}
-                {/* <Callout style={styles.pinCallout}>
-                    <View style={styles.pinCalloutText}>
-                        <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
-                        {(pin.postalAddress && pin.postalAddress !== "") ? <DGText style={styles.pinCalloutText}>{pin.postalAddress}</DGText> : null}
-                        <DGText style={styles.pinCalloutText}>{pin.numOffers} {Config.i18n("storeOffers")}</DGText>
-                    </View>
-                </Callout> */}
             </Marker>
         );
     }
 
     renderHeaderTitle() {
-        // Config.log(3, "StoresMap: renderHeaderTitle.");
         return (
             <DGTextInput
                 styleWrapper={styles.searchHeader}
@@ -457,134 +390,6 @@ export default class StoreMap extends React.Component {
             latitudeDelta: ZOOMED_LATITUDE_DELTA,
             longitudeDelta: ZOOMED_LONGITUDE_DELTA,
         }, 1000)
-        // console.log(store)
-        // console.log("MAP?: ", this.map)
-
-        // this.map.getMapRef().animateToRegion({
-        //     latitude: parseFloat(store.lat),
-        //     longitude: parseFloat(store.lon),
-        //     latitudeDelta: ZOOMED_LATITUDE_DELTA,
-        //     longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-        // }, 1000);
-    }
-    renderListItem = (inItem) => {
-        const thisItem = inItem.item;
-        // Config.log(5, "StoresMap: renderListItem: thisItem:", thisItem);
-
-        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
-
-        // let rating = thisItem.rating;
-        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        // Config.log(5, "StoresMap: renderListItem: rating:", rating);
-
-        // let priceArea = null;
-        // let itemPicOverlay = null;
-        let itemOverlay = null;
-        if (parseInt(thisItem.discount) === 0) {
-            // let totalText = Config.i18n("overlaySoldOut");
-            // if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); }
-
-            // priceArea = (
-            //     <View style={styles.itemNoneWrapper}>
-            //         <DGText style={styles.itemNoneText}>{totalText}</DGText>
-            //     </View>
-            // );
-
-            // itemPicOverlay = (<View style={styles.itemPicOverlay}></View>);
-            itemOverlay = (<View style={styles.itemOverlay}></View>);
-        }
-        // else {
-        //     priceArea = (
-        //         <View style={styles.itemPriceWrapper}>
-        //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
-        //             <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-        //             <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
-        //         </View>
-        //     );
-        // }
-
-        let focusedItemStyle = null;
-        let focusedTextStyle = null;
-        if (this.state.focusedItem === thisItem.store_id) {
-            focusedItemStyle = styles.itemFocused;
-            focusedTextStyle = styles.itemTextFocused;
-        }
-
-        return (
-            <TouchableOpacity
-                style={styles.itemWrapper}
-                // onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
-                onPress={() => this.navigateToPressedStore(thisItem)}
-            >
-                {itemOverlay}
-                <View style={styles.itemPicWrapper}>
-                    {/* {itemPicOverlay} */}
-                    <Image
-                        style={[Styles.common.itemPic, styles.itemPic]}
-                        source={itemPic}
-                        resizeMode='cover'
-                    />
-                </View>
-                <View style={[styles.itemDetailsWrapper, focusedItemStyle]}>
-                    <View style={styles.itemNameWrapper}>
-                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
-                    </View>
-                    <View style={styles.itemInfoWrapper}>
-                        <DGText style={[styles.itemDistance, focusedTextStyle]}>{(thisItem.distance > 99) ? '99+' : thisItem.distance}{Config.i18n("storeDistance")}</DGText>
-                        <DGText style={[styles.itemOfferQtyIcon, focusedTextStyle]}>{'\uf02c'}</DGText>
-                        <DGText style={[styles.itemOfferQty, focusedTextStyle]}>{thisItem.offer_qty}</DGText>
-                        {/* {priceArea} */}
-                    </View>
-                </View>
-
-                {/* <View style={styles.itemNameWrapper}>
-                    <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
-                </View>
-                <View style={styles.itemDetailsWrapper}>
-                    <View style={styles.itemInfoWrapper}>
-                        <DGText style={styles.itemDistance}>{(thisItem.distance > 99) ? '99+' : thisItem.distance} {Config.i18n("storeDistance")}</DGText>
-                        {priceArea}
-                    </View>
-                    <View style={styles.itemPicWrapper}>
-                        {itemPicOverlay}
-                        <Image
-                            style={[Styles.common.itemPic, styles.itemPic]}
-                            source={itemPic}
-                            resizeMode='cover'
-                        />
-                    </View>
-                </View> */}
-                {/* <View style={styles.itemLeftWrapper}>
-                    <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
-                </View>
-                <View style={styles.itemRightWrapper}>
-                    <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
-                    </View>
-                    <View style={styles.itemRightLowerWrapper}>
-                        <View style={styles.itemInfoWrapper}>
-                            <DGText style={styles.itemPickupText}>{thisItem.postal_address}</DGText>
-                            <DGText style={styles.itemPickupText}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
-                            <View style={styles.itemPickupLine}>
-                                <View style={styles.ratingWrapper}>
-                                    <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
-                                    <DGText style={styles.ratingText}>{rating}</DGText>
-                                </View>
-                                <DGText style={styles.itemDistance}>{thisItem.distance} {Config.i18n("storeDistance")}</DGText>
-                            </View>
-                        </View>
-                        <View style={styles.itemPricesWrapper}>
-                            <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemNumOffersNum}>{thisItem.offer_qty}</DGText>
-                                <DGText style={styles.itemNumOffersCap}>{Config.i18n("storeOffers")}</DGText>
-                            </View>
-                            <View style={styles.itemPriceRightWrapper}>
-                            </View>
-                        </View>
-                    </View>
-                </View> */}
-            </TouchableOpacity>
-        );
     }
 
     promptForLocationOff() {
@@ -614,12 +419,7 @@ export default class StoreMap extends React.Component {
     handleLocationError = async error => {
         switch (error.code) {
             case 1: {
-                // error code 1 : PERMISSION_DENIED
-                // if(Platform.OS==='android'){
-                // this.startWatchPosition()
-                // }else{
                 this.promptForLocationPermission()
-                // }
                 break;
             }
             case 2: {
@@ -638,15 +438,12 @@ export default class StoreMap extends React.Component {
     }
 
     render() {
-        const itemPic = Config.images.noFoodPic
-
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 <Header style={styles.headerText}
                     left="drawer"
                     title={this.renderHeaderTitle()}
                     right={{
-                        // icon: '\uf0b0',
                         icon: Config.images.filterIcon,
                         onPress: this.filterPressed,
                     }}
@@ -654,7 +451,6 @@ export default class StoreMap extends React.Component {
                 {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
 
                 <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    {/* <DGPopupView */}
                     <ClusteredMapView
                         ref={(ref) => { this.map = ref; }}
                         provider={"google"}
@@ -662,23 +458,9 @@ export default class StoreMap extends React.Component {
                         data={this.state.pins}
                         renderMarker={this.renderMarker}
                         renderCluster={this.renderCluster}
-                        // region={this.state.region}
-                        // onRegionChange={this.onRegionChange}
                         initialRegion={this.state.region}
                         showsUserLocation={true}
-                    // showsMyLocationButton={true}
-                    // mapPadding={{ top: 10, right: 20, bottom: 10, left: 20, }}
-                    // showsCompass={true}
-                    // showsScale={true}
-                    >
-                        {/* <Marker coordinate={{ latitude: Config.lat, longitude: Config.lon }}>
-                                    <Animated.View style={[
-                                        styles.pinMarkerWrapper,
-                                        styles.pinMarkerWrapperEnabled,
-                                        { opacity: this.state.currLocationOpacity, }
-                                    ]}></Animated.View>
-                                </Marker> */}
-                    </ClusteredMapView>
+                    />
                     {this.renderMyLocationButton()}
                 </View>
                 {(this.state.filterVisible) ? (
