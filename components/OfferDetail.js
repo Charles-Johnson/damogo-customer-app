@@ -121,6 +121,7 @@ export default class OfferDetail extends React.Component {
                     });
                 })
                 .catch((error) => {
+                    Analytics.trackEvent("ERROR: getOfferDetail", { "Error": error });
                     Config.log(1, "OfferDetail: refreshList: getOfferDetail: CATCH: error:", error);
                     this.setState({ gotOfferDetail: true, refreshing: false, });
                 });
@@ -146,6 +147,7 @@ export default class OfferDetail extends React.Component {
                     this.showReviewDialog = false;  // Reset the flag.
                 })
                 .catch((error) => {
+                    Analytics.trackEvent("ERROR: getOrderDetailsByReceiptCode", { "Error": error });
                     Config.log(1, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: CATCH: error:", error);
                     this.setState({ gotOfferDetail: true, refreshing: false, });
                 });
@@ -184,6 +186,7 @@ export default class OfferDetail extends React.Component {
                 this.setState({ refreshing: false, });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: newRating: addRating", { "Error": error });
                 Config.log(1, "OfferDetail: newRating: addRating: CATCH: error:", error);
 
                 this.setState({ refreshing: false, });
@@ -199,6 +202,7 @@ export default class OfferDetail extends React.Component {
     buySuccess = () => {
         Config.log(3, "OfferDetail: buySuccess.");
         // this.setState({ refreshing: true, });
+        Analytics.trackEvent("Buy Success");
 
         // Order payment will be called directly from the payment gateway.
         // We just need to make sure the order is fully paid.
@@ -225,6 +229,7 @@ export default class OfferDetail extends React.Component {
                     this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's component, as well.
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: buySuccess: orderPaid", { "Error": error });
                 Config.log(1, "OfferDetail: buySuccess: orderPaid: CATCH: error:", error, typeof error);
 
                 this.buyFailure();  // If not fully paid on the one payment transaction, cancel the whole order.
@@ -233,6 +238,7 @@ export default class OfferDetail extends React.Component {
 
     buyFailure = () => {
         Config.log(3, "OfferDetail: buyFailure.");
+        Analytics.trackEvent("Buy Failure");
 
         ApiConn.orderCancel(this.receipt_code)
             .then(() => {
@@ -242,6 +248,7 @@ export default class OfferDetail extends React.Component {
             })
             .catch((error) => {
                 Config.log(1, "OfferDetail: buyFailure: orderCancel: CATCH: error:", error);
+                Analytics.trackEvent("ERROR: buyFailure: orderCancel", { "Error": error });
 
                 this.setState({ refreshing: false, });
             });
@@ -321,6 +328,7 @@ export default class OfferDetail extends React.Component {
                                 this.buySuccess();
                             })
                             .catch((error) => {
+                                Analytics.trackEvent("ERROR: buyButtonPressed: createPayment", { "Error": error });
                                 Config.log(1, "OfferDetail: buyButtonPressed: createPayment: CATCH: error:", error, typeof error);
                             });
                     }
@@ -352,6 +360,7 @@ export default class OfferDetail extends React.Component {
                 })
                 .catch((error) => {
                     Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
+                    Analytics.trackEvent("ERROR: buyButtonPressed: createOrder", { "Error": error });
 
                     this.setState({ refreshing: false, });
 
@@ -921,8 +930,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
         // flex: 1,
     },
-    sellByDateText : {
-        fontSize : 14
+    sellByDateText: {
+        fontSize: 14
     },
     pickupIconWrapper: {
         justifyContent: 'center',

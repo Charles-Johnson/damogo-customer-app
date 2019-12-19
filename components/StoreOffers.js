@@ -106,6 +106,7 @@ export default class StoreOffers extends React.Component {
                 this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: StoreOffers: refreshList: getStoreOffers ", { "Error": error });
                 Config.log(1, "StoreOffers: refreshList: getStoreOffers: CATCH: error:", error);
             });
     }
@@ -200,6 +201,7 @@ export default class StoreOffers extends React.Component {
             handledUrl = `telprompt:${url.replace(/\D+/g, "")}`
         }
         Linking.openURL(handledUrl).catch(err => {
+            Analytics.trackEvent("ERROR: Call clicked", { "Error": err });
             Config.log(3, "Catched openURL url: ", err);
         });
     }
@@ -230,6 +232,7 @@ export default class StoreOffers extends React.Component {
                 }
             })
             .catch(error => {
+                Analytics.trackEvent("ERROR: SNS clicked", { "Error": error });
                 Config.log(3, "Catched canopen error: ", error);
             });
 

@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 
 import { NavigationActions } from 'react-navigation';
+import Analytics from 'appcenter-analytics';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -101,6 +102,7 @@ export default class Profile extends React.Component {
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
+                Analytics.trackEvent("ERROR: changeImage", { "Error": error });
                 Config.log(1, "DGText: changeImage: ERROR:", error);
             });
     }
@@ -119,6 +121,7 @@ export default class Profile extends React.Component {
                     Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Splash" })], 0);
                 })
                 .catch((error) => {
+                    Analytics.trackEvent("ERROR: saveProfilePressed: updateStoreProfile", { "Error": error });
                     Config.log(1, "Profile: saveProfilePressed: updateStoreProfile: CATCH: ERROR:", error);
                     this.changesMade = false // No changes made dont let it try to update profile next time. Otherwise infinite loop if you change and change back to original one.
                     this.setState({ refreshing: false, });  // Stop the spinner!

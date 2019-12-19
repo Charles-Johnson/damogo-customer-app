@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
+import Analytics from 'appcenter-analytics';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -85,6 +86,7 @@ export default class Login extends React.Component {
             }
             catch (err) {
                 Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
+                Analytics.trackEvent("ERROR: Sign Up with Email FireBase", { "Error": err });
 
                 if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                     // TODO add message for already existing emails in the system
@@ -100,6 +102,8 @@ export default class Login extends React.Component {
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
 
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
+                Analytics.trackEvent("Signed Up with e-mail", { "email": this.state.email });
+
                 Alert.alert(
                     Config.i18n("signupSuccessTitle"),
                     Config.i18n("signupSuccessText"),
@@ -119,6 +123,7 @@ export default class Login extends React.Component {
                 // TODO: change Alerts
                 Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
+                Analytics.trackEvent("ERROR: Sign Up with Email DataBase", { "Error": err });
 
                 await firebase.auth().currentUser.delete(); // Delete from FB (rolling back)
 
@@ -136,6 +141,7 @@ export default class Login extends React.Component {
             // Config.log(5, "SignUp: onSubmit: endofTry:");
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Sign Up with Email General", { "Error": err });
             this.setState({ requestLoading: false });
             Alert.alert(err.title, err.text);
         }
