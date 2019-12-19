@@ -159,6 +159,18 @@ export default class StoreMap extends React.Component {
             }
         });
 
+        this.locationWatcher = navigator.geolocation.watchPosition(
+            (position) => {
+                // Update the app's copies of the lat/lon.
+                Config.lat = position.coords.latitude;
+                Config.lon = position.coords.longitude;
+            },
+            (error) => {
+                Config.log(1, "StoreMap: moveToUserPosition: CATCH:", error);
+                this.handleLocationError(error)
+            }
+        );
+
         Config.log(5, "StoreMap: didFocus: locationWatcher:", this.locationWatcher);
 
         this.generatePoints();
@@ -265,28 +277,9 @@ export default class StoreMap extends React.Component {
         this.map.mapview.animateToRegion(newRegion, 500);
     }
 
-    focusMapToUserPosition() {
-        if (this.locationWatcher) {
-            this.moveToUserPosition();
-        } else {
-            this.locationWatcher = navigator.geolocation.watchPosition(
-                (position) => {
-                    // Update the app's copies of the lat/lon.
-                    Config.lat = position.coords.latitude;
-                    Config.lon = position.coords.longitude;
-                    this.moveToUserPosition();
-                },
-                (error) => {
-                    Config.log(1, "StoreMap: focusMapToUserPosition: CATCH:", error);
-                    this.handleLocationError(error)
-                }
-            );
-        }
-    }
-
     async startWatchPosition() {
         if (this.granted) {
-            this.focusMapToUserPosition()
+            this.moveToUserPosition()
         } else {
             // If you try to access user's location when you don't have a permission,
             // the app sometimes crashes on Android. Check if you have the permission first.
