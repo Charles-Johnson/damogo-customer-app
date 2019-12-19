@@ -131,7 +131,7 @@ export default class AllReceipts extends React.Component {
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemDetailsWrapper}>
                             {/* <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText> */}
-                            <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText>
+                            <DGText style={styles.itemSoldTimeText}>{Config.i18n("purchasedDate")} {thisItem.sold_datetime}</DGText>
                             <DGText style={styles.numOffersText}>{Config.i18nName(thisItem.store_name)}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>

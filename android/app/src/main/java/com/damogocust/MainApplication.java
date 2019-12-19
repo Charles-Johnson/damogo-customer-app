@@ -3,7 +3,7 @@ package com.damogocust;
 import android.app.Application;
 
 import com.facebook.react.ReactApplication;
-import co.apptailor.googlesignin.RNGoogleSigninPackage;
+import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
 // import com.dieam.reactnativepushnotification.ReactNativePushNotificationPackage;  // For react-native-push-notification.
 import com.microsoft.appcenter.reactnative.crashes.AppCenterReactNativeCrashesPackage;
 import com.microsoft.appcenter.reactnative.analytics.AppCenterReactNativeAnalyticsPackage;
@@ -20,6 +20,7 @@ import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
 import com.facebook.soloader.SoLoader;
+import com.horcrux.svg.SvgPackage;
 
 import java.util.Arrays;
 import java.util.List;
@@ -42,7 +43,7 @@ public class MainApplication extends Application implements ReactApplication {
     protected List<ReactPackage> getPackages() {
       return Arrays.<ReactPackage>asList(
           new MainReactPackage(),
-            new RNGoogleSigninPackage(),
+            new AsyncStoragePackage(),
             new AppCenterReactNativeCrashesPackage(MainApplication.this, getResources().getString(R.string.appCenterCrashes_whenToSendCrashes)),
             new AppCenterReactNativeAnalyticsPackage(MainApplication.this, getResources().getString(R.string.appCenterAnalytics_whenToEnableAnalytics)),
             new AppCenterReactNativePackage(MainApplication.this),
@@ -57,6 +58,7 @@ public class MainApplication extends Application implements ReactApplication {
             new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
             // new ReactNativePushNotificationPackage(),  // For react-native-push-notification.
             new RNCWebViewPackage(),  // For react-native-webview.
+            new SvgPackage(),
             new CustomWebViewPackage()
       );
     }

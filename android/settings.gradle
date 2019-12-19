@@ -1,6 +1,6 @@
 rootProject.name = 'damogoCust'
-include ':react-native-google-signin'
-project(':react-native-google-signin').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-google-signin/android')
+include ':@react-native-community_async-storage'
+project(':@react-native-community_async-storage').projectDir = new File(rootProject.projectDir, '../node_modules/@react-native-community/async-storage/android')
 
 // For react-native-code-push.
 include ':appcenter'
@@ -31,5 +31,9 @@ project(':react-native-maps').projectDir = new File(rootProject.projectDir, '../
 // For react-native-webview.
 include ':react-native-webview'
 project(':react-native-webview').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-webview/android')
+
+// For react-native-svg.
+include ':react-native-svg'
+project(':react-native-svg').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-svg/android')
 
 include ':app'

@@ -177,6 +177,66 @@ class ApiConn {
         });
     }
 
+    checkLatestNews = function (latestNews) {
+        Config.log(3, "ApiConn: checkLatestNews.");
+
+        const jsonObj = {
+            route: 'check_latest_news',
+            session_id: Config.sessionToken,
+            params: {
+                news_id: latestNews // news_1, news_2
+            }
+        }
+        return Promise.resolve(true);
+
+        // return new Promise((resolve, reject) => {
+        //     this.fetchJson('damogo_cust/news', 'POST', jsonObj)
+        //         .then((result) => {
+        //             Config.log(5, "ApiConn: loadNews: result:", result);
+        //             resolve(result);
+        //         })
+        //         .catch((error) => {
+        //             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+        //             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+        //             reject(error);
+        //         });
+        // });
+    }
+
+    loadNews = function () {
+        Config.log(3, "ApiConn: loadNews.");
+
+        const jsonObj = {
+            route: 'get_news',
+            session_id: Config.sessionToken,
+            params: {}
+        }
+        Config.setToStorage(
+            "news",
+            JSON.stringify({
+                article_key: "news_1",
+                article_title: "TEST NEWS",
+                article_body: "dsaknbdjsa dnsajbdnjska djnsabhdj sanbdbhsajd sjanbdhjsa das gvbdsan djsabvd",
+                article_seen: "no"
+            })
+        );
+        return Promise.resolve();
+        // return new Promise((resolve, reject) => {
+        //     this.fetchJson('damogo_cust/news', 'POST', jsonObj)
+        //         .then((result) => {
+        //             Config.log(5, "ApiConn: loadNews: result:", result);
+        //             Config.latestNews = JSON.parse(result);
+
+        //             resolve();
+        //         })
+        //         .catch((error) => {
+        //             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+        //             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+        //             reject(error);
+        //         });
+        // });
+    }
+
     loadFavorites = function () {
         Config.log(3, "ApiConn: loadFavorites.");
 
@@ -303,8 +363,8 @@ class ApiConn {
         });
     }
 
-    createOrder = function (inStoreId, inProductId, inQty, inTotalPrice, inDistance) {
-        Config.log(3, "ApiConn: createOrder: inProductId:", inProductId, "inQty:", inQty);
+    createOrder = function (inStoreId, inProductId, inQty, inTotalPrice, inDistance, callID, inSellByDate) {
+        Config.log(3, "ApiConn: createOrder: inProductId:", inProductId, "inQty:", inQty, "inSellByDate", inSellByDate);
 
         const jsonObj = {
             route: 'create_order',
@@ -316,7 +376,8 @@ class ApiConn {
                 lat: Config.lat,
                 lon: Config.lon,
                 distance: inDistance,
-                total_price: inTotalPrice
+                total_price: inTotalPrice,
+                sell_by_date : inSellByDate
             }
         }
 
@@ -418,8 +479,8 @@ class ApiConn {
         });
     }
 
-    getOfferDetails = function (inStoreId, inProductId, inOrderId) {
-        Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId);
+    getOfferDetails = function (inStoreId, inProductId, inOrderId, inSellByDate) {
+        Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId, "inSellByDate", inSellByDate);
 
         const jsonObj = {
             route: 'get_store_offer_by_id',
@@ -428,6 +489,7 @@ class ApiConn {
                 store_id: inStoreId,
                 product_id: inProductId,
                 order_id: inOrderId,
+                sell_by_date : inSellByDate
             }
         }
 

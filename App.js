@@ -49,7 +49,7 @@ YellowBox.ignoreWarnings([
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
-// TODO
+// TODO:
 // all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
     componentDidMount() {
@@ -135,29 +135,29 @@ const HomeNav = createBottomTabNavigator(
             }
         },
     }, {
-        tabBarOptions: {
-            activeTintColor: Styles.colors.textWhite,
-            inactiveTintColor: Styles.colors.lightBlue1,
-            // activeTintColor: Styles.colors.darkBlue2,
-            // inactiveTintColor: Styles.colors.textWhite,
-            // showLabel: false,
-            showIcon: false,
-            labelStyle: {
-                fontFamily: Styles.fonts.awesomeSolid,
-                fontSize: 20,
-                // backgroundColor: 'green',
-            },
-            tabStyle: {
-                justifyContent: 'center',
-                alignItems: 'center',
-                // width: 100,
-                // backgroundColor: 'red',
-            },
-            style: {
-                backgroundColor: Styles.colors.headerBackground,
-            },
-        }
+    tabBarOptions: {
+        activeTintColor: Styles.colors.textWhite,
+        inactiveTintColor: Styles.colors.lightBlue1,
+        // activeTintColor: Styles.colors.darkBlue2,
+        // inactiveTintColor: Styles.colors.textWhite,
+        // showLabel: false,
+        showIcon: false,
+        labelStyle: {
+            fontFamily: Styles.fonts.awesomeSolid,
+            fontSize: 20,
+            // backgroundColor: 'green',
+        },
+        tabStyle: {
+            justifyContent: 'center',
+            alignItems: 'center',
+            // width: 100,
+            // backgroundColor: 'red',
+        },
+        style: {
+            backgroundColor: Styles.colors.headerBackground,
+        },
     }
+}
 );
 
 const MainDrawer = createDrawerNavigator(
@@ -223,8 +223,8 @@ const MainDrawer = createDrawerNavigator(
             }
         }
     }, {
-        contentComponent: SideDrawer,
-    }
+    contentComponent: SideDrawer,
+}
 );
 
 const MainStack = createStackNavigator(

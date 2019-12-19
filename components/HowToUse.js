@@ -3,7 +3,8 @@ import {
     View,
     ScrollView,
     Text,
-    StyleSheet
+    StyleSheet,
+    Image
 } from 'react-native'
 
 import Header from './common/Header';
@@ -19,21 +20,57 @@ export default class HowToUse extends React.Component {
 
         // const thisName = "How to Use";
         const thisName = this.props.navigation.state.params.name;
-        renderList = [1, 2, 3];
-        let List = []
-        for (let i = 0; i < renderList.length; i++) {
-            List.push(<View style={styles.qanda} key={i}>
-                <Text style={styles.question}>{Config.i18n("howToUse" + renderList[i])}</Text>
-                <Text style={styles.answer}>{Config.i18n("howToUseAnswer" + renderList[i])}</Text>
-            </View>)
 
-        }
         return (
             <View style={Styles.common.mainContainer}>
                 <Header style={styles.headerText} title={thisName} left="back" />
-                <ScrollView>
+                <ScrollView contentContainerStyle={{ flexGrow: 1, maxWidth: '100%' }}>
                     <View style={styles.body}>
-                        {List}
+                        <View style={styles.qanda}>
+                            <Image
+                                style={{
+                                    // maxWidth: 200,
+                                    // flex: 1,
+                                    minHeight: 200,
+                                    maxHeight: 400,
+                                    // backgroundColor: 'red'
+                                }}
+                                resizeMode='contain'
+                                source={Config.images.howToIcon1}
+                            />
+                            <Text style={styles.question}>{Config.i18n("howToUse1")}</Text>
+                            <Text style={styles.answer}>{Config.i18n("howToUseAnswer1")}</Text>
+                        </View>
+                        <View style={styles.qanda}>
+                            <Image
+                                style={{
+                                    // width: 200,
+                                    // flex: 1,
+                                    minHeight: 200,
+                                    maxHeight: 400
+                                    // backgroundColor: 'red'
+                                }}
+                                resizeMode='contain'
+                                source={Config.lang === 'en' ? Config.images.howToIcon2 : Config.images.howToIconKor2}
+                            />
+                            <Text style={styles.question}>{Config.i18n("howToUse2")}</Text>
+                            <Text style={styles.answer}>{Config.i18n("howToUseAnswer2")}</Text>
+                        </View>
+                        <View style={styles.qanda}>
+                            <Image
+                                style={{
+                                    // width: 200,
+                                    // flex: 1,
+                                    minHeight: 200,
+                                    maxHeight: 400
+                                    // backgroundColor: 'red'
+                                }}
+                                resizeMode='contain'
+                                source={Config.images.howToIcon3}
+                            />
+                            <Text style={styles.question}>{Config.i18n("howToUse3")}</Text>
+                            <Text style={styles.answer}>{Config.i18n("howToUseAnswer3")}</Text>
+                        </View>
                     </View>
                 </ScrollView>
             </View>
@@ -44,9 +81,16 @@ export default class HowToUse extends React.Component {
 const styles = StyleSheet.create({
     body: {
         margin: 20,
+        // flex: 1
     },
     qanda: {
-        marginBottom: 20,
+        marginVertical: 20,
+        padding: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+        flex: 1,
+        borderColor: Styles.colors.textInputBorder,
+        borderBottomWidth: 1
     },
     question: {
         fontFamily: Styles.fonts.mainFontBold,
