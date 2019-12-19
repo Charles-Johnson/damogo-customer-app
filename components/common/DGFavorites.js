@@ -2,6 +2,7 @@ import React from 'react';
 import {
     TouchableOpacity,
     StyleSheet,
+    Alert,
 } from 'react-native';
 
 // import Config from './Config';
@@ -53,13 +54,16 @@ export default class DGFavorites extends React.Component {
         if (Config.exists('store', this.props) && Config.allFavorites.indexOf(this.props.store.store_id) !== -1) return true;
         else return false;
     }
-
+    alertLogin() {
+        // TODO i18n
+        Alert.alert("Please Log In", "Please log in for this feature");
+    }
     render() {
         return (
             <TouchableOpacity
                 {...this.props}
                 style={[styles.wrapper, this.props.style]}
-                onPress={() => this.onFavoritesPress()}>
+                onPress={() => Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()}>
                 <DGText style={[styles.icon, (this.isFavorite() ? styles.iconFilled : null), this.props.iconStyle]}>{'\uf004'}</DGText>
                 {this.props.simpleWord ?
                     <DGText style={[styles.text, this.props.textStyle]}>{this.isFavorite() ? Config.i18n('following') : Config.i18n('follow')}</DGText> :

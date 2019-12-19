@@ -377,7 +377,7 @@ class ApiConn {
                 lon: Config.lon,
                 distance: inDistance,
                 total_price: inTotalPrice,
-                sell_by_date : inSellByDate
+                sell_by_date: inSellByDate
             }
         }
 
@@ -489,7 +489,7 @@ class ApiConn {
                 store_id: inStoreId,
                 product_id: inProductId,
                 order_id: inOrderId,
-                sell_by_date : inSellByDate
+                sell_by_date: inSellByDate
             }
         }
 
@@ -715,7 +715,31 @@ class ApiConn {
             return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
     }
 
-    signUp = async function (fullName, phoneNum, email) {
+    loginCheck = async function (id_token, phoneNum) {
+        Config.log(3, "ApiConn: loginCheck: id_token:", id_token);
+
+        // try {
+        //     await Notifications.getDeviceToken();
+        // }
+        // catch (error) {
+        //     Config.log(1, "ApiConn: loginCheck: getDeviceToken: ERRROR:", error);
+        // }
+
+        const jsonObj = {
+            id_token: id_token,
+            phone: phoneNum,
+            // device_id: Config.deviceToken,
+            // lang: Config.lang,
+        }
+
+        if (Config.STUB_DATA)
+            // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
+            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
+        else
+            return this.fetchJson('damogo_cust/loginCheck', 'POST', jsonObj);
+    }
+
+    signUp = async function (fullName, phoneNum, email, idToken) {
         Config.log(3, "ApiConn: signUp: fullName:", fullName, "email:", email);
 
         // try {
@@ -726,7 +750,7 @@ class ApiConn {
         // }
 
         const jsonObj = {
-            // id_token: id_token,
+            id_token: idToken,
             // device_id: Config.deviceToken,
             full_name: fullName,
             phone: phoneNum,

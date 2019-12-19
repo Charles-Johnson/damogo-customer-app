@@ -3,6 +3,7 @@ import {
     TouchableOpacity,
     Text,
     StyleSheet,
+    ActivityIndicator,
 } from 'react-native';
 
 // import Config from './Config';
@@ -16,7 +17,7 @@ export default class DGButton extends React.Component {
                 style={[styles.buttonWrapper, this.props.style]}
                 onPress={this.props.onPress}
             >
-                <Text style={[styles.text, this.props.textStyle]}>{this.props.text}</Text>
+                {this.props.loading ? <ActivityIndicator size="small" /> : <Text style={[styles.text, this.props.textStyle]}>{this.props.text}</Text>}
             </TouchableOpacity >
         );
     }

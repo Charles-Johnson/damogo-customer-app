@@ -52,7 +52,7 @@ export default class Login extends React.Component {
     onSubmit = async () => {
         Config.log(3, "SignUp: onSubmit.");
         this.setState({ requestLoading: true });
-
+        var idTokenResult;
         try {
 
             if (this.state.fullName === "") throw { title: Config.i18n("signupCheckFullNameTitle"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
@@ -79,7 +79,7 @@ export default class Login extends React.Component {
                 var userCredential = await firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password); // Sign Up with FB
                 // Config.log(5, "SignUp: onSubmit: userCredential:", userCredential);
 
-                // var idTokenResult = await userCredential.user.getIdTokenResult(); // Get the Token from FB 
+                idTokenResult = await userCredential.user.getIdTokenResult(); // Get the Token from FB 
                 // Config.log(5, "SignUp: onSubmit: claims:", idTokenResult.claims);
                 // Config.log(5, "SignUp: onSubmit: token:", idTokenResult.token);
             }
@@ -87,6 +87,7 @@ export default class Login extends React.Component {
                 Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
 
                 if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                    // TODO add message for already existing emails in the system
                     throw ({ title: Config.i18n("alertBadLoginTitle"), text: Config.i18n("alertBadLoginText") });
                 }
                 else {
@@ -95,7 +96,7 @@ export default class Login extends React.Component {
             }
 
             try {
-                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email); // Send to DB info about user, (email,pass) with token and full name and phone number
+                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult); // Send to DB info about user, (email,pass) with token and full name and phone number
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
 
                 this.setState({ requestLoading: false });  // chage state b4 component unmount

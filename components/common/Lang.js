@@ -31,8 +31,8 @@ class Lang {
                 alertBadLinkingText: "{{0}}",
                 alertLocationOffTitle: "Location is off",
                 alertLocationOffText: "Please turn on location on your device",
-                alertLocationPermissionTitle : "Location Permission",
-                alertLocationPermissionText : "Please grant location permission and try again",
+                alertLocationPermissionTitle: "Location Permission",
+                alertLocationPermissionText: "Please grant location permission and try again",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
@@ -160,7 +160,7 @@ class Lang {
                 // Store and Offers
                 headerSearchPlaceholder: "Search by store name or food item",
                 storePickup: "Pick up",
-                storeOpenHours : "Open",
+                storeOpenHours: "Open",
                 storeOffers: "Offers",
                 storeDistance: "km",
                 storePickupUntil: "Pick up until",
@@ -175,7 +175,7 @@ class Lang {
                 // AllReceipts
                 allReceiptsHeader: "All Receipts",
                 itemsSold: "Sold",
-                purchasedDate : "Purchase date",
+                purchasedDate: "Purchase date",
                 allReceiptsNoItemsText: "You have no purchases. Once you make a purchase, your receipts will show here.",
                 notLoggedInReceiptsTitle: "Login",
                 notLoggedInReceiptsText: "Log in to view your receipts!",
@@ -289,7 +289,7 @@ class Lang {
                 // Customer Support
                 customerSupportText: "For any assistance, please don’t hesitate to contact us at:",
                 reminderAlertTitle: "DamoGO Reminder!",
-                reminderAlertText: "Please pick up your DamaGO order!",
+                reminderAlertText: "Please pick up your DamoGO order!",
                 // CodePush Update Dialog
                 updateDescriptionPrefix: " Changes: ",
                 updateMandatoryContinueButtonLabel: "Continue",
@@ -300,6 +300,7 @@ class Lang {
                 updateTitle: "Update available!",
                 // Get Directions
                 toastMessageInstall: "Please install {{0}} to use this feature!",
+                toastMessageAndroid: "Please install a map application to get directions!",
                 actionSheetCancel: "Cancel",
                 actionSheetKakaoMap: "KakaoMap ",
                 actionSheetNaverMap: "NAVER Map",
@@ -338,8 +339,8 @@ class Lang {
                 alertBadLinkingText: "{{0}}",
                 alertLocationOffTitle: "위치 기능 꺼짐",
                 alertLocationOffText: "핸드폰의 위치 기능을 켜주세요",
-                alertLocationPermissionTitle : "위치 접근 권한",
-                alertLocationPermissionText : "위치 접근 권한을 허용 후 다시 시도해주세요",
+                alertLocationPermissionTitle: "위치 접근 권한",
+                alertLocationPermissionText: "위치 접근 권한을 허용 후 다시 시도해주세요",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
@@ -462,7 +463,7 @@ class Lang {
                 // Store and Offers
                 headerSearchPlaceholder: "매장명 또는 식품별로 검색하기",
                 storePickup: "픽업",
-                storeOpenHours : "영업",
+                storeOpenHours: "영업",
                 storeOffers: "구매 가능",
                 storeDistance: "km",
                 storePickupUntil: "픽업 시간 설정",
@@ -477,7 +478,7 @@ class Lang {
                 // AllReceipts
                 allReceiptsHeader: "모든 영수증 표시하기",
                 itemsSold: "재고 없음",
-                purchasedDate : "구매 일자",
+                purchasedDate: "구매 일자",
                 allReceiptsNoItemsText: "현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.",
                 notLoggedInReceiptsTitle: "로그인이",
                 notLoggedInReceiptsText: "영수증을 확인하려면 로그인이 필요해요!",

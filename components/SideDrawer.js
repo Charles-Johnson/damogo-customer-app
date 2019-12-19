@@ -93,7 +93,7 @@ export default class SideDrawer extends React.Component {
 
     shareApp = async () => {
         try {
-            Share.share({ message: 'test message' })
+            Share.share({ message: 'bit.ly/damogo_app' })
                 .then((result) => {
                     if (result.action === Share.sharedAction) {
                         if (result.activityType) {
@@ -124,8 +124,8 @@ export default class SideDrawer extends React.Component {
         // if (Config.exists("email") && Config.exists("name",false)) {
         if (Config.sessionToken !== "") {
             editLink = () => this.gotoDrawerRoute("Profile", Config.i18n("drawerItemProfile"));
-            profileName = Config.name;
-            profileEmail = Config.email;
+            profileName = Config.name === Config.phone ? '' : Config.name;
+            profileEmail = Config.email === Config.phone ? '' : Config.email;
         }
 
         return (
@@ -171,17 +171,6 @@ export default class SideDrawer extends React.Component {
                             <TouchableOpacity style={styles.snsLinkWrapper} onPress={() => { this.gotoLink(Config.i18n("linkSNSInstagram")); }}>
                                 <DGText style={styles.snsLink}>{'\uf16d'}</DGText>
                             </TouchableOpacity>
-                        </View>
-                        <View style={{ flex: 1, justifyContent: 'flex-end', }}>
-                            {/* // TODO Refactor to API call */}
-                            <View style={{ backgroundColor: 'white', borderWidth: 1, borderRadius: 10, borderColor: Styles.colors.textBlue, padding: 10, }}>
-                                <DGText style={{ color: Styles.colors.textBlue, fontWeight: '800' }}>
-                                    We are still here!
-                                </DGText>
-                                <DGText style={{ color: Styles.colors.textBlue, }}>
-                                    {Config.i18n("drawerBetaMessage")}
-                                </DGText>
-                            </View>
                         </View>
                         <View style={styles.lowerDrawers}>
                             {this.renderDrawerItem('SignOut')}
