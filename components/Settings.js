@@ -143,7 +143,7 @@ export default class Settings extends React.Component {
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }
-    deleteAccount = () => {
+    deleteAccount = () => { // TODO request reauth modal
         firebase.auth().currentUser.delete()
     }
 
@@ -218,10 +218,10 @@ export default class Settings extends React.Component {
                                 {/* <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText> */}
                                 {/* <View style={styles.languageToggleWrapper}> */}
                                 {/* <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText> */}
-                                <TouchableOpacity onPress={this.reauthenticate}>
-                                    {/* TODO i18n */}
-                                    <DGText style={styles.deleteAcc}>Delete account</DGText>
-                                </TouchableOpacity>
+                                {/* <TouchableOpacity onPress={this.reauthenticate}> */}
+                                {/* TODO i18n */}
+                                {/* <DGText style={styles.deleteAcc}>Delete account</DGText>
+                                </TouchableOpacity> */}
                                 {/* </View> */}
                             </View>
                             {/* <View style={styles.notificationWrapper}>
@@ -249,7 +249,7 @@ export default class Settings extends React.Component {
                                 </View>
                             </View> */}
                         </View>
-                        <View style={styles.passwordWrapper}>
+                        {/* <View style={styles.passwordWrapper}>
                             <DGText style={styles.sectionText}>{Config.i18n("settingsChangePasswordTitle")}</DGText>
                             <DGText style={styles.settingsText}>{Config.i18n("settingsChangePasswordText")}</DGText>
                             <DGTextInput
@@ -290,7 +290,7 @@ export default class Settings extends React.Component {
                                 onPress={this.reauthenticate}>
                                 <DGText style={styles.buttonText}>{Config.i18n("settingsChangePasswordButton")}</DGText>
                             </TouchableOpacity>
-                        </View>
+                        </View> */}
                     </View>
                 </ScrollView>
                 {refreshSpinner}
