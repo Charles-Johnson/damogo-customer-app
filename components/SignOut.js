@@ -51,7 +51,7 @@ export default class SignOut extends React.Component {
                                 // await GoogleSignin.signOut();
                             }
                             catch (error) {
-                                Analytics.trackEvent("ERROR: componentDidMount: Signing out:", { "Error": error });
+                                Analytics.trackEvent("ERROR: componentDidMount: Signing out:", { "Error": JSON.stringify(error) });
                                 Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);
                             }
 
