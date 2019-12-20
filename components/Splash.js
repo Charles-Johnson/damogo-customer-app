@@ -7,6 +7,7 @@ import {
     Alert,
 } from 'react-native'
 
+import Analytics from 'appcenter-analytics';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
@@ -45,6 +46,7 @@ export default class Splash extends React.Component {
             }
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Splash componentDidMount: INIT ", { "Error": err });
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);
             this.moveTo("Login");
         }
@@ -73,6 +75,7 @@ export default class Splash extends React.Component {
             }
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Splash componentDidMount: CATCH ", { "Error": err });
             Config.log(1, "Splash: componentDidMount: CATCH: err:", err);
             try {
                 const jsonObj = JSON.parse(err);

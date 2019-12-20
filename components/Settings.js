@@ -14,6 +14,7 @@ import {
 
 import firebase from 'react-native-firebase';
 
+import Analytics from 'appcenter-analytics';
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -51,12 +52,14 @@ export default class Settings extends React.Component {
                     })
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
+                        Analytics.trackEvent("ERROR: toggleLanguage: changeLanguage", { "Error": error });
                         Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
                     });  // Not gonna wait for this one
 
                 ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: toggleLanguage", { "Error": error });
                 this.setState({ refreshing: false, });
                 this.log(5, "Config: toggleLanguage: error:", error);
             });
@@ -117,6 +120,7 @@ export default class Settings extends React.Component {
                     });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: changePassword: reauthenticate", { "Error": error });
                 Config.log(1, "Settings: changePassword: reauthenticate: CATCH: error:", error);
                 Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
                 ;
@@ -135,11 +139,13 @@ export default class Settings extends React.Component {
                 ApiConn.changeNotification(newVal)
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
+                        Analytics.trackEvent("ERROR: changeNotification: changeNotification", { "Error": error });
                         Config.log(5, "Settings: changeNotification: changeNotification: ERROR:", error);
                     });  // Not gonna wait for this one.
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
+                Analytics.trackEvent("ERROR: changeNotification: setToStorage", { "Error": error });
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }

@@ -9,6 +9,7 @@ import {
     Switch,
 } from 'react-native';
 
+import Analytics from 'appcenter-analytics';
 import Styles from './Styles';
 import Config from './Config';
 import DGText from './DGText';
@@ -48,11 +49,13 @@ export default class RequestModal extends React.Component {
             .then(() => {
                 ApiConn.changeNotification(newVal)
                     .catch((error) => {
+                        Analytics.trackEvent("ERROR: RequestModal closeAndSave changeNotification", { "Error": error });
                         // this.setState({ refreshing: false, });
                         Config.log(1, "RequestModal: closeAndSave: changeNotification: ERROR:", error);
                     });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: RequestModal closeAndSave setToStorage", { "Error": error });
                 // this.setState({ refreshing: false, });
                 Config.log(5, "RequestModal: closeAndSave: setToStorage: error:", error);
             })

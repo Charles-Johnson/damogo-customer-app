@@ -44,7 +44,11 @@ export default class SideDrawer extends React.Component {
 
     gotoLink(inLink) {
         Linking.openURL(inLink)
-            .catch((error) => Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink)));
+            .catch((error) => {
+                Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink))
+                Analytics.trackEvent("ERROR: SideDrawer: gotoLink", { "Error": error });
+
+            });
     }
 
     renderDrawerItems = () => {
@@ -92,6 +96,7 @@ export default class SideDrawer extends React.Component {
     }
 
     shareApp = async () => {
+        Analytics.trackEvent("SideDrawer: shareApp");
         try {
             Share.share({ message: 'bit.ly/damogo_app' })
                 .then((result) => {
@@ -105,8 +110,9 @@ export default class SideDrawer extends React.Component {
                         // dismissed
                     }
                 })
-        } catch (e) {
-            alert(e)
+        } catch (error) {
+            Analytics.trackEvent("ERROR: SideDrawer: shareApp", { "Error": error });
+
         }
     }
 

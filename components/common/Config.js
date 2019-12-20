@@ -162,6 +162,7 @@ class Config {
                 this.lon = position.coords.longitude;
             },
             (error) => {
+                Analytics.trackEvent("ERROR: getCurrentPosition", { "Error": error });
                 this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
             },
             positionOptions
@@ -200,7 +201,7 @@ class Config {
                     this.log(1, "Config: InitializeConfig: filters NOT exists, filters: ", this.filters)
                     this.setToStorage("filters", JSON.stringify(this.defaultFilters))
                         .then(() => { this.log(1, "Config: InitializeConfig: defaultfilters: filters: ", this.filters) })
-                        .catch((err) => { this.log(1, "Config: InitializeConfig: Catch: err: ", err) })
+                        .catch((err) => { this.log(1, "Config: InitializeConfig: Catch: err: ", err); Analytics.trackEvent("ERROR: initializeConfig setToStorage filter", { "Error": err }) })
                 }
                 else {
                     let fullFilterList = { ...this.defaultFilters, ...JSON.parse(this.filters) };
@@ -211,6 +212,7 @@ class Config {
                 Analytics.trackEvent("App launched, Logged In", { "User": `${this['user_id']} ${this['email']}` });
                 resolve(this['sessionToken']);
             } catch (e) {
+                Analytics.trackEvent("ERROR: initializeConfig", { "Error": e });
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
                 reject();
             }
@@ -247,6 +249,7 @@ class Config {
             return true;
         }
         catch (error) {
+            Analytics.trackEvent("ERROR: setAppData", { "inData": inData, "Error": error });
             this.log(1, "Config: setAppData: inData:", inData, " error:", error);
             return false;
         }
@@ -295,6 +298,7 @@ class Config {
                     resolve();
                 })
                 .catch((error) => {
+                    Analytics.trackEvent("ERROR: logout removeItem", { "Error": error });
                     this.log(1, "Config: logout: removeItem: CATCH: error:", error);
                 });
         })
@@ -360,15 +364,15 @@ class Config {
     }
 
     // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
-    i18nDate = function (inMonth, inDay, inYear, useShortMonthName=false) {
+    i18nDate = function (inMonth, inDay, inYear, useShortMonthName = false) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists("dateFormat", Lang[this.lang])) {
             // if (this.lang === "en") {
             // use shortened month names such as "Jan".
-            if(this.lang === "en" && useShortMonthName===true){
+            if (this.lang === "en" && useShortMonthName === true) {
                 inMonth = this.i18n("shortMonthNames")[inMonth]
-            }else{
+            } else {
                 inMonth = this.i18n("monthNames")[inMonth];
             }
             // }
@@ -379,13 +383,13 @@ class Config {
         return returnStr;
     }
 
-     /**
-     * Formats date and time
-     * @param dateTimeString DateTime string in ISO 8601 format. ex) "2019-09-19T05:06:51.364Z"
-     * @param useShortMonthName If true, use shorted month names such as "Jan", "Aug"
-     */
-    i18nDateTime = function(dateTimeString, useShortMonthName){
-        const dateObj = new Date(dateTimeString.replace(' ','T')) // Make a Date object
+    /**
+    * Formats date and time
+    * @param dateTimeString DateTime string in ISO 8601 format. ex) "2019-09-19T05:06:51.364Z"
+    * @param useShortMonthName If true, use shorted month names such as "Jan", "Aug"
+    */
+    i18nDateTime = function (dateTimeString, useShortMonthName) {
+        const dateObj = new Date(dateTimeString.replace(' ', 'T')) // Make a Date object
         const month = dateObj.getMonth();
         const date = dateObj.getDate();
         const year = dateObj.getFullYear();
@@ -456,6 +460,7 @@ class Config {
                         resolve();
                     })
                     .catch((error) => {
+                        Analytics.trackEvent("ERROR: setToStorage setItem", { "Error": error });
                         this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
                         reject();
                     });
@@ -477,6 +482,7 @@ class Config {
                         resolve();
                     })
                     .catch((error) => {
+                        Analytics.trackEvent("ERROR: setToStorage multiSet", { "Error": error });
                         this.log(1, "Config: setToStorage: multiSet: CATCH: error:", error);
                         reject();
                     });
@@ -763,15 +769,15 @@ class Config {
     convertUTCDateToLocalDate(UTCTimeStr) {
         // Datetime string from the server is in UTC but the app assumes it's local time
         // So you have to add time zone first and then format it into ISO8601.
-        return new Date(UTCTimeStr.trim().replace(' ', 'T')+ "Z").toJSON()
+        return new Date(UTCTimeStr.trim().replace(' ', 'T') + "Z").toJSON()
     }
 
     /**
      * @param {string} dateString
      * @description : convert ISO8601 date to SQL format one
      */
-    convertISO8601ToSQLDate(dateString){
-        this.log(5, "Config: convertISO8601ToSQLDate: dateString",dateString)
+    convertISO8601ToSQLDate(dateString) {
+        this.log(5, "Config: convertISO8601ToSQLDate: dateString", dateString)
         let dateObj = new Date(dateString);
         return dateObj.toISOString().slice(0, 19).replace('T', ' ').trim()
     }
