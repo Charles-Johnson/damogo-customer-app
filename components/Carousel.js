@@ -32,71 +32,29 @@ export default class Carousel extends React.Component {
     }
 
     _renderItem = (props) => {
-        let thisIcon = null;
-        if (typeof this.icon === 'string') {
-            thisIcon = (
-                <Text style={{
-                    fontFamily: Styles.fonts.awesomeSolid,
-                    fontSize: 100,
-                    color: Styles.colors.textBlue,
-                }}>{props.icon}</Text>
-            );
-        }
-        else {
-            thisIcon = (
-                <Image
-                    style={{
-                        // width: 200,
-                        flex: 1,
-                        minHeight: 200,
-                        maxHeight: 400
-                        // backgroundColor: 'red'
-                    }}
-                    resizeMode='contain'
-                    source={props.icon}
-                />
-            );
-        }
+        const thisIcon = (
+            <Image
+                style={{
+                    // width: 200,
+                    flex: 1,
+                    // minHeight: 100,
+                    // maxHeight: 400,
+                }}
+                resizeMode='contain'
+                source={props.icon}
+            />
+        );
 
         return (
             <View style={{
                 backgroundColor: props.backgroundColor,
                 width: props.width,
                 flex: 1,
-                // height: props.height,
-                // width: '100%',
-                // height: '100%',
                 justifyContent: 'center',
                 alignItems: 'center',
-                // backgroundColor: 'cyan',
-                // borderWidth: 1, borderColor: 'red',
             }}>
-                {/* <TouchableOpacity style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    margin: 20,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                }} onPress={() => {
-                    this.props.navigation.navigate("DGFirstData");
-                }}>
-                    <DGText style={{
-                        fontSize: 14,
-                        textAlign: 'center',
-                        width: 80,
-                        paddingTop: 7,
-                        paddingBottom: 5,
-                        borderWidth: 1,
-                        borderRadius: 7,
-                    }}>PAYMENT</DGText>
-                </TouchableOpacity> */}
-                <DGLanguageToggle
-                    textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
-                    onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
-                />
                 <View
-                    style={{ position: 'absolute', top: 40, left: 35 }}>
+                    style={{ position: 'absolute', top: 40, left: 35, zIndex: 3}}>
                     <Text
                         style={{
                             fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
@@ -108,24 +66,20 @@ export default class Carousel extends React.Component {
                     </Text>
                 </View>
                 <View style={{
-                    // height: 250,
-                    // marginTop: 100,
+                    flex: 2,
+                    marginTop: 20,
                     marginBottom: 10,
                     justifyContent: 'center',
                     alignItems: 'center',
-                    // borderWidth: 1, borderColor: 'red',
-                    // backgroundColor: 'green',
                 }}>
                     {thisIcon}
                 </View>
                 <View style={{
-                    // flex: 1,
-                    justifyContent: 'flex-start',
+                    flex: 1,
+                    justifyContent: 'flex-end',
                     alignItems: 'center',
-                    // borderWidth: 1, borderColor: 'red',
                 }}>
                     <Text style={{
-                        // fontFamily: Styles.fonts.mainFontBold,
                         fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
                         fontSize: 35,
                         fontWeight: '900',
@@ -136,6 +90,7 @@ export default class Carousel extends React.Component {
                     <DGText style={{
                         color: Styles.colors.darkBlue2,
                         textAlign: 'center',
+                        flex: 1,
                     }}>{props.text}</DGText>
                 </View>
             </View>
@@ -180,6 +135,7 @@ export default class Carousel extends React.Component {
                 showSkipButton={true}
                 onSkip={this._onDone}
                 bottomButton={true}
+                activeDotStyle={{backgroundColor: Styles.colors.backgroundBlue}}
                 // buttonStyle={{ borderRadius: 10, }}
                 // buttonTextStyle={{ fontSize: 14, }}
                 renderSkipButton={() => (<Text style={{ fontSize: 14, textAlign: 'center', color: Styles.colors.textBlue, }}>{Config.i18n("slideSkip")}</Text>)}
