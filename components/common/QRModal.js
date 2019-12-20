@@ -12,6 +12,7 @@ import Config from './Config';
 import DGText from './DGText';
 import DGButton from './DGButton';
 
+import Analytics from 'appcenter-analytics';
 import QRGenerator from '../services/QRGenerator';
 
 export default class QRModal extends React.Component {
@@ -31,6 +32,7 @@ export default class QRModal extends React.Component {
             qr.addData(text);
             qr.make();
         } catch (e) {
+            Analytics.trackEvent("ERROR: generateQR", { "Error": e });
             if (typeNumber >= 40) {
                 // throw new Error('Text too long to encode');
                 Config.log(1, "QRModal: generateQR: qrcode: ERROR:", e);

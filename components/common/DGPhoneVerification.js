@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 // import Config from './Config';
+import Analytics from 'appcenter-analytics';
 import Styles from './Styles';
 import Config from './Config';
 import DGTextInput from './DGTextInput';
@@ -104,6 +105,7 @@ export default class DGPhoneVerification extends React.Component {
 
                     })
                     .catch((error) => {
+                        Analytics.trackEvent("ERROR: confirmCode ", { "Error": error });
                         Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
                         // console.error(error);
                     })

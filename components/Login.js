@@ -19,6 +19,7 @@ import {
 // import { GoogleSignin, statusCodes } from 'react-native-google-signin';
 import firebase from 'react-native-firebase';
 
+import Analytics from 'appcenter-analytics';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import LoadingPopup from './common/LoadingPopup';
@@ -60,6 +61,8 @@ export default class Login extends React.Component {
         this.props.navigation.dispatch(resetAction);
     };
     onLoginWithPhone = async (sessionReceived) => {
+        Analytics.trackEvent("Sign In with Phone");
+
         this.setState({ requestLoading: true })
         console.log('sessionReceived', sessionReceived)
         try {
@@ -95,6 +98,7 @@ export default class Login extends React.Component {
         }
         catch (err) {
             Config.log(1, "Login: onLoginWithPhone: CATCH: err:", err);
+            Analytics.trackEvent("ERROR: Sign In with Phone", { "Error": err });
 
             this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
@@ -109,6 +113,7 @@ export default class Login extends React.Component {
 
     onLogin = async () => {
         Config.log(3, "Login: onLogin.");
+        Analytics.trackEvent("Sign In with Email");
 
         const trimmedEmail = this.state.email.trim();
         const trimmedPass = this.state.pass.trim();
@@ -158,6 +163,7 @@ export default class Login extends React.Component {
             }
             catch (err) {
                 Config.log(1, "Login: onLogin: CATCH: err:", err);
+                Analytics.trackEvent("ERROR: Sign In with Email", { "Error": err });
 
                 this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
@@ -195,6 +201,7 @@ export default class Login extends React.Component {
     };
     emailToDamoGo = () => {
         Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
+            Analytics.trackEvent("ERROR: emailToDamoGo", { "Error": err });
             Config.log(3, "Catched openURL url: ", err);
         });
     };
@@ -223,6 +230,7 @@ export default class Login extends React.Component {
                     { cancelable: true }
                 )
             }).catch((error) => {
+                Analytics.trackEvent("ERROR: forgotPassword ", { "Error": error });
                 Alert.alert(
                     Config.i18n('alertErrorEmail'),
                     Config.i18n('alertContactUs'),

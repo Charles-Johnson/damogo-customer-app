@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
+import Analytics from 'appcenter-analytics';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -48,7 +49,13 @@ export default class Login extends React.Component {
     //     // returns TODO:??
     //     // TODO: phone verification docs not clear
     // }
-
+    resetToCarousel = () => {
+        const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+            index: 0,
+            actions: [NavigationActions.navigate({ routeName: 'Carousel' })],
+        });
+        this.props.navigation.dispatch(resetAction);
+    };
     onSubmit = async () => {
         Config.log(3, "SignUp: onSubmit.");
         this.setState({ requestLoading: true });
@@ -85,6 +92,7 @@ export default class Login extends React.Component {
             }
             catch (err) {
                 Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
+                Analytics.trackEvent("ERROR: Sign Up with Email FireBase", { "Error": err });
 
                 if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                     // TODO add message for already existing emails in the system
@@ -98,44 +106,51 @@ export default class Login extends React.Component {
             try {
                 var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult.token); // Send to DB info about user, (email,pass) with token and full name and phone number
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
+                Analytics.trackEvent("Signed Up with e-mail", { "email": this.state.email });
+                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token); // creating session or updating existing one
+                Config.log(5, "SignUp: onSubmit: sessionReceived:", sessionReceived);
+                if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                    await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                    // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                this.setState({ requestLoading: false });  // chage state b4 component unmount
-                Alert.alert(
-                    Config.i18n("signupSuccessTitle"),
-                    Config.i18n("signupSuccessText"),
-                    [
-                        {
-                            text: Config.i18n("alertOk"),
-                            onPress: async () => {
-                                Config.log(5, "SignUp: onSubmit: alert: OK!");
+                    var profileData = await ApiConn.checkinAndGetProfile(); // Update session last active to now() and return profile
 
-                                this.props.navigation.goBack();
-                            }
-                        },
-                    ]
-                );
+                    if (Config.setAppData(profileData)) {
+
+                        ApiConn.getStores([]);
+
+                        await ApiConn.loadFavorites();  // Load the user favorites.
+
+                        // await ApiConn.loadNews();
+                        // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
+
+                        this.resetToCarousel();
+
+                        // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
+                    }
+                    else {
+                        this.setState({ requestLoading: false, });
+                        throw { message: "Could not determine user." };
+                    }
+                }
+                else {  // User exists, but the login already exists?
+                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
+                    Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+                }
             }
             catch (err) {
                 // TODO: change Alerts
                 Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
+                Analytics.trackEvent("ERROR: Sign Up with Email DataBase", { "Error": err });
 
                 await firebase.auth().currentUser.delete(); // Delete from FB (rolling back)
 
                 throw ({ title: Config.i18n("signupFailureTitle"), text: Config.i18n("signupFailureText") });
             }
-
-            // const resetAction = StackActions.reset({  // Redirect back to login.
-            //     index: 0,
-            //     actions: [NavigationActions.navigate({ routeName: 'login' })],
-            // });
-            // this.props.navigation.dispatch(resetAction);
-
-            // TODO: change Alert
-            // Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-            // Config.log(5, "SignUp: onSubmit: endofTry:");
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Sign Up with Email General", { "Error": err });
             this.setState({ requestLoading: false });
             Alert.alert(err.title, err.text);
         }

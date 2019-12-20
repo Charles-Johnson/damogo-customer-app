@@ -4,6 +4,7 @@ import {
     TouchableOpacity,
     Text,
 } from 'react-native';
+import Analytics from 'appcenter-analytics';
 
 import Config from './Config';
 import Styles from './Styles';
@@ -22,6 +23,7 @@ export default class DGLanguageToggle extends React.Component {
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: toggleLanguage", { "Error": error });
                 Config.log(5, "Config: toggleLanguage: error:", error);
             });
     }
