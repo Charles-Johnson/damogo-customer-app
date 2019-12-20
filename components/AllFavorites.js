@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import { NavigationActions } from 'react-navigation';
+import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
 import Config from './common/Config';
@@ -118,6 +119,7 @@ export default class AllFavorites extends React.Component {
                 });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: getAllFavorites", { "Error": error });
                 Config.log(1, "AllFavorites: refreshList: CATCH: error:", error);
                 this.setState({ refreshing: false, });
             });

@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 
 import firebase from 'react-native-firebase';
+import Analytics from 'appcenter-analytics';
 
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -91,6 +92,7 @@ export default class Login extends React.Component {
             }
             catch (err) {
                 Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
+                Analytics.trackEvent("ERROR: Sign Up with Email FireBase", { "Error": err });
 
                 if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                     // TODO add message for already existing emails in the system
@@ -104,6 +106,7 @@ export default class Login extends React.Component {
             try {
                 var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult); // Send to DB info about user, (email,pass) with token and full name and phone number
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
+                Analytics.trackEvent("Signed Up with e-mail", { "email": this.state.email });
                 var sessionReceived = await ApiConn.loginRequest(idTokenResult.token); // creating session or updating existing one
                 Config.log(5, "SignUp: onSubmit: sessionReceived:", sessionReceived);
                 if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
@@ -139,6 +142,7 @@ export default class Login extends React.Component {
                 // TODO: change Alerts
                 Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
+                Analytics.trackEvent("ERROR: Sign Up with Email DataBase", { "Error": err });
 
                 await firebase.auth().currentUser.delete(); // Delete from FB (rolling back)
 
@@ -146,6 +150,7 @@ export default class Login extends React.Component {
             }
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Sign Up with Email General", { "Error": err });
             this.setState({ requestLoading: false });
             Alert.alert(err.title, err.text);
         }

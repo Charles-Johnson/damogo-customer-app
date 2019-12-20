@@ -9,6 +9,7 @@ import {
 import Styles from './Styles';
 import Config from './Config';
 import DGText from './DGText';
+import Analytics from 'appcenter-analytics';
 
 import ApiConn from '../services/ApiConn';
 
@@ -30,6 +31,7 @@ export default class DGFavorites extends React.Component {
                     Config.log(5, "DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.");
                 })
                 .catch((error) => {
+                    Analytics.trackEvent("ERROR: removeFavorite", { "Error": error });
                     Config.log(1, "DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:", error);
                 });
         }
@@ -42,6 +44,7 @@ export default class DGFavorites extends React.Component {
                     Config.log(5, "DGFavorites: onFavoritesPress: addFavorite: SUCCESS.");
                 })
                 .catch((error) => {
+                    Analytics.trackEvent("ERROR: addFavorite", { "Error": error });
                     Config.log(1, "DGFavorites: onFavoritesPress: addFavorite: CATCH: error:", error);
                 });
         }
