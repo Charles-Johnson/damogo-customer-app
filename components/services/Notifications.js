@@ -40,7 +40,7 @@ class Notifications {
             Config.log(5, 'Notifications: getDeviceToken hasPermission: enabled:', enabled);
         }
         catch (error) {
-            Analytics.trackEvent("ERROR: getDeviceToken hasPermission", { "Error": error });
+            Analytics.trackEvent("ERROR: getDeviceToken hasPermission", { "Error": JSON.stringify(error) });
             Config.log(5, 'Notifications: getDeviceToken hasPermission: ERROR', error);
         }
 
@@ -50,7 +50,7 @@ class Notifications {
                 Config.log(5, 'Notifications: getDeviceToken requestPermission: ACCEPTED');
             }
             catch (error) {
-                Analytics.trackEvent("ERROR: getDeviceToken requestPermission: REJECTED", { "Error": error });
+                Analytics.trackEvent("ERROR: getDeviceToken requestPermission: REJECTED", { "Error": JSON.stringify(error) });
                 // User has rejected permissions  
                 Config.log(1, 'Notifications: getDeviceToken requestPermission: REJECTED', error);
             }
@@ -88,7 +88,7 @@ class Notifications {
                 });
             }
             catch (error) {
-                Analytics.trackEvent("ERROR: getDeviceToken FCM token request failed", { "Error": error });
+                Analytics.trackEvent("ERROR: getDeviceToken FCM token request failed", { "Error": JSON.stringify(error) });
                 Config.log(1, "Notifications: getDeviceToken: FCM token request failed", error);
             }
         }
@@ -150,7 +150,7 @@ class Notifications {
                     this.unpackNotification(innerNotification, false);
                 }
             }).catch((error) => {
-                Analytics.trackEvent("ERROR: componentDidMount: getInitialNotification: Api call error", { "Error": error });
+                Analytics.trackEvent("ERROR: componentDidMount: getInitialNotification: Api call error", { "Error": JSON.stringify(error) });
                 Config.log(5, 'Notifications: componentDidMount: getInitialNotification: Api call error', error);
                 alert(error.message);
             });

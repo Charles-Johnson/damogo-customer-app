@@ -140,7 +140,7 @@ export default class FilterModal extends React.Component {
                 Config.log(1, "FilterModal: modalClosing: FINAL VERSION: Config.filters: ", Config.filters)
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: modalClosing setToStorage", { "Error": error });
+                Analytics.trackEvent("ERROR: modalClosing setToStorage", { "Error": JSON.stringify(error) });
                 // this.setState({ refreshing: false, });
                 Config.log(5, "FilterModal: modalClosing: setToStorage: error:", error);
             })

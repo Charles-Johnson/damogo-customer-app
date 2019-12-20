@@ -100,7 +100,7 @@ export default class DGPhoneVerification extends React.Component {
 
                     })
                     .catch((error) => {
-                        Analytics.trackEvent("ERROR: confirmCode ", { "Error": error });
+                        Analytics.trackEvent("ERROR: confirmCode ", { "Error": JSON.stringify(error) });
                         Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
                         // console.error(error);
                     })

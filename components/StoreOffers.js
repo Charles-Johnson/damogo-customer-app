@@ -106,7 +106,7 @@ export default class StoreOffers extends React.Component {
                 this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: StoreOffers: refreshList: getStoreOffers ", { "Error": error });
+                Analytics.trackEvent("ERROR: StoreOffers: refreshList: getStoreOffers ", { "Error": JSON.stringify(error) });
                 Config.log(1, "StoreOffers: refreshList: getStoreOffers: CATCH: error:", error);
             });
     }
@@ -232,7 +232,7 @@ export default class StoreOffers extends React.Component {
                 }
             })
             .catch(error => {
-                Analytics.trackEvent("ERROR: SNS clicked", { "Error": error });
+                Analytics.trackEvent("ERROR: SNS clicked", { "Error": JSON.stringify(error) });
                 Config.log(3, "Catched canopen error: ", error);
             });
 

@@ -230,7 +230,7 @@ export default class Login extends React.Component {
                     { cancelable: true }
                 )
             }).catch((error) => {
-                Analytics.trackEvent("ERROR: forgotPassword ", { "Error": error });
+                Analytics.trackEvent("ERROR: forgotPassword ", { "Error": JSON.stringify(error) });
                 Alert.alert(
                     Config.i18n('alertErrorEmail'),
                     Config.i18n('alertContactUs'),

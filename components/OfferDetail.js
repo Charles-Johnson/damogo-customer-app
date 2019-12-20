@@ -121,7 +121,7 @@ export default class OfferDetail extends React.Component {
                     });
                 })
                 .catch((error) => {
-                    Analytics.trackEvent("ERROR: getOfferDetail", { "Error": error });
+                    Analytics.trackEvent("ERROR: getOfferDetail", { "Error": JSON.stringify(error) });
                     Config.log(1, "OfferDetail: refreshList: getOfferDetail: CATCH: error:", error);
                     this.setState({ gotOfferDetail: true, refreshing: false, });
                 });
@@ -147,7 +147,7 @@ export default class OfferDetail extends React.Component {
                     this.showReviewDialog = false;  // Reset the flag.
                 })
                 .catch((error) => {
-                    Analytics.trackEvent("ERROR: getOrderDetailsByReceiptCode", { "Error": error });
+                    Analytics.trackEvent("ERROR: getOrderDetailsByReceiptCode", { "Error": JSON.stringify(error) });
                     Config.log(1, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: CATCH: error:", error);
                     this.setState({ gotOfferDetail: true, refreshing: false, });
                 });
@@ -186,7 +186,7 @@ export default class OfferDetail extends React.Component {
                 this.setState({ refreshing: false, });
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: newRating: addRating", { "Error": error });
+                Analytics.trackEvent("ERROR: newRating: addRating", { "Error": JSON.stringify(error) });
                 Config.log(1, "OfferDetail: newRating: addRating: CATCH: error:", error);
 
                 this.setState({ refreshing: false, });
@@ -229,7 +229,7 @@ export default class OfferDetail extends React.Component {
                     this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's component, as well.
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: buySuccess: orderPaid", { "Error": error });
+                Analytics.trackEvent("ERROR: buySuccess: orderPaid", { "Error": JSON.stringify(error) });
                 Config.log(1, "OfferDetail: buySuccess: orderPaid: CATCH: error:", error, typeof error);
 
                 this.buyFailure();  // If not fully paid on the one payment transaction, cancel the whole order.
@@ -248,7 +248,7 @@ export default class OfferDetail extends React.Component {
             })
             .catch((error) => {
                 Config.log(1, "OfferDetail: buyFailure: orderCancel: CATCH: error:", error);
-                Analytics.trackEvent("ERROR: buyFailure: orderCancel", { "Error": error });
+                Analytics.trackEvent("ERROR: buyFailure: orderCancel", { "Error": JSON.stringify(error) });
 
                 this.setState({ refreshing: false, });
             });
@@ -328,7 +328,7 @@ export default class OfferDetail extends React.Component {
                                 this.buySuccess();
                             })
                             .catch((error) => {
-                                Analytics.trackEvent("ERROR: buyButtonPressed: createPayment", { "Error": error });
+                                Analytics.trackEvent("ERROR: buyButtonPressed: createPayment", { "Error": JSON.stringify(error) });
                                 Config.log(1, "OfferDetail: buyButtonPressed: createPayment: CATCH: error:", error, typeof error);
                             });
                     }
@@ -360,7 +360,7 @@ export default class OfferDetail extends React.Component {
                 })
                 .catch((error) => {
                     Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
-                    Analytics.trackEvent("ERROR: buyButtonPressed: createOrder", { "Error": error });
+                    Analytics.trackEvent("ERROR: buyButtonPressed: createOrder", { "Error": JSON.stringify(error) });
 
                     this.setState({ refreshing: false, });
 
