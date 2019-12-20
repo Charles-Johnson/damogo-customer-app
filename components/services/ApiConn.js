@@ -692,7 +692,8 @@ class ApiConn {
     };
 
     // Use to do the login. Only requires an id_token.
-    loginRequest = async function (id_token) {
+    // flag is for phone login to differentiate between email and phone login for backend
+    loginRequest = async function (id_token, flag = '') {
         Config.log(3, "ApiConn: loginRequest: id_token:", id_token);
 
         try {
@@ -706,6 +707,7 @@ class ApiConn {
             id_token: id_token,
             device_id: Config.deviceToken,
             lang: Config.lang,
+            phoneLogin: flag
         }
 
         if (Config.STUB_DATA)

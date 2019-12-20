@@ -96,7 +96,7 @@ export default class Login extends React.Component {
             }
 
             try {
-                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult); // Send to DB info about user, (email,pass) with token and full name and phone number
+                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult.token); // Send to DB info about user, (email,pass) with token and full name and phone number
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
 
                 this.setState({ requestLoading: false });  // chage state b4 component unmount
