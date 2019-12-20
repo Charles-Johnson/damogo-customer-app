@@ -153,6 +153,10 @@ android {
 }
 
 dependencies {
+    // For animated GIF support
+    implementation 'com.facebook.fresco:fresco:1.12.0'
+    implementation 'com.facebook.fresco:animated-gif:1.12.0'
+
     implementation project(':react-native-svg')
     implementation project(':@react-native-community_async-storage')
     implementation project(':appcenter-crashes')
