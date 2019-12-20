@@ -17,13 +17,21 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.0</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>7</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>CodePushDeploymentKey</key>
 	<string>0SQ-KOpF7xswmhpii9sS3knlsXA-SyneE_xiV</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>nmap</string>
+		<string>tmap</string>
+		<string>kakaomap</string>
+		<string>googlechromes</string>
+		<string>comgooglemaps</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -58,14 +66,6 @@
 		<string>FontAwesome5BrandsRegular.otf</string>
 		<string>FontAwesome5FreeRegular.otf</string>
 		<string>FontAwesome5FreeSolid.otf</string>
-	</array>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>nmap</string>
-		<string>tmap</string>
-		<string>kakaomap</string>
-		<string>googlechromes</string>
-    	<string>comgooglemaps</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
