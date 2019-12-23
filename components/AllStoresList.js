@@ -61,8 +61,10 @@ export default class AllStoresList extends React.Component {
     }
     componentDidMount() {
         Config.log(3, "AllStoresList: componentDidMount.");
-        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
-        this.blurListener = this.props.navigation.addListener('willBlur', this.componentWillBlur)
+        this.blurListener = this.props.navigation.addListener('willBlur', this.componentWillBlur);
+        this.focusListener = this.props.navigation.addListener('didFocus', () => {
+            this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+        });
         // console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ", Config.news.article_seen)
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
