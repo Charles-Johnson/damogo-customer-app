@@ -3,9 +3,8 @@ import {
     View,
     Text,
     Image,
-    StatusBar,
     Platform,
-    TouchableOpacity
+    Dimensions,
 } from 'react-native';
 
 import AppIntroSlider from 'react-native-app-intro-slider';
@@ -13,8 +12,9 @@ import AppIntroSlider from 'react-native-app-intro-slider';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
-import DGLanguageToggle from './common/DGLanguageToggle';
 import { StackActions, NavigationActions } from 'react-navigation';
+
+const {height} = Dimensions.get('window');
 
 export default class Carousel extends React.Component {
     state = {
@@ -67,8 +67,8 @@ export default class Carousel extends React.Component {
                 </View>
                 <View style={{
                     flex: 2,
-                    marginTop: 20,
-                    marginBottom: 10,
+                    marginTop: height /50,
+                    marginBottom: height /50,
                     justifyContent: 'center',
                     alignItems: 'center',
                 }}>
@@ -81,13 +81,14 @@ export default class Carousel extends React.Component {
                 }}>
                     <Text style={{
                         fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
-                        fontSize: 35,
+                        fontSize: height / 20,
                         fontWeight: '900',
                         color: Styles.colors.textBlue,
-                        marginBottom: 15,
+                        marginBottom: height / 60,
                         textAlign: 'center',
                     }}>{props.title}</Text>
                     <DGText style={{
+                        fontSize: height / 40,
                         color: Styles.colors.darkBlue2,
                         textAlign: 'center',
                         flex: 1,
@@ -136,18 +137,17 @@ export default class Carousel extends React.Component {
                 onSkip={this._onDone}
                 bottomButton={true}
                 activeDotStyle={{backgroundColor: Styles.colors.backgroundBlue}}
-                // buttonStyle={{ borderRadius: 10, }}
-                // buttonTextStyle={{ fontSize: 14, }}
-                renderSkipButton={() => (<Text style={{ fontSize: 14, textAlign: 'center', color: Styles.colors.textBlue, }}>{Config.i18n("slideSkip")}</Text>)}
+                renderSkipButton={() => (<Text style={{ fontSize: height / 40, textAlign: 'center', color: Styles.colors.textBlue, }}>{Config.i18n("slideSkip")}</Text>)}
                 renderDoneButton={() => (
                     <Text style={{
-                        fontSize: 14,
+                        fontSize: height / 40,
                         textAlign: 'center',
                         marginHorizontal: 30,
-                        paddingVertical: 10,
+                        paddingVertical: height / 80,
                         borderRadius: 10,
                         color: Styles.colors.textWhite,
                         backgroundColor: Styles.colors.backgroundBlue,
+                        overflow: "hidden"
                     }}>
                         {Config.i18n("slideDone")}
                     </Text>
