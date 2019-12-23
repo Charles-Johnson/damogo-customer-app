@@ -162,7 +162,7 @@ class Config {
                 this.lon = position.coords.longitude;
             },
             (error) => {
-                Analytics.trackEvent("ERROR: getCurrentPosition", { "Error": error });
+                Analytics.trackEvent("ERROR: getCurrentPosition", { "Error": JSON.stringify(error) });
                 this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
             },
             positionOptions
@@ -249,7 +249,7 @@ class Config {
             return true;
         }
         catch (error) {
-            Analytics.trackEvent("ERROR: setAppData", { "inData": inData, "Error": error });
+            Analytics.trackEvent("ERROR: setAppData", { "inData": inData, "Error": JSON.stringify(error) });
             this.log(1, "Config: setAppData: inData:", inData, " error:", error);
             return false;
         }
@@ -298,7 +298,7 @@ class Config {
                     resolve();
                 })
                 .catch((error) => {
-                    Analytics.trackEvent("ERROR: logout removeItem", { "Error": error });
+                    Analytics.trackEvent("ERROR: logout removeItem", { "Error": JSON.stringify(error) });
                     this.log(1, "Config: logout: removeItem: CATCH: error:", error);
                 });
         })
@@ -460,7 +460,7 @@ class Config {
                         resolve();
                     })
                     .catch((error) => {
-                        Analytics.trackEvent("ERROR: setToStorage setItem", { "Error": error });
+                        Analytics.trackEvent("ERROR: setToStorage setItem", { "Error": JSON.stringify(error) });
                         this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
                         reject();
                     });
@@ -482,7 +482,7 @@ class Config {
                         resolve();
                     })
                     .catch((error) => {
-                        Analytics.trackEvent("ERROR: setToStorage multiSet", { "Error": error });
+                        Analytics.trackEvent("ERROR: setToStorage multiSet", { "Error": JSON.stringify(error) });
                         this.log(1, "Config: setToStorage: multiSet: CATCH: error:", error);
                         reject();
                     });

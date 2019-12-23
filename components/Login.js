@@ -230,7 +230,7 @@ export default class Login extends React.Component {
                     { cancelable: true }
                 )
             }).catch((error) => {
-                Analytics.trackEvent("ERROR: forgotPassword ", { "Error": error });
+                Analytics.trackEvent("ERROR: forgotPassword ", { "Error": JSON.stringify(error) });
                 Alert.alert(
                     Config.i18n('alertErrorEmail'),
                     Config.i18n('alertContactUs'),
@@ -380,7 +380,7 @@ export default class Login extends React.Component {
                             </View>
                             {this.state.phoneLoginToggle ?
                                 <DGPhoneVerification
-                                    onDone={(sessionId) => { this.onLoginWithPhone(sessionReceived) }}
+                                    onDone={(sessionReceived) => { this.onLoginWithPhone(sessionReceived) }}
                                     setLoading={(val) => { this.setState({ requestLoading: val }) }} /> :
                                 <React.Fragment>
                                     <DGTextInput
@@ -455,7 +455,7 @@ export default class Login extends React.Component {
                                         <Text style={this.state.phoneLoginToggle ? styles.snsNobrand : styles.snsNobrandEnabled}>{'\uf0e0'}</Text>
                                     </TouchableOpacity>
                                     {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
+                                    {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
                                     {/* {this.renderSnsCircle('\uf16d')} */}
                                     {/* {this.renderSnsCircle('\uf099')} */}
                                 </View>

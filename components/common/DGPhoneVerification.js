@@ -90,17 +90,22 @@ export default class DGPhoneVerification extends React.Component {
                                 let sendPhoneNum = this.validatePhone(phoneNum)
                                 ApiConn.loginCheck(tokenResult.token, sendPhoneNum)
                                     .then(() => {
-                                        ApiConn.loginRequest(tokenResult.token)
+                                        ApiConn.loginRequest(tokenResult.token, true)
                                             .then((sessionReceived) => {
                                                 Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: sessionReceived:", sessionReceived);
-                                                // this.props.onDone(sessionReceived)
+                                                this.props.onDone(sessionReceived)
                                             })
+                                    })
+                                    .catch((error) => {
+                                        // catch return false 
+                                        Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: cATCH:", error);
+
                                     })
                             })
 
                     })
                     .catch((error) => {
-                        Analytics.trackEvent("ERROR: confirmCode ", { "Error": error });
+                        Analytics.trackEvent("ERROR: confirmCode ", { "Error": JSON.stringify(error) });
                         Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
                         // console.error(error);
                     })
@@ -249,7 +254,7 @@ export default class DGPhoneVerification extends React.Component {
                 <DGButton
                     style={this.state.phoneNumVerification !== '' ? styles.loginButton : styles.loginButtonDisabled}
                     text={Config.i18n("buttonConfirm")}
-                    onPress={this.state.phoneNumVerification !== '' ? this.onLogin : null}
+                    onPress={() => { this.state.phoneNumVerification !== '' ? this.confirmCode() : null }}
                     loading={this.state.loading}
                 />
             </View >

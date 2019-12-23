@@ -31,7 +31,7 @@ export default class DGFavorites extends React.Component {
                     Config.log(5, "DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.");
                 })
                 .catch((error) => {
-                    Analytics.trackEvent("ERROR: removeFavorite", { "Error": error });
+                    Analytics.trackEvent("ERROR: removeFavorite", { "Error": JSON.stringify(error) });
                     Config.log(1, "DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:", error);
                 });
         }
@@ -44,7 +44,7 @@ export default class DGFavorites extends React.Component {
                     Config.log(5, "DGFavorites: onFavoritesPress: addFavorite: SUCCESS.");
                 })
                 .catch((error) => {
-                    Analytics.trackEvent("ERROR: addFavorite", { "Error": error });
+                    Analytics.trackEvent("ERROR: addFavorite", { "Error": JSON.stringify(error) });
                     Config.log(1, "DGFavorites: onFavoritesPress: addFavorite: CATCH: error:", error);
                 });
         }

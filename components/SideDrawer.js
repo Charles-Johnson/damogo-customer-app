@@ -46,7 +46,7 @@ export default class SideDrawer extends React.Component {
         Linking.openURL(inLink)
             .catch((error) => {
                 Alert.alert(Config.i18n("alertBadLinkingTitle"), Config.i18n("alertBadLinkingText", inLink))
-                Analytics.trackEvent("ERROR: SideDrawer: gotoLink", { "Error": error });
+                Analytics.trackEvent("ERROR: SideDrawer: gotoLink", { "Error": JSON.stringify(error) });
 
             });
     }
@@ -111,7 +111,7 @@ export default class SideDrawer extends React.Component {
                     }
                 })
         } catch (error) {
-            Analytics.trackEvent("ERROR: SideDrawer: shareApp", { "Error": error });
+            Analytics.trackEvent("ERROR: SideDrawer: shareApp", { "Error": JSON.stringify(error) });
 
         }
     }
