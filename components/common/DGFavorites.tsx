@@ -3,6 +3,8 @@ import {
     TouchableOpacity,
     StyleSheet,
     Alert,
+    ViewStyle,
+    TextStyle,
 } from 'react-native';
 
 // import Config from './Config';
@@ -13,7 +15,21 @@ import Analytics from 'appcenter-analytics';
 
 import ApiConn from '../services/ApiConn';
 
-export default class DGFavorites extends React.Component {
+type Props = {
+    store: {
+        store_id: number;
+        num_favorites: number;
+    };
+    style: ViewStyle;
+    textStyle: TextStyle;
+    iconStyle: TextStyle;
+    onPress: () => void;
+    simpleWord: boolean;
+};
+
+type State = { favorite: boolean };
+
+export default class DGFavorites extends React.Component<Props, State> {
     state = {
         favorite: Config.allFavorites.includes(this.props.store.store_id),
     }

@@ -71,7 +71,7 @@ class Config {
     };
 
     // Used by AllStoresList and StoreMaps.
-    fliters = [];
+    filters = "";
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     // TODO: change notifications, gps to notification_enable in other files
@@ -86,6 +86,8 @@ class Config {
         "filters",
         "news"
     ];
+
+    sessionToken?: string;
 
     // default filters for "reset" buttonandfor initializing config
     // First luanch 
@@ -120,7 +122,7 @@ class Config {
     // =======================================================================
 
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-    initializeConfig = function () {
+    initializeConfig = () => {
         this.log(3, "Config: initializeConfig.");
         Analytics.trackEvent("App launched");
 
@@ -309,8 +311,10 @@ class Config {
     // LANG
     // =======================================================================
 
+    lang?: string;
+
     // Gets strings for the language of the given key.
-    i18n = function (inKey, inParams) {
+    i18n = (inKey: string, inParams?: string[]) => {
         if (typeof this.lang === "undefined" || this.lang === "" || this.lang === "undefined") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang], false)) {
@@ -511,7 +515,10 @@ class Config {
     // =======================================================================
 
     // Storage for all things coming in.
-    allOffers = [];
+    allOffers: {
+        store_id: number;
+        store_name: string;
+    }[] = [];
 
     // Components that want to know when new things come in. Should be populated with callbacks.
     offersUpdatedListeners = [];
@@ -549,7 +556,7 @@ class Config {
     };
 
 
-    applyFilters = function () {
+    applyFilters = () => {
 
         const filtersParsed = JSON.parse(this.filters);
         this.log(5, "Config: applyFilters: filtersParsed: ", filtersParsed);
@@ -621,13 +628,13 @@ class Config {
     // =======================================================================
 
     // Storage for all things coming in.
-    allFavorites = [];
+    allFavorites: number[] = [];
 
     // // Components that want to know when new things come in. Should be populated with callbacks.
-    favoritesListeners = [];
+    favoritesListeners: (() => void)[] = [];
 
     // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    addFavoritesListener = function (newListener) {
+    addFavoritesListener = (newListener: () => void) => {
         this.log(3, "Config: addFavoritesListener: newListener:", newListener);
         // Toggle the existence of a listener within the favoritesListeners array.
         const idxListener = this.favoritesListeners.indexOf(newListener);  // Check to see if the newListener is already in the favoritesListeners list.
@@ -640,7 +647,7 @@ class Config {
     };
 
     // // Convenience function to remove from favoritesListeners. The newListeners should be handlers (functions!).
-    removeFavoritesListener = function (newListener) {
+    removeFavoritesListener = (newListener: () => void) => {
         this.log(3, "Config: removeFavoritesListener: newListener:", newListener, " favoritesListeners.length:", this.favoritesListeners.length);
         // Toggle the existence of a listener within the favoritesListeners array.
         const idxListener = this.favoritesListeners.indexOf(newListener);  // Check to see if the newListener is already in the favoritesListeners list.
@@ -651,7 +658,7 @@ class Config {
     };
 
     // // Convenience function to notify everyone on the favoritesListeners list.
-    notifyFavoritesListeners = function () {
+    notifyFavoritesListeners = () => {
         this.log(3, "Config: notifyFavoritesListeners.");
         for (let i = 0; i < this.favoritesListeners.length; i++) {
             if (typeof this.favoritesListeners[i] === 'function') this.favoritesListeners[i]();
@@ -711,7 +718,7 @@ class Config {
 
     // Simple existence checking for a property inside an object, and the property is not null.
     // If the second parameter is left out, Config object is assumed.
-    exists(inProp, inObj, blankStringFails) {
+    exists(inProp: string, inObj?: object, blankStringFails?: boolean) {
         // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
 
         if (arguments.length === 1) inObj = this;  // Default the second parameter, if it is missing.
