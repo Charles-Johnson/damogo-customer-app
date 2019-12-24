@@ -12,12 +12,10 @@ import Analytics from 'appcenter-analytics';
 import Styles from './common/Styles';
 import Config from './common/Config';
 import Header from './common/Header';
-// import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
-import DGPopUpNews from "./common/DGPopUpNews";
 import DGToastMessage from './common/DGToastMessage';
 
 import ApiConn from './services/ApiConn';
@@ -65,20 +63,14 @@ export default class AllStoresList extends React.Component {
         this.focusListener = this.props.navigation.addListener('didFocus', () => {
             this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
         });
-        // console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ", Config.news.article_seen)
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-
-        Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
 
         // TODO:
         if (typeof Config.newStoreNotification === 'function') {
             Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
             Config.notificationNavigation = null;
         }
-
-        // Get templates from API server from beginning.
-        // this.refreshList();  // Moved this to the splash screen and login, to make the app appear more responsive when this screen loads.
     }
 
     componentWillUnmount() {
@@ -86,21 +78,12 @@ export default class AllStoresList extends React.Component {
         this.backHandler.remove()
         this.blurListener.remove()
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
-
-        Config.removeFavoritesListener(this.favoritesUpdatedHandler);
     }
 
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, showEmpty: (Config.allOffers.length === 0) });  // Stop the spinner! Refresh page with results!
-    };
-
-    favoritesUpdatedHandler = () => {
-        Config.log(3, "AllStoresList: favoritesUpdatedHandler: handler: List updated.");
-
-        this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
-        // this.refreshList();  // Update the list so that the numbers update, as well.
     };
 
     refreshList = () => {

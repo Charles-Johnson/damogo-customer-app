@@ -98,8 +98,6 @@ export default class AllFavorites extends React.Component {
                 this.allFavorites.splice(i, 1);
             }
         }
-
-        this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
 
     refreshList() {
@@ -191,7 +189,7 @@ export default class AllFavorites extends React.Component {
                     style={styles.flatList}
                     data={this.allFavorites}
                     renderItem={(item) => this.renderListItem(item)}
-                    keyExtractor={(item, index) => index.toString()}
+                    keyExtractor={(item) => item.store_id.toString()}
                     extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.
                     refreshing={this.state.refreshing}

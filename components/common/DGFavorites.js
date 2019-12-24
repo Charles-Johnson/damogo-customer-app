@@ -14,13 +14,24 @@ import Analytics from 'appcenter-analytics';
 import ApiConn from '../services/ApiConn';
 
 export default class DGFavorites extends React.Component {
+    state = {
+        favorite: Config.allFavorites.includes(this.props.store.store_id),
+    }
+
+    listener = () => {
+        this.setState({ favorite: Config.allFavorites.includes(this.props.store.store_id) });
+    }
+
+    componentDidMount() {
+        Config.addFavoritesListener(this.listener);
+    }
+
+    componentWillUnmount() {
+        Config.removeFavoritesListener(this.listener);
+    }
+
     onFavoritesPress() {
         Config.log(3, "DGFavorites: onFavoritesPress.");
-
-        // if (Config.sessionToken === "") {
-        //     Config.promptForLogin();
-        //     return;
-        // }
 
         if (this.isFavorite()) {
 
@@ -50,13 +61,10 @@ export default class DGFavorites extends React.Component {
         }
 
         if (Config.exists('onPress', this.props)) this.props.onPress();
-        if (Config.exists('refreshHandler', this.props)) this.props.refreshHandler();
     }
 
-    isFavorite() {
-        if (Config.exists('store', this.props) && Config.allFavorites.indexOf(this.props.store.store_id) !== -1) return true;
-        else return false;
-    }
+    isFavorite = () => this.state.favorite;
+
     alertLogin() {
         // TODO i18n
         Alert.alert("Please Log In", "Please log in for this feature");
