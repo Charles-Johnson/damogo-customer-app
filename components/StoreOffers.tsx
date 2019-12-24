@@ -7,23 +7,35 @@ import {
     Image,
     Linking,
     Platform,
-    Alert,
     ActionSheetIOS
 } from 'react-native';
 import Analytics from 'appcenter-analytics';
 import DGToastMessage from './common/DGToastMessage';
 import Styles from './common/Styles';
-import Config from './common/Config';
+import Config, { Notification, Offer, Store } from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 // import DGTextInput from './common/DGTextInput';
 // import FilterModal from './common/FilterModal';
 
-import ApiConn from './services/ApiConn';
+import ApiConn, { StoreOffersType } from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
 
-export default class StoreOffers extends React.Component {
+export type Navigation<T> = {
+    state: {
+        params: T;
+    };
+    navigate: (route: Route, params?: object) => void;
+}
+
+type Route = "OfferDetail" | "StoresMap";
+
+type Props = {
+    navigation: Navigation<{ store_id: number }>;
+}
+
+export default class StoreOffers extends React.Component<Props> {
     state = {
         refreshing: false,
         refreshToggle: false,
@@ -33,11 +45,10 @@ export default class StoreOffers extends React.Component {
     }
 
     store_id = this.props.navigation.state.params.store_id;
-    gotStoreDetails = false;  // This is to only show the loading screen once at the beginning. The Flatlist has its own spinner.
-    store = {};
-    offers = [];
+    store?: Store;
+    offers: Offer[] = [];
     total_offers = 0;
-    timeOut;
+    timeOut?: number;
 
     componentDidMount() {
         Config.log(3, "StoreOffers: componentDidMount. this.store_id:", this.store_id);
@@ -65,7 +76,7 @@ export default class StoreOffers extends React.Component {
         // this.refreshList();  // So that the numbers update, as well.
     }
 
-    notificationsUpdatedHandler = (data) => {
+    notificationsUpdatedHandler = (data: Notification) => {
         Config.log(3, "StoreOffers: notificationsUpdatedHandler: handler: List updated.");
 
         if (Config.exists('type', data) && (data.type === "CANCELLED" || data.type === "NEWOFFER")) {
@@ -80,10 +91,8 @@ export default class StoreOffers extends React.Component {
         this.setState({ refreshing: true, });
 
         ApiConn.getStoreOffers(this.store_id)
-            .then((results) => {
+            .then((results: StoreOffersType) => {
                 Config.log(5, "StoreOffers: refreshList: getStoreOffers: results:", results);
-
-                this.gotStoreDetails = true;
 
                 if (Config.exists('store', results)) {
                     this.store = results.store;
@@ -105,13 +114,13 @@ export default class StoreOffers extends React.Component {
 
                 this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
             })
-            .catch((error) => {
+            .catch((error: Error) => {
                 Analytics.trackEvent("ERROR: StoreOffers: refreshList: getStoreOffers ", { "Error": JSON.stringify(error) });
                 Config.log(1, "StoreOffers: refreshList: getStoreOffers: CATCH: error:", error);
             });
     }
 
-    renderListItem(inItem) {
+    renderListItem(inItem: { item: Offer }) {
         const thisItem = inItem.item;
         Config.log(5, "StoreOffers: renderListItem: thisItem:", thisItem);
 
@@ -141,7 +150,7 @@ export default class StoreOffers extends React.Component {
                     <View style={styles.itemRightLowerWrapper}>
                         <View>
                             <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {Config.i18nTime(thisItem.pickup_start_time)} - {Config.i18nTime(thisItem.pickup_end_time)}</DGText>
-                            <DGText style={styles.numOffersText}>{thisItem.offer_qty} {Config.i18n("itemsAvailable")}</DGText>
+                            <DGText>{thisItem.offer_qty} {Config.i18n("itemsAvailable")}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceRightWrapper}>
@@ -185,12 +194,12 @@ export default class StoreOffers extends React.Component {
         }
 
     }
-    detectSNS(link) {
+    detectSNS(link: string) {
         if (link.includes('instagram')) return <DGText style={styles.homepageBrand}>{'\uf16d'}</DGText>
         else if (link.includes('facebook')) return <DGText style={styles.homepageBrand}>{'\uf09a'}</DGText>
         else return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
     }
-    linkingHandlerPhone(url) {
+    linkingHandlerPhone(url: string) {
         Analytics.trackEvent("Call clicked", { "Phone Number": url });
 
         let handledUrl = ""
@@ -205,7 +214,7 @@ export default class StoreOffers extends React.Component {
             Config.log(3, "Catched openURL url: ", err);
         });
     }
-    linkingHandlerApps(url) {
+    linkingHandlerApps(url: string) {
         Analytics.trackEvent("SNS clicked", { "URL": url ? url : `No address. Store id: ${this.store_id}` });
         if (!url) {
             return
@@ -248,13 +257,13 @@ export default class StoreOffers extends React.Component {
             this.setState({ toastVisible: false, toastMessage: '' })
         }, 2500);
     }
-    getDirectionAndroid = () => {
+    getDirectionAndroid = (store: Store) => {
         Analytics.trackEvent("Get direction Android");
 
-        Linking.openURL(`geo:${this.store.lat},${this.store.lon}`)
+        Linking.openURL(`geo:${store.lat},${store.lon}`)
             .catch((e) => this.toast2Seconds(Config.i18n("toastMessageAndroid")))
     }
-    getDirectionIOS = () => {
+    getDirectionIOS = (store: Store) => {
         const allMapOptions = [Config.i18n('actionSheetCancel'), Config.i18n('actionSheetKakaoMap'), Config.i18n('actionSheetNaverMap'), Config.i18n('actionSheetTMap'), Config.i18n('actionSheetGoogleMap')]
         ActionSheetIOS.showActionSheetWithOptions(
             {
@@ -265,25 +274,25 @@ export default class StoreOffers extends React.Component {
             (buttonIndex) => {
                 Analytics.trackEvent("Get direction iOS", { "type": allMapOptions[buttonIndex] });
                 if (buttonIndex === 1) {
-                    Linking.openURL(`kakaomap://look?p=${this.store.lat},${this.store.lon}`)
+                    Linking.openURL(`kakaomap://look?p=${store.lat},${store.lon}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 2) {
-                    Linking.openURL(`nmap://place?lat=${this.store.lat}&lng=${this.store.lon}&name=${Config.i18nName(this.store.store_name)}`)
+                    Linking.openURL(`nmap://place?lat=${store.lat}&lng=${store.lon}&name=${Config.i18nName(store.store_name)}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 3) {
-                    Linking.openURL(`tmap://?rGoName=${Config.i18nName(this.store.store_name)}&rGoX=${this.store.lon}&rGoY=${this.store.lat}`)
+                    Linking.openURL(`tmap://?rGoName=${Config.i18nName(store.store_name)}&rGoX=${store.lon}&rGoY=${store.lat}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 4) {
-                    Linking.openURL(`comgooglemaps://?q=${this.store.postal_address}`)
+                    Linking.openURL(`comgooglemaps://?q=${store.postal_address}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 }
             },
         );
     }
 
-    renderStoreDetails() {
+    renderStoreDetails(store: Store) {
         // Store pic or default pic.        
-        const storePic = (Config.exists("image_path", this.store)) ? { uri: Config.apiUrl + this.store.image_path, } : Config.images.noFoodPic;
+        const storePic = (Config.exists("image_path", store)) ? { uri: Config.apiUrl + store.image_path, } : Config.images.noFoodPic;
 
         // Ratings
         let rating = 5;  // For alpha, all reviews are 5 stars!
@@ -303,30 +312,25 @@ export default class StoreOffers extends React.Component {
         // );
 
         let descriptionWrapper = null;
-        if (this.store.description !== null && this.store.description !== '') {
-            descriptionWrapper = (<DGText style={styles.descriptionText}>{this.store.description}</DGText>);
+        if (store.description !== null && store.description !== '') {
+            descriptionWrapper = (<DGText style={styles.descriptionText}>{store.description}</DGText>);
         }
 
         // Business hours
         let timesIcon = null;
         let openHoursString = '';
         let openDaysString = '';
-        if (Config.exists('open_hours', this.store)) openHoursString = this.store.open_hours;
-        if (Config.exists('open_days', this.store)) {
+        if (Config.exists('open_hours', store)) openHoursString = store.open_hours;
+        if (Config.exists('open_days', store)) {
             if (openHoursString === '') {
-                openDaysString = this.store.open_days;
+                openDaysString = store.open_days;
             } else {
                 // add a bar separator only when open_hours exists
-                openDaysString = ' | ' + this.store.open_days;
+                openDaysString = ' | ' + store.open_days;
             }
         }
         // if this store has open_hours or open_days prop, show the timer icon
         if (openHoursString !== '' || openDaysString !== '') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
-        let openTimeText =
-            <React.Fragment>
-                {timesIcon}
-                <DGText style={styles.timesText}>{openHoursString}{openDaysString}</DGText>
-            </React.Fragment>
 
         const flatListHeader = (
             <View style={styles.listHeader}>
@@ -351,7 +355,7 @@ export default class StoreOffers extends React.Component {
                             <DGFavorites
                                 style={styles.favorites}
                                 iconStyle={styles.favoritesIcon}
-                                store={this.store}
+                                store={store}
                                 simpleWord={true}
                             // onPress={(newNum) => { this.store.num_favorites = newNum; }}
                             />
@@ -370,30 +374,30 @@ export default class StoreOffers extends React.Component {
                         onPress={() => {
                             // this.toast2Seconds()
                             Platform.OS === 'android' ?
-                                this.getDirectionAndroid() : this.getDirectionIOS()
+                                this.getDirectionAndroid(store) : this.getDirectionIOS(store)
                         }}>
                         <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20 }}>{'\uf5eb'}</DGText>
                     </TouchableOpacity>
                     <TouchableOpacity
                         style={styles.midLeft}
                         onPress={() => {
-                            Analytics.trackEvent("Address clicked from Offers", { "Store": Config.i18nName(this.store.store_name) });
+                            Analytics.trackEvent("Address clicked from Offers", { "Store": Config.i18nName(store.store_name) });
 
-                            Config.newLat = parseFloat(this.store.lat);
-                            Config.newLon = parseFloat(this.store.lon);
+                            Config.newLat = parseFloat(store.lat);
+                            Config.newLon = parseFloat(store.lon);
                             this.props.navigation.navigate('StoresMap')
                         }}>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                            <DGText style={styles.distanceText}>{this.store.distance}{Config.i18n("storeDistance")}</DGText>
+                            <DGText style={styles.distanceText}>{store.distance}{Config.i18n("storeDistance")}</DGText>
                         </View>
-                        <DGText style={styles.postalAddressText}>{this.store.postal_address}</DGText>
+                        <DGText style={styles.postalAddressText}>{store.postal_address}</DGText>
                     </TouchableOpacity>
                     <View style={styles.midRight}>
                         {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
                         <TouchableOpacity
                             style={{ flex: 1, justifyContent: 'center' }}
-                            onPress={() => this.linkingHandlerPhone(this.store.phone_num)}>
+                            onPress={() => this.linkingHandlerPhone(store.phone_num)}>
                             <DGText style={styles.homepageSolid}>
                                 {'\uf095'}
                             </DGText>
@@ -403,8 +407,8 @@ export default class StoreOffers extends React.Component {
 
                         <TouchableOpacity
                             style={{ flex: 1, justifyContent: 'center' }}
-                            onPress={() => this.linkingHandlerApps(this.store.homepage)}>
-                            {this.detectSNS(this.store.homepage)}
+                            onPress={() => this.linkingHandlerApps(store.homepage)}>
+                            {this.detectSNS(store.homepage)}
                         </TouchableOpacity>
 
                     </View>
@@ -445,29 +449,21 @@ export default class StoreOffers extends React.Component {
 
     render() {
         Config.log(3, "StoreOffers: render.");
-
-        let bodyView = null;
-        if (this.gotStoreDetails) {
-            bodyView = this.renderStoreDetails();
+        if (this.store) {
+            return (
+                <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                    {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
+                    <Header style={styles.headerText}
+                        left="back"
+                        title={Config.i18nName(this.store.store_name)}
+                    />
+                    {this.renderStoreDetails(this.store)}
+                </View >
+            );
         }
         else {
             return (<LoadingPopup />);
         }
-
-        return (
-            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
-                <Header style={styles.headerText}
-                    left="back"
-                    title={Config.i18nName(this.store.store_name)}
-                // right={{
-                //     icon: '\uf1e0',
-                //     onPress: () => { Config.log(3, "StoreOffers: render: Header: right icon pressed."); },
-                // }}
-                />
-                {bodyView}
-            </View >
-        );
     }
 }
 

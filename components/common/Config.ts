@@ -10,6 +10,39 @@ import Lang from './Lang';
 
 import BuildConfig from '../../build.json';
 
+export type Store = {
+    store_id: number;
+    store_name: string;
+    lat: number;
+    lon: number;
+    distance?: string | 0;
+    postal_address: string;
+    image_path: string;
+    description: string;
+    open_hours: string;
+    open_days: string;
+    num_favorites: number;
+    phone_num: string;
+    homepage: string;
+};
+
+export type Offer = {
+    sell_by_date: string;
+    offer_qty: number;
+    pickup_start_time: string;
+    unit: string;
+    product_name: string;
+    original_price: string;
+    sale_price: string;
+    offer_state?: "U";
+    product_id: string;
+    pickup_end_time: string;
+    image_path: string;
+}
+
+export type Notification = {
+    type: "CANCELLED" | "NEWOFFER";
+}
 class Config {
     versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
     // Used by the ApiConn to point to the API server.
@@ -515,10 +548,7 @@ class Config {
     // =======================================================================
 
     // Storage for all things coming in.
-    allOffers: {
-        store_id: number;
-        store_name: string;
-    }[] = [];
+    allOffers: Store[] = [];
 
     // Components that want to know when new things come in. Should be populated with callbacks.
     offersUpdatedListeners = [];
@@ -671,10 +701,10 @@ class Config {
     // =======================================================================
 
     // // Components that want to know when new things come in. Should be populated with callbacks.
-    notificationsListeners = [];
+    notificationsListeners: ((data: Notification) => void)[] = [];
 
     // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    addNotificationsListener = function (newListener) {
+    addNotificationsListener = (newListener: (data: Notification) => void) => {
         this.log(3, "Config: addNotificationsListener: newListener:", newListener);
         // Toggle the existence of a listener within the notificationsListeners array.
         const idxListener = this.notificationsListeners.indexOf(newListener);  // Check to see if the newListener is already in the notificationsListeners list.
@@ -687,7 +717,7 @@ class Config {
     };
 
     // // Convenience function to remove from notificationsListeners. The newListeners should be handlers (functions!).
-    removeNotificationsListener = function (newListener) {
+    removeNotificationsListener = (newListener: (data: Notification) => void) => {
         this.log(3, "Config: removeNotificationsListener: newListener:", newListener, " notificationsListeners.length:", this.notificationsListeners.length);
         // Toggle the existence of a listener within the notificationsListeners array.
         const idxListener = this.notificationsListeners.indexOf(newListener);  // Check to see if the newListener is already in the notificationsListeners list.
@@ -698,7 +728,7 @@ class Config {
     };
 
     // // Convenience function to notify everyone on the notificationsListeners list.
-    notifyNotificationsListeners = function (data) {
+    notifyNotificationsListeners = (data: Notification) => {
         this.log(3, "Config: notifyNotificationsListeners.");
         for (let i = 0; i < this.notificationsListeners.length; i++) {
             if (typeof this.notificationsListeners[i] === 'function') this.notificationsListeners[i](data);
@@ -1270,7 +1300,8 @@ class Config {
             , { "name_en": "Sinsa", "name_ko": "..." }
         ],
         getStoreoffers: {
-
+            offers: [],
+            store: [],
         }
     };
 };
