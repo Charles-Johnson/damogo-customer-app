@@ -110,8 +110,7 @@ export default class AllStoresList extends React.Component {
         Config.filterSearch = Config.filterSearch.trim();
         ApiConn.getStores([]);  // Get new list of uploads from the API server!
     };
-    // TODO i18n
-    toast2Seconds = (message = 'Press back one more time to exit the app') => {
+    toast2Seconds = (message = Config.i18n('backToQuit')) => {
         if (this.timeOut) {
             clearTimeout(this.timeOut);
             this.setState({ toastMessage: "", toastVisible: false })

@@ -105,8 +105,7 @@ export default class StoreMap extends React.Component {
         }, 3000);
         return true;
     }
-    // TODO i18n
-    toast2Seconds = (message = 'Press back one more time to exit the app') => {
+    toast2Seconds = (message = Config.i18n('backToQuit')) => {
         if (this.timeOut) {
             clearTimeout(this.timeOut);
             this.setState({ toastMessage: "", toastVisible: false })
@@ -180,6 +179,7 @@ export default class StoreMap extends React.Component {
         Config.log(3, "StoreMap: componentWillUnmount.");
         if (this.locationWatcher !== null) navigator.geolocation.clearWatch(this.locationWatcher);
 
+        this.backHandler.remove()
         this.blurListener.remove();
         this.focusListener.remove();
 
