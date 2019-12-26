@@ -201,7 +201,7 @@ class Config {
                     this.log(1, "Config: InitializeConfig: filters NOT exists, filters: ", this.filters)
                     this.setToStorage("filters", JSON.stringify(this.defaultFilters))
                         .then(() => { this.log(1, "Config: InitializeConfig: defaultfilters: filters: ", this.filters) })
-                        .catch((err) => { this.log(1, "Config: InitializeConfig: Catch: err: ", err); Analytics.trackEvent("ERROR: initializeConfig setToStorage filter", { "Error": err }) })
+                        .catch((err) => { this.log(1, "Config: InitializeConfig: Catch: err: ", err); Analytics.trackEvent("ERROR: initializeConfig setToStorage filter", { "Error": JSON.stringify(err) }) })
                 }
                 else {
                     let fullFilterList = { ...this.defaultFilters, ...JSON.parse(this.filters) };
@@ -212,7 +212,7 @@ class Config {
                 Analytics.trackEvent("App launched, Logged In", { "User": `${this['user_id']} ${this['email']}` });
                 resolve(this['sessionToken']);
             } catch (e) {
-                Analytics.trackEvent("ERROR: initializeConfig", { "Error": e });
+                Analytics.trackEvent("ERROR: initializeConfig", { "Error": JSON.stringify(e) });
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
                 reject();
             }
