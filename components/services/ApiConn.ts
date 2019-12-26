@@ -6,7 +6,7 @@ import Config, { Store, Offer } from '../common/Config';
 import GeoDistance from './GeoDistance';
 import Notifications from './Notifications';
 
-export type StoreOffersType = { store: Store[], offers: Offer[] };
+export type StoreOffersType = { store: Store, offers: Offer[], sold_out: Offer[] };
 
 class ApiConn {
 

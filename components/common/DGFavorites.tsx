@@ -21,10 +21,10 @@ type Props = {
         num_favorites: number;
     };
     style: ViewStyle;
-    textStyle: TextStyle;
+    textStyle?: TextStyle;
     iconStyle: TextStyle;
-    onPress: () => void;
-    simpleWord: boolean;
+    onPress?: () => void;
+    simpleWord?: boolean;
 };
 
 type State = { favorite: boolean };
@@ -76,7 +76,7 @@ export default class DGFavorites extends React.Component<Props, State> {
                 });
         }
 
-        if (Config.exists('onPress', this.props)) this.props.onPress();
+        this.props.onPress && this.props.onPress();
     }
 
     isFavorite = () => this.state.favorite;

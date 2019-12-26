@@ -8,7 +8,7 @@ import Analytics from 'appcenter-analytics';
 
 import Lang from './Lang';
 
-import BuildConfig from '../../build.json';
+const BuildConfig = require('../../build.json');
 
 export type Store = {
     store_id: number;
@@ -24,6 +24,13 @@ export type Store = {
     num_favorites: number;
     phone_num: string;
     homepage: string;
+    discount: string;
+    sold_offer_qty: number;
+    original_price: string;
+    sale_price: string;
+    pickup_start_time: string;
+    pickup_end_time: string;
+    offer_qty: string;
 };
 
 export type Offer = {
@@ -108,17 +115,25 @@ class Config {
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     // TODO: change notifications, gps to notification_enable in other files
-    allAsyncKeys = [
-        "sessionToken",
-        "user_id",
-        "email",
-        "lang",
-        "gps",
-        "mute",
-        "notification_enable",
-        "filters",
-        "news"
-    ];
+    allAsyncKeys: ("sessionToken" |
+        "user_id" |
+        "email" |
+        "lang" |
+        "gps" |
+        "mute" |
+        "notification_enable" |
+        "filters" |
+        "news")[] = [
+            "sessionToken",
+            "user_id",
+            "email",
+            "lang",
+            "gps",
+            "mute",
+            "notification_enable",
+            "filters",
+            "news"
+        ];
 
     sessionToken?: string;
 
@@ -150,6 +165,8 @@ class Config {
     deviceToken = "";
     filterSearch = "";
 
+    notificationNavigation: (() => void) | null = null;
+
     // =======================================================================
     // INIT AND LOGOUT
     // =======================================================================
@@ -178,16 +195,11 @@ class Config {
         }
 
 
-        let positionOptions = {
-            enableHighAccuracy: false,  // Use device GPS.
+        const positionOptions = {
+            enableHighAccuracy: Platform.OS === "ios",  // Use device GPS.
             timeout: 30000,  // Wait max in milliseconds.
-            // maximumAge: 30000,  // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
+            maximumAge: Platform.OS === "ios" ? 30000 : 0,  // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
         };
-
-        if (Platform.OS === "ios") {
-            positionOptions.enableHighAccuracy = true;
-            positionOptions.maximumAge = 30000;
-        }
 
         // Use GPS to get the current location of the user.
         navigator.geolocation.getCurrentPosition(

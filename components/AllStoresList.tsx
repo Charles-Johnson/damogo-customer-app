@@ -10,7 +10,7 @@ import {
 import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config from './common/Config';
+import Config, { Store } from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
@@ -19,8 +19,13 @@ import FilterModal from './common/FilterModal';
 import DGToastMessage from './common/DGToastMessage';
 
 import ApiConn from './services/ApiConn';
+import { Navigation, Listener } from './StoreOffers';
 
-export default class AllStoresList extends React.Component {
+type Props = {
+    navigation: Navigation<{}>;
+}
+
+export default class AllStoresList extends React.Component<Props> {
     state = {
         refreshing: false,
         refreshToggle: false,
@@ -33,9 +38,10 @@ export default class AllStoresList extends React.Component {
     }
     exitAllow = false;
     allFilters = null;
-    backHandler = null;
-    timeOut;
-    blurListener;
+    backHandler: Listener | null = null;
+    timeOut?: number;
+    blurListener?: Listener;
+    focusListener?: Listener;
 
     handleBackPress = () => {
         console.log("handleBackPress: this.exitAllow: ", this.exitAllow)
@@ -55,7 +61,7 @@ export default class AllStoresList extends React.Component {
     }
     componentWillBlur = () => {
         Config.log(5, "AllStoresList: componentWillBlur")
-        this.backHandler.remove()
+        this.backHandler && this.backHandler.remove()
     }
     componentDidMount() {
         Config.log(3, "AllStoresList: componentDidMount.");
@@ -67,7 +73,7 @@ export default class AllStoresList extends React.Component {
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
         // TODO:
-        if (typeof Config.newStoreNotification === 'function') {
+        if (typeof Config.notificationNavigation === 'function') {
             Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
             Config.notificationNavigation = null;
         }
@@ -75,8 +81,9 @@ export default class AllStoresList extends React.Component {
 
     componentWillUnmount() {
         Config.log(3, "AllStoresList: componentWillUnmount.");
-        this.backHandler.remove()
-        this.blurListener.remove()
+        this.backHandler && this.backHandler.remove();
+        this.blurListener && this.blurListener.remove();
+        this.focusListener && this.focusListener.remove();
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
     }
 
@@ -93,7 +100,7 @@ export default class AllStoresList extends React.Component {
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
 
         Config.filterSearch = Config.filterSearch.trim();
-        ApiConn.getStores([]);  // Get new list of uploads from the API server!
+        ApiConn.getStores();  // Get new list of uploads from the API server!
     };
     // TODO i18n
     toast2Seconds = (message = 'Press back one more time to exit the app') => {
@@ -133,7 +140,7 @@ export default class AllStoresList extends React.Component {
                 styleWrapper={styles.searchHeader}
                 style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
-                onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                onChangeText={(inStr: string) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={this.refreshList}
                 value={Config.filterSearch}
                 icon={'\uf002'}
@@ -146,7 +153,7 @@ export default class AllStoresList extends React.Component {
         );
     }
 
-    renderListItem = (listItem) => {
+    renderListItem = (listItem: { item: Store, }) => {
         // Config.log(5, "AllStoresList: renderListItem: listItem.item:", listItem.item);
 
         const thisItem = listItem.item;
@@ -173,24 +180,11 @@ export default class AllStoresList extends React.Component {
             );
         }
         else {
-            // picOverlay = (
-            //     <View style={styles.tilePicPriceOverlay}>
-            //         {/* <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText> */}
-            //         <View style={styles.itemPriceLeftWrapper}>
-            //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
-            //         </View>
-            //         <View style={styles.itemPriceRightWrapper}>
-            //             <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-            //             <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
-            //         </View>
-            //     </View>
-            // );
-
             picOverlay = (
                 <View style={styles.tilePicPriceOverlay}>
                     <View style={styles.itemDiscountRibbon}>
                         <View style={styles.itemPriceRibbonMain}>
-                            <DGText style={styles.itemPriceDiscount}>{Math.round(thisItem.discount)}%</DGText>
+                            <DGText style={styles.itemPriceDiscount}>{Math.round(Number(thisItem.discount))}%</DGText>
                         </View>
                         <View style={styles.itemPriceRibbonBottom}>
                             {/* <View style={styles.itemPriceRibbonTail} />
@@ -233,7 +227,7 @@ export default class AllStoresList extends React.Component {
                     </View>
                     <View style={styles.tileLower}>
                         <View style={styles.tileLowerTop}>
-                            <View style={styles.tileStoreNameWrapper}>
+                            <View>
                                 <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
@@ -258,7 +252,6 @@ export default class AllStoresList extends React.Component {
                                             style={styles.tileFavorites}
                                             iconStyle={styles.tileFavoritesIcon}
                                             store={thisItem}
-                                            refreshHandler={this.refreshList}
                                         />
                                     </View>
                                 </View>
@@ -269,7 +262,7 @@ export default class AllStoresList extends React.Component {
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                                 </View>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{(Number(thisItem.distance) > 99) ? '99+' : thisItem.distance}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
                                 </View>
                             </View>
@@ -286,7 +279,7 @@ export default class AllStoresList extends React.Component {
 
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header style={styles.headerText}
+                <Header
                     left="drawer"
                     title={this.renderHeaderTitle()}
                     right={{

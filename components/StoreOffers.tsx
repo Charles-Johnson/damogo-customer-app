@@ -16,26 +16,34 @@ import Config, { Notification, Offer, Store } from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
-// import DGTextInput from './common/DGTextInput';
-// import FilterModal from './common/FilterModal';
 
 import ApiConn, { StoreOffersType } from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
 
+export type Listener = { remove: () => void };
 export type Navigation<T> = {
     state: {
         params: T;
     };
     navigate: (route: Route, params?: object) => void;
+    addListener: (event: "willFocus" | "didFocus" | "willBlur" | "didBlur", callBack: () => void) => Listener;
 }
 
-type Route = "OfferDetail" | "StoresMap";
+type Route = "OfferDetail" | "StoresMap" | "StoreOffers";
 
 type Props = {
     navigation: Navigation<{ store_id: number }>;
 }
 
-export default class StoreOffers extends React.Component<Props> {
+type State = {
+    refreshing: boolean;
+    refreshToggle: boolean;
+    refreshToggleFavs: boolean;
+    toastVisible: boolean;
+    toastMessage: string;
+}
+
+export default class StoreOffers extends React.Component<Props, State> {
     state = {
         refreshing: false,
         refreshToggle: false,
@@ -296,20 +304,9 @@ export default class StoreOffers extends React.Component<Props> {
 
         // Ratings
         let rating = 5;  // For alpha, all reviews are 5 stars!
-        // let rating = this.store.rating;
-        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
 
         // Stars. Convert number to nearest number of stars or half stars.
         const percentStars = ((Math.round((rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
-        // Config.log(5, "StoreOffers: renderStoreDetails: percentStars:", percentStars);
-
-        // Header for the list of offers.
-        // const flatListHeader = (
-        //     <View style={styles.lowerHeader}>
-        //         <DGText style={styles.offerTotalNum}>{this.total_offers}</DGText>
-        //         <DGText style={styles.offerTotalText}>{Config.i18n("storeOffers")}</DGText>
-        //     </View>
-        // );
 
         let descriptionWrapper = null;
         if (store.description !== null && store.description !== '') {
@@ -357,7 +354,6 @@ export default class StoreOffers extends React.Component<Props> {
                                 iconStyle={styles.favoritesIcon}
                                 store={store}
                                 simpleWord={true}
-                            // onPress={(newNum) => { this.store.num_favorites = newNum; }}
                             />
                         </View>
                     </View>
@@ -383,13 +379,13 @@ export default class StoreOffers extends React.Component<Props> {
                         onPress={() => {
                             Analytics.trackEvent("Address clicked from Offers", { "Store": Config.i18nName(store.store_name) });
 
-                            Config.newLat = parseFloat(store.lat);
-                            Config.newLon = parseFloat(store.lon);
+                            Config.newLat = parseFloat(String(store.lat));
+                            Config.newLon = parseFloat(String(store.lon));
                             this.props.navigation.navigate('StoresMap')
                         }}>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                            <DGText style={styles.distanceText}>{store.distance}{Config.i18n("storeDistance")}</DGText>
+                            <DGText>{store.distance}{Config.i18n("storeDistance")}</DGText>
                         </View>
                         <DGText style={styles.postalAddressText}>{store.postal_address}</DGText>
                     </TouchableOpacity>
@@ -451,9 +447,9 @@ export default class StoreOffers extends React.Component<Props> {
         Config.log(3, "StoreOffers: render.");
         if (this.store) {
             return (
-                <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+                <View style={Styles.common.mainContainer}>
                     {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
-                    <Header style={styles.headerText}
+                    <Header
                         left="back"
                         title={Config.i18nName(this.store.store_name)}
                     />
