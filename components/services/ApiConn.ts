@@ -177,66 +177,6 @@ class ApiConn {
         });
     }
 
-    checkLatestNews = function (latestNews) {
-        Config.log(3, "ApiConn: checkLatestNews.");
-
-        const jsonObj = {
-            route: 'check_latest_news',
-            session_id: Config.sessionToken,
-            params: {
-                news_id: latestNews // news_1, news_2
-            }
-        }
-        return Promise.resolve(true);
-
-        // return new Promise((resolve, reject) => {
-        //     this.fetchJson('damogo_cust/news', 'POST', jsonObj)
-        //         .then((result) => {
-        //             Config.log(5, "ApiConn: loadNews: result:", result);
-        //             resolve(result);
-        //         })
-        //         .catch((error) => {
-        //             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-        //             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-        //             reject(error);
-        //         });
-        // });
-    }
-
-    loadNews = function () {
-        Config.log(3, "ApiConn: loadNews.");
-
-        const jsonObj = {
-            route: 'get_news',
-            session_id: Config.sessionToken,
-            params: {}
-        }
-        Config.setToStorage(
-            "news",
-            JSON.stringify({
-                article_key: "news_1",
-                article_title: "TEST NEWS",
-                article_body: "dsaknbdjsa dnsajbdnjska djnsabhdj sanbdbhsajd sjanbdhjsa das gvbdsan djsabvd",
-                article_seen: "no"
-            })
-        );
-        return Promise.resolve();
-        // return new Promise((resolve, reject) => {
-        //     this.fetchJson('damogo_cust/news', 'POST', jsonObj)
-        //         .then((result) => {
-        //             Config.log(5, "ApiConn: loadNews: result:", result);
-        //             Config.latestNews = JSON.parse(result);
-
-        //             resolve();
-        //         })
-        //         .catch((error) => {
-        //             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-        //             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-        //             reject(error);
-        //         });
-        // });
-    }
-
     loadFavorites = (): Promise<undefined> => {
         Config.log(3, "ApiConn: loadFavorites.");
 
@@ -280,8 +220,6 @@ class ApiConn {
 
         Notifications.unsubscribeFromFavorites(inStoreId);  // Stop getting store messages.
 
-        Config.notifyFavoritesListeners();  // Let app UI know of the update.
-
         // Update database.
         const jsonObj = {
             route: 'remove_favorite',
@@ -295,7 +233,12 @@ class ApiConn {
             this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: removeFavorite: result:", result);
-
+                    Config.allOffers.forEach((store: Store) => {
+                        if (store.store_id === inStoreId) {
+                            store.num_favorites -= 1;
+                        }
+                    });
+                    Config.notifyFavoritesListeners();  // Let app UI know of the update.
                     resolve();
                 })
                 .catch((error: string) => {
@@ -314,8 +257,6 @@ class ApiConn {
 
         Notifications.subscribeToFavorites(inStoreId);  // Start receiving store messages.
 
-        Config.notifyFavoritesListeners();  // Let app UI know of the update.
-
         // Update database.
         const jsonObj = {
             route: 'add_favorite',
@@ -329,7 +270,12 @@ class ApiConn {
             this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: addFavorite: result:", result);
-
+                    Config.allOffers.forEach((store: Store) => {
+                        if (store.store_id === inStoreId) {
+                            store.num_favorites += 1;
+                        }
+                    });
+                    Config.notifyFavoritesListeners();  // Let app UI know of the update.
                     resolve();
                 })
                 .catch((error) => {

@@ -18,7 +18,6 @@ import ApiConn from '../services/ApiConn';
 type Props = {
     store: {
         store_id: number;
-        num_favorites: number;
     };
     style: ViewStyle;
     textStyle?: TextStyle;
@@ -27,16 +26,20 @@ type Props = {
     simpleWord?: boolean;
 };
 
-type State = { favorite: boolean };
+type State = { favorite: boolean, num_favorites: number };
+
+const refreshState = (self: { props: Props }): State => ({
+    favorite: Config.allFavorites.includes(self.props.store.store_id),
+    num_favorites: (() => {
+        const matchingStore = Config.allOffers.find((store) => store.store_id === self.props.store.store_id);
+        return matchingStore ? matchingStore.num_favorites : 0;
+    })(),
+});
 
 export default class DGFavorites extends React.Component<Props, State> {
-    state = {
-        favorite: Config.allFavorites.includes(this.props.store.store_id),
-    }
+    state = refreshState(this);
 
-    listener = () => {
-        this.setState({ favorite: Config.allFavorites.includes(this.props.store.store_id) });
-    }
+    listener = () => this.setState(refreshState(this));
 
     componentDidMount() {
         Config.addFavoritesListener(this.listener);
@@ -50,9 +53,6 @@ export default class DGFavorites extends React.Component<Props, State> {
         Config.log(3, "DGFavorites: onFavoritesPress.");
 
         if (this.isFavorite()) {
-
-            this.props.store.num_favorites -= 1;  // Decrement the number under the heart.
-
             ApiConn.removeFavorite(this.props.store.store_id)
                 .then((result) => {
                     Config.log(5, "DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.");
@@ -62,10 +62,7 @@ export default class DGFavorites extends React.Component<Props, State> {
                     Config.log(1, "DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:", error);
                 });
         }
-        else if (Config.exists('store', this.props)) {
-
-            this.props.store.num_favorites += 1;  // Increment the number under the heart.
-
+        else {
             ApiConn.addFavorite(this.props.store.store_id)
                 .then((result) => {
                     Config.log(5, "DGFavorites: onFavoritesPress: addFavorite: SUCCESS.");
@@ -94,7 +91,7 @@ export default class DGFavorites extends React.Component<Props, State> {
                 <DGText style={[styles.icon, (this.isFavorite() ? styles.iconFilled : null), this.props.iconStyle]}>{'\uf004'}</DGText>
                 {this.props.simpleWord ?
                     <DGText style={[styles.text, this.props.textStyle]}>{this.isFavorite() ? Config.i18n('following') : Config.i18n('follow')}</DGText> :
-                    <DGText style={[styles.text, this.props.textStyle]}>{this.props.store.num_favorites}</DGText>}
+                    <DGText style={[styles.text, this.props.textStyle]}>{this.state.num_favorites}</DGText>}
             </TouchableOpacity >
         );
     }
