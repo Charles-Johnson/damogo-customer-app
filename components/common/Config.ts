@@ -7,6 +7,7 @@ import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
 import Lang from './Lang';
+import { Navigation } from '../StoreOffers';
 
 const BuildConfig = require('../../build.json');
 
@@ -81,7 +82,7 @@ class Config {
     pageSize = 10;
 
     // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-    mainNavigation = null;
+    mainNavigation: Navigation<{}> | null = null;
 
     // Default images.
     images = {
@@ -318,8 +319,7 @@ class Config {
                     text: this.i18n("alertLogin"), onPress: () => {
                         this.log(5, "Config: promptForLogin: Logging in!");
 
-                        // this.mainNavigation.navigate("Login");
-                        this.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
+                        this.mainNavigation && this.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
                     }
                 },
             ]

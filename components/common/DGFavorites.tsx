@@ -22,7 +22,7 @@ type Props = {
     };
     style: ViewStyle;
     textStyle?: TextStyle;
-    iconStyle: TextStyle;
+    iconStyle?: TextStyle;
     onPress?: () => void;
     simpleWord?: boolean;
 };

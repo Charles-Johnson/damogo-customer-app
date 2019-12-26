@@ -153,7 +153,7 @@ class ApiConn {
         });
     }
 
-    getAllFavorites = () => {
+    getAllFavorites = (): Promise<Store[]> => {
         Config.log(3, "ApiConn: getAllFavorites.");
 
         const jsonObj = {
@@ -167,7 +167,7 @@ class ApiConn {
                 .then((result) => {
                     Config.log(5, "ApiConn: getAllFavorites: result:", result);
 
-                    resolve(result);
+                    resolve(result as Store[]);
                 })
                 .catch((error: string) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
