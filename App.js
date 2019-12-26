@@ -1,9 +1,6 @@
 import React, { Component } from 'react';
 import {
-    StatusBar,
     YellowBox,
-    Text,
-    // SafeAreaView,
     Platform,
 } from 'react-native';
 
@@ -24,7 +21,7 @@ import OfferDetail from './components/OfferDetail';
 import TermsConditions from './components/TermsConditions';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import DGFirstData from './components/common/DGFirstData';
-// import WelcomeBack from './components/WelcomeBack';
+
 // For MainDrawer
 import Profile from './components/Profile'
 import Settings from './components/Settings';
@@ -68,25 +65,17 @@ export default class App extends Component {
     render() {
         Config.log(5, "App: render.");
 
-        // StatusBar.setBarStyle('dark-content');  // Set status bar to white/light color.
-        // StatusBar.setBackgroundColor('transparent');  // Set status bar to white/light color.
-        // StatusBar.setTranslucent(true);
+        const mainStack = <MainStack ref={(navigatorRef) => {
+            Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+        }} />
 
         if (Platform.OS === 'ios') {
-            return (
-                <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
-                    <MainStack ref={(navigatorRef) => {
-                        Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-                    }} />
-                </SafeAreaView>
-            );
+            return (<SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
+                {mainStack}
+            </SafeAreaView>);
         }
         else {
-            return (
-                <MainStack ref={(navigatorRef) => {
-                    Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-                }} />
-            );
+            return mainStack;
         }
     }
 }

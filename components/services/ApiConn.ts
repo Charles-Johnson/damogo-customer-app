@@ -2,15 +2,17 @@ import {
     Alert,
 } from 'react-native';
 
-import Config from '../common/Config';
+import Config, { Store, Offer } from '../common/Config';
 import GeoDistance from './GeoDistance';
 import Notifications from './Notifications';
+
+export type StoreOffersType = { store: Store, offers: Offer[], sold_out: Offer[] };
 
 class ApiConn {
 
     // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
     // Returns a Promise from the JS fetch.
-    fetchJson = function (address, type, bodyObj) {
+    fetchJson = function (address: string, type: string, bodyObj: object): Promise<object> {
         Config.log(3, "ApiConn: fetchJson: address:", Config.apiUrl + address, "bodyObj:", bodyObj);
 
         return new Promise((resolve, reject) => {
@@ -58,11 +60,11 @@ class ApiConn {
         });
     };
 
-    getStores = function () {
+    getStores = () => {
         Config.log(3, "ApiConn: getStores.");
 
         let filterObj = {};
-        if (Config.fliters !== "") {
+        if (Config.filters !== "") {
             try {
                 filterObj = JSON.parse(Config.filters);  // Converted back into an object for proper JSON format, without extra /'s
             }
@@ -102,7 +104,7 @@ class ApiConn {
         }
     }
 
-    _newOffersReceived = function (inOffers) {
+    _newOffersReceived = function (inOffers?: Store[]) {
         // Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
 
         if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
@@ -112,8 +114,6 @@ class ApiConn {
             // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
             if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i].lat !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
                 inOffers[i].distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(inOffers[i].lat), parseFloat(inOffers[i].lon)).toFixed(1);
-                // inOffers[i].distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
-                // inOffers[i].distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
             }
             else inOffers[i].distance = 0;
         }
@@ -153,7 +153,7 @@ class ApiConn {
         });
     }
 
-    getAllFavorites = function () {
+    getAllFavorites = (): Promise<Store[]> => {
         Config.log(3, "ApiConn: getAllFavorites.");
 
         const jsonObj = {
@@ -167,9 +167,9 @@ class ApiConn {
                 .then((result) => {
                     Config.log(5, "ApiConn: getAllFavorites: result:", result);
 
-                    resolve(result);
+                    resolve(result as Store[]);
                 })
-                .catch((error) => {
+                .catch((error: string) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
@@ -177,67 +177,7 @@ class ApiConn {
         });
     }
 
-    checkLatestNews = function (latestNews) {
-        Config.log(3, "ApiConn: checkLatestNews.");
-
-        const jsonObj = {
-            route: 'check_latest_news',
-            session_id: Config.sessionToken,
-            params: {
-                news_id: latestNews // news_1, news_2
-            }
-        }
-        return Promise.resolve(true);
-
-        // return new Promise((resolve, reject) => {
-        //     this.fetchJson('damogo_cust/news', 'POST', jsonObj)
-        //         .then((result) => {
-        //             Config.log(5, "ApiConn: loadNews: result:", result);
-        //             resolve(result);
-        //         })
-        //         .catch((error) => {
-        //             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-        //             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-        //             reject(error);
-        //         });
-        // });
-    }
-
-    loadNews = function () {
-        Config.log(3, "ApiConn: loadNews.");
-
-        const jsonObj = {
-            route: 'get_news',
-            session_id: Config.sessionToken,
-            params: {}
-        }
-        Config.setToStorage(
-            "news",
-            JSON.stringify({
-                article_key: "news_1",
-                article_title: "TEST NEWS",
-                article_body: "dsaknbdjsa dnsajbdnjska djnsabhdj sanbdbhsajd sjanbdhjsa das gvbdsan djsabvd",
-                article_seen: "no"
-            })
-        );
-        return Promise.resolve();
-        // return new Promise((resolve, reject) => {
-        //     this.fetchJson('damogo_cust/news', 'POST', jsonObj)
-        //         .then((result) => {
-        //             Config.log(5, "ApiConn: loadNews: result:", result);
-        //             Config.latestNews = JSON.parse(result);
-
-        //             resolve();
-        //         })
-        //         .catch((error) => {
-        //             if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-        //             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-        //             reject(error);
-        //         });
-        // });
-    }
-
-    loadFavorites = function () {
+    loadFavorites = (): Promise<undefined> => {
         Config.log(3, "ApiConn: loadFavorites.");
 
         const jsonObj = {
@@ -263,7 +203,7 @@ class ApiConn {
 
                     resolve();
                 })
-                .catch((error) => {
+                .catch((error: string) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
@@ -271,7 +211,7 @@ class ApiConn {
         });
     }
 
-    removeFavorite = function (inStoreId) {
+    removeFavorite = (inStoreId: number): Promise<undefined> => {
         Config.log(3, "ApiConn: removeFavorite: inStoreId:", inStoreId);
 
         // For sake of responsiveness, we going to update the UI before updating the API.
@@ -279,8 +219,6 @@ class ApiConn {
         Config.allFavorites.splice(favPos, 1);
 
         Notifications.unsubscribeFromFavorites(inStoreId);  // Stop getting store messages.
-
-        Config.notifyFavoritesListeners();  // Let app UI know of the update.
 
         // Update database.
         const jsonObj = {
@@ -295,10 +233,15 @@ class ApiConn {
             this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: removeFavorite: result:", result);
-
+                    Config.allOffers.forEach((store: Store) => {
+                        if (store.store_id === inStoreId) {
+                            store.num_favorites -= 1;
+                        }
+                    });
+                    Config.notifyFavoritesListeners();  // Let app UI know of the update.
                     resolve();
                 })
-                .catch((error) => {
+                .catch((error: string) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
@@ -306,15 +249,13 @@ class ApiConn {
         });
     }
 
-    addFavorite = function (inStoreId) {
+    addFavorite = (inStoreId: number): Promise<undefined> => {
         Config.log(3, "ApiConn: addFavorite: inStoreId:", inStoreId);
 
         // For sake of responsiveness, we going to update the UI before updating the API.
         Config.allFavorites.push(inStoreId);  // Add the favorite into Config.allFavorites.
 
         Notifications.subscribeToFavorites(inStoreId);  // Start receiving store messages.
-
-        Config.notifyFavoritesListeners();  // Let app UI know of the update.
 
         // Update database.
         const jsonObj = {
@@ -329,7 +270,12 @@ class ApiConn {
             this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: addFavorite: result:", result);
-
+                    Config.allOffers.forEach((store: Store) => {
+                        if (store.store_id === inStoreId) {
+                            store.num_favorites += 1;
+                        }
+                    });
+                    Config.notifyFavoritesListeners();  // Let app UI know of the update.
                     resolve();
                 })
                 .catch((error) => {
@@ -550,7 +496,7 @@ class ApiConn {
         });
     }
 
-    getStoreOffers = function (inStoreId) {
+    getStoreOffers = (inStoreId: number): Promise<StoreOffersType> => {
         Config.log(3, "ApiConn: getStoreoffers.");
 
         const jsonObj = {
@@ -880,31 +826,6 @@ class ApiConn {
                 });
         });
     }
-
-    // changeNotification = function (inNotify) {
-    //     Config.log(3, "ApiConn: changeNotification: inNotify:", inNotify);
-
-    //     const jsonObj = {
-    //         route: 'change_notification',
-    //         session_id: Config.sessionToken,
-    //         params: {
-    //             notification_enable: inNotify,
-    //         }
-    //     }
-
-    //     return new Promise((resolve, reject) => {
-    //         this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
-    //             .then((result) => {
-    //                 Config.log(5, "ApiConn: changeNotification: result:", result);
-    //                 resolve();
-    //             })
-    //             .catch((error) => {
-    //                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-    //                 else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-    //                 reject(error);
-    //             });
-    //     });
-    // }
 }
 
 export default new ApiConn();

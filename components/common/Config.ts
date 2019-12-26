@@ -7,9 +7,50 @@ import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
 import Lang from './Lang';
+import { Navigation } from '../StoreOffers';
 
-import BuildConfig from '../../build.json';
+const BuildConfig = require('../../build.json');
 
+export type Store = {
+    store_id: number;
+    store_name: string;
+    lat: number;
+    lon: number;
+    distance?: string | 0;
+    postal_address: string;
+    image_path: string;
+    description: string;
+    open_hours: string;
+    open_days: string;
+    num_favorites: number;
+    phone_num: string;
+    homepage: string;
+    discount: string;
+    sold_offer_qty: number;
+    original_price: string;
+    sale_price: string;
+    pickup_start_time: string;
+    pickup_end_time: string;
+    offer_qty: string;
+};
+
+export type Offer = {
+    sell_by_date: string;
+    offer_qty: number;
+    pickup_start_time: string;
+    unit: string;
+    product_name: string;
+    original_price: string;
+    sale_price: string;
+    offer_state?: "U";
+    product_id: string;
+    pickup_end_time: string;
+    image_path: string;
+}
+
+export type Notification = {
+    type: "CANCELLED" | "NEWOFFER";
+}
 class Config {
     versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
     // Used by the ApiConn to point to the API server.
@@ -41,7 +82,7 @@ class Config {
     pageSize = 10;
 
     // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-    mainNavigation = null;
+    mainNavigation: Navigation<{}> | null = null;
 
     // Default images.
     images = {
@@ -71,21 +112,31 @@ class Config {
     };
 
     // Used by AllStoresList and StoreMaps.
-    fliters = [];
+    filters = "";
 
     // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
     // TODO: change notifications, gps to notification_enable in other files
-    allAsyncKeys = [
-        "sessionToken",
-        "user_id",
-        "email",
-        "lang",
-        "gps",
-        "mute",
-        "notification_enable",
-        "filters",
-        "news"
-    ];
+    allAsyncKeys: ("sessionToken" |
+        "user_id" |
+        "email" |
+        "lang" |
+        "gps" |
+        "mute" |
+        "notification_enable" |
+        "filters" |
+        "news")[] = [
+            "sessionToken",
+            "user_id",
+            "email",
+            "lang",
+            "gps",
+            "mute",
+            "notification_enable",
+            "filters",
+            "news"
+        ];
+
+    sessionToken?: string;
 
     // default filters for "reset" buttonandfor initializing config
     // First luanch 
@@ -115,12 +166,14 @@ class Config {
     deviceToken = "";
     filterSearch = "";
 
+    notificationNavigation: (() => void) | null = null;
+
     // =======================================================================
     // INIT AND LOGOUT
     // =======================================================================
 
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-    initializeConfig = function () {
+    initializeConfig = () => {
         this.log(3, "Config: initializeConfig.");
         Analytics.trackEvent("App launched");
 
@@ -143,16 +196,11 @@ class Config {
         }
 
 
-        let positionOptions = {
-            enableHighAccuracy: false,  // Use device GPS.
+        const positionOptions = {
+            enableHighAccuracy: Platform.OS === "ios",  // Use device GPS.
             timeout: 30000,  // Wait max in milliseconds.
-            // maximumAge: 30000,  // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
+            maximumAge: Platform.OS === "ios" ? 30000 : 0,  // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
         };
-
-        if (Platform.OS === "ios") {
-            positionOptions.enableHighAccuracy = true;
-            positionOptions.maximumAge = 30000;
-        }
 
         // Use GPS to get the current location of the user.
         navigator.geolocation.getCurrentPosition(
@@ -271,8 +319,7 @@ class Config {
                     text: this.i18n("alertLogin"), onPress: () => {
                         this.log(5, "Config: promptForLogin: Logging in!");
 
-                        // this.mainNavigation.navigate("Login");
-                        this.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
+                        this.mainNavigation && this.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
                     }
                 },
             ]
@@ -309,8 +356,10 @@ class Config {
     // LANG
     // =======================================================================
 
+    lang?: string;
+
     // Gets strings for the language of the given key.
-    i18n = function (inKey, inParams) {
+    i18n = (inKey: string, inParams?: string[]) => {
         if (typeof this.lang === "undefined" || this.lang === "" || this.lang === "undefined") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists(inKey, Lang[this.lang], false)) {
@@ -511,7 +560,7 @@ class Config {
     // =======================================================================
 
     // Storage for all things coming in.
-    allOffers = [];
+    allOffers: Store[] = [];
 
     // Components that want to know when new things come in. Should be populated with callbacks.
     offersUpdatedListeners = [];
@@ -549,7 +598,7 @@ class Config {
     };
 
 
-    applyFilters = function () {
+    applyFilters = () => {
 
         const filtersParsed = JSON.parse(this.filters);
         this.log(5, "Config: applyFilters: filtersParsed: ", filtersParsed);
@@ -621,13 +670,13 @@ class Config {
     // =======================================================================
 
     // Storage for all things coming in.
-    allFavorites = [];
+    allFavorites: number[] = [];
 
     // // Components that want to know when new things come in. Should be populated with callbacks.
-    favoritesListeners = [];
+    favoritesListeners: (() => void)[] = [];
 
     // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    addFavoritesListener = function (newListener) {
+    addFavoritesListener = (newListener: () => void) => {
         this.log(3, "Config: addFavoritesListener: newListener:", newListener);
         // Toggle the existence of a listener within the favoritesListeners array.
         const idxListener = this.favoritesListeners.indexOf(newListener);  // Check to see if the newListener is already in the favoritesListeners list.
@@ -640,7 +689,7 @@ class Config {
     };
 
     // // Convenience function to remove from favoritesListeners. The newListeners should be handlers (functions!).
-    removeFavoritesListener = function (newListener) {
+    removeFavoritesListener = (newListener: () => void) => {
         this.log(3, "Config: removeFavoritesListener: newListener:", newListener, " favoritesListeners.length:", this.favoritesListeners.length);
         // Toggle the existence of a listener within the favoritesListeners array.
         const idxListener = this.favoritesListeners.indexOf(newListener);  // Check to see if the newListener is already in the favoritesListeners list.
@@ -651,7 +700,7 @@ class Config {
     };
 
     // // Convenience function to notify everyone on the favoritesListeners list.
-    notifyFavoritesListeners = function () {
+    notifyFavoritesListeners = () => {
         this.log(3, "Config: notifyFavoritesListeners.");
         for (let i = 0; i < this.favoritesListeners.length; i++) {
             if (typeof this.favoritesListeners[i] === 'function') this.favoritesListeners[i]();
@@ -664,10 +713,10 @@ class Config {
     // =======================================================================
 
     // // Components that want to know when new things come in. Should be populated with callbacks.
-    notificationsListeners = [];
+    notificationsListeners: ((data: Notification) => void)[] = [];
 
     // // Convenience function to add to uploadsListUpdated. The newListeners should be handlers (functions!).
-    addNotificationsListener = function (newListener) {
+    addNotificationsListener = (newListener: (data: Notification) => void) => {
         this.log(3, "Config: addNotificationsListener: newListener:", newListener);
         // Toggle the existence of a listener within the notificationsListeners array.
         const idxListener = this.notificationsListeners.indexOf(newListener);  // Check to see if the newListener is already in the notificationsListeners list.
@@ -680,7 +729,7 @@ class Config {
     };
 
     // // Convenience function to remove from notificationsListeners. The newListeners should be handlers (functions!).
-    removeNotificationsListener = function (newListener) {
+    removeNotificationsListener = (newListener: (data: Notification) => void) => {
         this.log(3, "Config: removeNotificationsListener: newListener:", newListener, " notificationsListeners.length:", this.notificationsListeners.length);
         // Toggle the existence of a listener within the notificationsListeners array.
         const idxListener = this.notificationsListeners.indexOf(newListener);  // Check to see if the newListener is already in the notificationsListeners list.
@@ -691,7 +740,7 @@ class Config {
     };
 
     // // Convenience function to notify everyone on the notificationsListeners list.
-    notifyNotificationsListeners = function (data) {
+    notifyNotificationsListeners = (data: Notification) => {
         this.log(3, "Config: notifyNotificationsListeners.");
         for (let i = 0; i < this.notificationsListeners.length; i++) {
             if (typeof this.notificationsListeners[i] === 'function') this.notificationsListeners[i](data);
@@ -711,7 +760,7 @@ class Config {
 
     // Simple existence checking for a property inside an object, and the property is not null.
     // If the second parameter is left out, Config object is assumed.
-    exists(inProp, inObj, blankStringFails) {
+    exists(inProp: string, inObj?: object, blankStringFails?: boolean) {
         // this.log(3, "Config: exists: inProp:", inProp, " inObj:", inObj);
 
         if (arguments.length === 1) inObj = this;  // Default the second parameter, if it is missing.
@@ -1263,7 +1312,8 @@ class Config {
             , { "name_en": "Sinsa", "name_ko": "..." }
         ],
         getStoreoffers: {
-
+            offers: [],
+            store: [],
         }
     };
 };

@@ -1,6 +1,24 @@
 import { AppRegistry } from 'react-native';
 import App from './App';
-import { name as appName } from './app.json';
+const appName = require('./app.json').name;
+
+declare global {
+    const navigator: {
+        geolocation: {
+            getCurrentPosition: (
+                positionCallback: (position: {
+                    coords: { latitude: number; longitude: number };
+                }) => void,
+                errorCallback?: (error: Error) => void,
+                positionOptions?: {
+                    enableHighAccuracy: boolean;
+                    maximumAge: number;
+                    timeout: number;
+                }
+            ) => void;
+        }
+    }
+}
 
 import codePush from "react-native-code-push";
 
