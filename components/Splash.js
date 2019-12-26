@@ -46,7 +46,7 @@ export default class Splash extends React.Component {
             }
         }
         catch (err) {
-            Analytics.trackEvent("ERROR: Splash componentDidMount: INIT ", { "Error": err });
+            Analytics.trackEvent("ERROR: Splash componentDidMount: INIT ", { "Error": JSON.stringify(err) });
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);
             this.moveTo("Login");
         }
@@ -75,7 +75,7 @@ export default class Splash extends React.Component {
             }
         }
         catch (err) {
-            Analytics.trackEvent("ERROR: Splash componentDidMount: CATCH ", { "Error": err });
+            Analytics.trackEvent("ERROR: Splash componentDidMount: CATCH ", { "Error": JSON.stringify(err) });
             Config.log(1, "Splash: componentDidMount: CATCH: err:", err);
             try {
                 const jsonObj = JSON.parse(err);

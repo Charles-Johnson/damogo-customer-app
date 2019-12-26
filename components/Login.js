@@ -98,7 +98,7 @@ export default class Login extends React.Component {
         }
         catch (err) {
             Config.log(1, "Login: onLoginWithPhone: CATCH: err:", err);
-            Analytics.trackEvent("ERROR: Sign In with Phone", { "Error": err });
+            Analytics.trackEvent("ERROR: Sign In with Phone", { "Error": JSON.stringify(err) });
 
             this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
@@ -163,7 +163,7 @@ export default class Login extends React.Component {
             }
             catch (err) {
                 Config.log(1, "Login: onLogin: CATCH: err:", err);
-                Analytics.trackEvent("ERROR: Sign In with Email", { "Error": err });
+                Analytics.trackEvent("ERROR: Sign In with Email", { "Error": JSON.stringify(err) });
 
                 this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
@@ -201,7 +201,7 @@ export default class Login extends React.Component {
     };
     emailToDamoGo = () => {
         Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
-            Analytics.trackEvent("ERROR: emailToDamoGo", { "Error": err });
+            Analytics.trackEvent("ERROR: emailToDamoGo", { "Error": JSON.stringify(err) });
             Config.log(3, "Catched openURL url: ", err);
         });
     };

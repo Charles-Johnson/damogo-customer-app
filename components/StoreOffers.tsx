@@ -220,7 +220,7 @@ export default class StoreOffers extends React.Component<Props, State> {
             handledUrl = `telprompt:${url.replace(/\D+/g, "")}`
         }
         Linking.openURL(handledUrl).catch(err => {
-            Analytics.trackEvent("ERROR: Call clicked", { "Error": err });
+            Analytics.trackEvent("ERROR: Call clicked", { "Error": JSON.stringify(err) });
             Config.log(3, "Catched openURL url: ", err);
         });
     }

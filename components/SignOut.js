@@ -75,7 +75,7 @@ export default class SignOut extends React.Component {
             );
         }
         catch (e) {
-            Analytics.trackEvent("ERROR: componentDidMount:", { "Error": e });
+            Analytics.trackEvent("ERROR: componentDidMount:", { "Error": JSON.stringify(e) });
             Config.log(1, "SignOut: componentDidMount: CATCH: e:", e);
         }
     }
