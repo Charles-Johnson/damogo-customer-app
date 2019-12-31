@@ -20,6 +20,10 @@ To install project dependencies:
 - NPM modules: `npm install`
 - CocoaPods: `cd ios && pod install && cd ..`
 
+To switch between production, staging or localhost environment:
+- Run from the project root directory e.g. `node build.js staging`
+- To run on a localhost you will need to setup the damogo-back project and register the app to your own empty firebase project. Put the `google-services.json` and `GoogleService-Info.plist` in `environment_config/localhost` directory.
+
 To run the iOS simulator:
 
 - react-native run-ios --simulator 'iPhone 11 Pro Max'

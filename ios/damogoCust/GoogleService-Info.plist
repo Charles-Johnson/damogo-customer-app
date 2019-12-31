@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>970232425845-oifpv2f718sov652i0009nogfl56ke7j.apps.googleusercontent.com</string>
+	<string>494492371631-elmqijc1rmpki89uucqtp2bh1lbfqdl3.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.970232425845-oifpv2f718sov652i0009nogfl56ke7j</string>
+	<string>com.googleusercontent.apps.494492371631-elmqijc1rmpki89uucqtp2bh1lbfqdl3</string>
 	<key>API_KEY</key>
-	<string>AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI</string>
+	<string>AIzaSyDRKuq1Ty7jYhVSbuxwD9kBvMdPgKzkurk</string>
 	<key>GCM_SENDER_ID</key>
-	<string>970232425845</string>
+	<string>494492371631</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.damogo.damogoapp</string>
 	<key>PROJECT_ID</key>
-	<string>damogo-cust</string>
+	<string>damogo-cust-test</string>
 	<key>STORAGE_BUCKET</key>
-	<string>damogo-cust.appspot.com</string>
+	<string>damogo-cust-test.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,8 +29,8 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:970232425845:ios:d14100599ad54c49</string>
+	<string>1:494492371631:ios:3c5c3df429ba6e04e2e25a</string>
 	<key>DATABASE_URL</key>
-	<string>https://damogo-cust.firebaseio.com</string>
+	<string>https://damogo-cust-test.firebaseio.com</string>
 </dict>
 </plist>
