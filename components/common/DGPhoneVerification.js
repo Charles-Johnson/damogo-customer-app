@@ -73,7 +73,8 @@ export default class DGPhoneVerification extends React.Component {
                                             })
                                     })
                                     .catch((error) => {
-                                        // catch return false 
+                                        Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+                                        this.props.setLoading(false)
                                         Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: cATCH:", error);
 
                                     })
