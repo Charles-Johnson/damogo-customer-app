@@ -357,7 +357,8 @@ class Notifications {
             .setData(inData)
             .android.setChannelId('damogo-general')
             .android.setAutoCancel(true)
-            ;
+            .android.setSmallIcon('ic_damogo_background');
+        ;
 
         firebase.notifications().scheduleNotification(
             notification, {
