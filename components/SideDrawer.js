@@ -98,7 +98,7 @@ export default class SideDrawer extends React.Component {
     shareApp = async () => {
         Analytics.trackEvent("SideDrawer: shareApp");
         try {
-            Share.share({ message: 'bit.ly/damogo_app' })
+            Share.share({ message: Config.i18n("shareAppMessage", ['bit.ly/damogo_app']) })
                 .then((result) => {
                     if (result.action === Share.sharedAction) {
                         if (result.activityType) {
