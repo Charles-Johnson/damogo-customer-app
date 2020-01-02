@@ -22,7 +22,7 @@ To install project dependencies:
 
 To switch between production, staging or localhost environment:
 - Run from the project root directory e.g. `node build.js staging`
-- To run on a localhost you will need to setup the damogo-back project and register the app to your own empty firebase project. Put the `google-services.json` and `GoogleService-Info.plist` in `environment_config/localhost` directory.
+- To run on a localhost you will need to setup the damogo-back project and run XAMPP
 
 To run the iOS simulator:
 
@@ -35,7 +35,7 @@ To run Android emulator:
 Before commiting please read [this](https://gist.github.com/digitaljhelms/4287848)
 
 To be short:
-- `Master` is the latest branch
+- `master` is the latest branch
 - `stable` is the latest released branch
 - Check out releases for more info
 - New features should be added to master

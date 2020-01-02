@@ -75,9 +75,5 @@ buck-out/
 # iOS Cocoapods Pods
 ios/Pods/*
 
-# Google Service configuration
-ios/damogoCust/GoogleService-Info.plist
-android/app/google-services.json
-
 # AirGoogleMaps that needs to be grouped in the iOS project root.
 ios/AirGoogleMaps/
