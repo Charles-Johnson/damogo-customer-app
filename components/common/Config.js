@@ -114,6 +114,7 @@ class Config {
     lon = 0;
     deviceToken = "";
     filterSearch = "";
+    notifyTime = "";
 
     // =======================================================================
     // INIT AND LOGOUT
