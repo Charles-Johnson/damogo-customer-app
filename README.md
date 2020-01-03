@@ -20,6 +20,10 @@ To install project dependencies:
 - NPM modules: `npm install`
 - CocoaPods: `cd ios && pod install && cd ..`
 
+To switch between production, staging or localhost environment:
+- Run from the project root directory e.g. `node build.js staging`
+- To run on a localhost you will need to setup the damogo-back project and start XAMPP. Run `adb reverse tcp:8080 tcp:8080` to allow the Android emulator to make HTTP requests to localhost.
+
 To run the iOS simulator:
 
 - react-native run-ios --simulator 'iPhone 11 Pro Max'
@@ -31,7 +35,7 @@ To run Android emulator:
 Before commiting please read [this](https://gist.github.com/digitaljhelms/4287848)
 
 To be short:
-- `Master` is the latest branch
+- `master` is the latest branch
 - `stable` is the latest released branch
 - Check out releases for more info
 - New features should be added to master
