@@ -200,7 +200,7 @@ export default class Login extends React.Component {
                                     value={this.state.phoneNum}
                                     onChangeText={(val) => this.setState({ phoneNum: val })}
                                     onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
-                                    placeholder={Config.i18n("placeholderPhone")}
+                                    placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
                                     keyboardType="numeric"
                                     icon={'\uf095'}
                                     textContentType='telephoneNumber'

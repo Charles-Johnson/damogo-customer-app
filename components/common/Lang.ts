@@ -304,7 +304,7 @@ class Lang {
                 toastMessageInstall: "Please install {{0}} to use this feature!",
                 toastMessageAndroid: "Please install a map application to get directions!",
                 actionSheetCancel: "Cancel",
-                actionSheetKakaoMap: "KakaoMap ",
+                actionSheetKakaoMap: "KakaoMap",
                 actionSheetNaverMap: "NAVER Map",
                 actionSheetTMap: "T Map",
                 actionSheetGoogleMap: "Google Maps",
