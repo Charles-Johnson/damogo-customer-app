@@ -89,6 +89,30 @@ export default class StoreMap extends React.Component {
     map = null;
     granted = null;
 
+    blurListener = this.props.navigation.addListener('willBlur', () => {
+        Config.log(3, "StoreMap: willBlur.");
+        if (this.locationWatcher !== null) {
+            navigator.geolocation.clearWatch(this.locationWatcher);
+            navigator.geolocation.stopObserving();
+            this.locationWatcher = null;
+        }
+        this.backHandler && this.backHandler.remove()
+    });
+
+    focusListener = this.props.navigation.addListener('didFocus', () => {
+        Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
+        if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
+            this.map.getMapRef().animateToRegion({
+                latitude: Config.newLat,
+                longitude: Config.newLon,
+                latitudeDelta: ZOOMED_LATITUDE_DELTA,
+                longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+            }, 1000);
+            Config.newLat = 0;
+            Config.newLon = 0;
+        }
+        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+    });
 
     handleBackPress = () => {
         if (Config.filterSearch) {
@@ -115,10 +139,7 @@ export default class StoreMap extends React.Component {
             this.setState({ toastVisible: false, toastMessage: '' })
         }, 2500);
     }
-    componentWillBlur = () => {
-        Config.log(5, "AllStoresList: componentWillBlur")
-        this.backHandler.remove()
-    }
+
     componentDidMount() {
         Config.log(3, "StoreMap: componentDidMount.");
         if (Platform.OS === 'android') {
@@ -131,32 +152,9 @@ export default class StoreMap extends React.Component {
         }
 
         // Listen for any changes in the templates list.
-        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
-        this.blurListener = this.props.navigation.addListener('willBlur', () => {
-            Config.log(3, "StoreMap: willBlur.");
-            if (this.locationWatcher !== null) {
-                navigator.geolocation.clearWatch(this.locationWatcher);
-                navigator.geolocation.stopObserving();
-                this.locationWatcher = null;
-                this.componentWillBlur
-            }
-        });
 
-        this.focusListener = this.props.navigation.addListener('didFocus', () => {
-            Config.log(3, "StoreMap: didFocus. Config.lat: ", Config.lat, "lon: ", Config.lon);
-            if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
-                this.map.getMapRef().animateToRegion({
-                    latitude: Config.newLat,
-                    longitude: Config.newLon,
-                    latitudeDelta: ZOOMED_LATITUDE_DELTA,
-                    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
-                }, 1000);
-                Config.newLat = 0;
-                Config.newLon = 0;
-            }
-        });
 
         this.locationWatcher = navigator.geolocation.watchPosition(
             (position) => {

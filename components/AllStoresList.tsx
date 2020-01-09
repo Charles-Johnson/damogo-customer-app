@@ -26,6 +26,7 @@ type Props = {
 }
 
 export default class AllStoresList extends React.Component<Props> {
+
     state = {
         refreshing: false,
         refreshToggle: false,
@@ -36,15 +37,19 @@ export default class AllStoresList extends React.Component<Props> {
         toastMessage: ''
 
     }
+    blurListener: Listener = this.props.navigation.addListener('willBlur', () => {
+        this.backHandler && this.backHandler.remove()
+    });
+    focusListener: Listener = this.props.navigation.addListener('didFocus', () => {
+        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+    });
     exitAllow = false;
     allFilters = null;
     backHandler: Listener | null = null;
     timeOut?: number;
-    blurListener?: Listener;
-    focusListener?: Listener;
+
 
     handleBackPress = () => {
-        console.log("handleBackPress: this.exitAllow: ", this.exitAllow)
         if (Config.filterSearch) {
             Config.filterSearch = "";
             this.setState({ refreshToggle: !this.state.refreshToggle }, () => { this.refreshList(); })
@@ -59,16 +64,8 @@ export default class AllStoresList extends React.Component<Props> {
         }, 3000);
         return true;
     }
-    componentWillBlur = () => {
-        Config.log(5, "AllStoresList: componentWillBlur")
-        this.backHandler && this.backHandler.remove()
-    }
     componentDidMount() {
         Config.log(3, "AllStoresList: componentDidMount.");
-        this.blurListener = this.props.navigation.addListener('willBlur', this.componentWillBlur);
-        this.focusListener = this.props.navigation.addListener('didFocus', () => {
-            this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
-        });
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
