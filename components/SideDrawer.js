@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
     },
     versionWrapper: {
         position: 'absolute',
-        bottom: 10,
+        bottom: 20,
         right: 5,
     },
     versionText: {
