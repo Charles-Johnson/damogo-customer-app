@@ -46,23 +46,7 @@ YellowBox.ignoreWarnings([
     // "Require cycles",  // Warnings from react-native-firebase.
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
-declare global {
-    const navigator: {
-        geolocation: {
-            getCurrentPosition: (
-                positionCallback: (position: {
-                    coords: { latitude: number; longitude: number };
-                }) => void,
-                errorCallback?: (error: Error) => void,
-                positionOptions?: {
-                    enableHighAccuracy: boolean;
-                    maximumAge: number;
-                    timeout: number;
-                }
-            ) => void;
-        }
-    }
-}
+
 // TODO:
 // all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
@@ -84,18 +68,18 @@ export default class App extends Component {
 
         const mainStack = <MainStack ref={(navigatorRef) => {
             Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-        }
-    } />
+        }} />
 
-if (Platform.OS === 'ios') {
-    return (<SafeAreaView style= {{ flex: 1, }
-} forceInset = {{ bottom: 'never' }}>
-    { mainStack }
-    < /SafeAreaView>);
+        if (Platform.OS === 'ios') {
+            return (
+                <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
+                    {mainStack}
+                </SafeAreaView>
+            );
         }
         else {
-    return mainStack;
-}
+            return mainStack;
+        }
         // return (<SafeAreaView style={{ flex: 1 }}><DGSlider /></SafeAreaView>)
     }
 }
