@@ -491,7 +491,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                                     {this.androidList.map((item, index) => {
                                         return (
                                             <TouchableOpacity
-                                                style={{ height: 50, width: '100%', padding: 10, borderBottomColor: Styles.colors.separatorGrey, borderBottomWidth: 0.5, alignItems: 'center' }}
+                                                style={{ height: 50, width: '100%', padding: 10, borderBottomColor: Styles.colors.separatorGrey, borderBottomWidth: 0.5, alignItems: 'center', justifyContent: 'center' }}
                                                 onPress={() => { this.getDirectionAndroid(index) }}
                                                 key={index}>
                                                 <DGText style={{ color: Styles.colors.textBlue }}>{item}</DGText>
@@ -499,7 +499,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                                     })}
                                     {
                                         <TouchableOpacity
-                                            style={{ height: 50, width: '100%', padding: 10, alignItems: 'center', borderRadius: 10, }}
+                                            style={{ height: 50, width: '100%', padding: 10, alignItems: 'center', borderRadius: 10, justifyContent: 'center' }}
                                             onPress={() => { this.setVisibleDirectionAndroid(false) }}>
                                             <DGText style={{ color: 'red' }}>{this.androidListCancel}</DGText>
                                         </TouchableOpacity>}
