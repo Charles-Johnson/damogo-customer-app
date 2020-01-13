@@ -39,6 +39,24 @@ import AllReceipts from './components/AllReceipts';
 
 import Notifications from './components/services/Notifications';
 
+declare global {
+    const navigator: {
+        geolocation: {
+            getCurrentPosition: (
+                positionCallback: (position: {
+                    coords: { latitude: number; longitude: number };
+                }) => void,
+                errorCallback?: (error: Error) => void,
+                positionOptions?: {
+                    enableHighAccuracy: boolean;
+                    maximumAge: number;
+                    timeout: number;
+                }
+            ) => void;
+        }
+    }
+}
+
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
     "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
