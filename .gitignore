@@ -43,11 +43,6 @@ node_modules/react-native/React/*
 !node_modules/react-native/React/Base/
 node_modules/react-native/React/Base/*
 !node_modules/react-native/React/Base/RCTModuleMethod.mm
-!node_modules/react-native/local-cli/
-node_modules/react-native/local-cli/*
-!node_modules/react-native/local-cli/runIOS/
-node_modules/react-native/local-cli/runIOS/*
-!node_modules/react-native/local-cli/runIOS/findMatchingSimulator.js
 npm-debug.log
 yarn-error.log
 
