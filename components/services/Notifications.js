@@ -58,22 +58,7 @@ class Notifications {
 
         // Channel will be used by scheduled notifications. And maybe act as a default channel.
         if (Platform.OS === 'android') {
-            const damogoChannel = new firebase.notifications.Android.Channel(
-                'damogo-general',
-                'Damogo',
-                firebase.notifications.Android.Importance.Max
-            )
-                .setDescription('Damogo general notifications.')
-                .enableLights(true)
-                .setLightColor('-16776961')  // Doesn't seem to work -- set on the Notification, instead.
-                .enableVibration(true)
-                .setVibrationPattern([0, 500, 1500])  // Doesn't seem to work -- set on the Notification, instead.
-                .setSound('default')
-                .setLockScreenVisibility(firebase.notifications.Android.Visibility.Public)
-                ;
-
-            Config.log(5, "Notifications: getDeviceToken: Creating channel.");
-            firebase.notifications().android.createChannel(damogoChannel);
+            this.createAndroidChannel()
         }
 
         // Retrieve a device token
@@ -94,6 +79,25 @@ class Notifications {
         }
 
         return newToken;
+    }
+
+    createAndroidChannel() {
+        const damogoChannel = new firebase.notifications.Android.Channel(
+            'damogo-general',
+            'Damogo',
+            firebase.notifications.Android.Importance.Max
+        )
+            .setDescription('Damogo general notifications.')
+            .enableLights(true)
+            // .setLightColor('-16776961')  // Doesn't seem to work -- set on the Notification, instead.
+            .enableVibration(true)
+            // .setVibrationPattern([0, 500, 1500])  // Doesn't seem to work -- set on the Notification, instead.
+            .setSound('default')
+            // .setLockScreenVisibility(firebase.notifications.Android.Visibility.Public)
+            ;
+
+        Config.log(5, "Notifications: getDeviceToken: Creating channel.");
+        firebase.notifications().android.createChannel(damogoChannel);
     }
 
     startListeners() {
@@ -351,24 +355,15 @@ class Notifications {
             .setTitle(inTitle)
             .setBody(inBody)
             .setData(inData)
-            ;
-
-        if (Platform.OS === 'android') {
-            notification
-                .android.setChannelId('damogo-general')
-                .android.setAutoCancel(true)
-                // .android.setDefaults(firebase.notifications.Android.Default.All)
-                // .android.setVisibility(firebase.notifications.Android.Visibility.Public)
-                // .android.setLights(0xFF0000FF, 250, 2000)
-                .android.setLights(-16776961, 250, 2000)  // https://developer.android.com/reference/android/graphics/Color#BLUE
-                .android.setVibrate([0, 500, 1500, 500, 1500, 500])
-                ;
-        }
+            .android.setChannelId('damogo-general')
+            .android.setAutoCancel(true)
+            .android.setSmallIcon('ic_damogo_background')
+            .android.setColor("#3399CC");
 
         firebase.notifications().scheduleNotification(
-            notification
-            , { fireDate: inDateMillis, }
-        );
+            notification, {
+            fireDate: inDateMillis,
+        });
     }
 }
 
