@@ -14,7 +14,7 @@ import Styles from './common/Styles';
 import DGText from './common/DGText';
 import { StackActions, NavigationActions } from 'react-navigation';
 
-const {height} = Dimensions.get('window');
+const { height } = Dimensions.get('window');
 
 export default class Carousel extends React.Component {
     state = {
@@ -26,7 +26,7 @@ export default class Carousel extends React.Component {
         // this.props.navigation.navigate("MainDrawer");
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
-            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
+            actions: [NavigationActions.navigate({ routeName: 'Login' })],
         });
         this.props.navigation.dispatch(resetAction);
     }
@@ -54,7 +54,7 @@ export default class Carousel extends React.Component {
                 alignItems: 'center',
             }}>
                 <View
-                    style={{ position: 'absolute', top: 40, left: 35, zIndex: 3}}>
+                    style={{ position: 'absolute', top: 40, left: 35, zIndex: 3 }}>
                     <Text
                         style={{
                             fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
@@ -67,8 +67,8 @@ export default class Carousel extends React.Component {
                 </View>
                 <View style={{
                     flex: 2,
-                    marginTop: height /50,
-                    marginBottom: height /50,
+                    marginTop: height / 50,
+                    marginBottom: height / 50,
                     justifyContent: 'center',
                     alignItems: 'center',
                 }}>
@@ -136,7 +136,7 @@ export default class Carousel extends React.Component {
                 showSkipButton={true}
                 onSkip={this._onDone}
                 bottomButton={true}
-                activeDotStyle={{backgroundColor: Styles.colors.backgroundBlue}}
+                activeDotStyle={{ backgroundColor: Styles.colors.backgroundBlue }}
                 renderSkipButton={() => (<Text style={{ fontSize: height / 40, textAlign: 'center', color: Styles.colors.textBlue, }}>{Config.i18n("slideSkip")}</Text>)}
                 renderDoneButton={() => (
                     <Text style={{

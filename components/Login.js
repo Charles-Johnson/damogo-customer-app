@@ -54,10 +54,10 @@ export default class Login extends React.Component {
         // sign in => allow notification => receive user and go on 
     }
 
-    resetToCarousel = () => {
+    resetToDrawer = () => {
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
-            actions: [NavigationActions.navigate({ routeName: 'Carousel' })],
+            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
         });
         this.props.navigation.dispatch(resetAction);
     };
@@ -148,7 +148,7 @@ export default class Login extends React.Component {
                         // await ApiConn.loadNews();
                         // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-                        this.resetToCarousel();
+                        this.resetToDrawer();
 
                         // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                     }
@@ -365,7 +365,7 @@ export default class Login extends React.Component {
                         {/* <RequestModal
                             visible={this.state.modal}
                             onRequestClose={() => { this.setState({ modal: false, }); }}
-                            resetToCarousel={this.resetToCarousel}
+                            resetToDrawer={this.resetToDrawer}
                         /> */}
                         <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, }]} behavior="padding" enabled={keyboardAvoid}>
                             <DGLanguageToggle
