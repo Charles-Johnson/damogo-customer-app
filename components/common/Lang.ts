@@ -330,7 +330,7 @@ class Lang {
                 dateFormat: "{{0}} {{1}}일 {{2}}년",
                 timeFormat: "{{2}} {{0}}:{{1}}",
                 currencyFormat: "{{0}}원",
-                backToQuit: "한번더 누르면 앱이 종료됩니다",
+                backToQuit: "한 번 더 누르면 앱이 종료됩니다",
                 // currencySymbolPrefix: "",
                 // currencySymbolPostfix: "₩",
                 // currencySymbol: "원",
