@@ -67,7 +67,7 @@ export default class FilterModal extends React.Component {
                 }
             })
             .catch((err) => {
-                Analytics.trackEvent("ERROR: getNeighborhoods", { "Error": err });
+                Analytics.trackEvent("ERROR: getNeighborhoods", { "Error": JSON.stringify(err) });
                 Config.log(1, "FilterModal: componentDidMount: getNeighborhoods: CATCH: err:", err);
             });
 
