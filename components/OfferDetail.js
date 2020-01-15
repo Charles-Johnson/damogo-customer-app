@@ -38,7 +38,6 @@ export default class OfferDetail extends React.Component {
 
     offer = null;
     showReviewDialog = false;
-
     state = {
         gotOfferDetail: false,
         offer_qty: 1,
@@ -161,8 +160,9 @@ export default class OfferDetail extends React.Component {
     }
 
     newNotifyTime(inTime) {
+        Analytics.trackEvent("OfferDetail: Notification: newNotifyTime");
         Config.log(3, "OfferDetail: newNotifyTime: inTime:", inTime);
-
+        Config.notifyTime = inTime;
         this.closeModalNotify();
     }
 
@@ -386,7 +386,19 @@ export default class OfferDetail extends React.Component {
             Config.promptForLogin();
         }
     }
+    notifyShowModal = () => {
+        Config.log(5, "OfferDetail: notifyShowModal: Config.notifyTime: ", Config.notifyTime)
+        this.setState({ displayNotify: true, });
+        const newDate = new Date();
+        const hour = newDate.getHours();
+        const minute = newDate.getMinutes();
+        let newTimeForCheck = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute); // Format as two digit hour and minutes.
+        if (this.compareTime(Config.notifyTime, newTimeForCheck)) {
+            Config.notifyTime = newTimeForCheck;
+            Config.log(5, "OfferDetail: notifyShowModal: compareTime: true: new Config.notifyTime", Config.notifyTime)
+        }
 
+    }
     renderOfferDetail() {
         // Store pic or default pic.
         const offerPic = (Config.exists("image_path", this.offer)) ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
@@ -471,7 +483,7 @@ export default class OfferDetail extends React.Component {
                 );
 
                 notifyBell = (
-                    <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.setState({ displayNotify: true, })}>
+                    <TouchableOpacity style={styles.pickupIconWrapper} onPress={() => this.notifyShowModal()}>
                         <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
                     </TouchableOpacity>
                 );
@@ -646,14 +658,31 @@ export default class OfferDetail extends React.Component {
             </View>
         );
     }
+    compareTime(timeOld, timeNew) {
+        let arrayTimeOld = timeOld.split(":");
+        let arrayTimeNew = timeNew.split(":");
+        if (timeOld === "") return true;
+        for (let i = 0; i < arrayTimeOld.length; i++) {
+            if (parseInt(arrayTimeOld[i]) < parseInt(arrayTimeNew[i])) {
+                // Old time is lower than new, already should have notified
+                // Need to update to now
+                return true;
+            }
+            if (parseInt(arrayTimeOld[i]) > parseInt(arrayTimeNew[i])) {
+                // Old time is later than new,
+                // No need to update
+                return false;
+            }
+        }
+        return true
 
+    }
     render() {
         Config.log(3, "OfferDetail: render.");
         // Config.log(5, "OfferDetail: render: this:", this);
 
         let headerName = "";
         let bodyView = null;
-        let notifyTime = "18:00";
         let ratingScore = 0;
         let receipt_code = "";
         if (this.state.refreshing) {
@@ -675,16 +704,12 @@ export default class OfferDetail extends React.Component {
 
         let notificationModal = null;
         if (this.state.displayNotify) {
-            const newDate = new Date();
-            const hour = newDate.getHours();
-            const minute = newDate.getMinutes();
-            notifyTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
 
             notificationModal = (
                 <NotificationModal
                     visible={this.state.displayNotify}
                     onRequestClose={() => this.closeModalNotify()}
-                    notifyTime={notifyTime}
+                    notifyTime={Config.notifyTime}
                     notifyData={{ type: "REMINDER", receipt_code: receipt_code, }}
                     onTimeSubmit={(inTime) => this.newNotifyTime(inTime)}
                 />

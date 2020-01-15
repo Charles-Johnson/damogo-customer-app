@@ -225,7 +225,6 @@ export default class Settings extends React.Component {
                                 {/* <View style={styles.languageToggleWrapper}> */}
                                 {/* <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText> */}
                                 {/* <TouchableOpacity onPress={this.reauthenticate}> */}
-                                {/* TODO i18n */}
                                 {/* <DGText style={styles.deleteAcc}>Delete account</DGText>
                                 </TouchableOpacity> */}
                                 {/* </View> */}

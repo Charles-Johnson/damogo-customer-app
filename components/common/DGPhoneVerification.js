@@ -9,7 +9,8 @@ import {
     Modal,
     TouchableWithoutFeedback,
     FlatList,
-    ScrollView
+    ScrollView,
+    Alert
 } from 'react-native';
 
 // import Config from './Config';
@@ -23,21 +24,7 @@ import DGButton from './DGButton';
 import { thisTypeAnnotation } from '@babel/types';
 import ApiConn from '../services/ApiConn';
 
-// class to handle phone verification
-// requires
-// function to change the state of the parent to true once verified
-// class will have firebase auth with phone for phone verification
-// resend code
-// Verify code
-// it will call function to set state to true
-// otherwise it will internally be checking anything else
-// 
-// Need to send to parent
-// phoneNum for signup
-// 
 
-// TODO: add picker for country
-// with countryCode.{values}
 export default class DGPhoneVerification extends React.Component {
     constructor(props) {
         super(props);
@@ -62,9 +49,6 @@ export default class DGPhoneVerification extends React.Component {
             return (`${this.state.cc}${trimmedPhone.replace(/^0/, '')}`);
         } else {
             return (`${this.state.cc}${trimmedPhone}`);
-            // TODO
-            // alert Please make sure you wrote your phone number correctly 
-            // Ex. 010-1234-1234
         }
     }
 
@@ -73,19 +57,11 @@ export default class DGPhoneVerification extends React.Component {
         const { phoneNumVerification, verificationId } = this.state
         if (phoneNumVerification && verificationId) {
             const credential = firebase.auth.PhoneAuthProvider.credential(verificationId, phoneNumVerification);
-            // console.log('credential: ', credential)
             if (credential) {
                 firebase.auth().signInWithCredential(credential)
                     .then((response) => {
-                        // console.log("response.token: ", response.token)
-                        // console.log("response..user.getIdTokenResult(): ", response.user.getIdTokenResult())
                         response.user.getIdTokenResult()
                             .then((tokenResult) => {
-                                console.log('tokenResult', tokenResult.token);
-                                // TODO make sure account is created
-                                //  It will try to find by uid
-                                // if it doesnt exist create one return true
-                                // if it exists return true
                                 const { phoneNum } = this.state;
                                 let sendPhoneNum = this.validatePhone(phoneNum)
                                 ApiConn.loginCheck(tokenResult.token, sendPhoneNum)
@@ -97,7 +73,8 @@ export default class DGPhoneVerification extends React.Component {
                                             })
                                     })
                                     .catch((error) => {
-                                        // catch return false 
+                                        Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+                                        this.props.setLoading(false)
                                         Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: cATCH:", error);
 
                                     })
@@ -115,28 +92,24 @@ export default class DGPhoneVerification extends React.Component {
             }
 
         }
-        // firebase.auth().currentUser.linkWithCredential(credential);
     };
 
     sendOTP = () => {
         const { phoneNum } = this.state;
         let sendPhoneNum = this.validatePhone(phoneNum)
-        console.log('sendPhoneNum: ', sendPhoneNum)
         if (sendPhoneNum) {
             firebase.auth()
-                .verifyPhoneNumber(sendPhoneNum)
+                .verifyPhoneNumber(sendPhoneNum) // iOS simulator will always use reCAPTCHA
                 .on('state_changed', (phoneAuthSnapshot) => {
-                    console.log('state_changed: ', phoneAuthSnapshot)
                     switch (phoneAuthSnapshot.state) {
                         // ------------------------
                         //  IOS AND ANDROID EVENTS
                         // ------------------------
                         case firebase.auth.PhoneAuthState.CODE_SENT: // or 'sent'
                             this.setState({ verificationEditable: true, verificationId: phoneAuthSnapshot.verificationId });
-                            console.log('code sent: ', phoneAuthSnapshot);
                             break;
                         case firebase.auth.PhoneAuthState.ERROR: // or 'error'
-                            console.log('verification error: ', phoneAuthSnapshot);
+                            Alert.alert(Config.i18n('wrongPhoneNumber'))
                             break;
                         // ---------------------
                         // ANDROID ONLY EVENTS
@@ -144,8 +117,6 @@ export default class DGPhoneVerification extends React.Component {
                         case firebase.auth.PhoneAuthState.AUTO_VERIFY_TIMEOUT: // or 'timeout'
                             break;
                         case firebase.auth.PhoneAuthState.AUTO_VERIFIED: // or 'verified'
-                            console.log('auto verified on android');
-                            console.log(phoneAuthSnapshot);
                             const { code, verificationId } = phoneAuthSnapshot;
                             this.setState({ phoneNumVerification: code, verificationId: verificationId }, () => { this.confirmCode() });
                             break;

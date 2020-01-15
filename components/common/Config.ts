@@ -165,6 +165,7 @@ class Config {
     lon = 0;
     deviceToken = "";
     filterSearch = "";
+    notifyTime = "";
 
     notificationNavigation: (() => void) | null = null;
 

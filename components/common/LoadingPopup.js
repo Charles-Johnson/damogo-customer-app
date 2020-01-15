@@ -21,7 +21,8 @@ export default class LoadingPopup extends React.Component {
                 {
                     toValue: 1,
                     duration: 1000,
-                    easing: Easing.linear
+                    easing: Easing.linear,
+                    useNativeDriver: true
                 }
             )
         ).start();

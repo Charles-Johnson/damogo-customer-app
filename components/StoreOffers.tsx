@@ -7,7 +7,9 @@ import {
     Image,
     Linking,
     Platform,
-    ActionSheetIOS
+    ActionSheetIOS,
+    Modal,
+    TouchableWithoutFeedback
 } from 'react-native';
 import Analytics from 'appcenter-analytics';
 import DGToastMessage from './common/DGToastMessage';
@@ -43,6 +45,7 @@ type State = {
     refreshToggleFavs: boolean;
     toastVisible: boolean;
     toastMessage: string;
+    directionAndroidModal: boolean;
 }
 
 export default class StoreOffers extends React.Component<Props, State> {
@@ -51,7 +54,8 @@ export default class StoreOffers extends React.Component<Props, State> {
         refreshToggle: false,
         refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
         toastVisible: false,
-        toastMessage: ''
+        toastMessage: '',
+        directionAndroidModal: false
     }
 
     store_id = this.props.navigation.state.params.store_id;
@@ -59,6 +63,13 @@ export default class StoreOffers extends React.Component<Props, State> {
     offers: Offer[] = [];
     total_offers = 0;
     timeOut?: number;
+    androidList: Array<string> = [
+        Config.i18n('actionSheetCancel'),
+        Config.i18n('actionSheetKakaoMap'),
+        Config.i18n('actionSheetNaverMap'),
+        Config.i18n('actionSheetGoogleMap'),
+    ];
+    androidListCancel: string = this.androidList.shift()!
 
     componentDidMount() {
         Config.log(3, "StoreOffers: componentDidMount. this.store_id:", this.store_id);
@@ -267,13 +278,23 @@ export default class StoreOffers extends React.Component<Props, State> {
             this.setState({ toastVisible: false, toastMessage: '' })
         }, 2500);
     }
-    getDirectionAndroid = (store: Store) => {
-        Analytics.trackEvent("Get direction Android");
-
-        Linking.openURL(`geo:${store.lat},${store.lon}`)
-            .catch((e) => this.toast2Seconds(Config.i18n("toastMessageAndroid")))
+    getDirectionAndroid = (index: number) => {
+        let encodedName = encodeURIComponent(Config.i18nName(this.store!.store_name))
+        this.setVisibleDirectionAndroid(false);
+        Analytics.trackEvent("Get direction Android", { "type": this.androidList[index] });
+        if (index === 0) {
+            Linking.openURL(`kakaomap://look?p=${this.store!.lat},${this.store!.lon}`)
+                .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [this.androidList[index]])))
+        } else if (index === 1) {
+            Linking.openURL(`nmap://place?lat=${this.store!.lat}&lng=${this.store!.lon}&name=${encodedName}`)
+                .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [this.androidList[index]])))
+        } else if (index === 2) {
+            Linking.openURL(`https://maps.google.com/?q=loc:${this.store!.lat},+${this.store!.lon}+(${encodedName}))`)
+                .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [this.androidList[index]])))
+        }
     }
     getDirectionIOS = (store: Store) => {
+        let encodedName = encodeURIComponent(Config.i18nName(store.store_name))
         const allMapOptions = [Config.i18n('actionSheetCancel'), Config.i18n('actionSheetKakaoMap'), Config.i18n('actionSheetNaverMap'), Config.i18n('actionSheetTMap'), Config.i18n('actionSheetGoogleMap')]
         ActionSheetIOS.showActionSheetWithOptions(
             {
@@ -287,19 +308,21 @@ export default class StoreOffers extends React.Component<Props, State> {
                     Linking.openURL(`kakaomap://look?p=${store.lat},${store.lon}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 2) {
-                    Linking.openURL(`nmap://place?lat=${store.lat}&lng=${store.lon}&name=${Config.i18nName(store.store_name)}`)
+                    Linking.openURL(`nmap://place?lat=${store.lat}&lng=${store.lon}&name=${encodedName}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 3) {
-                    Linking.openURL(`tmap://?rGoName=${Config.i18nName(store.store_name)}&rGoX=${store.lon}&rGoY=${store.lat}`)
+                    Linking.openURL(`tmap://?rGoName=${encodedName}&rGoX=${store.lon}&rGoY=${store.lat}`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 } else if (buttonIndex === 4) {
-                    Linking.openURL(`comgooglemaps://?q=${store.postal_address}`)
+                    Linking.openURL(`https://maps.google.com/?q=loc:${store.lat},+${store.lon}+(${encodedName}))&api=1`)
                         .catch((e) => this.toast2Seconds(Config.i18n("toastMessageInstall", [allMapOptions[buttonIndex]])))
                 }
             },
         );
     }
-
+    setVisibleDirectionAndroid(val: boolean) {
+        this.setState({ directionAndroidModal: val })
+    }
     renderStoreDetails(store: Store) {
         // Store pic or default pic.        
         const storePic = (Config.exists("image_path", store)) ? { uri: Config.apiUrl + store.image_path, } : Config.images.noFoodPic;
@@ -372,7 +395,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                         onPress={() => {
                             // this.toast2Seconds()
                             Platform.OS === 'android' ?
-                                this.getDirectionAndroid(store) : this.getDirectionIOS(store)
+                                this.setVisibleDirectionAndroid(true) : this.getDirectionIOS(store)
                         }}>
                         <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20 }}>{'\uf5eb'}</DGText>
                     </TouchableOpacity>
@@ -455,6 +478,35 @@ export default class StoreOffers extends React.Component<Props, State> {
                         left="back"
                         title={Config.i18nName(this.store.store_name)}
                     />
+                    <Modal
+                        animationType="fade"
+                        transparent={true}
+                        visible={this.state.directionAndroidModal}>
+                        <TouchableOpacity
+                            activeOpacity={1}
+                            onPressOut={() => { this.setVisibleDirectionAndroid(false) }}
+                            style={{ alignItems: 'center', justifyContent: 'center', height: '100%', backgroundColor: '#00000070' }}>
+                            <TouchableWithoutFeedback >
+                                <View style={{ width: '80%', backgroundColor: Styles.colors.backgroundWhite, alignItems: 'center', borderRadius: 10 }}>
+                                    {this.androidList.map((item, index) => {
+                                        return (
+                                            <TouchableOpacity
+                                                style={{ height: 50, width: '100%', padding: 10, borderBottomColor: Styles.colors.separatorGrey, borderBottomWidth: 0.5, alignItems: 'center', justifyContent: 'center' }}
+                                                onPress={() => { this.getDirectionAndroid(index) }}
+                                                key={index}>
+                                                <DGText style={{ color: Styles.colors.textBlue }}>{item}</DGText>
+                                            </TouchableOpacity>)
+                                    })}
+                                    {
+                                        <TouchableOpacity
+                                            style={{ height: 50, width: '100%', padding: 10, alignItems: 'center', borderRadius: 10, justifyContent: 'center' }}
+                                            onPress={() => { this.setVisibleDirectionAndroid(false) }}>
+                                            <DGText style={{ color: 'red' }}>{this.androidListCancel}</DGText>
+                                        </TouchableOpacity>}
+                                </View>
+                            </TouchableWithoutFeedback>
+                        </TouchableOpacity>
+                    </Modal>
                     {this.renderStoreDetails(this.store)}
                 </View >
             );

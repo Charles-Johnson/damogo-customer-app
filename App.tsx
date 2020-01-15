@@ -39,24 +39,7 @@ import AllReceipts from './components/AllReceipts';
 
 import Notifications from './components/services/Notifications';
 
-declare global {
-    const navigator: {
-        geolocation: {
-            getCurrentPosition: (
-                positionCallback: (position: {
-                    coords: { latitude: number; longitude: number };
-                }) => void,
-                errorCallback?: (error: Error) => void,
-                positionOptions?: {
-                    enableHighAccuracy: boolean;
-                    maximumAge: number;
-                    timeout: number;
-                }
-            ) => void;
-        }
-    }
-}
-
+// import DGSlider from './components/common/DGSlider';
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
     "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
@@ -64,8 +47,6 @@ YellowBox.ignoreWarnings([
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
-// TODO:
-// all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
     componentDidMount() {
         Notifications.startListeners();
@@ -88,13 +69,16 @@ export default class App extends Component {
         }} />
 
         if (Platform.OS === 'ios') {
-            return (<SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
-                {mainStack}
-            </SafeAreaView>);
+            return (
+                <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
+                    {mainStack}
+                </SafeAreaView>
+            );
         }
         else {
             return mainStack;
         }
+        // return (<SafeAreaView style={{ flex: 1 }}><DGSlider /></SafeAreaView>)
     }
 }
 

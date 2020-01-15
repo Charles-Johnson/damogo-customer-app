@@ -24,4 +24,5 @@ readFilePromise('build.json').then(async (content) => {
         await writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4));
         console.log("Finished configuring", cliArgument, "environment");
     }
+    // TODO bump app/build.gradle and info.plist
 }).catch(console.error);
