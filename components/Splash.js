@@ -7,6 +7,7 @@ import {
     Alert,
 } from 'react-native'
 
+import Analytics from 'appcenter-analytics';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import ApiConn from './services/ApiConn';
@@ -45,6 +46,7 @@ export default class Splash extends React.Component {
             }
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Splash componentDidMount: INIT ", { "Error": JSON.stringify(err) });
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err);
             this.moveTo("Login");
         }
@@ -73,6 +75,7 @@ export default class Splash extends React.Component {
             }
         }
         catch (err) {
+            Analytics.trackEvent("ERROR: Splash componentDidMount: CATCH ", { "Error": JSON.stringify(err) });
             Config.log(1, "Splash: componentDidMount: CATCH: err:", err);
             try {
                 const jsonObj = JSON.parse(err);
@@ -87,10 +90,10 @@ export default class Splash extends React.Component {
             }
         }
 
-        this.moveTo("Login");  // All is good -- probably first launch.
+        this.moveTo("Carousel");  // All is good -- probably first launch.
     }
 
-    moveTo(nextScreen, props) {
+    moveTo(nextScreen) {
         Config.log(3, "Splash: moveTo: nextScreen:", nextScreen);
         // setTimeout(() => {
         // Config.log(5, "Splash: componentDidMount: this.props.navigation:", this.props.navigation);
@@ -99,7 +102,7 @@ export default class Splash extends React.Component {
         // Go to the next page. However, don't make it possible to come back to the splash screen.
         const resetAction = StackActions.reset({
             index: 0,
-            actions: [NavigationActions.navigate({ routeName: nextScreen, params: props })],
+            actions: [NavigationActions.navigate({ routeName: nextScreen })],
         });
         this.props.navigation.dispatch(resetAction);
         // }, 500);

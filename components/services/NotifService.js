@@ -104,7 +104,7 @@ export default class NotifService {
 
             /* iOS and Android properties */
             title: "잊지 마세요! DamoGO Reminder!", // (optional)
-            message: "주문하신 메뉴를 픽업할 시간이에요!\n\Please pick up your DamaGO order!", // (required)
+            message: "주문하신 메뉴를 픽업할 시간이에요!\n\Please pick up your DamoGO order!", // (required)
             playSound: true, // (optional) default: true
             soundName: 'default', // (optional) Sound to play when the notification is shown. Value of 'default' plays the default sound. It can be set to a custom sound such as 'android.resource://com.xyz/raw/my_sound'. It will look for the 'my_sound' audio file in 'res/raw' directory and play it. default: 'default' (default sound is played)
         });

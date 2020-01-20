@@ -1,7 +1,41 @@
+Software requirement for development:
+
+- MacOS
+- Node.js version 10.15.3 (recommended to install [Node Version Manager](https://www.codementor.io/@mercurial/how-to-install-node-js-on-macos-sierra-mphz41ekk))
+- [Android Studio](https://developer.android.com/studio/?gclid=EAIaIQobChMIivKTiNa55gIVx6mWCh2xkwBeEAAYASAAEgKsdvD_BwE)
+- Environment Variables:
+~/.bash_profile
+```bash
+export ANDROID_HOME=/Users/$USER/Library/Android/sdk
+export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+```
+- Create a virtual device from Android Studio in order to use the Android Emulator
+- Java 8 with Hopspot JVM (recommended to install [OpenJDK](https://adoptopenjdk.net))
+- XCode from App Store
+- CocoaPods (`sudo gem install cocoapods -v 1.6.1`)
+- React Native CLI: (`npm install -g react-native-cli`)
+
+To install project dependencies: 
+
+- NPM modules: `npm install`
+- CocoaPods: `cd ios && pod install && cd ..`
+
+To switch between production, staging or localhost environment:
+- Run from the project root directory e.g. `node build.js staging`
+- To run on a localhost you will need to setup the damogo-back project and start XAMPP. Run `adb reverse tcp:8080 tcp:8080` to allow the Android emulator to make HTTP requests to localhost.
+
+To run the iOS simulator:
+
+- react-native run-ios --simulator 'iPhone 11 Pro Max'
+
+To run Android emulator:
+
+- react-native run-android
+
 Before commiting please read [this](https://gist.github.com/digitaljhelms/4287848)
 
 To be short:
-- `Master` is the latest branch
+- `master` is the latest branch
 - `stable` is the latest released branch
 - Check out releases for more info
 - New features should be added to master

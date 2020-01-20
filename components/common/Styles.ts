@@ -1,3 +1,5 @@
+import { ViewStyle } from "react-native";
+
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
     mainFontRegular: 'GibsonRegular',
@@ -64,6 +66,27 @@ const colors = {
     pricesColor2: "rgb(255, 52, 52)",
 }
 
+const mainBody: ViewStyle = {
+    paddingBottom: 20,
+    flex: 1,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    width: '100%',
+};
+
+const mainContainer: ViewStyle = {
+    flex: 1,
+    alignItems: 'center',
+    backgroundColor: colors.backgroundWhite,
+    width: '100%',
+};
+
+const itemPic: ViewStyle = {
+    height: 65,
+    width: 100,
+    alignSelf: 'center',
+};
+
 // Shared styles.
 class Styles {
     // Most of the fonts used in the UI.
@@ -90,23 +113,8 @@ class Styles {
     };
 
     common = {
-        mainContainer: {
-            flex: 1,
-            alignItems: 'center',
-            backgroundColor: colors.backgroundWhite,
-            width: '100%',
-            // height: '100%',
-            // height: 100,
-            // borderWidth: 2, borderColor: 'pink',
-        },
-        mainBody: {
-            paddingBottom: 20,
-            flex: 1,
-            justifyContent: 'flex-start',
-            alignItems: 'center',
-            width: '100%',
-            // borderWidth: 2, borderColor: 'green',
-        },
+        mainContainer,
+        mainBody,
         filterWrapper: {
             width: '100%',
         },
@@ -198,12 +206,7 @@ class Styles {
             fontSize: 22,
             color: colors.textBlue,
         },
-        itemPic: {
-            // marginTop: 1,
-            height: 65,
-            width: 100,
-            alignSelf: 'center',
-        },
+        itemPic,
         separator: {
             borderBottomWidth: 1,
             borderBottomColor: colors.separatorGrey,
@@ -225,9 +228,9 @@ class Styles {
             borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
 
             // For iOS.
-            shadowOffset: { width: 3, height: 3 },
+            shadowOffset: { width: 1, height: 1 },
             shadowColor: "grey",
-            shadowOpacity: 0.5,
+            shadowOpacity: .5,
             backgroundColor: 'white',
             shadowRadius: 3,
         },

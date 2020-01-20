@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 
 import firebase from 'react-native-firebase';
+import Analytics from 'appcenter-analytics';
 
 import Config from '../common/Config';
 
@@ -39,6 +40,7 @@ class Notifications {
             Config.log(5, 'Notifications: getDeviceToken hasPermission: enabled:', enabled);
         }
         catch (error) {
+            Analytics.trackEvent("ERROR: getDeviceToken hasPermission", { "Error": JSON.stringify(error) });
             Config.log(5, 'Notifications: getDeviceToken hasPermission: ERROR', error);
         }
 
@@ -48,6 +50,7 @@ class Notifications {
                 Config.log(5, 'Notifications: getDeviceToken requestPermission: ACCEPTED');
             }
             catch (error) {
+                Analytics.trackEvent("ERROR: getDeviceToken requestPermission: REJECTED", { "Error": JSON.stringify(error) });
                 // User has rejected permissions  
                 Config.log(1, 'Notifications: getDeviceToken requestPermission: REJECTED', error);
             }
@@ -55,22 +58,7 @@ class Notifications {
 
         // Channel will be used by scheduled notifications. And maybe act as a default channel.
         if (Platform.OS === 'android') {
-            const damogoChannel = new firebase.notifications.Android.Channel(
-                'damogo-general',
-                'Damogo',
-                firebase.notifications.Android.Importance.Max
-            )
-                .setDescription('Damogo general notifications.')
-                .enableLights(true)
-                .setLightColor('-16776961')  // Doesn't seem to work -- set on the Notification, instead.
-                .enableVibration(true)
-                .setVibrationPattern([0, 500, 1500])  // Doesn't seem to work -- set on the Notification, instead.
-                .setSound('default')
-                .setLockScreenVisibility(firebase.notifications.Android.Visibility.Public)
-                ;
-
-            Config.log(5, "Notifications: getDeviceToken: Creating channel.");
-            firebase.notifications().android.createChannel(damogoChannel);
+            this.createAndroidChannel()
         }
 
         // Retrieve a device token
@@ -85,11 +73,31 @@ class Notifications {
                 });
             }
             catch (error) {
+                Analytics.trackEvent("ERROR: getDeviceToken FCM token request failed", { "Error": JSON.stringify(error) });
                 Config.log(1, "Notifications: getDeviceToken: FCM token request failed", error);
             }
         }
 
         return newToken;
+    }
+
+    createAndroidChannel() {
+        const damogoChannel = new firebase.notifications.Android.Channel(
+            'damogo-general',
+            'Damogo',
+            firebase.notifications.Android.Importance.Max
+        )
+            .setDescription('Damogo general notifications.')
+            .enableLights(true)
+            // .setLightColor('-16776961')  // Doesn't seem to work -- set on the Notification, instead.
+            .enableVibration(true)
+            // .setVibrationPattern([0, 500, 1500])  // Doesn't seem to work -- set on the Notification, instead.
+            .setSound('default')
+            // .setLockScreenVisibility(firebase.notifications.Android.Visibility.Public)
+            ;
+
+        Config.log(5, "Notifications: getDeviceToken: Creating channel.");
+        firebase.notifications().android.createChannel(damogoChannel);
     }
 
     startListeners() {
@@ -146,6 +154,7 @@ class Notifications {
                     this.unpackNotification(innerNotification, false);
                 }
             }).catch((error) => {
+                Analytics.trackEvent("ERROR: componentDidMount: getInitialNotification: Api call error", { "Error": JSON.stringify(error) });
                 Config.log(5, 'Notifications: componentDidMount: getInitialNotification: Api call error', error);
                 alert(error.message);
             });
@@ -346,24 +355,15 @@ class Notifications {
             .setTitle(inTitle)
             .setBody(inBody)
             .setData(inData)
-            ;
-
-        if (Platform.OS === 'android') {
-            notification
-                .android.setChannelId('damogo-general')
-                .android.setAutoCancel(true)
-                // .android.setDefaults(firebase.notifications.Android.Default.All)
-                // .android.setVisibility(firebase.notifications.Android.Visibility.Public)
-                // .android.setLights(0xFF0000FF, 250, 2000)
-                .android.setLights(-16776961, 250, 2000)  // https://developer.android.com/reference/android/graphics/Color#BLUE
-                .android.setVibrate([0, 500, 1500, 500, 1500, 500])
-                ;
-        }
+            .android.setChannelId('damogo-general')
+            .android.setAutoCancel(true)
+            .android.setSmallIcon('ic_damogo_background')
+            .android.setColor("#3399CC");
 
         firebase.notifications().scheduleNotification(
-            notification
-            , { fireDate: inDateMillis, }
-        );
+            notification, {
+            fireDate: inDateMillis,
+        });
     }
 }
 

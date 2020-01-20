@@ -14,6 +14,7 @@ import {
 
 import firebase from 'react-native-firebase';
 
+import Analytics from 'appcenter-analytics';
 import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
@@ -51,12 +52,14 @@ export default class Settings extends React.Component {
                     })
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
+                        Analytics.trackEvent("ERROR: toggleLanguage: changeLanguage", { "Error": JSON.stringify(error) });
                         Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
                     });  // Not gonna wait for this one
 
                 ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: toggleLanguage", { "Error": JSON.stringify(error) });
                 this.setState({ refreshing: false, });
                 this.log(5, "Config: toggleLanguage: error:", error);
             });
@@ -84,8 +87,17 @@ export default class Settings extends React.Component {
     // If this requirement isn't met, ask the user to authenticate again and then call User#reauthenticateWithCredential.
     reauthenticate = (currentPassword) => {
         var user = firebase.auth().currentUser;
-        var cred = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
-        return user.reauthenticateWithCredential(cred);
+        console.log("       user:", user)
+        // user.providerData.forEach(function (profile) {
+        //     console.log("  profile:", profile);
+        //     console.log("  Sign-in provider: " + profile.providerId);
+        //     console.log("  Provider-specific UID: " + profile.uid);
+        //     console.log("  Name: " + profile.displayName);
+        //     console.log("  Email: " + profile.email);
+        //     console.log("  Photo URL: " + profile.photoURL);
+        // })
+        // var cred = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
+        // return user.reauthenticateWithCredential(cred);
     }
 
     changePassword = (currentPassword, newPassword) => {
@@ -108,6 +120,7 @@ export default class Settings extends React.Component {
                     });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: changePassword: reauthenticate", { "Error": JSON.stringify(error) });
                 Config.log(1, "Settings: changePassword: reauthenticate: CATCH: error:", error);
                 Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
                 ;
@@ -126,14 +139,20 @@ export default class Settings extends React.Component {
                 ApiConn.changeNotification(newVal)
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
+                        Analytics.trackEvent("ERROR: changeNotification: changeNotification", { "Error": JSON.stringify(error) });
                         Config.log(5, "Settings: changeNotification: changeNotification: ERROR:", error);
                     });  // Not gonna wait for this one.
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
+                Analytics.trackEvent("ERROR: changeNotification: setToStorage", { "Error": JSON.stringify(error) });
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }
+    deleteAccount = () => { // TODO request reauth modal
+        firebase.auth().currentUser.delete()
+    }
+
 
     // changeMute(enabled) {
     //     // For this one, seems better UX if the UI is updated before the backend.
@@ -175,7 +194,7 @@ export default class Settings extends React.Component {
                 <Header style={styles.headerText} title={thisName} left="back" />
                 <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
                     <View style={styles.body}>
-                        <View style={styles.languageWrapper}>
+                        <View style={styles.notificationWrapper}>
                             <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText>
                             <View style={styles.languageToggleWrapper}>
                                 <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText>
@@ -201,6 +220,24 @@ export default class Settings extends React.Component {
                                     />
                                 </View>
                             </View>
+                            <View style={styles.notificationWrapper}>
+                                {/* <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText> */}
+                                {/* <View style={styles.languageToggleWrapper}> */}
+                                {/* <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText> */}
+                                {/* <TouchableOpacity onPress={this.reauthenticate}> */}
+                                {/* <DGText style={styles.deleteAcc}>Delete account</DGText>
+                                </TouchableOpacity> */}
+                                {/* </View> */}
+                            </View>
+                            {/* <View style={styles.notificationWrapper}>
+                                <DGText style={styles.sectionText}>{"PAYMENT OPTIONS"}</DGText>
+                                <View style={styles.languageToggleWrapper}>
+                                    <DGText style={styles.settingsText}>{"Coming Soon"}</DGText>
+                                    <TouchableOpacity onPress={this.toggleLanguage}>
+                                        <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
+                                    </TouchableOpacity>
+                                </View>
+                            </View> */}
                             {/* <View style={styles.settingsRowWrapper}>
                                 <View style={styles.settingsTextWrapper}>
                                     <DGText style={styles.settingsText}>{Config.i18n("settingsNotificationsMute")}</DGText>
@@ -217,7 +254,7 @@ export default class Settings extends React.Component {
                                 </View>
                             </View> */}
                         </View>
-                        <View style={styles.passwordWrapper}>
+                        {/* <View style={styles.passwordWrapper}>
                             <DGText style={styles.sectionText}>{Config.i18n("settingsChangePasswordTitle")}</DGText>
                             <DGText style={styles.settingsText}>{Config.i18n("settingsChangePasswordText")}</DGText>
                             <DGTextInput
@@ -255,10 +292,10 @@ export default class Settings extends React.Component {
                             />
                             <TouchableOpacity
                                 style={styles.buttonWrapper}
-                                onPress={this.changePasswordPressed}>
+                                onPress={this.reauthenticate}>
                                 <DGText style={styles.buttonText}>{Config.i18n("settingsChangePasswordButton")}</DGText>
                             </TouchableOpacity>
-                        </View>
+                        </View> */}
                     </View>
                 </ScrollView>
                 {refreshSpinner}
@@ -278,7 +315,9 @@ const styles = StyleSheet.create({
     languageToggleWrapper: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        marginTop: 14
     },
+    deleteAcc: { color: 'red' },
     notificationWrapper: {
         marginTop: 20,
     },

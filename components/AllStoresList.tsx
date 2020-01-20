@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import {
     StyleSheet,
     TouchableOpacity,
@@ -10,19 +10,23 @@ import {
 import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config from './common/Config';
+import Config, { Store } from './common/Config';
 import Header from './common/Header';
-// import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
-import DGPopUpNews from "./common/DGPopUpNews";
 import DGToastMessage from './common/DGToastMessage';
 
 import ApiConn from './services/ApiConn';
+import { Navigation, Listener } from './StoreOffers';
 
-export default class AllStoresList extends React.Component {
+type Props = {
+    navigation: Navigation<{}>;
+}
+
+export default class AllStoresList extends React.Component<Props> {
+
     state = {
         refreshing: false,
         refreshToggle: false,
@@ -33,10 +37,17 @@ export default class AllStoresList extends React.Component {
         toastMessage: ''
 
     }
+    blurListener: Listener = this.props.navigation.addListener('willBlur', () => {
+        this.backHandler && this.backHandler.remove()
+    });
+    focusListener: Listener = this.props.navigation.addListener('didFocus', () => {
+        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
+    });
     exitAllow = false;
     allFilters = null;
-    backHandler = null;
-    timeOut;
+    backHandler: Listener | null = null;
+    timeOut?: number;
+
 
     handleBackPress = () => {
         if (Config.filterSearch) {
@@ -53,46 +64,30 @@ export default class AllStoresList extends React.Component {
         }, 3000);
         return true;
     }
-
     componentDidMount() {
         Config.log(3, "AllStoresList: componentDidMount.");
-        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
-        // console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ", Config.news.article_seen)
         // Listen for any changes in the templates list.
         Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
-        Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
-
-        // TODO:
-        if (typeof Config.newStoreNotification === 'function') {
+        // TODO
+        if (typeof Config.notificationNavigation === 'function') {
             Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
             Config.notificationNavigation = null;
         }
-
-        // Get templates from API server from beginning.
-        // this.refreshList();  // Moved this to the splash screen and login, to make the app appear more responsive when this screen loads.
     }
 
     componentWillUnmount() {
         Config.log(3, "AllStoresList: componentWillUnmount.");
-        this.backHandler.remove()
-
+        this.backHandler && this.backHandler.remove();
+        this.blurListener && this.blurListener.remove();
+        this.focusListener && this.focusListener.remove();
         Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
-
-        Config.removeFavoritesListener(this.favoritesUpdatedHandler);
     }
 
     offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
         Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
 
         this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, showEmpty: (Config.allOffers.length === 0) });  // Stop the spinner! Refresh page with results!
-    };
-
-    favoritesUpdatedHandler = () => {
-        Config.log(3, "AllStoresList: favoritesUpdatedHandler: handler: List updated.");
-
-        this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
-        // this.refreshList();  // Update the list so that the numbers update, as well.
     };
 
     refreshList = () => {
@@ -102,10 +97,9 @@ export default class AllStoresList extends React.Component {
         // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
 
         Config.filterSearch = Config.filterSearch.trim();
-        ApiConn.getStores([]);  // Get new list of uploads from the API server!
+        ApiConn.getStores();  // Get new list of uploads from the API server!
     };
-    // TODO i18n
-    toast2Seconds = (message = 'Press back one more time to exit the app') => {
+    toast2Seconds = (message = Config.i18n('backToQuit')) => {
         if (this.timeOut) {
             clearTimeout(this.timeOut);
             this.setState({ toastMessage: "", toastVisible: false })
@@ -142,20 +136,20 @@ export default class AllStoresList extends React.Component {
                 styleWrapper={styles.searchHeader}
                 style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
-                onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                onChangeText={(inStr: string) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={this.refreshList}
                 value={Config.filterSearch}
                 icon={'\uf002'}
                 iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
                 iconRight={'\uf00d'}
-                iconRightWrapperStyle={{ width: 20, }}
+                iconRightWrapperStyle={{ width: 20 }}
                 iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
                 maxLength={50}
             />
         );
     }
 
-    renderListItem = (listItem) => {
+    renderListItem = (listItem: { item: Store, }) => {
         // Config.log(5, "AllStoresList: renderListItem: listItem.item:", listItem.item);
 
         const thisItem = listItem.item;
@@ -167,8 +161,8 @@ export default class AllStoresList extends React.Component {
         // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
         // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
 
-        let tileOverlay = null;
-        let picOverlay = null;
+        let tileOverlay: ReactElement | null = null;
+        let picOverlay: ReactElement | null = null;
         if (parseInt(thisItem.discount) === 0) {  // Using discount to see if the icon needs to be greyed out. Sold out offers have 0 discount.
             let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
             if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); } // However, there may have never been offers to begin with.
@@ -176,30 +170,17 @@ export default class AllStoresList extends React.Component {
             tileOverlay = (<View style={styles.thisItemNoItemsOverlay} />);
 
             picOverlay = (
-                <View style={styles.noOffersOverlayWrapper}>
+                <View style={styles.thisPicNoItemsOverlay}>
                     <DGText style={styles.itemPriceSale}>{totalText}</DGText>
                 </View>
             );
         }
         else {
-            // picOverlay = (
-            //     <View style={styles.tilePicPriceOverlay}>
-            //         {/* <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText> */}
-            //         <View style={styles.itemPriceLeftWrapper}>
-            //             <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
-            //         </View>
-            //         <View style={styles.itemPriceRightWrapper}>
-            //             <DGText style={styles.itemPriceDiscount}>-{Math.round(thisItem.discount)}%</DGText>
-            //             <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
-            //         </View>
-            //     </View>
-            // );
-
             picOverlay = (
                 <View style={styles.tilePicPriceOverlay}>
                     <View style={styles.itemDiscountRibbon}>
                         <View style={styles.itemPriceRibbonMain}>
-                            <DGText style={styles.itemPriceDiscount}>{Math.round(thisItem.discount)}%</DGText>
+                            <DGText style={styles.itemPriceDiscount}>{Math.round(Number(thisItem.discount))}%</DGText>
                         </View>
                         <View style={styles.itemPriceRibbonBottom}>
                             {/* <View style={styles.itemPriceRibbonTail} />
@@ -242,7 +223,7 @@ export default class AllStoresList extends React.Component {
                     </View>
                     <View style={styles.tileLower}>
                         <View style={styles.tileLowerTop}>
-                            <View style={styles.tileStoreNameWrapper}>
+                            <View>
                                 <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
@@ -258,16 +239,15 @@ export default class AllStoresList extends React.Component {
                         <View style={styles.tileLowerBottom}>
                             <View style={styles.tileLowerLeft}>
                                 <View style={styles.tileStoreLeftWrapper}>
-                                    <View style={styles.tileStoreRatingWrapper}>
+                                    {/* <View style={styles.tileStoreRatingWrapper}>
                                         <DGText style={styles.tileStoreRatingIcon}>{'\uf005'}</DGText>
                                         <DGText style={styles.tileStoreRatingText}>{rating}</DGText>
-                                    </View>
+                                    </View> */}
                                     <View style={styles.tileFavoritesWrapper}>
                                         <DGFavorites
                                             style={styles.tileFavorites}
                                             iconStyle={styles.tileFavoritesIcon}
                                             store={thisItem}
-                                            refreshHandler={this.refreshList}
                                         />
                                     </View>
                                 </View>
@@ -278,14 +258,14 @@ export default class AllStoresList extends React.Component {
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                                 </View>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{(Number(thisItem.distance) > 99) ? '99+' : thisItem.distance}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
                                 </View>
                             </View>
                         </View>
                     </View>
                 </View>
-                {/* {tileOverlay} */}
+                {tileOverlay}
             </TouchableOpacity>
         );
     }
@@ -295,7 +275,7 @@ export default class AllStoresList extends React.Component {
 
         return (
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header style={styles.headerText}
+                <Header
                     left="drawer"
                     title={this.renderHeaderTitle()}
                     right={{
@@ -304,7 +284,7 @@ export default class AllStoresList extends React.Component {
                         onPress: this.filterPressed,
                     }}
                 />
-                {/* TODO: detect visible or not */}
+                {/* TODO detect visible or not */}
                 {/* 2 condition screen seen and article seen for close and close forever */}
                 {/* {(JSON.parse(Config.news).article_seen === "no") ? < DGPopUpNews /> : null} */}
                 {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
@@ -330,7 +310,7 @@ export default class AllStoresList extends React.Component {
                                 style={styles.flatList}
                                 data={Config.allOffers}
                                 renderItem={this.renderListItem}
-                                keyExtractor={(item, index) => index.toString()}
+                                keyExtractor={(item, index) => item.store_id.toString()}
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                                 onRefresh={this.refreshList}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
@@ -344,6 +324,9 @@ export default class AllStoresList extends React.Component {
 }
 
 const styles = StyleSheet.create({
+    mainContainer: {
+        backgroundColor: 'rgb(240, 255, 255)'
+    },
     searchHeader: {
         flex: 1,
         // width: '100%',
@@ -367,7 +350,8 @@ const styles = StyleSheet.create({
         flex: 1 / 2,  // To fix the last row, if there are not enough components to fill the row.
         borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
         elevation: 5,
-        margin: 3,
+        margin: 5,
+        // marginVertical: 5,
     },
     tileInnerWrapper: {
         flex: 1,

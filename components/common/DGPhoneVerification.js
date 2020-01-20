@@ -5,31 +5,26 @@ import {
     Text,
     TextInput,
     StyleSheet,
+    Picker,
+    Modal,
+    TouchableWithoutFeedback,
+    FlatList,
+    ScrollView,
+    Alert
 } from 'react-native';
 
 // import Config from './Config';
+import Analytics from 'appcenter-analytics';
 import Styles from './Styles';
 import Config from './Config';
 import DGTextInput from './DGTextInput';
 import firebase from 'react-native-firebase';
 import { countryCode } from './CountryCode';
 import DGButton from './DGButton';
+import { thisTypeAnnotation } from '@babel/types';
+import ApiConn from '../services/ApiConn';
 
-// class to handle phone verification
-// requires
-// function to change the state of the parent to true once verified
-// class will have firebase auth with phone for phone verification
-// resend code
-// Verify code
-// it will call function to set state to true
-// otherwise it will internally be checking anything else
-// 
-// Need to send to parent
-// phoneNum for signup
-// 
 
-// TODO: add picker for country
-// with countryCode.{values}
 export default class DGPhoneVerification extends React.Component {
     constructor(props) {
         super(props);
@@ -39,15 +34,21 @@ export default class DGPhoneVerification extends React.Component {
             phoneNumVerification: "", // verification code
             verificationId: '', // verification id for verification
             verifiedNumber: false, // display that phone was verified
+            cc: countryCode["Korea, Republic of South Korea"]["dial_code"],
+            pickerVisible: false,
+            loading: false
         };
     }
-    validatePhone = (phone, countryCode) => {
+    componentDidMount = () => {
+        this.allCountries = Object.keys(countryCode)
+        this.filteredCountries = Object.keys(countryCode)
+    }
+    validatePhone = (phone) => {
         let trimmedPhone = phone.trim().replace(/\D/g, "");
         if (trimmedPhone.startsWith('010') || trimmedPhone.startsWith('10')) {
-            return (`${countryCode}${trimmedPhone.replace(/^0/, '')}`);
+            return (`${this.state.cc}${trimmedPhone.replace(/^0/, '')}`);
         } else {
-            // alert Please make sure you wrote your phone number correctly 
-            // Ex. 010-1234-1234
+            return (`${this.state.cc}${trimmedPhone}`);
         }
     }
 
@@ -56,19 +57,32 @@ export default class DGPhoneVerification extends React.Component {
         const { phoneNumVerification, verificationId } = this.state
         if (phoneNumVerification && verificationId) {
             const credential = firebase.auth.PhoneAuthProvider.credential(verificationId, phoneNumVerification);
-            // console.log('credential: ', credential)
             if (credential) {
                 firebase.auth().signInWithCredential(credential)
                     .then((response) => {
-                        // console.log("response.token: ", response.token)
-                        // console.log("response..user.getIdTokenResult(): ", response.user.getIdTokenResult())
-                        ApiConn.loginRequest(idTokenResult.token)
-                            .then((sessionReceived) => {
-                                Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
-                                this.props.onDone(sessionReceived)
+                        response.user.getIdTokenResult()
+                            .then((tokenResult) => {
+                                const { phoneNum } = this.state;
+                                let sendPhoneNum = this.validatePhone(phoneNum)
+                                ApiConn.loginCheck(tokenResult.token, sendPhoneNum)
+                                    .then(() => {
+                                        ApiConn.loginRequest(tokenResult.token, true)
+                                            .then((sessionReceived) => {
+                                                Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: sessionReceived:", sessionReceived);
+                                                this.props.onDone(sessionReceived)
+                                            })
+                                    })
+                                    .catch((error) => {
+                                        Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
+                                        this.props.setLoading(false)
+                                        Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: cATCH:", error);
+
+                                    })
                             })
+
                     })
                     .catch((error) => {
+                        Analytics.trackEvent("ERROR: confirmCode ", { "Error": JSON.stringify(error) });
                         Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
                         // console.error(error);
                     })
@@ -78,28 +92,24 @@ export default class DGPhoneVerification extends React.Component {
             }
 
         }
-        // firebase.auth().currentUser.linkWithCredential(credential);
     };
 
     sendOTP = () => {
         const { phoneNum } = this.state;
-        let sendPhoneNum = this.validatePhone(phoneNum, countryCode.korea)
-        console.log('sendPhoneNum: ', sendPhoneNum)
+        let sendPhoneNum = this.validatePhone(phoneNum)
         if (sendPhoneNum) {
             firebase.auth()
-                .verifyPhoneNumber(sendPhoneNum)
+                .verifyPhoneNumber(sendPhoneNum) // iOS simulator will always use reCAPTCHA
                 .on('state_changed', (phoneAuthSnapshot) => {
-                    console.log('state_changed: ', phoneAuthSnapshot)
                     switch (phoneAuthSnapshot.state) {
                         // ------------------------
                         //  IOS AND ANDROID EVENTS
                         // ------------------------
                         case firebase.auth.PhoneAuthState.CODE_SENT: // or 'sent'
                             this.setState({ verificationEditable: true, verificationId: phoneAuthSnapshot.verificationId });
-                            console.log('code sent: ', phoneAuthSnapshot);
                             break;
                         case firebase.auth.PhoneAuthState.ERROR: // or 'error'
-                            console.log('verification error: ', phoneAuthSnapshot);
+                            Alert.alert(Config.i18n('wrongPhoneNumber'))
                             break;
                         // ---------------------
                         // ANDROID ONLY EVENTS
@@ -107,8 +117,6 @@ export default class DGPhoneVerification extends React.Component {
                         case firebase.auth.PhoneAuthState.AUTO_VERIFY_TIMEOUT: // or 'timeout'
                             break;
                         case firebase.auth.PhoneAuthState.AUTO_VERIFIED: // or 'verified'
-                            console.log('auto verified on android');
-                            console.log(phoneAuthSnapshot);
                             const { code, verificationId } = phoneAuthSnapshot;
                             this.setState({ phoneNumVerification: code, verificationId: verificationId }, () => { this.confirmCode() });
                             break;
@@ -121,21 +129,88 @@ export default class DGPhoneVerification extends React.Component {
     render() {
         return (
             <View style={styles.inputWrapper}>
-                <DGTextInput
-                    style={{ flex: 1 }}
-                    value={this.state.phoneNum}
-                    onChangeText={(val) => this.setState({ phoneNum: val })}
-                    onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
-                    iconRight={"\uf1d8"}
-                    iconRightClick={() => { this.sendOTP() }}
-                    iconRightWrapperStyle={styles.iconRightWrapper}
-                    iconRightStyle={styles.iconRight}
-                    placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
-                    keyboardType="numeric"
-                    icon={'\uf095'}
-                    textContentType='telephoneNumber'
-                    maxLength={20} />
-                <Text style={{ fontSize: 10, alignSelf: 'center' }}>Note: For now we only accept Korean phone numbers</Text>
+                <Modal
+                    animationType="slide"
+                    transparent={true}
+                    visible={this.state.pickerVisible}>
+                    <TouchableOpacity
+                        activeOpacity={1}
+                        onPressOut={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}
+                        style={{ alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                        <TouchableWithoutFeedback >
+
+                            <View
+                                // onStartShouldSetResponder={() => true}
+                                style={{ width: '80%', height: '60%', backgroundColor: Styles.colors.lightBlue1, alignItems: 'center', borderRadius: 10 }}>
+                                <DGTextInput
+                                    styleWrapper={{ width: '70%', marginVertical: 10 }}
+                                    value={this.state.searchCC}
+                                    placeholder={"Search"}
+                                    onChangeText={(currText) => {
+                                        this.setState({ searchCC: currText }, () => {
+                                            this.filteredCountries = this.allCountries.filter(eachItem => eachItem.indexOf(currText) >= 0);
+                                            this.setState({ refreshToggle: !this.state.refreshToggle })
+                                        });
+                                    }} />
+                                <FlatList
+                                    data={this.filteredCountries}
+                                    renderItem={({ item }) =>
+                                        <TouchableOpacity
+                                            style={{ borderBottomColor: Styles.colors.textInputBorder, borderBottomWidth: 1, paddingVertical: 15, }}
+                                            onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible, cc: countryCode[item]["dial_code"] }) }}>
+                                            <Text style={{ color: 'black' }}>{`${countryCode[item]['flag']} ${item} (${countryCode[item]['dial_code']})`}</Text>
+                                        </TouchableOpacity>}
+                                    keyExtractor={item => item}
+                                    style={{ marginTop: 15, width: '100%', height: '80%' }}
+                                    contentContainerStyle={{ overflow: 'hidden', borderWidth: 0, }}
+                                    extraData={this.state.refreshToggle}
+                                />
+                                <DGButton
+                                    style={[styles.loginButton, { marginVertical: 15 }]}
+                                    text={Config.i18n("alertCancel")}
+                                    onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}
+                                />
+                            </View>
+                        </TouchableWithoutFeedback>
+                    </TouchableOpacity>
+                </Modal>
+                <View style={{ flexDirection: 'row', width: '100%', }}>
+                    <TouchableOpacity style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: Styles.colors.textInputBackground,
+                        borderRadius: 5,
+                        borderWidth: 1,
+                        borderColor: Styles.colors.textInputBorder,
+                        marginVertical: 3,
+                        paddingHorizontal: 3
+                    }}
+                        onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}>
+                        <Text>
+                            {this.state.cc}
+                        </Text>
+                        <Text style={{ fontFamily: Styles.fonts.awesomeSolid, }}>
+                            {' \uf0dd'}
+                        </Text>
+                    </TouchableOpacity>
+                    <DGTextInput
+                        styleWrapper={{ width: '100%', flex: 1 }}
+                        style={{ flex: 1, }}
+                        value={this.state.phoneNum}
+                        onChangeText={(val) => this.setState({ phoneNum: val })}
+                        onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
+                        iconRight={"\uf1d8"}
+                        iconRightClick={() => { this.sendOTP() }}
+                        iconRightWrapperStyle={styles.iconRightWrapper}
+                        iconRightStyle={styles.iconRight}
+                        placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
+                        keyboardType="numeric"
+                        icon={'\uf095'}
+                        textContentType='telephoneNumber'
+                        maxLength={20} />
+                </View>
+                {/* <Text style={{ fontSize: 10, alignSelf: 'center' }}>Note: For now we only accept Korean phone numbers</Text> */}
                 <DGTextInput
                     // style={styles.textInputs}
                     style={{ flex: 1 }}
@@ -150,9 +225,10 @@ export default class DGPhoneVerification extends React.Component {
                 <DGButton
                     style={this.state.phoneNumVerification !== '' ? styles.loginButton : styles.loginButtonDisabled}
                     text={Config.i18n("buttonConfirm")}
-                    onPress={this.state.phoneNumVerification !== '' ? this.onLogin : null}
+                    onPress={() => { this.state.phoneNumVerification !== '' ? this.confirmCode() : null }}
+                    loading={this.state.loading}
                 />
-            </View>
+            </View >
         );
     }
 }
@@ -160,9 +236,9 @@ export default class DGPhoneVerification extends React.Component {
 const styles = StyleSheet.create({
     inputWrapper: {
         // flex: 1,
-        width: 275,
+        width: '80%',
         // flexDirection: 'row',
-        // alignItems: 'center',
+        alignItems: 'center',
         // justifyContent: 'center',
         // backgroundColor: 'red',
         // borderRadius: 5,

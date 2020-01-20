@@ -32,7 +32,17 @@ local.properties
 
 # node.js
 #
-node_modules/
+node_modules/*
+!node_modules/react-native
+node_modules/react-native/*
+!node_modules/react-native-app-intro-slider/
+node_modules/react-native-app-intro-slider/*
+!node_modules/react-native-app-intro-slider/AppIntroSlider.js
+!node_modules/react-native/React/
+node_modules/react-native/React/*
+!node_modules/react-native/React/Base/
+node_modules/react-native/React/Base/*
+!node_modules/react-native/React/Base/RCTModuleMethod.mm
 npm-debug.log
 yarn-error.log
 

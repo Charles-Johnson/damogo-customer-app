@@ -10,6 +10,7 @@ import { NavigationActions, StackActions } from 'react-navigation';
 import Config from './common/Config';
 import Styles from './common/Styles';
 
+import Analytics from 'appcenter-analytics';
 import LoadingPopup from './common/LoadingPopup';
 import ApiConn from './services/ApiConn';
 import Notifications from './services/Notifications';
@@ -50,6 +51,7 @@ export default class SignOut extends React.Component {
                                 // await GoogleSignin.signOut();
                             }
                             catch (error) {
+                                Analytics.trackEvent("ERROR: componentDidMount: Signing out:", { "Error": JSON.stringify(error) });
                                 Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);
                             }
 
@@ -73,6 +75,7 @@ export default class SignOut extends React.Component {
             );
         }
         catch (e) {
+            Analytics.trackEvent("ERROR: componentDidMount:", { "Error": JSON.stringify(e) });
             Config.log(1, "SignOut: componentDidMount: CATCH: e:", e);
         }
     }

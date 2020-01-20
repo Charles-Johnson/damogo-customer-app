@@ -9,29 +9,37 @@ import {
 } from 'react-native';
 
 import { NavigationActions } from 'react-navigation';
+import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config from './common/Config';
+import Config, { Store } from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGFavorites from './common/DGFavorites';
 
 import ApiConn from './services/ApiConn';
+import { Navigation, Listener } from './StoreOffers';
 
+type Props = {
+    navigation: Navigation<{}>;
+}
+
+type State = {
+    refreshing: boolean;
+    refreshToggle: boolean;
+}
 
 // Display component for choosing a number.
-export default class AllFavorites extends React.Component {
+export default class AllFavorites extends React.Component<Props, State> {
 
     state = {
         refreshing: false,
         refreshToggle: false,
-        // refreshToggleFavs: false,
     }
 
-    // allFavorites = [];
-    allFavorites = null;
+    allFavorites: Store[] = [];
 
-    focusListener = null;
+    focusListener: Listener | null = null;
 
     componentDidMount() {
         Config.log(3, "AllFavorites: componentDidMount.");
@@ -39,8 +47,6 @@ export default class AllFavorites extends React.Component {
         this.focusListener = this.props.navigation.addListener('willFocus', () => { this.favoritesFocused(); });
 
         if (Config.sessionToken !== "") {
-            Config.addFavoritesListener(this.favoritesUpdatedHandler);  // Listen for changes in the favorites list.
-
             // Get templates from API server from beginning.
             this.refreshList();
         }
@@ -49,18 +55,7 @@ export default class AllFavorites extends React.Component {
     componentWillUnmount() {
         Config.log(3, "AllFavorites: componentWillUnmount.");
 
-        this.focusListener.remove();
-
-        if (Config.sessionToken !== "") {
-            Config.removeFavoritesListener(this.favoritesUpdatedHandler);
-        }
-    }
-
-    favoritesUpdatedHandler = () => {
-        Config.log(3, "AllFavorites: favoritesUpdatedHandler: handler: List updated.");
-
-        // this.setState({ refreshToggleFavs: !this.state.refreshToggleFavs, });  // Simply refresh. The component will take care of the rest.
-        // this.refreshList();  // So that the numbers update, as well.
+        this.focusListener && this.focusListener.remove();
     }
 
     favoritesFocused() {
@@ -80,7 +75,7 @@ export default class AllFavorites extends React.Component {
                         text: Config.i18n("alertLogin"), onPress: async () => {
                             Config.log(5, "AllFavorites: componentDidMount: Not logged in, pressed Login!");
 
-                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
+                            Config.mainNavigation && Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
                         }
                     },
                 ]
@@ -91,14 +86,12 @@ export default class AllFavorites extends React.Component {
         }
     }
 
-    favoritePressed(inStoreId) {
+    favoritePressed(inStoreId: number) {
         for (let i = 0; i < this.allFavorites.length; i++) {
             if (this.allFavorites[i].store_id === inStoreId) {
                 this.allFavorites.splice(i, 1);
             }
         }
-
-        this.setState({ refreshToggle: !this.state.refreshToggle, });
     }
 
     refreshList() {
@@ -118,21 +111,19 @@ export default class AllFavorites extends React.Component {
                 });
             })
             .catch((error) => {
+                Analytics.trackEvent("ERROR: getAllFavorites", { "Error": JSON.stringify(error) });
                 Config.log(1, "AllFavorites: refreshList: CATCH: error:", error);
                 this.setState({ refreshing: false, });
             });
     }
 
-    renderListItem(inItem) {
+    renderListItem(inItem: { item: Store }) {
         const thisItem = inItem.item;
         Config.log(5, "AllFavorites: renderListItem: thisItem:", thisItem);
 
         const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let rating = 5;  // For alpha, all reviews are 5 stars!
-        // let rating = thisItem.rating;
-        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        // Config.log(5, "AllFavorites: renderListItem: rating:", rating);
 
         return (
             <TouchableOpacity
@@ -150,27 +141,20 @@ export default class AllFavorites extends React.Component {
                         <View style={styles.itemRightDetailsWrapper}>
                             <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.postal_address}</DGText>
                             <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
-                            {/* <DGText style={styles.itemSoldTimeText}>{Config.i18n("itemsSold")} {thisItem.sold_datetime}</DGText> */}
                             <View style={styles.ratingWrapper}>
                                 <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
                                 <DGText style={styles.ratingText}>{rating}</DGText>
                             </View>
                         </View>
                         <View style={styles.itemPricesWrapper}>
-                            <View style={styles.itemPriceLeftWrapper}>
-                                {/* <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price)]}</DGText> */}
+                            <View>
                                 <DGFavorites
                                     style={styles.favoritesWrapper}
-                                    // iconStyle={{ backgroundColor: 'pink', }}
-                                    // textStyle={{ backgroundColor: 'tan', }}
                                     store={thisItem}
-                                    // store={thisItem}
                                     onPress={() => { this.favoritePressed(thisItem.store_id); }}
                                 />
                             </View>
-                            <View style={styles.itemPriceRightWrapper}>
-                                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText> */}
+                            <View>
                             </View>
                         </View>
                     </View>
@@ -183,13 +167,13 @@ export default class AllFavorites extends React.Component {
         Config.log(3, "AllFavorites: render.");
 
         let mainBody = null;
-        if (this.state.refreshing || (this.allFavorites !== null && this.allFavorites.length > 0)) {
+        if (this.state.refreshing || this.allFavorites.length > 0) {
             mainBody = (
                 <FlatList
                     style={styles.flatList}
                     data={this.allFavorites}
                     renderItem={(item) => this.renderListItem(item)}
-                    keyExtractor={(item, index) => index.toString()}
+                    keyExtractor={(item: Store) => item.store_id.toString()}
                     extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.
                     refreshing={this.state.refreshing}
@@ -203,8 +187,8 @@ export default class AllFavorites extends React.Component {
         }
 
         return (
-            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header style={styles.headerText}
+            <View style={Styles.common.mainContainer}>
+                <Header
                     left="drawer"
                     title={Config.i18n("allFavoritesHeader")}
                 />
@@ -268,27 +252,6 @@ const styles = StyleSheet.create({
         // backgroundColor: 'yellow',
         // borderWidth: 1, borderColor: 'blue',
     },
-    // itemPriceLeftWrapper: {
-    //     // borderWidth: 1, borderColor: 'red',
-    // },
-    // itemPriceSale: {
-    //     fontFamily: Styles.fonts.mainFontBold,
-    //     fontSize: 20,
-    //     color: Styles.colors.textBlue,
-    // },
-    // itemPriceRightWrapper: {
-    //     // borderWidth: 1, borderColor: 'green',
-    // },
-    // itemPriceDiscount: {
-    //     fontSize: 10,
-    // },
-    // itemPriceOriginal: {
-    //     fontSize: 14,
-    //     lineHeight: 14,
-    //     textDecorationLine: 'line-through',
-    //     textDecorationStyle: 'solid',
-    //     // textDecorationColor: 'red',
-    // },
     itemPickupText: {
         fontSize: 12,
     },

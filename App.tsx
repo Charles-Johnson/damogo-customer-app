@@ -1,13 +1,10 @@
 import React, { Component } from 'react';
 import {
-    StatusBar,
     YellowBox,
-    Text,
-    SafeAreaView,
     Platform,
 } from 'react-native';
 
-import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
+import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator, SafeAreaView } from 'react-navigation'
 // import firebase from 'react-native-firebase';
 
 import Config from './components/common/Config';
@@ -22,8 +19,8 @@ import SideDrawer from './components/SideDrawer';  // MainDrawer
 import StoreOffers from './components/StoreOffers';
 import OfferDetail from './components/OfferDetail';
 import TermsConditions from './components/TermsConditions';
-import PrivacyPolicy from './components/PrivacyPolicy'
-import DGFirstData from './components/common/DGFirstData'
+import PrivacyPolicy from './components/PrivacyPolicy';
+import DGFirstData from './components/common/DGFirstData';
 
 // For MainDrawer
 import Profile from './components/Profile'
@@ -42,6 +39,7 @@ import AllReceipts from './components/AllReceipts';
 
 import Notifications from './components/services/Notifications';
 
+// import DGSlider from './components/common/DGSlider';
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
     "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
@@ -49,8 +47,6 @@ YellowBox.ignoreWarnings([
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
-// TODO:
-// all Config functions instead of asyncStorage.getItem get it from config if exists
 export default class App extends Component {
     componentDidMount() {
         Notifications.startListeners();
@@ -68,26 +64,21 @@ export default class App extends Component {
     render() {
         Config.log(5, "App: render.");
 
-        // StatusBar.setBarStyle('dark-content');  // Set status bar to white/light color.
-        // StatusBar.setBackgroundColor('transparent');  // Set status bar to white/light color.
-        // StatusBar.setTranslucent(true);
+        const mainStack = <MainStack ref={(navigatorRef) => {
+            Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+        }} />
 
         if (Platform.OS === 'ios') {
             return (
-                <SafeAreaView style={{ flex: 1, }}>
-                    <MainStack ref={(navigatorRef) => {
-                        Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-                    }} />
+                <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
+                    {mainStack}
                 </SafeAreaView>
             );
         }
         else {
-            return (
-                <MainStack ref={(navigatorRef) => {
-                    Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-                }} />
-            );
+            return mainStack;
         }
+        // return (<SafeAreaView style={{ flex: 1 }}><DGSlider /></SafeAreaView>)
     }
 }
 
@@ -238,7 +229,8 @@ const MainStack = createStackNavigator(
         OfferDetail,
         TermsConditions,
         PrivacyPolicy,
-        DGFirstData
+        DGFirstData,
+        // WelcomeBack,
     },
     {
         initialRouteName: "Splash",

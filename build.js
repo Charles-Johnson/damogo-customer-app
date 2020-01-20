@@ -1,69 +1,28 @@
-var fs = require('fs');
+const fs = require('fs');
+const util = require('util');
+const readFilePromise = util.promisify(fs.readFile);
+const writeFilePromise = util.promisify(fs.writeFile);
 
-console.log("Starting build process.")
+console.log("Starting build process.");
 
-fs.readFile('build.json', function (err, content) {
-    if (err) throw err;
+const cliArgument = process.argv.length > 2 && process.argv[2].toLowerCase();
 
-    var jsonObj = JSON.parse(content);
+readFilePromise('build.json').then(async (content) => {
+    const jsonObj = JSON.parse(content);
 
-    if (process.argv.length > 2 && process.argv[2].toLowerCase() === "release") {
-        console.log("Building RELEASE version.");
-
-        console.log("Incrementing build number...");
-        jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
-
-        console.log("Setting LOG_LEVEL to 0...");
-        jsonObj.debug = 0;
-
-        console.log("API URL set to release endpoint...");
-        // jsonObj.apiUrl = "https://damogoapi.wcoding.com:8844/";
-        jsonObj.apiUrl = "https://damogoapi.damogo.co.kr/";
-
-        console.log("Turning off STUBs...");
-        jsonObj.stub = false;
-
-        console.log("Turning off ERROR_ALERTs...");
-        jsonObj.errorAlerts = false;
-
-        console.log("Enable production PAYMENT GATEWAY...");
-        jsonObj.paymentMode = "PROD";
-
-        writeBuildScript(jsonObj);
+    const production = cliArgument === "production";
+    const staging = cliArgument === "staging";
+    const localhost = cliArgument === "localhost";
+    if (!(production || staging || localhost)) {
+        throw new Error("Please specify environment as first argument as either production, staging or localhost");
+    } else {
+        jsonObj.version.maintenance += production ? 1 : 0;  // Bump up the version maintenance number.
+        jsonObj.debug = production ? 0 : 5;
+        jsonObj.apiUrl = localhost ? `http://localhost:8080/` : `https://${production ? 'damogo' : 'staging'}api.damogo.co.kr/`;
+        jsonObj.errorAlerts = !production;
+        jsonObj.paymentMode = production ? "PROD" : "SKIP";
+        await writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4));
+        console.log("Finished configuring", cliArgument, "environment");
     }
-    else {
-        // console.log("Incrementing build number...");
-        // jsonObj.version.maintenance += 1;  // Bump up the version maintenance number.
-
-        console.log("Setting LOG_LEVEL to 5...");
-        jsonObj.debug = 5;
-
-        console.log("Turning off STUBs...");
-        jsonObj.stub = false;
-
-        console.log("Turning on ERROR_ALERTs...");
-        jsonObj.errorAlerts = true;
-
-        console.log("Using test PAYMENT GATEWAY...");
-        // jsonObj.paymentMode = "TEST";
-        jsonObj.paymentMode = "SKIP";
-
-        console.log("API URL set to debug endpoint...");
-        // jsonObj.apiUrl = "http://192.168.1.101/";
-        // jsonObj.apiUrl = "http://10.0.0.152/";
-        // require('dns').lookup(require('os').hostname(), function (err, add, fam) {
-        //     jsonObj.apiUrl = `http://${add}/`;
-
-        //     writeBuildScript(jsonObj);
-        // });
-        jsonObj.apiUrl = "https://damogoapi.wcoding.com:8844/";
-    }
-});
-
-function writeBuildScript(jsonObj) {
-    fs.writeFile('build.json', JSON.stringify(jsonObj), function (err) {
-        if (err) throw err;
-
-        console.log(`Current build number: ${jsonObj.version.status}.${jsonObj.version.major}.${jsonObj.version.minor}.${jsonObj.version.maintenance}`);
-    });
-}
+    // TODO bump app/build.gradle and info.plist
+}).catch(console.error);
