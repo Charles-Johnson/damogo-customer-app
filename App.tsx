@@ -42,7 +42,7 @@ import Notifications from './components/services/Notifications';
 // import DGSlider from './components/common/DGSlider';
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
-    "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
+    // "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
     // "Require cycles",  // Warnings from react-native-firebase.
     // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
@@ -56,14 +56,10 @@ export default class App extends Component {
         Notifications.stopListeners();
     }
 
-    // Trying to catch errors... not sure if this works?
-    componentDidCatch(error, info) {
-        Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
-    }
-
     render() {
         Config.log(5, "App: render.");
 
+        // TODO remove this after upgrading to a newer navigation with container
         const mainStack = <MainStack ref={(navigatorRef) => {
             Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
         }} />
