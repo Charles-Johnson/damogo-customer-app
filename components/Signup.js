@@ -49,10 +49,10 @@ export default class Login extends React.Component {
     //     // returns TODO:??
     //     // TODO: phone verification docs not clear
     // }
-    resetToCarousel = () => {
+    resetToDrawer = () => {
         const resetAction = StackActions.reset({  // Redirect to MainDrawer.
             index: 0,
-            actions: [NavigationActions.navigate({ routeName: 'Carousel' })],
+            actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
         });
         this.props.navigation.dispatch(resetAction);
     };
@@ -124,7 +124,7 @@ export default class Login extends React.Component {
                         // await ApiConn.loadNews();
                         // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-                        this.resetToCarousel();
+                        this.resetToDrawer();
 
                         // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                     }
