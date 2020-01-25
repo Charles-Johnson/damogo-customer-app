@@ -65,7 +65,7 @@ export default class App extends Component {
         Config.log(5, "App: render.");
 
         const mainStack = <MainStack ref={(navigatorRef) => {
-            Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
+            Config.mainNavigation = navigatorRef && navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
         }} />
 
         if (Platform.OS === 'ios') {
