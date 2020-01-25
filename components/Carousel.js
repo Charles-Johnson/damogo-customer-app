@@ -94,13 +94,13 @@ const Carousel = props => {
           </View>
         ))}
       </ScrollView>
-      <View style={styles.circleDiv}>
+      <View style={styles.circleContainer}>
         {toArray(slides.slice(0, length-1 )).map((item, i) => (
           <View
             key={item.key}
             style={[
-              styles.whiteCircle,
-              { opacity: i !== currentIndex ? 0.5 : 1 },
+              styles.circle,
+              { opacity: i === currentIndex ?  1 : 0.5 },
             ]}
             active={i === currentIndex}
           />
@@ -111,6 +111,7 @@ const Carousel = props => {
 };
 
 export default Carousel;
+
 const styles = StyleSheet.create({
   content: {
     height: '100%',
@@ -145,7 +146,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
   },
-  circleDiv: {
+  circleContainer: {
     position: 'absolute',
     bottom: height * (2 / 3),
     display: 'flex',
@@ -155,7 +156,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 20,
   },
-  whiteCircle: {
+  circle: {
     width: 8,
     height: 8,
     borderRadius: 4,
