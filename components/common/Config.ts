@@ -94,6 +94,7 @@ class Config {
         howToIconKor2: require('../../assets/images/howtousekor2.png'),
         howToIcon3: require('../../assets/images/howtouse3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
+        damogoLogoWhite: require('../../assets/images/logo2.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),

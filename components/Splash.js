@@ -113,42 +113,16 @@ export default class Splash extends React.Component {
 
         return (
             <View style={styles.mainContainer}>
-                {/* <View
-                        style={{
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}>
-                        <Image
-                            style={{
-                                height: 60,
-                                width: 200,
-                                // borderWidth: 1, borderColor: 'red',
-                            }}
-                            resizeMode='contain'
-                            source={Config.images.damogoLogo} />
-                        <Text
-                            style={{
-                                fontFamily: Styles.fonts.mainFontRegular,
-                                color: Styles.colors.darkGrey,
-                                fontSize: 16,
-                                // marginTop: 10
-                            }}>
-                            {Config.i18n("logoTagLine")}
-                        </Text>
-                    </View> */}
-                <View style={styles.upperSection}>
-                    <DGText style={styles.upperText}>담아고? 다모고!</DGText>
-                </View>
-                <View style={styles.centerSection}>
-                    <DGText style={styles.centerText}>다모고</DGText>
-                    <DGText style={styles.centerText}>모든고</DGText>
-                    <DGText style={styles.centerText}>고고해</DGText>
-                </View>
-                <View style={styles.lowerSection}>
-                    <Image style={styles.lowerImage}
-                        source={Config.images.damogoLogo}
+                <View
+                    style={styles.centerSection}>
+                    <Image
+                        style={styles.centerImage}
                         resizeMode='contain'
-                    />
+                        source={Config.images.damogoLogoWhite} />
+                    <DGText
+                        style={styles.centerText}>
+                        {Config.i18n("logoTagLine")}
+                    </DGText>
                 </View>
             </View>
         )
@@ -161,42 +135,20 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'rgb(240, 255, 255)'
-    },
-    upperSection: {
-        height: 50,
-        paddingTop: 10,
-        // borderWidth: 1, borderColor: 'red',
-    },
-    upperText: {
-        fontWeight: '500',
-        fontSize: 25,
-        color: Styles.colors.textBlue,
+        backgroundColor: '#15B9FF'
     },
     centerSection: {
-        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
     },
+    centerImage: {
+        height: 60,
+        width: 200,
+    },
     centerText: {
-        fontSize: 50,
-        fontWeight: '900',
-        letterSpacing: 15,
-        lineHeight: 60,
-        color: Styles.colors.textBlue,
-    },
-    lowerSection: {
-        height: 50,
-        width: '100%',
-        paddingBottom: 20,
-        paddingRight: 20,
-        alignItems: 'flex-end',
-        justifyContent: 'flex-end',
-        // borderWidth: 1, borderColor: 'green',
-    },
-    lowerImage: {
-        height: 30,
-        width: 150,
-        // borderWidth: 1, borderColor: 'red',
+        fontWeight: '700',
+        // letterSpacing: 15,
+        lineHeight: 20,
+        color: Styles.colors.textWhite,
     },
 });
