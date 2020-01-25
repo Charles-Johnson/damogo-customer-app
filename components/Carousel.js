@@ -32,7 +32,7 @@ const slides = [
   },
   {
     key:'Just to improve transition',
-    background: Styles.colors.textWhite
+    background: Styles.colors.backgroundWhite
   }
 ];
 const { length } = slides;
