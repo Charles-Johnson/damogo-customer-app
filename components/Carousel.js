@@ -5,12 +5,12 @@ import {
   StyleSheet, View, ScrollView, Dimensions, Image, Text, Platform,
 } from 'react-native';
 import { StackActions, NavigationActions } from 'react-navigation';
+import { toArray } from './utils/index'
 import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
 
 const { height } = Dimensions.get('window');
-
 const slides = [
   {
     key: 'carouselOne',
@@ -30,7 +30,13 @@ const slides = [
     text: Config.i18n('slideThreeText'),
     icon: Config.images.carouselIcon3,
   },
+  {
+    key:'Hidden',
+    background: '#fff'
+  }
 ];
+const { length } = slides;
+
 const Carousel = props => {
   const scrollRef = React.useRef();
   const [currentIndex, setIndex] = React.useState(0);
@@ -41,16 +47,18 @@ const Carousel = props => {
 
     // Divide the horizontal offset by the width of the view to see which page is visible
     const selectedIndex = Math.floor(contentOffset.x / viewSize.width);
-    if (currentIndex === selectedIndex) {
+
+    if (selectedIndex === length - 1) {
       const resetAction = StackActions.reset({ // Redirect to MainDrawer.
         index: 0,
         actions: [NavigationActions.navigate({ routeName: 'Login' })],
       });
       props.navigation.dispatch(resetAction);
-    } else {
+    }else{
       setIndex(selectedIndex);
     }
   };
+
   return (
     <View style={{ height: '100%', width: '100%' }}>
       <ScrollView
@@ -63,7 +71,10 @@ const Carousel = props => {
         {slides.map((item) => (
           <View
             key={item.key}
-            style={styles.content}
+            style={[
+              styles.content, 
+              { backgroundColor: item.background || styles.content.backgroundColor }
+            ]}
           >
             <View style={styles.textContainer}>
               <Text style={styles.title}>
@@ -84,7 +95,7 @@ const Carousel = props => {
         ))}
       </ScrollView>
       <View style={styles.circleDiv}>
-        {slides.map((item, i) => (
+        {toArray(slides.slice(0, length-1 )).map((item, i) => (
           <View
             key={item.key}
             style={[
