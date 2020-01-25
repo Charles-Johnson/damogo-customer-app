@@ -12,7 +12,7 @@ import Styles from './components/common/Styles';
 
 // For MainStack
 import Splash from './components/Splash';
-import Carousel from './components/CustomCarousel';
+import Carousel from './components/Carousel';
 import Login from './components/Login';
 import Signup from './components/Signup';
 import SideDrawer from './components/SideDrawer';  // MainDrawer
