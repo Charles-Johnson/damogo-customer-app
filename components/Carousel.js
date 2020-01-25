@@ -31,8 +31,8 @@ const slides = [
     icon: Config.images.carouselIcon3,
   },
   {
-    key:'Hidden',
-    background: '#fff'
+    key:'Just to improve transition',
+    background: Styles.colors.textWhite
   }
 ];
 const { length } = slides;
