@@ -143,7 +143,7 @@ class ApiConn {
      * @param params.receipt_code
      * @param params.store_id
      */
-    pickupOrderByReceiptCode = (inReceiptCode: string, ) => {
+    pickupOrderByReceiptCode = (inReceiptCode: string, storeId:string) => {
         Config.log(3, "ApiConn: pickupOrderByReceiptCode: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
@@ -151,6 +151,7 @@ class ApiConn {
             session_id: Config.sessionToken,
             params: {
                 receipt_code: inReceiptCode,
+                store_id: storeId
             }
         }
         return new Promise((resolve, reject) => {
@@ -585,7 +586,7 @@ class ApiConn {
 
                         resolve(result);
                     })
-                    .catch((error) => {\
+                    .catch((error) => {
                         if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
                         else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                         reject(error);
