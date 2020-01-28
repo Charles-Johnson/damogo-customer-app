@@ -288,56 +288,56 @@ export default class Login extends React.Component {
             console.error(e);
         }
     }
-    // loginWithGoogle = async (signUpStatus) => {
-    //     if (!this.state.phoneNumGoogle && signUpStatus) {
-    //         this.setState({ phoneModal: true, requestLoading: false });
-    //         return;
-    //     }
+    loginWithGoogle = async (signUpStatus) => {
+        if (!this.state.phoneNumGoogle && signUpStatus) {
+            this.setState({ phoneModal: true, requestLoading: false });
+            return;
+        }
 
-    //     this.setState({ phoneModal: false, requestLoading: true });
-    //     try {
-    //         await GoogleSignin.hasPlayServices();
-    //         await GoogleSignin.configure({
-    //             scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
-    //             webClientId: '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
-    //             forceConsentPrompt: false, // [Android] if you want to show the authorization prompt at each login.
-    //         });
+        this.setState({ phoneModal: false, requestLoading: true });
+        try {
+            await GoogleSignin.hasPlayServices();
+            await GoogleSignin.configure({
+                scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
+                webClientId: '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
+                forceConsentPrompt: false, // [Android] if you want to show the authorization prompt at each login.
+            });
 
-    //         const data = await GoogleSignin.signIn();
-    //         const credential = firebase.auth.GoogleAuthProvider.credential(data.idToken, data.accessToken)
-    //         const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
-    //         var idTokenResult = await firebaseUserCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+            const data = await GoogleSignin.signIn();
+            const credential = firebase.auth.GoogleAuthProvider.credential(data.idToken, data.accessToken)
+            const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
+            var idTokenResult = await firebaseUserCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
 
-    //         if (signUpStatus && this.state.phoneNumGoogle) {
-    //             await ApiConn.signUp(idTokenResult.claims.name, this.state.phoneNumGoogle, idTokenResult.claims.email);
-    //         }
+            if (signUpStatus && this.state.phoneNumGoogle) {
+                await ApiConn.signUp(idTokenResult.claims.name, this.state.phoneNumGoogle, idTokenResult.claims.email);
+            }
 
-    //         var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-    //         if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
-    //             await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
-    //             var profileData = await ApiConn.checkinAndGetProfile();
-    //             if (Config.setAppData(profileData)) {
-    //                 ApiConn.getStores([]);
-    //                 await ApiConn.loadFavorites();  // Load the user favorites.
-    //                 this.resetToMainDrawer();
-    //             }
-    //             else {
-    //                 this.setState({ requestLoading: false, });
-    //                 throw { message: "Could not determine user." };
-    //             }
-    //         }
-    //         else {  // User exists, but the login already exists?
-    //             this.setState({ requestLoading: false });  // Always close this box after doing our work.
-    //             Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-    //         }
-    //     } catch (error) {
-    //         if (error === '{"status":"ERR_05","message":"Session Error","result":[]}') {
-    //             this.loginWithGoogle(true)
-    //         }
-    //         this.setState({ phoneNumGoogle: '', requestLoading: false })
-    //         // console.log(error)
-    //     }
-    // }
+            var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
+            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                var profileData = await ApiConn.checkinAndGetProfile();
+                if (Config.setAppData(profileData)) {
+                    ApiConn.getStores([]);
+                    await ApiConn.loadFavorites();  // Load the user favorites.
+                    this.resetToMainDrawer();
+                }
+                else {
+                    this.setState({ requestLoading: false, });
+                    throw { message: "Could not determine user." };
+                }
+            }
+            else {  // User exists, but the login already exists?
+                this.setState({ requestLoading: false });  // Always close this box after doing our work.
+                Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+            }
+        } catch (error) {
+            if (error === '{"status":"ERR_05","message":"Session Error","result":[]}') {
+                this.loginWithGoogle(true)
+            }
+            this.setState({ phoneNumGoogle: '', requestLoading: false })
+            console.log(error)
+        }
+    }
 
     showTerms = () => {
         this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
@@ -379,10 +379,10 @@ export default class Login extends React.Component {
                                     source={Config.images.damogoLogo} />
                                 {/* <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text> */}
                             </View>
-                            {/* {this.state.phoneLoginToggle ?
+                            {this.state.phoneLoginToggle ?
                                 <DGPhoneVerification
                                     onDone={(sessionReceived) => { this.onLoginWithPhone(sessionReceived) }}
-                                    setLoading={(val) => { this.setState({ requestLoading: val }) }} /> : */}
+                                    setLoading={(val) => { this.setState({ requestLoading: val }) }} /> :
                             <React.Fragment>
                                 <DGTextInput
                                     style={styles.inputEmail}
@@ -406,11 +406,11 @@ export default class Login extends React.Component {
                                     maxLength={36}
                                 />
                             </React.Fragment>
-                            {/* } */}
+                            }
 
-                            {/* {this.state.phoneLoginToggle ?
+                            {this.state.phoneLoginToggle ?
                                 null :
-                                <React.Fragment> */}
+                                <React.Fragment>
                             <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
                                 <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
                             </TouchableOpacity>
@@ -426,7 +426,7 @@ export default class Login extends React.Component {
                                 text={Config.i18n("buttonCreateAccount")}
                                 onPress={this.createAccount}
                             />
-                            {/* </React.Fragment>} */}
+                            </React.Fragment>}
                             <View style={styles.disclaimerWrapper}>
                                 <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                                 <View style={styles.disclaimerLine}>
@@ -441,7 +441,7 @@ export default class Login extends React.Component {
                                     <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                                 </View>
                             </View>
-                            {/* <View style={styles.snsWrapper}>
+                            <View style={styles.snsWrapper}>
                                 <View style={styles.snsTitle}>
                                     <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
                                 </View>
@@ -455,13 +455,13 @@ export default class Login extends React.Component {
                                             })
                                         }}>
                                         <Text style={this.state.phoneLoginToggle ? styles.snsNobrand : styles.snsNobrandEnabled}>{'\uf0e0'}</Text>
-                                    </TouchableOpacity> */}
+                                    </TouchableOpacity>
                             {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                            {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
+                            {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
                             {/* {this.renderSnsCircle('\uf16d')} */}
                             {/* {this.renderSnsCircle('\uf099')} */}
-                            {/* </View>
-                            </View> */}
+                            </View>
+                            </View>
                         </KeyboardAvoidingView>
                     </ScrollView >
                     <TouchableOpacity
