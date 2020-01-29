@@ -33,7 +33,7 @@ class ApiConn {
                     if (response.status === 200) {
                         response.text()
                             .then((bodyText) => {
-                                // Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+                                Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
                                 if (bodyText !== null && bodyText !== "") {
                                     try {
                                         let bodyObj = JSON.parse(bodyText);

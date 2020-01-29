@@ -1,14 +1,14 @@
 {
     "version": {
         "status": "v",
-        "major": 1,
-        "minor": 4,
-        "maintenance": 1
+        "major": 0,
+        "minor": 777,
+        "maintenance": 0
     },
-    "debug": 0,
-    "apiUrl": "https://damogoapi.damogo.co.kr/",
+    "debug": 5,
+    "apiUrl": "https://stagingapi.damogo.co.kr/",
     "stub": false,
-    "errorAlerts": false,
+    "errorAlerts": true,
     "codePushEnabled": true,
-    "paymentMode": "PROD"
+    "paymentMode": "SKIP"
 }
