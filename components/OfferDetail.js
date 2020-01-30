@@ -27,6 +27,7 @@ import RatingModal from './common/RatingModal';
 // import QRModal from './common/QRModal';
 
 import ApiConn from './services/ApiConn';
+import DGSlider from './common/DGSlider';
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component {
@@ -401,7 +402,8 @@ export default class OfferDetail extends React.Component {
     }
 
     markOrderPickedUp(inReceipt, inStoreId) {
-        ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId);
+        console.log(inReceipt, inStoreId)
+        // ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId);
     }
 
     renderOfferDetail() {
@@ -495,17 +497,15 @@ export default class OfferDetail extends React.Component {
 
                 if (this.offer.order_status_code === 'S') {
                     lowerBody = (
-                        <View style={styles.lowerBodyBoughtWrapper}>
+                        <View style={[styles.lowerBodyBoughtWrapper, { flexDirection: 'column' }]}>
                             <View style={styles.lowerBodyBoughtTextWrapper}>
                                 <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerBoughtTitle")}</DGText>
                                 <DGText style={styles.lowerBodyBoughtText}>{Config.i18n("offerBoughtText")}</DGText>
                             </View>
-                            <DGButton
-                                style={styles.lowerBodyQRButton}
-                                text={'\uf029'}
-                                textStyle={styles.lowerBodyQRButtonText}
+                            <DGSlider
+                                text="Meow" // TODO i18n
                                 // onPress={() => this.setState({ displayQR: true, })}
-                                onPress={() => this.markOrderPickedUp(this.offer.receipt_code, this.offer.store_id)}
+                                onDone={() => this.markOrderPickedUp(this.offer.receipt_code, this.offer.store_id)}
                             />
                         </View>
                     );
