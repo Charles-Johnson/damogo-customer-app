@@ -16,7 +16,3 @@ typescript: # << new job
   stage: transpilation
   script:
     - npx tsc --skipLibCheck
-  artifacts:
-    paths:
-      - lib # << keep this dir as an artifact
-    expire_in: 2 hours
