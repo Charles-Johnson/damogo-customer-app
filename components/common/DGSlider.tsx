@@ -7,23 +7,31 @@ import {
     Alert,
     PanResponderGestureState,
     GestureResponderEvent,
-    PanResponderInstance
+    PanResponderInstance,
+    Dimensions,
+    StyleSheet
 } from 'react-native';
-import { SafeAreaView } from 'react-navigation';
 import Styles from './Styles';
-import { transform } from '@babel/core';
 
 interface Props {
-
+    onDone: () => void;
 }
 
-interface State {
+const screenWidth: number = Dimensions.get("screen").width;
+const fullLength: number = screenWidth * .8;
+const fullSwipeLength: number = fullLength - 80;
+const halfLength: number = fullLength / 2;
+const fourthLength: number = fullLength / 4 - 80;
+const minPosition: number = -3;
+/**
+ * Calls onDone whenever swipe event if finished. Looking at the velocity of the swipe and distance. Acceptsd if its more than half or more than fourth with enough velocity.
+ * IMPORTANT: do not render this element if the order is already received
+ * @param onDone function that is called on swiping
+ */
+export default class DGSlider extends React.Component<Props> {
 
-}
-
-export default class DGSlider extends React.Component<Props, State> {
-    _previousLeft: number = -3;
-    left = new Animated.Value(-3);
+    _previousLeft: number = minPosition;
+    left: Animated.Value = new Animated.Value(minPosition);
 
     _handleStartShouldSetPanResponder = (
         event: GestureResponderEvent,
@@ -42,8 +50,8 @@ export default class DGSlider extends React.Component<Props, State> {
     };
 
     _validMove = (gestureState: PanResponderGestureState) => {
-        if (this._previousLeft + gestureState.dx > 500 || this._previousLeft + gestureState.dx < 0) return false // TODO max distance
-        else return true
+        if (this._previousLeft + gestureState.dx > fullSwipeLength || this._previousLeft + gestureState.dx < minPosition) return false;
+        else return true;
     }
 
     _handlePanResponderMove = (event: GestureResponderEvent, gestureState: PanResponderGestureState) => {
@@ -55,17 +63,17 @@ export default class DGSlider extends React.Component<Props, State> {
     _moveFinished = (gestureState: PanResponderGestureState) => {
         console.log("gestureState.vx: ", gestureState.vx)
         console.log("gestureState.dx: ", gestureState.dx)
-        if ((gestureState.vx > 1 && gestureState.dx > 30) || gestureState.dx > 100) { // TODO max and min value and half screen
+        if ((gestureState.vx > 1 && gestureState.dx > fourthLength) || gestureState.dx > halfLength) {
             Alert.alert("Done")
             // Do whatever to thank the user
             // this.props.onDone
             Animated.timing(this.left, {
-                toValue: 200, // TODO max value
+                toValue: fullSwipeLength,
                 duration: 300,
             }).start();
         } else {
             Animated.timing(this.left, {
-                toValue: 0,
+                toValue: minPosition,
                 duration: 300,
             }).start();
         }
@@ -85,25 +93,10 @@ export default class DGSlider extends React.Component<Props, State> {
 
     render() {
         return (
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <View style={{
-                    width: '80%',
-                    height: 75,
-                    borderRadius: 50,
-                    borderColor: 'black',
-                    borderWidth: 1,
-                    justifyContent: 'center'
-                }} >
-
-                    <Animated.View style={[
-                        {
-                            width: 80,
-                            height: 80,
-                            borderRadius: 50,
-                            backgroundColor: Styles.colors.backgroundBlue,
-                        }, { transform: [{ translateX: this.left }] }]}
+            <View style={styles.mainContainer}>
+                <View style={styles.swipeBorder} >
+                    <Animated.View style={[styles.runningCircle, { transform: [{ translateX: this.left }] }]}
                         {...this._panResponder.panHandlers}>
-
                     </Animated.View>
                 </View>
             </View >
@@ -111,3 +104,25 @@ export default class DGSlider extends React.Component<Props, State> {
         )
     }
 }
+const styles = StyleSheet.create({
+    mainContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    swipeBorder: {
+        width: fullLength,
+        height: 75,
+        borderRadius: 50,
+        borderColor: 'black',
+        borderWidth: 1,
+        justifyContent: 'center'
+    },
+    runningCircle: {
+        width: 80,
+        height: 80,
+        borderRadius: 50,
+        backgroundColor: Styles.colors.backgroundBlue,
+    }
+
+})
