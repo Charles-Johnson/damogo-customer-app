@@ -140,11 +140,7 @@ export default class AllFavorites extends React.Component<Props, State> {
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemRightDetailsWrapper}>
                             <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.postal_address}</DGText>
-                            <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
-                            <View style={styles.ratingWrapper}>
-                                <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
-                                <DGText style={styles.ratingText}>{rating}</DGText>
-                            </View>
+                            {/* <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText> */}
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View>
@@ -172,7 +168,7 @@ export default class AllFavorites extends React.Component<Props, State> {
                 <FlatList
                     style={styles.flatList}
                     data={this.allFavorites}
-                    renderItem={(item) => this.renderListItem(item)}
+                    renderItem={(item: { item: Store; }) => this.renderListItem(item)}
                     keyExtractor={(item: Store) => item.store_id.toString()}
                     extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.
