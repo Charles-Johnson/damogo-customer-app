@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import {
     YellowBox,
     Platform,
+    StatusBar
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator, SafeAreaView } from 'react-navigation'
@@ -39,7 +40,7 @@ import AllReceipts from './components/AllReceipts';
 
 import Notifications from './components/services/Notifications';
 
-// import DGSlider from './components/common/DGSlider';
+import DGSlider from './components/common/DGSlider';
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
     // "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
@@ -64,17 +65,22 @@ export default class App extends Component {
             Config.mainNavigation = navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
         }} />
 
-        if (Platform.OS === 'ios') {
-            return (
-                <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
-                    {mainStack}
-                </SafeAreaView>
-            );
-        }
-        else {
-            return mainStack;
-        }
-        // return (<SafeAreaView style={{ flex: 1 }}><DGSlider /></SafeAreaView>)
+        // if (Platform.OS === 'ios') {
+        //     return (
+        //         <SafeAreaView style={{ flex: 1, }} forceInset={{ bottom: 'never' }}>
+        //             {mainStack}
+        //         </SafeAreaView>
+        //     );
+        // }
+        // else {
+        //     return mainStack;
+        // }
+        return (
+            // <SafeAreaView style={{ flex: 1 }}>
+            // <StatusBar barStyle="light-content" backgroundColor="#6a51ae" />
+            <DGSlider />
+            // {/* </SafeAreaView> */ }
+        )
     }
 }
 
