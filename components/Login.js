@@ -83,7 +83,7 @@ export default class Login extends React.Component {
                     // await ApiConn.loadNews();
                     // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-                    this.resetToCarousel();
+                    this.resetToDrawer();
 
                     // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
                 }
@@ -383,50 +383,50 @@ export default class Login extends React.Component {
                                 <DGPhoneVerification
                                     onDone={(sessionReceived) => { this.onLoginWithPhone(sessionReceived) }}
                                     setLoading={(val) => { this.setState({ requestLoading: val }) }} /> :
-                            <React.Fragment>
-                                <DGTextInput
-                                    style={styles.inputEmail}
-                                    placeholder={Config.i18n("placeholderEmail")}
-                                    onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
-                                    value={this.state.email}
-                                    icon={'\uf0e0'}
-                                    autoCapitalize='none'
-                                    textContentType='username'
-                                    maxLength={50}
-                                />
-                                <DGTextInput
-                                    style={styles.inputPass}
-                                    placeholder={Config.i18n("placeholderPassword")}
-                                    secureTextEntry={true}  // Obscures the letters (*'s).
-                                    onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
-                                    value={this.state.pass}
-                                    icon={'\uf13e'}
-                                    autoCapitalize='none'
-                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                    maxLength={36}
-                                />
-                            </React.Fragment>
+                                <React.Fragment>
+                                    <DGTextInput
+                                        style={styles.inputEmail}
+                                        placeholder={Config.i18n("placeholderEmail")}
+                                        onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}
+                                        value={this.state.email}
+                                        icon={'\uf0e0'}
+                                        autoCapitalize='none'
+                                        textContentType='username'
+                                        maxLength={50}
+                                    />
+                                    <DGTextInput
+                                        style={styles.inputPass}
+                                        placeholder={Config.i18n("placeholderPassword")}
+                                        secureTextEntry={true}  // Obscures the letters (*'s).
+                                        onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }); }}
+                                        value={this.state.pass}
+                                        icon={'\uf13e'}
+                                        autoCapitalize='none'
+                                        textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                        maxLength={36}
+                                    />
+                                </React.Fragment>
                             }
 
                             {this.state.phoneLoginToggle ?
                                 null :
                                 <React.Fragment>
-                            <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
-                                <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
-                            </TouchableOpacity>
-                            <DGButton
-                                style={styles.loginButton}
-                                text={Config.i18n("buttonSignin")}
-                                onPress={this.onLogin}
-                            // onPress={() => { this.props.navigation.navigate('WelcomeBack') }}
-                            />
-                            <DGButton
-                                style={styles.createButton}
-                                textStyle={styles.createButtonText}
-                                text={Config.i18n("buttonCreateAccount")}
-                                onPress={this.createAccount}
-                            />
-                            </React.Fragment>}
+                                    <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                                        <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
+                                    </TouchableOpacity>
+                                    <DGButton
+                                        style={styles.loginButton}
+                                        text={Config.i18n("buttonSignin")}
+                                        onPress={this.onLogin}
+                                    // onPress={() => { this.props.navigation.navigate('WelcomeBack') }}
+                                    />
+                                    <DGButton
+                                        style={styles.createButton}
+                                        textStyle={styles.createButtonText}
+                                        text={Config.i18n("buttonCreateAccount")}
+                                        onPress={this.createAccount}
+                                    />
+                                </React.Fragment>}
                             <View style={styles.disclaimerWrapper}>
                                 <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                                 <View style={styles.disclaimerLine}>
@@ -456,11 +456,11 @@ export default class Login extends React.Component {
                                         }}>
                                         <Text style={this.state.phoneLoginToggle ? styles.snsNobrand : styles.snsNobrandEnabled}>{'\uf0e0'}</Text>
                                     </TouchableOpacity>
-                            {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                            {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                            {/* {this.renderSnsCircle('\uf16d')} */}
-                            {/* {this.renderSnsCircle('\uf099')} */}
-                            </View>
+                                    {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                                    {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
+                                    {/* {this.renderSnsCircle('\uf16d')} */}
+                                    {/* {this.renderSnsCircle('\uf099')} */}
+                                </View>
                             </View>
                         </KeyboardAvoidingView>
                     </ScrollView >

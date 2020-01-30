@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import {
     Alert,
     Platform,
@@ -87,14 +89,15 @@ class Config {
 
     // Default images.
     images = {
-        carouselIcon1: require('../../assets/images/carousel1.gif'),
-        carouselIcon2: require('../../assets/images/carousel2.gif'),
-        carouselIcon3: require('../../assets/images/carousel3.gif'),
+        carouselIcon1: require('../../assets/images/carouselNew1.png'),
+        carouselIcon2: require('../../assets/images/carouselNew2.png'),
+        carouselIcon3: require('../../assets/images/carouselNew3.png'),
         howToIcon1: require('../../assets/images/howtouse1.png'),
         howToIcon2: require('../../assets/images/howtouse2.png'),
         howToIconKor2: require('../../assets/images/howtousekor2.png'),
         howToIcon3: require('../../assets/images/howtouse3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
+        damogoLogoWhite: require('../../assets/images/logo2.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
