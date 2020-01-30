@@ -1,0 +1,22 @@
+image: node:10-alpine
+stages:
+  - dependencies
+  - transpilation
+
+dependencies:
+  stage: dependencies
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules
+    expire_in: 2 hours
+
+typescript: # << new job 
+  stage: transpilation
+  script:
+    - npx tsc --skipLibCheck
+  artifacts:
+    paths:
+      - lib # << keep this dir as an artifact
+    expire_in: 2 hours
