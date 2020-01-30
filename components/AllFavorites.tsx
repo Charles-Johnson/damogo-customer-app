@@ -166,7 +166,7 @@ export default class AllFavorites extends React.Component<Props, State> {
     render() {
         Config.log(3, "AllFavorites: render.");
 
-        let mainBody = null;
+        let mainBody: JSX.Element | null = null;
         if (this.state.refreshing || this.allFavorites.length > 0) {
             mainBody = (
                 <FlatList

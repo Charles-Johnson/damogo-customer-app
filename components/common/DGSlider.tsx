@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React from 'react';
 import { View, Text, Animated, PanResponder } from 'react-native';
 
