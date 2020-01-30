@@ -6,7 +6,6 @@ import {
 } from 'react-native';
 
 import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
-// import firebase from 'react-native-firebase';
 
 import Config from './components/common/Config';
 import Styles from './components/common/Styles';
@@ -41,12 +40,8 @@ import AllReceipts from './components/AllReceipts';
 
 import Notifications from './components/services/Notifications';
 
-// import DGSlider from './components/common/DGSlider';
 YellowBox.ignoreWarnings([
     "Remote debugger is in a background tab",  // This one is just annoying.
-    "Warning: isMounted(...) is deprecated",  // This one might be a version thing within react-native and/or react-navigation.
-    // "Require cycles",  // Warnings from react-native-firebase.
-    // "Possible Unhandled Promise Rejection"  // These should be fixed.
 ]);
 
 export default class App extends Component {
@@ -56,11 +51,6 @@ export default class App extends Component {
 
     componentWillUnmount() {
         Notifications.stopListeners();
-    }
-
-    // Trying to catch errors... not sure if this works?
-    componentDidCatch(error, info) {
-        Config.log(3, "App: componentDidCatch: error:", error, "info:", info);
     }
 
     render() {

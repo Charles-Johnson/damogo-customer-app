@@ -34,6 +34,7 @@ export type Store = {
     pickup_start_time: string;
     pickup_end_time: string;
     offer_qty: string;
+    all_neighborhoods: string[]
 };
 
 export type Offer = {
@@ -330,7 +331,7 @@ class Config {
         )
     }
 
-    logout = function () {
+    logout = () => {
         this.log(3, "Config: logout.");
 
         return new Promise((resolve, reject) => {
@@ -384,7 +385,7 @@ class Config {
     }
 
     // Formats time in the regional preference.
-    i18nTime = function (inString) {
+    i18nTime = (inString:string) => {
         let returnStr = inString;
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
@@ -417,7 +418,7 @@ class Config {
     }
 
     // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
-    i18nDate = function (inMonth, inDay, inYear, useShortMonthName = false) {
+    i18nDate = (inMonth, inDay, inYear, useShortMonthName = false) => {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists("dateFormat", Lang[this.lang])) {
@@ -441,7 +442,7 @@ class Config {
     * @param dateTimeString DateTime string in ISO 8601 format. ex) "2019-09-19T05:06:51.364Z"
     * @param useShortMonthName If true, use shorted month names such as "Jan", "Aug"
     */
-    i18nDateTime = function (dateTimeString, useShortMonthName) {
+    i18nDateTime = (dateTimeString, useShortMonthName) => {
         const dateObj = new Date(dateTimeString.replace(' ', 'T')) // Make a Date object
         const month = dateObj.getMonth();
         const date = dateObj.getDate();
@@ -473,7 +474,7 @@ class Config {
     // }
 
     // Converts the strings split by a slash. It is assumed the second part of the slash is English.
-    i18nName = function (inString) {
+    i18nName = (inString) => {
         let returnStr = "";
 
         if (typeof inString !== 'undefined' && inString !== null) {
@@ -501,7 +502,7 @@ class Config {
     // =======================================================================
 
     //Setting to AsyncStorage regardless of its existence
-    setToStorage = function (keyToUpdate, valToUpdate) {
+    setToStorage = (keyToUpdate, valToUpdate) => {
         this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate, 'AsyncStorage: ', AsyncStorage);
 
         return new Promise((resolve, reject) => {
@@ -570,7 +571,7 @@ class Config {
     offersUpdatedListeners = [];
 
     // Convenience function to add to offersUpdatedListeners. The newListeners should be handlers (functions!).
-    addOffersUpdatedListener = function (newListener) {
+    addOffersUpdatedListener = (newListener) => {
         this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the offersUpdatedListeners array.
         const idxListener = this.offersUpdatedListeners.indexOf(newListener);  // Check to see if the newListener is already in the offersUpdatedListeners list.
@@ -583,7 +584,7 @@ class Config {
     };
 
     // Convenience function to remove from offersUpdatedListeners. The newListeners should be handlers (functions!).
-    removeOffersUpdatedListener = function (newListener) {
+    removeOffersUpdatedListener = (newListener) => {
         this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersUpdatedListeners.length:", this.offersUpdatedListeners.length);
         // Toggle the existence of a listener within the offersUpdatedListeners array.
         const idxListener = this.offersUpdatedListeners.indexOf(newListener);  // Check to see if the newListener is already in the offersUpdatedListeners list.
@@ -594,7 +595,7 @@ class Config {
     };
 
     // Convenience function to notify everyone on the offersUpdatedListeners list.
-    notifyOffersUpdatedListeners = function () {
+    notifyOffersUpdatedListeners = () => {
         this.log(3, "Config: notifyOffersUpdatedListeners.");
         for (let i = 0; i < this.offersUpdatedListeners.length; i++) {
             if (typeof this.offersUpdatedListeners[i] === 'function') this.offersUpdatedListeners[i]();

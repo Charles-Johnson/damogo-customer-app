@@ -12,8 +12,9 @@ export type StoreOffersType = { store: Store, offers: Offer[], sold_out: Offer[]
 
 class ApiConn {
 
-    // Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'.
-    // Returns a Promise from the JS fetch.
+    /**
+     * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
+     */
     fetchJson = function (address: string, type: string, bodyObj: object): Promise<object> {
         Config.log(3, "ApiConn: fetchJson: address:", Config.apiUrl + address, "bodyObj:", bodyObj);
 
@@ -61,7 +62,13 @@ class ApiConn {
                 })
         });
     };
-
+    /**
+     * Get all the stores and notify through _newOffersReceived
+     * @param route get_stores
+     * @param session_id Config.sessionToken
+     * @param params.filter JSON.parse(Config.filters)
+     * @param params.search_entry Config.filterSearch
+     */
     getStores = () => {
         Config.log(3, "ApiConn: getStores.");
 
@@ -91,10 +98,10 @@ class ApiConn {
         else {
             this.fetchJson('damogo_cust/store', 'POST', jsonObj)
                 .then((result) => {
-                    // Config.log(5, "ApiConn: getStores: result:", result);
+                    Config.log(5, "ApiConn: getStores: result:", result);
                     // if (result.length > 0) this._newOffersReceived(result);
                     // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
-                    this._newOffersReceived(result);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
+                    this._newOffersReceived(result as Store[]);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
                 })
                 .catch((error) => {
                     // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
@@ -105,9 +112,14 @@ class ApiConn {
                 });
         }
     }
-
-    _newOffersReceived = function (inOffers?: Store[]) {
-        // Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
+    /**
+     * @Check if incoming offers are not undefined or null
+     * @Determine distances for all items.
+     * @Applying filters via Config.applyFilters()
+     * @Notifying Listeners via Config.notifyOffersUpdatedListeners()
+     */
+    _newOffersReceived = function (inOffers?: Store[]): void {
+        Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
 
         if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
 
@@ -115,7 +127,7 @@ class ApiConn {
         for (let i = 0; i < inOffers.length; i++) {
             // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
             if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i].lat !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
-                inOffers[i].distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(inOffers[i].lat), parseFloat(inOffers[i].lon)).toFixed(1);
+                inOffers[i].distance = GeoDistance.distance(Config.lat, Config.lon, inOffers[i].lat, inOffers[i].lon).toFixed(1);
             }
             else inOffers[i].distance = 0;
         }
@@ -126,8 +138,47 @@ class ApiConn {
         Config.applyFilters(); // Filter/Sort the lift before notifying everyone!
         Config.notifyOffersUpdatedListeners();  // Let everyone know there's new data!
     }
+    /**
+     * Mark order as picked up by receipt code and store id
+     * @param route pickedup_order
+     * @param session_id Config.sessionToken
+     * @param params.receipt_code
+     * @param params.store_id
+     */
+    pickupOrderByReceiptCode = (inReceiptCode: string, storeId:string) => {
+        Config.log(3, "ApiConn: pickupOrderByReceiptCode: inReceiptCode:", inReceiptCode);
 
-    addRating = function (inStoreId, inOrderId, inScore) {
+        const jsonObj = {
+            route: 'pickedup_order',
+            session_id: Config.sessionToken,
+            params: {
+                receipt_code: inReceiptCode,
+                store_id: storeId
+            }
+        }
+        return new Promise((resolve, reject) => {
+            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
+                .then((result) => {
+                    Config.log(5, "ApiConn: pickupOrderByReceiptCode: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
+
+    }
+    /**
+     * Adding a rating to a store
+     * @param route add_rating
+     * @param session_id Config.sessionToken
+     * @param params.store_id inStoreId
+     * @param params.order_id inOrderId
+     * @param params.rating_score inScore
+     */
+    addRating = (inStoreId: number, inOrderId: number, inScore: number) => {
         Config.log(3, "ApiConn: addRating: inStoreId:", inStoreId, "inOrderId:", inOrderId, "inScore:", inScore);
 
         const jsonObj = {
@@ -154,7 +205,11 @@ class ApiConn {
                 });
         });
     }
-
+    /**
+     * Get all favs
+     * @param route get_favorites
+     * @param sesion_id Config.sesionToken
+     */
     getAllFavorites = (): Promise<Store[]> => {
         Config.log(3, "ApiConn: getAllFavorites.");
 
@@ -178,7 +233,10 @@ class ApiConn {
                 });
         });
     }
-
+    /**
+     * @param route get_favorites_ids
+     * @param sesion_id Config.sesionToken
+     */
     loadFavorites = (): Promise<undefined> => {
         Config.log(3, "ApiConn: loadFavorites.");
 

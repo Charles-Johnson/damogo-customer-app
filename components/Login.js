@@ -288,56 +288,56 @@ export default class Login extends React.Component {
             console.error(e);
         }
     }
-    // loginWithGoogle = async (signUpStatus) => {
-    //     if (!this.state.phoneNumGoogle && signUpStatus) {
-    //         this.setState({ phoneModal: true, requestLoading: false });
-    //         return;
-    //     }
+    loginWithGoogle = async (signUpStatus) => {
+        // if (!this.state.phoneNumGoogle && signUpStatus) {
+        //     this.setState({ phoneModal: true, requestLoading: false });
+        //     return;
+        // }
 
-    //     this.setState({ phoneModal: false, requestLoading: true });
-    //     try {
-    //         await GoogleSignin.hasPlayServices();
-    //         await GoogleSignin.configure({
-    //             scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
-    //             webClientId: '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
-    //             forceConsentPrompt: false, // [Android] if you want to show the authorization prompt at each login.
-    //         });
+        // this.setState({ phoneModal: false, requestLoading: true });
+        // try {
+        //     await GoogleSignin.hasPlayServices();
+        //     await GoogleSignin.configure({
+        //         scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
+        //         webClientId: '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
+        //         forceConsentPrompt: false, // [Android] if you want to show the authorization prompt at each login.
+        //     });
 
-    //         const data = await GoogleSignin.signIn();
-    //         const credential = firebase.auth.GoogleAuthProvider.credential(data.idToken, data.accessToken)
-    //         const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
-    //         var idTokenResult = await firebaseUserCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
+        //     const data = await GoogleSignin.signIn();
+        //     const credential = firebase.auth.GoogleAuthProvider.credential(data.idToken, data.accessToken)
+        //     const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
+        //     var idTokenResult = await firebaseUserCredential.user.getIdTokenResult();  // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
 
-    //         if (signUpStatus && this.state.phoneNumGoogle) {
-    //             await ApiConn.signUp(idTokenResult.claims.name, this.state.phoneNumGoogle, idTokenResult.claims.email);
-    //         }
+        //     if (signUpStatus && this.state.phoneNumGoogle) {
+        //         await ApiConn.signUp(idTokenResult.claims.name, this.state.phoneNumGoogle, idTokenResult.claims.email);
+        //     }
 
-    //         var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-    //         if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
-    //             await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
-    //             var profileData = await ApiConn.checkinAndGetProfile();
-    //             if (Config.setAppData(profileData)) {
-    //                 ApiConn.getStores([]);
-    //                 await ApiConn.loadFavorites();  // Load the user favorites.
-    //                 this.resetToMainDrawer();
-    //             }
-    //             else {
-    //                 this.setState({ requestLoading: false, });
-    //                 throw { message: "Could not determine user." };
-    //             }
-    //         }
-    //         else {  // User exists, but the login already exists?
-    //             this.setState({ requestLoading: false });  // Always close this box after doing our work.
-    //             Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-    //         }
-    //     } catch (error) {
-    //         if (error === '{"status":"ERR_05","message":"Session Error","result":[]}') {
-    //             this.loginWithGoogle(true)
-    //         }
-    //         this.setState({ phoneNumGoogle: '', requestLoading: false })
-    //         // console.log(error)
-    //     }
-    // }
+        //     var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
+        //     if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+        //         await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+        //         var profileData = await ApiConn.checkinAndGetProfile();
+        //         if (Config.setAppData(profileData)) {
+        //             ApiConn.getStores([]);
+        //             await ApiConn.loadFavorites();  // Load the user favorites.
+        //             this.resetToMainDrawer();
+        //         }
+        //         else {
+        //             this.setState({ requestLoading: false, });
+        //             throw { message: "Could not determine user." };
+        //         }
+        //     }
+        //     else {  // User exists, but the login already exists?
+        //         this.setState({ requestLoading: false });  // Always close this box after doing our work.
+        //         Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
+        //     }
+        // } catch (error) {
+        //     if (error === '{"status":"ERR_05","message":"Session Error","result":[]}') {
+        //         this.loginWithGoogle(true)
+        //     }
+        //     this.setState({ phoneNumGoogle: '', requestLoading: false })
+        //     console.log(error)
+        // }
+    }
 
     showTerms = () => {
         this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });

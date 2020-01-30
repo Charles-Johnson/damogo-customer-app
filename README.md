@@ -12,7 +12,10 @@ export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$ANDROID_HO
 - Create a virtual device from Android Studio in order to use the Android Emulator
 - Java 8 with Hopspot JVM (recommended to install [OpenJDK](https://adoptopenjdk.net))
 - XCode from App Store
-- CocoaPods (`sudo gem install cocoapods -v 1.6.1`)
+> Uninstall other versions of pod if you had before. Having multiple versions can break the build in certain cases
+`for i in $( gem list --local --no-version | grep cocoapods ); do sudo gem uninstall $i; done`
+- Then remove pod cache `rm -rf ~/.cocoapods/`
+- CocoaPods (`sudo gem install cocoapods -v 1.8.4`)
 - React Native CLI: (`npm install -g react-native-cli`)
 
 To install project dependencies: 
