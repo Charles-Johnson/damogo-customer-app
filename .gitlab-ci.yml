@@ -11,8 +11,12 @@ dependencies:
     paths:
       - node_modules
     expire_in: 2 hours
+  only:
+    - merge_requests
 
 typescript: # << new job 
   stage: transpilation
   script:
     - npx tsc --skipLibCheck
+  only:
+    - merge_requests
