@@ -20,11 +20,6 @@ interface Props {
     text: string;
 
 }
-
-interface State {
-    orderPickedUp: boolean
-}
-
 const screenWidth: number = Dimensions.get("screen").width;
 const fullLength: number = screenWidth * .8;
 const buttonSize: number = 80;
@@ -33,17 +28,13 @@ const halfLength: number = fullLength / 2;
 const fourthLength: number = fullLength / 4 - buttonSize;
 const minPosition: number = -3;
 /**
- * Calls onDone whenever swipe event if finished. Looking at the velocity of the swipe and distance. Acceptsd if its more than half or more than fourth with enough velocity.
+ * Calls onDone whenever swipe event if finished. Looking at the velocity of the swipe and distance. Accepts if its more than half or more than fourth with enough velocity.
  * IMPORTANT: do not render this element if the order is already received
- * Returning null after 2000ms with animated fading. If you are unmounting this on onDone do it after 2000ms
  * @param onDone function that is called on swiping
  * @param text text displayed in the middle
  */
-export default class DGSlider extends React.Component<Props, State> {
-    state: State = {
-        orderPickedUp: false
-    };
-    opacityValue: Animated.Value = new Animated.Value(1);
+export default class DGSlider extends React.Component<Props> {
+
     _previousLeft: number = minPosition;
     left: Animated.Value = new Animated.Value(minPosition);
 
@@ -81,19 +72,10 @@ export default class DGSlider extends React.Component<Props, State> {
             Alert.alert("Done")
             // Do whatever to thank the user
             this.props.onDone();
-            Animated.parallel([
-                Animated.timing(this.left, {
-                    toValue: fullSwipeLength,
-                    duration: 300,
-                }),
-                Animated.timing(this.opacityValue, {
-                    toValue: 0,
-                    duration: 2000,
-                })
-            ]).start()
-            setTimeout(() => {
-                this.setState({ orderPickedUp: true });
-            }, 2300);
+            Animated.timing(this.left, {
+                toValue: fullSwipeLength,
+                duration: 300,
+            }).start()
         } else {
             Animated.timing(this.left, {
                 toValue: minPosition,
@@ -115,8 +97,8 @@ export default class DGSlider extends React.Component<Props, State> {
     });
 
     render() {
-        return (!this.state.orderPickedUp ?
-            <Animated.View style={[styles.mainContainer, { opacity: this.opacityValue }]}>
+        return (
+            <Animated.View style={styles.mainContainer}>
                 <View style={styles.swipeBorder} >
                     <Animated.View style={[styles.runningCircle, { transform: [{ translateX: this.left }] }]}
                         {...this._panResponder.panHandlers}>
@@ -124,8 +106,6 @@ export default class DGSlider extends React.Component<Props, State> {
                 </View>
                 <View style={{ zIndex: 1, position: 'absolute' }}><DGText style={{ textAlign: 'center', }}>{this.props.text}</DGText></View>
             </Animated.View >
-            :
-            null
         )
     }
 }
