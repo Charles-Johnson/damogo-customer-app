@@ -8,7 +8,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
-import Lang from './Lang';
+import Lang, { supportedLans } from './Lang';
 import { Navigation } from '../StoreOffers';
 
 const BuildConfig = require('../../build.json');
@@ -385,7 +385,7 @@ class Config {
     }
 
     // Formats time in the regional preference.
-    i18nTime = (inString:string) => {
+    i18nTime = (inString: string) => {
         let returnStr = inString;
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
@@ -487,6 +487,23 @@ class Config {
     }
 
     // Toggling between languages.
+    setLanguage(lang) {
+        if (lang === "ko") {
+
+            console.log('coming lan ', lang)
+        }
+        return this.setToStorage("lang", lang)
+
+        // if (supportedLans.includes(lang) && this.lang !== lang) {
+        //     return this.setToStorage("lang", lang)
+        // }
+        // if (!supportedLans.includes(lang)) {
+        //     return Promise.reject(new Error({ code: "InvalidLangauge", message: "This languages does not exist" }))
+        // }
+        // if (lang === this.lang) {
+        //     return Promise.resolve({ code: "AlreadyActive", message: "'This language is already active'" })
+        // }
+    }
     toggleLanguage() {
         if (this.lang === "en") {
             return this.setToStorage("lang", "ko")

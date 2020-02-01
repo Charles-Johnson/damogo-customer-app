@@ -649,3 +649,4 @@ class Lang {
 }
 
 export default new Lang();
+export const supportedLans = ['en', 'ko'] 
