@@ -10,7 +10,8 @@ import {
     TouchableWithoutFeedback,
     FlatList,
     ScrollView,
-    Alert
+    Alert,
+    StatusBar
 } from 'react-native';
 
 // import Config from './Config';
@@ -35,7 +36,7 @@ export default class DGPhoneVerification extends React.Component {
         super(props);
         this.state = {
             phoneNum: "", // Number input
-            timerActive: null, // Number input
+            timerActive: null, // null = otp is not sent yet
             verificationEditable: false, // disabled/enabled confirm input
             phoneNumVerification: "", // verification code
             verificationId: '', // verification id for verification
@@ -130,7 +131,16 @@ export default class DGPhoneVerification extends React.Component {
                 });
         }
     };
-
+    letter = "Z"
+    renderLetter = (letter) => {
+        if (this.letter !== letter && letter >= "A" && letter <= "Z") {
+            //We need to check if letter belongs to  Set { A, Z } to avoid special character countries
+            this.letter = letter
+            return (
+                <DGText style={{ paddingTop: 30, marginHorizontal: 20, color: Styles.colors.medBlue3, fontWeight: 'bold' }}>{letter}</DGText>
+            )
+        }
+    }
 
     render() {
         const { timerActive } = this.state;
@@ -209,16 +219,23 @@ export default class DGPhoneVerification extends React.Component {
                     <TouchableOpacity
                         activeOpacity={1}
                         onPressOut={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}
-                        style={{ alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                        style={{ alignItems: 'center', justifyContent: 'center', height: '100%', backgroundColor: '#FFFFFF', }}>
                         <TouchableWithoutFeedback >
-
                             <View
                                 // onStartShouldSetResponder={() => true}
-                                style={{ width: '80%', height: '60%', backgroundColor: Styles.colors.lightBlue1, alignItems: 'center', borderRadius: 10 }}>
+                                style={{ paddingTop: 50, width: '100%', height: '100%', alignItems: 'center', borderRadius: 10, }}>
                                 <DGTextInput
-                                    styleWrapper={{ width: '70%', marginVertical: 10 }}
+                                    styleWrapper={{ marginVertical: 10, paddingHorizontal: 40, paddingVertical: 5, borderRadius: 0, backgroundColor: '#FFFFFF' }}
                                     value={this.state.searchCC}
-                                    placeholder={"Search"}
+                                    placeholder={Config.i18n("searchPlaceHolder")}
+                                    icon={'\uf053'}
+                                    iconClick={() => this.setState({ pickerVisible: !this.state.pickerVisible })}
+                                    iconStyle={{ fontSize: 25, width: 30, color: Styles.colors.medBlue3 }}
+                                    iconWrapperStyle={{ width: 30, }}
+                                    iconRightStyle={{ fontSize: 22, color: Styles.colors.medBlue3 }}
+                                    iconRight={'\uf002'}
+                                    iconRightWrapperStyle={{ width: 30, }}
+                                    // iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
                                     onChangeText={(currText) => {
                                         this.setState({ searchCC: currText }, () => {
                                             this.filteredCountries = this.allCountries.filter(eachItem => eachItem.indexOf(currText) >= 0);
@@ -226,22 +243,29 @@ export default class DGPhoneVerification extends React.Component {
                                         });
                                     }} />
                                 <FlatList
+                                    // showsVerticalScrollIndicator={false}
                                     data={this.filteredCountries}
                                     renderItem={({ item }) =>
-                                        <TouchableOpacity
-                                            style={{ borderBottomColor: Styles.colors.textInputBorder, borderBottomWidth: 1, paddingVertical: 15, }}
-                                            onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible, cc: countryCode[item]["dial_code"] }) }}>
-                                            <Text style={{ color: 'black' }}>{`${countryCode[item]['flag']} ${item} (${countryCode[item]['dial_code']})`}</Text>
-                                        </TouchableOpacity>}
+                                        <View>
+                                            {this.renderLetter(item[0])}
+                                            <TouchableOpacity
+                                                style={{ borderBottomColor: Styles.colors.textInputBorder, borderBottomWidth: 1, paddingVertical: 15, marginHorizontal: 20, }}
+                                                onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible, cc: countryCode[item]["dial_code"] }) }}>
+                                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', }}>
+                                                    <Text style={{ color: Styles.colors.textGrey, fontSize: 12, fontWeight: 'bold' }}>
+                                                        {item}
+                                                    </Text>
+                                                    <Text style={{ color: 'black', fontWeight: 'bold', fontSize: 12 }}>
+                                                        {countryCode?.[item]?.['dial_code']}
+                                                    </Text>
+                                                </View>
+                                            </TouchableOpacity>
+                                        </View>
+                                    }
                                     keyExtractor={item => item}
-                                    style={{ marginTop: 15, width: '100%', height: '80%' }}
+                                    style={{ marginTop: 15, width: '100%', height: '100%' }}
                                     contentContainerStyle={{ overflow: 'hidden', borderWidth: 0, }}
                                     extraData={this.state.refreshToggle}
-                                />
-                                <DGButton
-                                    style={[styles.loginButton, { marginVertical: 15 }]}
-                                    text={Config.i18n("alertCancel")}
-                                    onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}
                                 />
                             </View>
                         </TouchableWithoutFeedback>

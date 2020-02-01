@@ -1,12 +1,11 @@
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
-// TODO: Test on android
+// TODO: Test on android && check other solutions
 const OutsideClickWrapper = ({ onOutsideClick, visible, children }) => {
-    const handleClick = () => visible && onOutsideClick ? onOutsideClick() : {}
-    const zIndex = visible ? 1 : 0
+
     return visible ?
-        <View style={[styles.wrapper, { zIndex }]}
-            onTouchEnd={handleClick}
+        <View style={[styles.wrapper]}
+            onTouchEnd={() => onOutsideClick && onOutsideClick()}
         >
             {children}
         </View>
@@ -22,6 +21,7 @@ const styles = StyleSheet.create({
         right: 0,
         left: 0,
         top: 0,
+        zIndex: 2,
         bottom: 0,
     }
 })

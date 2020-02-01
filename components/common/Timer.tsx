@@ -1,5 +1,6 @@
 import { Text, View, StyleSheet } from 'react-native'
 import React, { useEffect, useState } from 'react'
+import Styles from './Styles'
 
 type Props = {
     time: number,
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-end',
         fontSize: 14,
         paddingRight: 10,
-        color: '#000'
+        color: Styles.colors.textRed
     }
 });
 

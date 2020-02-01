@@ -105,6 +105,7 @@ class Lang {
                 loginTitle: '음식을 구하러\n가볼까요?',
                 loginText: '회원가입이 필요합니다.',
                 text: '회원가입이 필요합니다.',
+                searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -427,6 +428,7 @@ class Lang {
                 alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
                 loginTitle: '음식을 구하러\n가볼까요?',
                 loginText: '회원가입이 필요합니다.',
+                searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',
