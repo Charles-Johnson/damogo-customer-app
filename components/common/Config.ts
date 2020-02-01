@@ -488,21 +488,11 @@ class Config {
 
     // Toggling between languages.
     setLanguage(lang) {
-        if (lang === "ko") {
 
-            console.log('coming lan ', lang)
+        if (supportedLans.includes(lang) && this.lang !== lang) {
+            return this.setToStorage("lang", lang)
         }
-        return this.setToStorage("lang", lang)
-
-        // if (supportedLans.includes(lang) && this.lang !== lang) {
-        //     return this.setToStorage("lang", lang)
-        // }
-        // if (!supportedLans.includes(lang)) {
-        //     return Promise.reject(new Error({ code: "InvalidLangauge", message: "This languages does not exist" }))
-        // }
-        // if (lang === this.lang) {
-        //     return Promise.resolve({ code: "AlreadyActive", message: "'This language is already active'" })
-        // }
+        return Promise.reject(new Error({ code: "InvalidException", message: "This language is already active or does not exist" }))
     }
     toggleLanguage() {
         if (this.lang === "en") {

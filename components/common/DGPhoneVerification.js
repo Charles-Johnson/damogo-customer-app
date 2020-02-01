@@ -137,7 +137,7 @@ export default class DGPhoneVerification extends React.Component {
             //We need to check if letter belongs to  Set { A, Z } to avoid special character countries
             this.letter = letter
             return (
-                <DGText style={{ paddingTop: 30, marginHorizontal: 20, color: Styles.colors.medBlue3, fontWeight: 'bold' }}>{letter}</DGText>
+                <DGText style={{ paddingTop: letter === "A" ? 0 : 30, marginHorizontal: 20, color: Styles.colors.medBlue3, fontWeight: 'bold' }}>{letter}</DGText>
             )
         }
     }
@@ -225,10 +225,11 @@ export default class DGPhoneVerification extends React.Component {
                                 // onStartShouldSetResponder={() => true}
                                 style={{ paddingTop: 50, width: '100%', height: '100%', alignItems: 'center', borderRadius: 10, }}>
                                 <DGTextInput
-                                    styleWrapper={{ marginVertical: 10, paddingHorizontal: 40, paddingVertical: 5, borderRadius: 0, backgroundColor: '#FFFFFF' }}
+                                    styleWrapper={{ marginVertical: 10, paddingHorizontal: 40, paddingVertical: 5, borderRadius: 0, backgroundColor: '#FFFFFF', borderTopWidth: 0, borderColor: '#F4F4F4' }}
                                     value={this.state.searchCC}
                                     placeholder={Config.i18n("searchPlaceHolder")}
                                     icon={'\uf053'}
+                                    // style={{ borderTopWidth: 0 }}
                                     iconClick={() => this.setState({ pickerVisible: !this.state.pickerVisible })}
                                     iconStyle={{ fontSize: 25, width: 30, color: Styles.colors.medBlue3 }}
                                     iconWrapperStyle={{ width: 30, }}
@@ -249,7 +250,7 @@ export default class DGPhoneVerification extends React.Component {
                                         <View>
                                             {this.renderLetter(item[0])}
                                             <TouchableOpacity
-                                                style={{ borderBottomColor: Styles.colors.textInputBorder, borderBottomWidth: 1, paddingVertical: 15, marginHorizontal: 20, }}
+                                                style={{ borderBottomColor: Styles.colors.textInputBorder, borderBottomWidth: 0.5, paddingVertical: 15, marginHorizontal: 20, borderColor: '#E8E8E8' }}
                                                 onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible, cc: countryCode[item]["dial_code"] }) }}>
                                                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', }}>
                                                     <Text style={{ color: Styles.colors.textGrey, fontSize: 12, fontWeight: 'bold' }}>
