@@ -1,7 +1,6 @@
 import React from 'react';
 import {
     StyleSheet,
-    Image,
     View,
     Text,
     // TextInput,
@@ -11,10 +10,10 @@ import {
     KeyboardAvoidingView,
     ScrollView,
     Linking,
-    Modal,
-    SafeAreaView
+    Dimensions,
 } from 'react-native'
 
+const { height } = Dimensions.get('window');
 // import { AccessToken, LoginManager } from 'react-native-fbsdk';
 // import { GoogleSignin, statusCodes } from 'react-native-google-signin';
 import firebase from 'react-native-firebase';
@@ -247,12 +246,12 @@ export default class Login extends React.Component {
 
     };
 
-    renderSnsCircle = (inIcon, onPress) => {
+    renderSnsCircle = (inIcon, onPress, ownStyle) => {
         return (
             <TouchableOpacity
                 style={styles.snsIconWrapper}
                 onPress={() => { onPress() }}>
-                <Text style={styles.snsIcon}>{inIcon}</Text>
+                <Text style={ownStyle || styles.snsIcon}>{inIcon}</Text>
             </TouchableOpacity>
         );
     }
@@ -338,7 +337,12 @@ export default class Login extends React.Component {
         //     console.log(error)
         // }
     }
-
+    loginWithEmail = () => {
+        this.setState({
+            phoneLoginToggle: !this.state.phoneLoginToggle,
+            email: ""
+        })
+    }
     showTerms = () => {
         this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
     };
@@ -346,10 +350,34 @@ export default class Login extends React.Component {
     showPrivacy = () => {
         this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") });
     };
-
+    showCondition = screen => {
+        const key = screen === "PrivacyPolicy" ? "privacyPolicy" : "termsAndConditions"
+        this.props.navigation.navigate(screen, { name: Config.i18n(key) });
+    };
     closeModal = () => {
         this.setState({ phoneModal: false })
     };
+    renderDisclaimer = () => {
+        const disclaimer = Config.i18n("disclaimer") || []
+        return (
+            <View style={styles.disclaimerWrapper}>
+                <Text>
+                    {disclaimer.map(claim => {
+                        const isString = typeof claim === "string"
+                        return isString ?
+                            <DGText key={claim} style={styles.disclaimerText}>{claim}</DGText> :
+                            <DGText
+                                key={claim.text}
+                                onPress={() => this.showPrivacy(claim.name)}
+                                style={[styles.disclaimerText, { textDecorationLine: 'underline' }]}
+                            >
+                                {claim.text}
+                            </DGText>
+                    })}
+                </Text>
+            </View>
+        )
+    }
 
     render() {
         if (this.state.requestLoading) {
@@ -372,17 +400,13 @@ export default class Login extends React.Component {
                                 textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                                 onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }}
                             />
-                            <View style={styles.logoBannerWrapper}>
-                                <Image
-                                    style={styles.logoImg}
-                                    resizeMode='contain'
-                                    source={Config.images.damogoLogo} />
-                                {/* <Text style={styles.boldBlueText}>{Config.i18n("signInText")}</Text> */}
-                            </View>
+                            <DGText style={styles.mainTitle}>{Config.i18n("loginTitle")}</DGText>
+                            <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n("loginText")}</DGText>
                             {this.state.phoneLoginToggle ?
                                 <DGPhoneVerification
                                     onDone={(sessionReceived) => { this.onLoginWithPhone(sessionReceived) }}
-                                    setLoading={(val) => { this.setState({ requestLoading: val }) }} /> :
+                                    setLoading={(val) => { this.setState({ requestLoading: val }) }}
+                                /> :
                                 <React.Fragment>
                                     <DGTextInput
                                         style={styles.inputEmail}
@@ -427,7 +451,33 @@ export default class Login extends React.Component {
                                         onPress={this.createAccount}
                                     />
                                 </React.Fragment>}
-                            <View style={styles.disclaimerWrapper}>
+
+                            <View style={styles.snsWrapper}>
+                                <View style={styles.snsTitle}>
+                                    <View style={{ height: 1, backgroundColor: Styles.colors.midGrey4, flex: 1 }} />
+                                    <Text style={styles.loginWithText}>{Config.i18n("signupWith")}</Text>
+                                    <View style={{ height: 1, backgroundColor: Styles.colors.midGrey4, flex: 1 }} />
+                                </View>
+                                <View style={styles.snsRow}>
+                                    {/* <TouchableOpacity
+                                        style={this.state.phoneLoginToggle ? styles.snsIconWrapper : styles.snsIconWrapperEnabled}
+                                        onPress={() => {
+                                            this.setState({
+                                                phoneLoginToggle: !this.state.phoneLoginToggle,
+                                                email: ""
+                                            })
+                                        }}>
+                                        <Text style={this.state.phoneLoginToggle ? styles.snsNobrand : styles.snsNobrandEnabled}>{'\uf0e0'}</Text>
+                                    </TouchableOpacity> */}
+                                    {this.renderSnsCircle('\uf0e0', this.loginWithEmail, styles.snsNobrand)}
+                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
+                                    {this.renderSnsCircle('\uf39e', this.loginWithFacebook)}
+                                    {/* {this.renderSnsCircle('\uf16d')} */}
+                                    {/* {this.renderSnsCircle('\uf099')} */}
+                                </View>
+                            </View>
+                            {this.renderDisclaimer()}
+                            {/* <View style={styles.disclaimerWrapper}>
                                 <View><DGText style={styles.disclaimerText}>{Config.i18n("disclaimer1")}</DGText></View>
                                 <View style={styles.disclaimerLine}>
                                     <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2a")}</DGText>
@@ -440,28 +490,7 @@ export default class Login extends React.Component {
                                     </TouchableOpacity>
                                     <DGText style={styles.disclaimerText}>{Config.i18n("disclaimer2c")}</DGText>
                                 </View>
-                            </View>
-                            <View style={styles.snsWrapper}>
-                                <View style={styles.snsTitle}>
-                                    <Text style={styles.boldBlueText}>{Config.i18n("signupWith")}</Text>
-                                </View>
-                                <View style={styles.snsRow}>
-                                    <TouchableOpacity
-                                        style={this.state.phoneLoginToggle ? styles.snsIconWrapper : styles.snsIconWrapperEnabled}
-                                        onPress={() => {
-                                            this.setState({
-                                                phoneLoginToggle: !this.state.phoneLoginToggle,
-                                                email: ""
-                                            })
-                                        }}>
-                                        <Text style={this.state.phoneLoginToggle ? styles.snsNobrand : styles.snsNobrandEnabled}>{'\uf0e0'}</Text>
-                                    </TouchableOpacity>
-                                    {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                                    {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
-                                    {/* {this.renderSnsCircle('\uf16d')} */}
-                                    {/* {this.renderSnsCircle('\uf099')} */}
-                                </View>
-                            </View>
+                            </View> */}
                         </KeyboardAvoidingView>
                     </ScrollView >
                     <TouchableOpacity
@@ -469,7 +498,6 @@ export default class Login extends React.Component {
                         onPress={this.continueWithoutLogin}
                     >
                         <Text style={styles.withoutLogin}>{Config.i18n("viewWithoutLogin")}</Text>
-                        <Text style={styles.arrowRight}>{'\uf061'}</Text>
                     </TouchableOpacity>
                 </View >
             )
@@ -482,29 +510,32 @@ const styles = StyleSheet.create({
         // flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        // position: 'absolute',
-        // top: 0,
-        // left: 0,
-        // bottom: 0,
-        // right: 0,
         backgroundColor: Styles.colors.backgroundWhite,
         // backgroundColor: 'blue',
     },
-    logoBannerWrapper: {
-        // marginTop: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingBottom: 15,
+    mainTitle: {
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        width: '80%',
+        fontSize: height / 30,
+        lineHeight: height / 20,
+        fontWeight: 'bold',
+    },
+    subTitle: {
+        fontWeight: 'normal',
+        fontSize: 15,
+        color: Styles.colors.textGrey,
+        paddingBottom: height / 20,
     },
     logoImg: {
         height: 70,
         width: 250,
     },
-    boldBlueText: {
-        marginTop: 25,
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 14,
-        color: Styles.colors.textBlue,
+    loginWithText: {
+        fontSize: 13,
+        lineHeight: 16,
+        marginHorizontal: 15,
+        color: '#707070',
     },
     loginSection: {
         justifyContent: 'center',
@@ -518,7 +549,6 @@ const styles = StyleSheet.create({
     },
     forgotWrapper: {
         width: 300,
-        // backgroundColor: 'pink',
     },
     forgotText: {
         fontFamily: Styles.fonts.mainFontRegular,
@@ -552,14 +582,21 @@ const styles = StyleSheet.create({
         color: Styles.colors.textBlue,
     },
     disclaimerWrapper: {
-        alignItems: 'center',
+        width: '80%',
+        fontSize: 12,
+        marginTop: 20,
+        marginBottom: 10,
     },
     disclaimerText: {
-        fontSize: 11,
+        fontSize: 12,
+        color: Styles.colors.textGrey,
+        lineHeight: 20,
+        letterSpacing: 1,
     },
     disclaimerLine: {
         flexDirection: 'row',
-        margin: 5,
+        marginTop: 5
+        // margin: 5,
     },
     snsWrapper: {
         justifyContent: 'center',
@@ -569,12 +606,12 @@ const styles = StyleSheet.create({
         marginTop: 20,
         flexDirection: 'row',
         justifyContent: 'space-around',
-        width: 275,
     },
     snsIconWrapper: {
         borderWidth: 1,
         borderColor: Styles.colors.separatorGrey,
         borderRadius: 50,
+        marginHorizontal: 10,
         padding: 15,
         width: 55,
         justifyContent: 'center',
@@ -609,7 +646,8 @@ const styles = StyleSheet.create({
         position: 'absolute',
         bottom: 0,
         height: 50,
-        backgroundColor: Styles.colors.lightBlue1,
+        // backgroundColor: Styles.colors.lightBlue1,
+        backgroundColor: Styles.colors.lightGrey2,
         flexDirection: 'row',
         width: '100%',
         justifyContent: 'center',
@@ -618,12 +656,18 @@ const styles = StyleSheet.create({
     withoutLogin: {
         fontFamily: Styles.fonts.mainFontBold,
         fontSize: 14,
-        color: Styles.colors.textWhite,
+        color: Styles.colors.midGrey5,
     },
     arrowRight: {
         marginLeft: 20,
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 14,
         color: Styles.colors.textWhite,
+    },
+    snsTitle: {
+        flexDirection: 'row',
+        marginTop: 25,
+        alignItems: 'center',
+        width: '80%'
     }
 });

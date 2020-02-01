@@ -18,18 +18,24 @@ import Analytics from 'appcenter-analytics';
 import Styles from './Styles';
 import Config from './Config';
 import DGTextInput from './DGTextInput';
+import DGText from './DGText';
 import firebase from 'react-native-firebase';
 import { countryCode } from './CountryCode';
 import DGButton from './DGButton';
 import { thisTypeAnnotation } from '@babel/types';
 import ApiConn from '../services/ApiConn';
-
+import Timer from './Timer';
+const disabledStyle = {
+    borderColor: Styles.colors.midGrey4,
+    color: Styles.colors.midGrey4
+}
 
 export default class DGPhoneVerification extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
             phoneNum: "", // Number input
+            timerActive: null, // Number input
             verificationEditable: false, // disabled/enabled confirm input
             phoneNumVerification: "", // verification code
             verificationId: '', // verification id for verification
@@ -106,7 +112,7 @@ export default class DGPhoneVerification extends React.Component {
                         //  IOS AND ANDROID EVENTS
                         // ------------------------
                         case firebase.auth.PhoneAuthState.CODE_SENT: // or 'sent'
-                            this.setState({ verificationEditable: true, verificationId: phoneAuthSnapshot.verificationId });
+                            this.setState({ verificationEditable: true, timerActive: true, verificationId: phoneAuthSnapshot.verificationId });
                             break;
                         case firebase.auth.PhoneAuthState.ERROR: // or 'error'
                             Alert.alert(Config.i18n('wrongPhoneNumber'))
@@ -127,8 +133,75 @@ export default class DGPhoneVerification extends React.Component {
 
 
     render() {
+        const { timerActive } = this.state;
+
         return (
             <View style={styles.inputWrapper}>
+                <View style={{ flexDirection: 'row', width: '100%', alignItems: 'flex-end', marginVertical: 10 }}>
+                    <TouchableOpacity style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        height: '100%',
+                        justifyContent: 'center',
+                        borderBottomWidth: 1,
+                        borderBottomColor: Styles.colors.medBlue3,
+                        paddingHorizontal: 3
+                    }}
+                        onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}>
+                        <Text style={{ marginRight: 7, paddingTop: 5 }}>
+                            {this.state.cc}
+                        </Text>
+                        <Text style={{ fontFamily: Styles.fonts.awesomeSolid, color: Styles.colors.medBlue3 }}>
+                            {' \uf0dd'}
+                        </Text>
+                    </TouchableOpacity>
+                    <DGTextInput
+                        styleWrapper={styles.phoneWrapper}
+                        style={{ flex: 1, }}
+                        value={this.state.phoneNum}
+                        onChangeText={(val) => this.setState({ phoneNum: val })}
+                        onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
+                        // iconRight={"\uf1d8"}
+                        // iconRightClick={() => { this.sendOTP() }}
+                        // iconRightWrapperStyle={styles.iconRightWrapper}
+                        // iconRightStyle={styles.iconRight}
+                        placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
+                        keyboardType="numeric"
+                        textContentType='telephoneNumber'
+                        maxLength={20}
+                    />
+                    <View>
+                        <TouchableOpacity style={styles.langWrapper} onPress={this.sendOTP} disabled={timerActive}>
+                            <DGText style={[styles.sendCodeText, timerActive && disabledStyle]}>{timerActive === null ? 'Send' : 'Resend'}</DGText>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+                {/* <Text style={{ fontSize: 10, alignSelf: 'center' }}>Note: For now we only accept Korean phone numbers</Text> */}
+                <View style={styles.otpWrapper}>
+                    <DGTextInput
+                        style={{ width: '80%' }}
+                        value={this.state.phoneNumVerification}
+                        onChangeText={(val) => this.setState({ phoneNumVerification: val })}
+                        onEndEditing={() => this.setState({ phoneNumVerification: this.state.phoneNumVerification.trim() })}
+                        placeholder={Config.i18n("placeholderPhoneVerification")}
+                        editable={this.state.verificationEditable}
+                        maxLength={20}
+                        styleWrapper={[styles.otpInput, this.state.verificationEditable ? null : styles.textInputsDisabled]}
+                    />
+                    {timerActive &&
+                        <Timer time={300} onStop={() => this.setState({ timerActive: false })} />
+                    }
+                </View>
+
+                {this.state.phoneNumVerification ?
+                    <DGButton
+                        style={styles.loginButton}
+                        text={Config.i18n("buttonConfirm")}
+                        onPress={confirmCode}
+                        loading={this.state.loading}
+                    /> :
+                    <View style={styles.loginButtonDisabled} />
+                }
                 <Modal
                     animationType="slide"
                     transparent={true}
@@ -174,60 +247,6 @@ export default class DGPhoneVerification extends React.Component {
                         </TouchableWithoutFeedback>
                     </TouchableOpacity>
                 </Modal>
-                <View style={{ flexDirection: 'row', width: '100%', }}>
-                    <TouchableOpacity style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: Styles.colors.textInputBackground,
-                        borderRadius: 5,
-                        borderWidth: 1,
-                        borderColor: Styles.colors.textInputBorder,
-                        marginVertical: 3,
-                        paddingHorizontal: 3
-                    }}
-                        onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}>
-                        <Text>
-                            {this.state.cc}
-                        </Text>
-                        <Text style={{ fontFamily: Styles.fonts.awesomeSolid, }}>
-                            {' \uf0dd'}
-                        </Text>
-                    </TouchableOpacity>
-                    <DGTextInput
-                        styleWrapper={{ width: '100%', flex: 1 }}
-                        style={{ flex: 1, }}
-                        value={this.state.phoneNum}
-                        onChangeText={(val) => this.setState({ phoneNum: val })}
-                        onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
-                        iconRight={"\uf1d8"}
-                        iconRightClick={() => { this.sendOTP() }}
-                        iconRightWrapperStyle={styles.iconRightWrapper}
-                        iconRightStyle={styles.iconRight}
-                        placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
-                        keyboardType="numeric"
-                        icon={'\uf095'}
-                        textContentType='telephoneNumber'
-                        maxLength={20} />
-                </View>
-                {/* <Text style={{ fontSize: 10, alignSelf: 'center' }}>Note: For now we only accept Korean phone numbers</Text> */}
-                <DGTextInput
-                    // style={styles.textInputs}
-                    style={{ flex: 1 }}
-                    value={this.state.phoneNumVerification}
-                    onChangeText={(val) => this.setState({ phoneNumVerification: val })}
-                    onEndEditing={() => this.setState({ phoneNumVerification: this.state.phoneNumVerification.trim() })}
-                    placeholder={Config.i18n("placeholderPhoneVerification")}
-                    editable={this.state.verificationEditable}
-                    icon={'\uf084'}
-                    maxLength={20}
-                    styleWrapper={this.state.verificationEditable ? null : styles.textInputsDisabled} />
-                <DGButton
-                    style={this.state.phoneNumVerification !== '' ? styles.loginButton : styles.loginButtonDisabled}
-                    text={Config.i18n("buttonConfirm")}
-                    onPress={() => { this.state.phoneNumVerification !== '' ? this.confirmCode() : null }}
-                    loading={this.state.loading}
-                />
             </View >
         );
     }
@@ -246,16 +265,32 @@ const styles = StyleSheet.create({
         // borderColor: Styles.colors.textInputBorder,
         // margin: 3,
     },
-    iconRightWrapper: {
-        backgroundColor: Styles.colors.backgroundBlue,
-        borderRadius: 5,
+    otpWrapper: {
+        borderBottomWidth: 1,
+        flex: 1,
+        width: '100%',
+        flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
-        height: '100%',
-        width: 60,
-        textAlign: 'center',
-        flexDirection: 'row'
+        justifyContent: 'space-between',
+        borderBottomColor: Styles.colors.medBlue3,
     },
+    otpInput: {
+        borderWidth: 0,
+        margin: 0,
+        padding: 0,
+        borderRadius: 0,
+    },
+    phoneWrapper: {
+        width: '90%',
+        flex: 1,
+        borderWidth: 0,
+        borderRadius: 0,
+        margin: 0,
+        marginHorizontal: 10,
+        borderBottomWidth: 1,
+        borderColor: Styles.colors.medBlue3,
+    },
+
     iconRightWrapperDisabled: {
         backgroundColor: Styles.colors.lightBlue1,
         borderRadius: 5,
@@ -266,9 +301,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         flexDirection: 'row'
     },
-    iconRight: {
-        color: Styles.colors.textWhite
-    },
+
     iconWrapper: {
         width: 35,
         paddingLeft: 10,
@@ -285,7 +318,7 @@ const styles = StyleSheet.create({
         padding: 7,
     },
     textInputsDisabled: {
-        backgroundColor: Styles.colors.midGrey1,
+        color: Styles.colors.midGrey1,
     },
     loginButton: {
         marginTop: 15,
@@ -295,7 +328,26 @@ const styles = StyleSheet.create({
     loginButtonDisabled: {
         marginTop: 15,
         marginBottom: 10,
+        width: 200,
+        height: 40,
         width: 275,
-        backgroundColor: Styles.colors.disabledGrey
+    },
+    langWrapper: {
+        // justifyContent: 'center',
+        // alignItems: 'center',
+        // backgroundColor: 'red',
+    },
+    sendCodeText: {
+        fontSize: 12,
+        letterSpacing: 1,
+        lineHeight: 16,
+        textAlign: 'center',
+        paddingVertical: 10,
+        borderColor: Styles.colors.textGrey,
+        paddingHorizontal: 10,
+        color: Styles.colors.textGrey,
+        minWidth: 80,
+        borderWidth: 1,
+        borderRadius: 10,
     },
 });

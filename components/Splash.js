@@ -90,7 +90,8 @@ export default class Splash extends React.Component {
             }
         }
 
-        this.moveTo("Carousel");  // All is good -- probably first launch.
+        // this.moveTo("Carousel");  // All is good -- probably first launch.
+        this.moveTo("Login");  // All is good -- probably first launch.
     }
 
     moveTo(nextScreen) {

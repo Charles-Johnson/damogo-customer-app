@@ -73,6 +73,19 @@ class Lang {
                 disclaimer2b: "and",
                 disclaimer2c: "",
                 privacyPolicy: "Privacy Policy",
+                disclaimer: [
+                        "회원가입 시 ",
+                        {
+                                name: "PrivacyPolicy", // or link
+                                text: "다모고의 서비스 이용약관"
+                        },
+                        " 및 ",
+                        {
+                                name: "TermsConditions",
+                                text: "개인정보 처리방침"
+                        },
+                        "에\n동의하는 것으로 간주합니다."
+                ],
                 signupWith: "Sign up with",
                 signup: "Sign Up & Log In",
                 sendcode: "Confirm",
@@ -89,6 +102,9 @@ class Lang {
                 alertLoginErrorText: "Check your internet connection and please try again.",
                 notLoggedInTitle: "LOGIN!",
                 notLoggedInText: "Please login to use this feature.",
+                loginTitle: '음식을 구하러\n가볼까요?',
+                loginText: '회원가입이 필요합니다.',
+                text: '회원가입이 필요합니다.',
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -382,6 +398,19 @@ class Lang {
                 disclaimer2b: "및",
                 disclaimer2c: "동의합니다",
                 privacyPolicy: "개인 정보 처리 방침을",
+                disclaimer: [
+                        "회원가입 시 ",
+                        {
+                                name: "PrivacyPolicy", // or link
+                                text: "다모고의 서비스 이용약관"
+                        },
+                        " 및 ",
+                        {
+                                name: "TermsConditions",
+                                text: "개인정보 처리방침"
+                        },
+                        "에\n동의하는 것으로 간주합니다."
+                ],
                 signupWith: "다른 가입 방법으로:",
                 signup: "회원가입 및 로그인하기!",
                 sendcode: "확인",
@@ -396,6 +425,8 @@ class Lang {
                 alertBadLoginText: "다시 시도하거나 고객 지원팀에 문의해주세요",
                 alertLoginErrorTitle: "로그인 실패!",
                 alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
+                loginTitle: '음식을 구하러\n가볼까요?',
+                loginText: '회원가입이 필요합니다.',
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',
