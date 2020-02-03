@@ -176,7 +176,6 @@ class Config {
     // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
     initializeConfig = () => {
         this.log(3, "Config: initializeConfig.");
-        Analytics.trackEvent("App launched");
 
         if (typeof BuildConfig !== "undefined" && BuildConfig !== null) {
             if (this.exists("version", BuildConfig)) {
@@ -195,6 +194,7 @@ class Config {
 
             if (this.exists("paymentMode", BuildConfig)) { this.PAYMENT_MODE = BuildConfig.paymentMode; }
         }
+        Analytics.trackEvent("App launched", { "Version": this.versionNum });
 
 
         const positionOptions = {

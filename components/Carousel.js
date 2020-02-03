@@ -13,6 +13,7 @@ import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
 import { StackActions, NavigationActions } from 'react-navigation';
+import DGLanguageToggle from './common/DGLanguageToggle';
 
 const { height } = Dimensions.get('window');
 
@@ -53,6 +54,10 @@ export default class Carousel extends React.Component {
                 justifyContent: 'center',
                 alignItems: 'center',
             }}>
+                <DGLanguageToggle
+                    textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
+                    onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }} />
+
                 <View
                     style={{ position: 'absolute', top: 40, left: 35, zIndex: 3 }}>
                     <Text
@@ -67,7 +72,7 @@ export default class Carousel extends React.Component {
                 </View>
                 <View style={{
                     flex: 2,
-                    marginTop: height / 50,
+                    marginTop: height / 10,
                     marginBottom: height / 50,
                     justifyContent: 'center',
                     alignItems: 'center',

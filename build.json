@@ -3,7 +3,7 @@
         "status": "v",
         "major": 1,
         "minor": 4,
-        "maintenance": 1
+        "maintenance": 2
     },
     "debug": 0,
     "apiUrl": "https://damogoapi.damogo.co.kr/",
