@@ -18,7 +18,7 @@ export default class DGFirstData extends React.Component {
     failure = () => {
         Config.log(1, "DGFirstData: failure.");
 
-        if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
+        if (this.props.navigation.state.params.failure) { this.props.navigation.state.params.failure(); }
         this.props.navigation.goBack();
 
         return true;  // Need this for the BackHandler to not propagate.
@@ -62,7 +62,7 @@ export default class DGFirstData extends React.Component {
             if (urlArr[0].indexOf("paySuccess.php") > -1) {
                 Config.log(3, "DGFirstData: onNavigationStateChange: Payment received!");
 
-                if (!this.paymentResultHandled && Config.exists('success', this.props.navigation.state.params)) {
+                if (!this.paymentResultHandled && this.props.navigation.state.params.success) {
                     this.paymentResultHandled = true;
                     this.props.navigation.state.params.success();
                     this.props.navigation.goBack();
@@ -71,7 +71,7 @@ export default class DGFirstData extends React.Component {
             else if (urlArr[0].indexOf("payFailure.php") > -1) {
                 Config.log(1, "DGFirstData: onNavigationStateChange: Bad payment received.");
 
-                if (!this.paymentResultHandled && Config.exists('failure', this.props.navigation.state.params)) {
+                if (!this.paymentResultHandled && this.props.navigation.state.params.failure) {
                     this.paymentResultHandled = true;
                     this.props.navigation.state.params.failure();
                     this.props.navigation.goBack();
@@ -101,21 +101,19 @@ export default class DGFirstData extends React.Component {
             Config.log(5, "DGFirstData: render: Using test keys.");
         }
 
-        const inOrder = (Config.exists("order", this.props.navigation.state.params) ? this.props.navigation.state.params.order : null);
-        const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
+        const inOrder = this.props.navigation.state.params.order || null;
 
-        // const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
         let newItem = "";
         const nameSplit = inOrder.store_name.split("/");
         if (nameSplit.length > 1) newItem = nameSplit[1].trim();
         else newItem = nameSplit[0].trim();
         newItem += ":" + inOrder.store_id + ":" + inOrder.product_id;
 
-        const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "10");
-        const newOrderID = (Config.exists("receipt_code", inOrder) ? "" + inOrder.receipt_code : "abcd1234");
-        const newCustName = (Config.exists("cust_name", inOrder) ? "" + inOrder.cust_name : "John");
-        const newCustPhone = (Config.exists("cust_phone", inOrder) ? "" + inOrder.cust_phone : "0123456789");
-        const newCustEmail = (Config.exists("cust_email", inOrder) ? "" + inOrder.cust_email : "john@doe.com");
+        const newAmt = "" + (inOrder.total_price || "10");
+        const newOrderID = "" + (inOrder.receipt_code || "abcd1234");
+        const newCustName = "" + (inOrder.cust_name || "John");
+        const newCustPhone = "" + inOrder.cust_phone || "0123456789";
+        const newCustEmail = "" + inOrder.cust_email || "john@doe.com";
 
         const newLang = (Config.lang === 'en') ? "ENG" : "HAN";
 
@@ -140,7 +138,7 @@ export default class DGFirstData extends React.Component {
         let newCardSelect = '00';
         // let newCardSelect = '09:01:02:03:04:05:07:12';  // Cards are colon-delimited.
         // let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
-        if (Config.exists('type', this.props.navigation.state.params)) if (this.props.navigation.state.params.type === 1) newCardSelect = "09";
+        if (this.props.navigation.state.params.type === 1) newCardSelect = "09";
 
         // const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
         const connID = sha256("" + newMID + newOrderID + newAmt + newMKey)

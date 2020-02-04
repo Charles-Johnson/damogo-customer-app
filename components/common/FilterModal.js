@@ -74,16 +74,8 @@ export default class FilterModal extends React.Component {
 
         let filtersParsed = JSON.parse(Config.filters)
         Config.log(5, "FilterModal: componentDidMount: filters:", filtersParsed);
-        if (Config.exists("filters", Config) && filtersParsed !== null && filtersParsed !== undefined) {
+        if (Config.filters && filtersParsed !== null && filtersParsed !== undefined) {
             Config.log(1, "FilterModal: ComponentDidMount: if exists(filters) = TRUE: Config.filters: ", filtersParsed)
-            // let newState = {};
-            // if (Config.exists("pickup_start_time", Config.filters)) newState.pickup_start_time = Config.filters.pickup_start_time;
-            // if (Config.exists("pickup_end_time", Config.filters)) newState.pickup_end_time = Config.filters.pickup_end_time;
-            // if (Config.exists("storesEnabled", Config.filters)) newState.storesEnabled = Config.filters.storesEnabled;
-            // if (Config.exists("showFavoritesOnly", Config.filters)) newState.showFavoritesOnly = Config.filters.showFavoritesOnly;
-            // if (Config.exists("showAvailableOnly", Config.filters)) newState.showAvailableOnly = Config.filters.showAvailableOnly;
-            // if (Config.exists("filterLocationByMe", Config.filters)) newState.filterLocationByMe = Config.filters.filterLocationByMe;
-            // if (Config.exists("showOnlyHood", Config.filters)) newState.showOnlyHood = Config.filters.showOnlyHood;
 
             this.setState({
                 ...this.state,

@@ -148,10 +148,9 @@ export default class StoreOffers extends React.Component<Props, State> {
         const itemPic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let unitText = "";
-        if (thisItem.unit !== "") {
-            if (Config.i18n("unitOptions")[thisItem.unit]) {
-                // unitText = " (" + Config.i18n("unitOptions")[thisItem.unit] + ")";
-                unitText = " - " + Config.i18n("unitOptions")[thisItem.unit];
+        if (thisItem.unit) {
+            if (Config.i18nUnitOptions()[thisItem.unit]) {
+                unitText = " - " + Config.i18nUnitOptions()[thisItem.unit];
             }
             else {
                 // unitText = " (" + thisItem.unit + ")";
@@ -410,7 +409,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                         }}>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                            <DGText>{store.distance}{Config.i18n("storeDistance")}</DGText>
+                            <DGText>{store.distance.toFixed(1)}{Config.i18n("storeDistance")}</DGText>
                         </View>
                         <DGText style={styles.postalAddressText}>{store.postal_address}</DGText>
                     </TouchableOpacity>

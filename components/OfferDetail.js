@@ -31,11 +31,11 @@ import DGSlider from './common/DGSlider';
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component {
-    store_id = (Config.exists('store_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.store_id : "";
-    product_id = (Config.exists('product_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.product_id : "";;
-    order_id = (Config.exists('order_id', this.props.navigation.state.params)) ? this.props.navigation.state.params.order_id : "";
-    sell_by_date = (Config.exists('sell_by_date', this.props.navigation.state.params)) ? this.props.navigation.state.params.sell_by_date : "";
-    receipt_code = (Config.exists('receipt_code', this.props.navigation.state.params)) ? this.props.navigation.state.params.receipt_code : "";
+    store_id = this.props.navigation.state.params.store_id || "";
+    product_id = this.props.navigation.state.params.product_id || "";;
+    order_id = this.props.navigation.state.params.order_id || "";
+    sell_by_date = this.props.navigation.state.params.sell_by_date || "";
+    receipt_code = this.props.navigation.state.params.receipt_code || "";
 
     offer = null;
     showReviewDialog = false;
@@ -53,10 +53,8 @@ export default class OfferDetail extends React.Component {
         Config.log(3, "OfferDetail: componentDidMount.");
         Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code, "this.sell_by_date", this.sell_by_date);
 
-        if (Config.exists('action', this.props.navigation.state.params)) {
-            if (this.props.navigation.state.params.action === "REVIEW") {
-                showReviewDialog = true;
-            }
+        if (this.props.navigation.state.params.action === "REVIEW") {
+            showReviewDialog = true;
         }
 
         Config.addNotificationsListener(this.notificationsUpdatedHandler);  // Listen for notifications.
@@ -73,17 +71,13 @@ export default class OfferDetail extends React.Component {
     notificationsUpdatedHandler = (data) => {
         Config.log(3, "OfferDetail: notificationsUpdatedHandler: handler: List updated.");
 
-        if (Config.exists('type', data) && (data.type === "PICKEDUP" || data.type === "CANCELLED") && Config.exists('receipt_code', data)) {
+        if ((data.type === "PICKEDUP" || data.type === "CANCELLED") && data.receipt_code) {
             // First, close other dialog/modals.
             this.setState({
                 displayNotify: false,
                 // displayQR: false,
                 displayRating: false,
             });
-
-            // if (Config.exists('type', data) && data.type === "PICKEDUP") {
-            //     this.showReviewDialog = true;
-            // }
 
             this.receipt_code = data.receipt_code;
             this.getOfferDetail();
@@ -110,10 +104,6 @@ export default class OfferDetail extends React.Component {
                     this.offer = results;
                     this.offer.sell_by_date = this.sell_by_date
 
-                    // If you want to default to choosing all of the offers for purchase.
-                    // let newNum = 0;
-                    // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
-
                     this.setState({
                         gotOfferDetail: true,
                         refreshing: false,
@@ -132,10 +122,6 @@ export default class OfferDetail extends React.Component {
                     Config.log(5, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:", results);
 
                     this.offer = results;
-
-                    // If you want to default to choosing all of the offers for purchase.
-                    // let newNum = 0;
-                    // if (Config.exists('offer_qty', results)) newNum = results.offer_qty;
 
                     this.setState({
                         gotOfferDetail: true,
@@ -225,8 +211,7 @@ export default class OfferDetail extends React.Component {
 
                 this.getOfferDetail();  // Get the info again, and refresh display!
 
-                if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
-                    && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
+                if (typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
                     this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's component, as well.
             })
             .catch((error) => {
@@ -291,7 +276,7 @@ export default class OfferDetail extends React.Component {
                 this.offer.product_id,
                 this.state.offer_qty,
                 total_price,
-                this.offer.distance,
+                this.offer.toFixed(1),
                 callID,
                 Config.convertISO8601ToSQLDate(this.offer.sell_by_date)
             )
@@ -350,14 +335,6 @@ export default class OfferDetail extends React.Component {
 
                         this.props.navigation.navigate("DGFirstData", { order: newOrder, type: inType, success: this.buySuccess, failure: this.buyFailure, });
                     }
-
-                    // this.setState({ refreshing: false, });
-
-                    // this.getOfferDetail();  // Get the info again, and refresh display!
-
-                    // if (Config.exists('refreshStoreOffers', this.props.navigation.state.params)
-                    //     && typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
-                    //     this.props.navigation.state.params.refreshStoreOffers();  // Refresh the component's list, as well.
                 })
                 .catch((error) => {
                     Config.log(1, "OfferDetail: buyButtonPressed: createOrder: CATCH: error:", error, typeof error);
@@ -408,11 +385,7 @@ export default class OfferDetail extends React.Component {
 
     renderOfferDetail() {
         // Store pic or default pic.
-        const offerPic = (Config.exists("image_path", this.offer)) ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
-
-        // Favorites icon
-        // let favIconFilled = null;
-        // if (Config.exists("is_favorite", this.offer) && this.offer.is_favorite === 1) {favIconFilled = styles.tileFavoritesIconFilled; }
+        const offerPic = this.offer.image_path ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
 
         // Ratings
         // let rating = this.offer.rating;
@@ -424,7 +397,7 @@ export default class OfferDetail extends React.Component {
         let offerQty = null;
         if (this.offer.receipt_code === "" && this.offer.offer_state === 'U') {
             let allQtys = [];
-            if (Config.exists("offer_qty", this.offer)) {
+            if (this.offer.offer_qty) {
                 // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
                 //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
                 // }
@@ -577,8 +550,7 @@ export default class OfferDetail extends React.Component {
 
         let unitText = "";
         if (this.offer.unit !== "") {
-            if (Config.exists(this.offer.unit, Config.i18n("unitOptions"))) {
-                // unitText = " (" + Config.i18n("unitOptions")[this.offer.unit] + ")";
+            if (Config.i18n("unitOptions")[this.offer.unit]) {
                 unitText = " - " + Config.i18n("unitOptions")[this.offer.unit];
             }
             else {
@@ -630,14 +602,14 @@ export default class OfferDetail extends React.Component {
                         </View>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                            <DGText style={styles.distanceText}>{this.offer.distance}{Config.i18n("storeDistance")}</DGText>
+                            <DGText style={styles.distanceText}>{this.offer.distance.toFixed(1)}{Config.i18n("storeDistance")}</DGText>
                         </View>
                     </TouchableOpacity>
                 </View>
                 <View style={styles.productNameWrapper}>
                     <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
                 </View>
-                {(Config.exists('description', this.offer) && this.offer.description !== "") ? (<DGText style={styles.productDesc}>{this.offer.description}</DGText>) : null}
+                {this.offer.description ? (<DGText style={styles.productDesc}>{this.offer.description}</DGText>) : null}
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
                         {offerQty}
@@ -646,8 +618,6 @@ export default class OfferDetail extends React.Component {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
-                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(this.offer.sell_by_date, true)}</DGText> */}
-                            {/* <DGText style={styles.sellByDateText}>{Config.i18nDateTime(new Date().toJSON(),true)}</DGText> */}
                             <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
                             {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}

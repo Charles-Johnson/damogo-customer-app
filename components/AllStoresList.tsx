@@ -257,7 +257,7 @@ export default class AllStoresList extends React.Component<Props> {
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                                 </View>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{(Number(thisItem.distance) > 99) ? '99+' : thisItem.distance}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance.toFixed(1)}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
                                 </View>
                             </View>

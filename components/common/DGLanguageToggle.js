@@ -9,6 +9,7 @@ import Analytics from 'appcenter-analytics';
 import Config from './Config';
 import Styles from './Styles';
 import DGText from './DGText';
+import Lang from './Lang';
 
 export default class DGLanguageToggle extends React.Component {
 
@@ -17,7 +18,7 @@ export default class DGLanguageToggle extends React.Component {
 
         Config.toggleLanguage()
             .then(() => {
-                if (Config.exists('onToggle', this.props)) {
+                if (this.props.onToggle) {
                     this.props.onToggle();
                 }
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
@@ -31,7 +32,7 @@ export default class DGLanguageToggle extends React.Component {
     render() {
         return (
             <TouchableOpacity style={styles.langWrapper} onPress={() => this.toggleLanguage()}>
-                <DGText style={[styles.langText, this.props.textStyle]}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
+                <DGText style={[styles.langText, this.props.textStyle]}>{(Config.lang === "en") ? Lang.ko.name : Lang.en.name}</DGText>
             </TouchableOpacity>
         );
     }
