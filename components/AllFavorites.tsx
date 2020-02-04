@@ -121,7 +121,7 @@ export default class AllFavorites extends React.Component<Props, State> {
         const thisItem = inItem.item;
         Config.log(5, "AllFavorites: renderListItem: thisItem:", thisItem);
 
-        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+        const itemPic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let rating = 5;  // For alpha, all reviews are 5 stars!
 

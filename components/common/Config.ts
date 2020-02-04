@@ -52,7 +52,7 @@ export type Offer = {
 }
 
 export type Notification = {
-    type: "CANCELLED" | "NEWOFFER";
+    type?: "CANCELLED" | "NEWOFFER";
 }
 class Config {
     versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
@@ -385,7 +385,7 @@ class Config {
     }
 
     // Formats time in the regional preference.
-    i18nTime = (inString:string) => {
+    i18nTime = (inString: string) => {
         let returnStr = inString;
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
