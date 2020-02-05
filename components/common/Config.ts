@@ -9,7 +9,7 @@ import Analytics from 'appcenter-analytics';
 import Lang, { SimpleKey, UnitOptions } from './Lang';
 import { Navigation } from '../StoreOffers';
 
-const BuildConfig = require('../../build.json');
+import BuildConfig from '../../build.json';
 
 export type StoreWithoutDistance = {
     store_id: number;
@@ -200,21 +200,12 @@ class Config {
     initializeConfig = () => {
         this.log(3, "Config: initializeConfig.");
 
-        if (typeof BuildConfig !== "undefined" && BuildConfig !== null) {
-            if (BuildConfig.version) {
-                this.versionNum = `${BuildConfig.version.status}.${BuildConfig.version.major}.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`;
-            }
-
-            if (BuildConfig.debug) { this.LOG_LEVEL = parseInt(BuildConfig.debug); }
-
-            if (BuildConfig.apiUrl) { this.apiUrl = BuildConfig.apiUrl; }
-
-            if (BuildConfig.errorAlerts) { this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts; }
-
-            if (BuildConfig.codePushEnabled) { this.CODEPUSH_ENABLED = BuildConfig.codePushEnabled; }
-
-            if (BuildConfig.paymentMode) { this.PAYMENT_MODE = BuildConfig.paymentMode; }
-        }
+        this.versionNum = `${BuildConfig.version.status}.${BuildConfig.version.major}.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`;
+        this.LOG_LEVEL = BuildConfig.debug;
+        this.apiUrl = BuildConfig.apiUrl;
+        this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts;
+        this.CODEPUSH_ENABLED = BuildConfig.codePushEnabled;
+        this.PAYMENT_MODE = BuildConfig.paymentMode;
         Analytics.trackEvent("App launched", { "Version": this.versionNum });
 
 
