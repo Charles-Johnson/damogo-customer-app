@@ -267,7 +267,6 @@ export default class OfferDetail extends React.Component {
 
             const total_price = this.state.offer_qty * this.offer.sale_price;
 
-            const callID = Config.getUUID();
 
             // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
             // Config.convertISO8601ToSQLDate does the work.
@@ -276,8 +275,8 @@ export default class OfferDetail extends React.Component {
                 this.offer.product_id,
                 this.state.offer_qty,
                 total_price,
-                this.offer.toFixed(1),
-                callID,
+                this.offer.distance.toFixed(1),
+                undefined,
                 Config.convertISO8601ToSQLDate(this.offer.sell_by_date)
             )
                 .then((result) => {
@@ -327,7 +326,6 @@ export default class OfferDetail extends React.Component {
                             cust_name: Config.name,
                             cust_phone: Config.phone,
                             cust_email: Config.email,
-                            callID: callID,
                             store_name: this.offer.store_name,
                             store_id: this.store_id,
                             product_id: this.product_id,
