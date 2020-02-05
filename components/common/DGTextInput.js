@@ -14,7 +14,7 @@ import Config from './Config';
 export default class DGTextInput extends React.Component {
     render() {
         let iconWrapper = null;
-        if (Config.exists("icon", this.props)) {
+        if (this.props.icon) {
             iconWrapper = (
                 <View style={[styles.iconWrapper, this.props.iconWrapperStyle]}>
                     <Text style={styles.icon}>{this.props.icon}</Text>
@@ -23,8 +23,8 @@ export default class DGTextInput extends React.Component {
         }
 
         let iconRightWrapper = null;
-        if (Config.exists("iconRight", this.props)) {
-            if (Config.exists("iconRightClick", this.props)) {
+        if (this.props.iconRight) {
+            if (this.props.iconRightClick) {
                 iconRightWrapper = (
                     <TouchableOpacity
                         style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}

@@ -94,7 +94,7 @@ export default class Login extends React.Component {
                 Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
                 Analytics.trackEvent("ERROR: Sign Up with Email FireBase", { "Error": JSON.stringify(err) });
 
-                if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                if (err.message && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                     // TODO add message for already existing emails in the system
                     throw ({ title: Config.i18n("alertBadLoginTitle"), text: Config.i18n("alertBadLoginText") });
                 }
@@ -109,7 +109,7 @@ export default class Login extends React.Component {
                 Analytics.trackEvent("Signed Up with e-mail", { "email": this.state.email });
                 var sessionReceived = await ApiConn.loginRequest(idTokenResult.token); // creating session or updating existing one
                 Config.log(5, "SignUp: onSubmit: sessionReceived:", sessionReceived);
-                if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                if (sessionReceived !== null && sessionReceived.session_id) {  // Assume successful login.
                     await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                     // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 

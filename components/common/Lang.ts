@@ -1,7 +1,13 @@
-class Lang {
-        en = {
+export type SimpleKey =
+        "name" | "linkSNSFacebook" | "linkSNSInstagram" | "alertCancel" | "alertDiscard" | "alertSave" | "alertSubmit" | "alertDelete" | "alertClose" | "alertLogin" | "alertOk" | "timePM" | "timeAM" | "dateFormat" | "timeFormat" | "currencyFormat" | "backToQuit" | "alertLoginToContinueTitle" | "alertLoginToContinueText" | "alertServerErrorTitle" | "alertServerErrorText" | "alertBadLinkingTitle" | "alertBadLinkingText" | "alertLocationOffTitle" | "alertLocationOffText" | "alertLocationPermissionTitle" | "alertLocationPermissionText" | "logoTagLine" | "signInText" | "placeholderFullName" | "placeholderPhone" | "placeholderPhoneVerification" | "placeholderEmail" | "placeholderPassword" | "placeholderConfirm" | "placeholderAgreements" | "passwordHint" | "signupCreateTitle" | "signupAgreeTerms" | "signupAgreePrivacy" | "signupCheckTitle" | "signupCheckText" | "signupCheckFullNameTitle" | "signupCheckPhoneTitle" | "signupCheckEmailTitle" | "signupCheckPasswordTitle" | "signupCheckAgreementsTitle" | "signupPasswordLength" | "signupPasswordMismatch" | "signupPasswordLess" | "signupMustAgree" | "signupSuccessTitle" | "signupSuccessText" | "signupFailureTitle" | "signupFailureText" | "forgotPassword" | "buttonSignin" | "buttonCreateAccount" | "disclaimer1" | "disclaimer2a" | "termsAndConditions" | "disclaimer2b" | "disclaimer2c" | "privacyPolicy" | "signupWith" | "signup" | "sendcode" | "verifyPhonePlease" | "wrongPhoneNumber" | "viewWithoutLogin" | "alertSessionErrorTitle" | "alertSessionErrorText" | "alertAlreadyRegisteredTitle" | "alertAlreadyRegisteredText" | "alertBadLoginTitle" | "alertBadLoginText" | "alertLoginErrorTitle" | "alertLoginErrorText" | "alertEmptyEmail" | "alertContactUs" | "contactUs" | "alertSentEmail" | "alertSentEmailText" | "alertErrorEmail" | "slideOneTitle" | "slideOneText" | "slideTwoTitle" | "slideTwoText" | "slideThreeTitle" | "slideThreeText" | "slideDone" | "drawerItemOffersTabs" | "drawerItemProfile" | "drawerItemSettings" | "drawerItemCustomerSupport" | "drawerItemHowToUse" | "drawerItemFaq" | "drawerItemTermsConditions" | "drawerItemSignOut" | "drawerItemSignUp" | "drawerItemAbout" | "drawerItemPrivacy" | "drawerItemShare" | "shareAppMessage" | "drawerGuestName" | "drawerGuestEmail" | "drawerSNSTitle" | "drawerBetaMessage" | "offerDetailsHeader" | "offerQty" | "selectQty" | "alertOrderErrorTitle" | "alertInsufficientItemsText" | "buttonBuy" | "buttonBuyTitle" | "buttonBuyDomestic" | "buttonBuyForeign" | "offerTotalTitle" | "offerBoughtTitle" | "offerBoughtText" | "offerPickedUpTitle" | "offerPickedUpText" | "offerSoldOutTitle" | "offerPickupPrefix" | "offerQtyAndPrice" | "alertBuyButtonTitle" | "alertBuyButtonText" | "alertBuyProblemTitle" | "alertBuyProblemText" | "placeholderName" | "buttonSaveProfile" | "alertChangesMadeTitle" | "alertChangesMadeText" | "alertProfileSavedTitle" | "alertProfileSavedText" | "alertNoChangesTitle" | "alertNoChangesText" | "popupTitleSelectImage" | "signOutConfirmTitle" | "signOutConfirmText" | "signOutOK" | "headerSearchPlaceholder" | "storePickup" | "storeOpenHours" | "storeOffers" | "storeDistance" | "storePickupUntil" | "itemsAvailable" | "neighborhoodPickerPlaceholder" | "overlaySoldOut" | "overlayNoOffers" | "emptyOffersList" | "storeNoOffersList" | "follow" | "following" | "allReceiptsHeader" | "itemsSold" | "purchasedDate" | "allReceiptsNoItemsText" | "notLoggedInReceiptsTitle" | "notLoggedInReceiptsText" | "qrModalTitle" | "qrModalText" | "ratingModalTitle" | "ratingModalText" | "filterModalTitle" | "fliterModalPickupTimes" | "filterModalShowOnly" | "filterModalShowFavoritesOnly" | "filterModalShowOnlyAvailable" | "filterModalShowClosestToMe" | "filterModalShowNeighborhood" | "filterOptionREST" | "filterOptionGROC" | "filterOptionCOFF" | "filterOptionBAKE" | "buttonReset" | "buttonConfirm" | "notificationModalTitle" | "notificationModalText" | "permissionModalTitle" | "permissionModalLocation" | "permissionModalNotifications" | "permissionModalLater" | "permissionModalButton" | "allFavoritesHeader" | "allFavoritesNoItemsText" | "notLoggedInFavoritesTitle" | "notLoggedInFavoritesText" | "notificationsPickedupTitle" | "notificationsPickedupText" | "notificationsPickedupButton" | "notificationsCancelledTitle" | "notificationsCancelledText" | "notificationsCancelledButton" | "notificationsNewOfferTitle" | "notificationsNewOfferText" | "notificationsNewOfferButton" | "settingsLanguageTitle" | "settingsBadPasswordTitle" | "settingsBadPasswordText" | "settingsLanguageText" | "settingsNotificationsTitle" | "settingsNotificationsEnable" | "settingsNotificationsMute" | "settingsChangePasswordTitle" | "settingsChangePasswordText" | "settingsChangePasswordOld" | "settingsChangePasswordNew" | "settingsChangePasswordConfirm" | "settingsChangePasswordButton" | "faqQuestion1" | "faqAnswer1" | "faqQuestion2" | "faqAnswer2" | "faqQuestion3" | "faqAnswer3" | "faqQuestion4" | "faqAnswer4" | "faqQuestion5" | "faqAnswer5" | "faqQuestion6" | "faqAnswer6" | "faqQuestion7" | "faqAnswer7" | "faqQuestion8" | "faqAnswer8" | "aboutDamogo" | "aboutDamogoLegalInfo" | "howToUse1" | "howToUseAnswer1" | "howToUse2" | "howToUseAnswer2" | "howToUse3" | "howToUseAnswer3" | "customerSupportText" | "reminderAlertTitle" | "reminderAlertText" | "updateDescriptionPrefix" | "updateMandatoryContinueButtonLabel" | "updateMandatoryUpdateMessage" | "updateOptionalIgnoreButtonLabel" | "updateOptionalInstallButtonLabel" | "updateOptionalUpdateMessage" | "updateTitle" | "toastMessageInstall" | "toastMessageAndroid" | "actionSheetCancel" | "actionSheetKakaoMap" | "actionSheetNaverMap" | "actionSheetTMap" | "actionSheetGoogleMap";
+
+export type UnitOptions = "grams" | "small" | "medium" | "large" | "regular" | "ml" | "pieces" | "cups" | "bottles" | "packs" | "boxes" | "sets" | "portions" | "bunches" | "cake" | "sandwiches" | "custom";
+
+const lang: {
+        [l in "en" | "ko"]: { [k in SimpleKey]: string } & { unitOptions: { [u in UnitOptions]: string } }
+} = {
+        en: {
                 name: "ENGLISH",
-                name_ko: "한국어",
                 linkSNSFacebook: "https://www.facebook.com/damogoKR/",
                 linkSNSInstagram: "https://instagram.com/damogo_kr",
                 // General
@@ -22,8 +28,6 @@ class Lang {
                 // currencySymbolPrefix: "",
                 // currencySymbolPostfix: "₩",
                 // currencySymbol: "₩",
-                monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-                shortMonthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
                 alertLoginToContinueTitle: "Login to Continue",
                 alertLoginToContinueText: "You’ll have to login to use this function.",
                 alertServerErrorTitle: "Sorry!",
@@ -87,8 +91,6 @@ class Lang {
                 alertBadLoginText: "Please try again or contact customer support.",
                 alertLoginErrorTitle: "Problem logging in!",
                 alertLoginErrorText: "Check your internet connection and please try again.",
-                notLoggedInTitle: "LOGIN!",
-                notLoggedInText: "Please login to use this feature.",
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -308,11 +310,9 @@ class Lang {
                 actionSheetNaverMap: "NAVER Map",
                 actionSheetTMap: "T Map",
                 actionSheetGoogleMap: "Google Maps",
-        }
-
-        ko = {
+        },
+        ko: {
                 name: "한국어",
-                name_en: "ENGLISH",
                 linkSNSFacebook: "https://www.facebook.com/damogoKR/",
                 linkSNSInstagram: "https://instagram.com/damogo_kr",
                 // General
@@ -333,7 +333,6 @@ class Lang {
                 // currencySymbolPrefix: "",
                 // currencySymbolPostfix: "₩",
                 // currencySymbol: "원",
-                monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
                 alertLoginToContinueTitle: "로그인하기",
                 alertLoginToContinueText: "로그인이 필요해요.",
                 alertServerErrorTitle: "죄송해요!",
@@ -344,6 +343,8 @@ class Lang {
                 alertLocationOffText: "핸드폰의 위치 기능을 켜주세요",
                 alertLocationPermissionTitle: "위치 접근 권한",
                 alertLocationPermissionText: "위치 접근 권한을 허용 후 다시 시도해주세요",
+                alertNoChangesTitle: "변경이 없습니다",
+                alertNoChangesText: "변경하지 않았습니다",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
@@ -373,6 +374,7 @@ class Lang {
                 signupSuccessText: "계정이 생성되었어요. 이제 이메일 및 비밀번호를 사용하여 로그인이 가능해요!",
                 signupFailureTitle: "오류 발생",
                 signupFailureText: "계정을 생성하는데 문제가 생겼어요. 다시 시도해주세요.",
+                signupPasswordLess: "비밀번호는 최소 8자여야 합니다",
                 forgotPassword: "비밀번호를 잊으셨나요?",
                 buttonSignin: "로그인",
                 buttonCreateAccount: "회원가입",
@@ -617,4 +619,4 @@ class Lang {
         }
 }
 
-export default new Lang();
+export default lang;
