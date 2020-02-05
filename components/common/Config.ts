@@ -300,6 +300,8 @@ class Config {
         this.log(3, "Config: setAppData.");
 
         try {
+            if (!inData.user_id) throw { message: "user_id does not exist in the inData", }
+            if (!inData.email) throw { message: "email does not exist in the inData", }
             if (!inData.lang) inData.lang = "";
 
             if (inData.lang === "" && typeof this.lang !== 'undefined') inData.lang = this.lang;
