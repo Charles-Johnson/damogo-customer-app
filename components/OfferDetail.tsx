@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import React from 'react';
 import {
     StyleSheet,
@@ -5,19 +7,15 @@ import {
     View,
     ScrollView,
     Dimensions,
-    Text,
     Image,
     Alert,
-    Linking,
-    // Picker,
-    Modal,
 } from 'react-native';
 import Analytics from 'appcenter-analytics';
 
 import RNPickerSelect from 'react-native-picker-select';
 
 import Styles from './common/Styles';
-import Config from './common/Config';
+import Config, { Notification, Offer } from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
@@ -28,16 +26,37 @@ import RatingModal from './common/RatingModal';
 
 import ApiConn from './services/ApiConn';
 import DGSlider from './common/DGSlider';
+import { Navigation } from './StoreOffers';
+
+type Props = {
+    navigation: Navigation<{
+        store_id: number;
+        product_id: number;
+        order_id: string;
+        sell_by_date: string;
+        receipt_code: string;
+        action: "REVIEW";
+        refreshStoreOffers: () => void;
+    }>;
+}
+
+type State = {
+    gotOfferDetail: boolean;
+    offer_qty: number;
+    displayNotify: boolean;
+    displayRating: boolean;
+    refreshing: boolean;
+}
 
 // Display component for choosing a number.
-export default class OfferDetail extends React.Component {
+export default class OfferDetail extends React.Component<Props, State> {
     store_id = this.props.navigation.state.params.store_id || "";
-    product_id = this.props.navigation.state.params.product_id || "";;
+    product_id = this.props.navigation.state.params.product_id || "";
     order_id = this.props.navigation.state.params.order_id || "";
     sell_by_date = this.props.navigation.state.params.sell_by_date || "";
     receipt_code = this.props.navigation.state.params.receipt_code || "";
 
-    offer = null;
+    offer: Offer | null = null;
     showReviewDialog = false;
     state = {
         gotOfferDetail: false,
@@ -54,7 +73,7 @@ export default class OfferDetail extends React.Component {
         Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code, "this.sell_by_date", this.sell_by_date);
 
         if (this.props.navigation.state.params.action === "REVIEW") {
-            showReviewDialog = true;
+            this.showReviewDialog = true;
         }
 
         Config.addNotificationsListener(this.notificationsUpdatedHandler);  // Listen for notifications.
@@ -68,7 +87,7 @@ export default class OfferDetail extends React.Component {
         Config.removeNotificationsListener(this.notificationsUpdatedHandler);
     }
 
-    notificationsUpdatedHandler = (data) => {
+    notificationsUpdatedHandler = (data: Notification) => {
         Config.log(3, "OfferDetail: notificationsUpdatedHandler: handler: List updated.");
 
         if ((data.type === "PICKEDUP" || data.type === "CANCELLED") && data.receipt_code) {
@@ -146,7 +165,7 @@ export default class OfferDetail extends React.Component {
         this.setState({ displayNotify: false, });
     }
 
-    newNotifyTime(inTime) {
+    newNotifyTime(inTime: string) {
         Analytics.trackEvent("OfferDetail: Notification: newNotifyTime");
         Config.log(3, "OfferDetail: newNotifyTime: inTime:", inTime);
         Config.notifyTime = inTime;
@@ -159,7 +178,7 @@ export default class OfferDetail extends React.Component {
         this.setState({ displayRating: false, });
     }
 
-    newRating(inNew) {
+    newRating(inNew: number) {
         Config.log(3, "OfferDetail: newRating: inNew:", inNew);
 
         this.closeModalRating();
@@ -276,7 +295,6 @@ export default class OfferDetail extends React.Component {
                 this.state.offer_qty,
                 total_price,
                 this.offer.distance.toFixed(1),
-                undefined,
                 Config.convertISO8601ToSQLDate(this.offer.sell_by_date)
             )
                 .then((result) => {
@@ -590,8 +608,8 @@ export default class OfferDetail extends React.Component {
                     <TouchableOpacity style={styles.distanceAndAddressWrapper}
                         onPress={() => {
                             Analytics.trackEvent("Address clicked from Receipts/Offers", { "Store": Config.i18nName(this.offer.store_name) });
-                            Config.newLat = parseFloat(this.offer.lat);
-                            Config.newLon = parseFloat(this.offer.lon);
+                            Config.newLat = this.offer.lat;
+                            Config.newLon = this.offer.lon;
                             this.props.navigation.navigate('StoresMap')
                         }}>
                         <View style={styles.storeAndDistanceWrapper}>

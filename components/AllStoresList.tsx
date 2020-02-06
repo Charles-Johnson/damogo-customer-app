@@ -130,7 +130,7 @@ export default class AllStoresList extends React.Component<Props> {
     };
 
     renderHeaderTitle() {
-        // Config.log(3, "AllStoresList: renderHeaderTitle.");
+        Config.log(3, "AllStoresList: renderHeaderTitle.");
         return (
             <DGTextInput
                 styleWrapper={styles.searchHeader}
@@ -163,9 +163,9 @@ export default class AllStoresList extends React.Component<Props> {
 
         let tileOverlay: ReactElement | null = null;
         let picOverlay: ReactElement | null = null;
-        if (parseInt(thisItem.discount) === 0) {  // Using discount to see if the icon needs to be greyed out. Sold out offers have 0 discount.
+        const offer = thisItem.offerInfo.cheapestOffer;
+        if (!offer) {  // Using offerInfo.cheapestOffer to see if the icon needs to be greyed out. Sold out offers have cheapestOffer undefined.
             let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
-            if (thisItem.sold_offer_qty === 0) { totalText = Config.i18n("overlayNoOffers"); } // However, there may have never been offers to begin with.
 
             tileOverlay = (<View style={styles.thisItemNoItemsOverlay} />);
 
@@ -180,7 +180,7 @@ export default class AllStoresList extends React.Component<Props> {
                 <View style={styles.tilePicPriceOverlay}>
                     <View style={styles.itemDiscountRibbon}>
                         <View style={styles.itemPriceRibbonMain}>
-                            <DGText style={styles.itemPriceDiscount}>{Math.round(Number(thisItem.discount))}%</DGText>
+                            <DGText style={styles.itemPriceDiscount}>{Math.round(offer.discount)}%</DGText>
                         </View>
                         <View style={styles.itemPriceRibbonBottom}>
                             {/* <View style={styles.itemPriceRibbonTail} />
@@ -188,22 +188,21 @@ export default class AllStoresList extends React.Component<Props> {
                         </View>
                     </View>
                     <View style={styles.itemPriceOriginalWrapper}>
-                        <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
+                        <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [offer.original_price.toString()])}</DGText>
                     </View>
                     <View style={styles.itemPriceSaleWrapper}>
-                        <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
+                        <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [offer.sale_price.toString()])}</DGText>
                     </View>
                 </View>
             );
         }
-
-        const pickupText = thisItem.pickup_start_time && thisItem.pickup_end_time
+        const pickupText = offer
             ?
             (<React.Fragment>
                 <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
+                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(offer.pickup_start_time)}</DGText>
                 <DGText style={styles.tileStoreHoursText}> - </DGText>
-                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText>
+                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(offer.pickup_end_time)}</DGText>
             </React.Fragment>
             )
             : null;
@@ -213,7 +212,7 @@ export default class AllStoresList extends React.Component<Props> {
                 style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
                 onPress={() => {
                     this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, });
-                    Analytics.trackEvent("Store clicked", { "store name": thisItem.store_name, "orders": thisItem.offer_qty });
+                    Analytics.trackEvent("Store clicked", { "store name": thisItem.store_name.toString(), "orders": thisItem.offerInfo.offer_qty.toString() });
                 }}>
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
@@ -253,7 +252,7 @@ export default class AllStoresList extends React.Component<Props> {
                             </View>
                             <View style={styles.tileLowerRight}>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{thisItem.offer_qty}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{thisItem.offerInfo.offer_qty}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                                 </View>
                                 <View style={styles.tileNumbersWrapper}>

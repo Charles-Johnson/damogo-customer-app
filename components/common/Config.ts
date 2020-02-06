@@ -6,55 +6,153 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
-import Lang, { SimpleKey, UnitOptions } from './Lang';
+import Lang, { SimpleKey } from './Lang';
 import { Navigation } from '../StoreOffers';
 
 import BuildConfig from '../../build.json';
 
-export type StoreWithoutDistance = {
-    store_id: number;
-    store_name: string;
-    lat: number;
-    lon: number;
-    postal_address: string;
-    image_path: string;
-    description: string;
-    open_hours: string;
-    open_days: string;
-    num_favorites: number;
-    phone_num: string;
-    homepage: string;
-    discount: string;
-    sold_offer_qty: number;
-    original_price: string;
-    sale_price: string;
-    pickup_start_time: string;
-    pickup_end_time: string;
-    offer_qty: string;
-    all_neighborhoods: string[];
-    store_type: "REST" | "GROC" | "BAKE" | "COFF";
-};
+type StoreType = "REST" | "GROC" | "BAKE" | "COFF";
+const storeTypeArray: StoreType[] = ["REST", "GROC", "BAKE", "COFF"];
 
-export type Store = StoreWithoutDistance & {
-    distance: number;
+function typeCheck<T>(obj: { [s: string]: any }, key: string, condition: (value: any) => boolean): T {
+    if (condition(obj[key])) {
+        return obj[key];
+    } else {
+        throw new TypeError("Incorrect type at key: " + key + ", value: " + JSON.stringify(obj[key]) + "\nIn object: " + JSON.stringify(obj));
+    }
 }
 
-export type Offer = {
+class CheapestOffer {
+    discount: number;
+    sold_offer_qty: number;
+    original_price: number;
+    sale_price: number;
+    pickup_start_time: string;
+    pickup_end_time: string;
+    constructor(obj: { [s: string]: any }) {
+        this.discount = typeCheck<number>(obj, 'discount', (n) => typeof n === "number");
+        this.sold_offer_qty = typeCheck<number>(obj, 'sold_offer_qty', (n) => typeof n === "number");
+        this.original_price = typeCheck<number>(obj, 'original_price', (n) => typeof n === "number");
+        this.sale_price = typeCheck<number>(obj, 'sale_price', (n) => typeof n === "number");
+        this.pickup_start_time = typeCheck<string>(obj, 'pickup_start_time', (n) => typeof n === "string");
+        this.pickup_end_time = typeCheck<string>(obj, 'pickup_end_time', (n) => typeof n === "string");
+    }
+}
+
+export type PositiveInteger = number & { __positive_integer: void };
+
+export class StoreWithoutDistance {
+    store_id: number;
+    store_name: string;
+    lat?: number;
+    lon?: number;
+    postal_address: string;
+    image_path: string;
+    description?: string | null;
+    open_hours: null | string;
+    open_days: null | string;
+    num_favorites: number;
+    phone_num?: string;
+    homepage?: string;
+    offerInfo: { offer_qty: 0; cheapestOffer: undefined } | { offer_qty: PositiveInteger; cheapestOffer: CheapestOffer };
+    all_neighborhoods?: string;
+    store_type?: StoreType;
+    constructor(obj: { [s: string]: any }) {
+        this.lat = obj.lat === undefined ? obj.lat : parseFloat(typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
+        this.lon = obj.lon === undefined ? obj.lon : parseFloat(typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
+
+
+        this.store_id = typeCheck<number>(obj, 'store_id', (n) => typeof n === "number");
+        this.num_favorites = typeCheck<number>(obj, 'num_favorites', (n) => typeof n === "number");
+
+        this.all_neighborhoods = typeCheck<string | undefined>(obj, 'all_neighborhoods', (s) => typeof s === "string" || s === undefined);
+        this.description = typeCheck<string | undefined | null>(obj, 'description', (s) => typeof s === "string" || s === undefined || s === null);
+        this.homepage = typeCheck<string | undefined>(obj, 'homepage', (s) => typeof s === "string" || s === undefined);
+        this.open_days = typeCheck<string | null>(obj, 'open_days', (s) => typeof s === "string" || s == null);
+        this.open_hours = typeCheck<string | null>(obj, 'open_hours', (s) => typeof s === "string" || s === null);
+        this.phone_num = typeCheck<string | undefined>(obj, 'phone_num', (s) => typeof s === "string" || s === undefined);
+        this.postal_address = typeCheck<string>(obj, 'postal_address', (s) => typeof s === "string");
+        this.image_path = typeCheck<string>(obj, 'image_path', (s) => typeof s === "string");
+        this.store_name = typeCheck<string>(obj, 'store_name', (s) => typeof s === "string");
+        this.store_type = typeCheck<StoreType | undefined>(obj, 'store_type', (st: any) => {
+            return storeTypeArray.includes(st) || st === undefined;
+        });
+        this.offerInfo = obj.discount ? {
+            offer_qty: typeCheck<PositiveInteger>(obj, 'offer_qty', (oq) => typeof oq === "number" && Math.round(oq) === oq && oq > 0),
+            cheapestOffer: new CheapestOffer(obj),
+        } : { offer_qty: 0, cheapestOffer: undefined };
+    }
+};
+
+export class Store extends StoreWithoutDistance {
+    distance: number;
+    constructor(obj: { [s: string]: any }) {
+        if (typeof obj.distance === "number") {
+            super(obj);
+            this.distance = obj.distance;
+        } else {
+            throw new TypeError("Not a Store: " + JSON.stringify(obj));
+        }
+    }
+}
+
+export class Offer {
     sell_by_date: string;
     offer_qty: number;
     pickup_start_time: string;
-    unit?: UnitOptions;
+    unit?: string;
     product_name: string;
-    original_price: string;
-    sale_price: string;
+    original_price: number;
+    sale_price: number;
     offer_state?: "U";
-    product_id: string;
+    product_id: number;
     pickup_end_time: string;
     image_path: string;
+    distance?: number;
+    postal_address?: string;
+    store_id?: number;
+    store_name?: string;
+    receipt_code?: string;
+    customer_user_id?: string;
+    order_status_code?: 'C' | 'S';
+    total_price?: number;
+    pickedup_datetime?: string;
+    lat?: number;
+    lon?: number;
+    description?: string;
+    discount?: number;
+    constructor(obj: { [s: string]: any }) {
+        console.log("object to Offer: ", obj);
+        this.sell_by_date = typeCheck<string>(obj, 'sell_by_date', (s) => typeof s === "string");
+        this.offer_qty = typeCheck<number>(obj, 'offer_qty', (n) => typeof n === "number");
+        this.unit = typeCheck<string | undefined>(obj, 'unit', (u) => typeof u === "string" || u === undefined);
+        this.original_price = typeCheck<number>(obj, 'original_price', (s) => typeof s === "number");
+        this.offer_state = typeCheck<"U" | undefined>(obj, 'offer_state', (os) => [undefined, "U"].includes(os));
+        this.image_path = typeCheck<string>(obj, 'image_path', (s) => typeof s === 'string');
+        this.product_name = typeCheck<string>(obj, 'product_name', (s) => typeof s === 'string');
+        this.sale_price = typeCheck<number>(obj, 'sale_price', (s) => typeof s === 'number');
+        this.product_id = typeCheck<number>(obj, 'product_id', (s) => typeof s === 'number');
+        this.pickup_start_time = typeCheck<string>(obj, 'pickup_start_time', (s) => typeof s === 'string');
+        this.pickup_end_time = typeCheck<string>(obj, 'pickup_end_time', (s) => typeof s === 'string');
+        this.distance = typeCheck<number | undefined>(obj, 'distance', (d) => typeof d === "number" || d === undefined);
+        this.postal_address = typeCheck<string | undefined>(obj, 'postal_address', (d) => typeof d === "string" || d === undefined);
+        this.store_id = typeCheck<number | undefined>(obj, 'store_id', (d) => typeof d === "number" || d === undefined);
+        this.store_name = typeCheck<string | undefined>(obj, 'store_name', (sn) => typeof sn === "string" || sn === undefined);
+        this.receipt_code = typeCheck<string | undefined>(obj, 'receipt_code', (rc) => typeof rc === "string" || rc === undefined);
+        this.customer_user_id = typeCheck<string | undefined>(obj, 'customer_user_id', (cui) => typeof cui === "string" || cui === undefined);
+        this.order_status_code = typeCheck<'C' | 'S' | undefined>(obj, 'order_status_code', (osc) => [undefined, 'C', 'S'].includes(osc));
+        this.total_price = typeCheck<number | undefined>(obj, 'total_price', (tp) => typeof tp === "number" || tp == undefined);
+        this.pickedup_datetime = typeCheck<string | undefined>(obj, 'pickedup_datetime', (pd) => typeof pd === "string" || pd === undefined);
+        this.lat = obj.lat === undefined ? obj.lat : parseFloat(typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
+        this.lon = obj.lon === undefined ? obj.lon : parseFloat(typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
+        this.description = typeCheck<string | undefined>(obj, 'description', (rc) => typeof rc === "string" || rc === undefined);
+        this.discount = typeCheck<number | undefined>(obj, 'discount', (d) => typeof d === 'number' || d === undefined);
+    }
 }
 
 export type Notification = {
-    type?: "CANCELLED" | "NEWOFFER";
+    type?: "CANCELLED" | "NEWOFFER" | "PICKEDUP";
+    receipt_code: string;
 }
 
 export interface AppData { user_id: string, email: string, lang?: string, notification_enable: boolean };
@@ -559,10 +657,11 @@ class Config {
 
     // Convenience function to notify everyone on the offersUpdatedListeners list.
     notifyOffersUpdatedListeners = () => {
-        this.log(3, "Config: notifyOffersUpdatedListeners.");
+        this.log(3, "Config: notifyOffersUpdatedListeners: ");
         for (let i = 0; i < this.offersUpdatedListeners.length; i++) {
             if (typeof this.offersUpdatedListeners[i] === 'function') this.offersUpdatedListeners[i]();
         }
+        this.log(5, "Config: notifyOffersUpdatedListeners: success");
     };
 
 
@@ -591,7 +690,7 @@ class Config {
 
             // Only include stores with the selected neighborhood.
             if (!filterOut && !filtersParsed.filterLocationByMe && filtersParsed.showOnlyHood !== ""
-                && thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1) {
+                && thisStore.all_neighborhoods && thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1) {
                 this.log(5, "this: applyFilters: Store NOT in selected neighborhood:", thisStore.store_name, thisStore.all_neighborhoods);
                 filterOut = true;
             }
@@ -599,7 +698,7 @@ class Config {
             if (!filterOut) {
                 thisStore.store_name = this.i18nName(thisStore.store_name);  // Translate the store name before pushing, so sort works correctly by name.
 
-                if (Number(thisStore.offer_qty) > 0) listHasOffers.push(thisStore);
+                if (thisStore.offerInfo.offer_qty) listHasOffers.push(thisStore);
                 else listNoOffers.push(thisStore);
             }
         }
