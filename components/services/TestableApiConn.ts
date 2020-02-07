@@ -79,4 +79,4 @@ export const testableGetAllFavorites = async (test: boolean, config: APIConfig):
     return checkedResult.map((store) => new Store(store, config, test));
 }
 
-interface APIConfig { sessionToken?: string, lat: number, lon: number, log: (level: number, ...args: any[]) => void, apiUrl: string };
+export interface APIConfig { sessionToken?: string, lat: number, lon: number, log: (level: number, ...args: any[]) => void, apiUrl: string };
