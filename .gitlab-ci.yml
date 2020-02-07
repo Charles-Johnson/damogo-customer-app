@@ -26,3 +26,5 @@ api_compatibility:
   stage: api_compatibility
   script:
     - npm test
+  only:
+    - merge_requests
