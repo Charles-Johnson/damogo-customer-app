@@ -20,3 +20,8 @@ typescript: # << new job
     - npx tsc --skipLibCheck
   only:
     - merge_requests
+
+api_compatibility:
+  stage: api_compatibility
+  script:
+    - npm test
