@@ -4,9 +4,8 @@ import {
 
 import Config from '../common/Config';
 import { Store, Offer, StoreOffersType } from '../models';
-import GeoDistance from './GeoDistance';
 import Notifications from './Notifications';
-import { fetchJson, testableGetStores, testableGetAllFavorites } from './TestableApiConn';
+import { fetchJson, testableGetStores, testableGetAllFavorites, testableGetStoreOffers } from './TestableApiConn';
 
 class ApiConn {
     /**
@@ -402,13 +401,7 @@ class ApiConn {
                 .then((result) => {
                     Config.log(5, "ApiConn: getOfferDetails: result:", result);
 
-                    // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
-                        result.distance = GeoDistance.distance(Config.lat, Config.lon, parseFloat(result.lat), parseFloat(result.lon));
-                    }
-                    else result.distance = 0;
-
-                    resolve(new Offer(result, false));
+                    resolve(new Offer(result, Config, false));
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -433,13 +426,7 @@ class ApiConn {
             fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
-
-                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
-                        result.distance = GeoDistance.distance(Config.lat, Config.lon, parseFloat(result.lat), parseFloat(result.lon));
-                    }
-                    else result.distance = 0;
-
-                    resolve(new Offer(result, false));
+                    resolve(new Offer(result, Config, false));
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -450,31 +437,12 @@ class ApiConn {
     }
 
     getStoreOffers = (inStoreId: number): Promise<StoreOffersType> => {
-        Config.log(3, "ApiConn: getStoreoffers.");
-
-        const jsonObj = {
-            route: 'get_store_info',
-            // session_id: Config.sessionToken,
-            params: {
-                store_id: inStoreId,
-                lat: Config.lat,
-                long: Config.lon,
-            }
-        }
-
-        return new Promise((resolve, reject) => {
-            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getStoreoffers: result:", result);
-
-                    resolve(new StoreOffersType(result, Config, false));
-                })
-                .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                    reject(error);
-                });
-        });
+        return testableGetStoreOffers(inStoreId, Config)
+            .catch((error) => {
+                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                throw error;
+            });
     }
 
     getNeighborhoods = () => {

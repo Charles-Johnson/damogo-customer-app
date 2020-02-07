@@ -25,6 +25,6 @@ typescript: # << new job
 api_compatibility:
   stage: api_compatibility
   script:
-    - npm test
+    - npm test --runInBand
   only:
     - merge_requests

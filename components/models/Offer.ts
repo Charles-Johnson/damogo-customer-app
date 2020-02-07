@@ -1,4 +1,5 @@
 import { APIData } from './utils';
+import GeoDistance from '../services/GeoDistance';
 
 export default class Offer extends APIData {
     sell_by_date: string;
@@ -12,7 +13,7 @@ export default class Offer extends APIData {
     product_id: number;
     pickup_end_time: string;
     image_path: string;
-    distance?: number;
+    distance: number;
     postal_address?: string;
     store_id?: number;
     store_name?: string;
@@ -25,7 +26,7 @@ export default class Offer extends APIData {
     lon?: number;
     description?: string;
     discount?: number;
-    constructor(obj: { [s: string]: any }, test: boolean) {
+    constructor(obj: { [s: string]: any }, location: { lat: number, lon: number }, test: boolean) {
         super(test);
         this.sell_by_date = this.typeCheck<string>(obj, 'sell_by_date', (s) => typeof s === "string");
         this.offer_qty = this.typeCheck<number>(obj, 'offer_qty', (n) => typeof n === "number");
@@ -38,7 +39,6 @@ export default class Offer extends APIData {
         this.product_id = this.typeCheck<number>(obj, 'product_id', (s) => typeof s === 'number');
         this.pickup_start_time = this.typeCheck<string>(obj, 'pickup_start_time', (s) => typeof s === 'string');
         this.pickup_end_time = this.typeCheck<string>(obj, 'pickup_end_time', (s) => typeof s === 'string');
-        this.distance = this.typeCheck<number | undefined>(obj, 'distance', (d) => typeof d === "number" || d === undefined);
         this.postal_address = this.typeCheck<string | undefined>(obj, 'postal_address', (d) => typeof d === "string" || d === undefined);
         this.store_id = this.typeCheck<number | undefined>(obj, 'store_id', (d) => typeof d === "number" || d === undefined);
         this.store_name = this.typeCheck<string | undefined>(obj, 'store_name', (sn) => typeof sn === "string" || sn === undefined);
@@ -49,6 +49,7 @@ export default class Offer extends APIData {
         this.pickedup_datetime = this.typeCheck<string | undefined>(obj, 'pickedup_datetime', (pd) => typeof pd === "string" || pd === undefined);
         this.lat = obj.lat === undefined ? obj.lat : parseFloat(this.typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
         this.lon = obj.lon === undefined ? obj.lon : parseFloat(this.typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
+        this.distance = GeoDistance.distance(location.lat, location.lon, this.lat, this.lon);
         this.description = this.typeCheck<string | undefined>(obj, 'description', (rc) => typeof rc === "string" || rc === undefined);
         this.discount = this.typeCheck<number | undefined>(obj, 'discount', (d) => typeof d === 'number' || d === undefined);
     }

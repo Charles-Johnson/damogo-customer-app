@@ -1,4 +1,4 @@
-import { Store, arrayCheck } from '../models';
+import { Store, arrayCheck, StoreOffersType } from '../models';
 
 /**
  * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
@@ -77,6 +77,23 @@ export const testableGetAllFavorites = async (test: boolean, config: APIConfig):
     config.log(5, "ApiConn: getAllFavorites: result:", result);
     const checkedResult = arrayCheck<{ [s: string]: any }>(result, (el) => typeof el === "object", test);
     return checkedResult.map((store) => new Store(store, config, test));
+}
+
+export const testableGetStoreOffers = async (inStoreId: number, config: APIConfig): Promise<StoreOffersType> => {
+    config.log(3, "ApiConn: getStoreoffers.");
+
+    const jsonObj = {
+        route: 'get_store_info',
+        // session_id: Config.sessionToken,
+        params: {
+            store_id: inStoreId,
+            lat: config.lat,
+            long: config.lon,
+        }
+    }
+    const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config);
+    config.log(5, "ApiConn: getStoreoffers: result:", result);
+    return new StoreOffersType(result, config, false);
 }
 
 export interface APIConfig { sessionToken?: string, lat: number, lon: number, log: (level: number, ...args: any[]) => void, apiUrl: string };
