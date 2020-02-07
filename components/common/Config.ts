@@ -51,11 +51,13 @@ export class APIData {
         } else {
             const kind = "APIData type warning";
             const className = this.constructor.name;
-            const problem = "Incorrect type at key: " + key + ", value: " + JSON.stringify(obj[key]) + "\nIn object: " + JSON.stringify(obj);
+            const value = JSON.stringify(obj[key]);
+            const instance = JSON.stringify(obj);
+            const info = { className, key, value, instance };
             if (this.test) {
-                throw new TypeError(kind + " " + className + " " + problem);
+                throw new TypeError(kind + " " + JSON.stringify(info));
             } else {
-                Analytics.trackEvent(kind, { className, problem });
+                Analytics.trackEvent(kind, info);
                 return obj[key];
             }
         }
