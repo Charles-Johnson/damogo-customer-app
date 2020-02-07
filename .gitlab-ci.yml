@@ -2,6 +2,7 @@ image: node:10-alpine
 stages:
   - dependencies
   - transpilation
+  - api_compatibility
 
 dependencies:
   stage: dependencies
