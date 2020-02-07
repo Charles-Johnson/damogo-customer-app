@@ -14,12 +14,14 @@ import {
 import Analytics from 'appcenter-analytics';
 import DGToastMessage from './common/DGToastMessage';
 import Styles from './common/Styles';
-import Config, { Notification, Offer, Store } from './common/Config';
+import Config, { Notification } from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 
-import ApiConn, { StoreOffersType } from './services/ApiConn';
+import { Offer, Store, StoreOffersType } from './models';
+
+import ApiConn from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
 import { UnitOptions } from './common/Lang';
 

@@ -10,13 +10,15 @@ import {
 import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config, { Store } from './common/Config';
+import Config from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
 import DGFavorites from './common/DGFavorites';
 import FilterModal from './common/FilterModal';
 import DGToastMessage from './common/DGToastMessage';
+
+import { Store } from './models';
 
 import ApiConn from './services/ApiConn';
 import { Navigation, Listener } from './StoreOffers';

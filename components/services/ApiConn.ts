@@ -2,76 +2,13 @@ import {
     Alert,
 } from 'react-native';
 
-import Config, { Store, Offer, arrayCheck, APIData } from '../common/Config';
+import Config from '../common/Config';
+import { Store, Offer, StoreOffersType } from '../models';
 import GeoDistance from './GeoDistance';
 import Notifications from './Notifications';
-
-export class StoreOffersType extends APIData {
-    store: Store;
-    offers: Offer[];
-    sold_out: Offer[];
-    constructor(obj: { [s: string]: any }, location: { lat: number, lon: number }, test: boolean) {
-        super(test);
-        this.store = new Store(obj.store, location, test);
-        this.offers = arrayCheck<Offer>(obj.offers, () => true, test).map((offer) => new Offer(offer, test));
-        this.sold_out = arrayCheck<Offer>(obj.sold_out, () => true, test).map((offer) => new Offer(offer, test));
-    }
-};
+import { fetchJson, testableGetStores, testableGetAllFavorites } from './TestableApiConn';
 
 class ApiConn {
-
-    /**
-     * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
-     */
-    fetchJson = function (address: string, type: string, bodyObj: object): Promise<{
-        [s: string]: any
-    }> {
-        Config.log(3, "ApiConn: fetchJson: address:", Config.apiUrl + address, "bodyObj:", bodyObj);
-
-        return new Promise((resolve, reject) => {
-            fetch(
-                Config.apiUrl + address,
-                {
-                    method: type,
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-type': 'application/json',
-                    },
-                    body: JSON.stringify(bodyObj)
-                }
-            )
-                .then((response) => {
-                    Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response:", response);
-                    if (response.status === 200) {
-                        response.text()
-                            .then((bodyText) => {
-                                // Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
-                                if (bodyText !== null && bodyText !== "") {
-                                    try {
-                                        let bodyObj = JSON.parse(bodyText);
-                                        if (bodyObj.status === "OK") { resolve(bodyObj.result); }
-                                        // else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
-                                        else reject(bodyText);
-                                    }
-                                    catch (err) {
-                                        Config.log(1, "ApiConn: fetchJson: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
-                                        reject("Data Error: Bad format.");
-                                    }
-                                }
-                                else reject("Data Error: Server has problems. No body!");
-                            });
-                    }
-                    else {
-                        Config.log(1, "ApiConn: fetchJson: fetch: BAD RESPONSE: address:", address, "response:", response);
-                        reject("Server Error: Bad response.");
-                    }
-                })
-                .catch((err) => {
-                    Config.log(1, "ApiConn: fetchJson: fetch: CATCH: address:", address, "err:", err);
-                    reject("Server Error: Unable to complete request.");
-                })
-        });
-    };
     /**
      * Get all the stores and notify through _newOffersReceived
      * @param route get_stores
@@ -79,7 +16,7 @@ class ApiConn {
      * @param params.filter JSON.parse(Config.filters)
      * @param params.search_entry Config.filterSearch
      */
-    getStores = () => {
+    getStores = async () => {
         Config.log(3, "ApiConn: getStores.");
 
         let filterObj = {};
@@ -91,27 +28,16 @@ class ApiConn {
                 Config.log(1, "ApiConn: getStores: JSON.parse: CATCH: Config.filters:", Config.filters, "err:", err);
             }
         }
+        try {
+            const stores = await testableGetStores(false, filterObj, Config.filterSearch, Config);
+            Config.log(5, "ApiConn: getStores: result:", stores);
+            this._newOffersReceived(stores);
+        } catch (error) {
+            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
-        const jsonObj = {
-            route: 'get_stores',
-            session_id: Config.sessionToken,
-            params: {
-                filter: filterObj,
-                search_entry: Config.filterSearch,
-            }
+            this._newOffersReceived();  // Even if no offers, need to let listeners know.
         }
-        this.fetchJson('damogo_cust/store', 'POST', jsonObj)
-            .then((result) => {
-                Config.log(5, "ApiConn: getStores: result:", result);
-                const checkedResult = arrayCheck<{ [s: string]: any }>(result, (e) => typeof e === "object", false);
-                this._newOffersReceived(checkedResult.map((r: { [s: string]: any }) => new Store(r, Config, false)));  // Notify, regardlesss if empty, since some are waiting. (Spinners)
-            })
-            .catch((error: Error) => {
-                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
-                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-
-                this._newOffersReceived();  // Even if no offers, need to let listeners know.
-            });
     }
 
     /**
@@ -150,7 +76,7 @@ class ApiConn {
             }
         }
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
+            fetchJson('damogo_cust/offer', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: pickupOrderByReceiptCode: result:", result);
                     resolve();
@@ -183,7 +109,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: addRating: result:", result);
 
@@ -203,26 +129,12 @@ class ApiConn {
      */
     getAllFavorites = (): Promise<Store[]> => {
         Config.log(3, "ApiConn: getAllFavorites.");
-
-        const jsonObj = {
-            route: 'get_favorites',
-            session_id: Config.sessionToken,
-            params: {}
-        }
-
-        return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getAllFavorites: result:", result);
-                    const checkedResult = arrayCheck<{ [s: string]: any }>(result, (el) => typeof el === "object", false);
-                    resolve(checkedResult.map((store) => new Store(store, Config, false)));
-                })
-                .catch((error: Error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                    reject(error);
-                });
-        });
+        return testableGetAllFavorites(false, Config)
+            .catch((error: Error) => {
+                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                throw error;
+            });
     }
     /**
      * @param route get_favorites_ids
@@ -238,7 +150,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+            fetchJson('damogo_cust/favorite', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: loadFavorites: result:", result);
                     if (Array.isArray(result)) {
@@ -284,7 +196,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+            fetchJson('damogo_cust/favorite', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: removeFavorite: result:", result);
                     Config.allOffers.forEach((store: Store) => {
@@ -321,7 +233,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+            fetchJson('damogo_cust/favorite', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: addFavorite: result:", result);
                     Config.allOffers.forEach((store: Store) => {
@@ -350,7 +262,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getAllReceipts: result:", result);
                     resolve(result);
@@ -382,7 +294,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: createOrder: result:", result);
                     resolve(result);
@@ -412,7 +324,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: createPayment: result:", result);
                     resolve(result);
@@ -435,7 +347,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: checkFullPayment: result:", result);
                     resolve(result);
@@ -458,7 +370,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: orderCancel: result:", result);
                     resolve(result);
@@ -486,7 +398,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOfferDetails: result:", result);
 
@@ -518,7 +430,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
 
@@ -551,7 +463,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getStoreoffers: result:", result);
 
@@ -575,7 +487,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getNeighborhoods: result:", result);
                     resolve(result);
@@ -607,7 +519,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
+            fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: checkinAndGetProfile: result:", result);
                     resolve(result);
@@ -635,7 +547,7 @@ class ApiConn {
             }
         }
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
+            fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: updateProfile: result:", result);
                     resolve();
@@ -664,7 +576,7 @@ class ApiConn {
             lang: Config.lang,
             phoneLogin: flag
         }
-        return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
+        return fetchJson('damogo_cust/loginCust', 'POST', jsonObj, Config);
     }
 
     loginCheck = async (id_token: string, phoneNum: string) => {
@@ -683,7 +595,7 @@ class ApiConn {
             // device_id: Config.deviceToken,
             // lang: Config.lang,
         }
-        return this.fetchJson('damogo_cust/loginCheck', 'POST', jsonObj);
+        return fetchJson('damogo_cust/loginCheck', 'POST', jsonObj, Config);
     }
 
     signUp = async (fullName: string, phoneNum: string, email: string, idToken: string) => {
@@ -704,7 +616,7 @@ class ApiConn {
             email,
         }
 
-        return this.fetchJson('damogo_cust/signupCust', 'POST', jsonObj);
+        return fetchJson('damogo_cust/signupCust', 'POST', jsonObj, Config);
     }
 
     // Use to do the login. Only requires an id_token.
@@ -715,7 +627,7 @@ class ApiConn {
             const jsonObj = {
                 id_token: Config.sessionToken,
             }
-            return this.fetchJson('damogo_cust/logoutCust', 'POST', jsonObj);
+            return fetchJson('damogo_cust/logoutCust', 'POST', jsonObj, Config);
         }
     }
 
@@ -732,7 +644,7 @@ class ApiConn {
                     notification_enable
                 }
             }
-            return this.fetchJson('damogo_cust/profile', 'POST', jsonObj);
+            return fetchJson('damogo_cust/profile', 'POST', jsonObj, Config);
         }
     }
 
@@ -747,7 +659,7 @@ class ApiConn {
                 lang: Config.lang,
                 params: {},
             }
-            return this.fetchJson('damogo_cust/profile', 'POST', jsonObj);
+            return fetchJson('damogo_cust/profile', 'POST', jsonObj, Config);
         }
     }
 
