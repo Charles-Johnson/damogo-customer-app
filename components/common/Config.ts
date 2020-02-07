@@ -10,38 +10,79 @@ import Lang, { SimpleKey } from './Lang';
 import { Navigation } from '../StoreOffers';
 
 import BuildConfig from '../../build.json';
+import GeoDistance from '../services/GeoDistance';
 
 type StoreType = "REST" | "GROC" | "BAKE" | "COFF";
 const storeTypeArray: StoreType[] = ["REST", "GROC", "BAKE", "COFF"];
 
-function typeCheck<T>(obj: { [s: string]: any }, key: string, condition: (value: any) => boolean): T {
-    if (condition(obj[key])) {
-        return obj[key];
+export function arrayCheck<T>(obj: { [s: string]: any }, condition: (element: any) => boolean, test: boolean): T[] {
+    if (Array.isArray(obj)) {
+        return obj.map((element) => {
+            if (condition(element)) {
+                return element;
+            } else {
+                const kind = "Array element is not the expected type. ";
+                if (test) {
+                    throw new TypeError(kind + "Element: " + JSON.stringify(element) + ". Array: " + JSON.stringify(obj));
+                } else {
+                    Analytics.trackEvent(kind, { element: JSON.stringify(element), array: JSON.stringify(obj) });
+                }
+            }
+        });
     } else {
-        throw new TypeError("Incorrect type at key: " + key + ", value: " + JSON.stringify(obj[key]) + "\nIn object: " + JSON.stringify(obj));
+        const problem = "Object is not an Array. Object: " + JSON.stringify(obj);
+        if (test) {
+            throw new TypeError(problem);
+        } else {
+            Analytics.trackEvent("Not an Array type warning", { problem });
+            return obj as T[];
+        }
     }
 }
 
-class CheapestOffer {
+export class APIData {
+    test: boolean;
+    constructor(test: boolean) {
+        this.test = test;
+    }
+    typeCheck<T>(obj: { [s: string]: any }, key: string, condition: (value: any) => boolean): T {
+        if (condition(obj[key])) {
+            return obj[key];
+        } else {
+            const kind = "APIData type warning";
+            const className = this.constructor.name;
+            const problem = "Incorrect type at key: " + key + ", value: " + JSON.stringify(obj[key]) + "\nIn object: " + JSON.stringify(obj);
+            if (this.test) {
+                throw new TypeError(kind + " " + className + " " + problem);
+            } else {
+                Analytics.trackEvent(kind, { className, problem });
+                return obj[key];
+            }
+        }
+    }
+}
+
+class CheapestOffer extends APIData {
     discount: number;
     sold_offer_qty: number;
     original_price: number;
     sale_price: number;
     pickup_start_time: string;
     pickup_end_time: string;
-    constructor(obj: { [s: string]: any }) {
-        this.discount = typeCheck<number>(obj, 'discount', (n) => typeof n === "number");
-        this.sold_offer_qty = typeCheck<number>(obj, 'sold_offer_qty', (n) => typeof n === "number");
-        this.original_price = typeCheck<number>(obj, 'original_price', (n) => typeof n === "number");
-        this.sale_price = typeCheck<number>(obj, 'sale_price', (n) => typeof n === "number");
-        this.pickup_start_time = typeCheck<string>(obj, 'pickup_start_time', (n) => typeof n === "string");
-        this.pickup_end_time = typeCheck<string>(obj, 'pickup_end_time', (n) => typeof n === "string");
+    constructor(obj: { [s: string]: any }, test: boolean) {
+        super(test);
+        this.discount = this.typeCheck<number>(obj, 'discount', (n) => typeof n === "number");
+        this.sold_offer_qty = this.typeCheck<number>(obj, 'sold_offer_qty', (n) => typeof n === "number");
+        this.original_price = this.typeCheck<number>(obj, 'original_price', (n) => typeof n === "number");
+        this.sale_price = this.typeCheck<number>(obj, 'sale_price', (n) => typeof n === "number");
+        this.pickup_start_time = this.typeCheck<string>(obj, 'pickup_start_time', (n) => typeof n === "string");
+        this.pickup_end_time = this.typeCheck<string>(obj, 'pickup_end_time', (n) => typeof n === "string");
     }
 }
 
 export type PositiveInteger = number & { __positive_integer: void };
 
-export class StoreWithoutDistance {
+export class Store extends APIData {
     store_id: number;
     store_name: string;
     lat?: number;
@@ -57,46 +98,37 @@ export class StoreWithoutDistance {
     offerInfo: { offer_qty: 0; cheapestOffer: undefined } | { offer_qty: PositiveInteger; cheapestOffer: CheapestOffer };
     all_neighborhoods?: string;
     store_type?: StoreType;
-    constructor(obj: { [s: string]: any }) {
-        this.lat = obj.lat === undefined ? obj.lat : parseFloat(typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
-        this.lon = obj.lon === undefined ? obj.lon : parseFloat(typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
+    distance: number;
+    constructor(obj: { [s: string]: any }, location: { lat: number, lon: number }, test: boolean) {
+        super(test);
+        this.lat = obj.lat === undefined ? obj.lat : parseFloat(this.typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
+        this.lon = obj.lon === undefined ? obj.lon : parseFloat(this.typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
 
 
-        this.store_id = typeCheck<number>(obj, 'store_id', (n) => typeof n === "number");
-        this.num_favorites = typeCheck<number>(obj, 'num_favorites', (n) => typeof n === "number");
+        this.store_id = this.typeCheck<number>(obj, 'store_id', (n) => typeof n === "number");
+        this.num_favorites = this.typeCheck<number>(obj, 'num_favorites', (n) => typeof n === "number");
 
-        this.all_neighborhoods = typeCheck<string | undefined>(obj, 'all_neighborhoods', (s) => typeof s === "string" || s === undefined);
-        this.description = typeCheck<string | undefined | null>(obj, 'description', (s) => typeof s === "string" || s === undefined || s === null);
-        this.homepage = typeCheck<string | undefined>(obj, 'homepage', (s) => typeof s === "string" || s === undefined);
-        this.open_days = typeCheck<string | null>(obj, 'open_days', (s) => typeof s === "string" || s == null);
-        this.open_hours = typeCheck<string | null>(obj, 'open_hours', (s) => typeof s === "string" || s === null);
-        this.phone_num = typeCheck<string | undefined>(obj, 'phone_num', (s) => typeof s === "string" || s === undefined);
-        this.postal_address = typeCheck<string>(obj, 'postal_address', (s) => typeof s === "string");
-        this.image_path = typeCheck<string>(obj, 'image_path', (s) => typeof s === "string");
-        this.store_name = typeCheck<string>(obj, 'store_name', (s) => typeof s === "string");
-        this.store_type = typeCheck<StoreType | undefined>(obj, 'store_type', (st: any) => {
+        this.all_neighborhoods = this.typeCheck<string | undefined>(obj, 'all_neighborhoods', (s) => typeof s === "string" || s === undefined);
+        this.description = this.typeCheck<string | undefined | null>(obj, 'description', (s) => typeof s === "string" || s === undefined || s === null);
+        this.homepage = this.typeCheck<string | undefined>(obj, 'homepage', (s) => typeof s === "string" || s === undefined);
+        this.open_days = this.typeCheck<string | null>(obj, 'open_days', (s) => typeof s === "string" || s == null);
+        this.open_hours = this.typeCheck<string | null>(obj, 'open_hours', (s) => typeof s === "string" || s === null);
+        this.phone_num = this.typeCheck<string | undefined>(obj, 'phone_num', (s) => typeof s === "string" || s === undefined);
+        this.postal_address = this.typeCheck<string>(obj, 'postal_address', (s) => typeof s === "string");
+        this.image_path = this.typeCheck<string>(obj, 'image_path', (s) => typeof s === "string");
+        this.store_name = this.typeCheck<string>(obj, 'store_name', (s) => typeof s === "string");
+        this.store_type = this.typeCheck<StoreType | undefined>(obj, 'store_type', (st: any) => {
             return storeTypeArray.includes(st) || st === undefined;
         });
         this.offerInfo = obj.discount ? {
-            offer_qty: typeCheck<PositiveInteger>(obj, 'offer_qty', (oq) => typeof oq === "number" && Math.round(oq) === oq && oq > 0),
-            cheapestOffer: new CheapestOffer(obj),
+            offer_qty: this.typeCheck<PositiveInteger>(obj, 'offer_qty', (oq) => typeof oq === "number" && Math.round(oq) === oq && oq > 0),
+            cheapestOffer: new CheapestOffer(obj, test),
         } : { offer_qty: 0, cheapestOffer: undefined };
+        this.distance = GeoDistance.distance(location.lat, location.lon, this.lat, this.lon);
     }
 };
 
-export class Store extends StoreWithoutDistance {
-    distance: number;
-    constructor(obj: { [s: string]: any }) {
-        if (typeof obj.distance === "number") {
-            super(obj);
-            this.distance = obj.distance;
-        } else {
-            throw new TypeError("Not a Store: " + JSON.stringify(obj));
-        }
-    }
-}
-
-export class Offer {
+export class Offer extends APIData {
     sell_by_date: string;
     offer_qty: number;
     pickup_start_time: string;
@@ -121,32 +153,32 @@ export class Offer {
     lon?: number;
     description?: string;
     discount?: number;
-    constructor(obj: { [s: string]: any }) {
-        console.log("object to Offer: ", obj);
-        this.sell_by_date = typeCheck<string>(obj, 'sell_by_date', (s) => typeof s === "string");
-        this.offer_qty = typeCheck<number>(obj, 'offer_qty', (n) => typeof n === "number");
-        this.unit = typeCheck<string | undefined>(obj, 'unit', (u) => typeof u === "string" || u === undefined);
-        this.original_price = typeCheck<number>(obj, 'original_price', (s) => typeof s === "number");
-        this.offer_state = typeCheck<"U" | undefined>(obj, 'offer_state', (os) => [undefined, "U"].includes(os));
-        this.image_path = typeCheck<string>(obj, 'image_path', (s) => typeof s === 'string');
-        this.product_name = typeCheck<string>(obj, 'product_name', (s) => typeof s === 'string');
-        this.sale_price = typeCheck<number>(obj, 'sale_price', (s) => typeof s === 'number');
-        this.product_id = typeCheck<number>(obj, 'product_id', (s) => typeof s === 'number');
-        this.pickup_start_time = typeCheck<string>(obj, 'pickup_start_time', (s) => typeof s === 'string');
-        this.pickup_end_time = typeCheck<string>(obj, 'pickup_end_time', (s) => typeof s === 'string');
-        this.distance = typeCheck<number | undefined>(obj, 'distance', (d) => typeof d === "number" || d === undefined);
-        this.postal_address = typeCheck<string | undefined>(obj, 'postal_address', (d) => typeof d === "string" || d === undefined);
-        this.store_id = typeCheck<number | undefined>(obj, 'store_id', (d) => typeof d === "number" || d === undefined);
-        this.store_name = typeCheck<string | undefined>(obj, 'store_name', (sn) => typeof sn === "string" || sn === undefined);
-        this.receipt_code = typeCheck<string | undefined>(obj, 'receipt_code', (rc) => typeof rc === "string" || rc === undefined);
-        this.customer_user_id = typeCheck<string | undefined>(obj, 'customer_user_id', (cui) => typeof cui === "string" || cui === undefined);
-        this.order_status_code = typeCheck<'C' | 'S' | undefined>(obj, 'order_status_code', (osc) => [undefined, 'C', 'S'].includes(osc));
-        this.total_price = typeCheck<number | undefined>(obj, 'total_price', (tp) => typeof tp === "number" || tp == undefined);
-        this.pickedup_datetime = typeCheck<string | undefined>(obj, 'pickedup_datetime', (pd) => typeof pd === "string" || pd === undefined);
-        this.lat = obj.lat === undefined ? obj.lat : parseFloat(typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
-        this.lon = obj.lon === undefined ? obj.lon : parseFloat(typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
-        this.description = typeCheck<string | undefined>(obj, 'description', (rc) => typeof rc === "string" || rc === undefined);
-        this.discount = typeCheck<number | undefined>(obj, 'discount', (d) => typeof d === 'number' || d === undefined);
+    constructor(obj: { [s: string]: any }, test: boolean) {
+        super(test);
+        this.sell_by_date = this.typeCheck<string>(obj, 'sell_by_date', (s) => typeof s === "string");
+        this.offer_qty = this.typeCheck<number>(obj, 'offer_qty', (n) => typeof n === "number");
+        this.unit = this.typeCheck<string | undefined>(obj, 'unit', (u) => typeof u === "string" || u === undefined);
+        this.original_price = this.typeCheck<number>(obj, 'original_price', (s) => typeof s === "number");
+        this.offer_state = this.typeCheck<"U" | undefined>(obj, 'offer_state', (os) => [undefined, "U"].includes(os));
+        this.image_path = this.typeCheck<string>(obj, 'image_path', (s) => typeof s === 'string');
+        this.product_name = this.typeCheck<string>(obj, 'product_name', (s) => typeof s === 'string');
+        this.sale_price = this.typeCheck<number>(obj, 'sale_price', (s) => typeof s === 'number');
+        this.product_id = this.typeCheck<number>(obj, 'product_id', (s) => typeof s === 'number');
+        this.pickup_start_time = this.typeCheck<string>(obj, 'pickup_start_time', (s) => typeof s === 'string');
+        this.pickup_end_time = this.typeCheck<string>(obj, 'pickup_end_time', (s) => typeof s === 'string');
+        this.distance = this.typeCheck<number | undefined>(obj, 'distance', (d) => typeof d === "number" || d === undefined);
+        this.postal_address = this.typeCheck<string | undefined>(obj, 'postal_address', (d) => typeof d === "string" || d === undefined);
+        this.store_id = this.typeCheck<number | undefined>(obj, 'store_id', (d) => typeof d === "number" || d === undefined);
+        this.store_name = this.typeCheck<string | undefined>(obj, 'store_name', (sn) => typeof sn === "string" || sn === undefined);
+        this.receipt_code = this.typeCheck<string | undefined>(obj, 'receipt_code', (rc) => typeof rc === "string" || rc === undefined);
+        this.customer_user_id = this.typeCheck<string | undefined>(obj, 'customer_user_id', (cui) => typeof cui === "string" || cui === undefined);
+        this.order_status_code = this.typeCheck<'C' | 'S' | undefined>(obj, 'order_status_code', (osc) => [undefined, 'C', 'S'].includes(osc));
+        this.total_price = this.typeCheck<number | undefined>(obj, 'total_price', (tp) => typeof tp === "number" || tp == undefined);
+        this.pickedup_datetime = this.typeCheck<string | undefined>(obj, 'pickedup_datetime', (pd) => typeof pd === "string" || pd === undefined);
+        this.lat = obj.lat === undefined ? obj.lat : parseFloat(this.typeCheck<string>(obj, 'lat', (f) => !isNaN(parseFloat(f))));
+        this.lon = obj.lon === undefined ? obj.lon : parseFloat(this.typeCheck<string>(obj, 'lon', (f) => !isNaN(parseFloat(f))));
+        this.description = this.typeCheck<string | undefined>(obj, 'description', (rc) => typeof rc === "string" || rc === undefined);
+        this.discount = this.typeCheck<number | undefined>(obj, 'discount', (d) => typeof d === 'number' || d === undefined);
     }
 }
 

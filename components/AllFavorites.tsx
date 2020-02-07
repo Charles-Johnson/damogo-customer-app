@@ -12,7 +12,7 @@ import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config, { StoreWithoutDistance } from './common/Config';
+import Config, { Store } from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGFavorites from './common/DGFavorites';
@@ -37,7 +37,7 @@ export default class AllFavorites extends React.Component<Props, State> {
         refreshToggle: false,
     }
 
-    allFavorites: StoreWithoutDistance[] = [];
+    allFavorites: Store[] = [];
 
     focusListener: Listener | null = null;
 
@@ -117,7 +117,7 @@ export default class AllFavorites extends React.Component<Props, State> {
             });
     }
 
-    renderListItem(inItem: { item: StoreWithoutDistance }) {
+    renderListItem(inItem: { item: Store }) {
         const thisItem = inItem.item;
         Config.log(5, "AllFavorites: renderListItem: thisItem:", thisItem);
 
@@ -168,8 +168,8 @@ export default class AllFavorites extends React.Component<Props, State> {
                 <FlatList
                     style={styles.flatList}
                     data={this.allFavorites}
-                    renderItem={(item: { item: StoreWithoutDistance; }) => this.renderListItem(item)}
-                    keyExtractor={(item: StoreWithoutDistance) => item.store_id.toString()}
+                    renderItem={(item: { item: Store; }) => this.renderListItem(item)}
+                    keyExtractor={(item: Store) => item.store_id.toString()}
                     extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.
                     refreshing={this.state.refreshing}

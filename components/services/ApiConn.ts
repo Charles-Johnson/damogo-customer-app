@@ -2,22 +2,19 @@ import {
     Alert,
 } from 'react-native';
 
-import Config, { Store, StoreWithoutDistance, Offer } from '../common/Config';
+import Config, { Store, Offer, arrayCheck, APIData } from '../common/Config';
 import GeoDistance from './GeoDistance';
 import Notifications from './Notifications';
 
-export class StoreOffersType {
+export class StoreOffersType extends APIData {
     store: Store;
     offers: Offer[];
     sold_out: Offer[];
-    constructor(obj: { [s: string]: any }) {
-        if (typeof obj.store === "object" && Array.isArray(obj.offers) && Array.isArray(obj.sold_out)) {
-            this.store = new Store(obj.store);
-            this.offers = obj.offers.map((offer) => new Offer(offer));
-            this.sold_out = obj.sold_out.map((offer) => new Offer(offer));
-        } else {
-            throw new TypeError("Not a StoreOffersType: " + JSON.stringify(obj));
-        }
+    constructor(obj: { [s: string]: any }, location: { lat: number, lon: number }, test: boolean) {
+        super(test);
+        this.store = new Store(obj.store, location, test);
+        this.offers = arrayCheck<Offer>(obj.offers, () => true, test).map((offer) => new Offer(offer, test));
+        this.sold_out = arrayCheck<Offer>(obj.sold_out, () => true, test).map((offer) => new Offer(offer, test));
     }
 };
 
@@ -106,11 +103,8 @@ class ApiConn {
         this.fetchJson('damogo_cust/store', 'POST', jsonObj)
             .then((result) => {
                 Config.log(5, "ApiConn: getStores: result:", result);
-                if (Array.isArray(result)) {
-                    this._newOffersReceived(result.map((r: { [s: string]: any }) => new StoreWithoutDistance(r)));  // Notify, regardlesss if empty, since some are waiting. (Spinners)
-                } else {
-                    throw new TypeError("damogo_cust/store should return an array, instead returned this: " + JSON.stringify(result));
-                }
+                const checkedResult = arrayCheck<{ [s: string]: any }>(result, (e) => typeof e === "object", false);
+                this._newOffersReceived(checkedResult.map((r: { [s: string]: any }) => new Store(r, Config, false)));  // Notify, regardlesss if empty, since some are waiting. (Spinners)
             })
             .catch((error: Error) => {
                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -126,17 +120,12 @@ class ApiConn {
      * @Applying filters via Config.applyFilters()
      * @Notifying Listeners via Config.notifyOffersUpdatedListeners()
      */
-    _newOffersReceived = function (inOffers?: StoreWithoutDistance[]): void {
+    _newOffersReceived = function (inOffers?: Store[]): void {
         Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
 
         if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
 
-        Config.allOffers = inOffers.map((inOffer: StoreWithoutDistance) => {
-            return {
-                ...inOffer, distance: (inOffer.lat !== undefined && !isNaN(inOffer.lat) && inOffer.lon !== undefined && !isNaN(inOffer.lon)) ?
-                    GeoDistance.distance(Config.lat, Config.lon, inOffer.lat, inOffer.lon) : 0
-            }
-        });
+        Config.allOffers = inOffers;
         Config.log(5, "ApiConn: _newOffersReceived: Config.allOffers:", Config.allOffers);
 
         Config.applyFilters(); // Filter/Sort the lift before notifying everyone!
@@ -212,7 +201,7 @@ class ApiConn {
      * @param route get_favorites
      * @param sesion_id Config.sesionToken
      */
-    getAllFavorites = (): Promise<StoreWithoutDistance[]> => {
+    getAllFavorites = (): Promise<Store[]> => {
         Config.log(3, "ApiConn: getAllFavorites.");
 
         const jsonObj = {
@@ -225,11 +214,8 @@ class ApiConn {
             this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
                 .then((result) => {
                     Config.log(5, "ApiConn: getAllFavorites: result:", result);
-                    if (Array.isArray(result)) {
-                        resolve(result.map((store) => new StoreWithoutDistance(store)));
-                    } else {
-                        throw new TypeError("Expected an Array, got " + JSON.stringify(result));
-                    }
+                    const checkedResult = arrayCheck<{ [s: string]: any }>(result, (el) => typeof el === "object", false);
+                    resolve(checkedResult.map((store) => new Store(store, Config, false)));
                 })
                 .catch((error: Error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -510,7 +496,7 @@ class ApiConn {
                     }
                     else result.distance = 0;
 
-                    resolve(new Offer(result));
+                    resolve(new Offer(result, false));
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -541,7 +527,7 @@ class ApiConn {
                     }
                     else result.distance = 0;
 
-                    resolve(new Offer(result));
+                    resolve(new Offer(result, false));
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -569,14 +555,7 @@ class ApiConn {
                 .then((result) => {
                     Config.log(5, "ApiConn: getStoreoffers: result:", result);
 
-                    if (result.store) {
-                        if (result.store.lat !== null && !isNaN(result.store.lat) && result.store.lat !== 0 && result.store.lon !== null && !isNaN(result.store.lon) && result.store.lon !== 0) {
-                            result.store.distance = GeoDistance.distance(Config.lat, Config.lon, parseFloat(result.store.lat), parseFloat(result.store.lon));
-                        }
-                        else result.store.distance = 0;
-                    }
-
-                    resolve(new StoreOffersType(result));
+                    resolve(new StoreOffersType(result, Config, false));
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);

@@ -149,12 +149,10 @@ export default class AllStoresList extends React.Component<Props> {
         );
     }
 
-    renderListItem = (listItem: { item: Store, }) => {
+    renderListItem = ({ item }: { item: Store, }) => {
         // Config.log(5, "AllStoresList: renderListItem: listItem.item:", listItem.item);
 
-        const thisItem = listItem.item;
-
-        let tilePic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+        let tilePic = item.image_path ? { uri: Config.apiUrl + item.image_path, } : Config.images.noFoodPic;
 
         let rating = 5;  // For alpha, all reviews are 5 stars!
         // let rating = thisItem.rating;
@@ -163,7 +161,7 @@ export default class AllStoresList extends React.Component<Props> {
 
         let tileOverlay: ReactElement | null = null;
         let picOverlay: ReactElement | null = null;
-        const offer = thisItem.offerInfo.cheapestOffer;
+        const offer = item.offerInfo.cheapestOffer;
         if (!offer) {  // Using offerInfo.cheapestOffer to see if the icon needs to be greyed out. Sold out offers have cheapestOffer undefined.
             let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
 
@@ -211,8 +209,8 @@ export default class AllStoresList extends React.Component<Props> {
             <TouchableOpacity
                 style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
                 onPress={() => {
-                    this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, });
-                    Analytics.trackEvent("Store clicked", { "store name": thisItem.store_name.toString(), "orders": thisItem.offerInfo.offer_qty.toString() });
+                    this.props.navigation.navigate("StoreOffers", { store_id: item.store_id, });
+                    Analytics.trackEvent("Store clicked", { "store name": item.store_name.toString(), "orders": item.offerInfo.offer_qty.toString() });
                 }}>
                 <View style={styles.tileInnerWrapper}>
                     <View style={styles.tileUpper}>
@@ -222,7 +220,7 @@ export default class AllStoresList extends React.Component<Props> {
                     <View style={styles.tileLower}>
                         <View style={styles.tileLowerTop}>
                             <View>
-                                <DGText style={styles.tileStoreNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
+                                <DGText style={styles.tileStoreNameText}>{Config.i18nName(item.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
                                 {pickupText}
@@ -245,18 +243,18 @@ export default class AllStoresList extends React.Component<Props> {
                                         <DGFavorites
                                             style={styles.tileFavorites}
                                             iconStyle={styles.tileFavoritesIcon}
-                                            store={thisItem}
+                                            store={item}
                                         />
                                     </View>
                                 </View>
                             </View>
                             <View style={styles.tileLowerRight}>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{thisItem.offerInfo.offer_qty}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{item.offerInfo.offer_qty}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                                 </View>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance.toFixed(1)}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{(item.distance > 99) ? '99+' : item.distance.toFixed(1)}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
                                 </View>
                             </View>
@@ -308,7 +306,7 @@ export default class AllStoresList extends React.Component<Props> {
                                 style={styles.flatList}
                                 data={Config.allOffers}
                                 renderItem={this.renderListItem}
-                                keyExtractor={(item: Store, index: number) => item.store_id.toString()}
+                                keyExtractor={(store: Store) => store.store_id.toString()}
                                 extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                                 onRefresh={this.refreshList}  // For pull-down refreshing.
                                 refreshing={this.state.refreshing}
