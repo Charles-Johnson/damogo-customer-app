@@ -39,23 +39,24 @@ export default class DGLanguageToggle extends React.Component {
     }
 
     render() {
-
         return (
             <OutsideClickWrapper visible={this.state.dropped} onOutsideClick={() => this.setState({ dropped: false })}>
-                <TouchableOpacity style={styles.langWrapper} onPress={() => this.setState(({ dropped: prev }) => ({ dropped: !prev }))}>
-                    <Text style={[styles.selectedLangWrapper]} >
-                        <DGText style={styles.selectedLang}>{languages[Config.lang]}</DGText>
-                        <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, color: Styles.colors.medBlue3, }}>
-                            {' \uf0dd'}
-                        </DGText>
-                    </Text>
+                <View style={styles.langWrapper}>
+                    <TouchableOpacity onPress={() => this.setState(({ dropped: prev }) => ({ dropped: !prev }))}>
+                        <Text style={[styles.selectedLangWrapper]} >
+                            <DGText style={styles.selectedLang}>{languages[Config.lang]}</DGText>
+                            <DGText style={{ fontFamily: Styles.fonts.awesomeSolid, color: Styles.colors.medBlue3, }}>
+                                {' \uf0dd'}
+                            </DGText>
+                        </Text>
+                    </TouchableOpacity>
                     {this.state.dropped &&
-                        <View style={[styles.langWrapper, styles.droppedWrapper]}>
+                        <View style={[styles.droppedWrapper]}>
                             {Object.keys(languages).map(key => (
                                 <TouchableOpacity style={{
                                     marginVertical: 5,
                                     paddingHorizontal: 8,
-                                    zIndex: 9,
+                                    // zIndex: 9,
                                 }}
                                     key={key}
                                     onPress={() => this.toggleLanguage(key)}
@@ -72,7 +73,7 @@ export default class DGLanguageToggle extends React.Component {
                             ))}
                         </View>
                     }
-                </TouchableOpacity>
+                </View>
             </OutsideClickWrapper>
         );
     }
@@ -103,8 +104,7 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     droppedWrapper: {
-        top: 50,
-        margin: 0,
+        marginVertical: 10,
         minWidth: 80,
         minHeight: 70,
         borderRadius: 5,
