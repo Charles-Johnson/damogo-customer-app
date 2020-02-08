@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import {
     StyleSheet,
     View,
@@ -12,26 +12,24 @@ import {
 
 } from 'react-native'
 
-import firebase from 'react-native-firebase';
-import Analytics from 'appcenter-analytics';
+import firebase from 'react-native-firebase'
+import Analytics from 'appcenter-analytics'
 
-import Config from './common/Config';
-import Styles from './common/Styles';
-import LoadingPopup from './common/LoadingPopup';
-import DGText from './common/DGText';
-import DGTextInput from './common/DGTextInput';
-import DGButton from './common/DGButton';
+import Config from './common/Config'
+import Styles from './common/Styles'
+import LoadingPopup from './common/LoadingPopup'
+import DGText from './common/DGText'
+import DGTextInput from './common/DGTextInput'
+import DGButton from './common/DGButton'
 // import DGPhoneVerification from './common/DGPhoneVerification';
 
-import ApiConn from './services/ApiConn';
+import ApiConn from './services/ApiConn'
 
-import { StackActions, NavigationActions } from 'react-navigation';
-
+import { StackActions, NavigationActions } from 'react-navigation'
 
 export default class Login extends React.Component {
-
     state = {
-        requestLoading: false,  // Loading spinner.
+        requestLoading: false, // Loading spinner.
         fullName: "",
         phoneNum: "",
         email: "",
@@ -50,18 +48,18 @@ export default class Login extends React.Component {
     //     // TODO: phone verification docs not clear
     // }
     resetToDrawer = () => {
-        const resetAction = StackActions.reset({  // Redirect to MainDrawer.
+        const resetAction = StackActions.reset({ // Redirect to MainDrawer.
             index: 0,
             actions: [NavigationActions.navigate({ routeName: 'MainDrawer' })],
-        });
-        this.props.navigation.dispatch(resetAction);
+        })
+        this.props.navigation.dispatch(resetAction)
     };
-    onSubmit = async () => {
-        Config.log(3, "SignUp: onSubmit.");
-        this.setState({ requestLoading: true });
-        var idTokenResult;
-        try {
 
+    onSubmit = async () => {
+        Config.log(3, "SignUp: onSubmit.")
+        this.setState({ requestLoading: true })
+        var idTokenResult
+        try {
             if (this.state.fullName === "") throw { title: Config.i18n("signupCheckFullNameTitle"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
 
             if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckPhoneTitle"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
@@ -73,96 +71,87 @@ export default class Login extends React.Component {
             if (this.state.password.length < 8) throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordLength") }
 
             if (this.state.password !== this.state.confirm) {
-                throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") };
+                throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") }
             }
             if ((this.state.password === this.state.confirm) && this.state.password.length < 8) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordLess") };
+                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordLess") }
             }
             if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
-                throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") };
+                throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") }
             }
 
             try {
-                var userCredential = await firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password); // Sign Up with FB
+                var userCredential = await firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password) // Sign Up with FB
                 // Config.log(5, "SignUp: onSubmit: userCredential:", userCredential);
 
-                idTokenResult = await userCredential.user.getIdTokenResult(); // Get the Token from FB 
+                idTokenResult = await userCredential.user.getIdTokenResult() // Get the Token from FB
                 // Config.log(5, "SignUp: onSubmit: claims:", idTokenResult.claims);
                 // Config.log(5, "SignUp: onSubmit: token:", idTokenResult.token);
-            }
-            catch (err) {
-                Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err);
-                Analytics.trackEvent("ERROR: Sign Up with Email FireBase", { "Error": JSON.stringify(err) });
+            } catch (err) {
+                Config.log(1, "SignUp: onSubmit: firebase: ERROR:", err)
+                Analytics.trackEvent("ERROR: Sign Up with Email FireBase", { Error: JSON.stringify(err) })
 
                 if (err.message && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                     // TODO add message for already existing emails in the system
-                    throw ({ title: Config.i18n("alertBadLoginTitle"), text: Config.i18n("alertBadLoginText") });
-                }
-                else {
-                    throw ({ title: Config.i18n("alertLoginErrorTitle"), text: Config.i18n("alertLoginErrorText") });
+                    throw ({ title: Config.i18n("alertBadLoginTitle"), text: Config.i18n("alertBadLoginText") })
+                } else {
+                    throw ({ title: Config.i18n("alertLoginErrorTitle"), text: Config.i18n("alertLoginErrorText") })
                 }
             }
 
             try {
-                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult.token); // Send to DB info about user, (email,pass) with token and full name and phone number
-                Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived);
-                Analytics.trackEvent("Signed Up with e-mail", { "email": this.state.email });
-                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token); // creating session or updating existing one
-                Config.log(5, "SignUp: onSubmit: sessionReceived:", sessionReceived);
-                if (sessionReceived !== null && sessionReceived.session_id) {  // Assume successful login.
-                    await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
+                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult.token) // Send to DB info about user, (email,pass) with token and full name and phone number
+                Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived)
+                Analytics.trackEvent("Signed Up with e-mail", { email: this.state.email })
+                var sessionReceived = await ApiConn.loginRequest(idTokenResult.token) // creating session or updating existing one
+                Config.log(5, "SignUp: onSubmit: sessionReceived:", sessionReceived)
+                if (sessionReceived !== null && sessionReceived.session_id) { // Assume successful login.
+                    await Config.setToStorage('sessionToken', sessionReceived.session_id) // Save the session_id to use later.
                     // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
-                    var profileData = await ApiConn.checkinAndGetProfile(); // Update session last active to now() and return profile
+                    var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
 
                     if (Config.setAppData(profileData)) {
+                        ApiConn.getStores([])
 
-                        ApiConn.getStores([]);
-
-                        await ApiConn.loadFavorites();  // Load the user favorites.
+                        await ApiConn.loadFavorites() // Load the user favorites.
 
                         // await ApiConn.loadNews();
                         // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-                        this.resetToDrawer();
+                        this.resetToDrawer()
 
                         // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
+                    } else {
+                        this.setState({ requestLoading: false, })
+                        throw { message: "Could not determine user." }
                     }
-                    else {
-                        this.setState({ requestLoading: false, });
-                        throw { message: "Could not determine user." };
-                    }
+                } else { // User exists, but the login already exists?
+                    this.setState({ requestLoading: false }) // Always close this box after doing our work.
+                    Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message))
                 }
-                else {  // User exists, but the login already exists?
-                    this.setState({ requestLoading: false });  // Always close this box after doing our work.
-                    Alert.alert(Config.i18n("alertAlreadyRegisteredTitle"), Config.i18n("alertAlreadyRegisteredText", sessionReceived.message));
-                }
-            }
-            catch (err) {
+            } catch (err) {
                 // TODO: change Alerts
-                Config.log(1, "SignUp: onSubmit: CATCH: err:", err);
-                this.setState({ requestLoading: false });  // chage state b4 component unmount
-                Analytics.trackEvent("ERROR: Sign Up with Email DataBase", { "Error": JSON.stringify(err) });
+                Config.log(1, "SignUp: onSubmit: CATCH: err:", err)
+                this.setState({ requestLoading: false }) // chage state b4 component unmount
+                Analytics.trackEvent("ERROR: Sign Up with Email DataBase", { Error: JSON.stringify(err) })
 
-                await firebase.auth().currentUser.delete(); // Delete from FB (rolling back)
+                await firebase.auth().currentUser.delete() // Delete from FB (rolling back)
 
-                throw ({ title: Config.i18n("signupFailureTitle"), text: Config.i18n("signupFailureText") });
+                throw ({ title: Config.i18n("signupFailureTitle"), text: Config.i18n("signupFailureText") })
             }
-        }
-        catch (err) {
-            Analytics.trackEvent("ERROR: Sign Up with Email General", { "Error": JSON.stringify(err) });
-            this.setState({ requestLoading: false });
-            Alert.alert(err.title, err.text);
+        } catch (err) {
+            Analytics.trackEvent("ERROR: Sign Up with Email General", { Error: JSON.stringify(err) })
+            this.setState({ requestLoading: false })
+            Alert.alert(err.title, err.text)
         }
     }
 
-
-    render() {
-        const keyboardAvoid = (Platform.OS === "ios") ? true : false;
+    render () {
+        const keyboardAvoid = (Platform.OS === "ios")
         if (this.state.requestLoading) {
-            return (<LoadingPopup />);
-        }
-        else {
+            return (<LoadingPopup />)
+        } else {
             return (
                 <ScrollView
                     contentContainerStyle={{ flexGrow: 1 }}
@@ -209,7 +198,7 @@ export default class Login extends React.Component {
                                 <DGTextInput
                                     style={styles.textInputs}
                                     value={this.state.email}
-                                    onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }); }}  // Some phones add spaces after period without key events.
+                                    onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }) }} // Some phones add spaces after period without key events.
                                     // onChangeText={(val) => this.setState({ email: val.trim() })}
                                     onEndEditing={() => this.setState({ email: this.state.email.trim() })}
                                     placeholder={Config.i18n("placeholderEmail")}
@@ -224,10 +213,10 @@ export default class Login extends React.Component {
                                     onChangeText={(val) => this.setState({ password: val })}
                                     onEndEditing={() => this.setState({ password: this.state.password.trim() })}
                                     placeholder={Config.i18n("placeholderPassword")}
-                                    secureTextEntry={true}  // Obscures the letters (*'s).
+                                    secureTextEntry={true} // Obscures the letters (*'s).
                                     icon={'\uf13e'}
                                     autoCapitalize='none'
-                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                    textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
                                 />
                                 <DGTextInput
@@ -235,11 +224,11 @@ export default class Login extends React.Component {
                                     value={this.state.confirm}
                                     onChangeText={(val) => this.setState({ confirm: val })}
                                     onEndEditing={() => this.setState({ confirm: this.state.confirm.trim() })}
-                                    secureTextEntry={true}  // Obscures the letters (*'s).
+                                    secureTextEntry={true} // Obscures the letters (*'s).
                                     placeholder={Config.i18n("placeholderConfirm")}
                                     icon={'\uf13e'}
                                     autoCapitalize='none'
-                                    textContentType="password"  // Allows autoentry of password from iOS keychain.
+                                    textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
                                 />
                                 <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
@@ -268,7 +257,7 @@ export default class Login extends React.Component {
                                     </View>
                                     <View style={styles.settingsSwitchWrapper}>
                                         <Switch
-                                            onValueChange={(val) => { this.setState({ agreeTerms: val }); }}
+                                            onValueChange={(val) => { this.setState({ agreeTerms: val }) }}
                                             // thumbColor={Styles.colors.darkBlue1}
                                             style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                             value={this.state.agreeTerms}
@@ -281,7 +270,7 @@ export default class Login extends React.Component {
                                     </View>
                                     <View style={styles.settingsSwitchWrapper}>
                                         <Switch
-                                            onValueChange={(val) => { this.setState({ agreePrivacy: val }); }}
+                                            onValueChange={(val) => { this.setState({ agreePrivacy: val }) }}
                                             // thumbColor={Styles.colors.buttonBackground}
                                             style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                             value={this.state.agreePrivacy}
@@ -374,4 +363,4 @@ const styles = StyleSheet.create({
     signupButton: {
         marginTop: 40,
     },
-});
+})

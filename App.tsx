@@ -14,6 +14,7 @@ import Styles from './components/common/Styles';
 import Splash from './components/Splash';
 import Carousel from './components/Carousel';
 import Login from './components/Login';
+import EmailLogin from './components/EmailLogin';
 import Signup from './components/Signup';
 import SideDrawer from './components/SideDrawer';  // MainDrawer
 import StoreOffers from './components/StoreOffers';
@@ -218,6 +219,7 @@ const MainStack = createStackNavigator({
     MainDrawer,
     ...transformScreens((screen: Screen) => handleBackground(screen, Styles.colors.backgroundWhite, 'dark-content'), {
         Login,
+        EmailLogin,
         Signup,
         StoreOffers,
         OfferDetail,

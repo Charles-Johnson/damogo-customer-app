@@ -77,6 +77,7 @@ const lang: {
                 disclaimer2b: "and",
                 disclaimer2c: "",
                 privacyPolicy: "Privacy Policy",
+                //@ts-ignore
                 disclaimer: [
                         "회원가입 시 ",
                         {
@@ -105,7 +106,9 @@ const lang: {
                 alertLoginErrorTitle: "Problem logging in!",
                 alertLoginErrorText: "Check your internet connection and please try again.",
                 loginTitle: '음식을 구하러\n가볼까요?',
+                loginTitleEmail: '이메일로 로그인',
                 loginText: '회원가입이 필요합니다.',
+                loginTextEmail: '로그인이 필요합니다.',
                 searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
@@ -400,6 +403,7 @@ const lang: {
                 disclaimer2b: "및",
                 disclaimer2c: "동의합니다",
                 privacyPolicy: "개인 정보 처리 방침을",
+                //@ts-ignore
                 disclaimer: [
                         "회원가입 시 ",
                         {
@@ -428,7 +432,9 @@ const lang: {
                 alertLoginErrorTitle: "로그인 실패!",
                 alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
                 loginTitle: '음식을 구하러\n가볼까요?',
+                loginTitleEmail: '이메일로 로그인',
                 loginText: '회원가입이 필요합니다.',
+                loginTextEmail: '로그인이 필요합니다.',
                 searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
