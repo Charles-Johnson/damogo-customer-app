@@ -67,7 +67,7 @@ export default class Login extends React.Component {
         console.log('sessionReceived', sessionReceived)
         try {
 
-            if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+            if (sessionReceived !== null && sessionReceived.session_id) {  // Assume successful login.
                 await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                 // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
@@ -102,12 +102,7 @@ export default class Login extends React.Component {
 
             this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
-            // if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
-            //     Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
-            // }
-            // else {
             Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"));
-            // }
         }
     }
 
@@ -132,7 +127,7 @@ export default class Login extends React.Component {
                 var sessionReceived = await ApiConn.loginRequest(idTokenResult.token); // creating session or updating existing one
                 Config.log(5, "Login: onLogin: sessionReceived:", sessionReceived);
 
-                if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+                if (sessionReceived !== null && sessionReceived.session_id) {  // Assume successful login.
                     await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
                     // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
@@ -167,7 +162,7 @@ export default class Login extends React.Component {
 
                 this.setState({ requestLoading: false });  // Always close this box after doing our work.
 
-                if (Config.exists('message', err) && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
+                if (err.message && (err.message.indexOf('email') !== -1 || err.message.indexOf('user') !== -1)) {
                     Alert.alert(Config.i18n("alertBadLoginTitle"), Config.i18n("alertBadLoginText"));
                 }
                 else {
@@ -312,7 +307,7 @@ export default class Login extends React.Component {
         //     }
 
         //     var sessionReceived = await ApiConn.loginRequest(idTokenResult.token);
-        //     if (sessionReceived !== null && Config.exists("session_id", sessionReceived)) {  // Assume successful login.
+        //     if (sessionReceived !== null && sessionReceived.session_id) {  // Assume successful login.
         //         await Config.setToStorage('sessionToken', sessionReceived.session_id);  // Save the session_id to use later.
         //         var profileData = await ApiConn.checkinAndGetProfile();
         //         if (Config.setAppData(profileData)) {

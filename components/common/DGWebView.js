@@ -34,7 +34,7 @@ export default class DGWebView extends React.Component {
     handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
         Config.log(1, "Profile: handleBackPress.");
 
-        if (Config.exists('failure', this.props)) { this.props.failure(); }
+        if (this.props.failure) { this.props.failure(); }
 
         return true;  // Need this for the BackHandler to not propagate.
     }

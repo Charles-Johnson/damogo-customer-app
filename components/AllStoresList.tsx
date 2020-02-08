@@ -154,7 +154,7 @@ export default class AllStoresList extends React.Component<Props> {
 
         const thisItem = listItem.item;
 
-        let tilePic = Config.exists('image_path', thisItem) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+        let tilePic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let rating = 5;  // For alpha, all reviews are 5 stars!
         // let rating = thisItem.rating;
@@ -197,8 +197,7 @@ export default class AllStoresList extends React.Component<Props> {
             );
         }
 
-        // const pickupText = Config.i18n("storePickup") + " " + Config.i18nTime(thisItem.pickup_start_time) + " - " + Config.i18nTime(thisItem.pickup_end_time);
-        const pickupText = Config.exists('pickup_start_time', thisItem) && Config.exists('pickup_end_time', thisItem)
+        const pickupText = thisItem.pickup_start_time && thisItem.pickup_end_time
             ?
             (<React.Fragment>
                 <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
@@ -258,7 +257,7 @@ export default class AllStoresList extends React.Component<Props> {
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
                                 </View>
                                 <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{(Number(thisItem.distance) > 99) ? '99+' : thisItem.distance}</DGText>
+                                    <DGText style={styles.tileNumbersText}>{(thisItem.distance > 99) ? '99+' : thisItem.distance.toFixed(1)}</DGText>
                                     <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
                                 </View>
                             </View>

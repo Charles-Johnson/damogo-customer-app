@@ -100,7 +100,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     notificationsUpdatedHandler = (data: Notification) => {
         Config.log(3, "StoreOffers: notificationsUpdatedHandler: handler: List updated.");
 
-        if (Config.exists('type', data) && (data.type === "CANCELLED" || data.type === "NEWOFFER")) {
+        if (data.type && (data.type === "CANCELLED" || data.type === "NEWOFFER")) {
             // First, close other dialog/modals.
             this.refreshList();
         }
@@ -115,11 +115,11 @@ export default class StoreOffers extends React.Component<Props, State> {
             .then((results: StoreOffersType) => {
                 Config.log(5, "StoreOffers: refreshList: getStoreOffers: results:", results);
 
-                if (Config.exists('store', results)) {
+                if (results.store) {
                     this.store = results.store;
                 }
 
-                if (Config.exists('offers', results) && Array.isArray(results.offers)) {
+                if (results.offers) {
                     this.offers = results.offers;
 
                     this.total_offers = 0;
@@ -145,13 +145,12 @@ export default class StoreOffers extends React.Component<Props, State> {
         const thisItem = inItem.item;
         Config.log(5, "StoreOffers: renderListItem: thisItem:", thisItem);
 
-        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+        const itemPic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let unitText = "";
-        if (thisItem.unit !== "") {
-            if (Config.exists(thisItem.unit, Config.i18n("unitOptions"))) {
-                // unitText = " (" + Config.i18n("unitOptions")[thisItem.unit] + ")";
-                unitText = " - " + Config.i18n("unitOptions")[thisItem.unit];
+        if (thisItem.unit) {
+            if (Config.i18nUnitOptions()[thisItem.unit]) {
+                unitText = " - " + Config.i18nUnitOptions()[thisItem.unit];
             }
             else {
                 // unitText = " (" + thisItem.unit + ")";
@@ -325,7 +324,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     }
     renderStoreDetails(store: Store) {
         // Store pic or default pic.        
-        const storePic = (Config.exists("image_path", store)) ? { uri: Config.apiUrl + store.image_path, } : Config.images.noFoodPic;
+        const storePic = store.image_path ? { uri: Config.apiUrl + store.image_path, } : Config.images.noFoodPic;
 
         // Ratings
         let rating = 5;  // For alpha, all reviews are 5 stars!
@@ -333,17 +332,17 @@ export default class StoreOffers extends React.Component<Props, State> {
         // Stars. Convert number to nearest number of stars or half stars.
         const percentStars = ((Math.round((rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
-        let descriptionWrapper = null;
+        let descriptionWrapper: JSX.Element | null = null;
         if (store.description !== null && store.description !== '') {
             descriptionWrapper = (<DGText style={styles.descriptionText}>{store.description}</DGText>);
         }
 
         // Business hours
-        let timesIcon = null;
+        let timesIcon: JSX.Element | null = null;
         let openHoursString = '';
         let openDaysString = '';
-        if (Config.exists('open_hours', store)) openHoursString = store.open_hours;
-        if (Config.exists('open_days', store)) {
+        if (store.open_hours) openHoursString = store.open_hours;
+        if (store.open_days) {
             if (openHoursString === '') {
                 openDaysString = store.open_days;
             } else {
@@ -410,7 +409,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                         }}>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                            <DGText>{store.distance}{Config.i18n("storeDistance")}</DGText>
+                            <DGText>{store.distance.toFixed(1)}{Config.i18n("storeDistance")}</DGText>
                         </View>
                         <DGText style={styles.postalAddressText}>{store.postal_address}</DGText>
                     </TouchableOpacity>
@@ -438,7 +437,7 @@ export default class StoreOffers extends React.Component<Props, State> {
             </View >
         );
 
-        let noOffersText = null;
+        let noOffersText: JSX.Element | null = null;
         if (this.offers.length === 0) {
             noOffersText = (
                 <View style={styles.noOffersWrapper}>

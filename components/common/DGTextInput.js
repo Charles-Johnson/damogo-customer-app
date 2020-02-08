@@ -15,7 +15,7 @@ export default class DGTextInput extends React.Component {
     render() {
         const { iconClick, iconStyle } = this.props
         let iconWrapper = null;
-        if (Config.exists("icon", this.props)) {
+        if (this.props.icon) {
             iconWrapper = typeof iconClick === "function" ?
                 (
                     <TouchableOpacity
@@ -32,8 +32,8 @@ export default class DGTextInput extends React.Component {
         }
 
         let iconRightWrapper = null;
-        if (Config.exists("iconRight", this.props)) {
-            if (Config.exists("iconRightClick", this.props)) {
+        if (this.props.iconRight) {
+            if (this.props.iconRightClick) {
                 iconRightWrapper = (
                     <TouchableOpacity
                         style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}

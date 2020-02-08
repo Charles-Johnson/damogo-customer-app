@@ -115,7 +115,7 @@ export default class AllReceipts extends React.Component {
         const thisItem = inItem.item;
         Config.log(5, "AllReceipts: renderListItem: thisItem:", thisItem);
 
-        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+        const itemPic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         return (
             <TouchableOpacity

@@ -41,7 +41,7 @@ export default class DGInnoPay extends React.Component {
     handleBackPress = () => {  // Need to use the arrow here, as it is passed for both adding and removing as an event handler.
         Config.log(1, "Profile: handleBackPress.");
 
-        if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
+        if (this.props.navigation.state.params.failure) { this.props.navigation.state.params.failure(); }
         this.props.navigation.goBack();
 
         return true;  // Need this for the BackHandler to not propagate.
@@ -92,7 +92,7 @@ export default class DGInnoPay extends React.Component {
             else if (urlArr[0].indexOf("paySuccess.php") > -1) {
                 Config.log(3, "DGInnoPay: onNavigationStateChange: Payment received!");
 
-                if (!this.paymentResultHandled && Config.exists('success', this.props.navigation.state.params)) {
+                if (!this.paymentResultHandled && this.props.navigation.state.params.success) {
                     this.paymentResultHandled = true;
                     this.props.navigation.state.params.success();
                     this.props.navigation.goBack();
@@ -101,7 +101,7 @@ export default class DGInnoPay extends React.Component {
             else if (urlArr[0].indexOf("payFailure.php") > -1) {
                 Config.log(1, "DGInnoPay: onNavigationStateChange: Bad payment received.");
 
-                if (!this.paymentResultHandled && Config.exists('failure', this.props.navigation.state.params)) {
+                if (!this.paymentResultHandled && this.props.navigation.state.params.failure) {
                     this.paymentResultHandled = true;
                     this.props.navigation.state.params.failure();
                     this.props.navigation.goBack();
@@ -176,29 +176,6 @@ export default class DGInnoPay extends React.Component {
         // }
     }
 
-
-    // backFromWebView = (event) => {
-    //     // Don't try to print out the event by itself. It'll stall the WebView and component.
-    //     Config.log(5, "DGInnoPay: backFromWebView: event.nativeEvent: ", event.nativeEvent);
-
-    //     if (this.paymentResultsFound) {
-    //         // alert("Receipt Detected!");
-    //         try {
-    //             const payObj = JSON.parse(event.nativeEvent.data);
-    //             Config.log(5, "DGInnoPay: backFromWebView: payObj: ", payObj);
-
-    //             if (Config.exists('success', this.props.navigation.state.params)) { this.props.navigation.state.params.success(payObj); }
-    //         }
-    //         catch (err) {
-    //             Config.log(1, "DGInnoPay: backFromWebView: JSON.parse: ERROR: ", err);
-
-    //             if (Config.exists('failure', this.props.navigation.state.params)) { this.props.navigation.state.params.failure(); }
-    //         }
-
-    //         this.props.navigation.goBack();
-    //     }
-    // }
-
     render() {
         const newEdiDate = this.getEdiDate();
 
@@ -215,13 +192,13 @@ export default class DGInnoPay extends React.Component {
         }
 
         const inOrder = this.props.navigation.state.params.order;
-        const newQty = (Config.exists("offer_qty", inOrder) ? "" + inOrder.offer_qty : "1");
-        const newItem = (Config.exists("product_name", inOrder) ? "" + inOrder.product_name : "Food Item");
-        const newAmt = (Config.exists("total_price", inOrder) ? "" + inOrder.total_price : "1000");
-        const newOrderID = (Config.exists("receipt_code", inOrder) ? "" + inOrder.receipt_code : "abcd1234");
-        const newCustName = (Config.exists("cust_name", inOrder) ? "" + inOrder.cust_name : "John");
-        const newCustPhone = (Config.exists("cust_phone", inOrder) ? "" + inOrder.cust_phone : "0123456789");
-        const newCustEmail = (Config.exists("cust_email", inOrder) ? "" + inOrder.cust_email : "gun1%40infinisoft.co.kr");
+        const newQty = "" + (inOrder.offer_qty || "1");
+        const newItem = "" + (inOrder.product_name || "Food Item");
+        const newAmt = "" + (inOrder.total_price || "1000");
+        const newOrderID = "" + (inOrder.receipt_code || "abcd1234");
+        const newCustName = "" + (inOrder.cust_name || "John");
+        const newCustPhone = "" + (inOrder.cust_phone || "0123456789");
+        const newCustEmail = "" + (inOrder.cust_email || "gun1%40infinisoft.co.kr");
 
         const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
 
