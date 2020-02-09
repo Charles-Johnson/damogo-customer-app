@@ -2,7 +2,6 @@ import React from 'react'
 import {
     StyleSheet,
     View,
-    Text,
     TouchableOpacity,
     Alert,
     Switch,
@@ -11,7 +10,6 @@ import {
     Platform
 
 } from 'react-native'
-
 import firebase from 'react-native-firebase'
 import Analytics from 'appcenter-analytics'
 
@@ -19,9 +17,8 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import LoadingPopup from './common/LoadingPopup'
 import DGText from './common/DGText'
-import DGTextInput from './common/DGTextInput'
+import DGTextInputNew from './common/DGTextInputNew'
 import DGButton from './common/DGButton'
-// import DGPhoneVerification from './common/DGPhoneVerification';
 
 import ApiConn from './services/ApiConn'
 
@@ -166,90 +163,57 @@ export default class Login extends React.Component {
                         </TouchableOpacity>
 
                         <View style={styles.formWrapper}>
-                            <View style={styles.createWrapper}>
-                                <DGText style={styles.createText}>{Config.i18n("signupCreateTitle")}</DGText>
-                            </View>
+                            <DGText style={Styles.common.mainTitle}>{Config.i18n('signUpTitle')}</DGText>
+                            <DGText style={[Styles.common.mainTitle, Styles.common.subTitleWithoutPadding]}>{Config.i18n('signUpText')}</DGText>
                             <View style={styles.inputWrapper}>
-                                <DGTextInput
+                                <DGTextInputNew
+                                    label={Config.i18n("nameLabel")}
                                     style={styles.textInputs}
                                     value={this.state.fullName}
                                     onChangeText={(val) => this.setState({ fullName: val })}
                                     onEndEditing={() => this.setState({ fullName: this.state.fullName.trim() })}
                                     placeholder={Config.i18n("placeholderFullName")}
-                                    icon={'\uf007'}
                                     autoCapitalize='words'
                                     textContentType='name'
                                     maxLength={45}
                                 />
-                                {/* <DGPhoneVerification
-                                    verifiedPhone={(val) => { this.setState({ phoneNum: val }) }}
-                                /> */}
-                                <DGTextInput
-                                    style={styles.textInputs}
-                                    value={this.state.phoneNum}
-                                    onChangeText={(val) => this.setState({ phoneNum: val })}
-                                    onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
-                                    placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
-                                    keyboardType="numeric"
-                                    icon={'\uf095'}
-                                    textContentType='telephoneNumber'
-                                    maxLength={20}
-                                />
-                                <DGTextInput
+                                <DGTextInputNew
+                                    label={Config.i18n("emailLabel")}
                                     style={styles.textInputs}
                                     value={this.state.email}
                                     onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }) }} // Some phones add spaces after period without key events.
                                     // onChangeText={(val) => this.setState({ email: val.trim() })}
                                     onEndEditing={() => this.setState({ email: this.state.email.trim() })}
                                     placeholder={Config.i18n("placeholderEmail")}
-                                    icon={'\uf0e0'}
                                     autoCapitalize='none'
                                     textContentType='username'
                                     maxLength={100}
                                 />
-                                <DGTextInput
+                                <DGTextInputNew
+                                    label={Config.i18n("passwordLabel")}
                                     style={styles.textInputs}
                                     value={this.state.password}
                                     onChangeText={(val) => this.setState({ password: val })}
                                     onEndEditing={() => this.setState({ password: this.state.password.trim() })}
                                     placeholder={Config.i18n("placeholderPassword")}
                                     secureTextEntry={true} // Obscures the letters (*'s).
-                                    icon={'\uf13e'}
                                     autoCapitalize='none'
                                     textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
                                 />
-                                <DGTextInput
+                                <DGTextInputNew
+                                    label={Config.i18n("passwordConfirmLabel")}
                                     style={styles.textInputs}
                                     value={this.state.confirm}
                                     onChangeText={(val) => this.setState({ confirm: val })}
                                     onEndEditing={() => this.setState({ confirm: this.state.confirm.trim() })}
                                     secureTextEntry={true} // Obscures the letters (*'s).
-                                    placeholder={Config.i18n("placeholderConfirm")}
-                                    icon={'\uf13e'}
+                                    placeholder={Config.i18n("placeholderPassword")}
                                     autoCapitalize='none'
                                     textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
                                 />
-                                <DGText style={styles.passwordHint}>{Config.i18n("passwordHint")}</DGText>
-                                {/* <DGButton
-                            text={Config.i18n("sendcode")}
-                            onPress={() => this.sendCode()}
-                        /> */}
                             </View>
-                            {/* <View>
-                        <DGTextInput
-                            value={this.state.confirm}
-                            onChangeText={(val) => this.setState({ confirm: val })}
-                        />
-                    </View>
-                    <View style={{ flexDirection: "row" }}>
-                        <Switch
-                            value={this.state.switcher}
-                            onValueChange={(val) => { this.setState({ switcher: val }) }}
-                        />
-                        <DGText>I also own a Business that I want to manageon this account</DGText>
-                    </View> */}
                             <View style={styles.agreements}>
                                 <View style={styles.settingsRowWrapper}>
                                     <View style={styles.settingsTextWrapper}>
@@ -258,7 +222,6 @@ export default class Login extends React.Component {
                                     <View style={styles.settingsSwitchWrapper}>
                                         <Switch
                                             onValueChange={(val) => { this.setState({ agreeTerms: val }) }}
-                                            // thumbColor={Styles.colors.darkBlue1}
                                             style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
                                             value={this.state.agreeTerms}
                                         />
@@ -329,13 +292,12 @@ const styles = StyleSheet.create({
         color: Styles.colors.textBlue,
     },
     inputWrapper: {
-        paddingHorizontal: 20,
         marginTop: 20,
-        width: '100%',
+        width: '80%',
     },
     textInputs: {
-        flex: 1,
-        // backgroundColor: 'yellow',
+        // flex: 1,
+        // alignItems: 'center',
     },
     textInputsDisabled: {
         flex: 1,

@@ -1,14 +1,14 @@
-import React from 'react';
+import React from 'react'
 import {
     Text,
     StyleSheet,
-} from 'react-native';
+} from 'react-native'
 
 // import Config from './Config';
-import Styles from './Styles';
+import Styles from './Styles'
 
 export default class DGText extends React.Component {
-    render() {
+    render () {
         return (
             <Text
                 // numberOfLines={1}
@@ -16,7 +16,7 @@ export default class DGText extends React.Component {
                 style={[styles.text, this.props.style]}>
                 {this.props.children}
             </Text>
-        );
+        )
     }
 }
 
@@ -25,4 +25,4 @@ const styles = StyleSheet.create({
         fontFamily: Styles.fonts.mainFontRegular,
         fontSize: 16,
     },
-});
+})

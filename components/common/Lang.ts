@@ -112,6 +112,12 @@ const lang: {
                 loginText: '회원가입이 필요합니다.',
                 loginTextEmail: '로그인이 필요합니다.',
                 searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
+                //Sign up
+                signUpTitle: "회원가입",
+                signUpText: "회원가입 후 다모고의 서비스를 이용하세요.",
+                nameLabel: "Name",
+                passwordConfirmLabel: "비밀번호 확인",
+                namePlaceholder: "홍길동",
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -440,6 +446,13 @@ const lang: {
                 loginText: '회원가입이 필요합니다.',
                 loginTextEmail: '로그인이 필요합니다.',
                 searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
+                //Sign up
+                signUpTitle: "회원가입",
+                signUpText: "회원가입 후 다모고의 서비스를 이용하세요.",
+                nameLabel: "이름",
+                passwordConfirmLabel: "비밀번호 확인",
+                namePlaceholder: "홍길동",
+
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',

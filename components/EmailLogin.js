@@ -9,7 +9,6 @@ import {
     KeyboardAvoidingView,
     ScrollView,
     Image,
-    Dimensions,
     Linking,
 } from 'react-native'
 
@@ -25,8 +24,6 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 
 import { StackActions, NavigationActions } from 'react-navigation'
-
-const { height } = Dimensions.get('window')
 
 export default class EmailLogin extends React.Component {
     constructor (props) {
@@ -194,8 +191,8 @@ export default class EmailLogin extends React.Component {
                         />
                         <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, justifyContent: 'space-between' }]} behavior="padding" enabled={keyboardAvoid}>
                             <View style={{ width: '100%', alignItems: 'center', marginTop: 50 }}>
-                                <DGText style={styles.mainTitle}>{Config.i18n('loginTitleEmail')}</DGText>
-                                <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n('loginTextEmail')}</DGText>
+                                <DGText style={Styles.common.mainTitle}>{Config.i18n('loginTitleEmail')}</DGText>
+                                <DGText style={[Styles.common.mainTitle, Styles.common.subTitle]}>{Config.i18n('loginTextEmail')}</DGText>
                                 <Text style={styles.label}>{Config.i18n("emailLabel")}</Text>
                                 <DGTextInput
                                     styleWrapper={styles.inputWrapper}
@@ -256,20 +253,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: Styles.colors.backgroundWhite,
-    },
-    mainTitle: {
-        justifyContent: 'flex-start',
-        alignItems: 'flex-start',
-        width: '80%',
-        fontSize: height / 30,
-        lineHeight: height / 20,
-        fontWeight: 'bold',
-    },
-    subTitle: {
-        fontWeight: 'normal',
-        fontSize: 15,
-        color: Styles.colors.textGrey,
-        paddingBottom: height / 20,
     },
     header: {
         justifyContent: 'center',
