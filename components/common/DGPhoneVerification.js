@@ -8,6 +8,7 @@ import {
     TouchableWithoutFeedback,
     FlatList,
     Alert,
+    Dimensions,
 } from 'react-native'
 import { includesStr } from '../utils'
 // import Config from './Config';
@@ -25,6 +26,8 @@ const disabledStyle = {
     borderColor: Styles.colors.midGrey4,
     color: Styles.colors.midGrey4
 }
+const { height } = Dimensions.get('window')
+
 export default class DGPhoneVerification extends React.Component {
     constructor (props) {
         super(props)
@@ -329,9 +332,9 @@ const styles = StyleSheet.create({
         color: Styles.colors.midGrey1,
     },
     loginButton: {
-        marginTop: 40,
+        marginTop: height / 20,
         backgroundColor: Styles.colors.medBlue3,
-        marginBottom: 20,
+        marginBottom: height / 40,
         height: 40,
         borderRadius: 8,
         width: '100%',

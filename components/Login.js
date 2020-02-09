@@ -102,13 +102,6 @@ export default class Login extends React.Component {
         this.props.navigation.dispatch(resetAction)
     };
 
-    emailToDamoGo = () => {
-        Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
-            Analytics.trackEvent("ERROR: emailToDamoGo", { Error: JSON.stringify(err) })
-            Config.log(3, "Catched openURL url: ", err)
-        })
-    };
-
     renderSnsCircle = (inIcon, onPress, ownStyle) => {
         return (
             <TouchableOpacity

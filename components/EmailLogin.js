@@ -10,6 +10,7 @@ import {
     ScrollView,
     Image,
     Dimensions,
+    Linking,
 } from 'react-native'
 
 import firebase from 'react-native-firebase'
@@ -153,6 +154,13 @@ export default class EmailLogin extends React.Component {
         }
     };
 
+    emailToDamoGo = () => {
+        Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(err => {
+            Analytics.trackEvent("ERROR: emailToDamoGo", { Error: JSON.stringify(err) })
+            Config.log(3, "Catched openURL url: ", err)
+        })
+    };
+
     createAccount = () => {
         Config.log(3, "Login: createAccount.")
         // const resetAction = StackActions.push({
@@ -166,6 +174,7 @@ export default class EmailLogin extends React.Component {
     togglePassword = () => this.setState(prev => ({ hidePassword: !prev.hidePassword }))
 
     render () {
+        const submitDisabled = !this.state.email || !this.state.pass
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
         } else {
@@ -221,10 +230,11 @@ export default class EmailLogin extends React.Component {
                             </View>
                             <View style={{ marginBottom: 50, width: '100%', alignItems: 'center' }}>
                                 <DGButton
-                                    style={styles.loginButton}
+                                    style={[styles.loginButton, submitDisabled && { opacity: 0.5 }]}
                                     textStyle={styles.buttonText}
                                     text={Config.i18n("buttonSignin")}
                                     onPress={this.onLogin}
+                                    disabled={submitDisabled}
                                     />
                                 <DGButton
                                     style={styles.createButton}
@@ -315,6 +325,7 @@ const styles = StyleSheet.create({
     loginButton: {
         marginTop: 15,
         marginBottom: 10,
+        backgroundColor: Styles.colors.medBlue3,
         width: '80%',
     },
     createButton: {
