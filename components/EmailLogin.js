@@ -187,10 +187,10 @@ export default class EmailLogin extends React.Component {
                             <View style={{ width: '100%', alignItems: 'center', marginTop: 50 }}>
                                 <DGText style={styles.mainTitle}>{Config.i18n('loginTitleEmail')}</DGText>
                                 <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n('loginTextEmail')}</DGText>
-                                <Text style={styles.label}>Email</Text>
+                                <Text style={styles.label}>{Config.i18n("emailLabel")}</Text>
                                 <DGTextInput
                                     styleWrapper={styles.inputWrapper}
-                                    style={styles.input}
+                                    style={[styles.input, { marginBottom: 30 }]}
                                     placeholder={Config.i18n("placeholderEmail")}
                                     onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }) }}
                                     value={this.state.email}
@@ -198,7 +198,7 @@ export default class EmailLogin extends React.Component {
                                     textContentType='username'
                                     maxLength={50}
                                     />
-                                <Text style={styles.label}>Password</Text>
+                                <Text style={styles.label}>{Config.i18n("passwordLabel")}</Text>
                                 <View style={styles.input}>
                                     <DGTextInput
                                         styleWrapper={styles.inputWrapper}
@@ -222,12 +222,13 @@ export default class EmailLogin extends React.Component {
                             <View style={{ marginBottom: 50, width: '100%', alignItems: 'center' }}>
                                 <DGButton
                                     style={styles.loginButton}
+                                    textStyle={styles.buttonText}
                                     text={Config.i18n("buttonSignin")}
                                     onPress={this.onLogin}
                                     />
                                 <DGButton
                                     style={styles.createButton}
-                                    textStyle={styles.createButtonText}
+                                    textStyle={[styles.createButtonText, styles.buttonText]}
                                     text={Config.i18n("buttonCreateAccount")}
                                     onPress={this.createAccount}
                                     />
@@ -295,7 +296,7 @@ const styles = StyleSheet.create({
     },
     input: {
         width: '80%',
-        marginBottom: 10,
+        marginBottom: 15,
         borderBottomWidth: 1,
         borderColor: Styles.colors.medBlue3,
     },
@@ -323,6 +324,10 @@ const styles = StyleSheet.create({
         backgroundColor: Styles.colors.backgroundWhite,
         borderWidth: 1,
         borderColor: Styles.colors.textBlue,
+    },
+    buttonText: {
+        fontWeight: 'normal',
+        fontSize: 12,
     },
     createButtonText: {
         fontFamily: Styles.fonts.mainFontRegular,
