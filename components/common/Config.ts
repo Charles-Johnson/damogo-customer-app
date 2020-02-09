@@ -119,6 +119,7 @@ class Config {
         noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         filterIcon: require('../../assets/images/filter-white.png'),
+        passworToggle: require('../../assets/images/eye-line.png'),
         // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
         // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
         // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),

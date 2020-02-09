@@ -8,6 +8,7 @@ import {
     Platform,
     KeyboardAvoidingView,
     ScrollView,
+    Image,
     Dimensions,
 } from 'react-native'
 
@@ -35,6 +36,7 @@ export default class EmailLogin extends React.Component {
             requestLoading: false, // Loading spinner.
             modal: false,
             email: "",
+            hidePassword: true,
             pass: ""
         }
     }
@@ -161,6 +163,8 @@ export default class EmailLogin extends React.Component {
         // TODO: Go to sign up screens.
     };
 
+    togglePassword = () => this.setState(prev => ({ hidePassword: !prev.hidePassword }))
+
     render () {
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
@@ -168,7 +172,6 @@ export default class EmailLogin extends React.Component {
             const keyboardAvoid = (Platform.OS === "ios")
 
             return (
-                <>
                 <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                     <ScrollView contentContainerStyle={{ flexGrow: 1 }} style={{ width: '100%' }} keyboardShouldPersistTaps='handled' >
                         <View style={styles.header}>
@@ -180,49 +183,58 @@ export default class EmailLogin extends React.Component {
                             textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                             onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }) }}
                         />
-                        <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, }]} behavior="padding" enabled={keyboardAvoid}>
-                            <DGText style={styles.mainTitle}>{Config.i18n('loginTitleEmail')}</DGText>
-                            <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n('loginTextEmail')}</DGText>
-                            <DGTextInput
-                                style={styles.inputEmail}
-                                placeholder={Config.i18n("placeholderEmail")}
-                                onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }) }}
-                                value={this.state.email}
-                                icon={'\uf0e0'}
-                                autoCapitalize='none'
-                                textContentType='username'
-                                maxLength={50}
-                            />
-                            <DGTextInput
-                                style={styles.inputPass}
-                                placeholder={Config.i18n("placeholderPassword")}
-                                secureTextEntry={true} // Obscures the letters (*'s).
-                                onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }) }}
-                                value={this.state.pass}
-                                icon={'\uf13e'}
-                                autoCapitalize='none'
-                                textContentType="password" // Allows autoentry of password from iOS keychain.
-                                maxLength={36}
-                            />
-                            <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
-                                <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
-                            </TouchableOpacity>
-                            <DGButton
-                                style={styles.loginButton}
-                                text={Config.i18n("buttonSignin")}
-                                onPress={this.onLogin}
-                            // onPress={() => { this.props.navigation.navigate('WelcomeBack') }}
-                            />
-                            <DGButton
-                                style={styles.createButton}
-                                textStyle={styles.createButtonText}
-                                text={Config.i18n("buttonCreateAccount")}
-                                onPress={this.createAccount}
-                            />
+                        <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, justifyContent: 'space-between' }]} behavior="padding" enabled={keyboardAvoid}>
+                            <View style={{ width: '100%', alignItems: 'center', marginTop: 50 }}>
+                                <DGText style={styles.mainTitle}>{Config.i18n('loginTitleEmail')}</DGText>
+                                <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n('loginTextEmail')}</DGText>
+                                <Text style={styles.label}>Email</Text>
+                                <DGTextInput
+                                    styleWrapper={styles.inputWrapper}
+                                    style={styles.input}
+                                    placeholder={Config.i18n("placeholderEmail")}
+                                    onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }) }}
+                                    value={this.state.email}
+                                    autoCapitalize='none'
+                                    textContentType='username'
+                                    maxLength={50}
+                                    />
+                                <Text style={styles.label}>Password</Text>
+                                <View style={styles.input}>
+                                    <DGTextInput
+                                        styleWrapper={styles.inputWrapper}
+                                        placeholder={Config.i18n("placeholderPassword")}
+                                        secureTextEntry={this.state.hidePassword} // Obscures the letters (*'s).
+                                        onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }) }}
+                                        value={this.state.pass}
+                                        // iconRight={'\uf13e'}
+                                        autoCapitalize='none'
+                                        textContentType="password" // Allows autoentry of password from iOS keychain.
+                                        maxLength={36}
+                                    />
+                                    <TouchableOpacity onPress={this.togglePassword} style={styles.togglePassword}>
+                                        <Image source={Config.images.passworToggle}/>
+                                    </TouchableOpacity>
+                                </View>
+                                <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
+                                    <Text style={styles.forgotText}>{Config.i18n("forgotPassword")}</Text>
+                                </TouchableOpacity>
+                            </View>
+                            <View style={{ marginBottom: 50, width: '100%', alignItems: 'center' }}>
+                                <DGButton
+                                    style={styles.loginButton}
+                                    text={Config.i18n("buttonSignin")}
+                                    onPress={this.onLogin}
+                                    />
+                                <DGButton
+                                    style={styles.createButton}
+                                    textStyle={styles.createButtonText}
+                                    text={Config.i18n("buttonCreateAccount")}
+                                    onPress={this.createAccount}
+                                    />
+                            </View>
                         </KeyboardAvoidingView>
                     </ScrollView >
                 </View >
-                </>
             )
         }
     }
@@ -230,11 +242,9 @@ export default class EmailLogin extends React.Component {
 
 const styles = StyleSheet.create({
     mainContainer: {
-        // flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: Styles.colors.backgroundWhite,
-        // backgroundColor: 'blue',
     },
     mainTitle: {
         justifyContent: 'flex-start',
@@ -265,8 +275,29 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    inputEmail: {
-        width: 275,
+    inputWrapper: {
+        borderWidth: 0,
+        borderRadius: 0,
+        margin: 0,
+    },
+    togglePassword: {
+        position: 'absolute',
+        right: 10,
+        bottom: 5
+    },
+    label: {
+        textAlign: 'left',
+        width: '80%',
+        fontSize: 12,
+        lineHeight: 15,
+        fontWeight: 'bold',
+        marginVertical: 5
+    },
+    input: {
+        width: '80%',
+        marginBottom: 10,
+        borderBottomWidth: 1,
+        borderColor: Styles.colors.medBlue3,
     },
     inputPass: {
         width: 275,
@@ -283,12 +314,12 @@ const styles = StyleSheet.create({
     loginButton: {
         marginTop: 15,
         marginBottom: 10,
-        width: 275,
+        width: '80%',
     },
     createButton: {
-        marginTop: 30,
+        width: '80%',
+        marginTop: 10,
         marginBottom: 10,
-        width: 200,
         backgroundColor: Styles.colors.backgroundWhite,
         borderWidth: 1,
         borderColor: Styles.colors.textBlue,
