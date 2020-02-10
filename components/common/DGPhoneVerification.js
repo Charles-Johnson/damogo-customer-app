@@ -26,7 +26,7 @@ const disabledStyle = {
     color: Styles.colors.midGrey4
 }
 export default class DGPhoneVerification extends React.Component {
-    constructor (props) {
+    constructor(props) {
         super(props)
         this.state = {
             phoneNum: "", // Number input
@@ -98,9 +98,9 @@ export default class DGPhoneVerification extends React.Component {
         const sendPhoneNum = this.validatePhone(phoneNum)
         if (sendPhoneNum) {
             firebase.auth()
-            .verifyPhoneNumber(sendPhoneNum) // iOS simulator will always use reCAPTCHA
-            .on('state_changed', (phoneAuthSnapshot) => {
-                const { code, verificationId } = phoneAuthSnapshot
+                .verifyPhoneNumber(sendPhoneNum) // iOS simulator will always use reCAPTCHA
+                .on('state_changed', (phoneAuthSnapshot) => {
+                    const { code, verificationId } = phoneAuthSnapshot
                     switch (phoneAuthSnapshot.state) {
                         // ------------------------
                         //  IOS AND ANDROID EVENTS
@@ -135,7 +135,7 @@ export default class DGPhoneVerification extends React.Component {
         }
     }
 
-    render () {
+    render() {
         const { timerActive } = this.state
 
         return (
@@ -171,7 +171,7 @@ export default class DGPhoneVerification extends React.Component {
                     />
                     <View>
                         <TouchableOpacity onPress={this.sendOTP} disabled={timerActive}>
-                            <DGText style={[styles.sendCodeText, timerActive && disabledStyle]}>{timerActive === null ? 'Send' : 'Resend'}</DGText>
+                            <DGText style={[styles.sendCodeText, timerActive && disabledStyle]}>{timerActive === null ? Config.i18n('sendcode') : Config.i18n('resend')}</DGText>
                         </TouchableOpacity>
                     </View>
                 </View>
