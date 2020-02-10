@@ -389,8 +389,8 @@ export default class Login extends React.Component {
                                 textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                                 onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }) }}
                             />
-                            <DGText style={styles.mainTitle}>{Config.i18n("loginTitle")}</DGText>
-                            <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n("loginText")}</DGText>
+                            <DGText style={styles.mainTitle}>{Config.i18n("phoneLoginHeader")}</DGText>
+                            <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n("phoneLoginDescription")}</DGText>
                             {this.state.phoneLoginToggle
                                 ? <DGPhoneVerification
                                     onDone={(sessionReceived) => { this.onLoginWithPhone(sessionReceived) }}

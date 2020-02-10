@@ -14,7 +14,6 @@ import OutsideClickWrapper from './OutsideClickWrapper';
 
 const languages = {
     en: 'English',
-    in: 'Indonesian',
     ko: '한국어',
 }
 export default class DGLanguageToggle extends React.Component {
@@ -106,7 +105,7 @@ const styles = StyleSheet.create({
     droppedWrapper: {
         marginVertical: 10,
         minWidth: 80,
-        minHeight: 70,
+        minHeight: 0,
         borderRadius: 5,
         backgroundColor: '#FFFFFF',
         paddingVertical: 5,

@@ -171,7 +171,7 @@ export default class DGPhoneVerification extends React.Component {
                     />
                     <View>
                         <TouchableOpacity onPress={this.sendOTP} disabled={timerActive}>
-                            <DGText style={[styles.sendCodeText, timerActive && disabledStyle]}>{timerActive === null ? Config.i18n('sendcode') : Config.i18n('resend')}</DGText>
+                            <DGText style={[styles.sendCodeText, timerActive && disabledStyle]}>{timerActive === null ? Config.i18n('phoneLoginSendOTP') : Config.i18n('phoneLoginResendOTP')}</DGText>
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -216,7 +216,7 @@ export default class DGPhoneVerification extends React.Component {
                                 <DGTextInput
                                     styleWrapper={{ marginVertical: 10, paddingHorizontal: 40, paddingVertical: 5, borderRadius: 0, backgroundColor: '#FFFFFF', borderTopWidth: 0, borderColor: '#F4F4F4' }}
                                     value={this.state.searchCC}
-                                    placeholder={Config.i18n("searchPlaceHolder")}
+                                    placeholder={Config.i18n("phoneLoginCountryPlaceholder")}
                                     icon={'\uf053'}
                                     // style={{ borderTopWidth: 0 }}
                                     iconClick={() => this.setState({ pickerVisible: !this.state.pickerVisible })}
