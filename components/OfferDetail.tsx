@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import React from 'react';
 import {
     StyleSheet,
@@ -15,18 +13,20 @@ import Analytics from 'appcenter-analytics';
 import RNPickerSelect from 'react-native-picker-select';
 
 import Styles from './common/Styles';
-import Config, { Notification, Offer } from './common/Config';
+import Config, { Notification } from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 import DGButton from './common/DGButton';
 import NotificationModal from './common/NotificationModal';
 import RatingModal from './common/RatingModal';
-// import QRModal from './common/QRModal';
+
+import Offer from './models/OfferDetails';
 
 import ApiConn from './services/ApiConn';
 import DGSlider from './common/DGSlider';
 import { Navigation } from './StoreOffers';
+import { UnitOptions } from './common/Lang';
 
 type Props = {
     navigation: Navigation<{
@@ -50,8 +50,8 @@ type State = {
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component<Props, State> {
-    store_id = this.props.navigation.state.params.store_id || "";
-    product_id = this.props.navigation.state.params.product_id || "";
+    store_id = this.props.navigation.state.params.store_id;
+    product_id = this.props.navigation.state.params.product_id;
     order_id = this.props.navigation.state.params.order_id || "";
     sell_by_date = this.props.navigation.state.params.sell_by_date || "";
     receipt_code = this.props.navigation.state.params.receipt_code || "";
@@ -178,20 +178,20 @@ export default class OfferDetail extends React.Component<Props, State> {
         this.setState({ displayRating: false, });
     }
 
-    newRating(inNew: number) {
+    newRating(inNew: number, offer: Offer) {
         Config.log(3, "OfferDetail: newRating: inNew:", inNew);
 
         this.closeModalRating();
 
         this.setState({ refreshing: true, });
 
-        ApiConn.addRating(this.offer.store_id, this.offer.order_id, inNew)
+        ApiConn.addRating(offer.store.store_id, offer.order_id, inNew)
             .then(() => {
                 Config.log(5, "OfferDetail: newRating: addRating.");
 
                 this.setState({ refreshing: false, });
             })
-            .catch((error) => {
+            .catch((error: Error) => {
                 Analytics.trackEvent("ERROR: newRating: addRating", { "Error": JSON.stringify(error) });
                 Config.log(1, "OfferDetail: newRating: addRating: CATCH: error:", error);
 
@@ -272,10 +272,10 @@ export default class OfferDetail extends React.Component<Props, State> {
         );
     }
 
-    buyButtonPressed(inType) {
+    buyButtonPressed(inType: 0 | 1, offer: Offer) {
         Analytics.trackEvent("Buy button", { "type": inType === 0 ? "Korean FirstData" : inType === 1 ? "Foreign FirstData" : "TBD" });
         if (Config.sessionToken !== "") {
-            Config.log(3, "OfferDetail: buyButtonPressed: this.offer.sell_by_date:", this.offer.sell_by_date);
+            Config.log(3, "OfferDetail: buyButtonPressed: this.offer.sell_by_date:", offer.sell_by_date);
 
             // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
             //     [
@@ -284,18 +284,18 @@ export default class OfferDetail extends React.Component<Props, State> {
             //             text: Config.i18n("alertOk"), onPress: () => {
             this.setState({ refreshing: true, });
 
-            const total_price = this.state.offer_qty * this.offer.sale_price;
+            const total_price = this.state.offer_qty * offer.sale_price;
 
 
             // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
             // Config.convertISO8601ToSQLDate does the work.
             ApiConn.createOrder(
-                this.offer.store_id,
-                this.offer.product_id,
+                offer.store.store_id,
+                offer.product_id,
                 this.state.offer_qty,
                 total_price,
-                this.offer.distance.toFixed(1),
-                Config.convertISO8601ToSQLDate(this.offer.sell_by_date)
+                offer.store.distance.toFixed(1),
+                Config.convertISO8601ToSQLDate(offer.sell_by_date)
             )
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
@@ -318,11 +318,11 @@ export default class OfferDetail extends React.Component<Props, State> {
 
                         ApiConn.createPayment(
                             payObj.MOID,
-                            payObj.PayMethod,
+                            payObj.PayMethod as 'SKIP',
                             payObj.Amt,
-                            payObj.TID,
+                            payObj.TID as '12345abcde',
                             payObj.AuthDate,
-                            payObj.AuthCode,
+                            payObj.AuthCode as '12345abcde',
                             payObj.ResultCode + ": " + payObj.ResultMsg,
                             JSON.stringify(payObj)
                         )
@@ -338,13 +338,13 @@ export default class OfferDetail extends React.Component<Props, State> {
                     else {
                         const newOrder = {
                             offer_qty: this.state.offer_qty,
-                            product_name: this.offer.product_name,
+                            product_name: offer.product_name,
                             total_price: total_price,
                             receipt_code: this.receipt_code,
                             cust_name: Config.name,
                             cust_phone: Config.phone,
                             cust_email: Config.email,
-                            store_name: this.offer.store_name,
+                            store_name: offer.store.store_name,
                             store_id: this.store_id,
                             product_id: this.product_id,
                         }
@@ -394,14 +394,14 @@ export default class OfferDetail extends React.Component<Props, State> {
 
     }
 
-    markOrderPickedUp(inReceipt, inStoreId) {
+    markOrderPickedUp(inReceipt: string, inStoreId: number) {
         console.log(inReceipt, inStoreId)
         // ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId);
     }
 
-    renderOfferDetail() {
+    renderOfferDetail(offer: Offer) {
         // Store pic or default pic.
-        const offerPic = this.offer.image_path ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
+        const offerPic = offer.image_path ? { uri: Config.apiUrl + offer.image_path, } : Config.images.noFoodPic;
 
         // Ratings
         // let rating = this.offer.rating;
@@ -411,9 +411,9 @@ export default class OfferDetail extends React.Component<Props, State> {
         // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
         let offerQty = null;
-        if (this.offer.receipt_code === "" && this.offer.offer_state === 'U') {
+        if (offer.receipt_code === "" && offer.offer_state === 'U') {
             let allQtys = [];
-            if (this.offer.offer_qty) {
+            if (offer.offer_qty) {
                 // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
                 //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
                 // }
@@ -421,7 +421,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                 //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
                 // }
 
-                for (let i = 1; i <= this.offer.offer_qty; i++) {
+                for (let i = 1; i <= offer.offer_qty; i++) {
                     allQtys.push({
                         label: "" + i,
                         value: i,
@@ -456,7 +456,7 @@ export default class OfferDetail extends React.Component<Props, State> {
         }
         else {
             offerQty = (
-                <DGText style={styles.itemQtyText}>{Config.i18n("offerQty")} {this.offer.offer_qty}</DGText>
+                <DGText style={styles.itemQtyText}>{Config.i18n("offerQty")} {offer.offer_qty}</DGText>
             )
         }
 
@@ -464,17 +464,17 @@ export default class OfferDetail extends React.Component<Props, State> {
         let orderQtyAndPrice = null;
         let notifyBell = null;
 
-        if (this.offer.receipt_code !== "") {  // If there's a receipt_code, it's S or P.
-            Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", this.offer.customer_user_id, "user_id:", Config.user_id, "this.offer.order_status_code:", this.offer.order_status_code);
-            if (this.offer.customer_user_id !== ""
+        if (offer.receipt_code !== "") {  // If there's a receipt_code, it's S or P.
+            Config.log(5, "OfferDetail: renderOfferDetail: customer_user_id:", offer.customer_user_id, "user_id:", Config.user_id, "this.offer.order_status_code:", offer.order_status_code);
+            if (offer.customer_user_id !== ""
                 && Config.user_id !== ""
-                && ("" + this.offer.customer_user_id) === ("" + Config.user_id)
-                && this.offer.order_status_code !== 'C'
+                && ("" + offer.customer_user_id) === ("" + Config.user_id)
+                && offer.order_status_code !== 'C'
             ) {
 
                 orderQtyAndPrice = (
                     <DGText style={styles.lowerBodyQtyAndPrice}>
-                        {Config.i18n("offerQtyAndPrice", [this.offer.offer_qty, Config.i18n("currencyFormat", [this.offer.sale_price]), Config.i18n("currencyFormat", [this.offer.total_price])])}
+                        {Config.i18n("offerQtyAndPrice", [offer.offer_qty.toString(), Config.i18n("currencyFormat", [offer.sale_price.toString()]), Config.i18n("currencyFormat", [offer.total_price.toString()])])}
                     </DGText>
                 );
 
@@ -484,7 +484,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                     </TouchableOpacity>
                 );
 
-                if (this.offer.order_status_code === 'S') {
+                if (offer.order_status_code === 'S') {
                     lowerBody = (
                         <View style={[styles.lowerBodyBoughtWrapper, { flexDirection: 'column' }]}>
                             <View style={styles.lowerBodyBoughtTextWrapper}>
@@ -494,7 +494,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                             <DGSlider
                                 text="Meow" // TODO i18n
                                 // onPress={() => this.setState({ displayQR: true, })}
-                                onDone={() => this.markOrderPickedUp(this.offer.receipt_code, this.offer.store_id)}
+                                onDone={() => this.markOrderPickedUp(offer.receipt_code, offer.store.store_id)}
                             />
                         </View>
                     );
@@ -502,8 +502,8 @@ export default class OfferDetail extends React.Component<Props, State> {
                 else {
                     let newDate = "";
                     let newTime = "";
-                    if (this.offer.pickedup_datetime !== '') {
-                        const dateTimeArr = this.offer.pickedup_datetime.split(" ");
+                    if (offer.pickedup_datetime !== '') {
+                        const dateTimeArr = offer.pickedup_datetime.split(" ");
                         newDate = dateTimeArr[0];
                         newTime = Config.i18nTime(dateTimeArr[1]);
                     }
@@ -540,7 +540,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                 <View style={styles.lowerBodyNotBoughtWrapper}>
                     <View style={styles.productBuyPriceWrapper}>
                         <DGText style={styles.productBuyTitle}>{Config.i18n("offerTotalTitle")}: </DGText>
-                        <DGText style={styles.productBuyPrice}>{Config.i18n("currencyFormat", [this.state.offer_qty * this.offer.sale_price])}</DGText>
+                        <DGText style={styles.productBuyPrice}>{Config.i18n("currencyFormat", [(this.state.offer_qty * offer.sale_price).toString()])}</DGText>
                     </View>
                     <View style={styles.productBuyButtonView}>
                         <View style={styles.productBuyButtonTitleWrapper}>
@@ -551,12 +551,12 @@ export default class OfferDetail extends React.Component<Props, State> {
                             <DGButton
                                 style={styles.productBuyButton}
                                 text={Config.i18n("buttonBuyDomestic")}
-                                onPress={() => this.buyButtonPressed(0)}
+                                onPress={() => this.buyButtonPressed(0, offer)}
                             />
                             <DGButton
                                 style={styles.productBuyButton}
                                 text={Config.i18n("buttonBuyForeign")}
-                                onPress={() => this.buyButtonPressed(1)}
+                                onPress={() => this.buyButtonPressed(1, offer)}
                             />
                         </View>
                     </View>
@@ -565,13 +565,14 @@ export default class OfferDetail extends React.Component<Props, State> {
         }
 
         let unitText = "";
-        if (this.offer.unit !== "") {
-            if (Config.i18n("unitOptions")[this.offer.unit]) {
-                unitText = " - " + Config.i18n("unitOptions")[this.offer.unit];
+        if (offer.unit !== "") {
+            const localizedUnitOption = Config.i18nUnitOptions()[offer.unit as UnitOptions];
+            if (localizedUnitOption) {
+                unitText = " - " + localizedUnitOption;
             }
             else {
                 // unitText = " (" + this.offer.unit + ")";
-                unitText = " - " + this.offer.unit;
+                unitText = " - " + offer.unit;
             }
         }
 
@@ -588,11 +589,11 @@ export default class OfferDetail extends React.Component<Props, State> {
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [this.offer.sale_price])}</DGText>
+                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [offer.sale_price.toString()])}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
-                                <DGText style={styles.itemPriceDiscount}>-{this.offer.discount}%</DGText>
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [this.offer.original_price])}</DGText>
+                                <DGText style={styles.itemPriceDiscount}>-{offer.discount}%</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [offer.original_price.toString()])}</DGText>
                             </View>
                         </View>
                     </View>
@@ -607,25 +608,25 @@ export default class OfferDetail extends React.Component<Props, State> {
                     </View> */}
                     <TouchableOpacity style={styles.distanceAndAddressWrapper}
                         onPress={() => {
-                            Analytics.trackEvent("Address clicked from Receipts/Offers", { "Store": Config.i18nName(this.offer.store_name) });
-                            Config.newLat = this.offer.lat;
-                            Config.newLon = this.offer.lon;
+                            Analytics.trackEvent("Address clicked from Receipts/Offers", { "Store": Config.i18nName(offer.store.store_name) });
+                            Config.newLat = offer.store.lat;
+                            Config.newLon = offer.store.lon;
                             this.props.navigation.navigate('StoresMap')
                         }}>
-                        <View style={styles.storeAndDistanceWrapper}>
-                            <DGText style={styles.storeNameText}>{Config.i18nName(this.offer.store_name)}</DGText>
-                            <DGText style={styles.postalAddressText}>{this.offer.postal_address}</DGText>
+                        <View>
+                            <DGText style={styles.storeNameText}>{Config.i18nName(offer.store.store_name)}</DGText>
+                            <DGText style={styles.postalAddressText}>{offer.store.postal_address}</DGText>
                         </View>
                         <View style={styles.distanceWrapper}>
                             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-                            <DGText style={styles.distanceText}>{this.offer.distance.toFixed(1)}{Config.i18n("storeDistance")}</DGText>
+                            <DGText>{offer.store.distance.toFixed(1)}{Config.i18n("storeDistance")}</DGText>
                         </View>
                     </TouchableOpacity>
                 </View>
                 <View style={styles.productNameWrapper}>
-                    <DGText style={styles.productName}>{this.offer.product_name}{unitText}</DGText>
+                    <DGText style={styles.productName}>{offer.product_name}{unitText}</DGText>
                 </View>
-                {this.offer.description ? (<DGText style={styles.productDesc}>{this.offer.description}</DGText>) : null}
+                {offer.description ? (<DGText style={styles.productDesc}>{offer.description}</DGText>) : null}
                 <View style={[styles.mid, Styles.common.dropShadowShallow]}>
                     <View style={styles.midLeft}>
                         {offerQty}
@@ -634,7 +635,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                         {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
                         {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
-                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(this.offer.pickup_start_time)} - {Config.i18nTime(this.offer.pickup_end_time)}</DGText>
+                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(offer.pickup_start_time)} - {Config.i18nTime(offer.pickup_end_time)}</DGText>
                             {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
                             <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
                         </View>
@@ -650,7 +651,7 @@ export default class OfferDetail extends React.Component<Props, State> {
             </View>
         );
     }
-    compareTime(timeOld, timeNew) {
+    compareTime(timeOld: string, timeNew: string) {
         let arrayTimeOld = timeOld.split(":");
         let arrayTimeNew = timeNew.split(":");
         if (timeOld === "") return true;
@@ -671,20 +672,19 @@ export default class OfferDetail extends React.Component<Props, State> {
     }
     render() {
         Config.log(3, "OfferDetail: render.");
-        // Config.log(5, "OfferDetail: render: this:", this);
-
+        const offer = this.offer;
         let headerName = "";
         let bodyView = null;
         let ratingScore = 0;
         let receipt_code = "";
-        if (this.state.refreshing) {
+        if (this.state.refreshing || offer === null) {
             return (<LoadingPopup />);
         }
         else {
             // else if (this.state.gotOfferDetail && this.offer !== null) {
-            headerName = this.offer.product_name;
-            bodyView = this.renderOfferDetail();
-            receipt_code = this.offer.receipt_code;
+            headerName = offer.product_name;
+            bodyView = this.renderOfferDetail(offer);
+            receipt_code = offer.receipt_code;
             // notifyTime = this.offer.pickup_start_time;
             // ratingScore = this.offer.rating;
         }
@@ -703,19 +703,19 @@ export default class OfferDetail extends React.Component<Props, State> {
                     onRequestClose={() => this.closeModalNotify()}
                     notifyTime={Config.notifyTime}
                     notifyData={{ type: "REMINDER", receipt_code: receipt_code, }}
-                    onTimeSubmit={(inTime) => this.newNotifyTime(inTime)}
+                    onTimeSubmit={(inTime: string) => this.newNotifyTime(inTime)}
                 />
             );
         }
 
         let ratingModal = null;
-        if (this.state.displayRating) {
+        if (this.state.displayRating && offer) {
             ratingModal = (
                 <RatingModal
                     visible={this.state.displayRating}
                     onRequestClose={() => this.closeModalRating()}
                     ratingScore={ratingScore}
-                    onNewRating={(inRating) => this.newRating(inRating)}
+                    onNewRating={(inRating: number) => this.newRating(inRating, offer)}
                 />
             );
         }
@@ -736,7 +736,7 @@ export default class OfferDetail extends React.Component<Props, State> {
         const fullWidth = Dimensions.get('window').width; //full width
 
         return (
-            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+            <View style={Styles.common.mainContainer}>
                 {notificationModal}
                 {ratingModal}
                 {/* {qrModal} */}

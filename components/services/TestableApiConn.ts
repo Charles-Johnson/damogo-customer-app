@@ -1,4 +1,5 @@
-import { Store, arrayCheck, StoreOffersType } from '../models';
+import { Store, arrayCheck, StoreOffersType, Offer } from '../models';
+import OfferDetails from '../models/OfferDetails';
 
 /**
  * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
@@ -79,7 +80,7 @@ export const testableGetAllFavorites = async (test: boolean, config: APIConfig):
     return checkedResult.map((store) => new Store(store, config, test));
 }
 
-export const testableGetStoreOffers = async (inStoreId: number, config: APIConfig): Promise<StoreOffersType> => {
+export const testableGetStoreOffers = async (test: boolean, inStoreId: number, config: APIConfig): Promise<StoreOffersType> => {
     config.log(3, "ApiConn: getStoreoffers.");
 
     const jsonObj = {
@@ -93,7 +94,24 @@ export const testableGetStoreOffers = async (inStoreId: number, config: APIConfi
     }
     const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config);
     config.log(5, "ApiConn: getStoreoffers: result:", result);
-    return new StoreOffersType(result, config, false);
+    return new StoreOffersType(result, config, test);
+}
+
+export const testableGetOfferDetails = async (test: boolean, inStoreId: number, inProductId: number, inOrderId: number | undefined, inSellByDate: string, config: APIConfig): Promise<OfferDetails> => {
+    const jsonObj = {
+        route: 'get_store_offer_by_id',
+        session_id: config.sessionToken,
+        params: {
+            store_id: inStoreId,
+            product_id: inProductId,
+            order_id: inOrderId,
+            sell_by_date: inSellByDate
+        }
+    }
+
+    const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
+    config.log(5, "ApiConn: getOfferDetails: result:", result);
+    return new OfferDetails(result, config, test);
 }
 
 export interface APIConfig { sessionToken?: string, lat: number, lon: number, log: (level: number, ...args: any[]) => void, apiUrl: string };

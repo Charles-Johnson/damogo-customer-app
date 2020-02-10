@@ -5,7 +5,9 @@ import {
 import Config from '../common/Config';
 import { Store, Offer, StoreOffersType } from '../models';
 import Notifications from './Notifications';
-import { fetchJson, testableGetStores, testableGetAllFavorites, testableGetStoreOffers } from './TestableApiConn';
+import { fetchJson, testableGetStores, testableGetAllFavorites, testableGetStoreOffers, testableGetOfferDetails } from './TestableApiConn';
+import OfferDetails from '../models/OfferDetails';
+import { trackEvent } from 'appcenter-analytics';
 
 class ApiConn {
     /**
@@ -94,7 +96,7 @@ class ApiConn {
      * @param params.order_id inOrderId
      * @param params.rating_score inScore
      */
-    addRating = (inStoreId: number, inOrderId: number, inScore: number) => {
+    addRating = (inStoreId: number, inOrderId: number | "", inScore: number) => {
         Config.log(3, "ApiConn: addRating: inStoreId:", inStoreId, "inOrderId:", inOrderId, "inScore:", inScore);
 
         const jsonObj = {
@@ -274,7 +276,7 @@ class ApiConn {
         });
     }
 
-    createOrder = (inStoreId: number, inProductId: number, inQty: number, inTotalPrice: number, inDistance: string, inSellByDate: string) => {
+    createOrder = (inStoreId: number, inProductId: number, inQty: number, inTotalPrice: number, inDistance: string, inSellByDate: string): Promise<string> => {
         Config.log(3, "ApiConn: createOrder: ", { inStoreId, inProductId, inQty, inTotalPrice, inDistance, inSellByDate });
 
         const jsonObj = {
@@ -294,9 +296,12 @@ class ApiConn {
 
         return new Promise((resolve, reject) => {
             fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
-                .then((result) => {
+                .then((result: unknown) => {
+                    if (typeof result !== "string") {
+                        trackEvent("APIData type warning", { instance: JSON.stringify(result), className: "string" });
+                    }
                     Config.log(5, "ApiConn: createOrder: result:", result);
-                    resolve(result);
+                    resolve(result as string);
                 })
                 .catch((error) => {
                     reject(error);
@@ -382,36 +387,17 @@ class ApiConn {
         });
     }
 
-    getOfferDetails = (inStoreId: number, inProductId: number, inOrderId: number | undefined, inSellByDate: string): Promise<Offer> => {
+    getOfferDetails = (inStoreId: number, inProductId: number, inOrderId: number | undefined, inSellByDate: string): Promise<OfferDetails> => {
         Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId, "inSellByDate", inSellByDate);
-
-        const jsonObj = {
-            route: 'get_store_offer_by_id',
-            session_id: Config.sessionToken,
-            params: {
-                store_id: inStoreId,
-                product_id: inProductId,
-                order_id: inOrderId,
-                sell_by_date: inSellByDate
-            }
-        }
-
-        return new Promise((resolve, reject) => {
-            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getOfferDetails: result:", result);
-
-                    resolve(new Offer(result, Config, false));
-                })
-                .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                    reject(error);
-                });
-        });
+        return testableGetOfferDetails(false, inStoreId, inProductId, inOrderId, inSellByDate, Config)
+            .catch((error) => {
+                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                throw error;
+            });
     }
 
-    getOrderDetailsByReceiptCode = (inReceiptCode: string): Promise<Offer> => {
+    getOrderDetailsByReceiptCode = (inReceiptCode: string): Promise<OfferDetails> => {
         Config.log(3, "ApiConn: getOrderDetailsByReceiptCode: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
@@ -426,7 +412,7 @@ class ApiConn {
             fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
-                    resolve(new Offer(result, Config, false));
+                    resolve(new OfferDetails(result, Config, false));
                 })
                 .catch((error) => {
                     if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
@@ -437,7 +423,7 @@ class ApiConn {
     }
 
     getStoreOffers = (inStoreId: number): Promise<StoreOffersType> => {
-        return testableGetStoreOffers(inStoreId, Config)
+        return testableGetStoreOffers(false, inStoreId, Config)
             .catch((error) => {
                 if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                 else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));

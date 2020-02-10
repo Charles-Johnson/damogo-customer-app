@@ -36,7 +36,7 @@ export type Navigation<T> = {
     reset<U>(actions: { type: 'Navigation/NAVIGATE'; routeName: string; params?: U }[], key: number): void;
 }
 
-type Route = "OfferDetail" | "StoresMap" | "StoreOffers";
+type Route = "OfferDetail" | "StoresMap" | "StoreOffers" | "DGFirstData";
 
 type Props = {
     navigation: Navigation<{ store_id: number }>;
