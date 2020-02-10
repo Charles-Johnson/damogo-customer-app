@@ -14,12 +14,14 @@ import {
 import Analytics from 'appcenter-analytics';
 import DGToastMessage from './common/DGToastMessage';
 import Styles from './common/Styles';
-import Config, { Notification, Offer, Store } from './common/Config';
+import Config, { Notification } from './common/Config';
 import Header from './common/Header';
 import LoadingPopup from './common/LoadingPopup';
 import DGText from './common/DGText';
 
-import ApiConn, { StoreOffersType } from './services/ApiConn';
+import { Offer, Store, StoreOffersType } from './models';
+
+import ApiConn from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
 import { UnitOptions } from './common/Lang';
 
@@ -34,7 +36,7 @@ export type Navigation<T> = {
     reset<U>(actions: { type: 'Navigation/NAVIGATE'; routeName: string; params?: U }[], key: number): void;
 }
 
-type Route = "OfferDetail" | "StoresMap" | "StoreOffers";
+type Route = "OfferDetail" | "StoresMap" | "StoreOffers" | "DGFirstData";
 
 type Props = {
     navigation: Navigation<{ store_id: number }>;
@@ -155,7 +157,6 @@ export default class StoreOffers extends React.Component<Props, State> {
                 unitText = " - " + localizedUnit;
             }
             else {
-                // unitText = " (" + thisItem.unit + ")";
                 unitText = " - " + thisItem.unit;
             }
         }
@@ -177,10 +178,10 @@ export default class StoreOffers extends React.Component<Props, State> {
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceRightWrapper}>
                                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price.toString()])}</DGText>
                             </View>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
+                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price.toString()])}</DGText>
                             </View>
                         </View>
                     </View>
@@ -216,9 +217,11 @@ export default class StoreOffers extends React.Component<Props, State> {
         }
 
     }
-    detectSNS(link: string) {
-        if (link.includes('instagram')) return <DGText style={styles.homepageBrand}>{'\uf16d'}</DGText>
-        else if (link.includes('facebook')) return <DGText style={styles.homepageBrand}>{'\uf09a'}</DGText>
+    detectSNS(link?: string) {
+        if (link) {
+            if (link.includes('instagram')) return <DGText style={styles.homepageBrand}>{'\uf16d'}</DGText>
+            else if (link.includes('facebook')) return <DGText style={styles.homepageBrand}>{'\uf09a'}</DGText>
+        }
         else return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
     }
     linkingHandlerPhone(url: string) {
@@ -236,7 +239,7 @@ export default class StoreOffers extends React.Component<Props, State> {
             Config.log(3, "Catched openURL url: ", err);
         });
     }
-    linkingHandlerApps(url: string) {
+    linkingHandlerApps(url?: string) {
         Analytics.trackEvent("SNS clicked", { "URL": url ? url : `No address. Store id: ${this.store_id}` });
         if (!url) {
             return
@@ -417,13 +420,15 @@ export default class StoreOffers extends React.Component<Props, State> {
                     </TouchableOpacity>
                     <View style={styles.midRight}>
                         {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
-                        <TouchableOpacity
-                            style={{ flex: 1, justifyContent: 'center' }}
-                            onPress={() => this.linkingHandlerPhone(store.phone_num)}>
-                            <DGText style={styles.homepageSolid}>
-                                {'\uf095'}
-                            </DGText>
-                        </TouchableOpacity>
+                        {(() => {
+                            const { phone_num } = store; phone_num && <TouchableOpacity
+                                style={{ flex: 1, justifyContent: 'center' }}
+                                onPress={() => this.linkingHandlerPhone(phone_num)}>
+                                <DGText style={styles.homepageSolid}>
+                                    {'\uf095'}
+                                </DGText>
+                            </TouchableOpacity>
+                        })()}
 
                         {/* <DGText style={styles.homepage}>{this.store.homepage}</DGText> */}
 
