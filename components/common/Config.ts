@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
-import Lang, { SimpleKey } from './Lang';
+import Lang, { SimpleKey, SupportedLanguage } from './Lang';
 import { Navigation } from '../StoreOffers';
 import { Store } from '../models';
 
@@ -112,7 +112,7 @@ class Config {
     sessionToken?: string;
     user_id?: string;
     email?: string;
-    lang: "en" | "ko" | "" = "";
+    lang: SupportedLanguage | "" = "";
     gps?: string;
     mute?: string;
     notification_enable?: string;
@@ -213,7 +213,7 @@ class Config {
                     this.log(5, "Config: initializeConfig: loading AsyncStorage key[" + this.allAsyncKeys[i] + "] value[" + results[i][1] + "]");
                     const key = this.allAsyncKeys[i];
                     if (key === "lang") {
-                        this.lang = results[i][1] as "en" | "ko" | "" || "";
+                        this.lang = results[i][1] as SupportedLanguage | "" || "";
                     } else
                         this[key] = results[i][1] || "";
                 }
@@ -400,6 +400,12 @@ class Config {
     }
 
     // Toggling between languages.
+    setLanguage(lang: SupportedLanguage) {
+        if (this.lang !== lang) {
+            return this.setToStorage("lang", lang)
+        }
+        return Promise.reject(new Error("This language is already active or does not exist"))
+    }
     toggleLanguage() {
         if (this.lang === "en") {
             return this.setToStorage("lang", "ko")
@@ -424,7 +430,7 @@ class Config {
                 AsyncStorage.setItem(keyToUpdate, "" + valToUpdate)
                     .then(() => {
                         if (keyToUpdate === "lang") {
-                            this[keyToUpdate] = valToUpdate as "en" | "ko" || "";
+                            this[keyToUpdate] = valToUpdate as SupportedLanguage || "";
                         } else {
                             this[keyToUpdate] = valToUpdate;
                         };
@@ -451,7 +457,7 @@ class Config {
                         for (let i = 0; i < keyToUpdate.length; i++) {
                             const key = keyToUpdate[i];
                             if (key === "lang") {
-                                this[key] = valToUpdate[i] as "en" | "ko" || "";
+                                this[key] = valToUpdate[i] as SupportedLanguage || "";
                             } else {
                                 this[key] = valToUpdate[i];
                             };

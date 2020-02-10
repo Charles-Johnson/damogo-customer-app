@@ -152,9 +152,9 @@ export default class StoreOffers extends React.Component<Props, State> {
 
         let unitText = "";
         if (thisItem.unit) {
-            const unitOptions = Config.i18nUnitOptions();
-            if (unitOptions[thisItem.unit as UnitOptions]) {
-                unitText = " - " + unitOptions[thisItem.unit as UnitOptions];
+            const localizedUnit = Config.i18nUnitOptions()[thisItem.unit as UnitOptions];
+            if (localizedUnit) {
+                unitText = " - " + localizedUnit;
             }
             else {
                 unitText = " - " + thisItem.unit;

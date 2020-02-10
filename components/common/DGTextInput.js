@@ -13,13 +13,22 @@ import Config from './Config';
 
 export default class DGTextInput extends React.Component {
     render() {
+        const { iconClick, iconStyle } = this.props
         let iconWrapper = null;
         if (this.props.icon) {
-            iconWrapper = (
-                <View style={[styles.iconWrapper, this.props.iconWrapperStyle]}>
-                    <Text style={styles.icon}>{this.props.icon}</Text>
-                </View>
-            );
+            iconWrapper = typeof iconClick === "function" ?
+                (
+                    <TouchableOpacity
+                        style={[styles.iconWrapper, this.props.iconWrapperStyle]}
+                        onPress={iconClick}
+                    >
+                        <Text style={[styles.icon, iconStyle]}>{this.props.icon}</Text>
+                    </TouchableOpacity>
+                ) : (
+                    <View style={[styles.iconWrapper, this.props.iconWrapperStyle]}>
+                        <Text style={[styles.icon, iconStyle]}>{this.props.icon}</Text>
+                    </View>
+                );
         }
 
         let iconRightWrapper = null;
