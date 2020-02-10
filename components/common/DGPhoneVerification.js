@@ -8,6 +8,7 @@ import {
     TouchableWithoutFeedback,
     FlatList,
     Alert,
+    Dimensions,
 } from 'react-native'
 import { includesStr } from '../utils'
 // import Config from './Config';
@@ -25,6 +26,8 @@ const disabledStyle = {
     borderColor: Styles.colors.midGrey4,
     color: Styles.colors.midGrey4
 }
+const { height } = Dimensions.get('window')
+
 export default class DGPhoneVerification extends React.Component {
     constructor(props) {
         super(props)
@@ -195,11 +198,12 @@ export default class DGPhoneVerification extends React.Component {
                 {this.state.phoneNumVerification
                     ? <DGButton
                         style={styles.loginButton}
+                        textStyle={{ fontSize: 13, fontWeight: 'normal' }}
                         text={Config.i18n("buttonConfirm")}
                         onPress={this.confirmCode}
                         loading={this.state.loading}
                     />
-                    : <View style={styles.loginButtonDisabled} />
+                    : <View style={[styles.loginButton, styles.loginButtonDisabled]} />
                 }
                 <Modal
                     animationType="slide"
@@ -211,7 +215,6 @@ export default class DGPhoneVerification extends React.Component {
                         style={{ alignItems: 'center', justifyContent: 'center', height: '100%', backgroundColor: '#FFFFFF', }}>
                         <TouchableWithoutFeedback >
                             <View
-                                // onStartShouldSetResponder={() => true}
                                 style={{ paddingTop: 50, width: '100%', height: '100%', alignItems: 'center', borderRadius: 10, }}>
                                 <DGTextInput
                                     styleWrapper={{ marginVertical: 10, paddingHorizontal: 40, paddingVertical: 5, borderRadius: 0, backgroundColor: '#FFFFFF', borderTopWidth: 0, borderColor: '#F4F4F4' }}
@@ -272,12 +275,6 @@ const styles = StyleSheet.create({
         width: '80%',
         // flexDirection: 'row',
         alignItems: 'center',
-        // justifyContent: 'center',
-        // backgroundColor: 'red',
-        // borderRadius: 5,
-        // borderWidth: 1,
-        // borderColor: Styles.colors.textInputBorder,
-        // margin: 3,
     },
     otpWrapper: {
         borderBottomWidth: 1,
@@ -335,15 +332,16 @@ const styles = StyleSheet.create({
         color: Styles.colors.midGrey1,
     },
     loginButton: {
-        marginTop: 15,
-        marginBottom: 10,
-        width: 275,
+        marginTop: height / 20,
+        backgroundColor: Styles.colors.medBlue3,
+        marginBottom: height / 40,
+        height: 40,
+        borderRadius: 8,
+        width: '100%',
     },
     loginButtonDisabled: {
-        marginTop: 15,
-        marginBottom: 10,
-        height: 40,
-        width: 275,
+        backgroundColor: 'transparent',
+        opacity: 0,
     },
     sendCodeText: {
         fontSize: 12,

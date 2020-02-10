@@ -1,16 +1,16 @@
-import React from 'react';
+import React from 'react'
 import {
     StyleSheet,
     TouchableOpacity,
     View,
     Text,
-} from 'react-native';
-import Analytics from 'appcenter-analytics';
+} from 'react-native'
+import Analytics from 'appcenter-analytics'
 
-import Config from './Config';
-import Styles from './Styles';
-import DGText from './DGText';
-import OutsideClickWrapper from './OutsideClickWrapper';
+import Config from './Config'
+import Styles from './Styles'
+import DGText from './DGText'
+import OutsideClickWrapper from './OutsideClickWrapper'
 
 const languages = {
     en: 'English',
@@ -20,24 +20,25 @@ export default class DGLanguageToggle extends React.Component {
     state = {
         dropped: false
     }
-    toggleLanguage(l) {
+
+    toggleLanguage (l) {
         this.setState({ dropped: false })
-        Config.log(5, "DGLanguageToggle: toggleLanguage.");
+        Config.log(5, "DGLanguageToggle: toggleLanguage.")
 
         Config.setLanguage(l)
             .then(() => {
                 if (this.props.onToggle) {
-                    this.props.onToggle();
+                    this.props.onToggle()
                 }
                 // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: toggleLanguage", { "Error": JSON.stringify(error) });
-                Config.log(5, "Config: toggleLanguage: error:", error);
-            });
+                Analytics.trackEvent("ERROR: toggleLanguage", { Error: JSON.stringify(error) })
+                Config.log(5, "Config: toggleLanguage: error:", error)
+            })
     }
 
-    render() {
+    render () {
         return (
             <OutsideClickWrapper visible={this.state.dropped} onOutsideClick={() => this.setState({ dropped: false })}>
                 <View style={styles.langWrapper}>
@@ -74,7 +75,7 @@ export default class DGLanguageToggle extends React.Component {
                     }
                 </View>
             </OutsideClickWrapper>
-        );
+        )
     }
 }
 
@@ -119,4 +120,4 @@ const styles = StyleSheet.create({
 
         elevation: 5
     }
-});
+})

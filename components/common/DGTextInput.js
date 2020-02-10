@@ -1,23 +1,21 @@
-import React from 'react';
+import React from 'react'
 import {
     View,
     TouchableOpacity,
     Text,
     TextInput,
     StyleSheet,
-} from 'react-native';
+} from 'react-native'
 
-// import Config from './Config';
-import Styles from './Styles';
-import Config from './Config';
+import Styles from './Styles'
 
 export default class DGTextInput extends React.Component {
-    render() {
+    render () {
         const { iconClick, iconStyle } = this.props
-        let iconWrapper = null;
+        let iconWrapper = null
         if (this.props.icon) {
-            iconWrapper = typeof iconClick === "function" ?
-                (
+            iconWrapper = typeof iconClick === "function"
+                ? (
                     <TouchableOpacity
                         style={[styles.iconWrapper, this.props.iconWrapperStyle]}
                         onPress={iconClick}
@@ -28,10 +26,10 @@ export default class DGTextInput extends React.Component {
                     <View style={[styles.iconWrapper, this.props.iconWrapperStyle]}>
                         <Text style={[styles.icon, iconStyle]}>{this.props.icon}</Text>
                     </View>
-                );
+                )
         }
 
-        let iconRightWrapper = null;
+        let iconRightWrapper = null
         if (this.props.iconRight) {
             if (this.props.iconRightClick) {
                 iconRightWrapper = (
@@ -41,15 +39,13 @@ export default class DGTextInput extends React.Component {
                         <Text style={[styles.icon, this.props.iconRightStyle]}>{this.props.iconRight}</Text>
                         {/* <Text style={{ alignSelf: 'center', marginVertical: 'auto', backgroundColor: 'red' }}>ASD</Text> */}
                     </TouchableOpacity>
-                );
-            }
-            else {
-
+                )
+            } else {
                 iconRightWrapper = (
                     <View style={[styles.iconRightWrapper, this.props.iconRightWrapperStyle]}>
                         <Text style={[styles.icon, this.props.iconRightStyle]}>{this.props.iconRight}</Text>
                     </View>
-                );
+                )
             }
         }
 
@@ -65,7 +61,7 @@ export default class DGTextInput extends React.Component {
                 />
                 {iconRightWrapper}
             </View>
-        );
+        )
     }
 }
 
@@ -106,4 +102,4 @@ const styles = StyleSheet.create({
         padding: 7,
         // backgroundColor: 'green',
     },
-});
+})

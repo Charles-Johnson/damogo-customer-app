@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
-import Lang, { SimpleKey, SupportedLanguage } from './Lang';
+import Lang, { SimpleKey, SupportedLanguage, ArrayKey } from './Lang';
 import { Navigation } from '../StoreOffers';
 import { Store } from '../models';
 
@@ -79,6 +79,7 @@ class Config {
         noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         filterIcon: require('../../assets/images/filter-white.png'),
+        passworToggle: require('../../assets/images/eye-line.png'),
         // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
         // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
         // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),
@@ -346,6 +347,11 @@ class Config {
             this.log(5, "Config.i18n: STRING KEY NOT FOUND: this.lang:", this.lang, " inKey:", inKey);
             return "";
         }
+    }
+
+    i18nArray = (inKey: ArrayKey): string[] => {
+        if (this.lang === "") this.lang = "ko";
+        return Lang[this.lang][inKey];
     }
 
     i18nUnitOptions = () => {
