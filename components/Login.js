@@ -8,7 +8,6 @@ import {
     Platform,
     KeyboardAvoidingView,
     ScrollView,
-    Linking,
     Dimensions,
 } from 'react-native'
 
@@ -25,7 +24,7 @@ import DGPhoneVerification from './common/DGPhoneVerification'
 const { height } = Dimensions.get('window')
 
 export default class Login extends React.Component {
-    constructor (props) {
+    constructor(props) {
         super(props)
 
         this.state = {
@@ -36,7 +35,7 @@ export default class Login extends React.Component {
         }
     }
 
-    componentDidMount () {
+    componentDidMount() {
         // sign in => receive user => allow notification => go on
         // sign in => allow notification => receive user and go on
     }
@@ -206,28 +205,30 @@ export default class Login extends React.Component {
     };
 
     renderDisclaimer = () => {
-        const disclaimer = Config.i18n("disclaimer") || []
+        const disclaimer = Config.i18nArray("phoneLoginAgreement");
         return (
             <View style={styles.disclaimerWrapper}>
                 <Text>
-                    {disclaimer.map(claim => {
-                        const isString = typeof claim === "string"
-                        return isString
-                            ? <DGText key={claim} style={styles.disclaimerText}>{claim}</DGText>
-                            : <DGText
-                                key={claim.text}
-                                onPress={() => this.showCondition(claim.name)}
-                                style={[styles.disclaimerText, { textDecorationLine: 'underline' }]}
-                            >
-                                {claim.text}
-                            </DGText>
-                    })}
+                    {disclaimer.map((text, index) => (<DGText
+                        key={text}
+                        onPress={() => {
+                            switch (index) {
+                                case 1:
+                                    return this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
+                                case 3:
+                                    return this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") });
+                            }
+                        }}
+                        style={[styles.disclaimerText, (index === 1 || index === 3) ? { textDecorationLine: 'underline' } : {}]}
+                    >
+                        {text}
+                    </DGText>))}
                 </Text>
             </View>
         )
     }
 
-    render () {
+    render() {
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
         } else {
@@ -241,13 +242,12 @@ export default class Login extends React.Component {
                                 textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
                                 onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }) }}
                             />
-                            <DGText style={styles.mainTitle}>{Config.i18n('loginTitle')}</DGText>
-                            <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n('loginText')}</DGText>
+                            <DGText style={styles.mainTitle}>{Config.i18n('phoneLoginHeader')}</DGText>
+                            <DGText style={[styles.mainTitle, styles.subTitle]}>{Config.i18n('phoneLoginDescription')}</DGText>
                             <DGPhoneVerification
                                 onDone={(sessionReceived) => { this.onLoginWithPhone(sessionReceived) }}
                                 setLoading={(val) => { this.setState({ requestLoading: val }) }}
                             />
-
                             <View style={styles.snsWrapper}>
                                 <View style={styles.snsTitle}>
                                     <View style={{ height: 1, backgroundColor: Styles.colors.midGrey4, flex: 1 }} />

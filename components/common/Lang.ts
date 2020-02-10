@@ -1,10 +1,11 @@
 export type SimpleKey =
-        "name" | "linkSNSFacebook" | "linkSNSInstagram" | "alertCancel" | "alertDiscard" | "alertSave" | "alertSubmit" | "alertDelete" | "alertClose" | "alertLogin" | "alertOk" | "timePM" | "timeAM" | "dateFormat" | "timeFormat" | "currencyFormat" | "backToQuit" | "alertLoginToContinueTitle" | "alertLoginToContinueText" | "alertServerErrorTitle" | "alertServerErrorText" | "alertBadLinkingTitle" | "alertBadLinkingText" | "alertLocationOffTitle" | "alertLocationOffText" | "alertLocationPermissionTitle" | "alertLocationPermissionText" | "logoTagLine" | "signInText" | "placeholderFullName" | "placeholderPhone" | "placeholderPhoneVerification" | "placeholderEmail" | "placeholderPassword" | "placeholderConfirm" | "placeholderAgreements" | "passwordHint" | "signupCreateTitle" | "signupAgreeTerms" | "signupAgreePrivacy" | "signupCheckTitle" | "signupCheckText" | "signupCheckFullNameTitle" | "signupCheckPhoneTitle" | "signupCheckEmailTitle" | "signupCheckPasswordTitle" | "signupCheckAgreementsTitle" | "signupPasswordLength" | "signupPasswordMismatch" | "signupPasswordLess" | "signupMustAgree" | "signupSuccessTitle" | "signupSuccessText" | "signupFailureTitle" | "signupFailureText" | "forgotPassword" | "buttonSignin" | "buttonCreateAccount" | "disclaimer1" | "disclaimer2a" | "termsAndConditions" | "disclaimer2b" | "disclaimer2c" | "privacyPolicy" | "signupWith" | "signup" | "sendcode" | "verifyPhonePlease" | "wrongPhoneNumber" | "viewWithoutLogin" | "alertSessionErrorTitle" | "alertSessionErrorText" | "alertAlreadyRegisteredTitle" | "alertAlreadyRegisteredText" | "alertBadLoginTitle" | "alertBadLoginText" | "alertLoginErrorTitle" | "alertLoginErrorText" | "alertEmptyEmail" | "alertContactUs" | "contactUs" | "alertSentEmail" | "alertSentEmailText" | "alertErrorEmail" | "slideOneTitle" | "slideOneText" | "slideTwoTitle" | "slideTwoText" | "slideThreeTitle" | "slideThreeText" | "slideDone" | "drawerItemOffersTabs" | "drawerItemProfile" | "drawerItemSettings" | "drawerItemCustomerSupport" | "drawerItemHowToUse" | "drawerItemFaq" | "drawerItemTermsConditions" | "drawerItemSignOut" | "drawerItemSignUp" | "drawerItemAbout" | "drawerItemPrivacy" | "drawerItemShare" | "shareAppMessage" | "drawerGuestName" | "drawerGuestEmail" | "drawerSNSTitle" | "drawerBetaMessage" | "offerDetailsHeader" | "offerQty" | "selectQty" | "alertOrderErrorTitle" | "alertInsufficientItemsText" | "buttonBuy" | "buttonBuyTitle" | "buttonBuyDomestic" | "buttonBuyForeign" | "offerTotalTitle" | "offerBoughtTitle" | "offerBoughtText" | "offerPickedUpTitle" | "offerPickedUpText" | "offerSoldOutTitle" | "offerPickupPrefix" | "offerQtyAndPrice" | "alertBuyButtonTitle" | "alertBuyButtonText" | "alertBuyProblemTitle" | "alertBuyProblemText" | "placeholderName" | "buttonSaveProfile" | "alertChangesMadeTitle" | "alertChangesMadeText" | "alertProfileSavedTitle" | "alertProfileSavedText" | "alertNoChangesTitle" | "alertNoChangesText" | "popupTitleSelectImage" | "signOutConfirmTitle" | "signOutConfirmText" | "signOutOK" | "headerSearchPlaceholder" | "storePickup" | "storeOpenHours" | "storeOffers" | "storeDistance" | "storePickupUntil" | "itemsAvailable" | "neighborhoodPickerPlaceholder" | "overlaySoldOut" | "overlayNoOffers" | "emptyOffersList" | "storeNoOffersList" | "follow" | "following" | "allReceiptsHeader" | "itemsSold" | "purchasedDate" | "allReceiptsNoItemsText" | "notLoggedInReceiptsTitle" | "notLoggedInReceiptsText" | "qrModalTitle" | "qrModalText" | "ratingModalTitle" | "ratingModalText" | "filterModalTitle" | "fliterModalPickupTimes" | "filterModalShowOnly" | "filterModalShowFavoritesOnly" | "filterModalShowOnlyAvailable" | "filterModalShowClosestToMe" | "filterModalShowNeighborhood" | "filterOptionREST" | "filterOptionGROC" | "filterOptionCOFF" | "filterOptionBAKE" | "buttonReset" | "buttonConfirm" | "notificationModalTitle" | "notificationModalText" | "permissionModalTitle" | "permissionModalLocation" | "permissionModalNotifications" | "permissionModalLater" | "permissionModalButton" | "allFavoritesHeader" | "allFavoritesNoItemsText" | "notLoggedInFavoritesTitle" | "notLoggedInFavoritesText" | "notificationsPickedupTitle" | "notificationsPickedupText" | "notificationsPickedupButton" | "notificationsCancelledTitle" | "notificationsCancelledText" | "notificationsCancelledButton" | "notificationsNewOfferTitle" | "notificationsNewOfferText" | "notificationsNewOfferButton" | "settingsLanguageTitle" | "settingsBadPasswordTitle" | "settingsBadPasswordText" | "settingsLanguageText" | "settingsNotificationsTitle" | "settingsNotificationsEnable" | "settingsNotificationsMute" | "settingsChangePasswordTitle" | "settingsChangePasswordText" | "settingsChangePasswordOld" | "settingsChangePasswordNew" | "settingsChangePasswordConfirm" | "settingsChangePasswordButton" | "faqQuestion1" | "faqAnswer1" | "faqQuestion2" | "faqAnswer2" | "faqQuestion3" | "faqAnswer3" | "faqQuestion4" | "faqAnswer4" | "faqQuestion5" | "faqAnswer5" | "faqQuestion6" | "faqAnswer6" | "faqQuestion7" | "faqAnswer7" | "faqQuestion8" | "faqAnswer8" | "aboutDamogo" | "aboutDamogoLegalInfo" | "howToUse1" | "howToUseAnswer1" | "howToUse2" | "howToUseAnswer2" | "howToUse3" | "howToUseAnswer3" | "customerSupportText" | "reminderAlertTitle" | "reminderAlertText" | "updateDescriptionPrefix" | "updateMandatoryContinueButtonLabel" | "updateMandatoryUpdateMessage" | "updateOptionalIgnoreButtonLabel" | "updateOptionalInstallButtonLabel" | "updateOptionalUpdateMessage" | "updateTitle" | "toastMessageInstall" | "toastMessageAndroid" | "actionSheetCancel" | "actionSheetKakaoMap" | "actionSheetNaverMap" | "actionSheetTMap" | "actionSheetGoogleMap";
-
+        "name" | "emailLoginDescription" | "emailLoginHeader" | "emailLoginEmail" | "emailLoginPassword" | "phoneLoginHeader" | "phoneLoginDescription" | "phoneLoginCountryPlaceholder" | "phoneLoginResendOTP" | "linkSNSFacebook" | "linkSNSInstagram" | "alertCancel" | "alertDiscard" | "alertSave" | "alertSubmit" | "alertDelete" | "alertClose" | "alertLogin" | "alertOk" | "timePM" | "timeAM" | "dateFormat" | "timeFormat" | "currencyFormat" | "backToQuit" | "alertLoginToContinueTitle" | "alertLoginToContinueText" | "alertServerErrorTitle" | "alertServerErrorText" | "alertBadLinkingTitle" | "alertBadLinkingText" | "alertLocationOffTitle" | "alertLocationOffText" | "alertLocationPermissionTitle" | "alertLocationPermissionText" | "logoTagLine" | "signInText" | "placeholderFullName" | "placeholderPhone" | "placeholderPhoneVerification" | "placeholderEmail" | "emailLoginPasswordPlaceholder" | "placeholderConfirm" | "placeholderAgreements" | "passwordHint" | "signupCreateTitle" | "signupAgreeTerms" | "signupAgreePrivacy" | "signupCheckTitle" | "signupCheckText" | "signupCheckFullNameTitle" | "signupCheckPhoneTitle" | "signupCheckEmailTitle" | "signupCheckPasswordTitle" | "signupCheckAgreementsTitle" | "signupPasswordLength" | "signupPasswordMismatch" | "signupPasswordLess" | "signupMustAgree" | "signupSuccessTitle" | "signupSuccessText" | "signupFailureTitle" | "signupFailureText" | "forgotPassword" | "buttonSignin" | "buttonCreateAccount" | "disclaimer1" | "disclaimer2a" | "termsAndConditions" | "disclaimer2b" | "disclaimer2c" | "privacyPolicy" | "signupWith" | "signup" | "phoneLoginSendOTP" | "verifyPhonePlease" | "wrongPhoneNumber" | "viewWithoutLogin" | "alertSessionErrorTitle" | "alertSessionErrorText" | "alertAlreadyRegisteredTitle" | "alertAlreadyRegisteredText" | "alertBadLoginTitle" | "alertBadLoginText" | "alertLoginErrorTitle" | "alertLoginErrorText" | "alertEmptyEmail" | "alertContactUs" | "contactUs" | "alertSentEmail" | "alertSentEmailText" | "alertErrorEmail" | "slideOneTitle" | "slideOneText" | "slideTwoTitle" | "slideTwoText" | "slideThreeTitle" | "slideThreeText" | "slideDone" | "drawerItemOffersTabs" | "drawerItemProfile" | "drawerItemSettings" | "drawerItemCustomerSupport" | "drawerItemHowToUse" | "drawerItemFaq" | "drawerItemTermsConditions" | "drawerItemSignOut" | "drawerItemSignUp" | "drawerItemAbout" | "drawerItemPrivacy" | "drawerItemShare" | "shareAppMessage" | "drawerGuestName" | "drawerGuestEmail" | "drawerSNSTitle" | "drawerBetaMessage" | "offerDetailsHeader" | "offerQty" | "selectQty" | "alertOrderErrorTitle" | "alertInsufficientItemsText" | "buttonBuy" | "buttonBuyTitle" | "buttonBuyDomestic" | "buttonBuyForeign" | "offerTotalTitle" | "offerBoughtTitle" | "offerBoughtText" | "offerPickedUpTitle" | "offerPickedUpText" | "offerSoldOutTitle" | "offerPickupPrefix" | "offerQtyAndPrice" | "alertBuyButtonTitle" | "alertBuyButtonText" | "alertBuyProblemTitle" | "alertBuyProblemText" | "placeholderName" | "buttonSaveProfile" | "alertChangesMadeTitle" | "alertChangesMadeText" | "alertProfileSavedTitle" | "alertProfileSavedText" | "alertNoChangesTitle" | "alertNoChangesText" | "popupTitleSelectImage" | "signOutConfirmTitle" | "signOutConfirmText" | "signOutOK" | "headerSearchPlaceholder" | "storePickup" | "storeOpenHours" | "storeOffers" | "storeDistance" | "storePickupUntil" | "itemsAvailable" | "neighborhoodPickerPlaceholder" | "overlaySoldOut" | "overlayNoOffers" | "emptyOffersList" | "storeNoOffersList" | "follow" | "following" | "allReceiptsHeader" | "itemsSold" | "purchasedDate" | "allReceiptsNoItemsText" | "notLoggedInReceiptsTitle" | "notLoggedInReceiptsText" | "qrModalTitle" | "qrModalText" | "ratingModalTitle" | "ratingModalText" | "filterModalTitle" | "fliterModalPickupTimes" | "filterModalShowOnly" | "filterModalShowFavoritesOnly" | "filterModalShowOnlyAvailable" | "filterModalShowClosestToMe" | "filterModalShowNeighborhood" | "filterOptionREST" | "filterOptionGROC" | "filterOptionCOFF" | "filterOptionBAKE" | "buttonReset" | "buttonConfirm" | "notificationModalTitle" | "notificationModalText" | "permissionModalTitle" | "permissionModalLocation" | "permissionModalNotifications" | "permissionModalLater" | "permissionModalButton" | "allFavoritesHeader" | "allFavoritesNoItemsText" | "notLoggedInFavoritesTitle" | "notLoggedInFavoritesText" | "notificationsPickedupTitle" | "notificationsPickedupText" | "notificationsPickedupButton" | "notificationsCancelledTitle" | "notificationsCancelledText" | "notificationsCancelledButton" | "notificationsNewOfferTitle" | "notificationsNewOfferText" | "notificationsNewOfferButton" | "settingsLanguageTitle" | "settingsBadPasswordTitle" | "settingsBadPasswordText" | "settingsLanguageText" | "settingsNotificationsTitle" | "settingsNotificationsEnable" | "settingsNotificationsMute" | "settingsChangePasswordTitle" | "settingsChangePasswordText" | "settingsChangePasswordOld" | "settingsChangePasswordNew" | "settingsChangePasswordConfirm" | "settingsChangePasswordButton" | "faqQuestion1" | "faqAnswer1" | "faqQuestion2" | "faqAnswer2" | "faqQuestion3" | "faqAnswer3" | "faqQuestion4" | "faqAnswer4" | "faqQuestion5" | "faqAnswer5" | "faqQuestion6" | "faqAnswer6" | "faqQuestion7" | "faqAnswer7" | "faqQuestion8" | "faqAnswer8" | "aboutDamogo" | "aboutDamogoLegalInfo" | "howToUse1" | "howToUseAnswer1" | "howToUse2" | "howToUseAnswer2" | "howToUse3" | "howToUseAnswer3" | "customerSupportText" | "reminderAlertTitle" | "reminderAlertText" | "updateDescriptionPrefix" | "updateMandatoryContinueButtonLabel" | "updateMandatoryUpdateMessage" | "updateOptionalIgnoreButtonLabel" | "updateOptionalInstallButtonLabel" | "updateOptionalUpdateMessage" | "updateTitle" | "toastMessageInstall" | "toastMessageAndroid" | "actionSheetCancel" | "actionSheetKakaoMap" | "actionSheetNaverMap" | "actionSheetTMap" | "actionSheetGoogleMap";
+export type ArrayKey = "phoneLoginAgreement";
 export type UnitOptions = "grams" | "small" | "medium" | "large" | "regular" | "ml" | "pieces" | "cups" | "bottles" | "packs" | "boxes" | "sets" | "portions" | "bunches" | "cake" | "sandwiches" | "custom";
+export type SupportedLanguage = "ko" | "en";
 
 const lang: {
-        [l in "en" | "ko"]: { [k in SimpleKey]: string } & { unitOptions: { [u in UnitOptions]: string } }
+        [l in SupportedLanguage]: { [k in SimpleKey]: string } & { unitOptions: { [u in UnitOptions]: string } } & { [k in ArrayKey]: string[] }
 } = {
         en: {
                 name: "ENGLISH",
@@ -42,13 +43,13 @@ const lang: {
                 logoTagLine: "Create taste, not waste.",
                 // Login
                 signInText: "Sign in with your current account",
-                emailLabel: "Email",
-                passwordLabel: "Password",
+                emailLoginEmail: "Email",
+                emailLoginPassword: "Password",
                 placeholderFullName: "Full Name",
                 placeholderPhone: "ex. ",
                 placeholderPhoneVerification: "Verification Code",
                 placeholderEmail: "damogo@co.kr",
-                placeholderPassword: "영문+숫자 8자리 비밀번호 입력",
+                emailLoginPasswordPlaceholder: "Enter at least 8 characters",
                 placeholderConfirm: "Confirm Password",
                 placeholderAgreements: "Agreements",
                 passwordHint: "* minimum 8 characters",
@@ -79,23 +80,16 @@ const lang: {
                 disclaimer2b: "and",
                 disclaimer2c: "",
                 privacyPolicy: "Privacy Policy",
-                //@ts-ignore
-                disclaimer: [
-                        "회원가입 시 ",
-                        {
-                                name: "PrivacyPolicy", // or link
-                                text: "다모고의 서비스 이용약관"
-                        },
-                        " 및 ",
-                        {
-                                name: "TermsConditions",
-                                text: "개인정보 처리방침"
-                        },
-                        "에\n동의하는 것으로 간주합니다."
+                phoneLoginAgreement: [
+                        "By creating your DamoGO account, you agree to our ",
+                        "Terms of Use",
+                        " and ",
+                        "Privacy Policy",
                 ],
                 signupWith: "Sign up with",
                 signup: "Sign Up & Log In",
-                sendcode: "Confirm",
+                phoneLoginSendOTP: "Confirm",
+                phoneLoginResendOTP: "Resend",
                 verifyPhonePlease: "Please verify your phone number",
                 wrongPhoneNumber: "Please make sure your phone number is correct!",
                 viewWithoutLogin: "View offers without logging in",
@@ -107,11 +101,11 @@ const lang: {
                 alertBadLoginText: "Please try again or contact customer support.",
                 alertLoginErrorTitle: "Problem logging in!",
                 alertLoginErrorText: "Check your internet connection and please try again.",
-                loginTitle: '음식을 구하러\n가볼까요?',
-                loginTitleEmail: '이메일로 로그인',
-                loginText: '회원가입이 필요합니다.',
-                loginTextEmail: '로그인이 필요합니다.',
-                searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
+                emailLoginHeader: 'Email Login',
+                emailLoginDescription: 'Please enter your credentials',
+                phoneLoginHeader: 'Shall we rescue\nsome food?',
+                phoneLoginDescription: 'Then you should sign up.',
+                phoneLoginCountryPlaceholder: 'Search country by name or dial code',
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -370,13 +364,13 @@ const lang: {
                 logoTagLine: "Create taste, not waste.",
                 // Login
                 signInText: "기존 계정으로 로그인하기",
-                emailLabel: "이메일",
-                passwordLabel: "비밀번호",
+                emailLoginEmail: "이메일",
+                emailLoginPassword: "비밀번호",
                 placeholderFullName: "이름",
                 placeholderPhone: "",
                 placeholderPhoneVerification: "휴대폰본인인증 발생",
                 placeholderEmail: "damogo@co.kr",
-                placeholderPassword: "영문+숫자 8자리 비밀번호 입력",
+                emailLoginPasswordPlaceholder: "영문+숫자 8자리 비밀번호 입력",
                 placeholderConfirm: "비밀번호 확인",
                 placeholderAgreements: "이용약관",
                 passwordHint: "* 8글자 이상으로 입력해주세요",
@@ -407,23 +401,17 @@ const lang: {
                 disclaimer2b: "및",
                 disclaimer2c: "동의합니다",
                 privacyPolicy: "개인 정보 처리 방침을",
-                //@ts-ignore
-                disclaimer: [
+                phoneLoginAgreement: [
                         "회원가입 시 ",
-                        {
-                                name: "PrivacyPolicy", // or link
-                                text: "다모고의 서비스 이용약관"
-                        },
+                        "다모고의 서비스 이용약관",
                         " 및 ",
-                        {
-                                name: "TermsConditions",
-                                text: "개인정보 처리방침"
-                        },
+                        "개인정보 처리방침",
                         "에\n동의하는 것으로 간주합니다."
                 ],
                 signupWith: "다른 가입 방법으로:",
                 signup: "회원가입 및 로그인하기!",
-                sendcode: "확인",
+                phoneLoginSendOTP: "인증번호 요청",
+                phoneLoginResendOTP: "다시 요청",
                 verifyPhonePlease: "전화 번호를 확인",
                 wrongPhoneNumber: "정확한 전화번호를 입력해주세요!",
                 viewWithoutLogin: "둘러보기",
@@ -435,11 +423,11 @@ const lang: {
                 alertBadLoginText: "다시 시도하거나 고객 지원팀에 문의해주세요",
                 alertLoginErrorTitle: "로그인 실패!",
                 alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
-                loginTitle: '음식을 구하러\n가볼까요?',
-                loginTitleEmail: '이메일로 로그인',
-                loginText: '회원가입이 필요합니다.',
-                loginTextEmail: '로그인이 필요합니다.',
-                searchPlaceHolder: '국가명 또는 국가코드로 검색하기',
+                emailLoginHeader: '이메일로 로그인',
+                emailLoginDescription: '로그인이 필요합니다.',
+                phoneLoginHeader: '음식을 구하러\n가볼까요?',
+                phoneLoginDescription: '회원가입이 필요합니다.',
+                phoneLoginCountryPlaceholder: '국가명 또는 국가코드로 검색하기',
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',
@@ -662,4 +650,3 @@ const lang: {
 }
 
 export default lang;
-export const supportedLans = ['en', 'ko']

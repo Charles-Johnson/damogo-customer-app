@@ -12,12 +12,15 @@ import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config, { Store } from './common/Config';
+import Config from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGFavorites from './common/DGFavorites';
 
 import ApiConn from './services/ApiConn';
+
+import { Store } from './models';
+
 import { Navigation, Listener } from './StoreOffers';
 
 type Props = {
