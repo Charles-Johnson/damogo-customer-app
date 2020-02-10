@@ -1,7 +1,7 @@
 /*
  * Base64 Encode
  */
-export default function encode64(input) {
+export default function encode64(input: string) {
     const keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
 
     let output = "";

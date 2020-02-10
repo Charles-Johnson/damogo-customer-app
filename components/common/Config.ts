@@ -6,55 +6,15 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
-import Lang, { SimpleKey, UnitOptions } from './Lang';
+import Lang, { SimpleKey } from './Lang';
 import { Navigation } from '../StoreOffers';
+import { Store } from '../models';
 
 import BuildConfig from '../../build.json';
 
-export type StoreWithoutDistance = {
-    store_id: number;
-    store_name: string;
-    lat: number;
-    lon: number;
-    postal_address: string;
-    image_path: string;
-    description: string;
-    open_hours: string;
-    open_days: string;
-    num_favorites: number;
-    phone_num: string;
-    homepage: string;
-    discount: string;
-    sold_offer_qty: number;
-    original_price: string;
-    sale_price: string;
-    pickup_start_time: string;
-    pickup_end_time: string;
-    offer_qty: string;
-    all_neighborhoods: string[];
-    store_type: "REST" | "GROC" | "BAKE" | "COFF";
-};
-
-export type Store = StoreWithoutDistance & {
-    distance: number;
-}
-
-export type Offer = {
-    sell_by_date: string;
-    offer_qty: number;
-    pickup_start_time: string;
-    unit?: UnitOptions;
-    product_name: string;
-    original_price: string;
-    sale_price: string;
-    offer_state?: "U";
-    product_id: string;
-    pickup_end_time: string;
-    image_path: string;
-}
-
 export type Notification = {
-    type?: "CANCELLED" | "NEWOFFER";
+    type?: "CANCELLED" | "NEWOFFER" | "PICKEDUP";
+    receipt_code: string;
 }
 
 export interface AppData { user_id: string, email: string, lang?: string, notification_enable: boolean };
@@ -559,10 +519,11 @@ class Config {
 
     // Convenience function to notify everyone on the offersUpdatedListeners list.
     notifyOffersUpdatedListeners = () => {
-        this.log(3, "Config: notifyOffersUpdatedListeners.");
+        this.log(3, "Config: notifyOffersUpdatedListeners: ");
         for (let i = 0; i < this.offersUpdatedListeners.length; i++) {
             if (typeof this.offersUpdatedListeners[i] === 'function') this.offersUpdatedListeners[i]();
         }
+        this.log(5, "Config: notifyOffersUpdatedListeners: success");
     };
 
 
@@ -591,7 +552,7 @@ class Config {
 
             // Only include stores with the selected neighborhood.
             if (!filterOut && !filtersParsed.filterLocationByMe && filtersParsed.showOnlyHood !== ""
-                && thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1) {
+                && thisStore.all_neighborhoods && thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1) {
                 this.log(5, "this: applyFilters: Store NOT in selected neighborhood:", thisStore.store_name, thisStore.all_neighborhoods);
                 filterOut = true;
             }
@@ -599,7 +560,7 @@ class Config {
             if (!filterOut) {
                 thisStore.store_name = this.i18nName(thisStore.store_name);  // Translate the store name before pushing, so sort works correctly by name.
 
-                if (Number(thisStore.offer_qty) > 0) listHasOffers.push(thisStore);
+                if (thisStore.offerInfo.offer_qty) listHasOffers.push(thisStore);
                 else listNoOffers.push(thisStore);
             }
         }
