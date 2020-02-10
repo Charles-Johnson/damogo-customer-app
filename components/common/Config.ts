@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
-import Lang, { supportedLans } from './Lang';
+import Lang, { supportedLans, SimpleKey, UnitOptions } from './Lang';
 import { Navigation } from '../StoreOffers';
 
 import BuildConfig from '../../build.json';

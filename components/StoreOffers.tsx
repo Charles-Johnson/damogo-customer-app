@@ -21,6 +21,7 @@ import DGText from './common/DGText';
 
 import ApiConn, { StoreOffersType } from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
+import { UnitOptions } from './common/Lang';
 
 export type Listener = { remove: () => void };
 export type Navigation<T> = {
@@ -149,8 +150,9 @@ export default class StoreOffers extends React.Component<Props, State> {
 
         let unitText = "";
         if (thisItem.unit) {
-            if (Config.i18nUnitOptions()[thisItem.unit]) {
-                unitText = " - " + Config.i18nUnitOptions()[thisItem.unit];
+            const localizedUnit = Config.i18nUnitOptions()[thisItem.unit as UnitOptions];
+            if (localizedUnit) {
+                unitText = " - " + localizedUnit;
             }
             else {
                 // unitText = " (" + thisItem.unit + ")";

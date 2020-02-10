@@ -32,7 +32,7 @@ import DGPhoneVerification from './common/DGPhoneVerification'
 const { height } = Dimensions.get('window')
 
 export default class Login extends React.Component {
-    constructor (props) {
+    constructor(props) {
         super(props)
 
         this.state = {
@@ -46,7 +46,7 @@ export default class Login extends React.Component {
         }
     }
 
-    componentDidMount () {
+    componentDidMount() {
         // sign in => receive user => allow notification => go on
         // sign in => allow notification => receive user and go on
     }
@@ -351,24 +351,26 @@ export default class Login extends React.Component {
         return (
             <View style={styles.disclaimerWrapper}>
                 <Text>
-                    {disclaimer.map(claim => {
-                        const isString = typeof claim === "string"
-                        return isString
-                            ? <DGText key={claim} style={styles.disclaimerText}>{claim}</DGText>
-                            : <DGText
-                                key={claim.text}
-                                onPress={() => this.showPrivacy(claim.name)}
-                                style={[styles.disclaimerText, { textDecorationLine: 'underline' }]}
-                            >
-                                {claim.text}
-                            </DGText>
-                    })}
+                    {disclaimer.map((text, index) => <DGText
+                        key={text}
+                        onPress={() => {
+                            switch (index) {
+                                case 1:
+                                    return this.showTerms();
+                                case 3:
+                                    return this.showPrivacy();
+                            }
+                        }}
+                        style={[styles.disclaimerText, (index === 1 || index === 3) ? { textDecorationLine: 'underline' } : undefined]}
+                    >
+                        {text}
+                    </DGText>)}
                 </Text>
             </View>
         )
     }
 
-    render () {
+    render() {
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
         } else {
@@ -560,7 +562,7 @@ const styles = StyleSheet.create({
         width: 200,
         backgroundColor: Styles.colors.backgroundWhite,
         borderWidth: 1,
-borderColor: Styles.colors.textBlue,
+        borderColor: Styles.colors.textBlue,
     },
     createButtonText: {
         fontFamily: Styles.fonts.mainFontRegular,
