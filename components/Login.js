@@ -256,8 +256,8 @@ export default class Login extends React.Component {
                                 </View>
                                 <View style={styles.snsRow}>
                                     {this.renderSnsCircle('\uf0e0', this.loginWithEmail, styles.snsNobrand)}
-                                    {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                                    {this.renderSnsCircle('\uf39e', this.loginWithFacebook)}
+                                    {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
+                                    {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
                                 </View>
                             </View>
                             {this.renderDisclaimer()}
