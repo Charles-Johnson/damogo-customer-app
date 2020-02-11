@@ -346,7 +346,6 @@ export default class StoreOffers extends React.Component<Props, State> {
         let timesIcon: JSX.Element | null = null;
         let openHoursString = '';
         let openDaysString = '';
-        if (store.open_hours) openHoursString = store.open_hours;
         // if this store has open_hours or open_days prop, show the timer icon
         if (openHoursString !== '' || openDaysString !== '') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
 
