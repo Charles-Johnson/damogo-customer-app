@@ -347,14 +347,6 @@ export default class StoreOffers extends React.Component<Props, State> {
         let openHoursString = '';
         let openDaysString = '';
         if (store.open_hours) openHoursString = store.open_hours;
-        if (store.open_days) {
-            if (openHoursString === '') {
-                openDaysString = store.open_days;
-            } else {
-                // add a bar separator only when open_hours exists
-                openDaysString = ' | ' + store.open_days;
-            }
-        }
         // if this store has open_hours or open_days prop, show the timer icon
         if (openHoursString !== '' || openDaysString !== '') timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>;
 
