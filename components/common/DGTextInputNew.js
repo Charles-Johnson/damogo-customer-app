@@ -11,7 +11,7 @@ import Styles from './Styles'
 const { height } = Dimensions.get('window')
 
 export default class DGTextInputNew extends React.Component {
-    render () {
+    render() {
         const { iconClick, iconStyle, label } = this.props
         let iconWrapper = null
         if (this.props.icon) {
@@ -52,17 +52,17 @@ export default class DGTextInputNew extends React.Component {
 
         return (
             <View style={styles.wrapper}>
-                {label && <Text style={styles.label}>{label}</Text>}
+                <Text style={styles.label}>{label}</Text>
                 <View style={[styles.inputWrapper, this.props.styleWrapper]}>
-                    {iconWrapper}
+                    {/* {iconWrapper} */}
                     <TextInput
                         placeholderTextColor={Styles.colors.textInputPlaceholder}
                         underlineColorAndroid="transparent"
                         maxLength={50}
                         {...this.props}
                         style={[styles.textInput, this.props.style]}
-                        />
-                    {iconRightWrapper}
+                    />
+                    {/* {iconRightWrapper} */}
                 </View>
             </View>
         )

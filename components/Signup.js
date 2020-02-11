@@ -63,7 +63,7 @@ export default class Login extends React.Component {
 
             if (this.state.email === "") throw { title: Config.i18n("signupCheckEmailTitle"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
 
-            if (this.state.password === "") throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("placeholderPassword") + " " + Config.i18n("signupCheckText") }
+            if (this.state.password === "") throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("emailLoginPasswordPlaceholder") + " " + Config.i18n("signupCheckText") }
 
             if (this.state.password.length < 8) throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordLength") }
 
@@ -71,7 +71,7 @@ export default class Login extends React.Component {
                 throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") }
             }
             if ((this.state.password === this.state.confirm) && this.state.password.length < 8) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("placeholderPassword"), text: Config.i18n("signupPasswordLess") }
+                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("emailLoginPasswordPlaceholder"), text: Config.i18n("signupPasswordLess") }
             }
             if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
                 throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") }
@@ -144,7 +144,7 @@ export default class Login extends React.Component {
         }
     }
 
-    render () {
+    render() {
         const keyboardAvoid = (Platform.OS === "ios")
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
@@ -163,11 +163,11 @@ export default class Login extends React.Component {
                         </TouchableOpacity>
 
                         <View style={styles.formWrapper}>
-                            <DGText style={Styles.common.mainTitle}>{Config.i18n('signUpTitle')}</DGText>
-                            <DGText style={[Styles.common.mainTitle, Styles.common.subTitleWithoutPadding]}>{Config.i18n('signUpText')}</DGText>
+                            <DGText style={Styles.common.mainTitle}>{Config.i18n('signUpHeader')}</DGText>
+                            <DGText style={[Styles.common.mainTitle, Styles.common.subTitleWithoutPadding]}>{Config.i18n('signUpDescription')}</DGText>
                             <View style={styles.inputWrapper}>
                                 <DGTextInputNew
-                                    label={Config.i18n("nameLabel")}
+                                    label={Config.i18n("signUpName")}
                                     style={styles.textInputs}
                                     value={this.state.fullName}
                                     onChangeText={(val) => this.setState({ fullName: val })}
@@ -195,14 +195,14 @@ export default class Login extends React.Component {
                                     value={this.state.password}
                                     onChangeText={(val) => this.setState({ password: val })}
                                     onEndEditing={() => this.setState({ password: this.state.password.trim() })}
-                                    placeholder={Config.i18n("placeholderPassword")}
+                                    placeholder={Config.i18n("emailLoginPasswordPlaceholder")}
                                     secureTextEntry={true} // Obscures the letters (*'s).
                                     autoCapitalize='none'
                                     textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
                                 />
                                 <DGTextInputNew
-                                    label={Config.i18n("passwordConfirmLabel")}
+                                    label={Config.i18n("signUpPasswordConfirm")}
                                     style={styles.textInputs}
                                     value={this.state.confirm}
                                     onChangeText={(val) => this.setState({ confirm: val })}

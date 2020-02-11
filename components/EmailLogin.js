@@ -26,7 +26,7 @@ import ApiConn from './services/ApiConn'
 import { StackActions, NavigationActions } from 'react-navigation'
 
 export default class EmailLogin extends React.Component {
-    constructor (props) {
+    constructor(props) {
         super(props)
 
         this.state = {
@@ -39,7 +39,7 @@ export default class EmailLogin extends React.Component {
         }
     }
 
-    componentDidMount () {
+    componentDidMount() {
         // sign in => receive user => allow notification => go on
         // sign in => allow notification => receive user and go on
     }
@@ -170,7 +170,7 @@ export default class EmailLogin extends React.Component {
 
     togglePassword = () => this.setState(prev => ({ hidePassword: !prev.hidePassword }))
 
-    render () {
+    render() {
         const submitDisabled = !this.state.email || !this.state.pass
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
@@ -191,9 +191,9 @@ export default class EmailLogin extends React.Component {
                         />
                         <KeyboardAvoidingView style={[styles.loginSection, { flex: 1, justifyContent: 'space-between' }]} behavior="padding" enabled={keyboardAvoid}>
                             <View style={{ width: '100%', alignItems: 'center', marginTop: 50 }}>
-                                <DGText style={Styles.common.mainTitle}>{Config.i18n('loginTitleEmail')}</DGText>
-                                <DGText style={[Styles.common.mainTitle, Styles.common.subTitle]}>{Config.i18n('loginTextEmail')}</DGText>
-                                <Text style={styles.label}>{Config.i18n("emailLabel")}</Text>
+                                <DGText style={Styles.common.mainTitle}>{Config.i18n('emailLoginHeader')}</DGText>
+                                <DGText style={[Styles.common.mainTitle, Styles.common.subTitle]}>{Config.i18n('emailLoginDescription')}</DGText>
+                                <Text style={styles.label}>{Config.i18n("emailLoginEmail")}</Text>
                                 <DGTextInput
                                     styleWrapper={styles.inputWrapper}
                                     style={[styles.input, { marginBottom: 30 }]}
@@ -203,12 +203,12 @@ export default class EmailLogin extends React.Component {
                                     autoCapitalize='none'
                                     textContentType='username'
                                     maxLength={50}
-                                    />
-                                <Text style={styles.label}>{Config.i18n("passwordLabel")}</Text>
+                                />
+                                <Text style={styles.label}>{Config.i18n("emailLoginPassword")}</Text>
                                 <View style={styles.input}>
                                     <DGTextInput
                                         styleWrapper={styles.inputWrapper}
-                                        placeholder={Config.i18n("placeholderPassword")}
+                                        placeholder={Config.i18n("emailLoginPasswordPlaceholder")}
                                         secureTextEntry={this.state.hidePassword} // Obscures the letters (*'s).
                                         onChangeText={(inStr) => { this.setState({ pass: inStr.trim() }) }}
                                         value={this.state.pass}
@@ -218,7 +218,7 @@ export default class EmailLogin extends React.Component {
                                         maxLength={36}
                                     />
                                     <TouchableOpacity onPress={this.togglePassword} style={styles.togglePassword}>
-                                        <Image source={Config.images.passworToggle}/>
+                                        <Image source={Config.images.passworToggle} />
                                     </TouchableOpacity>
                                 </View>
                                 <TouchableOpacity style={styles.forgotWrapper} onPress={this.forgotPassword}>
@@ -232,13 +232,13 @@ export default class EmailLogin extends React.Component {
                                     text={Config.i18n("buttonSignin")}
                                     onPress={this.onLogin}
                                     disabled={submitDisabled}
-                                    />
+                                />
                                 <DGButton
                                     style={styles.createButton}
                                     textStyle={[styles.createButtonText, styles.buttonText]}
                                     text={Config.i18n("buttonCreateAccount")}
                                     onPress={this.createAccount}
-                                    />
+                                />
                             </View>
                         </KeyboardAvoidingView>
                     </ScrollView >
