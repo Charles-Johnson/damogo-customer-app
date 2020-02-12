@@ -186,9 +186,8 @@ const chronological = (before: TimeOfDay, after: TimeOfDay): boolean => {
 }
 
 const formatTime = ({ hour, minute }: TimeOfDay): string => {
-    const formattedHour = ~~(hour / 12) ? (hour === 24 ? '12am' : `${hour % 12}pm`) : `${hour}am`;
-    return formattedHour;
-    //+ minute ? (':' + minute / 10 ? `${minute}` : `0${minute}`) : ''
+    const formattedMinute = minute ? (':' + (~~(minute / 10) ? `${minute}` : `0${minute}`)) : '';
+    return ~~(hour / 12) ? (hour === 24 ? '12am' : `${hour % 12}${formattedMinute}pm`) : `${hour}${formattedMinute}am`;
 };
 
 const inSequence = (open_hours: TimeInterval[]): boolean => {
