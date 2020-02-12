@@ -2,7 +2,7 @@ import { PositiveInteger } from './utils';
 import { OfferSummary } from './OfferSummary';
 import { StoreSummary } from './StoreSummary';
 import { trackEvent } from 'appcenter-analytics';
-import { SupportedLanguage } from '../common/Lang';
+import { SupportedLanguage, ArrayKey, SimpleKey } from '../common/Lang';
 
 export default class Store extends StoreSummary {
     image_path: string;
@@ -75,6 +75,7 @@ export default class Store extends StoreSummary {
                     return { startTime, endTime };
                 });
         })();
+        this.typeCheck<TimeInterval[]>(this, 'open_hours', inSequence);
         this.phone_num = this.typeCheck<string | undefined>(obj, 'phone_num', (s) => typeof s === "string" || s === undefined);
         this.image_path = this.typeCheck<string>(obj, 'image_path', (s) => typeof s === "string");
         this.store_type = this.typeCheck<StoreType | undefined>(obj, 'store_type', (st: any) => {
@@ -85,6 +86,73 @@ export default class Store extends StoreSummary {
             cheapestOffer: new OfferSummary(obj, test),
         } : { offer_qty: 0, cheapestOffer: undefined };
     }
+    displayOpeningTime(config: { i18n: (key: SimpleKey) => string, i18nArray: (key: ArrayKey) => string[] }, dateToTest?: Date) {
+        const now = dateToTest || new Date();
+        const dayOfTheWeek = now.getDay() as ZeroToSix;
+        const hourOfTheDay = now.getHours();
+        const minuteOfTheHour = now.getMinutes();
+        let nextDayOpen: ZeroToSix | 'Today' | 'Tomorrow' = 'Today';
+        let nextOpeningTime: TimeOfDay | 'now' = 'now';
+        let nextClosingTime: TimeOfDay | 'never' = 'never';
+        if (this.open_days.has(dayOfTheWeek)) {
+            this.open_hours.some((ti, index) => {
+                switch (relativeToInterval(ti, hourOfTheDay, minuteOfTheHour)) {
+                    case RelativeTiming.Early:
+                        nextDayOpen = 'Today';
+                        nextOpeningTime = ti.startTime;
+                        nextClosingTime = this.nextClosingTime(ti.endTime);
+                        return true; // stop searching other intervals
+                    case RelativeTiming.During:
+                        nextDayOpen = 'Today';
+                        nextOpeningTime = 'now';
+                        nextClosingTime = ti.endTime;
+                        return true; // stop searching other intervals
+                    case RelativeTiming.Late:
+                        if (index + 1 < this.open_hours.length) {
+                            nextOpeningTime = this.open_hours[index + 1].startTime;
+                            nextClosingTime = this.nextClosingTime(this.open_hours[index + 1].endTime);
+                        } else {
+                            nextDayOpen = this.nextDayOpen(dayOfTheWeek);
+                            nextOpeningTime = this.open_hours[0].startTime;
+                            nextClosingTime = this.open_hours[0].endTime;
+                        }
+                        return false; // continue searching other intervals
+                }
+            })
+        } else {
+            nextDayOpen = this.nextDayOpen(dayOfTheWeek);
+        }
+        if (nextClosingTime === 'never') {
+            return '24/7';
+        } else {
+            const formattedDay = 'Today' === nextDayOpen || 'Tomorrow' === nextDayOpen ? config.i18n(nextDayOpen) : config.i18nArray('dayOfTheWeek')[nextDayOpen];
+            const formattedStartTime = 'now' === nextOpeningTime ? config.i18n(nextOpeningTime) : formatTime(nextOpeningTime);
+            return formattedDay + ' ' + formattedStartTime + " - " + formatTime(nextClosingTime);
+        }
+    }
+    nextDayOpen(dayOfTheWeek: ZeroToSix): ZeroToSix | 'Tomorrow' {
+        const theDayAfter = dayOfTheWeek % 7 + 1 as ZeroToSix;
+        for (
+            let nextday = theDayAfter;
+            nextday !== dayOfTheWeek;
+            nextday = nextday % 7 + 1 as ZeroToSix
+        ) {
+            if (this.open_days.has(nextday)) {
+                return nextday === theDayAfter ? 'Tomorrow' : nextday;
+            }
+        }
+        throw new Error("No next day open!");
+    }
+    nextClosingTime(endTimeForThatDay: TimeOfDay): TimeOfDay {
+        if (endTimeForThatDay.hour === 24 && (() => {
+            const { hour, minute } = this.open_hours[0].startTime;
+            return hour === 0 && minute === 0;
+        })()) {
+            return this.open_hours[0].endTime;
+        } else {
+            return endTimeForThatDay;
+        }
+    }
 };
 
 type StoreType = "REST" | "GROC" | "BAKE" | "COFF";
@@ -94,3 +162,42 @@ type HourOfTheDay = ZeroToSix | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 1
 type MinuteOfTheHour = 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55;
 type TimeOfDay = { hour: HourOfTheDay, minute: MinuteOfTheHour } | { hour: 24, minute: 0 };
 type TimeInterval = { startTime: TimeOfDay, endTime: TimeOfDay }
+
+const chronological = (before: TimeOfDay, after: TimeOfDay): boolean => {
+    return before.hour < after.hour || before.hour === after.hour && before.minute < after.minute;
+}
+
+const formatTime = ({ hour, minute }: TimeOfDay): string => {
+    const formattedHour = ~~(hour / 12) ? (hour === 24 ? '12am' : `${hour % 12}pm`) : `${hour}am`;
+    return formattedHour;
+    //+ minute ? (':' + minute / 10 ? `${minute}` : `0${minute}`) : ''
+};
+
+const inSequence = (open_hours: TimeInterval[]): boolean => {
+    for (let i = 1; i < open_hours.length; i++) {
+        if (!chronological(open_hours[i - 1].endTime, open_hours[i].startTime)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+const relativeToInterval = (interval: TimeInterval, hour: number, minute: number): RelativeTiming => {
+    if (hour < interval.startTime.hour) {
+        return RelativeTiming.Early;
+    } else if (interval.endTime.hour < hour) {
+        return RelativeTiming.Late;
+    } else if (hour === interval.startTime.hour) {
+        return interval.startTime.minute <= minute ? RelativeTiming.During : RelativeTiming.Early;
+    } else if (hour === interval.endTime.hour) {
+        return minute < interval.endTime.minute ? RelativeTiming.During : RelativeTiming.Late;
+    } else {
+        return RelativeTiming.During;
+    }
+}
+
+enum RelativeTiming {
+    Early,
+    During,
+    Late
+}
