@@ -109,7 +109,6 @@ export default class Store extends StoreSummary {
                     nextDayOpen = 'Today';
                     nextOpeningTime = ti.startTime;
                     nextClosingTime = this.nextClosingTime(dayOfTheWeek, ti.endTime);
-                    console.log({ nextOpeningTime, nextClosingTime });
                     return true; // stop searching other intervals
                 case RelativeTiming.During:
                     nextDayOpen = 'Today';
@@ -121,9 +120,10 @@ export default class Store extends StoreSummary {
                         nextOpeningTime = open_hours_today[index + 1].startTime;
                         nextClosingTime = this.nextClosingTime(dayOfTheWeek, open_hours_today[index + 1].endTime);
                     } else {
-                        nextDayOpen = this.nextRelativeDayOpen(dayOfTheWeek);
-                        nextOpeningTime = open_hours_today[0].startTime;
-                        nextClosingTime = open_hours_today[0].endTime;
+                        const nextNumberedDayOpen = this.nextDayOpen(dayOfTheWeek);
+                        nextDayOpen = (nextNumberedDayOpen - dayOfTheWeek) % 7 === 1 ? 'Tomorrow' : nextNumberedDayOpen;
+                        nextOpeningTime = this.open_hours[nextNumberedDayOpen][0].startTime;
+                        nextClosingTime = this.nextClosingTime(nextNumberedDayOpen, this.open_hours[nextNumberedDayOpen][0].endTime);
                     }
                     return true; // continue searching other intervals
             }
@@ -132,7 +132,7 @@ export default class Store extends StoreSummary {
             const nextNumberedDayOpen = this.nextDayOpen(dayOfTheWeek);
             nextDayOpen = (nextNumberedDayOpen - dayOfTheWeek) % 7 === 1 ? 'Tomorrow' : nextNumberedDayOpen;
             nextOpeningTime = this.open_hours[nextNumberedDayOpen][0].startTime;
-            nextClosingTime = this.open_hours[nextNumberedDayOpen][0].endTime;
+            nextClosingTime = this.nextClosingTime(nextNumberedDayOpen, this.open_hours[nextNumberedDayOpen][0].endTime);
         }
         if (nextClosingTime === 'never') {
             return '24/7';

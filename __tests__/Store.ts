@@ -38,6 +38,9 @@ describe('Store', () => {
     test('Before store opens that day', () => {
         expect(storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))).toBe('Today 5pm - 2am');
     });
+    test('When store next opens tomorrow', () => {
+        expect(storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 4, 10, 15))).toBe('Tomorrow 5pm - 2am');
+    });
     test('Displays minutes if open times not on the hour', () => {
         expect(storeByHourAndMinute.displayOpeningTime(i18nConfig, new Date(0, 0, 0, 9, 30))).toBe('Today 10:05am - 6:30pm');
     });
