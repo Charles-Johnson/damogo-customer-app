@@ -7,8 +7,7 @@ import { SupportedLanguage, ArrayKey, SimpleKey } from '../common/Lang';
 export default class Store extends StoreSummary {
     image_path: string;
     description?: string | null;
-    open_hours: TimeInterval[];
-    open_days: Set<ZeroToSix>;
+    open_hours: OpenHoursByDay;
     num_favorites: number;
     phone_num?: string;
     homepage?: string;
@@ -21,34 +20,48 @@ export default class Store extends StoreSummary {
         this.all_neighborhoods = this.typeCheck<string | undefined>(obj, 'all_neighborhoods', (s) => typeof s === "string" || s === undefined);
         this.description = this.typeCheck<string | undefined | null>(obj, 'description', (s) => typeof s === "string" || s === undefined || s === null);
         this.homepage = this.typeCheck<string | undefined>(obj, 'homepage', (s) => typeof s === "string" || s === undefined);
-        this.open_days = new Set(
-            obj.open_days === null ? [0, 1, 2, 3, 4, 5, 6] :
-                this.typeCheck<string>(obj, 'open_days', (s) => typeof s === "string")
-                    .split('').map((s: string) => {
-                        const i = parseInt(s);
-                        if (isNaN(i) || i > 6 || i < 0) {
-                            const instance = JSON.stringify(obj);
-                            const key = 'open_days';
-                            const value = obj.open_days;
-                            const payload = { key, value, instance };
-                            if (test) {
-                                throw new TypeError('APIData type warning ' + JSON.stringify(payload));
-                            } else {
-                                trackEvent('APIData type warning', payload);
-                            }
+        this.open_hours = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+        const open_days = obj.open_days === null ? [] :
+            this.typeCheck<string>(obj, 'open_days', (s) => typeof s === "string")
+                .split('').map((s: string) => {
+                    const i = parseInt(s);
+                    if (isNaN(i) || i > 6 || i < 0) {
+                        const instance = JSON.stringify(obj);
+                        const key = 'open_days';
+                        const value = obj.open_days;
+                        const payload = { key, value, instance };
+                        if (test) {
+                            throw new TypeError('APIData type warning ' + JSON.stringify(payload));
+                        } else {
+                            trackEvent('APIData type warning', payload);
                         }
-                        return i as ZeroToSix;
-                    }));
-        this.open_hours = obj.open_days === null ? [{ startTime: { hour: 10, minute: 0 }, endTime: { hour: 22, minute: 0 } }] : (() => {
-            return this
-                .typeCheck<string>(obj, 'open_hours', (s) => typeof s === "string")
-                .split(';')[0] // Can specify odd hours after a semicolon later
-                .split(',').map((s: string) => {
-                    const [startTime, endTime] = s.split("-").map((s: string) => {
-                        const [rawHour, rawMinute] = s.split(':');
-                        const hour = parseInt(rawHour);
-                        const minute = parseInt(rawMinute || '0');
-                        if (isNaN(hour) || hour < 0 || hour > 24 || hour === 24 && minute || isNaN(minute) || minute % 5 || minute < 0 || minute > 55) {
+                    }
+                    return i as ZeroToSix;
+                });
+        if (obj.open_hours !== null) {
+            const open_hours = open_days.map((day) => {
+                return this
+                    .typeCheck<string>(obj, 'open_hours', (s) => typeof s === "string")
+                    .split(';')[0] // Can specify odd hours after a semicolon later
+                    .split(',').map((s: string) => {
+                        const [startTime, endTime] = s.split("-").map((s: string) => {
+                            const [rawHour, rawMinute] = s.split(':');
+                            const hour = parseInt(rawHour);
+                            const minute = parseInt(rawMinute || '0');
+                            if (isNaN(hour) || hour < 0 || hour > 24 || hour === 24 && minute || isNaN(minute) || minute % 5 || minute < 0 || minute > 55) {
+                                const instance = JSON.stringify(obj);
+                                const key = 'open_days';
+                                const value = obj.open_hours;
+                                const payload = { key, value, instance };
+                                if (test) {
+                                    throw new TypeError('APIData type warning ' + JSON.stringify(payload));
+                                } else {
+                                    trackEvent('APIData type warning', payload);
+                                }
+                            }
+                            return { hour, minute } as TimeOfDay;
+                        });
+                        if (!endTime) {
                             const instance = JSON.stringify(obj);
                             const key = 'open_days';
                             const value = obj.open_hours;
@@ -58,23 +71,18 @@ export default class Store extends StoreSummary {
                             } else {
                                 trackEvent('APIData type warning', payload);
                             }
+                        } else if (startTime.hour > endTime.hour || startTime.hour === endTime.hour && startTime.minute > endTime.minute) {
+                            this.open_hours[(day + 1) % 7 as ZeroToSix].push({ startTime: { hour: 0, minute: 0 }, endTime });
+                            const midnight: TimeOfDay = { hour: 24, minute: 0 };
+                            return { startTime, endTime: midnight };
                         }
-                        return { hour, minute } as TimeOfDay;
+                        return { startTime, endTime };
                     });
-                    if (!endTime || startTime.hour > endTime.hour || startTime.hour === endTime.hour && startTime.minute > endTime.minute) {
-                        const instance = JSON.stringify(obj);
-                        const key = 'open_days';
-                        const value = obj.open_hours;
-                        const payload = { key, value, instance };
-                        if (test) {
-                            throw new TypeError('APIData type warning ' + JSON.stringify(payload));
-                        } else {
-                            trackEvent('APIData type warning', payload);
-                        }
-                    }
-                    return { startTime, endTime };
-                });
-        })();
+            });
+            open_days.forEach((day, index) => {
+                this.open_hours[day] = this.open_hours[day].concat(open_hours[index]);
+            });
+        }
         this.typeCheck<TimeInterval[]>(this, 'open_hours', inSequence);
         this.phone_num = this.typeCheck<string | undefined>(obj, 'phone_num', (s) => typeof s === "string" || s === undefined);
         this.image_path = this.typeCheck<string>(obj, 'image_path', (s) => typeof s === "string");
@@ -94,33 +102,37 @@ export default class Store extends StoreSummary {
         let nextDayOpen: ZeroToSix | 'Today' | 'Tomorrow' = 'Today';
         let nextOpeningTime: TimeOfDay | 'now' = 'now';
         let nextClosingTime: TimeOfDay | 'never' = 'never';
-        if (this.open_days.has(dayOfTheWeek)) {
-            this.open_hours.some((ti, index) => {
-                switch (relativeToInterval(ti, hourOfTheDay, minuteOfTheHour)) {
-                    case RelativeTiming.Early:
-                        nextDayOpen = 'Today';
-                        nextOpeningTime = ti.startTime;
-                        nextClosingTime = this.nextClosingTime(ti.endTime);
-                        return true; // stop searching other intervals
-                    case RelativeTiming.During:
-                        nextDayOpen = 'Today';
-                        nextOpeningTime = 'now';
-                        nextClosingTime = ti.endTime;
-                        return true; // stop searching other intervals
-                    case RelativeTiming.Late:
-                        if (index + 1 < this.open_hours.length) {
-                            nextOpeningTime = this.open_hours[index + 1].startTime;
-                            nextClosingTime = this.nextClosingTime(this.open_hours[index + 1].endTime);
-                        } else {
-                            nextDayOpen = this.nextDayOpen(dayOfTheWeek);
-                            nextOpeningTime = this.open_hours[0].startTime;
-                            nextClosingTime = this.open_hours[0].endTime;
-                        }
-                        return false; // continue searching other intervals
-                }
-            })
-        } else {
-            nextDayOpen = this.nextDayOpen(dayOfTheWeek);
+        const open_hours_today = this.open_hours[dayOfTheWeek];
+        const openedToday = open_hours_today.some((ti, index) => {
+            switch (relativeToInterval(ti, hourOfTheDay, minuteOfTheHour)) {
+                case RelativeTiming.Early:
+                    nextDayOpen = 'Today';
+                    nextOpeningTime = ti.startTime;
+                    nextClosingTime = this.nextClosingTime(dayOfTheWeek, ti.endTime);
+                    console.log({ nextOpeningTime, nextClosingTime });
+                    return true; // stop searching other intervals
+                case RelativeTiming.During:
+                    nextDayOpen = 'Today';
+                    nextOpeningTime = 'now';
+                    nextClosingTime = ti.endTime;
+                    return true; // stop searching other intervals
+                case RelativeTiming.Late:
+                    if (index + 1 < open_hours_today.length) {
+                        nextOpeningTime = open_hours_today[index + 1].startTime;
+                        nextClosingTime = this.nextClosingTime(dayOfTheWeek, open_hours_today[index + 1].endTime);
+                    } else {
+                        nextDayOpen = this.nextRelativeDayOpen(dayOfTheWeek);
+                        nextOpeningTime = open_hours_today[0].startTime;
+                        nextClosingTime = open_hours_today[0].endTime;
+                    }
+                    return true; // continue searching other intervals
+            }
+        });
+        if (!openedToday) {
+            const nextNumberedDayOpen = this.nextDayOpen(dayOfTheWeek);
+            nextDayOpen = (nextNumberedDayOpen - dayOfTheWeek) % 7 === 1 ? 'Tomorrow' : nextNumberedDayOpen;
+            nextOpeningTime = this.open_hours[nextNumberedDayOpen][0].startTime;
+            nextClosingTime = this.open_hours[nextNumberedDayOpen][0].endTime;
         }
         if (nextClosingTime === 'never') {
             return '24/7';
@@ -130,25 +142,31 @@ export default class Store extends StoreSummary {
             return formattedDay + ' ' + formattedStartTime + " - " + formatTime(nextClosingTime);
         }
     }
-    nextDayOpen(dayOfTheWeek: ZeroToSix): ZeroToSix | 'Tomorrow' {
+    nextDayOpen(dayOfTheWeek: ZeroToSix, ): ZeroToSix {
         const theDayAfter = dayOfTheWeek % 7 + 1 as ZeroToSix;
         for (
             let nextday = theDayAfter;
             nextday !== dayOfTheWeek;
             nextday = nextday % 7 + 1 as ZeroToSix
         ) {
-            if (this.open_days.has(nextday)) {
-                return nextday === theDayAfter ? 'Tomorrow' : nextday;
+            if (this.open_hours[nextday].length) {
+                return nextday;
             }
         }
         throw new Error("No next day open!");
     }
-    nextClosingTime(endTimeForThatDay: TimeOfDay): TimeOfDay {
+    nextRelativeDayOpen(dayOfTheWeek: ZeroToSix): ZeroToSix | 'Tomorrow' {
+        const nextDay = this.nextDayOpen(dayOfTheWeek);
+        return (nextDay - dayOfTheWeek) % 7 === 1 ? 'Tomorrow' : nextDay;
+    }
+    nextClosingTime(today: ZeroToSix, endTimeForThatDay: TimeOfDay): TimeOfDay {
+        let nextDayOpen: ZeroToSix;
         if (endTimeForThatDay.hour === 24 && (() => {
-            const { hour, minute } = this.open_hours[0].startTime;
+            nextDayOpen = this.nextDayOpen(today);
+            const { hour, minute } = this.open_hours[nextDayOpen][0].startTime;
             return hour === 0 && minute === 0;
         })()) {
-            return this.open_hours[0].endTime;
+            return this.open_hours[nextDayOpen][0].endTime;
         } else {
             return endTimeForThatDay;
         }
@@ -201,3 +219,5 @@ enum RelativeTiming {
     During,
     Late
 }
+
+type OpenHoursByDay = { [day in ZeroToSix]: TimeInterval[] };

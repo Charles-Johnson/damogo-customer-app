@@ -11,8 +11,8 @@ describe('Store', () => {
     beforeAll(() => {
         store = new Store({
             image_path: 'https://some.image.com',
-            open_hours: '0-2,17-24',
-            open_days: '12356',
+            open_hours: '17-2',
+            open_days: '1256',
             num_favorites: 0,
             phone_num: '0123456789',
             offer_qty: 0,
