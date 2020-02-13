@@ -201,7 +201,21 @@ const chronological = (before: TimeOfDay, after: TimeOfDay): boolean => {
 
 const formatTime = ({ hour, minute }: TimeOfDay): string => {
     const formattedMinute = minute ? (':' + (~~(minute / 10) ? `${minute}` : `0${minute}`)) : '';
-    return ~~(hour / 12) ? (hour === 24 ? '12am' : `${hour % 12}${formattedMinute}pm`) : `${hour}${formattedMinute}am`;
+    const hoursPastNoonOrMidnight = hour % 12;
+    if (hoursPastNoonOrMidnight) {
+        if (~~(hour / 12)) {
+            return `${hoursPastNoonOrMidnight}${formattedMinute}pm`
+        } else {
+            return `${hoursPastNoonOrMidnight}${formattedMinute}am`
+        }
+    } else {
+        switch (hour) {
+            case 12:
+                return '12pm';
+            default:
+                return '12am';
+        }
+    }
 };
 
 const inSequence = (open_hours: TimeInterval[]): boolean => {

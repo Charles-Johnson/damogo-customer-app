@@ -34,8 +34,8 @@ const storeWithOffer = new Store({
     original_price: 5000,
     sale_price: 2500,
     offer_qty: 1,
-    pickup_start_time: "18:00:00",
-    pickup_end_time: "22:00:00",
+    pickup_start_time: "00:00:00",
+    pickup_end_time: "12:00:00",
 }, { lat: 0, lon: 0 }, true);
 
 describe('Store', () => {
@@ -55,6 +55,6 @@ describe('Store', () => {
         expect(storeByHourAndMinute.displayOpeningTime(i18nConfig, new Date(0, 0, 0, 9, 30))).toBe('Today 10:05am - 6:30pm');
     });
     test('Ignores open hours if offers are available and goes by pickup time', () => {
-        expect(storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))).toBe('Today 6pm - 10pm');
+        expect(storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))).toBe('Tomorrow 12am - 12pm');
     });
 });
