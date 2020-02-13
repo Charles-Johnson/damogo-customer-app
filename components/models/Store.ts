@@ -2,7 +2,7 @@ import { PositiveInteger } from './utils';
 import { OfferSummary } from './OfferSummary';
 import { StoreSummary } from './StoreSummary';
 import { trackEvent } from 'appcenter-analytics';
-import { SupportedLanguage, ArrayKey, SimpleKey } from '../common/Lang';
+import { ArrayKey, SimpleKey } from '../common/Lang';
 
 export default class Store extends StoreSummary {
     image_path: string;
@@ -20,6 +20,10 @@ export default class Store extends StoreSummary {
         this.all_neighborhoods = this.typeCheck<string | undefined>(obj, 'all_neighborhoods', (s) => typeof s === "string" || s === undefined);
         this.description = this.typeCheck<string | undefined | null>(obj, 'description', (s) => typeof s === "string" || s === undefined || s === null);
         this.homepage = this.typeCheck<string | undefined>(obj, 'homepage', (s) => typeof s === "string" || s === undefined);
+        this.offerInfo = obj.discount ? {
+            offer_qty: this.typeCheck<PositiveInteger>(obj, 'offer_qty', (oq) => typeof oq === "number" && Math.round(oq) === oq && oq > 0),
+            cheapestOffer: new OfferSummary(obj, test),
+        } : { offer_qty: 0, cheapestOffer: undefined };
         this.open_hours = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
         const open_days = obj.open_days === null ? [] :
             this.typeCheck<string>(obj, 'open_days', (s) => typeof s === "string")
@@ -40,44 +44,33 @@ export default class Store extends StoreSummary {
                 });
         if (obj.open_hours !== null) {
             const open_hours = open_days.map((day) => {
-                return this
-                    .typeCheck<string>(obj, 'open_hours', (s) => typeof s === "string")
-                    .split(';')[0] // Can specify odd hours after a semicolon later
-                    .split(',').map((s: string) => {
-                        const [startTime, endTime] = s.split("-").map((s: string) => {
-                            const [rawHour, rawMinute] = s.split(':');
-                            const hour = parseInt(rawHour);
-                            const minute = parseInt(rawMinute || '0');
-                            if (isNaN(hour) || hour < 0 || hour > 24 || hour === 24 && minute || isNaN(minute) || minute % 5 || minute < 0 || minute > 55) {
+                if (this.offerInfo.cheapestOffer) {
+                    const [startTime, endTime] = ['pickup_start_time', 'pickup_end_time'].map((key: string) =>
+                        this.typeCheckTimeOfDay(obj, key, obj[key])
+                    );
+                    return this.splitTimeInterval(day, { startTime, endTime });
+                } else {
+                    return this
+                        .typeCheck<string>(obj, 'open_hours', (s) => typeof s === "string")
+                        .split(';')[0] // Can specify odd hours after a semicolon later
+                        .split(',').map((s: string) => {
+                            const [startTime, endTime] = s.split("-").map((s: string) =>
+                                this.typeCheckTimeOfDay(obj, 'open_hours', s)
+                            );
+                            if (!endTime) {
                                 const instance = JSON.stringify(obj);
-                                const key = 'open_days';
                                 const value = obj.open_hours;
-                                const payload = { key, value, instance };
-                                if (test) {
+                                const payload = { key: 'open_hours', value, instance };
+                                if (this.test) {
                                     throw new TypeError('APIData type warning ' + JSON.stringify(payload));
                                 } else {
                                     trackEvent('APIData type warning', payload);
+                                    return { startTime, endTime };
                                 }
                             }
-                            return { hour, minute } as TimeOfDay;
+                            return this.splitTimeInterval(day, { startTime, endTime });
                         });
-                        if (!endTime) {
-                            const instance = JSON.stringify(obj);
-                            const key = 'open_days';
-                            const value = obj.open_hours;
-                            const payload = { key, value, instance };
-                            if (test) {
-                                throw new TypeError('APIData type warning ' + JSON.stringify(payload));
-                            } else {
-                                trackEvent('APIData type warning', payload);
-                            }
-                        } else if (startTime.hour > endTime.hour || startTime.hour === endTime.hour && startTime.minute > endTime.minute) {
-                            this.open_hours[(day + 1) % 7 as ZeroToSix].push({ startTime: { hour: 0, minute: 0 }, endTime });
-                            const midnight: TimeOfDay = { hour: 24, minute: 0 };
-                            return { startTime, endTime: midnight };
-                        }
-                        return { startTime, endTime };
-                    });
+                }
             });
             open_days.forEach((day, index) => {
                 this.open_hours[day] = this.open_hours[day].concat(open_hours[index]);
@@ -89,10 +82,6 @@ export default class Store extends StoreSummary {
         this.store_type = this.typeCheck<StoreType | undefined>(obj, 'store_type', (st: any) => {
             return storeTypeArray.includes(st) || st === undefined;
         });
-        this.offerInfo = obj.discount ? {
-            offer_qty: this.typeCheck<PositiveInteger>(obj, 'offer_qty', (oq) => typeof oq === "number" && Math.round(oq) === oq && oq > 0),
-            cheapestOffer: new OfferSummary(obj, test),
-        } : { offer_qty: 0, cheapestOffer: undefined };
     }
     displayOpeningTime(config: { i18n: (key: SimpleKey) => string, i18nArray: (key: ArrayKey) => string[] }, dateToTest?: Date) {
         const now = dateToTest || new Date();
@@ -169,6 +158,31 @@ export default class Store extends StoreSummary {
             return this.open_hours[nextDayOpen][0].endTime;
         } else {
             return endTimeForThatDay;
+        }
+    }
+    typeCheckTimeOfDay(obj: { [s: string]: any }, key: string, s: string): TimeOfDay {
+        const [rawHour, rawMinute] = s.split(':');
+        const hour = parseInt(rawHour);
+        const minute = parseInt(rawMinute || '0');
+        if (isNaN(hour) || hour < 0 || hour > 24 || hour === 24 && minute || isNaN(minute) || minute % 5 || minute < 0 || minute > 55) {
+            const instance = JSON.stringify(obj);
+            const value = obj[key];
+            const payload = { key, value, instance };
+            if (this.test) {
+                throw new TypeError('APIData type warning ' + JSON.stringify(payload));
+            } else {
+                trackEvent('APIData type warning', payload);
+            }
+        }
+        return { hour, minute } as TimeOfDay;
+    }
+    splitTimeInterval(day: ZeroToSix, { startTime, endTime }: TimeInterval): TimeInterval {
+        if (startTime.hour > endTime.hour || startTime.hour === endTime.hour && startTime.minute > endTime.minute) {
+            this.open_hours[(day + 1) % 7 as ZeroToSix].push({ startTime: { hour: 0, minute: 0 }, endTime });
+            const midnight: TimeOfDay = { hour: 24, minute: 0 };
+            return { startTime, endTime: midnight };
+        } else {
+            return { startTime, endTime };
         }
     }
 };

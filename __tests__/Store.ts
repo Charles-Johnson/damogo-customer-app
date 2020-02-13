@@ -6,7 +6,7 @@ const i18nConfig = {
     i18nArray: (key: ArrayKey) => lang.en[key],
 }
 
-const storeByHour = new Store({
+const testData = {
     image_path: 'https://some.image.com',
     open_hours: '17-2',
     open_days: '1256',
@@ -18,20 +18,24 @@ const storeByHour = new Store({
     store_id: 0,
     postal_address: "Postal Address",
     store_name: "Store Name"
-}, { lat: 0, lon: 0 }, true);
+};
+
+const storeByHour = new Store(testData, { lat: 0, lon: 0 }, true);
 
 const storeByHourAndMinute = new Store({
-    image_path: 'https://some.image.com',
+    ...testData,
     open_hours: '10:05-18:30',
     open_days: '0234',
-    num_favorites: 0,
-    phone_num: '0123456789',
-    offer_qty: 0,
-    lat: 0,
-    lon: 0,
-    store_id: 0,
-    postal_address: "Postal Address",
-    store_name: "Store Name"
+}, { lat: 0, lon: 0 }, true);
+
+const storeWithOffer = new Store({
+    ...testData,
+    discount: 50,
+    original_price: 5000,
+    sale_price: 2500,
+    offer_qty: 1,
+    pickup_start_time: "18:00:00",
+    pickup_end_time: "22:00:00",
 }, { lat: 0, lon: 0 }, true);
 
 describe('Store', () => {
@@ -49,5 +53,8 @@ describe('Store', () => {
     });
     test('Displays minutes if open times not on the hour', () => {
         expect(storeByHourAndMinute.displayOpeningTime(i18nConfig, new Date(0, 0, 0, 9, 30))).toBe('Today 10:05am - 6:30pm');
+    });
+    test('Ignores open hours if offers are available and goes by pickup time', () => {
+        expect(storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))).toBe('Today 6pm - 10pm');
     });
 });
