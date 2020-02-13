@@ -128,7 +128,7 @@ export default class Store extends StoreSummary {
         } else {
             const formattedDay = 'Today' === nextDayOpen || 'Tomorrow' === nextDayOpen ? config.i18n(nextDayOpen) : config.i18nArray('dayOfTheWeek')[nextDayOpen];
             const formattedStartTime = 'now' === nextOpeningTime ? config.i18n(nextOpeningTime) : formatTime(nextOpeningTime);
-            return formattedDay + ' ' + formattedStartTime + " - " + formatTime(nextClosingTime);
+            return ('now' === nextOpeningTime ? '' : formattedDay + ' ') + formattedStartTime + config.i18n('timeIntervalSeparator') + formatTime(nextClosingTime);
         }
     }
     nextDayOpen(dayOfTheWeek: ZeroToSix, ): ZeroToSix {
