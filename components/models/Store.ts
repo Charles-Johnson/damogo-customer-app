@@ -5,7 +5,7 @@ import { trackEvent } from 'appcenter-analytics';
 import { ArrayKey, SimpleKey } from '../common/Lang';
 
 export default class Store extends StoreSummary {
-    image_path: string;
+    image_path: string | null;
     description?: string | null;
     open_hours: WeeklySchedule;
     num_favorites: number;
@@ -25,7 +25,7 @@ export default class Store extends StoreSummary {
             offer_qty: this.typeCheck<PositiveInteger>(obj, 'offer_qty', (oq) => typeof oq === "number" && Math.round(oq) === oq && oq > 0),
             cheapestOffer: new OfferSummary(obj, test),
         } : { offer_qty: 0, cheapestOffer: undefined };
-        this.open_days = obj.open_days === null ? [] :
+        this.open_days = obj.open_days === null ? [0, 1, 2, 3, 4, 5, 6] : // Assume every day
             this.typeCheck<string>(obj, 'open_days', (s) => typeof s === "string")
                 .split('').map((s: string) => {
                     const i = parseInt(s);
@@ -76,7 +76,7 @@ export default class Store extends StoreSummary {
         }
         this.typeCheck<TimeInterval[]>(this, 'open_hours', inSequence);
         this.phone_num = this.typeCheck<string | undefined>(obj, 'phone_num', (s) => typeof s === "string" || s === undefined);
-        this.image_path = this.typeCheck<string>(obj, 'image_path', (s) => typeof s === "string");
+        this.image_path = this.typeCheck<string | null>(obj, 'image_path', (s) => typeof s === "string" || s === null);
         this.store_type = this.typeCheck<StoreType | undefined>(obj, 'store_type', (st: any) => {
             return storeTypeArray.includes(st) || st === undefined;
         });
@@ -146,17 +146,17 @@ export const displayScheduledTime = (schedule: WeeklySchedule, config: I18nConfi
     }
 }
 const nextDayOpen = (schedule: WeeklySchedule, dayOfTheWeek: ZeroToSix): ZeroToSix => {
-    const theDayAfter = dayOfTheWeek % 7 + 1 as ZeroToSix;
+    const theDayAfter = (dayOfTheWeek + 1) % 7 as ZeroToSix;
     for (
         let nextday = theDayAfter;
         nextday !== dayOfTheWeek;
-        nextday = nextday % 7 + 1 as ZeroToSix
+        nextday = (nextday + 1) % 7 as ZeroToSix
     ) {
         if (schedule[nextday].length) {
             return nextday;
         }
     }
-    throw new Error("No next day open!");
+    throw new Error("No next day open! Schedule: " + JSON.stringify(schedule) + ". Day of the week: " + dayOfTheWeek);
 }
 
 const nextCloseTime = (schedule: WeeklySchedule, today: ZeroToSix, endTimeForThatDay: TimeOfDay): TimeOfDay => {
