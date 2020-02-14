@@ -1,12 +1,13 @@
 import "isomorphic-fetch";
-import { testableGetStores, APIConfig, testableGetStoreOffers, testableGetOfferDetails } from '../components/services/TestableApiConn';
+import { testableGetStores, APIConfig, testableGetStoreOffers, testableGetOfferDetails, testableGetStoreById } from '../components/services/TestableApiConn';
 import { Store, StoreOffersType } from "../components/models";
+import BuildConfig from '../build.json';
 
 const apiConfig: APIConfig = {
     log: (level: number, ...args: any[]) => { },
     lat: 0,
     lon: 0,
-    apiUrl: "https://damogoapi.damogo.co.kr/",
+    apiUrl: BuildConfig.apiUrl,
 }
 
 describe("Typechecking backend APIs", () => {
@@ -16,6 +17,10 @@ describe("Typechecking backend APIs", () => {
         // Don't filter stores. Need to check that all stores returned are of correct type
         storesPromise = testableGetStores(true, {}, "", apiConfig);
         await storesPromise;
+    });
+    test("damogo_cust/store/get_store_by_id", async () => {
+        const stores = await storesPromise;
+        await Promise.all(stores.map((store) => testableGetStoreById(true, store.store_id, apiConfig)));
     });
     test("damogo_cust/store/get_store_info", async () => {
         const stores = await storesPromise;

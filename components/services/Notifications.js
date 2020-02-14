@@ -225,6 +225,7 @@ class Notifications {
                                         Config.mainNavigation.navigate(  // Then open OfferDetails.
                                             "OfferDetail",
                                             {
+                                                type: "RECEIPT",
                                                 receipt_code: inNotification._data.receipt_code,
                                                 action: "REVIEW",
                                             });
@@ -237,7 +238,7 @@ class Notifications {
                         // If notification was opened from the background, don't show alert, just go to the page in question.
                         // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
                         Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, action: "REVIEW", }); }
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: inNotification._data.receipt_code, action: "REVIEW", }); }
                     }
                 }  // type === "PICKEDUP"
                 else if (inNotification._data.type === "CANCELLED") {
@@ -258,6 +259,7 @@ class Notifications {
                                         Config.mainNavigation.navigate(
                                             "OfferDetail",
                                             {
+                                                type: "RECEIPT",
                                                 receipt_code: inNotification._data.receipt_code,
                                             }
                                         );
@@ -270,7 +272,7 @@ class Notifications {
                         // If notification was opened from the background, don't show alert, just go to the page in question.
                         // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
                         Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, }); }
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: inNotification._data.receipt_code, }); }
                     }
                 }  // type === "CANCELLED"
                 else if (inNotification._data.type === "NEWOFFER") {
@@ -324,6 +326,7 @@ class Notifications {
                                         Config.mainNavigation.navigate(
                                             "OfferDetail",
                                             {
+                                                type: "RECEIPT",
                                                 receipt_code: inNotification._data.receipt_code,
                                             }
                                         )
@@ -336,7 +339,7 @@ class Notifications {
                         // If notification was opened from the background, don't show alert, just go to the page in question.
                         // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
                         Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, }); }
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: inNotification._data.receipt_code, }); }
                     }
                 }  // type === "NEWOFFER"
             }  // _data

@@ -22,6 +22,23 @@ export class APIData {
             }
         }
     }
+    typeCheckTimeOfDay(obj: { [s: string]: any }, key: string, s: string): TimeOfDay {
+        const [rawHour, rawMinute] = s.split(':');
+        const hour = parseInt(rawHour);
+        const minute = parseInt(rawMinute || '0');
+        if (isNaN(hour) || hour < 0 || hour > 24 || hour === 24 && minute || isNaN(minute) || minute % 5 || minute < 0 || minute > 55) {
+            const instance = JSON.stringify(obj);
+            const className = this.constructor.name;
+            const value = obj[key];
+            const payload = { className, key, value, instance };
+            if (this.test) {
+                throw new TypeError('APIData type warning ' + JSON.stringify(payload));
+            } else {
+                Analytics.trackEvent('APIData type warning', payload);
+            }
+        }
+        return { hour, minute } as TimeOfDay;
+    }
 }
 
 export function arrayCheck<T>(obj: { [s: string]: any }, condition: (element: any) => boolean, test: boolean): T[] {
@@ -50,3 +67,7 @@ export function arrayCheck<T>(obj: { [s: string]: any }, condition: (element: an
 }
 
 export type PositiveInteger = number & { __positive_integer: void };
+export type ZeroToSix = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+type HourOfTheDay = ZeroToSix | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23;
+type MinuteOfTheHour = 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55;
+export type TimeOfDay = { hour: HourOfTheDay, minute: MinuteOfTheHour } | { hour: 24, minute: 0 };

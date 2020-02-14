@@ -5,7 +5,7 @@ import {
 import Config from '../common/Config';
 import { Store, Offer, StoreOffersType } from '../models';
 import Notifications from './Notifications';
-import { fetchJson, testableGetStores, testableGetAllFavorites, testableGetStoreOffers, testableGetOfferDetails } from './TestableApiConn';
+import { fetchJson, testableGetStores, testableGetAllFavorites, testableGetStoreOffers, testableGetOfferDetails, testableGetStoreById } from './TestableApiConn';
 import OfferDetails from '../models/OfferDetails';
 import { trackEvent } from 'appcenter-analytics';
 
@@ -38,6 +38,16 @@ class ApiConn {
             else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
             this._newOffersReceived();  // Even if no offers, need to let listeners know.
+        }
+    }
+
+    getStoresById = async (store_id: number) => {
+        try {
+            return testableGetStoreById(false, store_id, Config);
+        } catch (error) {
+            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+            throw new Error("getStoresById failed");
         }
     }
 
@@ -339,7 +349,7 @@ class ApiConn {
         });
     }
 
-    checkFullPayment = (inReceiptCode: string) => {
+    checkFullPayment = (inReceiptCode?: string) => {
         Config.log(3, "ApiConn: checkFullPayment: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
@@ -362,7 +372,7 @@ class ApiConn {
         });
     }
 
-    orderCancel = (inReceiptCode: string) => {
+    orderCancel = (inReceiptCode?: string) => {
         Config.log(3, "ApiConn: orderCancel: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
