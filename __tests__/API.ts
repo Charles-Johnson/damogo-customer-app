@@ -1,12 +1,13 @@
 import "isomorphic-fetch";
 import { testableGetStores, APIConfig, testableGetStoreOffers, testableGetOfferDetails, testableGetStoreById } from '../components/services/TestableApiConn';
 import { Store, StoreOffersType } from "../components/models";
+import BuildConfig from '../build.json';
 
 const apiConfig: APIConfig = {
     log: (level: number, ...args: any[]) => { },
     lat: 0,
     lon: 0,
-    apiUrl: "https://damogoapi.damogo.co.kr/",
+    apiUrl: BuildConfig.apiUrl,
 }
 
 describe("Typechecking backend APIs", () => {
