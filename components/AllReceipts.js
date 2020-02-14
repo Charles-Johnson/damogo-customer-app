@@ -120,8 +120,7 @@ export default class AllReceipts extends React.Component {
         return (
             <TouchableOpacity
                 style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                // onPress={() => this.props.navigation.navigate("OfferDetail", { store_id: thisItem.store_id, product_id: thisItem.product_id, order_id: thisItem.order_id, refresh: () => { }, })}
-                onPress={() => this.props.navigation.navigate("OfferDetail", { receipt_code: thisItem.receipt_code, })}
+                onPress={() => this.props.navigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: thisItem.receipt_code, })}
             >
                 <View style={styles.itemLeftWrapper}>
                     <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
@@ -132,7 +131,6 @@ export default class AllReceipts extends React.Component {
                     </View>
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemDetailsWrapper}>
-                            {/* <DGText style={styles.itemPickupText}>{Config.i18n("storePickup")} {thisItem.pickup_start_time} - {thisItem.pickup_end_time}</DGText> */}
                             <DGText style={styles.itemSoldTimeText}>{Config.i18n("purchasedDate")} {thisItem.sold_datetime}</DGText>
                             <DGText style={styles.numOffersText}>{Config.i18nName(thisItem.store_name)}</DGText>
                         </View>

@@ -67,6 +67,19 @@ export const testableGetStores = async (test: boolean, filter: object, search_en
     return checkedResult.map((r: { [s: string]: any }) => new Store(r, config, test));  // Notify, regardlesss if empty, since some are waiting. (Spinners)
 }
 
+export const testableGetStoreById = async (test: boolean, store_id: number, config: APIConfig): Promise<Store> => {
+    const jsonObj = {
+        route: 'get_store_by_id',
+        params: {
+            store_id
+        }
+    }
+    const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config);
+    config.log(5, "ApiConn: getStoresById: result:", result);
+    return new Store(result, config, test);
+
+}
+
 export const testableGetAllFavorites = async (test: boolean, config: APIConfig): Promise<Store[]> => {
     const jsonObj = {
         route: 'get_favorites',
