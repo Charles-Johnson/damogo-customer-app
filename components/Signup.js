@@ -71,7 +71,7 @@ export default class Login extends React.Component {
                 errors.password = Config.i18n("signupPasswordLength")
             }
             if (!confirm) {
-                errors.confirm = Config.i18n("signUpCheckConfirmPassword")
+                errors.confirm = Config.i18n("signupPasswordLength")
             }
             if (password !== confirm) {
                 errors.confirm = Config.i18n("signupPasswordMismatch")
