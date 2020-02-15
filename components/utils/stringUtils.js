@@ -3,8 +3,3 @@ export const includesStr = (str, searchWord) => {
     const filter = String(searchWord).toLocaleLowerCase()
     return word.includes(filter)
 }
-
-export const isStrEmpty = str => {
-    // String() to avoid error when str is null
-    return String(str).trim() === ''
-}
