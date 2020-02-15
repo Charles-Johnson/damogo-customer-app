@@ -4,7 +4,6 @@ import {
     View,
     TouchableOpacity,
     Alert,
-    Switch,
     KeyboardAvoidingView,
     ScrollView,
     Platform
@@ -23,6 +22,7 @@ import DGButton from './common/DGButton'
 import ApiConn from './services/ApiConn'
 
 import { StackActions, NavigationActions } from 'react-navigation'
+import DGCheckbox from './common/DGCheckbox'
 
 export default class Login extends React.Component {
     state = {
@@ -216,29 +216,20 @@ export default class Login extends React.Component {
                             </View>
                             <View style={styles.agreements}>
                                 <View style={styles.settingsRowWrapper}>
-                                    <View style={styles.settingsTextWrapper}>
-                                        <DGText style={styles.settingsText}>{Config.i18n("signupAgreeTerms")}</DGText>
-                                    </View>
-                                    <View style={styles.settingsSwitchWrapper}>
-                                        <Switch
-                                            onValueChange={(val) => { this.setState({ agreeTerms: val }) }}
-                                            style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                            value={this.state.agreeTerms}
+                                        <DGCheckbox
+                                            onChange={(val) => { this.setState({ agreeTerms: val }) }}
+                                            conditionText={Config.i18n("signupAgreeTerms")}
+                                            // style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                            checked={this.state.agreeTerms}
                                         />
-                                    </View>
                                 </View>
                                 <View style={styles.settingsRowWrapper}>
-                                    <View style={styles.settingsTextWrapper}>
-                                        <DGText style={styles.settingsText}>{Config.i18n("signupAgreePrivacy")}</DGText>
-                                    </View>
-                                    <View style={styles.settingsSwitchWrapper}>
-                                        <Switch
-                                            onValueChange={(val) => { this.setState({ agreePrivacy: val }) }}
-                                            // thumbColor={Styles.colors.buttonBackground}
-                                            style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                            value={this.state.agreePrivacy}
+                                          <DGCheckbox
+                                            onChange={(val) => { this.setState({ agreePrivacy: val }) }}
+                                            conditionText={Config.i18n("signupAgreePrivacy")}
+                                            // style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
+                                            checked={this.state.agreePrivacy}
                                         />
-                                    </View>
                                 </View>
                             </View>
                             <DGButton
