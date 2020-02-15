@@ -54,8 +54,8 @@ const lang: {
                 placeholderAgreements: "Agreements",
                 passwordHint: "* minimum 8 characters",
                 signupCreateTitle: "Create new account",
-                signupAgreeTerms: "I have read and agree to the Terms and Conditions.",
-                signupAgreePrivacy: "I have read and agree to the Privacy Policy.",
+                signupAgreeTerms: "(필수)회원가입 시 다모고 이용약관에 동의합니다.",
+                signupAgreePrivacy: "(필수)회원가입 시 개인 정보 처리방침에 동의합니다.",
                 signupCheckTitle: "Check",
                 signupCheckText: "can not be empty.",
                 signupCheckFullNameTitle: "Check Full Name",
@@ -87,7 +87,6 @@ const lang: {
                         "Privacy Policy",
                 ],
                 signupWith: "Sign up with",
-                signup: "Sign Up & Log In",
                 phoneLoginSendOTP: "Confirm",
                 phoneLoginResendOTP: "Resend",
                 verifyPhonePlease: "Please verify your phone number",
@@ -109,7 +108,8 @@ const lang: {
                 //Sign up
                 signUpHeader: "Sign Up",
                 signUpDescription: "회원가입 후 다모고의 서비스를 이용하세요.",
-                signUpNamePlaceholder:"홍길동",
+                signUpNamePlaceholder: "홍길동",
+                signupButtonText: "회원 가입 및 로그인",
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -393,8 +393,8 @@ const lang: {
                 placeholderAgreements: "이용약관",
                 passwordHint: "* 8글자 이상으로 입력해주세요",
                 signupCreateTitle: "회원가입하기",
-                signupAgreeTerms: "이용약관 동의하기",
-                signupAgreePrivacy: "개인 정보 처리 방침 동의하기",
+                signupAgreeTerms: "(필수)회원가입 시 다모고 이용약관에 동의합니다.",
+                signupAgreePrivacy: "(필수)회원가입 시 개인 정보 처리방침에 동의합니다.",
                 signupCheckTitle: "확인",
                 signupCheckText: "비워둘 수 없어요",
                 signupCheckFullNameTitle: "이름 확인",
@@ -427,7 +427,6 @@ const lang: {
                         "에 동의하는 것으로 간주합니다."
                 ],
                 signupWith: "다른 가입 방법으로:",
-                signup: "회원가입 및 로그인하기!",
                 phoneLoginSendOTP: "인증번호 요청",
                 phoneLoginResendOTP: "다시 요청",
                 verifyPhonePlease: "전화 번호를 확인",
@@ -449,7 +448,8 @@ const lang: {
                 //Sign up
                 signUpHeader: "회원가입",
                 signUpDescription: "회원가입 후 다모고의 서비스를 이용하세요.",
-                signUpNamePlaceholder:"홍길동",
+                signUpNamePlaceholder: "홍길동",
+                signupButtonText: "회원 가입 및 로그인",
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',

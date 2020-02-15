@@ -44,7 +44,7 @@ const DGCheckbox = (props: Props) => {
                 }
                 {!checked && <View style={styles.unChecked} />}
                 <View style={spaceBetween} />
-                <Text style={textStyle}>
+                <Text style={[styles.conditionTextStyle, textStyle]} >
                     {conditionText}
                 </Text>
             </View>
@@ -90,6 +90,11 @@ const styles = StyleSheet.create({
         borderBottomWidth: 2,
         borderLeftWidth: 0,
         transform: [{ rotate: "45deg" }]
+    },
+    conditionTextStyle: {
+        fontSize: 12,
+        fontWeight: 'normal',
+        color: Styles.colors.textGrey
     }
 })
 

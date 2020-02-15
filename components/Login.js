@@ -24,7 +24,7 @@ import DGPhoneVerification from './common/DGPhoneVerification'
 const { height } = Dimensions.get('window')
 
 export default class Login extends React.Component {
-    constructor(props) {
+    constructor (props) {
         super(props)
 
         this.state = {
@@ -35,7 +35,7 @@ export default class Login extends React.Component {
         }
     }
 
-    componentDidMount() {
+    componentDidMount () {
         // sign in => receive user => allow notification => go on
         // sign in => allow notification => receive user and go on
     }
@@ -205,7 +205,7 @@ export default class Login extends React.Component {
     };
 
     renderDisclaimer = () => {
-        const disclaimer = Config.i18nArray("phoneLoginAgreement");
+        const disclaimer = Config.i18nArray("phoneLoginAgreement")
         return (
             <View style={styles.disclaimerWrapper}>
                 <Text>
@@ -214,9 +214,9 @@ export default class Login extends React.Component {
                         onPress={() => {
                             switch (index) {
                                 case 1:
-                                    return this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") });
+                                    return this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") })
                                 case 3:
-                                    return this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") });
+                                    return this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") })
                             }
                         }}
                         style={[styles.disclaimerText, (index === 1 || index === 3) ? { textDecorationLine: 'underline' } : {}]}
@@ -228,7 +228,7 @@ export default class Login extends React.Component {
         )
     }
 
-    render() {
+    render () {
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
         } else {

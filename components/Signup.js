@@ -214,29 +214,25 @@ export default class Login extends React.Component {
                                     maxLength={36}
                                 />
                             </View>
-                            <View style={styles.agreements}>
-                                <View style={styles.settingsRowWrapper}>
-                                        <DGCheckbox
-                                            onChange={(val) => { this.setState({ agreeTerms: val }) }}
-                                            conditionText={Config.i18n("signupAgreeTerms")}
-                                            // style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                            checked={this.state.agreeTerms}
-                                        />
-                                </View>
-                                <View style={styles.settingsRowWrapper}>
-                                          <DGCheckbox
-                                            onChange={(val) => { this.setState({ agreePrivacy: val }) }}
-                                            conditionText={Config.i18n("signupAgreePrivacy")}
-                                            // style={{ transform: [{ scaleX: 1.25 }, { scaleY: 1.25 }], }}
-                                            checked={this.state.agreePrivacy}
-                                        />
-                                </View>
-                            </View>
                             <DGButton
                                 style={styles.signupButton}
-                                text={Config.i18n("signup")}
+                                textStyle={styles.signupButtonText}
+                                text={Config.i18n("signupButtonText")}
                                 onPress={() => this.onSubmit()}
                             />
+                            <View style={styles.agreements}>
+                                <DGCheckbox
+                                    onChange={val => this.setState({ agreeTerms: val })}
+                                    conditionText={Config.i18n("signupAgreeTerms")}
+                                    checked={this.state.agreeTerms}
+                                    containerStyle={{ marginBottom: 12 }}
+                                />
+                                <DGCheckbox
+                                    onChange={val => this.setState({ agreePrivacy: val })}
+                                    conditionText={Config.i18n("signupAgreePrivacy")}
+                                    checked={this.state.agreePrivacy}
+                            />
+                            </View>
                         </View>
                     </KeyboardAvoidingView >
                 </ScrollView >
@@ -301,7 +297,8 @@ const styles = StyleSheet.create({
         marginRight: 20,
     },
     agreements: {
-        marginTop: 10,
+        width: '80%',
+        marginBottom: 20,
     },
     settingsRowWrapper: {
         flexDirection: 'row',
@@ -314,6 +311,15 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     signupButton: {
-        marginTop: 40,
+        marginTop: 50,
+        width: '100%',
+        borderRadius: 0,
+        backgroundColor: Styles.colors.medBlue3,
+        height: 50,
+        lineHeight: 50,
     },
+    signupButtonText: {
+        fontSize: 14,
+        fontWeight: 'normal',
+    }
 })
