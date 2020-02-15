@@ -26,7 +26,7 @@ import ApiConn from './services/ApiConn'
 import { StackActions, NavigationActions } from 'react-navigation'
 
 export default class EmailLogin extends React.Component {
-    constructor(props) {
+    constructor (props) {
         super(props)
 
         this.state = {
@@ -39,7 +39,7 @@ export default class EmailLogin extends React.Component {
         }
     }
 
-    componentDidMount() {
+    componentDidMount () {
         // sign in => receive user => allow notification => go on
         // sign in => allow notification => receive user and go on
     }
@@ -170,7 +170,7 @@ export default class EmailLogin extends React.Component {
 
     togglePassword = () => this.setState(prev => ({ hidePassword: !prev.hidePassword }))
 
-    render() {
+    render () {
         const submitDisabled = !this.state.email || !this.state.pass
         if (this.state.requestLoading) {
             return (<LoadingPopup />)

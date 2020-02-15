@@ -196,16 +196,6 @@ export default class AllStoresList extends React.Component<Props> {
                 </View>
             );
         }
-        const pickupText = offer
-            ?
-            (<React.Fragment>
-                <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(offer.pickup_start_time)}</DGText>
-                <DGText style={styles.tileStoreHoursText}> - </DGText>
-                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(offer.pickup_end_time)}</DGText>
-            </React.Fragment>
-            )
-            : null;
 
         return (
             <TouchableOpacity
@@ -225,13 +215,7 @@ export default class AllStoresList extends React.Component<Props> {
                                 <DGText style={styles.tileStoreNameText}>{Config.i18nName(item.store_name)}</DGText>
                             </View>
                             <View style={styles.tileStoreHours}>
-                                {pickupText}
-                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18n("storePickup")} </DGText> */}
-                                {/* <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText> */}
-                                {/* <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_start_time)}</DGText>
-                                <DGText style={styles.tileStoreHoursText}> - </DGText>
-                                <DGText style={styles.tileStoreHoursText}>{Config.i18nTime(thisItem.pickup_end_time)}</DGText> */}
-                                {/* <DGText style={styles.tileStoreHoursText} numberOfLines={1}>{pickupText}</DGText> */}
+                                <PickupText store={item} />
                             </View>
                         </View>
                         <View style={styles.tileLowerBottom}>
@@ -320,6 +304,15 @@ export default class AllStoresList extends React.Component<Props> {
         );
     }
 }
+
+const PickupText = (props: { store: Store }) => props.store.offerInfo.offer_qty
+    ?
+    (<React.Fragment>
+        <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
+        <DGText style={styles.tileStoreHoursText}>{props.store.displayOpeningTime(Config)}</DGText>
+    </React.Fragment>
+    )
+    : null
 
 const styles = StyleSheet.create({
     mainContainer: {

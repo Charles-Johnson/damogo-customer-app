@@ -27,16 +27,20 @@ import ApiConn from './services/ApiConn';
 import DGSlider from './common/DGSlider';
 import { Navigation } from './StoreOffers';
 import { UnitOptions } from './common/Lang';
+import { WeeklySchedule, displayScheduledTime } from './models/Store';
 
 type Props = {
     navigation: Navigation<{
+        type: "RECEIPT",
+        receipt_code: string;
+        action?: "REVIEW"
+    } | {
+        type: "BROWSE",
         store_id: number;
         product_id: number;
-        order_id: string;
         sell_by_date: string;
-        receipt_code: string;
-        action: "REVIEW";
         refreshStoreOffers: () => void;
+        pickupSchedule: WeeklySchedule;
     }>;
 }
 
@@ -50,11 +54,9 @@ type State = {
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component<Props, State> {
-    store_id = this.props.navigation.state.params.store_id;
-    product_id = this.props.navigation.state.params.product_id;
-    order_id = this.props.navigation.state.params.order_id || "";
-    sell_by_date = this.props.navigation.state.params.sell_by_date || "";
-    receipt_code = this.props.navigation.state.params.receipt_code || "";
+    navigationParams = this.props.navigation.state.params;
+    receipt_code = this.navigationParams.type === "RECEIPT" ? this.navigationParams.receipt_code : undefined;
+    pickupSchedule = this.navigationParams.type === "BROWSE" ? this.navigationParams.pickupSchedule : undefined;
 
     offer: Offer | null = null;
     showReviewDialog = false;
@@ -70,9 +72,9 @@ export default class OfferDetail extends React.Component<Props, State> {
 
     componentDidMount() {
         Config.log(3, "OfferDetail: componentDidMount.");
-        Config.log(5, "OfferDetail: componentDidMount. this.store_id:", this.store_id, "this.product_id", this.product_id, "this.receipt_code", this.receipt_code, "this.sell_by_date", this.sell_by_date);
+        Config.log(5, "OfferDetail: componentDidMount. this.navigation", this.navigationParams);
 
-        if (this.props.navigation.state.params.action === "REVIEW") {
+        if (this.navigationParams.type === "RECEIPT" && this.navigationParams.action === "REVIEW") {
             this.showReviewDialog = true;
         }
 
@@ -111,17 +113,17 @@ export default class OfferDetail extends React.Component<Props, State> {
 
         this.setState({ refreshing: true, });
 
-        if (this.receipt_code === "") {
-            // ApiConn.getOfferDetails(this.store_id, this.product_id, this.order_id)
+        if (this.navigationParams.type === "BROWSE") {
 
             // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
             // Config.convertISO8601ToSQLDate does the work.
-            ApiConn.getOfferDetails(this.store_id, this.product_id, undefined, Config.convertISO8601ToSQLDate(this.sell_by_date))
+            const { store_id, product_id, sell_by_date } = this.navigationParams;
+            ApiConn.getOfferDetails(store_id, product_id, undefined, Config.convertISO8601ToSQLDate(sell_by_date))
                 .then((results) => {
                     Config.log(5, "OfferDetail: refreshList: getOfferDetail: results:", results);
 
                     this.offer = results;
-                    this.offer.sell_by_date = this.sell_by_date
+                    this.offer.sell_by_date = sell_by_date
 
                     this.setState({
                         gotOfferDetail: true,
@@ -136,10 +138,11 @@ export default class OfferDetail extends React.Component<Props, State> {
                 });
         }
         else {
-            ApiConn.getOrderDetailsByReceiptCode(this.receipt_code)
-                .then((results) => {
+            ApiConn.getOrderDetailsByReceiptCode(this.navigationParams.receipt_code)
+                .then(async (results) => {
                     Config.log(5, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:", results);
-
+                    const store = await ApiConn.getStoresById(results.store.store_id);
+                    this.pickupSchedule = store.pickupSchedule(results);
                     this.offer = results;
 
                     this.setState({
@@ -151,7 +154,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
                     this.showReviewDialog = false;  // Reset the flag.
                 })
-                .catch((error) => {
+                .catch((error: Error) => {
                     Analytics.trackEvent("ERROR: getOrderDetailsByReceiptCode", { "Error": JSON.stringify(error) });
                     Config.log(1, "OfferDetail: refreshList: getOrderDetailsByReceiptCode: CATCH: error:", error);
                     this.setState({ gotOfferDetail: true, refreshing: false, });
@@ -230,8 +233,8 @@ export default class OfferDetail extends React.Component<Props, State> {
 
                 this.getOfferDetail();  // Get the info again, and refresh display!
 
-                if (typeof this.props.navigation.state.params.refreshStoreOffers === 'function')
-                    this.props.navigation.state.params.refreshStoreOffers();  // Refresh the parent's component, as well.
+                if (this.navigationParams.type === "BROWSE")
+                    this.navigationParams.refreshStoreOffers();  // Refresh the parent's component, as well.
             })
             .catch((error) => {
                 Analytics.trackEvent("ERROR: buySuccess: orderPaid", { "Error": JSON.stringify(error) });
@@ -300,7 +303,6 @@ export default class OfferDetail extends React.Component<Props, State> {
                 .then((result) => {
                     Config.log(3, "OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:", result);
 
-                    // this.order_id = result;
                     this.receipt_code = result;
 
                     // For debug purposes, we're incuding the ability to enter a fake payment and continue.
@@ -345,8 +347,8 @@ export default class OfferDetail extends React.Component<Props, State> {
                             cust_phone: Config.phone,
                             cust_email: Config.email,
                             store_name: offer.store.store_name,
-                            store_id: this.store_id,
-                            product_id: this.product_id,
+                            store_id: offer.store.store_id,
+                            product_id: offer.product_id,
                         }
 
                         this.props.navigation.navigate("DGFirstData", { order: newOrder, type: inType, success: this.buySuccess, failure: this.buyFailure, });
@@ -399,7 +401,7 @@ export default class OfferDetail extends React.Component<Props, State> {
         // ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId);
     }
 
-    renderOfferDetail(offer: Offer) {
+    renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
         // Store pic or default pic.
         const offerPic = offer.image_path ? { uri: Config.apiUrl + offer.image_path, } : Config.images.noFoodPic;
 
@@ -414,12 +416,6 @@ export default class OfferDetail extends React.Component<Props, State> {
         if (offer.receipt_code === "" && offer.offer_state === 'U') {
             let allQtys = [];
             if (offer.offer_qty) {
-                // for (let i = this.offer.offer_qty; i > 0; i--) {  // To default to buying all the offers for purchase.
-                //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
-                // }
-                // for (let i = 1; i <= this.offer.offer_qty; i++) {  // To default to buying just one by default.
-                //     allQtys.push(<Picker.Item label={"" + i} value={i} key={i} />);
-                // }
 
                 for (let i = 1; i <= offer.offer_qty; i++) {
                     allQtys.push({
@@ -571,7 +567,6 @@ export default class OfferDetail extends React.Component<Props, State> {
                 unitText = " - " + localizedUnitOption;
             }
             else {
-                // unitText = " (" + this.offer.unit + ")";
                 unitText = " - " + offer.unit;
             }
         }
@@ -579,10 +574,6 @@ export default class OfferDetail extends React.Component<Props, State> {
         return (
             <View style={[Styles.common.mainBody, styles.mainBody]}>
                 <View style={styles.upper}>
-                    {/* <View style={styles.favoritesWrapper}>
-                        <DGText style={[styles.tileFavoritesIcon, favIconFilled]}>{'\uf004'}</DGText>
-                        <DGText style={styles.tileFavoritesText}>{this.offer.num_favorites}</DGText>
-                    </View> */}
                     <View style={styles.picAndPriceWrapper}>
                         <View style={styles.picWrapper}>
                             <Image style={styles.pic} source={offerPic} />
@@ -597,11 +588,6 @@ export default class OfferDetail extends React.Component<Props, State> {
                             </View>
                         </View>
                     </View>
-
-                    {/* <View style={styles.timesWrapper}>
-                        <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
-                        <DGText style={styles.timesText}>{this.offer.open_hours} | {this.offer.open_days}</DGText>
-                    </View> */}
                     {/* <View style={styles.ratingWrapper}>
                         <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
                         <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
@@ -632,12 +618,8 @@ export default class OfferDetail extends React.Component<Props, State> {
                         {offerQty}
                     </View>
                     <View style={styles.midRight}>
-                        {/* <DGText style={styles.phoneNum}>{this.offer.phone_num}</DGText> */}
-                        {/* <DGText style={styles.homepage}>{this.offer.homepage}</DGText> */}
                         <View style={styles.pickupTextWrapper}>
-                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {Config.i18nTime(offer.pickup_start_time)} - {Config.i18nTime(offer.pickup_end_time)}</DGText>
-                            {/* <DGText style={styles.pickupText}>{Config.i18nName(this.offer.store_name)}</DGText>
-                            <DGText style={styles.pickupText}>{this.offer.postal_address}</DGText> */}
+                            <DGText style={styles.pickupText}>{Config.i18n("offerPickupPrefix")} {displayScheduledTime(pickupSchedule, Config)}</DGText>
                         </View>
                         {notifyBell}
                     </View>
@@ -677,15 +659,14 @@ export default class OfferDetail extends React.Component<Props, State> {
         let bodyView = null;
         let ratingScore = 0;
         let receipt_code = "";
-        if (this.state.refreshing || offer === null) {
+        if (this.state.refreshing || offer === null || this.pickupSchedule === undefined) {
             return (<LoadingPopup />);
         }
         else {
             // else if (this.state.gotOfferDetail && this.offer !== null) {
             headerName = offer.product_name;
-            bodyView = this.renderOfferDetail(offer);
+            bodyView = this.renderOfferDetail(offer, this.pickupSchedule);
             receipt_code = offer.receipt_code;
-            // notifyTime = this.offer.pickup_start_time;
             // ratingScore = this.offer.rating;
         }
 

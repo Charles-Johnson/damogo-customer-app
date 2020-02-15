@@ -143,7 +143,6 @@ export default class AllFavorites extends React.Component<Props, State> {
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemRightDetailsWrapper}>
                             <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.postal_address}</DGText>
-                            {/* <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText> */}
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View>
