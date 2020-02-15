@@ -144,7 +144,7 @@ export default class Login extends React.Component {
         }
     }
 
-    render() {
+    render () {
         const keyboardAvoid = (Platform.OS === "ios")
         if (this.state.requestLoading) {
             return (<LoadingPopup />)
@@ -167,18 +167,18 @@ export default class Login extends React.Component {
                             <DGText style={[Styles.common.mainTitle, Styles.common.subTitleWithoutPadding]}>{Config.i18n('signUpDescription')}</DGText>
                             <View style={styles.inputWrapper}>
                                 <DGTextInputNew
-                                    label={Config.i18n("signUpName")}
+                                    label={Config.i18n("placeholderName")}
                                     style={styles.textInputs}
                                     value={this.state.fullName}
                                     onChangeText={(val) => this.setState({ fullName: val })}
                                     onEndEditing={() => this.setState({ fullName: this.state.fullName.trim() })}
-                                    placeholder={Config.i18n("placeholderFullName")}
+                                    placeholder={Config.i18n("signUpNamePlaceholder")}
                                     autoCapitalize='words'
                                     textContentType='name'
                                     maxLength={45}
                                 />
                                 <DGTextInputNew
-                                    label={Config.i18n("emailLabel")}
+                                    label={Config.i18n("emailLoginEmail")}
                                     style={styles.textInputs}
                                     value={this.state.email}
                                     onChangeText={(inStr) => { this.setState({ email: inStr.replace(/\s/g, '') }) }} // Some phones add spaces after period without key events.
@@ -190,7 +190,7 @@ export default class Login extends React.Component {
                                     maxLength={100}
                                 />
                                 <DGTextInputNew
-                                    label={Config.i18n("passwordLabel")}
+                                    label={Config.i18n("emailLoginPassword")}
                                     style={styles.textInputs}
                                     value={this.state.password}
                                     onChangeText={(val) => this.setState({ password: val })}
@@ -202,13 +202,13 @@ export default class Login extends React.Component {
                                     maxLength={36}
                                 />
                                 <DGTextInputNew
-                                    label={Config.i18n("signUpPasswordConfirm")}
+                                    label={Config.i18n("signupCheckPasswordTitle")}
                                     style={styles.textInputs}
                                     value={this.state.confirm}
                                     onChangeText={(val) => this.setState({ confirm: val })}
                                     onEndEditing={() => this.setState({ confirm: this.state.confirm.trim() })}
                                     secureTextEntry={true} // Obscures the letters (*'s).
-                                    placeholder={Config.i18n("placeholderPassword")}
+                                    placeholder={Config.i18n("emailLoginPasswordPlaceholder")}
                                     autoCapitalize='none'
                                     textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
@@ -273,8 +273,8 @@ const styles = StyleSheet.create({
     headerText: {
         fontFamily: Styles.fonts.awesomeSolid,
         fontSize: 25,
-        color: Styles.colors.darkBlue2,
         alignSelf: 'flex-start',
+        color: Styles.colors.medBlue3,
     },
     formWrapper: {
         flex: 1,

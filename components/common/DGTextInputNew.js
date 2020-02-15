@@ -11,7 +11,7 @@ import Styles from './Styles'
 const { height } = Dimensions.get('window')
 
 export default class DGTextInputNew extends React.Component {
-    render() {
+    render () {
         const { iconClick, iconStyle, label } = this.props
         let iconWrapper = null
         if (this.props.icon) {
@@ -95,8 +95,9 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 12,
         lineHeight: 15,
-        marginBottom: 5,
+        marginBottom: 6,
         fontWeight: 'bold',
+        color: Styles.colors.textDark,
         marginVertical: 5
     },
     textInput: {
