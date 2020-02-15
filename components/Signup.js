@@ -71,6 +71,7 @@ export default class Login extends React.Component {
                 errors.password = Config.i18n("signupPasswordLength")
             }
             if (!confirm) {
+                // When both passwords are empty, password !== confirm condition returns false
                 errors.confirm = Config.i18n("signupPasswordLength")
             }
             if (password !== confirm) {
