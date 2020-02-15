@@ -110,6 +110,9 @@ const lang: {
                 signUpDescription: "회원가입 후 다모고의 서비스를 이용하세요.",
                 signUpNamePlaceholder: "홍길동",
                 signupButtonText: "회원 가입 및 로그인",
+                signUpCheckFullName: "Name can not be empty",
+                signUpCheckEmail: "Please enter a valid email",
+                signUpCheckConfirmPassword: "Please enter confirm password",
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -450,6 +453,9 @@ const lang: {
                 signUpDescription: "회원가입 후 다모고의 서비스를 이용하세요.",
                 signUpNamePlaceholder: "홍길동",
                 signupButtonText: "회원 가입 및 로그인",
+                signUpCheckFullName: "Name can not be empty",
+                signUpCheckEmail: "Please enter a valid email",
+                signUpCheckConfirmPassword: "Please enter confirm password",
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',

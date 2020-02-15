@@ -80,6 +80,8 @@ class Config {
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
         filterIcon: require('../../assets/images/filter-white.png'),
         passworToggle: require('../../assets/images/eye-line.png'),
+        correctIcon: require('../../assets/images/correct.png'),
+        wrongIcon: require('../../assets/images/wrong.png'),
         // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
         // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
         // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),

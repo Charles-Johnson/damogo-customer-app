@@ -24,16 +24,19 @@ import ApiConn from './services/ApiConn'
 import { StackActions, NavigationActions } from 'react-navigation'
 import DGCheckbox from './common/DGCheckbox'
 
+const emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
+
 export default class Login extends React.Component {
     state = {
         requestLoading: false, // Loading spinner.
         fullName: "",
-        phoneNum: "",
+        // phoneNum: "",
         email: "",
         password: "",
         confirm: "",
         agreeTerms: false,
         agreePrivacy: false,
+        errors: {},
         // switcher: false,
     }
 
@@ -54,25 +57,32 @@ export default class Login extends React.Component {
 
     onSubmit = async () => {
         Config.log(3, "SignUp: onSubmit.")
-        this.setState({ requestLoading: true })
+        const { fullName, email, password, confirm } = this.state
         var idTokenResult
         try {
-            if (this.state.fullName === "") throw { title: Config.i18n("signupCheckFullNameTitle"), text: Config.i18n("placeholderFullName") + " " + Config.i18n("signupCheckText") }
-
-            if (this.state.phoneNum === "") throw { title: Config.i18n("signupCheckPhoneTitle"), text: Config.i18n("placeholderPhone") + " " + Config.i18n("signupCheckText") }
-
-            if (this.state.email === "") throw { title: Config.i18n("signupCheckEmailTitle"), text: Config.i18n("placeholderEmail") + " " + Config.i18n("signupCheckText") }
-
-            if (this.state.password === "") throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("emailLoginPasswordPlaceholder") + " " + Config.i18n("signupCheckText") }
-
-            if (this.state.password.length < 8) throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordLength") }
-
-            if (this.state.password !== this.state.confirm) {
-                throw { title: Config.i18n("signupCheckPasswordTitle"), text: Config.i18n("signupPasswordMismatch") }
+            const errors = { submitted: true }
+            if (!fullName.trim()) {
+                errors.fullName = Config.i18n("signUpCheckFullName")
             }
-            if ((this.state.password === this.state.confirm) && this.state.password.length < 8) {
-                throw { title: Config.i18n("signupCheckTitle") + " " + Config.i18n("emailLoginPasswordPlaceholder"), text: Config.i18n("signupPasswordLess") }
+            if (!emailRegex.test(email)) {
+                errors.email = Config.i18n("signUpCheckEmail")
             }
+            if (password.length < 8) {
+                errors.password = Config.i18n("signupPasswordLength")
+            }
+            if (!confirm) {
+                errors.confirm = Config.i18n("signUpCheckConfirmPassword")
+            }
+            if (password !== confirm) {
+                errors.confirm = Config.i18n("signupPasswordMismatch")
+            }
+
+            this.setState({ errors })
+            if (Object.keys(errors).length > 0) {
+                return
+            }
+            this.setState({ requestLoading: true })
+
             if (this.state.agreeTerms === false || this.state.agreePrivacy === false) {
                 throw { title: Config.i18n("signupCheckAgreementsTitle"), text: Config.i18n("signupMustAgree") }
             }
@@ -97,7 +107,7 @@ export default class Login extends React.Component {
             }
 
             try {
-                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.phoneNum, this.state.email, idTokenResult.token) // Send to DB info about user, (email,pass) with token and full name and phone number
+                var statusReceived = await ApiConn.signUp(this.state.fullName, this.state.email, idTokenResult.token) // Send to DB info about user, (email,pass) with token and full name and phone number
                 Config.log(5, "SignUp: onSubmit: statusReceived:", statusReceived)
                 Analytics.trackEvent("Signed Up with e-mail", { email: this.state.email })
                 var sessionReceived = await ApiConn.loginRequest(idTokenResult.token) // creating session or updating existing one
@@ -176,7 +186,9 @@ export default class Login extends React.Component {
                                     autoCapitalize='words'
                                     textContentType='name'
                                     maxLength={45}
-                                />
+                                    errorText={this.state.errors.fullName}
+                                    showCheckIcon={this.state.errors.submitted}
+                                    />
                                 <DGTextInputNew
                                     label={Config.i18n("emailLoginEmail")}
                                     style={styles.textInputs}
@@ -188,6 +200,8 @@ export default class Login extends React.Component {
                                     autoCapitalize='none'
                                     textContentType='username'
                                     maxLength={100}
+                                    errorText={this.state.errors.email}
+                                    showCheckIcon={this.state.errors.submitted}
                                 />
                                 <DGTextInputNew
                                     label={Config.i18n("emailLoginPassword")}
@@ -200,6 +214,8 @@ export default class Login extends React.Component {
                                     autoCapitalize='none'
                                     textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
+                                    errorText={this.state.errors.password}
+                                    showCheckIcon={this.state.errors.submitted}
                                 />
                                 <DGTextInputNew
                                     label={Config.i18n("signupCheckPasswordTitle")}
@@ -212,13 +228,15 @@ export default class Login extends React.Component {
                                     autoCapitalize='none'
                                     textContentType="password" // Allows autoentry of password from iOS keychain.
                                     maxLength={36}
+                                    errorText={this.state.errors.confirm}
+                                    showCheckIcon={this.state.errors.submitted}
                                 />
                             </View>
                             <DGButton
                                 style={styles.signupButton}
                                 textStyle={styles.signupButtonText}
                                 text={Config.i18n("signupButtonText")}
-                                onPress={() => this.onSubmit()}
+                                onPress={this.onSubmit}
                             />
                             <View style={styles.agreements}>
                                 <DGCheckbox
