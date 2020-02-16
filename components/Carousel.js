@@ -1,16 +1,16 @@
 /* eslint-disable import/extensions */
 /* eslint-disable import/no-unresolved */
-import * as React from 'react';
+import * as React from 'react'
 import {
   StyleSheet, View, ScrollView, Dimensions, Image, Text, Platform,
-} from 'react-native';
-import { StackActions, NavigationActions } from 'react-navigation';
+} from 'react-native'
+import { StackActions, NavigationActions } from 'react-navigation'
 import { toArray } from './utils/index'
-import Config from './common/Config';
-import Styles from './common/Styles';
-import DGText from './common/DGText';
+import Config from './common/Config'
+import Styles from './common/Styles'
+import DGText from './common/DGText'
 
-const { height } = Dimensions.get('window');
+const { height } = Dimensions.get('window')
 const slides = [
   {
     key: 'carouselOne',
@@ -31,33 +31,33 @@ const slides = [
     icon: Config.images.carouselIcon3,
   },
   {
-    key:'Just to improve transition',
+    key: 'Just to improve transition',
     background: Styles.colors.backgroundWhite
   }
-];
-const { length } = slides;
+]
+const { length } = slides
 
 const Carousel = props => {
-  const scrollRef = React.useRef();
-  const [currentIndex, setIndex] = React.useState(0);
+  const scrollRef = React.useRef()
+  const [currentIndex, setIndex] = React.useState(0)
 
   const setSelectedIndex = (event) => {
-    const { contentOffset } = event.nativeEvent;
-    const viewSize = event.nativeEvent.layoutMeasurement;
+    const { contentOffset } = event.nativeEvent
+    const viewSize = event.nativeEvent.layoutMeasurement
 
     // Divide the horizontal offset by the width of the view to see which page is visible
-    const selectedIndex = Math.floor(contentOffset.x / viewSize.width);
+    const selectedIndex = Math.floor(contentOffset.x / viewSize.width)
 
     if (selectedIndex === length - 1) {
       const resetAction = StackActions.reset({ // Redirect to MainDrawer.
         index: 0,
         actions: [NavigationActions.navigate({ routeName: 'Login' })],
-      });
-      props.navigation.dispatch(resetAction);
-    }else{
-      setIndex(selectedIndex);
+      })
+      props.navigation.dispatch(resetAction)
+    } else {
+      setIndex(selectedIndex)
     }
-  };
+  }
 
   return (
     <View style={{ height: '100%', width: '100%' }}>
@@ -72,7 +72,7 @@ const Carousel = props => {
           <View
             key={item.key}
             style={[
-              styles.content, 
+              styles.content,
               { backgroundColor: item.background || styles.content.backgroundColor }
             ]}
           >
@@ -95,22 +95,22 @@ const Carousel = props => {
         ))}
       </ScrollView>
       <View style={styles.circleContainer}>
-        {toArray(slides.slice(0, length-1 )).map((item, i) => (
+        {toArray(slides.slice(0, length - 1)).map((item, i) => (
           <View
             key={item.key}
             style={[
               styles.circle,
-              { opacity: i === currentIndex ?  1 : 0.5 },
+              { opacity: i === currentIndex ? 1 : 0.5 },
             ]}
             active={i === currentIndex}
           />
         ))}
       </View>
     </View>
-  );
-};
+  )
+}
 
-export default Carousel;
+export default Carousel
 
 const styles = StyleSheet.create({
   content: {
@@ -167,4 +167,4 @@ const styles = StyleSheet.create({
     position: 'relative',
     bottom: 30,
   },
-});
+})

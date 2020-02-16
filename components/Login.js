@@ -205,24 +205,31 @@ export default class Login extends React.Component {
     };
 
     renderDisclaimer = () => {
-        const disclaimer = Config.i18nArray("phoneLoginAgreement")
+        const onPress = (target) => {
+            if (target === "terms") {
+                 this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") })
+            }
+            if (target === "privacy") {
+                 this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") })
+            }
+        }
+        const disclaimerArray = Config.i18n("phoneLoginAgreement").split('_')
         return (
             <View style={styles.disclaimerWrapper}>
                 <Text>
-                    {disclaimer.map((text, index) => (<DGText
-                        key={text}
-                        onPress={() => {
-                            switch (index) {
-                                case 1:
-                                    return this.props.navigation.navigate('TermsConditions', { name: Config.i18n("termsAndConditions") })
-                                case 3:
-                                    return this.props.navigation.navigate('PrivacyPolicy', { name: Config.i18n("privacyPolicy") })
-                            }
-                        }}
-                        style={[styles.disclaimerText, (index === 1 || index === 3) ? { textDecorationLine: 'underline' } : {}]}
-                    >
-                        {text}
-                    </DGText>))}
+                    {disclaimerArray.map(section => {
+                        const [text, target] = section.split('=')
+                        return (
+                            <DGText
+                                key={text}
+                                onPress={() => onPress(target)}
+                                style={[styles.disclaimerText, target && { textDecorationLine: 'underline' }]}
+                            >
+                                {text}
+                            </DGText>
+                        )
+                    })
+                    }
                 </Text>
             </View>
         )
