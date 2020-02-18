@@ -143,7 +143,7 @@ class ApiConn {
      * @param params.receipt_code
      * @param params.store_id
      */
-    pickupOrderByReceiptCode = (inReceiptCode: string, storeId:string) => {
+    pickupOrderByReceiptCode = (inReceiptCode: string, storeId: string) => {
         Config.log(3, "ApiConn: pickupOrderByReceiptCode: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {

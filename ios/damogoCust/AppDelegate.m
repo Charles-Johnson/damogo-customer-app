@@ -28,27 +28,14 @@
 {
   NSURL *jsCodeLocation;
 
-//   To print out the real font names for the loaded fonts. Look in XCode logs for output.
-//    for (NSString* family in [UIFont familyNames])
-//    {
-//      NSLog(@"%@", family);
-//      for (NSString* name in [UIFont fontNamesForFamilyName: family])
-//      {
-//          NSLog(@" %@", name);
-//      }
-//    }
 
-  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];  // Initialize AppCenter crashes
-
-  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];  // Initialize AppCenter analytics
-
-  [AppCenterReactNative register];  // Initialize AppCenter 
-
-  [FIRApp configure];  // For react-native-firebase
+  [FIRApp configure];
   [RNFirebaseNotifications configure]; //  For react-native-firebase
   
 
-  // [AppCenterReactNative register];  // Initialize AppCenter
+  [AppCenterReactNative register];  // Initialize AppCenter 
+  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];
+  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];
 
   [GMSServices provideAPIKey:@"AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI"];  // For react-native-maps to use GoogleMaps on iOS
   

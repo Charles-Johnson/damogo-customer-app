@@ -178,18 +178,10 @@ android {
 }
 
 dependencies {
-    // For animated GIF support
-    implementation 'com.facebook.fresco:fresco:1.12.0'
-    implementation 'com.facebook.fresco:animated-gif:1.12.0'
-
-    implementation project(':appcenter-crashes')
-    implementation project(':appcenter-analytics')
-    implementation project(':appcenter')
-
     implementation fileTree(dir: "libs", include: ["*.jar"])
-    implementation "com.android.support:appcompat-v7:${rootProject.ext.supportLibVersion}"
     implementation "com.facebook.react:react-native:+"  // From node_modules
-
+    implementation 'androidx.appcompat:appcompat:1.1.0-rc01'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0-alpha02'
     if (enableHermes) {
         def hermesPath = "../../node_modules/hermes-engine/android/";
         debugImplementation files(hermesPath + "hermes-debug.aar")
@@ -197,33 +189,21 @@ dependencies {
     } else {
         implementation jscFlavor
     }
-    implementation project(':react-native-image-picker')  // For react-native-image-picker.
-
-    // For react-native-firebase. (Core)
-    implementation "com.google.android.gms:play-services-base:16.0.1"
-    implementation "com.google.firebase:firebase-core:16.0.5"
-
-    // For react-native-firebase. (Auth.)
+implementation "com.google.android.gms:play-services-base:16.0.1"
+    implementation "com.google.firebase:firebase-core:16.0.5"    
     implementation "com.google.firebase:firebase-auth:16.0.5"
-
-    // For react-native-firebase. (Cloud Messaging)
     implementation "com.google.firebase:firebase-messaging:17.3.4"  
-    // implementation 'me.leolin:ShortcutBadger:1.1.21@aar' // <-- Add this line if you wish to use badge on Android
-
-    // implementation project(':react-native-maps')  // For react-native-maps.
-    implementation(project(':react-native-maps')) {
+    
+    implementation(project(':react-native-maps')){
        exclude group: 'com.google.android.gms', module: 'play-services-base'
        exclude group: 'com.google.android.gms', module: 'play-services-maps'
-    }
+   }
     implementation 'com.google.android.gms:play-services-base:16.0.1'
     implementation 'com.google.android.gms:play-services-maps:16.0.0'
 
-    implementation project(':react-native-code-push')  // For react-native-code-push.
 
-    // implementation project(':react-native-push-notification')  // For react-native-push-notification.
 
-    implementation project(':react-native-webview')  // For react-native-webview.
-}
+    }
 
 // Run this once to be able to run the application with BUCK
 // puts all compile dependencies into folder libs for BUCK to use

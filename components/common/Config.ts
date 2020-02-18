@@ -382,7 +382,7 @@ class Config {
     }
 
     // Formats time in the regional preference.
-    i18nTime = (inString:string) => {
+    i18nTime = (inString: string) => {
         let returnStr = inString;
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
@@ -601,6 +601,7 @@ class Config {
 
 
     applyFilters = () => {
+        this.log(5, "Config: applyFilters: this.filters: ", this.filters);
 
         const filtersParsed = JSON.parse(this.filters);
         this.log(5, "Config: applyFilters: filtersParsed: ", filtersParsed);

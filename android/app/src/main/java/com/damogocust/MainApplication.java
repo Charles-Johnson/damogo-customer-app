@@ -38,30 +38,9 @@ public class MainApplication extends Application implements ReactApplication {
 
     @Override
     protected List<ReactPackage> getPackages() {
-      // return Arrays.<ReactPackage>asList(
-      //     new MainReactPackage(),
-      //       new AsyncStoragePackage(),
-      //       new AppCenterReactNativeCrashesPackage(MainApplication.this, getResources().getString(R.string.appCenterCrashes_whenToSendCrashes)),
-      //       new AppCenterReactNativeAnalyticsPackage(MainApplication.this, getResources().getString(R.string.appCenterAnalytics_whenToEnableAnalytics)),
-      //       new AppCenterReactNativePackage(MainApplication.this),
-      //       new CodePush("brV7hbqG6cSBV4K1sOvvldF80jy9r1WAGfHVGN", getApplicationContext(), BuildConfig.DEBUG),  // Production
-      //       // new CodePush("14FqS8Ew3uPgSlbg18lhyAGj3F4uSk0GzHNGE", getApplicationContext(), BuildConfig.DEBUG),  // Staging
-      //       // new CodePush(getResources().getString(R.string.reactNativeCodePush_androidDeploymentKey), getApplicationContext(), BuildConfig.DEBUG),
-      //       new MapsPackage(),  // For react-native-maps.
-      //       new ImagePickerPackage(),  // For react-native-image-picker.
-      //       new RNFirebasePackage(),  // For react-native-firebase. (Core)
-      //       new RNFirebaseAuthPackage(),  // For react-native-firebase. (Auth)
-      //       new RNFirebaseMessagingPackage(),  // For react-native-firebase. (Cloud Messaging)
-      //       new RNFirebaseNotificationsPackage(),  // For react-native-firebase. (Notifications)
-      //       // new ReactNativePushNotificationPackage(),  // For react-native-push-notification.
-      //       new RNCWebViewPackage(),  // For react-native-webview.
-      //       new SvgPackage(),
-      //       new CustomWebViewPackage()
-      // );
       @SuppressWarnings("UnnecessaryLocalVariable")
           List<ReactPackage> packages = new PackageList(this).getPackages();
           // Packages that cannot be autolinked yet can be added manually here, for example:
-          // packages.add(new MainReactPackage());
           // packages.add(new MainReactPackage());
           return packages;
     }
