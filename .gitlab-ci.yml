@@ -1,0 +1,30 @@
+image: node:10-alpine
+stages:
+  - dependencies
+  - transpilation
+  - api_compatibility
+
+dependencies:
+  stage: dependencies
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules
+    expire_in: 2 hours
+  only:
+    - merge_requests
+
+typescript: # << new job 
+  stage: transpilation
+  script:
+    - npx tsc --skipLibCheck
+  only:
+    - merge_requests
+
+api_compatibility:
+  stage: api_compatibility
+  script:
+    - npm test --runInBand
+  only:
+    - merge_requests

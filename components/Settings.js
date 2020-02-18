@@ -19,6 +19,7 @@ import Header from './common/Header';
 import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
+import Lang from './common/Lang';
 import DGTextInput from './common/DGTextInput';
 import LoadingPopup from './common/LoadingPopup';
 
@@ -199,7 +200,7 @@ export default class Settings extends React.Component {
                             <View style={styles.languageToggleWrapper}>
                                 <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText>
                                 <TouchableOpacity onPress={this.toggleLanguage}>
-                                    <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
+                                    <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Lang.ko.name : Lang.en.name}</DGText>
                                 </TouchableOpacity>
                             </View>
                         </View>

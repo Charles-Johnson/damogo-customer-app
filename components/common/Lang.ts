@@ -1,7 +1,14 @@
-class Lang {
-        en = {
+export type SimpleKey =
+        "name" | "timeIntervalSeparator" | "now" | "Today" | "Tomorrow" | "emailLoginDescription" | "emailLoginHeader" | "emailLoginEmail" | "emailLoginPassword" | "phoneLoginHeader" | "phoneLoginDescription" | "phoneLoginCountryPlaceholder" | "phoneLoginResendOTP" | "linkSNSFacebook" | "linkSNSInstagram" | "alertCancel" | "alertDiscard" | "alertSave" | "alertSubmit" | "alertDelete" | "alertClose" | "alertLogin" | "alertOk" | "timePM" | "timeAM" | "dateFormat" | "timeFormat" | "currencyFormat" | "backToQuit" | "alertLoginToContinueTitle" | "alertLoginToContinueText" | "alertServerErrorTitle" | "alertServerErrorText" | "alertBadLinkingTitle" | "alertBadLinkingText" | "alertLocationOffTitle" | "alertLocationOffText" | "alertLocationPermissionTitle" | "alertLocationPermissionText" | "logoTagLine" | "signInText" | "placeholderFullName" | "placeholderPhone" | "placeholderPhoneVerification" | "placeholderEmail" | "emailLoginPasswordPlaceholder" | "placeholderConfirm" | "placeholderAgreements" | "passwordHint" | "signupCreateTitle" | "signupAgreeTerms" | "signupAgreePrivacy" | "signupCheckTitle" | "signupCheckText" | "signupCheckFullNameTitle" | "signupCheckPhoneTitle" | "signupCheckEmailTitle" | "signupCheckPasswordTitle" | "signupCheckAgreementsTitle" | "signupPasswordLength" | "signupPasswordMismatch" | "signupPasswordLess" | "signupMustAgree" | "signupSuccessTitle" | "signupSuccessText" | "signupFailureTitle" | "signupFailureText" | "forgotPassword" | "buttonSignin" | "buttonCreateAccount" | "disclaimer1" | "disclaimer2a" | "termsAndConditions" | "disclaimer2b" | "disclaimer2c" | "privacyPolicy" | "signupWith" | "signup" | "phoneLoginSendOTP" | "verifyPhonePlease" | "wrongPhoneNumber" | "viewWithoutLogin" | "alertSessionErrorTitle" | "alertSessionErrorText" | "alertAlreadyRegisteredTitle" | "alertAlreadyRegisteredText" | "alertBadLoginTitle" | "alertBadLoginText" | "alertLoginErrorTitle" | "alertLoginErrorText" | "alertEmptyEmail" | "alertContactUs" | "contactUs" | "alertSentEmail" | "alertSentEmailText" | "alertErrorEmail" | "slideOneTitle" | "slideOneText" | "slideTwoTitle" | "slideTwoText" | "slideThreeTitle" | "slideThreeText" | "slideDone" | "drawerItemOffersTabs" | "drawerItemProfile" | "drawerItemSettings" | "drawerItemCustomerSupport" | "drawerItemHowToUse" | "drawerItemFaq" | "drawerItemTermsConditions" | "drawerItemSignOut" | "drawerItemSignUp" | "drawerItemAbout" | "drawerItemPrivacy" | "drawerItemShare" | "shareAppMessage" | "drawerGuestName" | "drawerGuestEmail" | "drawerSNSTitle" | "drawerBetaMessage" | "offerDetailsHeader" | "offerQty" | "selectQty" | "alertOrderErrorTitle" | "alertInsufficientItemsText" | "buttonBuy" | "buttonBuyTitle" | "buttonBuyDomestic" | "buttonBuyForeign" | "offerTotalTitle" | "offerBoughtTitle" | "offerBoughtText" | "offerPickedUpTitle" | "offerPickedUpText" | "offerSoldOutTitle" | "offerPickupPrefix" | "offerQtyAndPrice" | "alertBuyButtonTitle" | "alertBuyButtonText" | "alertBuyProblemTitle" | "alertBuyProblemText" | "placeholderName" | "buttonSaveProfile" | "alertChangesMadeTitle" | "alertChangesMadeText" | "alertProfileSavedTitle" | "alertProfileSavedText" | "alertNoChangesTitle" | "alertNoChangesText" | "popupTitleSelectImage" | "signOutConfirmTitle" | "signOutConfirmText" | "signOutOK" | "headerSearchPlaceholder" | "storePickup" | "storeOpenHours" | "storeOffers" | "storeDistance" | "storePickupUntil" | "itemsAvailable" | "neighborhoodPickerPlaceholder" | "overlaySoldOut" | "overlayNoOffers" | "emptyOffersList" | "storeNoOffersList" | "follow" | "following" | "allReceiptsHeader" | "itemsSold" | "purchasedDate" | "allReceiptsNoItemsText" | "notLoggedInReceiptsTitle" | "notLoggedInReceiptsText" | "qrModalTitle" | "qrModalText" | "ratingModalTitle" | "ratingModalText" | "filterModalTitle" | "fliterModalPickupTimes" | "filterModalShowOnly" | "filterModalShowFavoritesOnly" | "filterModalShowOnlyAvailable" | "filterModalShowClosestToMe" | "filterModalShowNeighborhood" | "filterOptionREST" | "filterOptionGROC" | "filterOptionCOFF" | "filterOptionBAKE" | "buttonReset" | "buttonConfirm" | "notificationModalTitle" | "notificationModalText" | "permissionModalTitle" | "permissionModalLocation" | "permissionModalNotifications" | "permissionModalLater" | "permissionModalButton" | "allFavoritesHeader" | "allFavoritesNoItemsText" | "notLoggedInFavoritesTitle" | "notLoggedInFavoritesText" | "notificationsPickedupTitle" | "notificationsPickedupText" | "notificationsPickedupButton" | "notificationsCancelledTitle" | "notificationsCancelledText" | "notificationsCancelledButton" | "notificationsNewOfferTitle" | "notificationsNewOfferText" | "notificationsNewOfferButton" | "settingsLanguageTitle" | "settingsBadPasswordTitle" | "settingsBadPasswordText" | "settingsLanguageText" | "settingsNotificationsTitle" | "settingsNotificationsEnable" | "settingsNotificationsMute" | "settingsChangePasswordTitle" | "settingsChangePasswordText" | "settingsChangePasswordOld" | "settingsChangePasswordNew" | "settingsChangePasswordConfirm" | "settingsChangePasswordButton" | "faqQuestion1" | "faqAnswer1" | "faqQuestion2" | "faqAnswer2" | "faqQuestion3" | "faqAnswer3" | "faqQuestion4" | "faqAnswer4" | "faqQuestion5" | "faqAnswer5" | "faqQuestion6" | "faqAnswer6" | "faqQuestion7" | "faqAnswer7" | "faqQuestion8" | "faqAnswer8" | "aboutDamogo" | "aboutDamogoLegalInfo" | "howToUse1" | "howToUseAnswer1" | "howToUse2" | "howToUseAnswer2" | "howToUse3" | "howToUseAnswer3" | "customerSupportText" | "reminderAlertTitle" | "reminderAlertText" | "updateDescriptionPrefix" | "updateMandatoryContinueButtonLabel" | "updateMandatoryUpdateMessage" | "updateOptionalIgnoreButtonLabel" | "updateOptionalInstallButtonLabel" | "updateOptionalUpdateMessage" | "updateTitle" | "toastMessageInstall" | "toastMessageAndroid" | "actionSheetCancel" | "actionSheetKakaoMap" | "actionSheetNaverMap" | "actionSheetTMap" | "actionSheetGoogleMap";
+export type ArrayKey = "phoneLoginAgreement" | "dayOfTheWeek";
+export type UnitOptions = "grams" | "small" | "medium" | "large" | "regular" | "ml" | "pieces" | "cups" | "bottles" | "packs" | "boxes" | "sets" | "portions" | "bunches" | "cake" | "sandwiches" | "custom";
+export type SupportedLanguage = "ko" | "en";
+
+const lang: {
+        [l in SupportedLanguage]: { [k in SimpleKey]: string } & { unitOptions: { [u in UnitOptions]: string } } & { [k in ArrayKey]: string[] }
+} = {
+        en: {
                 name: "ENGLISH",
-                name_ko: "한국어",
                 linkSNSFacebook: "https://www.facebook.com/damogoKR/",
                 linkSNSInstagram: "https://instagram.com/damogo_kr",
                 // General
@@ -22,8 +29,6 @@ class Lang {
                 // currencySymbolPrefix: "",
                 // currencySymbolPostfix: "₩",
                 // currencySymbol: "₩",
-                monthNames: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-                shortMonthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
                 alertLoginToContinueTitle: "Login to Continue",
                 alertLoginToContinueText: "You’ll have to login to use this function.",
                 alertServerErrorTitle: "Sorry!",
@@ -38,11 +43,13 @@ class Lang {
                 logoTagLine: "Create taste, not waste.",
                 // Login
                 signInText: "Sign in with your current account",
+                emailLoginEmail: "Email",
+                emailLoginPassword: "Password",
                 placeholderFullName: "Full Name",
                 placeholderPhone: "ex. ",
                 placeholderPhoneVerification: "Verification Code",
-                placeholderEmail: "Email",
-                placeholderPassword: "Password",
+                placeholderEmail: "damogo@co.kr",
+                emailLoginPasswordPlaceholder: "Enter at least 8 characters",
                 placeholderConfirm: "Confirm Password",
                 placeholderAgreements: "Agreements",
                 passwordHint: "* minimum 8 characters",
@@ -73,9 +80,16 @@ class Lang {
                 disclaimer2b: "and",
                 disclaimer2c: "",
                 privacyPolicy: "Privacy Policy",
+                phoneLoginAgreement: [
+                        "By creating your DamoGO account, you agree to our ",
+                        "Terms of Use",
+                        " and ",
+                        "Privacy Policy",
+                ],
                 signupWith: "Sign up with",
                 signup: "Sign Up & Log In",
-                sendcode: "Confirm",
+                phoneLoginSendOTP: "Confirm",
+                phoneLoginResendOTP: "Resend",
                 verifyPhonePlease: "Please verify your phone number",
                 wrongPhoneNumber: "Please make sure your phone number is correct!",
                 viewWithoutLogin: "View offers without logging in",
@@ -87,8 +101,11 @@ class Lang {
                 alertBadLoginText: "Please try again or contact customer support.",
                 alertLoginErrorTitle: "Problem logging in!",
                 alertLoginErrorText: "Check your internet connection and please try again.",
-                notLoggedInTitle: "LOGIN!",
-                notLoggedInText: "Please login to use this feature.",
+                emailLoginHeader: 'Email Login',
+                emailLoginDescription: 'Please enter your credentials',
+                phoneLoginHeader: 'Shall we rescue\nsome food?',
+                phoneLoginDescription: 'Then you should sign up.',
+                phoneLoginCountryPlaceholder: 'Search country by name or dial code',
                 // Fogot Password
                 alertEmptyEmail: 'Please fill in your email address!',
                 alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -98,12 +115,11 @@ class Lang {
                 alertErrorEmail: 'Oh snap! There was an error:( Try again!',
                 // Carousel
                 slideOneTitle: "Follow",
-                slideOneText: "Follow❤️ your favorite stores\nto receive immediate\nnotifications on new food!",
-                slideTwoTitle: "Pick-up time",
-                slideTwoText: "Buy now and pick-up anytime\nduring store's pick-up time!",
-                slideThreeTitle: "QR Code Receipt",
-                slideThreeText: "After purchase,\nshow the store your QR code receipt!",
-                slideSkip: "Skip",
+                slideOneText: "하트 버튼을 눌러두면, 내가 좋아하는\n매장에서 아이템이 등록되는 즉시\n알림을 받을 수 있어요!",
+                slideTwoTitle: "픽업 시간 확인",
+                slideTwoText: "앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!",
+                slideThreeTitle: "슬라이딩 영수증",
+                slideThreeText: "매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!",
                 slideDone: "Done",
                 // SlideDrawer
                 drawerItemOffersTabs: "Offers",
@@ -309,11 +325,23 @@ class Lang {
                 actionSheetNaverMap: "NAVER Map",
                 actionSheetTMap: "T Map",
                 actionSheetGoogleMap: "Google Maps",
-        }
-
-        ko = {
+                // Time
+                Today: "Today",
+                Tomorrow: "Tomorrow",
+                dayOfTheWeek: [
+                        "Sun",
+                        "Mon",
+                        "Tue",
+                        "Wed",
+                        "Thu",
+                        "Fri",
+                        "Sat",
+                ],
+                now: "Now",
+                timeIntervalSeparator: " - ",
+        },
+        ko: {
                 name: "한국어",
-                name_en: "ENGLISH",
                 linkSNSFacebook: "https://www.facebook.com/damogoKR/",
                 linkSNSInstagram: "https://instagram.com/damogo_kr",
                 // General
@@ -334,7 +362,6 @@ class Lang {
                 // currencySymbolPrefix: "",
                 // currencySymbolPostfix: "₩",
                 // currencySymbol: "원",
-                monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
                 alertLoginToContinueTitle: "로그인하기",
                 alertLoginToContinueText: "로그인이 필요해요.",
                 alertServerErrorTitle: "죄송해요!",
@@ -345,15 +372,19 @@ class Lang {
                 alertLocationOffText: "핸드폰의 위치 기능을 켜주세요",
                 alertLocationPermissionTitle: "위치 접근 권한",
                 alertLocationPermissionText: "위치 접근 권한을 허용 후 다시 시도해주세요",
+                alertNoChangesTitle: "변경이 없습니다",
+                alertNoChangesText: "변경하지 않았습니다",
                 // Splash
                 logoTagLine: "Create taste, not waste.",
                 // Login
                 signInText: "기존 계정으로 로그인하기",
+                emailLoginEmail: "이메일",
+                emailLoginPassword: "비밀번호",
                 placeholderFullName: "이름",
                 placeholderPhone: "",
                 placeholderPhoneVerification: "휴대폰본인인증 발생",
-                placeholderEmail: "이메일",
-                placeholderPassword: "비밀번호",
+                placeholderEmail: "damogo@co.kr",
+                emailLoginPasswordPlaceholder: "영문+숫자 8자리 비밀번호 입력",
                 placeholderConfirm: "비밀번호 확인",
                 placeholderAgreements: "이용약관",
                 passwordHint: "* 8글자 이상으로 입력해주세요",
@@ -374,6 +405,7 @@ class Lang {
                 signupSuccessText: "계정이 생성되었어요. 이제 이메일 및 비밀번호를 사용하여 로그인이 가능해요!",
                 signupFailureTitle: "오류 발생",
                 signupFailureText: "계정을 생성하는데 문제가 생겼어요. 다시 시도해주세요.",
+                signupPasswordLess: "비밀번호는 최소 8자여야 합니다",
                 forgotPassword: "비밀번호를 잊으셨나요?",
                 buttonSignin: "로그인",
                 buttonCreateAccount: "회원가입",
@@ -383,9 +415,17 @@ class Lang {
                 disclaimer2b: "및",
                 disclaimer2c: "동의합니다",
                 privacyPolicy: "개인 정보 처리 방침을",
+                phoneLoginAgreement: [
+                        "회원가입 시 ",
+                        "다모고의 서비스 이용약관",
+                        " 및 ",
+                        "개인정보 처리방침",
+                        "에 동의하는 것으로 간주합니다."
+                ],
                 signupWith: "다른 가입 방법으로:",
                 signup: "회원가입 및 로그인하기!",
-                sendcode: "확인",
+                phoneLoginSendOTP: "인증번호 요청",
+                phoneLoginResendOTP: "다시 요청",
                 verifyPhonePlease: "전화 번호를 확인",
                 wrongPhoneNumber: "정확한 전화번호를 입력해주세요!",
                 viewWithoutLogin: "둘러보기",
@@ -397,6 +437,11 @@ class Lang {
                 alertBadLoginText: "다시 시도하거나 고객 지원팀에 문의해주세요",
                 alertLoginErrorTitle: "로그인 실패!",
                 alertLoginErrorText: "인터넷 연결 상태 확인 후 다시 시도해주세요",
+                emailLoginHeader: '이메일로 로그인',
+                emailLoginDescription: '로그인이 필요합니다.',
+                phoneLoginHeader: '음식을 구하러\n가볼까요?',
+                phoneLoginDescription: '회원가입이 필요합니다.',
+                phoneLoginCountryPlaceholder: '국가명 또는 국가코드로 검색하기',
                 // Fogot Password
                 alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
                 alertContactUs: '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',
@@ -406,12 +451,11 @@ class Lang {
                 alertErrorEmail: '앗 죄송합니다 :( 다시 한 번 시도해주세요!',
                 // Carousel
                 slideOneTitle: "알림신청",
-                slideOneText: "❤️ 버튼을 눌러두면,\n내가 좋아하는 매장에서 아이템이\n등록되는 즉시 알림을 받을 수 있어요!",
+                slideOneText: "하트 버튼을 눌러두면, 내가 좋아하는\n매장에서 아이템이 등록되는 즉시\n알림을 받을 수 있어요!",
                 slideTwoTitle: "픽업 시간 확인",
                 slideTwoText: "앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!",
-                slideThreeTitle: "QR코드 영수증",
+                slideThreeTitle: "슬라이딩 영수증",
                 slideThreeText: "매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!",
-                slideSkip: "건너뛰기",
                 slideDone: "완료",
                 // SlideDrawer
                 drawerItemOffersTabs: "구매 가능",
@@ -615,8 +659,21 @@ class Lang {
                 actionSheetNaverMap: "네이버 지도",
                 actionSheetTMap: "티맵",
                 actionSheetGoogleMap: "Google 지도",
-
+                // Time
+                Today: "오늘",
+                Tomorrow: "내일",
+                dayOfTheWeek: [
+                        "일",
+                        "월",
+                        "화",
+                        "수",
+                        "목",
+                        "금",
+                        "토"
+                ],
+                now: "현재",
+                timeIntervalSeparator: "~",
         }
 }
 
-export default new Lang();
+export default lang;

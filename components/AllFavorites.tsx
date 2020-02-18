@@ -12,12 +12,15 @@ import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
 
 import Styles from './common/Styles';
-import Config, { Store } from './common/Config';
+import Config from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGFavorites from './common/DGFavorites';
 
 import ApiConn from './services/ApiConn';
+
+import { Store } from './models';
+
 import { Navigation, Listener } from './StoreOffers';
 
 type Props = {
@@ -121,7 +124,7 @@ export default class AllFavorites extends React.Component<Props, State> {
         const thisItem = inItem.item;
         Config.log(5, "AllFavorites: renderListItem: thisItem:", thisItem);
 
-        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
+        const itemPic = thisItem.image_path ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
 
         let rating = 5;  // For alpha, all reviews are 5 stars!
 
@@ -140,11 +143,6 @@ export default class AllFavorites extends React.Component<Props, State> {
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemRightDetailsWrapper}>
                             <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.postal_address}</DGText>
-                            <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText>
-                            <View style={styles.ratingWrapper}>
-                                <DGText style={styles.ratingIcon}>{'\uf005'}</DGText>
-                                <DGText style={styles.ratingText}>{rating}</DGText>
-                            </View>
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View>
@@ -166,13 +164,13 @@ export default class AllFavorites extends React.Component<Props, State> {
     render() {
         Config.log(3, "AllFavorites: render.");
 
-        let mainBody = null;
+        let mainBody: JSX.Element | null = null;
         if (this.state.refreshing || this.allFavorites.length > 0) {
             mainBody = (
                 <FlatList
                     style={styles.flatList}
                     data={this.allFavorites}
-                    renderItem={(item) => this.renderListItem(item)}
+                    renderItem={(item: { item: Store; }) => this.renderListItem(item)}
                     keyExtractor={(item: Store) => item.store_id.toString()}
                     extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.

@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import React from 'react';
 import {
     StyleSheet,
@@ -13,7 +15,7 @@ import {
 import Svg, { G, Path, ClipPath, Rect, Text as SVGText } from 'react-native-svg';
 
 import Styles from './common/Styles';
-import Config from './common/Config';
+import Config, { PositiveInteger } from './common/Config';
 import Header from './common/Header';
 import DGText from './common/DGText';
 import DGTextInput from './common/DGTextInput';
@@ -24,6 +26,7 @@ import ApiConn from './services/ApiConn';
 
 import { Marker, Callout } from 'react-native-maps';
 import ClusteredMapView from 'react-native-maps-super-cluster'
+import { Navigation } from './StoreOffers';
 // import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
 
 let { width, height } = Dimensions.get('window');
@@ -48,7 +51,7 @@ const emptyRiceBowl = <Svg width="20" height="20" viewBox="0 0 151.842 143.115">
     </G>
 </Svg>
 
-const offerNumberLabel = (numberOffers) => <Svg width="35" height="35" viewBox="0 0 47 43.678">
+const offerNumberLabel = (numberOffers: PositiveInteger) => <Svg width="35" height="35" viewBox="0 0 47 43.678">
     <ClipPath id="clip-path">
         <Path id="Path_6" data-name="Path 6" d="M26.482-26H14.433c-3.327,0-7.2,1.72-8.645,3.841L.547-14.478c-1.447,2.121.077,3.841,3.4,3.841H16L19.4-6.8,29.886-22.159C31.333-24.28,29.809-26,26.482-26Z" transform="translate(0 26)" fill="#032e4a" clip-rule="evenodd" />
     </ClipPath>
@@ -65,7 +68,13 @@ const offerNumberLabel = (numberOffers) => <Svg width="35" height="35" viewBox="
         x="18" y="24" fill={Styles.colors.textWhite} fontSize="18" fontFamily={Styles.fonts.mainFontRegular}>{numberOffers}</SVGText>
 </Svg>
 
-export default class StoreMap extends React.Component {
+type Props = {
+    navigation: Navigation<{}>;
+}
+
+type State = {};
+
+export default class StoreMap extends React.Component<Props, State> {
 
     state = {
         region: {
@@ -83,7 +92,6 @@ export default class StoreMap extends React.Component {
         toastVisible: false,
     }
     exitAllow = false;
-    blurListener = null;
     focusListener = null;
     locationWatcher = null;
     map = null;
@@ -203,21 +211,19 @@ export default class StoreMap extends React.Component {
 
     generatePoints = () => {
         Config.log(3, "StoresMap: generatePoints.");
-        let allPoints = [];
-        Config.allOffers.map((thisItem, index) => {
-            allPoints.push({
-                itemIdx: index,
-                id: thisItem.store_id,
-                name: Config.i18nName(thisItem.store_name),
-                type: thisItem.store_type,
-                numOffers: thisItem.offer_qty,
-                postalAddress: thisItem.postal_address,
-                location: {
-                    latitude: parseFloat(thisItem.lat),
-                    longitude: parseFloat(thisItem.lon),
-                }
-            });
-        });
+        let allPoints = Config.allOffers.map((thisItem, index) => ({
+            itemIdx: index,
+            id: thisItem.store_id,
+            name: Config.i18nName(thisItem.store_name),
+            type: thisItem.store_type,
+            numOffers: thisItem.offerInfo.offer_qty,
+            postalAddress: thisItem.postal_address,
+            location: {
+                latitude: thisItem.lat,
+                longitude: thisItem.lon,
+            }
+        })
+        );
 
         this.setState({ pins: allPoints, });
     }
@@ -362,7 +368,7 @@ export default class StoreMap extends React.Component {
                 styleWrapper={styles.searchHeader}
                 style={styles.searchText}
                 placeholder={Config.i18n("headerSearchPlaceholder")}
-                onChangeText={(inStr) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
+                onChangeText={(inStr: string) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
                 onEndEditing={this.refreshList}
                 value={Config.filterSearch}
                 icon={'\uf002'}

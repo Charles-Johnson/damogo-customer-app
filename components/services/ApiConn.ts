@@ -2,11 +2,12 @@ import {
     Alert,
 } from 'react-native';
 
-import Config, { Store, Offer } from '../common/Config';
-import GeoDistance from './GeoDistance';
+import Config from '../common/Config';
+import { Store, Offer, StoreOffersType } from '../models';
 import Notifications from './Notifications';
-
-export type StoreOffersType = { store: Store, offers: Offer[], sold_out: Offer[] };
+import { fetchJson, testableGetStores, testableGetAllFavorites, testableGetStoreOffers, testableGetOfferDetails, testableGetStoreById } from './TestableApiConn';
+import OfferDetails from '../models/OfferDetails';
+import { trackEvent } from 'appcenter-analytics';
 
 class ApiConn {
 
@@ -67,7 +68,7 @@ class ApiConn {
      * @param params.filter JSON.parse(Config.filters)
      * @param params.search_entry Config.filterSearch
      */
-    getStores = () => {
+    getStores = async () => {
         Config.log(3, "ApiConn: getStores.");
 
         let filterObj = {};
@@ -79,37 +80,28 @@ class ApiConn {
                 Config.log(1, "ApiConn: getStores: JSON.parse: CATCH: Config.filters:", Config.filters, "err:", err);
             }
         }
+        try {
+            const stores = await testableGetStores(false, filterObj, Config.filterSearch, Config);
+            Config.log(5, "ApiConn: getStores: result:", stores);
+            this._newOffersReceived(stores);
+        } catch (error) {
+            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
 
-        const jsonObj = {
-            route: 'get_stores',
-            session_id: Config.sessionToken,
-            params: {
-                filter: filterObj,
-                search_entry: Config.filterSearch,
-            }
-        }
-
-        if (Config.STUB_DATA) {
-            Config.log(5, "ApiConn: getStores: STUB_DATA!");
-            this._newOffersReceived(Config.testData.get_offers);
-        }
-        else {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getStores: result:", result);
-                    // if (result.length > 0) this._newOffersReceived(result);
-                    // else Config.log(5, "ApiConn: getListOfOffers: No new results to add.");
-                    this._newOffersReceived(result as Store[]);  // Notify, regardlesss if empty, since some are waiting. (Spinners)
-                })
-                .catch((error) => {
-                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-
-                    this._newOffersReceived();  // Even if no offers, need to let listeners know.
-                });
+            this._newOffersReceived();  // Even if no offers, need to let listeners know.
         }
     }
+
+    getStoresById = async (store_id: number) => {
+        try {
+            return testableGetStoreById(false, store_id, Config);
+        } catch (error) {
+            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+            throw new Error("getStoresById failed");
+        }
+    }
+
     /**
      * @Check if incoming offers are not undefined or null
      * @Determine distances for all items.
@@ -120,15 +112,6 @@ class ApiConn {
         Config.log(3, "ApiConn: _newOffersReceived: inOffers:", inOffers);
 
         if (typeof inOffers === 'undefined' || inOffers === null) inOffers = [];  // Check that inOffers has a value.
-
-        // Determine distances for all items.
-        for (let i = 0; i < inOffers.length; i++) {
-            // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-            if (inOffers[i].lat !== null && !isNaN(inOffers[i].lat) && inOffers[i].lat !== 0 && inOffers[i].lon !== null && !isNaN(inOffers[i].lon) && inOffers[i].lon !== 0) {
-                inOffers[i].distance = GeoDistance.distance(Config.lat, Config.lon, inOffers[i].lat, inOffers[i].lon).toFixed(1);
-            }
-            else inOffers[i].distance = 0;
-        }
 
         Config.allOffers = inOffers;
         Config.log(5, "ApiConn: _newOffersReceived: Config.allOffers:", Config.allOffers);
@@ -155,14 +138,12 @@ class ApiConn {
             }
         }
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/offer', 'POST', jsonObj)
+            fetchJson('damogo_cust/offer', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: pickupOrderByReceiptCode: result:", result);
                     resolve();
                 })
                 .catch((error) => {
-                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
@@ -176,7 +157,7 @@ class ApiConn {
      * @param params.order_id inOrderId
      * @param params.rating_score inScore
      */
-    addRating = (inStoreId: number, inOrderId: number, inScore: number) => {
+    addRating = (inStoreId: number, inOrderId: number | "", inScore: number) => {
         Config.log(3, "ApiConn: addRating: inStoreId:", inStoreId, "inOrderId:", inOrderId, "inScore:", inScore);
 
         const jsonObj = {
@@ -190,14 +171,14 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: addRating: result:", result);
 
                     resolve();
                 })
                 .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
@@ -210,26 +191,12 @@ class ApiConn {
      */
     getAllFavorites = (): Promise<Store[]> => {
         Config.log(3, "ApiConn: getAllFavorites.");
-
-        const jsonObj = {
-            route: 'get_favorites',
-            session_id: Config.sessionToken,
-            params: {}
-        }
-
-        return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getAllFavorites: result:", result);
-
-                    resolve(result as Store[]);
-                })
-                .catch((error: string) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                    reject(error);
-                });
-        });
+        return testableGetAllFavorites(false, Config)
+            .catch((error: Error) => {
+                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                throw error;
+            });
     }
     /**
      * @param route get_favorites_ids
@@ -245,24 +212,27 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+            fetchJson('damogo_cust/favorite', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: loadFavorites: result:", result);
+                    if (Array.isArray(result)) {
+                        let newFaves = [];
+                        for (let i = 0; i < result.length; i++) {
+                            newFaves.push(result[i]['store_id']);
 
-                    let newFaves = [];
-                    for (let i = 0; i < result.length; i++) {
-                        newFaves.push(result[i]['store_id']);
+                            Notifications.subscribeToFavorites(result[i]['store_id']);
+                        }
+                        Config.allFavorites = newFaves;
 
-                        Notifications.subscribeToFavorites(result[i]['store_id']);
+                        Config.notifyFavoritesListeners();
+
+                        resolve();
+                    } else {
+                        throw new Error("Didn't recieve an Array from damogo_cust/favorite")
                     }
-                    Config.allFavorites = newFaves;
-
-                    Config.notifyFavoritesListeners();
-
-                    resolve();
                 })
-                .catch((error: string) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                .catch((error: Error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
@@ -288,7 +258,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+            fetchJson('damogo_cust/favorite', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: removeFavorite: result:", result);
                     Config.allOffers.forEach((store: Store) => {
@@ -299,8 +269,8 @@ class ApiConn {
                     Config.notifyFavoritesListeners();  // Let app UI know of the update.
                     resolve();
                 })
-                .catch((error: string) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                .catch((error: Error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
@@ -325,7 +295,7 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/favorite', 'POST', jsonObj)
+            fetchJson('damogo_cust/favorite', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: addFavorite: result:", result);
                     Config.allOffers.forEach((store: Store) => {
@@ -336,15 +306,15 @@ class ApiConn {
                     Config.notifyFavoritesListeners();  // Let app UI know of the update.
                     resolve();
                 })
-                .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                .catch((error: Error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
     }
 
-    getAllReceipts = function () {
+    getAllReceipts = () => {
         Config.log(3, "ApiConn: getAllReceipts.");
 
         const jsonObj = {
@@ -354,21 +324,21 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getAllReceipts: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
     }
 
-    createOrder = function (inStoreId, inProductId, inQty, inTotalPrice, inDistance, callID, inSellByDate) {
-        Config.log(3, "ApiConn: createOrder: inProductId:", inProductId, "inQty:", inQty, "inSellByDate", inSellByDate);
+    createOrder = (inStoreId: number, inProductId: number, inQty: number, inTotalPrice: number, inDistance: string, inSellByDate: string): Promise<string> => {
+        Config.log(3, "ApiConn: createOrder: ", { inStoreId, inProductId, inQty, inTotalPrice, inDistance, inSellByDate });
 
         const jsonObj = {
             route: 'create_order',
@@ -386,23 +356,22 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
-                .then((result) => {
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
+                .then((result: unknown) => {
+                    if (typeof result !== "string") {
+                        trackEvent("APIData type warning", { instance: JSON.stringify(result), className: "string" });
+                    }
                     Config.log(5, "ApiConn: createOrder: result:", result);
-                    resolve(result);
+                    resolve(result as string);
                 })
                 .catch((error) => {
-                    // Let the caller figure out the errors on this one. There are a couple cases where it will not succeed, but
-                    // it should not be an outright error. For example, if the user tried to buy more than was available.
-                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
     }
 
-    createPayment = function (inReceiptCode, inType, inAmt, inTransID, inTransDate, inAuthCode, inResultCode, inResponse) {
-        Config.log(3, "ApiConn: createPayment: inReceiptCode:", inReceiptCode);
+    createPayment = (inReceiptCode: string, inType: 'SKIP', inAmt: number, inTransID: '12345abcde', inTransDate: string, inAuthCode: '12345abcde', inResultCode: string, inResponse: string) => {
+        Config.log(3, "ApiConn: createPayment: ", { inReceiptCode, inType, inAmt, inTransID, inAuthCode, inResultCode, inResponse });
 
         const jsonObj = {
             route: 'create_payment',
@@ -420,20 +389,18 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: createPayment: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {
-                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
     }
 
-    checkFullPayment = function (inReceiptCode) {
+    checkFullPayment = (inReceiptCode?: string) => {
         Config.log(3, "ApiConn: checkFullPayment: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
@@ -445,20 +412,18 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: checkFullPayment: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {
-                    // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
     }
 
-    orderCancel = function (inReceiptCode) {
+    orderCancel = (inReceiptCode?: string) => {
         Config.log(3, "ApiConn: orderCancel: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
@@ -470,57 +435,30 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/order', 'POST', jsonObj)
+            fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: orderCancel: result:", result);
                     resolve(result);
                 })
                 .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
         });
     }
 
-    getOfferDetails = function (inStoreId, inProductId, inOrderId, inSellByDate) {
+    getOfferDetails = (inStoreId: number, inProductId: number, inOrderId: number | undefined, inSellByDate: string): Promise<OfferDetails> => {
         Config.log(3, "ApiConn: getOfferDetails: inStoreId:", inStoreId, "inProductId", inProductId, "inOrderId", inOrderId, "inSellByDate", inSellByDate);
-
-        const jsonObj = {
-            route: 'get_store_offer_by_id',
-            session_id: Config.sessionToken,
-            params: {
-                store_id: inStoreId,
-                product_id: inProductId,
-                order_id: inOrderId,
-                sell_by_date: inSellByDate
-            }
-        }
-
-        return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
-                .then((result) => {
-                    Config.log(5, "ApiConn: getOfferDetails: result:", result);
-
-                    // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
-                        result.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.lat), parseFloat(result.lon)).toFixed(1);
-                        // result.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
-                        // result.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
-                    }
-                    else result.distance = 0;
-
-                    resolve(result);
-                })
-                .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                    reject(error);
-                });
-        });
+        return testableGetOfferDetails(false, inStoreId, inProductId, inOrderId, inSellByDate, Config)
+            .catch((error) => {
+                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                throw error;
+            });
     }
 
-    getOrderDetailsByReceiptCode = function (inReceiptCode) {
+    getOrderDetailsByReceiptCode = (inReceiptCode: string): Promise<OfferDetails> => {
         Config.log(3, "ApiConn: getOrderDetailsByReceiptCode: inReceiptCode:", inReceiptCode);
 
         const jsonObj = {
@@ -532,22 +470,13 @@ class ApiConn {
         }
 
         return new Promise((resolve, reject) => {
-            this.fetchJson('damogo_cust/store', 'POST', jsonObj)
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
                 .then((result) => {
                     Config.log(5, "ApiConn: getOrderDetailsByReceiptCode: result:", result);
-
-                    // Config.log(5, "Config.lat:", Config.lat, "Config.lon:", Config.lon, "inOffers[i].lat:", inOffers[i].lat, "inOffers[i].lon:", inOffers[i].lon);
-                    if (result.lat !== null && !isNaN(result.lat) && result.lat !== 0 && result.lon !== null && !isNaN(result.lon) && result.lon !== 0) {
-                        result.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.lat), parseFloat(result.lon)).toFixed(1);
-                        // result.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
-                        // result.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
-                    }
-                    else result.distance = 0;
-
-                    resolve(result);
+                    resolve(new OfferDetails(result, Config, false));
                 })
                 .catch((error) => {
-                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
                     else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
                     reject(error);
                 });
@@ -555,47 +484,15 @@ class ApiConn {
     }
 
     getStoreOffers = (inStoreId: number): Promise<StoreOffersType> => {
-        Config.log(3, "ApiConn: getStoreoffers.");
-
-        const jsonObj = {
-            route: 'get_store_info',
-            // session_id: Config.sessionToken,
-            params: {
-                store_id: inStoreId,
-                lat: Config.lat,
-                long: Config.long,
-            }
-        }
-
-        if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.getStoreoffers); });
-        else {
-            return new Promise((resolve, reject) => {
-                this.fetchJson('damogo_cust/store', 'POST', jsonObj)
-                    .then((result) => {
-                        Config.log(5, "ApiConn: getStoreoffers: result:", result);
-
-                        if (Config.exists("store", result)) {
-                            if (result.store.lat !== null && !isNaN(result.store.lat) && result.store.lat !== 0 && result.store.lon !== null && !isNaN(result.store.lon) && result.store.lon !== 0) {
-                                result.store.distance = GeoDistance.distance(parseFloat(Config.lat), parseFloat(Config.lon), parseFloat(result.store.lat), parseFloat(result.store.lon)).toFixed(1);
-                                // result.store.distance = GeoDistance.distance(34.117937, -117.634559, 34.097291, -117.664539).toFixed(1);
-                                // result.store.distance = GeoDistance.distance(34.11779062, -117.63505213, 37.71028400, 126.90503400).toFixed(1);
-                            }
-                            else result.store.distance = 0;
-                        }
-
-                        resolve(result);
-                    })
-                    .catch((error) => {
-                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                        reject(error);
-                    });
+        return testableGetStoreOffers(false, inStoreId, Config)
+            .catch((error) => {
+                if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                throw error;
             });
-        }
     }
 
-    getNeighborhoods = function (inDate) {
+    getNeighborhoods = () => {
         Config.log(3, "ApiConn: getNeighborhoods.");
 
         const jsonObj = {
@@ -604,30 +501,26 @@ class ApiConn {
             params: {}
         }
 
-        if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.getNeighborhoods); });
-        else {
-            return new Promise((resolve, reject) => {
-                this.fetchJson('damogo_cust/store', 'POST', jsonObj)
-                    .then((result) => {
-                        Config.log(5, "ApiConn: getNeighborhoods: result:", result);
-                        resolve(result);
-                    })
-                    .catch((error) => {
-                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                        reject(error);
-                    });
-            });
-        }
+        return new Promise((resolve, reject) => {
+            fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
+                .then((result) => {
+                    Config.log(5, "ApiConn: getNeighborhoods: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                    else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    reject(error);
+                });
+        });
     }
 
     // To get the store profile data. Only requires the sessionToken.
-    checkinAndGetProfile = async function () {
+    checkinAndGetProfile = async () => {
         Config.log(3, "ApiConn: checkinAndGetProfile.");
 
         try {
-            if (!Config.exists('deviceToken', Config)) await Notifications.getDeviceToken();
+            if (!Config.deviceToken) await Notifications.getDeviceToken();
         }
         catch (error) {
             Config.log(1, "ApiConn: checkinAndGetProfile: getDeviceToken: ERROR:", error);
@@ -640,64 +533,49 @@ class ApiConn {
             params: {}
         }
 
-        if (Config.STUB_DATA)
-            return new Promise((resolve, reject) => { resolve(Config.testData.getProfile); });
-        else {
-            return new Promise((resolve, reject) => {
-                this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
-                    .then((result) => {
-                        Config.log(5, "ApiConn: checkinAndGetProfile: result:", result);
-                        resolve(result);
-                    })
-                    .catch((error) => {
-                        if (error.indexOf("ERR_06") === -1) {
-                            if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                            else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                        }
-                        reject(error);
-                    });
-            });
-        }
+        return new Promise((resolve, reject) => {
+            fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
+                .then((result) => {
+                    Config.log(5, "ApiConn: checkinAndGetProfile: result:", result);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    if (error.indexOf("ERR_06") === -1) {
+                        if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error.message);
+                        else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
+                    }
+                    reject(error);
+                });
+        });
     };
 
-    updateProfile = function (inObj) {
+    updateProfile = (inObj: { name?: string; phone?: string; image_path?: string }) => {
         Config.log(3, "ApiConn: updateProfile.");
 
         const jsonObj = {
             route: 'update_profile',
             session_id: Config.sessionToken,
             params: {
-                // email: Config.exists('email', inObj) ? inObj.email : '',
-                new_name: Config.exists('name', inObj) ? inObj.name : '',
-                phone: Config.exists('phone', inObj) ? inObj.phone : '',
-                image_path: Config.exists('image_path', inObj) ? inObj.image_path : '',
+                new_name: inObj.name || '',
+                phone: inObj.phone || '',
+                image_path: inObj.image_path || '',
             }
         }
-
-        if (Config.STUB_DATA) {
-            // Config.testData.get_storeProfile = jsonObj.params;
-            return new Promise((resolve, reject) => { resolve(); });
-        }
-        else {
-            return new Promise((resolve, reject) => {
-                this.fetchJson('damogo_cust/profile', 'POST', jsonObj)
-                    .then((result) => {
-                        Config.log(5, "ApiConn: updateProfile: result:", result);
-                        resolve();
-                    })
-                    .catch((error) => {
-                        // Sometimes there are no rows to update, because the data did not change.
-                        // if (Config.SHOW_ERROR_ALERTS) Alert.alert("API ERROR", error);
-                        // else Alert.alert(Config.i18n("alertServerErrorTitle"), Config.i18n("alertServerErrorText"));
-                        reject(error);
-                    });
-            });
-        }
+        return new Promise((resolve, reject) => {
+            fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
+                .then((result) => {
+                    Config.log(5, "ApiConn: updateProfile: result:", result);
+                    resolve();
+                })
+                .catch((error) => {
+                    reject(error);
+                });
+        });
     };
 
     // Use to do the login. Only requires an id_token.
     // flag is for phone login to differentiate between email and phone login for backend
-    loginRequest = async function (id_token, flag = '') {
+    loginRequest = async (id_token: string, flag = '') => {
         Config.log(3, "ApiConn: loginRequest: id_token:", id_token);
 
         try {
@@ -713,15 +591,10 @@ class ApiConn {
             lang: Config.lang,
             phoneLogin: flag
         }
-
-        if (Config.STUB_DATA)
-            // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
-        else
-            return this.fetchJson('damogo_cust/loginCust', 'POST', jsonObj);
+        return fetchJson('damogo_cust/loginCust', 'POST', jsonObj, Config);
     }
 
-    loginCheck = async function (id_token, phoneNum) {
+    loginCheck = async (id_token: string, phoneNum: string) => {
         Config.log(3, "ApiConn: loginCheck: id_token:", id_token);
 
         // try {
@@ -737,15 +610,10 @@ class ApiConn {
             // device_id: Config.deviceToken,
             // lang: Config.lang,
         }
-
-        if (Config.STUB_DATA)
-            // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
-        else
-            return this.fetchJson('damogo_cust/loginCheck', 'POST', jsonObj);
+        return fetchJson('damogo_cust/loginCheck', 'POST', jsonObj, Config);
     }
 
-    signUp = async function (fullName, phoneNum, email, idToken) {
+    signUp = async (fullName: string, phoneNum: string, email: string, idToken: string) => {
         Config.log(3, "ApiConn: signUp: fullName:", fullName, "email:", email);
 
         // try {
@@ -763,35 +631,26 @@ class ApiConn {
             email,
         }
 
-        if (Config.STUB_DATA)
-            // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-            return new Promise((resolve, reject) => { resolve(Config.testData.login); });
-        else
-            return this.fetchJson('damogo_cust/signupCust', 'POST', jsonObj);
+        return fetchJson('damogo_cust/signupCust', 'POST', jsonObj, Config);
     }
 
     // Use to do the login. Only requires an id_token.
-    logout = function () {
+    logout = () => {
         Config.log(3, "ApiConn: logout: Config.sessionToken:", Config.sessionToken);
 
-        if (Config.exists("sessionToken")) {  // Assuming there is a session to logout of...
+        if (Config.sessionToken) {  // Assuming there is a session to logout of...
             const jsonObj = {
                 id_token: Config.sessionToken,
             }
-
-            if (Config.STUB_DATA)
-                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-                return new Promise((resolve, reject) => { resolve(); });
-            else
-                return this.fetchJson('damogo_cust/logoutCust', 'POST', jsonObj);
+            return fetchJson('damogo_cust/logoutCust', 'POST', jsonObj, Config);
         }
     }
 
     // Change Notification Permissions
-    changeNotification = function (notification_enable) {
+    changeNotification = (notification_enable: boolean) => {
         Config.log(3, "ApiConn: changeNotification: notification_enable:", notification_enable);
 
-        if (Config.exists("sessionToken")) {  // Assuming there is a session...
+        if (Config.sessionToken) {  // Assuming there is a session...
             const jsonObj = {
                 route: "change_notification",
                 id_token: Config.sessionToken,
@@ -800,39 +659,31 @@ class ApiConn {
                     notification_enable
                 }
             }
-
-            if (Config.STUB_DATA)
-                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-                return new Promise((resolve, reject) => { resolve(); });
-            else
-                return this.fetchJson('damogo_cust/profile', 'POST', jsonObj);
+            return fetchJson('damogo_cust/profile', 'POST', jsonObj, Config);
         }
     }
 
     // Change language
-    changeLanguage = function () {
+    changeLanguage = () => {
         Config.log(3, "ApiConn: changeLanguage: Config.lang:", Config.lang);
 
-        if (Config.exists("sessionToken")) {  // Assuming there is a session...
+        if (Config.sessionToken) {  // Assuming there is a session...
             const jsonObj = {
                 route: "change_language",
                 id_token: Config.sessionToken,
                 lang: Config.lang,
                 params: {},
             }
-
-            if (Config.STUB_DATA)
-                // Just return a Promise that resolves right away, since this function is expected to return a Promise (from fetch).
-                return new Promise((resolve, reject) => { resolve(); });
-            else
-                return this.fetchJson('damogo_cust/profile', 'POST', jsonObj);
+            return fetchJson('damogo_cust/profile', 'POST', jsonObj, Config);
         }
     }
 
     // To send images to the server. Uses it's own fetch call, since it's not using JSON for server-bound transfer.
-    sendPic = function (inPic) {
+    sendPic = function (inPic: { uri: string, fileName: string }) {
         Config.log(3, "ApiConn: sendPic: inPicUri:", inPic);
-
+        if (!Config.sessionToken) {
+            throw Error("No sessionToken to send!");
+        }
         const formData = new FormData();
         formData.append('route', 'upload_pic');
         formData.append('session_id', Config.sessionToken);
@@ -840,7 +691,7 @@ class ApiConn {
             uri: inPic.uri,
             type: 'image/jpeg', // or photo.type
             name: inPic.fileName,
-        });
+        } as any); // TypeScript insists second argument needs to be a string or Blob but this works as is
 
         const address = 'damogo_cust/pic';
 

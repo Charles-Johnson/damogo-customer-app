@@ -23,6 +23,7 @@ import DGButton from './DGButton';
 
 import ApiConn from '../services/ApiConn';
 
+import { handleBackground } from '../HOC';
 export default class FilterModal extends React.Component {
     state = {
         refreshToggle: false,
@@ -73,16 +74,8 @@ export default class FilterModal extends React.Component {
 
         let filtersParsed = JSON.parse(Config.filters)
         Config.log(5, "FilterModal: componentDidMount: filters:", filtersParsed);
-        if (Config.exists("filters", Config) && filtersParsed !== null && filtersParsed !== undefined) {
+        if (Config.filters && filtersParsed !== null && filtersParsed !== undefined) {
             Config.log(1, "FilterModal: ComponentDidMount: if exists(filters) = TRUE: Config.filters: ", filtersParsed)
-            // let newState = {};
-            // if (Config.exists("pickup_start_time", Config.filters)) newState.pickup_start_time = Config.filters.pickup_start_time;
-            // if (Config.exists("pickup_end_time", Config.filters)) newState.pickup_end_time = Config.filters.pickup_end_time;
-            // if (Config.exists("storesEnabled", Config.filters)) newState.storesEnabled = Config.filters.storesEnabled;
-            // if (Config.exists("showFavoritesOnly", Config.filters)) newState.showFavoritesOnly = Config.filters.showFavoritesOnly;
-            // if (Config.exists("showAvailableOnly", Config.filters)) newState.showAvailableOnly = Config.filters.showAvailableOnly;
-            // if (Config.exists("filterLocationByMe", Config.filters)) newState.filterLocationByMe = Config.filters.filterLocationByMe;
-            // if (Config.exists("showOnlyHood", Config.filters)) newState.showOnlyHood = Config.filters.showOnlyHood;
 
             this.setState({
                 ...this.state,
@@ -211,20 +204,21 @@ export default class FilterModal extends React.Component {
                 visible={true}
                 onRequestClose={() => this.justCloseModal()}
             >
-                <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
+                {handleBackground(
+                    (props) => <ScrollView contentContainerStyle={{ flexGrow: 1, width: fullWidth, }}>
 
-                    <View style={styles.modalFilter}>
-                        <View style={styles.modalHeader}>
-                            <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.justCloseModal()}>
-                                <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-                                {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
-                            </TouchableOpacity>
-                            {/* <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText> */}
-                            <Image style={styles.modalFilterIconImage} source={Config.images.filterIcon} />
-                            <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
-                        </View>
-                        <View style={styles.modalBody}>
-                            {/* <View style={styles.modalSectionWrapper}>
+                        <View style={styles.modalFilter}>
+                            <View style={styles.modalHeader}>
+                                <TouchableOpacity style={styles.modalHeaderCloseWrapper} onPress={() => this.justCloseModal()}>
+                                    <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
+                                    {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
+                                </TouchableOpacity>
+                                {/* <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText> */}
+                                <Image style={styles.modalFilterIconImage} source={Config.images.filterIcon} />
+                                <DGText style={styles.modalHeaderText}>{Config.i18n("filterModalTitle")}</DGText>
+                            </View>
+                            <View style={styles.modalBody}>
+                                {/* <View style={styles.modalSectionWrapper}>
                                 <DGText style={styles.modalText}>{Config.i18n("fliterModalPickupTimes")}</DGText>
                                 <View style={styles.modalPickupHoursWrapper}>
                                     <TouchableOpacity style={styles.modalPickupTextWrapper} onPress={() => this.timePressed("pickup_start_time")}>
@@ -236,43 +230,43 @@ export default class FilterModal extends React.Component {
                                     </TouchableOpacity>
                                 </View>
                             </View> */}
-                            <View style={styles.modalSectionWrapper}>
-                                <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
-                                <View style={styles.modalSelectWrapper}>
-                                    {allStores}
+                                <View style={styles.modalSectionWrapper}>
+                                    <DGText style={styles.modalText}>{Config.i18n("filterModalShowOnly")}</DGText>
+                                    <View style={styles.modalSelectWrapper}>
+                                        {allStores}
+                                    </View>
                                 </View>
-                            </View>
-                            <View style={styles.modalSectionWrapper}>
-                                <View style={styles.modalToggleRow}>
-                                    <Switch
-                                        onValueChange={(val) => { this.setState({ showFavoritesOnly: val }); }}
-                                        // thumbColor={Styles.colors.darkBlue1}
-                                        style={scaleUpSwitch}
-                                        value={this.state.showFavoritesOnly}
-                                    />
-                                    <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowFavoritesOnly")}</DGText>
+                                <View style={styles.modalSectionWrapper}>
+                                    <View style={styles.modalToggleRow}>
+                                        <Switch
+                                            onValueChange={(val) => { this.setState({ showFavoritesOnly: val }); }}
+                                            // thumbColor={Styles.colors.darkBlue1}
+                                            style={scaleUpSwitch}
+                                            value={this.state.showFavoritesOnly}
+                                        />
+                                        <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowFavoritesOnly")}</DGText>
+                                    </View>
+                                    <View style={styles.modalToggleRow}>
+                                        <Switch
+                                            onValueChange={(val) => { this.setState({ showAvailableOnly: val }); }}
+                                            // thumbColor={Styles.colors.darkBlue1}
+                                            style={scaleUpSwitch}
+                                            value={this.state.showAvailableOnly}
+                                        />
+                                        <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowOnlyAvailable")}</DGText>
+                                    </View>
                                 </View>
-                                <View style={styles.modalToggleRow}>
-                                    <Switch
-                                        onValueChange={(val) => { this.setState({ showAvailableOnly: val }); }}
-                                        // thumbColor={Styles.colors.darkBlue1}
-                                        style={scaleUpSwitch}
-                                        value={this.state.showAvailableOnly}
-                                    />
-                                    <DGText style={[styles.modalText, styles.modalToggleText]}>{Config.i18n("filterModalShowOnlyAvailable")}</DGText>
-                                </View>
-                            </View>
-                            <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
-                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, showOnlyHood: "" }) }}>
-                                    <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
-                                    <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
-                                </TouchableOpacity>
-                                <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, showOnlyHood: 1 }) }}>
-                                    <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
-                                    <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
-                                </TouchableOpacity>
-                                <View style={styles.showOnlyHoodPickerWrapper}>
-                                    {/* <Picker
+                                <View style={[styles.modalSectionWrapper, styles.modalLastSectionWrapper]}>
+                                    <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: true, showOnlyHood: "" }) }}>
+                                        <View style={[styles.modalLocationButton, (!this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
+                                        <DGText style={[styles.modalText, styles.modalToggleText, (!this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowClosestToMe")}</DGText>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity style={styles.modalLocationRow} onPress={() => { this.setState({ filterLocationByMe: false, showOnlyHood: 1 }) }}>
+                                        <View style={[styles.modalLocationButton, (this.state.filterLocationByMe) ? styles.modalButtonDisabled : null]}></View>
+                                        <DGText style={[styles.modalText, styles.modalToggleText, (this.state.filterLocationByMe) ? styles.modalTextDisabled : null]}>{Config.i18n("filterModalShowNeighborhood")}:</DGText>
+                                    </TouchableOpacity>
+                                    <View style={styles.showOnlyHoodPickerWrapper}>
+                                        {/* <Picker
                                         selectedValue={this.state.showOnlyHood}
                                         style={styles.showOnlyHoodPicker}
                                         onValueChange={(itemValue, itemIndex) => { this.setState({ showOnlyHood: itemValue, }); }}
@@ -282,35 +276,38 @@ export default class FilterModal extends React.Component {
                                         {this.allUnits}
                                     </Picker> */}
 
-                                    <RNPickerSelect
-                                        value={this.state.showOnlyHood}
-                                        items={this.allUnits}
-                                        style={pickerSelectStyles}
-                                        onValueChange={(itemValue, itemIndex) => {
-                                            this.setState({ showOnlyHood: itemValue, });
-                                        }}
-                                        disabled={(this.state.filterLocationByMe) ? true : false}
-                                        Icon={() => { return (<DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>); }}
-                                    // useNativeAndroidPickerStyle={false}
-                                    />
+                                        <RNPickerSelect
+                                            value={this.state.showOnlyHood}
+                                            items={this.allUnits}
+                                            style={pickerSelectStyles}
+                                            onValueChange={(itemValue, itemIndex) => {
+                                                this.setState({ showOnlyHood: itemValue, });
+                                            }}
+                                            disabled={(this.state.filterLocationByMe) ? true : false}
+                                            Icon={() => { return (<DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>); }}
+                                        // useNativeAndroidPickerStyle={false}
+                                        />
+                                    </View>
                                 </View>
                             </View>
-                        </View>
-                        <View style={styles.modalActionWrapper}>
-                            <DGButton
-                                style={styles.modalActionButton}
-                                text={Config.i18n("buttonReset")}
-                                onPress={() => this.resetToDefault()}
-                            />
-                            <DGButton
-                                style={styles.modalActionButton}
-                                text={Config.i18n("buttonConfirm")}
-                                onPress={() => this.modalClosing()}
-                            />
-                        </View>
+                            <View style={styles.modalActionWrapper}>
+                                <DGButton
+                                    style={styles.modalActionButton}
+                                    text={Config.i18n("buttonReset")}
+                                    onPress={() => this.resetToDefault()}
+                                />
+                                <DGButton
+                                    style={styles.modalActionButton}
+                                    text={Config.i18n("buttonConfirm")}
+                                    onPress={() => this.modalClosing()}
+                                />
+                            </View>
 
-                    </View>
-                </ScrollView>
+                        </View>
+                    </ScrollView>,
+                    Styles.colors.darkBlue2,
+                    'light-content'
+                )({})}
             </Modal>
         );
     }
@@ -530,4 +527,4 @@ const pickerSelectStyles = StyleSheet.create({
         fontSize: 25,
         // color: 'black',
     },
-});
+});;

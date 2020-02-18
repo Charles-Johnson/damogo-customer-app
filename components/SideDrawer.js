@@ -56,15 +56,15 @@ export default class SideDrawer extends React.Component {
         for (let i = 0; i < inItems.length; i++) {
             let thisKey = inItems[i].key;
             let thisName = thisKey;
-            if (Config.exists('descriptors', this.props)
-                && Config.exists(thisKey, this.props.descriptors)
-                && Config.exists('options', this.props.descriptors[thisKey])
-                && Config.exists('descriptors', this.props.descriptors[thisKey].options)
+            if (this.props.descriptors
+                && this.props.descriptors[thisKey]
+                && this.props.descriptors[thisKey].options
+                && this.props.descriptors[thisKey].options.descriptors
             ) {
                 this.props.descriptors[thisKey].options.drawerLabel
             }
             let thisIcon = null;
-            if (Config.exists(thisKey, this.drawerIcons)) thisIcon = this.drawerIcons[thisKey];
+            if (this.drawerIcons[thisKey]) thisIcon = this.drawerIcons[thisKey];
 
             allItems.push(thisIcon, thisName);
         }
@@ -74,16 +74,16 @@ export default class SideDrawer extends React.Component {
 
     renderDrawerItem(inName) {
         let thisName = inName;
-        if (Config.exists('descriptors', this.props)
-            && Config.exists(inName, this.props.descriptors)
-            && Config.exists('options', this.props.descriptors[inName])
-            && Config.exists('drawerLabel', this.props.descriptors[inName].options)
+        if (this.props.descriptors
+            && this.props.descriptors[inName]
+            && this.props.descriptors[inName].options
+            && this.props.descriptors[inName].options.drawerLabel
         ) {
             thisName = this.props.descriptors[inName].options.drawerLabel
         }
 
         let thisIcon = null;
-        if (Config.exists(inName, this.drawerIcons)) thisIcon = this.drawerIcons[inName];
+        if (this.drawerIcons[inName]) thisIcon = this.drawerIcons[inName];
 
         return (
             <TouchableOpacity style={styles.drawerItemWrapper} onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
@@ -120,14 +120,12 @@ export default class SideDrawer extends React.Component {
         // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
         let profilePic = Config.images.noFoodPic;
-        if (Config.exists("image_path") && Config.image_path !== null && Config.image_path !== "") profilePic = { uri: Config.apiUrl + Config.image_path };
+        if (Config.image_path) profilePic = { uri: Config.apiUrl + Config.image_path };
 
         let editLink = () => { Config.log(5, "SideDrawer: render: editLink: blank!"); this.props.navigation.navigate("Login"); };
         let profileName = Config.i18n("drawerGuestName");
         let profileEmail = Config.i18n("drawerGuestEmail");
-        // console.log("SideDrawer: render: profileName: " + profileName + " profileEmail:" + profileEmail)
-        // if (Config.exists("email") && Config.name !== "" && Config.name !== undefined) {
-        // if (Config.exists("email") && Config.exists("name",false)) {
+
         if (Config.sessionToken !== "") {
             editLink = () => this.gotoDrawerRoute("Profile", Config.i18n("drawerItemProfile"));
             profileName = Config.name === Config.phone ? '' : Config.name;

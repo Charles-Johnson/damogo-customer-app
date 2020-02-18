@@ -205,142 +205,143 @@ class Notifications {
             // Config.log(5, 'unpackNotification: Notification Received!');
             /* eslint no-underscore-dangle: 0 */
 
-            if (Config.exists('_data', inNotification)) {
-                if (Config.exists('type', inNotification._data)) {
-                    if (inNotification._data.type === "PICKEDUP") {
-                        if (alreadyRunning) {
-                            Alert.alert(
-                                Config.i18n("notificationsPickedupTitle"),
-                                Config.i18n("notificationsPickedupText"),
-                                [
-                                    // {
-                                    //     text: Config.i18n("alertCancel"),
-                                    //     onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                    // },
-                                    {
-                                        // text: Config.i18n("notificationsPickedupButton"),
-                                        text: Config.i18n("alertOk"),
-                                        onPress: () => {
-                                            Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+            if (inNotification._data) {
+                if (inNotification._data.type === "PICKEDUP") {
+                    if (alreadyRunning) {
+                        Alert.alert(
+                            Config.i18n("notificationsPickedupTitle"),
+                            Config.i18n("notificationsPickedupText"),
+                            [
+                                // {
+                                //     text: Config.i18n("alertCancel"),
+                                //     onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                // },
+                                {
+                                    // text: Config.i18n("notificationsPickedupButton"),
+                                    text: Config.i18n("alertOk"),
+                                    onPress: () => {
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                            Config.mainNavigation.navigate(  // Then open OfferDetails.
-                                                "OfferDetail",
-                                                {
-                                                    receipt_code: inNotification._data.receipt_code,
-                                                    action: "REVIEW",
-                                                });
-                                        }
+                                        Config.mainNavigation.navigate(  // Then open OfferDetails.
+                                            "OfferDetail",
+                                            {
+                                                type: "RECEIPT",
+                                                receipt_code: inNotification._data.receipt_code,
+                                                action: "REVIEW",
+                                            });
                                     }
-                                ],
-                            );
-                        }
-                        else {
-                            // If notification was opened from the background, don't show alert, just go to the page in question.
-                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
-                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, action: "REVIEW", }); }
-                        }
-                    }  // type === "PICKEDUP"
-                    else if (inNotification._data.type === "CANCELLED") {
-                        if (alreadyRunning) {
-                            Alert.alert(
-                                Config.i18n("notificationsCancelledTitle"),
-                                Config.i18n("notificationsCancelledText"),
-                                [
-                                    {
-                                        text: Config.i18n("alertCancel"),
-                                        onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                    },
-                                    {
-                                        text: Config.i18n("notificationsCancelledButton"),
-                                        onPress: () => {
-                                            Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                                }
+                            ],
+                        );
+                    }
+                    else {
+                        // If notification was opened from the background, don't show alert, just go to the page in question.
+                        // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: inNotification._data.receipt_code, action: "REVIEW", }); }
+                    }
+                }  // type === "PICKEDUP"
+                else if (inNotification._data.type === "CANCELLED") {
+                    if (alreadyRunning) {
+                        Alert.alert(
+                            Config.i18n("notificationsCancelledTitle"),
+                            Config.i18n("notificationsCancelledText"),
+                            [
+                                {
+                                    text: Config.i18n("alertCancel"),
+                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                },
+                                {
+                                    text: Config.i18n("notificationsCancelledButton"),
+                                    onPress: () => {
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                            Config.mainNavigation.navigate(
-                                                "OfferDetail",
-                                                {
-                                                    receipt_code: inNotification._data.receipt_code,
-                                                }
-                                            );
-                                        }
+                                        Config.mainNavigation.navigate(
+                                            "OfferDetail",
+                                            {
+                                                type: "RECEIPT",
+                                                receipt_code: inNotification._data.receipt_code,
+                                            }
+                                        );
                                     }
-                                ],
-                            );
-                        }
-                        else {
-                            // If notification was opened from the background, don't show alert, just go to the page in question.
-                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
-                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, }); }
-                        }
-                    }  // type === "CANCELLED"
-                    else if (inNotification._data.type === "NEWOFFER") {
-                        if (alreadyRunning) {
-                            Alert.alert(
-                                Config.i18n("notificationsNewOfferTitle"),
-                                Config.i18n("notificationsNewOfferText", [Config.i18nName(inNotification._data.store_name)]),
-                                [
-                                    {
-                                        text: Config.i18n("alertCancel"),
-                                        onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                    },
-                                    {
-                                        text: Config.i18n("notificationsNewOfferButton"),
-                                        onPress: () => {
-                                            Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                                }
+                            ],
+                        );
+                    }
+                    else {
+                        // If notification was opened from the background, don't show alert, just go to the page in question.
+                        // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: inNotification._data.receipt_code, }); }
+                    }
+                }  // type === "CANCELLED"
+                else if (inNotification._data.type === "NEWOFFER") {
+                    if (alreadyRunning) {
+                        Alert.alert(
+                            Config.i18n("notificationsNewOfferTitle"),
+                            Config.i18n("notificationsNewOfferText", [Config.i18nName(inNotification._data.store_name)]),
+                            [
+                                {
+                                    text: Config.i18n("alertCancel"),
+                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                },
+                                {
+                                    text: Config.i18n("notificationsNewOfferButton"),
+                                    onPress: () => {
+                                        Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                            Config.mainNavigation.navigate(
-                                                "StoreOffers",
-                                                {
-                                                    store_id: inNotification._data.store_id,
-                                                }
-                                            );
-                                        }
+                                        Config.mainNavigation.navigate(
+                                            "StoreOffers",
+                                            {
+                                                store_id: inNotification._data.store_id,
+                                            }
+                                        );
                                     }
-                                ],
-                            );
-                        }
-                        else {
-                            // If notification was opened from the background, don't show alert, just go to the page in question.
-                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
-                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("StoreOffers", { store_id: inNotification._data.store_id, }); }
-                        }
-                    }  // type === "NEWOFFER"
-                    else if (inNotification._data.type === "REMINDER") {
-                        if (alreadyRunning) {
-                            Alert.alert(
-                                Config.i18n("reminderAlertTitle"),
-                                Config.i18n("reminderAlertText"),
-                                [
-                                    {
-                                        text: Config.i18n("alertCancel"),
-                                        onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
-                                    },
-                                    {
-                                        text: Config.i18n("alertOk"),
-                                        onPress: () => {
-                                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                                }
+                            ],
+                        );
+                    }
+                    else {
+                        // If notification was opened from the background, don't show alert, just go to the page in question.
+                        // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("StoreOffers", { store_id: inNotification._data.store_id, }); }
+                    }
+                }  // type === "NEWOFFER"
+                else if (inNotification._data.type === "REMINDER") {
+                    if (alreadyRunning) {
+                        Alert.alert(
+                            Config.i18n("reminderAlertTitle"),
+                            Config.i18n("reminderAlertText"),
+                            [
+                                {
+                                    text: Config.i18n("alertCancel"),
+                                    onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
+                                },
+                                {
+                                    text: Config.i18n("alertOk"),
+                                    onPress: () => {
+                                        // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                                            Config.mainNavigation.navigate(
-                                                "OfferDetail",
-                                                {
-                                                    receipt_code: inNotification._data.receipt_code,
-                                                }
-                                            )
-                                        }
+                                        Config.mainNavigation.navigate(
+                                            "OfferDetail",
+                                            {
+                                                type: "RECEIPT",
+                                                receipt_code: inNotification._data.receipt_code,
+                                            }
+                                        )
                                     }
-                                ],
-                            );
-                        }
-                        else {
-                            // If notification was opened from the background, don't show alert, just go to the page in question.
-                            // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
-                            Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
-                            Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { receipt_code: inNotification._data.receipt_code, }); }
-                        }
-                    }  // type === "NEWOFFER"
-                }  // type
+                                }
+                            ],
+                        );
+                    }
+                    else {
+                        // If notification was opened from the background, don't show alert, just go to the page in question.
+                        // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
+                        Config.log(5, ("Notifications: unpackNotification: " + inNotification._data.type + ": Setting variable for later consumption."));
+                        Config.notificationNavigation = () => { Config.mainNavigation.navigate("OfferDetail", { type: "RECEIPT", receipt_code: inNotification._data.receipt_code, }); }
+                    }
+                }  // type === "NEWOFFER"
             }  // _data
         }
     }
