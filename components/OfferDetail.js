@@ -24,10 +24,9 @@ import DGText from './common/DGText';
 import DGButton from './common/DGButton';
 import NotificationModal from './common/NotificationModal';
 import RatingModal from './common/RatingModal';
-// import QRModal from './common/QRModal';
+import QRModal from './common/QRModal';
 
 import ApiConn from './services/ApiConn';
-import DGSlider from './common/DGSlider';
 
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component {
@@ -44,7 +43,7 @@ export default class OfferDetail extends React.Component {
         offer_qty: 1,
         displayNotify: false,
         displayRating: false,
-        // displayQR: false,
+        displayQR: false,
         refreshing: true,
     }
 
@@ -77,7 +76,7 @@ export default class OfferDetail extends React.Component {
             // First, close other dialog/modals.
             this.setState({
                 displayNotify: false,
-                // displayQR: false,
+                displayQR: false,
                 displayRating: false,
             });
 
@@ -194,11 +193,11 @@ export default class OfferDetail extends React.Component {
             });
     }
 
-    // closeModalQR() {
-    //     Config.log(3, "OfferDetail: closeModalRating.");
+    closeModalQR() {
+        Config.log(3, "OfferDetail: closeModalRating.");
 
-    //     this.setState({ displayQR: false, });
-    // }
+        this.setState({ displayQR: false, });
+    }
 
     buySuccess = () => {
         Config.log(3, "OfferDetail: buySuccess.");
@@ -400,12 +399,6 @@ export default class OfferDetail extends React.Component {
         }
 
     }
-
-    markOrderPickedUp(inReceipt, inStoreId) {
-        console.log(inReceipt, inStoreId)
-        // ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId);
-    }
-
     renderOfferDetail() {
         // Store pic or default pic.
         const offerPic = (Config.exists("image_path", this.offer)) ? { uri: Config.apiUrl + this.offer.image_path, } : Config.images.noFoodPic;
@@ -497,15 +490,16 @@ export default class OfferDetail extends React.Component {
 
                 if (this.offer.order_status_code === 'S') {
                     lowerBody = (
-                        <View style={[styles.lowerBodyBoughtWrapper, { flexDirection: 'column' }]}>
+                        <View style={styles.lowerBodyBoughtWrapper}>
                             <View style={styles.lowerBodyBoughtTextWrapper}>
                                 <DGText style={styles.lowerBodyBoughtTextTitle}>{Config.i18n("offerBoughtTitle")}</DGText>
                                 <DGText style={styles.lowerBodyBoughtText}>{Config.i18n("offerBoughtText")}</DGText>
                             </View>
-                            <DGSlider
-                                text="Meow" // TODO i18n
-                                // onPress={() => this.setState({ displayQR: true, })}
-                                onDone={() => this.markOrderPickedUp(this.offer.receipt_code, this.offer.store_id)}
+                            <DGButton
+                                style={styles.lowerBodyQRButton}
+                                text={'\uf029'}
+                                textStyle={styles.lowerBodyQRButtonText}
+                                onPress={() => this.setState({ displayQR: true, })}
                             />
                         </View>
                     );
@@ -734,17 +728,17 @@ export default class OfferDetail extends React.Component {
             );
         }
 
-        // let qrModal = null;
-        // if (this.state.displayQR) {
-        //     qrModal = (
-        //         <QRModal
-        //             visible={this.state.displayQR}
-        //             onRequestClose={() => this.closeModalQR()}
-        //             qrData={{ receipt_code: receipt_code }}
-        //             title={this.offer.offer_qty + "x " + headerName}
-        //         />
-        //     );
-        // }
+        let qrModal = null;
+        if (this.state.displayQR) {
+            qrModal = (
+                <QRModal
+                    visible={this.state.displayQR}
+                    onRequestClose={() => this.closeModalQR()}
+                    qrData={{ receipt_code: receipt_code }}
+                    title={this.offer.offer_qty + "x " + headerName}
+                />
+            );
+        }
 
         // Need to use Dimensions for the ScrollView crappiness.
         const fullWidth = Dimensions.get('window').width; //full width
@@ -753,7 +747,7 @@ export default class OfferDetail extends React.Component {
             <View style={[Styles.common.mainContainer, styles.mainContainer]}>
                 {notificationModal}
                 {ratingModal}
-                {/* {qrModal} */}
+                {qrModal}
                 <Header titleStyle={styles.headerText}
                     left="back"
                     title={headerName}

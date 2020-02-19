@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import {
     Alert,
     Platform,
@@ -34,7 +32,6 @@ export type Store = {
     pickup_start_time: string;
     pickup_end_time: string;
     offer_qty: string;
-    all_neighborhoods: string[]
 };
 
 export type Offer = {
@@ -89,15 +86,14 @@ class Config {
 
     // Default images.
     images = {
-        carouselIcon1: require('../../assets/images/carouselNew1.png'),
-        carouselIcon2: require('../../assets/images/carouselNew2.png'),
-        carouselIcon3: require('../../assets/images/carouselNew3.png'),
+        carouselIcon1: require('../../assets/images/carousel1.gif'),
+        carouselIcon2: require('../../assets/images/carousel2.gif'),
+        carouselIcon3: require('../../assets/images/carousel3.gif'),
         howToIcon1: require('../../assets/images/howtouse1.png'),
         howToIcon2: require('../../assets/images/howtouse2.png'),
         howToIconKor2: require('../../assets/images/howtousekor2.png'),
         howToIcon3: require('../../assets/images/howtouse3.png'),
         damogoLogo: require('../../assets/images/logo.png'),
-        damogoLogoWhite: require('../../assets/images/logo2.png'),
         defaultFoodPic: require('../../assets/images/default_sm.jpg'),
         noFoodPic: require('../../assets/images/logogreyblue.png'),
         bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
@@ -331,7 +327,7 @@ class Config {
         )
     }
 
-    logout = () => {
+    logout = function () {
         this.log(3, "Config: logout.");
 
         return new Promise((resolve, reject) => {
@@ -385,7 +381,7 @@ class Config {
     }
 
     // Formats time in the regional preference.
-    i18nTime = (inString:string) => {
+    i18nTime = function (inString) {
         let returnStr = inString;
 
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
@@ -418,7 +414,7 @@ class Config {
     }
 
     // Formats currency in the regional preference.  // Use Lang.currencyFormat(), instead.
-    i18nDate = (inMonth, inDay, inYear, useShortMonthName = false) => {
+    i18nDate = function (inMonth, inDay, inYear, useShortMonthName = false) {
         if (typeof this.lang === "undefined" || this.lang === "") this.lang = "ko";  // Set a default language.
 
         if (this.exists(this.lang, Lang) && this.exists("dateFormat", Lang[this.lang])) {
@@ -442,7 +438,7 @@ class Config {
     * @param dateTimeString DateTime string in ISO 8601 format. ex) "2019-09-19T05:06:51.364Z"
     * @param useShortMonthName If true, use shorted month names such as "Jan", "Aug"
     */
-    i18nDateTime = (dateTimeString, useShortMonthName) => {
+    i18nDateTime = function (dateTimeString, useShortMonthName) {
         const dateObj = new Date(dateTimeString.replace(' ', 'T')) // Make a Date object
         const month = dateObj.getMonth();
         const date = dateObj.getDate();
@@ -474,7 +470,7 @@ class Config {
     // }
 
     // Converts the strings split by a slash. It is assumed the second part of the slash is English.
-    i18nName = (inString) => {
+    i18nName = function (inString) {
         let returnStr = "";
 
         if (typeof inString !== 'undefined' && inString !== null) {
@@ -502,7 +498,7 @@ class Config {
     // =======================================================================
 
     //Setting to AsyncStorage regardless of its existence
-    setToStorage = (keyToUpdate, valToUpdate) => {
+    setToStorage = function (keyToUpdate, valToUpdate) {
         this.log(3, "Config: setToStorage: keyToUpdate:", keyToUpdate, "valToUpdate:", valToUpdate, 'AsyncStorage: ', AsyncStorage);
 
         return new Promise((resolve, reject) => {
@@ -571,7 +567,7 @@ class Config {
     offersUpdatedListeners = [];
 
     // Convenience function to add to offersUpdatedListeners. The newListeners should be handlers (functions!).
-    addOffersUpdatedListener = (newListener) => {
+    addOffersUpdatedListener = function (newListener) {
         this.log(3, "Config: addOffersUpdatedListener: newListener:", newListener);
         // Toggle the existence of a listener within the offersUpdatedListeners array.
         const idxListener = this.offersUpdatedListeners.indexOf(newListener);  // Check to see if the newListener is already in the offersUpdatedListeners list.
@@ -584,7 +580,7 @@ class Config {
     };
 
     // Convenience function to remove from offersUpdatedListeners. The newListeners should be handlers (functions!).
-    removeOffersUpdatedListener = (newListener) => {
+    removeOffersUpdatedListener = function (newListener) {
         this.log(3, "Config: removeOffersUpdatedListener: newListener:", newListener, " offersUpdatedListeners.length:", this.offersUpdatedListeners.length);
         // Toggle the existence of a listener within the offersUpdatedListeners array.
         const idxListener = this.offersUpdatedListeners.indexOf(newListener);  // Check to see if the newListener is already in the offersUpdatedListeners list.
@@ -595,7 +591,7 @@ class Config {
     };
 
     // Convenience function to notify everyone on the offersUpdatedListeners list.
-    notifyOffersUpdatedListeners = () => {
+    notifyOffersUpdatedListeners = function () {
         this.log(3, "Config: notifyOffersUpdatedListeners.");
         for (let i = 0; i < this.offersUpdatedListeners.length; i++) {
             if (typeof this.offersUpdatedListeners[i] === 'function') this.offersUpdatedListeners[i]();
