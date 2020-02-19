@@ -170,7 +170,7 @@ export default class AllStoresList extends React.Component<Props> {
             tileOverlay = (<View style={styles.thisItemNoItemsOverlay} />);
 
             picOverlay = (
-                <View style={styles.thisPicNoItemsOverlay}>
+                <View style={styles.noOffersOverlayWrapper}>
                     <DGText style={styles.itemPriceSale}>{totalText}</DGText>
                 </View>
             );
@@ -265,7 +265,7 @@ export default class AllStoresList extends React.Component<Props> {
                         </View>
                     </View>
                 </View>
-                {tileOverlay}
+                {/* {tileOverlay} */}
             </TouchableOpacity>
         );
     }
@@ -474,7 +474,7 @@ const styles = StyleSheet.create({
     noOffersOverlayWrapper: {
         position: 'absolute',
         // transform: [{ rotate: '45deg' }],
-        backgroundColor: 'red',
+        backgroundColor: Styles.colors.medBlue1,
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 12,
