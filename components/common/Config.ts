@@ -5,6 +5,7 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 import { NavigationActions } from 'react-navigation';
 import Analytics from 'appcenter-analytics';
+import Geolocation from '@react-native-community/geolocation';
 
 import Lang, { SimpleKey, SupportedLanguage, ArrayKey } from './Lang';
 import { Navigation } from '../StoreOffers';
@@ -177,7 +178,7 @@ class Config {
         };
 
         // Use GPS to get the current location of the user.
-        navigator.geolocation.getCurrentPosition(
+        Geolocation.getCurrentPosition(
             (position) => {
                 this.log(5, "Config: getCurrentPosition: position:", position);
                 this.lat = position.coords.latitude;
