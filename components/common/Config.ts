@@ -248,7 +248,10 @@ class Config {
         if (inData.email === this.email) return true;
         else return false;
     }
-
+    /**
+     * Sets the User info to AsyncStorage.
+     * 
+     */
     async setAppData(inData: AppData & { [s in NonAsyncKeys]?: string }) {
         this.log(3, "Config: setAppData.");
 

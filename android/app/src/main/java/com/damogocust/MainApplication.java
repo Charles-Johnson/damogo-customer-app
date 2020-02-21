@@ -14,6 +14,7 @@ import com.imagepicker.ImagePickerPackage;  // For react-native-firebase. (Core)
 import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-firebase. (Auth)
 import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
 import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)  // For react-native-webview.
+import co.apptailor.googlesignin.RNGoogleSigninPackage;  // For Google Sign in
 import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
@@ -42,6 +43,7 @@ public class MainApplication extends Application implements ReactApplication {
           List<ReactPackage> packages = new PackageList(this).getPackages();
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MainReactPackage());
+          packages.add(new RNGoogleSigninPackage());
           return packages;
     }
 
