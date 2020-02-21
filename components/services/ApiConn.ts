@@ -10,6 +10,57 @@ import OfferDetails from '../models/OfferDetails';
 import { trackEvent } from 'appcenter-analytics';
 
 class ApiConn {
+
+    /**
+     * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
+     */
+    fetchJson = function (address: string, type: string, bodyObj: object): Promise<object> {
+        Config.log(3, "ApiConn: fetchJson: address:", Config.apiUrl + address, "bodyObj:", bodyObj);
+
+        return new Promise((resolve, reject) => {
+            fetch(
+                Config.apiUrl + address,
+                {
+                    method: type,
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-type': 'application/json',
+                    },
+                    body: JSON.stringify(bodyObj)
+                }
+            )
+                .then((response) => {
+                    Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response:", response);
+                    if (response.status === 200) {
+                        response.text()
+                            .then((bodyText) => {
+                                Config.log(5, "ApiConn: fetchJson: fetch: address:", address, "response: bodyText:", bodyText);
+                                if (bodyText !== null && bodyText !== "") {
+                                    try {
+                                        let bodyObj = JSON.parse(bodyText);
+                                        if (bodyObj.status === "OK") { resolve(bodyObj.result); }
+                                        // else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
+                                        else reject(bodyText);
+                                    }
+                                    catch (err) {
+                                        Config.log(1, "ApiConn: fetchJson: fetch: JSON ERROR: address:", address, "bodyText:", bodyText, "err:", err);
+                                        reject("Data Error: Bad format.");
+                                    }
+                                }
+                                else reject("Data Error: Server has problems. No body!");
+                            });
+                    }
+                    else {
+                        Config.log(1, "ApiConn: fetchJson: fetch: BAD RESPONSE: address:", address, "response:", response);
+                        reject("Server Error: Bad response.");
+                    }
+                })
+                .catch((err) => {
+                    Config.log(1, "ApiConn: fetchJson: fetch: CATCH: address:", address, "err:", err);
+                    reject("Server Error: Unable to complete request.");
+                })
+        });
+    };
     /**
      * Get all the stores and notify through _newOffersReceived
      * @param route get_stores

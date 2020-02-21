@@ -540,6 +540,7 @@ class Config {
 
 
     applyFilters = () => {
+        this.log(5, "Config: applyFilters: this.filters: ", this.filters);
 
         const filtersParsed = JSON.parse(this.filters);
         this.log(5, "Config: applyFilters: filtersParsed: ", filtersParsed);
