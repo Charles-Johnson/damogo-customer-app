@@ -68,7 +68,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     storeAndOffers?: StoreOffersType;
     total_offers = 0;
     offers: Offer[] = [];
-    timeOut?: number;
+    timeOut?: NodeJS.Timeout;
     androidList: Array<string> = [
         Config.i18n('actionSheetCancel'),
         Config.i18n('actionSheetKakaoMap'),

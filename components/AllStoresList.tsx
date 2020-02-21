@@ -48,7 +48,7 @@ export default class AllStoresList extends React.Component<Props> {
     exitAllow = false;
     allFilters = null;
     backHandler: Listener | null = null;
-    timeOut?: number;
+    timeOut?: NodeJS.Timeout;
 
 
     handleBackPress = () => {
