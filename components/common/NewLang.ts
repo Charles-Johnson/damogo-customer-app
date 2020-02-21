@@ -1,4 +1,4 @@
-class NewLang {
+export class NewLang {
     kr = {
         // Common
         englishLanguage: "영어",
