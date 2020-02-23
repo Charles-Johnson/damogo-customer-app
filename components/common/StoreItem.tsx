@@ -1,4 +1,4 @@
-import React, {ReactElement} from 'react'
+import React from 'react'
 import Config from './Config'
 import {View, TouchableOpacity, StyleSheet, Image} from 'react-native'
 import DGText from './DGText'
@@ -6,9 +6,10 @@ import {Store} from '../models'
 import Styles from './Styles'
 import {Navigation} from '../StoreOffers'
 import Analytics from 'appcenter-analytics'
-//@ts-ignore
-import DGFavorites from './DGFavorites'
-
+import Restaurant from '../../assets/svgs/restaurant.svg'
+import Clock from '../../assets/svgs/clock.svg'
+import MapIcon from '../../assets/svgs/map-icon.svg'
+import DGFavorites from './Favourites'
 type Props = {
   item: Store
   navigation: Navigation<{}>
@@ -16,112 +17,102 @@ type Props = {
 const StoreItem = (props: Props) => {
   const {item} = props
 
-  const renderPickUpText = (store: Store) =>
-    store.offerInfo.offer_qty ? (
-      <React.Fragment>
-        <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-        <DGText style={styles.tileStoreHoursText}>
-          {store.displayOpeningTime(Config)}
-        </DGText>
-      </React.Fragment>
-    ) : null
-
   const tilePic = item.image_path
     ? {uri: Config.apiUrl + item.image_path}
     : Config.images.noFoodPic
 
-  let tileOverlay: ReactElement | null = null
-  let picOverlay: ReactElement | null = null
   const offer = item.offerInfo.cheapestOffer
-  if (!offer) {
-    const totalText = Config.i18n('overlaySoldOut') // Assuming it is sold out.
-    tileOverlay = <View style={styles.thisItemNoItemsOverlay} />
 
-    picOverlay = (
-      <View style={styles.thisPicNoItemsOverlay}>
-        <DGText style={styles.itemPriceSale}>{totalText}</DGText>
-      </View>
-    )
-  } else {
-    picOverlay = (
-      <View style={styles.tilePicPriceOverlay}>
-        <View style={styles.itemDiscountRibbon}>
-          <View style={styles.itemPriceRibbonMain}>
-            <DGText style={styles.itemPriceDiscount}>
-              {Math.round(offer.discount)}%
+  const tileOverlay = offer ? null : (
+    <View style={styles.thisItemNoItemsOverlay} />
+  )
+  const renderPickUpText = (store: Store) =>
+    store.offerInfo.offer_qty ? (
+      <>
+        <Clock style={styles.tileStoreHoursIcon} />
+        <DGText style={styles.tileStoreHoursText}>
+          {store.displayOpeningTime(Config)}
+        </DGText>
+      </>
+    ) : null
+
+  const renderPrice = () => {
+    if (!offer) {
+      const totalText = Config.i18n('overlaySoldOut') // Assuming it is sold out.
+      return (
+        <View style={styles.thisPicNoItemsOverlay}>
+          <DGText style={styles.itemPriceSale}>{totalText}</DGText>
+        </View>
+      )
+    } else {
+      return (
+        <View style={styles.tilePicPriceOverlay}>
+          <View style={styles.itemDiscountRibbon}>
+            <View style={styles.itemPriceRibbonMain}>
+              <DGText style={styles.itemPriceDiscount}>
+                {Math.round(offer.discount)}%
+              </DGText>
+            </View>
+          </View>
+          <DGFavorites style={styles.tileFavoritesWrapper} store={item} />
+          <View style={styles.gradiend} />
+          <View style={styles.distanceWrapper}>
+            <MapIcon width={12} height={12} style={styles.mapIcon} />
+            <DGText style={styles.locationName}>{item.postal_address}</DGText>
+            <DGText style={styles.tileNumbersText}>
+              {item.distance > 99 ? '99+' : item.distance.toFixed(1)}
+            </DGText>
+            <DGText style={styles.storeDistance}>
+              {Config.i18n('storeDistance')}
+            </DGText>
+          </View>
+          <View style={styles.itemPriceOriginalWrapper}>
+            <DGText style={styles.itemPriceOriginal}>
+              {Config.i18n('currencyFormat', [offer.original_price.toString()])}
+            </DGText>
+          </View>
+          <View style={styles.itemPriceSaleWrapper}>
+            <DGText style={styles.itemPriceSale}>
+              {Config.i18n('currencyFormat', [offer.sale_price.toString()])}
             </DGText>
           </View>
         </View>
-        <View style={styles.itemPriceOriginalWrapper}>
-          <DGText style={styles.itemPriceOriginal}>
-            {Config.i18n('currencyFormat', [offer.original_price.toString()])}
-          </DGText>
-        </View>
-        <View style={styles.itemPriceSaleWrapper}>
-          <DGText style={styles.itemPriceSale}>
-            {Config.i18n('currencyFormat', [offer.sale_price.toString()])}
-          </DGText>
-        </View>
-      </View>
-    )
+      )
+    }
+  }
+
+  const onPress = () => {
+    props.navigation.navigate('StoreOffers', {
+      store_id: item.store_id
+    })
+    Analytics.trackEvent('Store clicked', {
+      'store name': item.store_name.toString(),
+      orders: item.offerInfo.offer_qty.toString()
+    })
   }
 
   return (
     <TouchableOpacity
       style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
-      onPress={() => {
-        props.navigation.navigate('StoreOffers', {
-          store_id: item.store_id
-        })
-        Analytics.trackEvent('Store clicked', {
-          'store name': item.store_name.toString(),
-          orders: item.offerInfo.offer_qty.toString()
-        })
-      }}>
+      onPress={onPress}>
       <View style={styles.tileInnerWrapper}>
-        <View style={styles.tileUpper}>
+        <View style={styles.imageSection}>
           <Image style={styles.tilePic} source={tilePic} />
-          {picOverlay}
+          {renderPrice()}
+          <Image style={styles.magnifyingIcon} source={tilePic} />
         </View>
-        <View style={styles.tileLower}>
-          <View style={styles.tileLowerTop}>
-            <View>
-              <DGText style={styles.tileStoreNameText}>
-                {Config.i18nName(item.store_name)}
-              </DGText>
-            </View>
-            <View style={styles.tileStoreHours}>{renderPickUpText(item)}</View>
+        <View style={styles.detailsFooter}>
+          <View style={styles.upperRow}>
+            <DGText style={styles.tileStoreNameText}>
+              {Config.i18nName(item.store_name)}
+            </DGText>
           </View>
-          <View style={styles.tileLowerBottom}>
-            <View style={styles.tileLowerLeft}>
-              <View style={styles.tileStoreLeftWrapper}>
-                <View style={styles.tileFavoritesWrapper}>
-                  <DGFavorites
-                    style={styles.tileFavorites}
-                    iconStyle={styles.tileFavoritesIcon}
-                    store={item}
-                  />
-                </View>
-              </View>
-            </View>
-            <View style={styles.tileLowerRight}>
-              <View style={styles.tileNumbersWrapper}>
-                <DGText style={styles.tileNumbersText}>
-                  {item.offerInfo.offer_qty}
-                </DGText>
-                <DGText style={styles.tileCaptionText}>
-                  {Config.i18n('storeOffers')}
-                </DGText>
-              </View>
-              <View style={styles.tileNumbersWrapper}>
-                <DGText style={styles.tileNumbersText}>
-                  {item.distance > 99 ? '99+' : item.distance.toFixed(1)}
-                </DGText>
-                <DGText style={styles.tileCaptionText}>
-                  {Config.i18n('storeDistance')}
-                </DGText>
-              </View>
-            </View>
+          <View style={styles.lowerRow}>
+            <Restaurant style={styles.offerQuantityIcon} />
+            <DGText style={styles.tileCaptionText}>
+              {item.offerInfo.offer_qty} {Config.i18n('storeOffers')}
+            </DGText>
+            <View style={styles.tileStoreHours}>{renderPickUpText(item)}</View>
           </View>
         </View>
       </View>
@@ -132,42 +123,32 @@ const StoreItem = (props: Props) => {
 export default StoreItem
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    backgroundColor: 'rgb(240, 255, 255)'
-  },
-  searchHeader: {
-    flex: 1,
-    fontSize: 12
-  },
-  searchText: {
-    flex: 1,
-    fontSize: 12
-  },
-  mainBody: {
-    padding: 3,
-    paddingBottom: 0
-  },
-  flatList: {
-    width: '100%'
-  },
   tileOuterWrapper: {
     flex: 1 / 2, // To fix the last row, if there are not enough components to fill the row.
     borderTopWidth: 0, // Sometimes the drop shadow doesn't show unless there's a border.
     elevation: 5,
-    margin: 5
+    margin: 10
   },
   tileInnerWrapper: {
     flex: 1,
-    padding: 5,
     backgroundColor: Styles.colors.backgroundWhite
   },
-  tileUpper: {
+  imageSection: {
     justifyContent: 'center',
     alignItems: 'center'
   },
   tilePic: {
     height: 100,
     width: '100%'
+  },
+  magnifyingIcon: {
+    height: 50,
+    width: 50,
+    borderRadius: 25,
+    position: 'absolute',
+    bottom: '-10%',
+    borderWidth: 2,
+    borderColor: '#FFF'
   },
   thisItemNoItemsOverlay: {
     position: 'absolute',
@@ -192,6 +173,15 @@ const styles = StyleSheet.create({
     position: 'absolute',
     height: '100%',
     width: '100%'
+  },
+  gradiend: {
+    backgroundColor: '#000',
+    opacity: 0.3,
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    position: 'absolute'
   },
   itemDiscountRibbon: {
     position: 'absolute',
@@ -238,7 +228,6 @@ const styles = StyleSheet.create({
   },
   noOffersOverlayWrapper: {
     position: 'absolute',
-    backgroundColor: 'red',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 12,
@@ -267,14 +256,20 @@ const styles = StyleSheet.create({
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16
+    fontSize: 12,
+    marginTop: 5,
+    textAlign: 'center'
   },
-  tileLower: {
+  detailsFooter: {
     paddingTop: 5
   },
-  tileLowerTop: {},
-  tileLowerBottom: {
-    flexDirection: 'row'
+  upperRow: {},
+  lowerRow: {
+    flexDirection: 'row',
+    marginTop: 5,
+    alignItems: 'center',
+    marginBottom: 8,
+    justifyContent: 'center'
   },
   tileLowerLeft: {
     width: 60,
@@ -285,9 +280,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between'
   },
   tileStoreHoursIcon: {
-    fontFamily: Styles.fonts.awesomeRegular,
-    fontSize: 12,
-    marginRight: 5
+    marginRight: 2,
+    marginLeft: 10
   },
   tileStoreRatingWrapper: {
     justifyContent: 'center',
@@ -306,11 +300,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   tileStoreHoursText: {
-    fontSize: 12
+    fontSize: 11
   },
   tileFavoritesWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center'
+    position: 'absolute',
+    zIndex: 99,
+    top: 10,
+    right: 20
   },
   tileFavorites: {},
   tileFavoritesIcon: {
@@ -324,18 +320,46 @@ const styles = StyleSheet.create({
   },
   tileNumbersWrapper: {
     marginLeft: 5,
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center'
   },
+  offerQuantityIcon: {
+    marginRight: 2
+  },
+  distanceWrapper: {
+    position: 'absolute',
+    bottom: '10%',
+    alignItems: 'center',
+    left: 10,
+    paddingHorizontal: 10,
+    flexDirection: 'row'
+  },
+  mapIcon: {
+    transform: [{translateX: -3}, {translateY: -1}]
+  },
+  locationName: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    lineHeight: 12,
+    color: '#FFF',
+    marginRight: 3
+  },
   tileNumbersText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 18
+    fontSize: 12,
+    lineHeight: 12,
+    fontWeight: 'bold',
+    color: Styles.colors.medBlue3
   },
   tileCaptionText: {
-    fontSize: 10
+    fontSize: 11,
+    fontWeight: 'bold',
+    color: Styles.colors.textGrey
   },
-  reminderText: {
-    width: 250,
-    textAlign: 'center'
+  storeDistance: {
+    fontSize: 11,
+    lineHeight: 11,
+    fontWeight: 'bold',
+    color: Styles.colors.medBlue3
   }
 })
