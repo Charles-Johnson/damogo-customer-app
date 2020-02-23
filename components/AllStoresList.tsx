@@ -1,605 +1,513 @@
-import React, { ReactElement } from 'react';
+import React, {ReactElement} from 'react'
 import {
-    StyleSheet,
-    TouchableOpacity,
-    View,
-    FlatList,
-    Image,
-    BackHandler,
-} from 'react-native';
-import Analytics from 'appcenter-analytics';
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  FlatList,
+  Image,
+  BackHandler
+} from 'react-native'
+import Analytics from 'appcenter-analytics'
 
-import Styles from './common/Styles';
-import Config from './common/Config';
-import Header from './common/Header';
-import DGText from './common/DGText';
-import DGTextInput from './common/DGTextInput';
-import DGFavorites from './common/DGFavorites';
-import FilterModal from './common/FilterModal';
-import DGToastMessage from './common/DGToastMessage';
+import Styles from './common/Styles'
+import Config from './common/Config'
+import Header from './common/Header'
+import DGText from './common/DGText'
+import DGTextInput from './common/DGTextInput'
+import DGFavorites from './common/DGFavorites'
+import FilterModal from './common/FilterModal'
+import DGToastMessage from './common/DGToastMessage'
 
-import { Store } from './models';
+import {Store} from './models'
 
-import ApiConn from './services/ApiConn';
-import { Navigation, Listener } from './StoreOffers';
+import ApiConn from './services/ApiConn'
+import {Navigation, Listener} from './StoreOffers'
+import StoreItem from './common/StoreItem'
 
 type Props = {
-    navigation: Navigation<{}>;
+  navigation: Navigation<{}>
 }
 
 export default class AllStoresList extends React.Component<Props> {
-
-    state = {
-        refreshing: false,
-        refreshToggle: false,
-        refreshToggleFavs: false,  // Using separate one, because refreshToggle is also tied to the Flatlist.
-        filterVisible: false,
-        showEmpty: false,
-        toastVisible: false,
-        toastMessage: ''
-
+  state = {
+    refreshing: false,
+    refreshToggle: false,
+    refreshToggleFavs: false, // Using separate one, because refreshToggle is also tied to the Flatlist.
+    filterVisible: false,
+    showEmpty: false,
+    toastVisible: false,
+    toastMessage: ''
+  }
+  blurListener: Listener = this.props.navigation.addListener('willBlur', () => {
+    this.backHandler && this.backHandler.remove()
+  })
+  focusListener: Listener = this.props.navigation.addListener(
+    'didFocus',
+    () => {
+      this.backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        this.handleBackPress
+      )
     }
-    blurListener: Listener = this.props.navigation.addListener('willBlur', () => {
-        this.backHandler && this.backHandler.remove()
-    });
-    focusListener: Listener = this.props.navigation.addListener('didFocus', () => {
-        this.backHandler = BackHandler.addEventListener('hardwareBackPress', this.handleBackPress);
-    });
-    exitAllow = false;
-    allFilters = null;
-    backHandler: Listener | null = null;
-    timeOut?: NodeJS.Timeout;
+  )
+  exitAllow = false
+  allFilters = null
+  backHandler: Listener | null = null
+  timeOut?: NodeJS.Timeout
 
-
-    handleBackPress = () => {
-        if (Config.filterSearch) {
-            Config.filterSearch = "";
-            this.setState({ refreshToggle: !this.state.refreshToggle }, () => { this.refreshList(); })
-            return true;
-        } else if (this.exitAllow) {
-            BackHandler.exitApp();
-        }
-        this.toast2Seconds();
-        this.exitAllow = true;
-        setTimeout(() => {
-            this.exitAllow = false
-        }, 3000);
-        return true;
+  handleBackPress = () => {
+    if (Config.filterSearch) {
+      Config.filterSearch = ''
+      this.setState({refreshToggle: !this.state.refreshToggle}, () => {
+        this.refreshList()
+      })
+      return true
+    } else if (this.exitAllow) {
+      BackHandler.exitApp()
     }
-    componentDidMount() {
-        Config.log(3, "AllStoresList: componentDidMount.");
-        // Listen for any changes in the templates list.
-        Config.addOffersUpdatedListener(this.offersUpdatedHandler);  // Can't use an anonymous arrow function here, since we need the reference to remove, later.
+    this.toast2Seconds()
+    this.exitAllow = true
+    setTimeout(() => {
+      this.exitAllow = false
+    }, 3000)
+    return true
+  }
+  componentDidMount() {
+    Config.log(3, 'AllStoresList: componentDidMount.')
+    // Listen for any changes in the templates list.
+    Config.addOffersUpdatedListener(this.offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
-        // TODO
-        if (typeof Config.notificationNavigation === 'function') {
-            Config.notificationNavigation();  // If there was a notification that opened the app, do whatever it needs.
-            Config.notificationNavigation = null;
-        }
+    // TODO
+    if (typeof Config.notificationNavigation === 'function') {
+      Config.notificationNavigation() // If there was a notification that opened the app, do whatever it needs.
+      Config.notificationNavigation = null
     }
+  }
 
-    componentWillUnmount() {
-        Config.log(3, "AllStoresList: componentWillUnmount.");
-        this.backHandler && this.backHandler.remove();
-        this.blurListener && this.blurListener.remove();
-        this.focusListener && this.focusListener.remove();
-        Config.removeOffersUpdatedListener(this.offersUpdatedHandler);  // Should be the same function and reference as when it was added, prior.
+  componentWillUnmount() {
+    Config.log(3, 'AllStoresList: componentWillUnmount.')
+    this.backHandler && this.backHandler.remove()
+    this.blurListener && this.blurListener.remove()
+    this.focusListener && this.focusListener.remove()
+    Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
+  }
+
+  offersUpdatedHandler = () => {
+    // Have to bind here, since the function reference has to be the same when adding and removing.
+    Config.log(3, 'AllStoresList: offersUpdatedHandler: handler: List updated.')
+
+    this.setState({
+      refreshToggle: !this.state.refreshToggle,
+      refreshing: false,
+      showEmpty: Config.allOffers.length === 0
+    }) // Stop the spinner! Refresh page with results!
+  }
+
+  refreshList = () => {
+    Config.log(3, 'AllStoresList: refreshList.')
+
+    this.setState({refreshing: true, showEmpty: false}) // Start the spinner!
+    // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+
+    Config.filterSearch = Config.filterSearch.trim()
+    ApiConn.getStores() // Get new list of uploads from the API server!
+  }
+  toast2Seconds = (message = Config.i18n('backToQuit')) => {
+    if (this.timeOut) {
+      clearTimeout(this.timeOut)
+      this.setState({toastMessage: '', toastVisible: false})
     }
+    this.setState({toastMessage: message, toastVisible: true})
+    this.timeOut = setTimeout(() => {
+      this.setState({toastVisible: false, toastMessage: ''})
+    }, 2500)
+  }
 
-    offersUpdatedHandler = () => {  // Have to bind here, since the function reference has to be the same when adding and removing.
-        Config.log(3, "AllStoresList: offersUpdatedHandler: handler: List updated.");
+  filterPressed = () => {
+    Config.log(3, 'AllStoresList: filterPressed.')
+    Analytics.trackEvent('Filter clicked')
 
-        this.setState({ refreshToggle: !this.state.refreshToggle, refreshing: false, showEmpty: (Config.allOffers.length === 0) });  // Stop the spinner! Refresh page with results!
-    };
+    this.setState({filterVisible: true})
+  }
 
-    refreshList = () => {
-        Config.log(3, "AllStoresList: refreshList.");
+  closeFilter = () => {
+    Config.log(3, 'AllStoresList: closeFilter.')
+    Config.log(
+      5,
+      'AllStoresList: closeFilter: filters:',
+      JSON.parse(Config.filters)
+    )
+    Analytics.trackEvent('Filter closed', {Filters: Config.filters})
 
-        this.setState({ refreshing: true, showEmpty: false, });  // Start the spinner!
-        // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+    // this.allFilters = inFilters;
 
-        Config.filterSearch = Config.filterSearch.trim();
-        ApiConn.getStores();  // Get new list of uploads from the API server!
-    };
-    toast2Seconds = (message = Config.i18n('backToQuit')) => {
-        if (this.timeOut) {
-            clearTimeout(this.timeOut);
-            this.setState({ toastMessage: "", toastVisible: false })
-        }
-        this.setState({ toastMessage: message, toastVisible: true })
-        this.timeOut = setTimeout(() => {
-            this.setState({ toastVisible: false, toastMessage: '' })
-        }, 2500);
-    }
+    this.setState({filterVisible: false})
 
-    filterPressed = () => {
-        Config.log(3, "AllStoresList: filterPressed.");
-        Analytics.trackEvent("Filter clicked");
+    this.refreshList()
+  }
 
-        this.setState({ filterVisible: true });
-    };
+  renderHeaderTitle() {
+    Config.log(3, 'AllStoresList: renderHeaderTitle.')
+    return (
+      <DGTextInput
+        styleWrapper={styles.searchHeader}
+        style={styles.searchText}
+        placeholder={Config.i18n('headerSearchPlaceholder')}
+        onChangeText={(inStr: string) => {
+          Config.filterSearch = inStr
+          this.setState({refreshToggle: !this.state.refreshToggle})
+        }}
+        onEndEditing={this.refreshList}
+        value={Config.filterSearch}
+        icon={'\uf002'}
+        iconWrapperStyle={{width: 25, paddingLeft: 7}}
+        iconRight={'\uf00d'}
+        iconRightWrapperStyle={{width: 20}}
+        iconRightClick={() => {
+          Config.filterSearch = ''
+          this.refreshList()
+        }}
+        maxLength={50}
+      />
+    )
+  }
 
-    closeFilter = () => {
-        Config.log(3, "AllStoresList: closeFilter.");
-        Config.log(5, "AllStoresList: closeFilter: filters:", JSON.parse(Config.filters));
-        Analytics.trackEvent("Filter closed", { "Filters": Config.filters });
+  render() {
+    const {navigation} = this.props
+    Config.log(5, 'AllStoresList: render,')
 
-        // this.allFilters = inFilters;
-
-        this.setState({ filterVisible: false });
-
-        this.refreshList();
-    };
-
-    renderHeaderTitle() {
-        Config.log(3, "AllStoresList: renderHeaderTitle.");
-        return (
-            <DGTextInput
-                styleWrapper={styles.searchHeader}
-                style={styles.searchText}
-                placeholder={Config.i18n("headerSearchPlaceholder")}
-                onChangeText={(inStr: string) => { Config.filterSearch = inStr; this.setState({ refreshToggle: !this.state.refreshToggle, }); }}
-                onEndEditing={this.refreshList}
-                value={Config.filterSearch}
-                icon={'\uf002'}
-                iconWrapperStyle={{ width: 25, paddingLeft: 7, }}
-                iconRight={'\uf00d'}
-                iconRightWrapperStyle={{ width: 20 }}
-                iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
-                maxLength={50}
-            />
-        );
-    }
-
-    renderListItem = ({ item }: { item: Store, }) => {
-        // Config.log(5, "AllStoresList: renderListItem: listItem.item:", listItem.item);
-
-        let tilePic = item.image_path ? { uri: Config.apiUrl + item.image_path, } : Config.images.noFoodPic;
-
-        let rating = 5;  // For alpha, all reviews are 5 stars!
-        // let rating = thisItem.rating;
-        // if (!isNaN(rating)) { rating = Math.round(parseFloat(rating) * 10) / 10; }  // Try to make the rating only have 1 decimal place.
-        // Config.log(5, "AllStoresList: renderListItem: rating:", rating);
-
-        let tileOverlay: ReactElement | null = null;
-        let picOverlay: ReactElement | null = null;
-        const offer = item.offerInfo.cheapestOffer;
-        if (!offer) {  // Using offerInfo.cheapestOffer to see if the icon needs to be greyed out. Sold out offers have cheapestOffer undefined.
-            let totalText = Config.i18n("overlaySoldOut");  // Assuming it is sold out.
-
-            tileOverlay = (<View style={styles.thisItemNoItemsOverlay} />);
-
-            picOverlay = (
-                <View style={styles.thisPicNoItemsOverlay}>
-                    <DGText style={styles.itemPriceSale}>{totalText}</DGText>
-                </View>
-            );
-        }
-        else {
-            picOverlay = (
-                <View style={styles.tilePicPriceOverlay}>
-                    <View style={styles.itemDiscountRibbon}>
-                        <View style={styles.itemPriceRibbonMain}>
-                            <DGText style={styles.itemPriceDiscount}>{Math.round(offer.discount)}%</DGText>
-                        </View>
-                        <View style={styles.itemPriceRibbonBottom}>
-                            {/* <View style={styles.itemPriceRibbonTail} />
-                            <View style={[styles.itemPriceRibbonTail, styles.itemPriceRibbonTailRight]} /> */}
-                        </View>
-                    </View>
-                    <View style={styles.itemPriceOriginalWrapper}>
-                        <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [offer.original_price.toString()])}</DGText>
-                    </View>
-                    <View style={styles.itemPriceSaleWrapper}>
-                        <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [offer.sale_price.toString()])}</DGText>
-                    </View>
-                </View>
-            );
-        }
-
-        return (
+    return (
+      <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+        <Header
+          left="drawer"
+          title={this.renderHeaderTitle()}
+          right={{
+            // icon: '\uf0b0',
+            icon: Config.images.filterIcon,
+            onPress: this.filterPressed
+          }}
+        />
+        {/* TODO detect visible or not */}
+        {/* 2 condition screen seen and article seen for close and close forever */}
+        {/* {(JSON.parse(Config.news).article_seen === "no") ? < DGPopUpNews /> : null} */}
+        {this.state.toastVisible ? (
+          <DGToastMessage message={this.state.toastMessage} />
+        ) : null}
+        <View style={[Styles.common.mainBody, styles.mainBody]}>
+          {this.state.filterVisible ? (
+            <FilterModal filters={this.allFilters} onClose={this.closeFilter} />
+          ) : null}
+          {this.state.showEmpty ? (
             <TouchableOpacity
-                style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
-                onPress={() => {
-                    this.props.navigation.navigate("StoreOffers", { store_id: item.store_id, });
-                    Analytics.trackEvent("Store clicked", { "store name": item.store_name.toString(), "orders": item.offerInfo.offer_qty.toString() });
-                }}>
-                <View style={styles.tileInnerWrapper}>
-                    <View style={styles.tileUpper}>
-                        <Image style={styles.tilePic} source={tilePic} />
-                        {picOverlay}
-                    </View>
-                    <View style={styles.tileLower}>
-                        <View style={styles.tileLowerTop}>
-                            <View>
-                                <DGText style={styles.tileStoreNameText}>{Config.i18nName(item.store_name)}</DGText>
-                            </View>
-                            <View style={styles.tileStoreHours}>
-                                <PickupText store={item} />
-                            </View>
-                        </View>
-                        <View style={styles.tileLowerBottom}>
-                            <View style={styles.tileLowerLeft}>
-                                <View style={styles.tileStoreLeftWrapper}>
-                                    {/* <View style={styles.tileStoreRatingWrapper}>
-                                        <DGText style={styles.tileStoreRatingIcon}>{'\uf005'}</DGText>
-                                        <DGText style={styles.tileStoreRatingText}>{rating}</DGText>
-                                    </View> */}
-                                    <View style={styles.tileFavoritesWrapper}>
-                                        <DGFavorites
-                                            style={styles.tileFavorites}
-                                            iconStyle={styles.tileFavoritesIcon}
-                                            store={item}
-                                        />
-                                    </View>
-                                </View>
-                            </View>
-                            <View style={styles.tileLowerRight}>
-                                <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{item.offerInfo.offer_qty}</DGText>
-                                    <DGText style={styles.tileCaptionText}>{Config.i18n("storeOffers")}</DGText>
-                                </View>
-                                <View style={styles.tileNumbersWrapper}>
-                                    <DGText style={styles.tileNumbersText}>{(item.distance > 99) ? '99+' : item.distance.toFixed(1)}</DGText>
-                                    <DGText style={styles.tileCaptionText}>{Config.i18n("storeDistance")}</DGText>
-                                </View>
-                            </View>
-                        </View>
-                    </View>
-                </View>
-                {tileOverlay}
+              style={{marginTop: 20}}
+              onPress={this.filterPressed}>
+              <View>
+                <DGText style={styles.reminderText}>
+                  {Config.i18n('emptyOffersList')}
+                </DGText>
+              </View>
             </TouchableOpacity>
-        );
-    }
-
-    render() {
-        Config.log(5, "AllStoresList: render,");
-
-        return (
-            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header
-                    left="drawer"
-                    title={this.renderHeaderTitle()}
-                    right={{
-                        // icon: '\uf0b0',
-                        icon: Config.images.filterIcon,
-                        onPress: this.filterPressed,
-                    }}
-                />
-                {/* TODO detect visible or not */}
-                {/* 2 condition screen seen and article seen for close and close forever */}
-                {/* {(JSON.parse(Config.news).article_seen === "no") ? < DGPopUpNews /> : null} */}
-                {this.state.toastVisible ? <DGToastMessage message={this.state.toastMessage} /> : null}
-                <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    {(this.state.filterVisible) ? (
-                        <FilterModal
-                            filters={this.allFilters}
-                            onClose={this.closeFilter}
-                        />
-                    ) : null}
-                    {(this.state.showEmpty) ? (
-                        <TouchableOpacity
-                            style={{ marginTop: 20 }}
-                            onPress={this.filterPressed}>
-                            <View>
-                                <DGText style={styles.reminderText}>
-                                    {Config.i18n("emptyOffersList")}
-                                </DGText>
-                            </View>
-                        </TouchableOpacity>
-                    ) : (
-                            <FlatList
-                                style={styles.flatList}
-                                data={Config.allOffers}
-                                renderItem={this.renderListItem}
-                                keyExtractor={(store: Store) => store.store_id.toString()}
-                                extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                                onRefresh={this.refreshList}  // For pull-down refreshing.
-                                refreshing={this.state.refreshing}
-                                numColumns={2}
-                            />
-                        )}
-                </View>
-            </View >
-        );
-    }
+          ) : (
+            <FlatList
+              style={styles.flatList}
+              data={Config.allOffers}
+              renderItem={({item}) => <StoreItem {...{item, navigation}} />}
+              keyExtractor={(store: Store) => store.store_id.toString()}
+              extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
+              onRefresh={this.refreshList} // For pull-down refreshing.
+              refreshing={this.state.refreshing}
+            />
+          )}
+        </View>
+      </View>
+    )
+  }
 }
 
-const PickupText = (props: { store: Store }) => props.store.offerInfo.offer_qty
-    ?
-    (<React.Fragment>
-        <DGText style={styles.tileStoreHoursIcon}>{'\uf017'}</DGText>
-        <DGText style={styles.tileStoreHoursText}>{props.store.displayOpeningTime(Config)}</DGText>
-    </React.Fragment>
-    )
-    : null
-
 const styles = StyleSheet.create({
-    mainContainer: {
-        backgroundColor: 'rgb(240, 255, 255)'
-    },
-    searchHeader: {
-        flex: 1,
-        // width: '100%',
-        fontSize: 12,
-    },
-    searchText: {
-        flex: 1,
-        fontSize: 12,
-    },
-    mainBody: {
-        padding: 3,
-        paddingBottom: 0,
-        // backgroundColor: 'red',
-    },
-    flatList: {
-        // padding: 10,  // Padding on the FlatList cancels out the centering. Annoying.
-        width: '100%',
-        // backgroundColor: 'lime',
-    },
-    tileOuterWrapper: {
-        flex: 1 / 2,  // To fix the last row, if there are not enough components to fill the row.
-        borderTopWidth: 0,  // Sometimes the drop shadow doesn't show unless there's a border.
-        elevation: 5,
-        margin: 5,
-        // marginVertical: 5,
-    },
-    tileInnerWrapper: {
-        flex: 1,
-        // margin: 5,
-        // padding: 5,
-        // width: '50%',
-        // backgroundColor: 'cyan',
-        padding: 5,
-        // borderWidth: 1, borderColor: Styles.colors.separatorGrey,
-        backgroundColor: Styles.colors.backgroundWhite,
-    },
-    tileUpper: {
-        // height: 125,
-        justifyContent: 'center',
-        alignItems: 'center',
-        // backgroundColor: 'pink',
-    },
-    tilePic: {
-        height: 100,
-        // height: 200,
-        width: '100%',
-        // backgroundColor: 'green',
-    },
-    thisItemNoItemsOverlay: {
-        position: 'absolute',
-        width: '100%',
-        height: '100%',
-        backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    thisPicNoItemsOverlay: {
-        position: 'absolute',
-        width: '100%',
-        height: '100%',
-        // backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    thisPicNoItemsText: {
-        marginTop: 50,
-        color: Styles.colors.textWhite,
-        // color: Styles.colors.textBlue,
-    },
-    tilePicPriceOverlay: {
-        position: 'absolute',
-        height: '100%',
-        width: '100%',
-        // backgroundColor: Styles.colors.whiteOverlay,
-        // justifyContent: 'center',
-        // alignItems: 'center',
-        // flexDirection: 'row',
-        // bottom: 10,
-        // height: 30,
-    },
-    itemDiscountRibbon: {
-        position: 'absolute',
-        top: 0,
-        left: 10,
-        width: 26,
-        height: 60,
-        justifyContent: 'flex-start',
-        alignItems: 'center',
-    },
-    itemPriceRibbonMain: {
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: 25,
-        width: '100%',
-        backgroundColor: Styles.colors.backgroundBlue,
-    },
-    itemPriceRibbonBottom: {
-        // flexDirection: 'row',
-        width: 0,
-        height: 0,
-        backgroundColor: 'transparent',
-        borderStyle: 'solid',
-        borderRightWidth: 13,
-        borderRightColor: Styles.colors.backgroundBlue,
-        borderLeftWidth: 13,
-        borderLeftColor: Styles.colors.backgroundBlue,
-        borderBottomWidth: 13,
-        borderBottomColor: 'transparent',
-    },
-    // itemPriceRibbonTail: {
-    //     width: 0,
-    //     height: 0,
-    //     backgroundColor: 'transparent',
-    //     borderStyle: 'solid',
-    //     borderRightWidth: 13,
-    //     borderRightColor: 'transparent',
-    //     borderTopWidth: 13,
-    //     borderTopColor: Styles.colors.backgroundBlue,
-    // },
-    // itemPriceRibbonTailRight: {
-    //     transform: [{ rotate: '180deg' }],
-    // },
-    itemPriceDiscount: {
-        textAlign: 'center',
-        fontSize: 11,
-        color: Styles.colors.textWhite,
-        // textAlign: 'right',
-        // paddingRight: 5,
-        // fontSize: 10,
-    },
-    itemPriceSaleWrapper: {
-        position: 'absolute',
-        bottom: 5,
-        right: 10,
-        backgroundColor: Styles.colors.backgroundBlue,
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 7,
-        // paddingVertical: 0,
-        borderRadius: 20,
-        // borderWidth: 1, borderColor: 'red',
-        // justifyContent: 'flex-end',
-        // alignItems: 'flex-end',
-    },
-    noOffersOverlayWrapper: {
-        position: 'absolute',
-        // transform: [{ rotate: '45deg' }],
-        backgroundColor: 'red',
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 12,
-        paddingVertical: 2,
-        borderRadius: 20,
-    },
-    itemPriceSale: {
-        // fontFamily: Styles.fonts.mainFontBold,
-        // marginRight: 5,
-        fontSize: 20,
-        color: Styles.colors.textWhite,
-        // backgroundColor: 'red',
-        // lineHeight: 30,
-        // color: Styles.colors.textBlue,
-        // color: Styles.colors.textWhite,
-    },
-    itemPriceOriginalWrapper: {
-        position: 'absolute',
-        bottom: 27,
-        right: 7,
-        backgroundColor: Styles.colors.backgroundWhite,
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 5,
-        // paddingVertical: 3,
-        borderRadius: 20,
-        // borderWidth: 1, borderColor: 'green',
-    },
-    itemPriceOriginal: {
-        fontSize: 12,
-        // lineHeight: 20,
-        textDecorationLine: 'line-through',
-        textDecorationStyle: 'solid',
-        color: Styles.colors.textBlue,
-        // textDecorationColor: 'red',
-    },
-    tileStoreNameText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 16,
-    },
-    tileLower: {
-        // flexDirection: 'row',
-        // height: 90,
-        paddingTop: 5,
-        // backgroundColor: Styles.colors.backgroundWhite,
-        // backgroundColor: 'yellow',
-    },
-    tileLowerTop: {
-
-    },
-    tileLowerBottom: {
-        flexDirection: 'row',
-        // backgroundColor: 'pink',
-    },
-    tileLowerLeft: {
-        // flex: 1,
-        width: 60,
-        marginRight: 5,
-        // backgroundColor: 'yellow',
-    },
-    tileStoreLeftWrapper: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-    },
-    tileStoreHoursIcon: {
-        fontFamily: Styles.fonts.awesomeRegular,
-        fontSize: 12,
-        marginRight: 5,
-    },
-    tileStoreRatingWrapper: {
-        // flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    tileStoreRatingIcon: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        color: Styles.colors.lightBlue2,
-        fontSize: 14,
-        // marginRight: 5,
-    },
-    tileStoreRatingText: {
-        color: Styles.colors.lightBlue2,
-        fontSize: 12,
-    },
-    tileStoreHours: {
-        flexDirection: 'row',
-    },
-    tileStoreHoursText: {
-        fontSize: 12,
-    },
-    tileFavoritesWrapper: {
-        // position: 'absolute',
-        // top: 20,
-        // right: 30,
-        // marginLeft: 15,
-        justifyContent: 'center',
-        alignItems: 'center',
-        // backgroundColor: 'green',
-    },
-    tileFavorites: {
-        // flexDirection: 'row',
-    },
-    tileFavoritesIcon: {
-        fontSize: 16,
-    },
-    tileLowerRight: {
-        flex: 1,
-        // height: '100%',
-        flexDirection: 'row',
-        // justifyContent: 'space-around',
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        // backgroundColor: 'cyan',
-    },
-    tileNumbersWrapper: {
-        // flex: 1,
-        // height: '100%',
-        marginLeft: 5,
-        justifyContent: 'center',
-        alignItems: 'center',
-        // width: 30,
-        // backgroundColor: 'green',
-    },
-    tileNumbersText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        // fontSize: 20,
-        fontSize: 18,
-    },
-    tileCaptionText: {
-        // fontFamily: Styles.fonts.mainFontBold,
-        fontSize: 10,
-    },
-    reminderText: {
-        width: 250,
-        textAlign: 'center',
-    },
-});
+  mainContainer: {
+    backgroundColor: 'rgb(240, 255, 255)'
+  },
+  searchHeader: {
+    flex: 1,
+    // width: '100%',
+    fontSize: 12
+  },
+  searchText: {
+    flex: 1,
+    fontSize: 12
+  },
+  mainBody: {
+    padding: 3,
+    paddingBottom: 0
+    // backgroundColor: 'red',
+  },
+  flatList: {
+    // padding: 10,  // Padding on the FlatList cancels out the centering. Annoying.
+    width: '100%'
+    // backgroundColor: 'lime',
+  },
+  tileOuterWrapper: {
+    flex: 1 / 2, // To fix the last row, if there are not enough components to fill the row.
+    borderTopWidth: 0, // Sometimes the drop shadow doesn't show unless there's a border.
+    elevation: 5,
+    margin: 5
+    // marginVertical: 5,
+  },
+  tileInnerWrapper: {
+    flex: 1,
+    // margin: 5,
+    // padding: 5,
+    // width: '50%',
+    // backgroundColor: 'cyan',
+    padding: 5,
+    // borderWidth: 1, borderColor: Styles.colors.separatorGrey,
+    backgroundColor: Styles.colors.backgroundWhite
+  },
+  tileUpper: {
+    // height: 125,
+    justifyContent: 'center',
+    alignItems: 'center'
+    // backgroundColor: 'pink',
+  },
+  tilePic: {
+    height: 100,
+    // height: 200,
+    width: '100%'
+    // backgroundColor: 'green',
+  },
+  thisItemNoItemsOverlay: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    backgroundColor: Styles.colors.whiteOverlay, // Overlay now is on the whole tile, not just the pic.
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  thisPicNoItemsOverlay: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    // backgroundColor: Styles.colors.whiteOverlay,  // Overlay now is on the whole tile, not just the pic.
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  thisPicNoItemsText: {
+    marginTop: 50,
+    color: Styles.colors.textWhite
+    // color: Styles.colors.textBlue,
+  },
+  tilePicPriceOverlay: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%'
+    // backgroundColor: Styles.colors.whiteOverlay,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    // flexDirection: 'row',
+    // bottom: 10,
+    // height: 30,
+  },
+  itemDiscountRibbon: {
+    position: 'absolute',
+    top: 0,
+    left: 10,
+    width: 26,
+    height: 60,
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  },
+  itemPriceRibbonMain: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 25,
+    width: '100%',
+    backgroundColor: Styles.colors.backgroundBlue
+  },
+  itemPriceRibbonBottom: {
+    // flexDirection: 'row',
+    width: 0,
+    height: 0,
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
+    borderRightWidth: 13,
+    borderRightColor: Styles.colors.backgroundBlue,
+    borderLeftWidth: 13,
+    borderLeftColor: Styles.colors.backgroundBlue,
+    borderBottomWidth: 13,
+    borderBottomColor: 'transparent'
+  },
+  // itemPriceRibbonTail: {
+  //     width: 0,
+  //     height: 0,
+  //     backgroundColor: 'transparent',
+  //     borderStyle: 'solid',
+  //     borderRightWidth: 13,
+  //     borderRightColor: 'transparent',
+  //     borderTopWidth: 13,
+  //     borderTopColor: Styles.colors.backgroundBlue,
+  // },
+  // itemPriceRibbonTailRight: {
+  //     transform: [{ rotate: '180deg' }],
+  // },
+  itemPriceDiscount: {
+    textAlign: 'center',
+    fontSize: 11,
+    color: Styles.colors.textWhite
+    // textAlign: 'right',
+    // paddingRight: 5,
+    // fontSize: 10,
+  },
+  itemPriceSaleWrapper: {
+    position: 'absolute',
+    bottom: 5,
+    right: 10,
+    backgroundColor: Styles.colors.backgroundBlue,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 7,
+    // paddingVertical: 0,
+    borderRadius: 20
+    // borderWidth: 1, borderColor: 'red',
+    // justifyContent: 'flex-end',
+    // alignItems: 'flex-end',
+  },
+  noOffersOverlayWrapper: {
+    position: 'absolute',
+    // transform: [{ rotate: '45deg' }],
+    backgroundColor: 'red',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 2,
+    borderRadius: 20
+  },
+  itemPriceSale: {
+    // fontFamily: Styles.fonts.mainFontBold,
+    // marginRight: 5,
+    fontSize: 20,
+    color: Styles.colors.textWhite
+    // backgroundColor: 'red',
+    // lineHeight: 30,
+    // color: Styles.colors.textBlue,
+    // color: Styles.colors.textWhite,
+  },
+  itemPriceOriginalWrapper: {
+    position: 'absolute',
+    bottom: 27,
+    right: 7,
+    backgroundColor: Styles.colors.backgroundWhite,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 5,
+    // paddingVertical: 3,
+    borderRadius: 20
+    // borderWidth: 1, borderColor: 'green',
+  },
+  itemPriceOriginal: {
+    fontSize: 12,
+    // lineHeight: 20,
+    textDecorationLine: 'line-through',
+    textDecorationStyle: 'solid',
+    color: Styles.colors.textBlue
+    // textDecorationColor: 'red',
+  },
+  tileStoreNameText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: 16
+  },
+  tileLower: {
+    // flexDirection: 'row',
+    // height: 90,
+    paddingTop: 5
+    // backgroundColor: Styles.colors.backgroundWhite,
+    // backgroundColor: 'yellow',
+  },
+  tileLowerTop: {},
+  tileLowerBottom: {
+    flexDirection: 'row'
+    // backgroundColor: 'pink',
+  },
+  tileLowerLeft: {
+    // flex: 1,
+    width: 60,
+    marginRight: 5
+    // backgroundColor: 'yellow',
+  },
+  tileStoreLeftWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  tileStoreHoursIcon: {
+    fontFamily: Styles.fonts.awesomeRegular,
+    fontSize: 12,
+    marginRight: 5
+  },
+  tileStoreRatingWrapper: {
+    // flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  tileStoreRatingIcon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    color: Styles.colors.lightBlue2,
+    fontSize: 14
+    // marginRight: 5,
+  },
+  tileStoreRatingText: {
+    color: Styles.colors.lightBlue2,
+    fontSize: 12
+  },
+  tileStoreHours: {
+    flexDirection: 'row'
+  },
+  tileStoreHoursText: {
+    fontSize: 12
+  },
+  tileFavoritesWrapper: {
+    // position: 'absolute',
+    // top: 20,
+    // right: 30,
+    // marginLeft: 15,
+    justifyContent: 'center',
+    alignItems: 'center'
+    // backgroundColor: 'green',
+  },
+  tileFavorites: {
+    // flexDirection: 'row',
+  },
+  tileFavoritesIcon: {
+    fontSize: 16
+  },
+  tileLowerRight: {
+    flex: 1,
+    // height: '100%',
+    flexDirection: 'row',
+    // justifyContent: 'space-around',
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+    // backgroundColor: 'cyan',
+  },
+  tileNumbersWrapper: {
+    // flex: 1,
+    // height: '100%',
+    marginLeft: 5,
+    justifyContent: 'center',
+    alignItems: 'center'
+    // width: 30,
+    // backgroundColor: 'green',
+  },
+  tileNumbersText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    // fontSize: 20,
+    fontSize: 18
+  },
+  tileCaptionText: {
+    // fontFamily: Styles.fonts.mainFontBold,
+    fontSize: 10
+  },
+  reminderText: {
+    width: 250,
+    textAlign: 'center'
+  }
+})
