@@ -2,7 +2,6 @@ import React from 'react'
 import {
   StyleSheet,
   View,
-  TouchableOpacity,
   Alert,
   KeyboardAvoidingView,
   ScrollView,
@@ -21,6 +20,7 @@ import ApiConn from './services/ApiConn'
 
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGCheckbox from './common/DGCheckbox'
+import Back from './common/Back'
 
 const emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
 
@@ -201,15 +201,10 @@ export default class Login extends React.Component {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
           <KeyboardAvoidingView
-            style={{flex: 1, backgroundColor: Styles.colors.backgroundWhite}}
+            style={styles.container}
             behavior="padding"
             enabled={keyboardAvoid}>
-            <TouchableOpacity
-              style={styles.header}
-              onPress={() => this.props.navigation.goBack()}>
-              <DGText style={styles.headerText}>{'\uf053'}</DGText>
-            </TouchableOpacity>
-
+            <Back />
             <View style={styles.formWrapper}>
               <DGText style={Styles.common.mainTitle}>
                 {Config.i18n('signUpHeader')}
@@ -224,7 +219,6 @@ export default class Login extends React.Component {
               <View style={styles.inputWrapper}>
                 <DGTextInputNew
                   label={Config.i18n('placeholderName')}
-                  style={styles.textInputs}
                   value={this.state.fullName}
                   onChangeText={val => this.setState({fullName: val})}
                   onEndEditing={() =>
@@ -239,7 +233,6 @@ export default class Login extends React.Component {
                 />
                 <DGTextInputNew
                   label={Config.i18n('emailLoginEmail')}
-                  style={styles.textInputs}
                   value={this.state.email}
                   onChangeText={inStr => {
                     this.setState({email: inStr.replace(/\s/g, '')})
@@ -257,7 +250,6 @@ export default class Login extends React.Component {
                 />
                 <DGTextInputNew
                   label={Config.i18n('emailLoginPassword')}
-                  style={styles.textInputs}
                   value={this.state.password}
                   onChangeText={val => this.setState({password: val})}
                   onEndEditing={() =>
@@ -273,7 +265,6 @@ export default class Login extends React.Component {
                 />
                 <DGTextInputNew
                   label={Config.i18n('signupCheckPasswordTitle')}
-                  style={styles.textInputs}
                   value={this.state.confirm}
                   onChangeText={val => this.setState({confirm: val})}
                   onEndEditing={() =>
@@ -316,73 +307,20 @@ export default class Login extends React.Component {
 }
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'blue',
-  },
-  header: {
-    height: 50,
-    width: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20
-    // backgroundColor: 'yellow',
-  },
-  headerText: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    alignSelf: 'flex-start',
-    color: Styles.colors.medBlue3
-  },
+  container: {flex: 1, backgroundColor: Styles.colors.backgroundWhite},
   formWrapper: {
     flex: 1,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center'
   },
-  createWrapper: {
-    // marginTop: 50,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  createText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    color: Styles.colors.textBlue
-  },
   inputWrapper: {
     marginTop: 20,
     width: '80%'
   },
-  textInputs: {
-    // flex: 1,
-    // alignItems: 'center',
-  },
-  textInputsDisabled: {
-    flex: 1,
-    backgroundColor: Styles.colors.midGrey1
-  },
-  passwordHint: {
-    fontSize: 10,
-    color: Styles.colors.textBlue,
-    textAlign: 'right',
-    marginRight: 20
-  },
   agreements: {
     width: '80%',
     marginBottom: 20
-  },
-  settingsRowWrapper: {
-    flexDirection: 'row',
-    marginTop: 10
-  },
-  settingsTextWrapper: {
-    width: 200
-  },
-  settingsText: {
-    fontSize: 14
   },
   signupButton: {
     marginTop: 50,

@@ -8,7 +8,6 @@ import {
   Platform,
   KeyboardAvoidingView,
   ScrollView,
-  Image,
   Linking
 } from 'react-native'
 
@@ -22,10 +21,11 @@ import DGTextInput from './common/DGTextInput'
 import DGButton from './common/DGButton'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
-import PasswordShown from '../assets/svg/eye-line.svg'
-import PasswordHidden from '../assets/svg/eye-off-line.svg'
+import PasswordShown from '../assets/svgs/eye-line.svg'
+import PasswordHidden from '../assets/svgs/eye-off-line.svg'
 
 import {StackActions, NavigationActions} from 'react-navigation'
+import Back from './common/Back'
 
 export default class EmailLogin extends React.Component {
   constructor(props) {
@@ -237,11 +237,7 @@ export default class EmailLogin extends React.Component {
             contentContainerStyle={{flexGrow: 1}}
             style={{width: '100%'}}
             keyboardShouldPersistTaps="handled">
-            <View style={styles.header}>
-              <TouchableOpacity onPress={() => this.props.navigation.goBack()}>
-                <DGText style={styles.headerText}>{'\uf053'}</DGText>
-              </TouchableOpacity>
-            </View>
+            <Back />
             <DGLanguageToggle
               textStyle={{
                 color: Styles.colors.textBlue,
@@ -258,8 +254,7 @@ export default class EmailLogin extends React.Component {
               ]}
               behavior="padding"
               enabled={keyboardAvoid}>
-              <View
-                style={{width: '100%', alignItems: 'center', marginTop: 50}}>
+              <View style={styles.formContent}>
                 <DGText style={Styles.common.mainTitle}>
                   {Config.i18n('emailLoginHeader')}
                 </DGText>
@@ -317,8 +312,7 @@ export default class EmailLogin extends React.Component {
                   </Text>
                 </TouchableOpacity>
               </View>
-              <View
-                style={{marginBottom: 50, width: '100%', alignItems: 'center'}}>
+              <View style={styles.formButtonsWrapper}>
                 <DGButton
                   style={[styles.loginButton, submitDisabled && {opacity: 0.5}]}
                   textStyle={styles.buttonText}
@@ -346,17 +340,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: Styles.colors.backgroundWhite
-  },
-  header: {
-    justifyContent: 'center',
-    margin: 20,
-    marginBottom: 0
-  },
-  headerText: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.medBlue3,
-    alignSelf: 'flex-start'
   },
   loginSection: {
     justifyContent: 'center',
@@ -419,5 +402,7 @@ const styles = StyleSheet.create({
   createButtonText: {
     fontFamily: Styles.fonts.mainFontRegular,
     color: Styles.colors.textBlue
-  }
+  },
+  formContent: {width: '100%', alignItems: 'center', marginTop: 50},
+  formButtonsWrapper: {marginBottom: 50, width: '100%', alignItems: 'center'}
 })
