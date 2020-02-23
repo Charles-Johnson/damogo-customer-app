@@ -44,7 +44,7 @@ export default class Splash extends React.Component {
         } catch (err) {
             Analytics.trackEvent("ERROR: Splash componentDidMount: INIT ", { Error: JSON.stringify(err) })
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err)
-            this.moveTo("Login")
+            this.moveTo("Carousel")
         }
 
         // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
@@ -84,7 +84,7 @@ export default class Splash extends React.Component {
             }
         }
 
-        this.moveTo("Carousel") // All is good -- probably first launch.
+        this.moveTo("Carousel");  // All is good -- probably first launch.
         // this.moveTo("Login") // For testing
     }
 

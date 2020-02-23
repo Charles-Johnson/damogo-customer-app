@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import Svg, { G, Path, ClipPath, Rect, Text as SVGText } from 'react-native-svg';
 
+import Geolocation from '@react-native-community/geolocation';
 import Styles from './common/Styles';
 import Config, { PositiveInteger } from './common/Config';
 import Header from './common/Header';
@@ -100,8 +101,8 @@ export default class StoreMap extends React.Component<Props, State> {
     blurListener = this.props.navigation.addListener('willBlur', () => {
         Config.log(3, "StoreMap: willBlur.");
         if (this.locationWatcher !== null) {
-            navigator.geolocation.clearWatch(this.locationWatcher);
-            navigator.geolocation.stopObserving();
+            Geolocation.clearWatch(this.locationWatcher);
+            Geolocation.stopObserving();
             this.locationWatcher = null;
         }
         this.backHandler && this.backHandler.remove()
@@ -164,7 +165,7 @@ export default class StoreMap extends React.Component<Props, State> {
 
 
 
-        this.locationWatcher = navigator.geolocation.watchPosition(
+        this.locationWatcher = Geolocation.watchPosition(
             (position) => {
                 // Update the app's copies of the lat/lon.
                 Config.lat = position.coords.latitude;
@@ -183,7 +184,7 @@ export default class StoreMap extends React.Component<Props, State> {
 
     componentWillUnmount() {
         Config.log(3, "StoreMap: componentWillUnmount.");
-        if (this.locationWatcher !== null) navigator.geolocation.clearWatch(this.locationWatcher);
+        if (this.locationWatcher !== null) Geolocation.clearWatch(this.locationWatcher);
 
         this.backHandler.remove()
         this.blurListener.remove();

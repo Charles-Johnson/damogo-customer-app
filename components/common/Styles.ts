@@ -62,6 +62,7 @@ const colors = {
     whiteOverlay: "rgba(250, 250, 250, 0.75)",
     carouselBackground: "rgb(21, 185, 255)",
     headerBackground: "rgb(0, 147, 215)",
+    statusBarColor: "#3CC5FF",
     headerText: "rgb(250, 250, 250)",
     footerBackground: "rgb(0, 147, 215)",
     footerText: "rgb(250, 250, 250)",

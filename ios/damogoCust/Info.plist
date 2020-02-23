@@ -62,8 +62,6 @@
 	<string>$(PRODUCT_NAME) would like to use your camera for profile photos.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your location to find you delicious food nearby.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to use your location to find you delicious food nearby.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to save profile photos to your photo gallery.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

@@ -2,10 +2,10 @@
 
 import React, { Component } from 'react';
 import {
-    YellowBox,
+    YellowBox, StatusBar
 } from 'react-native';
 
-import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator } from 'react-navigation'
+import { createDrawerNavigator, createStackNavigator, createBottomTabNavigator, SafeAreaView } from 'react-navigation'
 
 import Config from './components/common/Config';
 import Styles from './components/common/Styles';
@@ -22,7 +22,6 @@ import OfferDetail from './components/OfferDetail';
 import TermsConditions from './components/TermsConditions';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import DGFirstData from './components/common/DGFirstData';
-import { handleBackground } from './components/HOC';
 
 // For MainDrawer
 import Profile from './components/Profile'
@@ -57,68 +56,46 @@ export default class App extends Component {
     render() {
         Config.log(5, "App: render.");
         return (
-            <MainStack ref={(navigatorRef) => {
-                Config.mainNavigation = navigatorRef && navigatorRef._navigation;  // So we can get the top level navigator from deeply nested Stacks.
-            }} />
+            <SafeAreaView style={{ flex: 1, backgroundColor: Styles.colors.statusBarColor }} forceInset={{ bottom: 'never' }}>
+                <StatusBar backgroundColor={Styles.colors.statusBarColor} barStyle={'light-content'} />
+                <MainStack ref={(navigatorRef) => {
+                    Config.mainNavigation = navigatorRef && navigatorRef._navigation; //So we can get the top level navigator from deeply nested Stacks.
+                }}
+                />
+            </SafeAreaView>
+
         );
     }
 }
 
-// type Screen = (props: object) => JSX.Element;
 
-const transformScreens = (transformer: (Screen: Screen) => Screen, routes: { [s: string]: { screen: Screen } | Screen }): { [s: string]: { screen: Screen } } => {
-    Object.keys(routes).map((key) => {
-        if (routes[key].screen) {
-            routes[key].screen = transformer(routes[key].screen);
-        } else {
-            routes[key] = transformer(routes[key]);
+const HomeNav = createBottomTabNavigator({
+    AllStoresList: {
+        screen: AllStoresList,
+        navigationOptions: {
+            tabBarLabel: '\uf02c',
+            // tabBarIcon: <Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, }}>{'\uf02c'}</Text>
         }
-    });
-    return routes;
-}
-
-// These Navigators need to be created in reverse order of appearance!
-// const HomeStack = createStackNavigator(
-//     {
-//         AllStoresList,
-//         AllReceipts,
-//         // EditTemplate,
-//     }, {
-//         initialRouteName: 'AllStoresList',
-//         mode: 'card',
-//         headerMode: 'none',
-//         // cardOverlayEnabled: true,
-//     }
-// );
-
-const HomeNav = createBottomTabNavigator(
-    transformScreens((screen: Screen) => handleBackground(screen, Styles.colors.backgroundBlue, 'light-content'), {
-        AllStoresList: {
-            screen: AllStoresList,
-            navigationOptions: {
-                tabBarLabel: '\uf02c',
-                // tabBarIcon: <Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, }}>{'\uf02c'}</Text>
-            }
-        },
-        StoresMap: {
-            screen: StoresMap,
-            navigationOptions: {
-                tabBarLabel: '\uf5a0',
-            }
-        },
-        AllFavorites: {
-            screen: AllFavorites,
-            navigationOptions: {
-                tabBarLabel: '\uf004',
-            }
-        },
-        AllReceipts: {
-            screen: AllReceipts,
-            navigationOptions: {
-                tabBarLabel: '\uf290',
-            }
-        },
-    }), {
+    },
+    StoresMap: {
+        screen: StoresMap,
+        navigationOptions: {
+            tabBarLabel: '\uf5a0',
+        }
+    },
+    AllFavorites: {
+        screen: AllFavorites,
+        navigationOptions: {
+            tabBarLabel: '\uf004',
+        }
+    },
+    AllReceipts: {
+        screen: AllReceipts,
+        navigationOptions: {
+            tabBarLabel: '\uf290',
+        }
+    },
+}, {
     tabBarOptions: {
         activeTintColor: Styles.colors.textWhite,
         inactiveTintColor: Styles.colors.lightBlue1,
@@ -152,82 +129,78 @@ const MainDrawer = createDrawerNavigator(
                 drawerLabel: "drawerItemOffersTabs",
             }
         },
-        ...transformScreens((screen: Screen) => handleBackground(screen, Styles.colors.backgroundBlue, 'light-content'), {
-            Profile: {
-                screen: Profile,
-                navigationOptions: {
-                    drawerLabel: "drawerItemProfile",
-                }
-            },
-            Settings: {
-                screen: Settings,
-                navigationOptions: {
-                    drawerLabel: "drawerItemSettings",
-                }
-            },
-            CustomerSupport: {
-                screen: CustomerSupport,
-                navigationOptions: {
-                    drawerLabel: "drawerItemCustomerSupport",
-                }
-            },
-            HowToUse: {
-                screen: HowToUse,
-                navigationOptions: {
-                    drawerLabel: "drawerItemHowToUse",
-                }
-            },
-            Faq: {
-                screen: Faq,
-                navigationOptions: {
-                    drawerLabel: "drawerItemFaq",
-                }
-            },
-            TermsConditions: {
-                screen: TermsConditions,
-                navigationOptions: {
-                    drawerLabel: "drawerItemTermsConditions",
-                }
-            },
-            AboutDamogo: {
-                screen: AboutDamogo,
-                navigationOptions: {
-                    drawerLabel: "drawerItemAbout",
-                }
-            },
-            PrivacyPolicy: {
-                screen: PrivacyPolicy,
-                navigationOptions: {
-                    drawerLabel: "drawerItemPrivacy",
-                }
-            },
-            SignOut: {
-                screen: SignOut,
-                navigationOptions: {
-                    drawerLabel: "drawerItemSignOut",
-                }
+        Profile: {
+            screen: Profile,
+            navigationOptions: {
+                drawerLabel: "drawerItemProfile",
             }
-        }),
+        },
+        Settings: {
+            screen: Settings,
+            navigationOptions: {
+                drawerLabel: "drawerItemSettings",
+            }
+        },
+        CustomerSupport: {
+            screen: CustomerSupport,
+            navigationOptions: {
+                drawerLabel: "drawerItemCustomerSupport",
+            }
+        },
+        HowToUse: {
+            screen: HowToUse,
+            navigationOptions: {
+                drawerLabel: "drawerItemHowToUse",
+            }
+        },
+        Faq: {
+            screen: Faq,
+            navigationOptions: {
+                drawerLabel: "drawerItemFaq",
+            }
+        },
+        TermsConditions: {
+            screen: TermsConditions,
+            navigationOptions: {
+                drawerLabel: "drawerItemTermsConditions",
+            }
+        },
+        AboutDamogo: {
+            screen: AboutDamogo,
+            navigationOptions: {
+                drawerLabel: "drawerItemAbout",
+            }
+        },
+        PrivacyPolicy: {
+            screen: PrivacyPolicy,
+            navigationOptions: {
+                drawerLabel: "drawerItemPrivacy",
+            }
+        },
+        SignOut: {
+            screen: SignOut,
+            navigationOptions: {
+                drawerLabel: "drawerItemSignOut",
+            }
+        }
     }, {
-    contentComponent: handleBackground(SideDrawer, Styles.colors.backgroundBlue, 'light-content'),
-}
+        contentComponent: SideDrawer
+    }
 );
 
 const MainStack = createStackNavigator({
-    Splash: handleBackground(Splash, Styles.colors.splashBackground, 'light-content'),
-    Carousel: handleBackground(Carousel, Styles.colors.carouselBackground, 'light-content'),
+    Splash,
+    Carousel,
     MainDrawer,
-    ...transformScreens((screen: Screen) => handleBackground(screen, Styles.colors.backgroundWhite, 'dark-content'), {
-        Login,
-        EmailLogin,
-        Signup,
-        StoreOffers,
-        OfferDetail,
-        TermsConditions,
-        PrivacyPolicy,
-        DGFirstData,
-        // WelcomeBack,
-    }),
+    Login,
+    EmailLogin,
+    Signup,
+    StoreOffers,
+    OfferDetail,
+    TermsConditions,
+    PrivacyPolicy,
+    DGFirstData,
+    // WelcomeBack,
 },
     {
         initialRouteName: "Splash",

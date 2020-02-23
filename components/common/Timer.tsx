@@ -13,14 +13,14 @@ const Timer = (props: Props) => {
     const [count, setCount] = useState(time)
 
     useEffect(() => {
-        let interval: number = 0
+        let interval: NodeJS.Timeout | undefined = undefined;
         if (count) {
             interval = setInterval(() => setCount((seconds: number) => seconds - 1), 1000)
         } else {
             onStop && onStop()
-            clearInterval(interval)
+            interval && clearInterval(interval)
         }
-        return () => clearInterval(interval)
+        return () => interval && clearInterval(interval)
     }, [count])
 
 
