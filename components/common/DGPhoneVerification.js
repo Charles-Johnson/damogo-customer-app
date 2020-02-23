@@ -1,16 +1,16 @@
 import React from 'react'
 import {
-    View,
-    TouchableOpacity,
-    Text,
-    StyleSheet,
-    Modal,
-    TouchableWithoutFeedback,
-    FlatList,
-    Alert,
-    Dimensions,
+  View,
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  Modal,
+  TouchableWithoutFeedback,
+  FlatList,
+  Alert,
+  Dimensions
 } from 'react-native'
-import { includesStr } from '../utils'
+import {includesStr} from '../utils'
 // import Config from './Config';
 import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
@@ -18,342 +18,470 @@ import Config from './Config'
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import firebase from 'react-native-firebase'
-import { countryCode } from './CountryCode'
+import {countryCode} from './CountryCode'
 import DGButton from './DGButton'
 import ApiConn from '../services/ApiConn'
 import Timer from './Timer'
+
+import BackIcon from '../../assets/svgs/arrow-left.svg'
+import SearchIcon from '../../assets/svgs/search.svg'
+
 const disabledStyle = {
-    borderColor: Styles.colors.midGrey4,
-    color: Styles.colors.midGrey4
+  borderColor: Styles.colors.midGrey4,
+  color: Styles.colors.midGrey4
 }
-const { height } = Dimensions.get('window')
+const {height} = Dimensions.get('window')
 
 export default class DGPhoneVerification extends React.Component {
-    constructor(props) {
-        super(props)
-        this.state = {
-            phoneNum: "", // Number input
-            timerActive: null, // null = otp is not sent yet
-            verificationEditable: false, // disabled/enabled confirm input
-            phoneNumVerification: "", // verification code
-            verificationId: '', // verification id for verification
-            verifiedNumber: false, // display that phone was verified
-            cc: countryCode["Korea, Republic of South Korea"].dial_code,
-            pickerVisible: false,
-            loading: false
-        }
+  constructor(props) {
+    super(props)
+    this.state = {
+      phoneNum: '', // Number input
+      timerActive: null, // null = otp is not sent yet
+      verificationEditable: false, // disabled/enabled confirm input
+      phoneNumVerification: '', // verification code
+      verificationId: '', // verification id for verification
+      verifiedNumber: false, // display that phone was verified
+      cc: countryCode['Korea, Republic of South Korea'].dial_code,
+      pickerVisible: false,
+      loading: false
     }
+  }
 
-    componentDidMount = () => {
-        this.allCountries = Object.keys(countryCode)
-        this.filteredCountries = Object.keys(countryCode)
+  componentDidMount = () => {
+    this.allCountries = Object.keys(countryCode)
+    this.filteredCountries = Object.keys(countryCode)
+  }
+
+  validatePhone = phone => {
+    const trimmedPhone = phone.trim().replace(/\D/g, '')
+    if (trimmedPhone.startsWith('010') || trimmedPhone.startsWith('10')) {
+      return `${this.state.cc}${trimmedPhone.replace(/^0/, '')}`
+    } else {
+      return `${this.state.cc}${trimmedPhone}`
     }
+  }
 
-    validatePhone = (phone) => {
-        const trimmedPhone = phone.trim().replace(/\D/g, "")
-        if (trimmedPhone.startsWith('010') || trimmedPhone.startsWith('10')) {
-            return (`${this.state.cc}${trimmedPhone.replace(/^0/, '')}`)
-        } else {
-            return (`${this.state.cc}${trimmedPhone}`)
-        }
-    }
-
-    confirmCode = () => {
-        this.props.setLoading(true)
-        const { phoneNumVerification, verificationId } = this.state
-        if (phoneNumVerification && verificationId) {
-            const credential = firebase.auth.PhoneAuthProvider.credential(verificationId, phoneNumVerification)
-            if (credential) {
-                firebase.auth().signInWithCredential(credential)
-                    .then((response) => {
-                        response.user.getIdTokenResult()
-                            .then((tokenResult) => {
-                                const { phoneNum } = this.state
-                                const sendPhoneNum = this.validatePhone(phoneNum)
-                                ApiConn.loginCheck(tokenResult.token, sendPhoneNum)
-                                    .then(() => {
-                                        ApiConn.loginRequest(tokenResult.token, true)
-                                            .then((sessionReceived) => {
-                                                Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: sessionReceived:", sessionReceived)
-                                                this.props.onDone(sessionReceived)
-                                            })
-                                    })
-                                    .catch((error) => {
-                                        Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"))
-                                        this.props.setLoading(false)
-                                        Config.log(5, "DGPhoneVerification: loginCheck: loginRequest: cATCH:", error)
-                                    })
-                            })
-                    })
-                    .catch((error) => {
-                        Analytics.trackEvent("ERROR: confirmCode ", { Error: JSON.stringify(error) })
-                        Alert.alert(Config.i18n("alertLoginErrorTitle"), Config.i18n("alertLoginErrorText"))
-                        // console.error(error);
-                    })
-            } else {
-                // TODO: wrong phoneNumVerification
-            }
-        }
-    };
-
-    sendOTP = () => {
-        const { phoneNum } = this.state
-        const sendPhoneNum = this.validatePhone(phoneNum)
-        if (sendPhoneNum) {
-            firebase.auth()
-                .verifyPhoneNumber(sendPhoneNum) // iOS simulator will always use reCAPTCHA
-                .on('state_changed', (phoneAuthSnapshot) => {
-                    const { code, verificationId } = phoneAuthSnapshot
-                    switch (phoneAuthSnapshot.state) {
-                        // ------------------------
-                        //  IOS AND ANDROID EVENTS
-                        // ------------------------
-                        case firebase.auth.PhoneAuthState.CODE_SENT: // or 'sent'
-                            this.setState({ verificationEditable: true, timerActive: true, verificationId: verificationId })
-                            break
-                        case firebase.auth.PhoneAuthState.ERROR: // or 'error'
-                            Alert.alert(Config.i18n('wrongPhoneNumber'))
-                            break
-                        // ---------------------
-                        // ANDROID ONLY EVENTS
-                        // ---------------------
-                        case firebase.auth.PhoneAuthState.AUTO_VERIFY_TIMEOUT: // or 'timeout'
-                            break
-                        case firebase.auth.PhoneAuthState.AUTO_VERIFIED: // or 'verified'
-                            this.setState({ phoneNumVerification: code, verificationId: verificationId }, () => { this.confirmCode() })
-                            break
+  confirmCode = () => {
+    this.props.setLoading(true)
+    const {phoneNumVerification, verificationId} = this.state
+    if (phoneNumVerification && verificationId) {
+      const credential = firebase.auth.PhoneAuthProvider.credential(
+        verificationId,
+        phoneNumVerification
+      )
+      if (credential) {
+        firebase
+          .auth()
+          .signInWithCredential(credential)
+          .then(response => {
+            response.user.getIdTokenResult().then(tokenResult => {
+              const {phoneNum} = this.state
+              const sendPhoneNum = this.validatePhone(phoneNum)
+              ApiConn.loginCheck(tokenResult.token, sendPhoneNum)
+                .then(() => {
+                  ApiConn.loginRequest(tokenResult.token, true).then(
+                    sessionReceived => {
+                      Config.log(
+                        5,
+                        'DGPhoneVerification: loginCheck: loginRequest: sessionReceived:',
+                        sessionReceived
+                      )
+                      this.props.onDone(sessionReceived)
                     }
+                  )
                 })
-        }
-    };
-
-    letter = "Z"
-    renderLetter = (letter) => {
-        if (this.letter !== letter && letter >= "A" && letter <= "Z") {
-            // We need to check if letter belongs to  Set { A, Z } to avoid special character countries
-            this.letter = letter
-            return (
-                <DGText style={{ paddingTop: letter === "A" ? 0 : 30, marginHorizontal: 20, color: Styles.colors.medBlue3, fontWeight: 'bold' }}>{letter}</DGText>
+                .catch(error => {
+                  Alert.alert(
+                    Config.i18n('alertLoginErrorTitle'),
+                    Config.i18n('alertLoginErrorText')
+                  )
+                  this.props.setLoading(false)
+                  Config.log(
+                    5,
+                    'DGPhoneVerification: loginCheck: loginRequest: cATCH:',
+                    error
+                  )
+                })
+            })
+          })
+          .catch(error => {
+            Analytics.trackEvent('ERROR: confirmCode ', {
+              Error: JSON.stringify(error)
+            })
+            Alert.alert(
+              Config.i18n('alertLoginErrorTitle'),
+              Config.i18n('alertLoginErrorText')
             )
-        }
+            // console.error(error);
+          })
+      } else {
+        // TODO: wrong phoneNumVerification
+      }
     }
+  }
 
-    render() {
-        const { timerActive } = this.state
-
-        return (
-            <View style={styles.inputWrapper}>
-                <View style={{ flexDirection: 'row', width: '100%', alignItems: 'flex-end', marginVertical: 10 }}>
-                    <TouchableOpacity style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        height: '100%',
-                        justifyContent: 'center',
-                        borderBottomWidth: 1,
-                        borderBottomColor: Styles.colors.medBlue3,
-                        paddingHorizontal: 3
-                    }}
-                        onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}>
-                        <Text style={{ marginRight: 7, paddingTop: 5 }}>
-                            {this.state.cc}
-                        </Text>
-                        <Text style={{ fontFamily: Styles.fonts.awesomeSolid, color: Styles.colors.medBlue3 }}>
-                            {' \uf0dd'}
-                        </Text>
-                    </TouchableOpacity>
-                    <DGTextInput
-                        styleWrapper={styles.phoneWrapper}
-                        style={{ flex: 1, }}
-                        value={this.state.phoneNum}
-                        onChangeText={(val) => this.setState({ phoneNum: val })}
-                        onEndEditing={() => this.setState({ phoneNum: this.state.phoneNum.trim() })}
-                        placeholder={`${Config.i18n("placeholderPhone")}010-1234-1234`}
-                        keyboardType="numeric"
-                        textContentType='telephoneNumber'
-                        maxLength={20}
-                    />
-                    <View>
-                        <TouchableOpacity onPress={this.sendOTP} disabled={timerActive}>
-                            <DGText style={[styles.sendCodeText, timerActive && disabledStyle]}>{timerActive === null ? Config.i18n('phoneLoginSendOTP') : Config.i18n('phoneLoginResendOTP')}</DGText>
-                        </TouchableOpacity>
-                    </View>
-                </View>
-                {/* <Text style={{ fontSize: 10, alignSelf: 'center' }}>Note: For now we only accept Korean phone numbers</Text> */}
-                <View style={styles.otpWrapper}>
-                    <DGTextInput
-                        style={{ width: '80%' }}
-                        value={this.state.phoneNumVerification}
-                        onChangeText={(val) => this.setState({ phoneNumVerification: val })}
-                        onEndEditing={() => this.setState({ phoneNumVerification: this.state.phoneNumVerification.trim() })}
-                        placeholder={Config.i18n("placeholderPhoneVerification")}
-                        editable={this.state.verificationEditable}
-                        maxLength={20}
-                        styleWrapper={[styles.otpInput, this.state.verificationEditable ? null : styles.textInputsDisabled]}
-                    />
-                    {timerActive &&
-                        <Timer time={300} onStop={() => this.setState({ timerActive: false })} />
-                    }
-                </View>
-
-                {this.state.phoneNumVerification
-                    ? <DGButton
-                        style={styles.loginButton}
-                        textStyle={{ fontSize: 13, fontWeight: 'normal' }}
-                        text={Config.i18n("buttonConfirm")}
-                        onPress={this.confirmCode}
-                        loading={this.state.loading}
-                    />
-                    : <View style={[styles.loginButton, styles.loginButtonDisabled]} />
+  sendOTP = () => {
+    const {phoneNum} = this.state
+    const sendPhoneNum = this.validatePhone(phoneNum)
+    if (sendPhoneNum) {
+      firebase
+        .auth()
+        .verifyPhoneNumber(sendPhoneNum) // iOS simulator will always use reCAPTCHA
+        .on('state_changed', phoneAuthSnapshot => {
+          const {code, verificationId} = phoneAuthSnapshot
+          switch (phoneAuthSnapshot.state) {
+            // ------------------------
+            //  IOS AND ANDROID EVENTS
+            // ------------------------
+            case firebase.auth.PhoneAuthState.CODE_SENT: // or 'sent'
+              this.setState({
+                verificationEditable: true,
+                timerActive: true,
+                verificationId: verificationId
+              })
+              break
+            case firebase.auth.PhoneAuthState.ERROR: // or 'error'
+              Alert.alert(Config.i18n('wrongPhoneNumber'))
+              break
+            // ---------------------
+            // ANDROID ONLY EVENTS
+            // ---------------------
+            case firebase.auth.PhoneAuthState.AUTO_VERIFY_TIMEOUT: // or 'timeout'
+              break
+            case firebase.auth.PhoneAuthState.AUTO_VERIFIED: // or 'verified'
+              this.setState(
+                {phoneNumVerification: code, verificationId: verificationId},
+                () => {
+                  this.confirmCode()
                 }
-                <Modal
-                    animationType="slide"
-                    transparent={true}
-                    visible={this.state.pickerVisible}>
-                    <TouchableOpacity
-                        activeOpacity={1}
-                        onPressOut={() => { this.setState({ pickerVisible: !this.state.pickerVisible }) }}
-                        style={{ alignItems: 'center', justifyContent: 'center', height: '100%', backgroundColor: '#FFFFFF', }}>
-                        <TouchableWithoutFeedback >
-                            <View
-                                style={{ paddingTop: 50, width: '100%', height: '100%', alignItems: 'center', borderRadius: 10, }}>
-                                <DGTextInput
-                                    styleWrapper={{ marginVertical: 10, paddingHorizontal: 40, paddingVertical: 5, borderRadius: 0, backgroundColor: '#FFFFFF', borderTopWidth: 0, borderColor: '#F4F4F4' }}
-                                    value={this.state.searchCC}
-                                    placeholder={Config.i18n("phoneLoginCountryPlaceholder")}
-                                    icon={'\uf053'}
-                                    // style={{ borderTopWidth: 0 }}
-                                    iconClick={() => this.setState({ pickerVisible: !this.state.pickerVisible })}
-                                    iconStyle={{ fontSize: 25, width: 30, color: Styles.colors.medBlue3 }}
-                                    iconWrapperStyle={{ width: 30, }}
-                                    iconRightStyle={{ fontSize: 22, color: Styles.colors.medBlue3 }}
-                                    iconRight={'\uf002'}
-                                    iconRightWrapperStyle={{ width: 30, }}
-                                    // iconRightClick={() => { Config.filterSearch = ""; this.refreshList(); }}
-                                    onChangeText={(currText) => {
-                                        this.setState({ searchCC: currText }, () => {
-                                            this.filteredCountries = this.allCountries.filter(eachItem => includesStr(eachItem, currText) || includesStr(countryCode[eachItem]?.['dial_code'], currText))
-                                            this.setState({ refreshToggle: !this.state.refreshToggle })
-                                        })
-                                    }} />
-                                <FlatList
-                                    // showsVerticalScrollIndicator={false}
-                                    data={this.filteredCountries}
-                                    renderItem={({ item }) =>
-                                        <View>
-                                            {this.renderLetter(item[0])}
-                                            <TouchableOpacity
-                                                style={{ borderBottomColor: Styles.colors.textInputBorder, borderBottomWidth: 0.5, paddingVertical: 15, marginHorizontal: 20, borderColor: '#E8E8E8' }}
-                                                onPress={() => { this.setState({ pickerVisible: !this.state.pickerVisible, cc: countryCode[item].dial_code }) }}>
-                                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', }}>
-                                                    <Text style={{ color: Styles.colors.textGrey, fontSize: 12, fontWeight: 'bold' }}>
-                                                        {item}
-                                                    </Text>
-                                                    <Text style={{ color: 'black', fontWeight: 'bold', fontSize: 12 }}>
-                                                        {countryCode?.[item]?.['dial_code']}
-                                                    </Text>
-                                                </View>
-                                            </TouchableOpacity>
-                                        </View>
-                                    }
-                                    keyExtractor={item => item}
-                                    style={{ marginTop: 15, width: '100%', height: '100%' }}
-                                    contentContainerStyle={{ overflow: 'hidden', borderWidth: 0, }}
-                                    extraData={this.state.refreshToggle}
-                                />
-                            </View>
-                        </TouchableWithoutFeedback>
-                    </TouchableOpacity>
-                </Modal>
-            </View >
-        )
+              )
+              break
+          }
+        })
     }
+  }
+
+  letter = 'Z'
+  renderLetter = letter => {
+    if (this.letter !== letter && letter >= 'A' && letter <= 'Z') {
+      // We need to check if letter belongs to  Set { A, Z } to avoid special character countries
+      this.letter = letter
+      return <DGText style={styles.renderLetterStyle(letter)}>{letter}</DGText>
+    }
+  }
+
+  render() {
+    const {timerActive} = this.state
+
+    return (
+      <View style={styles.mainContainer}>
+        <View style={styles.phoneInnputWrapper}>
+          <TouchableOpacity
+            style={styles.dialCodeWrapper}
+            onPress={() => {
+              this.setState({pickerVisible: !this.state.pickerVisible})
+            }}>
+            <Text style={{marginRight: 7, paddingTop: 5}}>{this.state.cc}</Text>
+            <Text
+              style={{
+                fontFamily: Styles.fonts.awesomeSolid,
+                color: Styles.colors.medBlue3
+              }}>
+              {' \uf0dd'}
+            </Text>
+          </TouchableOpacity>
+          <DGTextInput
+            styleWrapper={styles.phoneWrapper}
+            style={{flex: 1}}
+            value={this.state.phoneNum}
+            onChangeText={val => this.setState({phoneNum: val})}
+            onEndEditing={() =>
+              this.setState({phoneNum: this.state.phoneNum.trim()})
+            }
+            placeholder={`${Config.i18n('placeholderPhone')}010-1234-1234`}
+            keyboardType="numeric"
+            textContentType="telephoneNumber"
+            maxLength={20}
+          />
+          <View>
+            <TouchableOpacity onPress={this.sendOTP} disabled={timerActive}>
+              <DGText
+                style={[styles.sendCodeText, timerActive && disabledStyle]}>
+                {timerActive === null
+                  ? Config.i18n('phoneLoginSendOTP')
+                  : Config.i18n('phoneLoginResendOTP')}
+              </DGText>
+            </TouchableOpacity>
+          </View>
+        </View>
+        <View style={styles.otpWrapper}>
+          <DGTextInput
+            style={{width: '80%'}}
+            value={this.state.phoneNumVerification}
+            onChangeText={val => this.setState({phoneNumVerification: val})}
+            onEndEditing={() =>
+              this.setState({
+                phoneNumVerification: this.state.phoneNumVerification.trim()
+              })
+            }
+            placeholder={Config.i18n('placeholderPhoneVerification')}
+            editable={this.state.verificationEditable}
+            maxLength={20}
+            styleWrapper={[
+              styles.otpInput,
+              this.state.verificationEditable ? null : styles.textInputsDisabled
+            ]}
+          />
+          {timerActive && (
+            <Timer
+              time={300}
+              onStop={() => this.setState({timerActive: false})}
+            />
+          )}
+        </View>
+
+        {this.state.phoneNumVerification ? (
+          <DGButton
+            style={styles.loginButton}
+            textStyle={{fontSize: 13, fontWeight: 'normal'}}
+            text={Config.i18n('buttonConfirm')}
+            onPress={this.confirmCode}
+            loading={this.state.loading}
+          />
+        ) : (
+          <View style={[styles.loginButton, styles.loginButtonDisabled]} />
+        )}
+        <Modal
+          animationType="slide"
+          transparent={true}
+          visible={this.state.pickerVisible}>
+          <TouchableOpacity
+            activeOpacity={1}
+            style={styles.modalMainContainer}
+            onPressOut={() => {
+              this.setState({pickerVisible: !this.state.pickerVisible})
+            }}>
+            <TouchableWithoutFeedback>
+              <View style={styles.modalContent}>
+                <DGTextInput
+                  styleWrapper={styles.searchInput}
+                  value={this.state.searchCC}
+                  placeholder={Config.i18n('phoneLoginCountryPlaceholder')}
+                  icon={<BackIcon />}
+                  // style={{ borderTopWidth: 0 }}
+                  iconClick={() =>
+                    this.setState({pickerVisible: !this.state.pickerVisible})
+                  }
+                  iconWrapperStyle={styles.iconWrapperStyle}
+                  iconRight={<SearchIcon />}
+                  iconRightWrapperStyle={styles.iconRightWrapperStyle}
+                  onChangeText={currText => {
+                    this.setState({searchCC: currText}, () => {
+                      this.filteredCountries = this.allCountries.filter(
+                        eachItem =>
+                          includesStr(eachItem, currText) ||
+                          includesStr(
+                            countryCode[eachItem]?.['dial_code'],
+                            currText
+                          )
+                      )
+                      this.setState({refreshToggle: !this.state.refreshToggle})
+                    })
+                  }}
+                />
+                <FlatList
+                  data={this.filteredCountries}
+                  keyExtractor={item => item}
+                  style={styles.flatListStyle}
+                  contentContainerStyle={styles.contentContainerStyle}
+                  extraData={this.state.refreshToggle}
+                  renderItem={({item}) => (
+                    <View>
+                      {this.renderLetter(item[0])}
+                      <TouchableOpacity
+                        style={styles.countryRowButton}
+                        onPress={() => {
+                          this.setState({
+                            pickerVisible: !this.state.pickerVisible,
+                            cc: countryCode[item].dial_code
+                          })
+                        }}>
+                        <View style={styles.countryRow}>
+                          <Text style={styles.countryName}>{item}</Text>
+                          <Text style={styles.countryCode}>
+                            {countryCode?.[item]?.['dial_code']}
+                          </Text>
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+          </TouchableOpacity>
+        </Modal>
+      </View>
+    )
+  }
 }
 
 const styles = StyleSheet.create({
-    inputWrapper: {
-        // flex: 1,
-        width: '80%',
-        // flexDirection: 'row',
-        alignItems: 'center',
-    },
-    otpWrapper: {
-        borderBottomWidth: 1,
-        flex: 1,
-        width: '100%',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottomColor: Styles.colors.medBlue3,
-    },
-    otpInput: {
-        borderWidth: 0,
-        margin: 0,
-        padding: 0,
-        borderRadius: 0,
-    },
-    phoneWrapper: {
-        width: '90%',
-        flex: 1,
-        borderWidth: 0,
-        borderRadius: 0,
-        margin: 0,
-        marginHorizontal: 10,
-        borderBottomWidth: 1,
-        borderColor: Styles.colors.medBlue3,
-    },
+  dialCodeWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: '100%',
+    justifyContent: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: Styles.colors.medBlue3,
+    paddingHorizontal: 3
+  },
+  mainContainer: {
+    width: '80%',
+    alignItems: 'center'
+  },
+  phoneInnputWrapper: {
+    flexDirection: 'row',
+    width: '100%',
+    alignItems: 'flex-end',
+    marginVertical: 10
+  },
+  otpWrapper: {
+    borderBottomWidth: 1,
+    flex: 1,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomColor: Styles.colors.medBlue3
+  },
+  otpInput: {
+    borderWidth: 0,
+    margin: 0,
+    padding: 0,
+    borderRadius: 0
+  },
+  phoneWrapper: {
+    width: '90%',
+    flex: 1,
+    borderWidth: 0,
+    borderRadius: 0,
+    margin: 0,
+    marginHorizontal: 10,
+    borderBottomWidth: 1,
+    borderColor: Styles.colors.medBlue3
+  },
 
-    iconRightWrapperDisabled: {
-        backgroundColor: Styles.colors.lightBlue1,
-        borderRadius: 5,
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '100%',
-        width: 60,
-        textAlign: 'center',
-        flexDirection: 'row'
-    },
+  iconRightWrapperDisabled: {
+    backgroundColor: Styles.colors.lightBlue1,
+    borderRadius: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    width: 60,
+    textAlign: 'center',
+    flexDirection: 'row'
+  },
 
-    iconWrapper: {
-        width: 35,
-        paddingLeft: 10,
-    },
-    icon: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        fontSize: 18,
-        color: Styles.colors.textBlue,
-    },
-    textInput: {
-        fontFamily: Styles.fonts.mainFontRegular,
-        fontSize: 18,
-        width: '100%',
-        padding: 7,
-    },
-    textInputsDisabled: {
-        color: Styles.colors.midGrey1,
-    },
-    loginButton: {
-        marginTop: height / 20,
-        backgroundColor: Styles.colors.medBlue3,
-        marginBottom: height / 40,
-        height: 40,
-        borderRadius: 8,
-        width: '100%',
-    },
-    loginButtonDisabled: {
-        backgroundColor: 'transparent',
-        opacity: 0,
-    },
-    sendCodeText: {
-        fontSize: 12,
-        letterSpacing: 1,
-        lineHeight: 16,
-        textAlign: 'center',
-        paddingVertical: 10,
-        borderColor: Styles.colors.textGrey,
-        paddingHorizontal: 10,
-        color: Styles.colors.textGrey,
-        minWidth: 80,
-        borderWidth: 1,
-        borderRadius: 10,
-    },
+  iconWrapper: {
+    width: 35,
+    paddingLeft: 10
+  },
+  icon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 18,
+    color: Styles.colors.textBlue
+  },
+  textInput: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: 18,
+    width: '100%',
+    padding: 7
+  },
+  textInputsDisabled: {
+    color: Styles.colors.midGrey1
+  },
+  loginButton: {
+    marginTop: height / 20,
+    backgroundColor: Styles.colors.medBlue3,
+    marginBottom: height / 40,
+    height: 40,
+    borderRadius: 8,
+    width: '100%'
+  },
+  loginButtonDisabled: {
+    backgroundColor: 'transparent',
+    opacity: 0
+  },
+  sendCodeText: {
+    fontSize: 12,
+    letterSpacing: 1,
+    lineHeight: 16,
+    textAlign: 'center',
+    paddingVertical: 10,
+    borderColor: Styles.colors.textGrey,
+    paddingHorizontal: 10,
+    color: Styles.colors.textGrey,
+    minWidth: 80,
+    borderWidth: 1,
+    borderRadius: 10
+  },
+  renderLetterStyle: letter => ({
+    paddingTop: letter === 'A' ? 0 : 30,
+    marginHorizontal: 20,
+    color: Styles.colors.medBlue3,
+    fontWeight: 'bold'
+  }),
+  modalMainContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    backgroundColor: '#FFFFFF'
+  },
+  modalContent: {
+    paddingTop: 50,
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    borderRadius: 10
+  },
+  searchInput: {
+    marginVertical: 10,
+    paddingHorizontal: 40,
+    paddingVertical: 5,
+    borderRadius: 0,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 0,
+    borderColor: '#F4F4F4'
+  },
+  iconWrapperStyle: {
+    marginRight: 10,
+    marginLeft: 20
+  },
+  iconRightWrapperStyle: {
+    marginRight: 20
+  },
+  flatListStyle: {marginTop: 15, width: '100%', height: '100%'},
+  countryRowButton: {
+    borderBottomColor: Styles.colors.textInputBorder,
+    borderBottomWidth: 0.5,
+    paddingVertical: 15,
+    marginHorizontal: 20,
+    borderColor: '#E8E8E8'
+  },
+  contentContainerStyle: {overflow: 'hidden', borderWidth: 0},
+  countryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  countryName: {
+    color: Styles.colors.textGrey,
+    fontSize: 12,
+    fontWeight: 'bold'
+  },
+  countryCode: {
+    color: 'black',
+    fontWeight: 'bold',
+    fontSize: 12
+  }
 })
