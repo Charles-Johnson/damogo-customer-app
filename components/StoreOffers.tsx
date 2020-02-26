@@ -26,6 +26,7 @@ import ApiConn from './services/ApiConn';
 import DGFavorites from './common/DGFavorites';
 import { UnitOptions } from './common/Lang';
 import { displayScheduledTime, WeeklySchedule } from './models/Store';
+import { StoreSummary } from './models/StoreSummary';
 
 export type Listener = { remove: () => void };
 export type Navigation<T> = {
@@ -140,7 +141,7 @@ export default class StoreOffers extends React.Component<Props, State> {
             });
     }
 
-    renderListItem(inItem: ListRenderItemInfo<Offer>, pickupSchedule: WeeklySchedule) {
+    renderListItem(inItem: ListRenderItemInfo<Offer>, pickupSchedule: WeeklySchedule, store: StoreSummary) {
         const thisItem = inItem.item;
         Config.log(5, "StoreOffers: renderListItem: thisItem:", thisItem);
 
@@ -174,10 +175,10 @@ export default class StoreOffers extends React.Component<Props, State> {
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceRightWrapper}>
                                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                                <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price.toString()])}</DGText>
+                                <DGText style={styles.itemPriceOriginal}>{store.displayPrice(Config, thisItem.original_price)}</DGText>
                             </View>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price.toString()])}</DGText>
+                                <DGText style={styles.itemPriceSale}>{store.displayPrice(Config, thisItem.sale_price)}</DGText>
                             </View>
                         </View>
                     </View>
@@ -448,7 +449,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                 <FlatList
                     style={styles.flatList}
                     data={this.offers}
-                    renderItem={(item) => this.storeAndOffers ? this.renderListItem(item, this.storeAndOffers.offers_pickup_schedule[item.index]) : null}
+                    renderItem={(item) => this.storeAndOffers ? this.renderListItem(item, this.storeAndOffers.offers_pickup_schedule[item.index], this.storeAndOffers.store) : null}
                     keyExtractor={(item, index) => index.toString()}
                     extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
                     onRefresh={() => this.refreshList()}  // For pull-down refreshing.

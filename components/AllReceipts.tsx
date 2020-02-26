@@ -17,9 +17,20 @@ import Header from './common/Header';
 import DGText from './common/DGText';
 
 import ApiConn from './services/ApiConn';
+import { Navigation, Listener } from './StoreOffers';
+import { Receipt } from './models';
+
+type Props = {
+    navigation: Navigation<{}>;
+}
+
+type State = {
+    refreshing: boolean;
+    refreshToggle: boolean;
+}
 
 // Display component for choosing a number.
-export default class AllReceipts extends React.Component {
+export default class AllReceipts extends React.Component<Props, State> {
 
     state = {
         refreshing: false,
@@ -27,9 +38,9 @@ export default class AllReceipts extends React.Component {
     }
 
     // allReceipts = [];
-    allReceipts = null;
+    allReceipts: Receipt[] | null = null;
 
-    focusListener = null;
+    focusListener: Listener | null = null;
 
     componentDidMount() {
         Config.log(3, "AllReceipts: componentDidMount.");
@@ -46,7 +57,7 @@ export default class AllReceipts extends React.Component {
     componentWillUnmount() {
         Config.log(3, "AllReceipts: componentWillUnmount.");
 
-        this.focusListener.remove();
+        this.focusListener && this.focusListener.remove();
 
         // if (Config.sessionToken !== "") {
         //     Config.removeFavoritesListener(this.receiptsUpdatedHandler);
@@ -77,7 +88,7 @@ export default class AllReceipts extends React.Component {
                         text: Config.i18n("alertLogin"), onPress: async () => {
                             Config.log(5, "AllReceipts: componentDidMount: Not logged in, pressed Login!");
 
-                            Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
+                            Config.mainNavigation && Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
                         }
                     },
                 ]
@@ -111,7 +122,7 @@ export default class AllReceipts extends React.Component {
             });
     }
 
-    renderListItem(inItem) {
+    renderListItem(inItem: { item: Receipt }) {
         const thisItem = inItem.item;
         Config.log(5, "AllReceipts: renderListItem: thisItem:", thisItem);
 
@@ -132,11 +143,11 @@ export default class AllReceipts extends React.Component {
                     <View style={styles.itemRightLowerWrapper}>
                         <View style={styles.itemDetailsWrapper}>
                             <DGText style={styles.itemSoldTimeText}>{Config.i18n("purchasedDate")} {thisItem.sold_datetime}</DGText>
-                            <DGText style={styles.numOffersText}>{Config.i18nName(thisItem.store_name)}</DGText>
+                            <DGText>{Config.i18nName(thisItem.store.store_name)}</DGText>
                         </View>
                         <View style={styles.itemPricesWrapper}>
                             <View style={styles.itemPriceLeftWrapper}>
-                                <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [thisItem.sale_price])}</DGText>
+                                <DGText style={styles.itemPriceSale}>{thisItem.store.displayPrice(Config, thisItem.sale_price)}</DGText>
                             </View>
                             <View style={styles.itemPriceRightWrapper}>
                                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
@@ -173,8 +184,8 @@ export default class AllReceipts extends React.Component {
         }
 
         return (
-            <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-                <Header style={styles.headerText}
+            <View style={Styles.common.mainContainer}>
+                <Header
                     left="drawer"
                     title={Config.i18n("allReceiptsHeader")}
                 />

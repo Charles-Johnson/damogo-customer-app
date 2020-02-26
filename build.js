@@ -66,7 +66,7 @@ function editBuildJson(environment, majorVersion, minorVersion, maintenanceVersi
 
         let productionUrl = 'https://damogoapi.damogo.co.kr/'
         let stagingUrl = 'https://stagingapi.damogo.co.kr/'
-        let localhostUrl = 'http://localhost:8080/'
+        let localhostUrl = 'http://localhost/'
 
         jsonObj.version.major = majorVersion;
         jsonObj.version.minor = minorVersion;

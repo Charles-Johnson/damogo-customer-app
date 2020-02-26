@@ -188,10 +188,10 @@ export default class AllStoresList extends React.Component<Props> {
                         </View>
                     </View>
                     <View style={styles.itemPriceOriginalWrapper}>
-                        <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [offer.original_price.toString()])}</DGText>
+                        <DGText style={styles.itemPriceOriginal}>{item.displayPrice(Config, offer.original_price)}</DGText>
                     </View>
                     <View style={styles.itemPriceSaleWrapper}>
-                        <DGText style={styles.itemPriceSale}>{Config.i18n("currencyFormat", [offer.sale_price.toString()])}</DGText>
+                        <DGText style={styles.itemPriceSale}>{item.displayPrice(Config, offer.sale_price)}</DGText>
                     </View>
                 </View>
             );

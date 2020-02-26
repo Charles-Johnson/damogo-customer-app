@@ -7,7 +7,7 @@ export default class OfferDetails extends Offer {
     order_status_code?: 'C' | 'S';
     total_price: number;
     pickedup_datetime: string;
-    description: string;
+    description?: string;
     store: StoreSummary;
     order_id: number | "";
     constructor(obj: { [s: string]: any }, location: { lat: number, lon: number }, test: boolean) {
@@ -19,6 +19,6 @@ export default class OfferDetails extends Offer {
         this.order_status_code = this.typeCheck<'C' | 'S' | undefined>(obj, 'order_status_code', (osc) => [undefined, 'C', 'S'].includes(osc));
         this.total_price = this.typeCheck<number>(obj, 'total_price', (tp) => typeof tp === "number" || tp == undefined);
         this.pickedup_datetime = this.typeCheck<string>(obj, 'pickedup_datetime', (pd) => typeof pd === "string");
-        this.description = this.typeCheck<string>(obj, 'description', (rc) => typeof rc === "string" || rc === undefined);
+        this.description = this.typeCheck<string | undefined>(obj, 'description', (rc) => typeof rc === "string" || rc === undefined);
     }
 }

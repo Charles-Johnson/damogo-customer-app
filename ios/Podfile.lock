@@ -401,9 +401,9 @@ PODS:
     - React-cxxreact (= 0.61.5)
     - React-jsi (= 0.61.5)
     - ReactCommon/jscallinvoker (= 0.61.5)
-  - RNCAsyncStorage (1.7.1):
+  - RNCAsyncStorage (1.8.0):
     - React
-  - RNDateTimePicker (2.2.1):
+  - RNDateTimePicker (2.2.2):
     - React
   - RNFirebase (5.6.0):
     - Firebase/Core
@@ -654,8 +654,8 @@ SPEC CHECKSUMS:
   React-RCTText: 9ccc88273e9a3aacff5094d2175a605efa854dbe
   React-RCTVibration: a49a1f42bf8f5acf1c3e297097517c6b3af377ad
   ReactCommon: 198c7c8d3591f975e5431bec1b0b3b581aa1c5dd
-  RNCAsyncStorage: 8539fc80a0075fcc9c8e2dff84cd22dc5bf1dacf
-  RNDateTimePicker: 1e20e91177ab5e885aa645666c5490ad99e9a839
+  RNCAsyncStorage: 455b48eb552543bad4e3099e180e1700700771f3
+  RNDateTimePicker: 501ab152e78882c183607e05074c37ce19ace5bf
   RNFirebase: 37daa9a346d070f9f6ee1f3b4aaf4c8e3b1d5d1c
   RNGoogleSignin: a00f87261ea13df9a5cea8deafa6927d6f2c3562
   RNSVG: 67f1f12dae2cef6ed59a42cae74a6b8f5a9e7b46

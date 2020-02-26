@@ -17,7 +17,9 @@ const testData = {
     lon: 0,
     store_id: 0,
     postal_address: "Postal Address",
-    store_name: "Store Name"
+    store_name: "Store Name",
+    cca2: 'KR',
+    pilot: 'false',
 };
 
 const storeByHour = new Store(testData, { lat: 0, lon: 0 }, true);
