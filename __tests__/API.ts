@@ -7,7 +7,7 @@ const apiConfig: APIConfig = {
     log: (level: number, ...args: any[]) => { },
     lat: 0,
     lon: 0,
-    apiUrl: BuildConfig.apiUrl,
+    apiUrl: process.env.APIURL || BuildConfig.apiUrl,
 }
 
 describe("Typechecking backend APIs", () => {
