@@ -51,7 +51,7 @@ import MapActive from './assets/svgs//map-pin-fill.svg'
 import MapInactive from './assets/svgs/map-pin-line.svg'
 import StoreActive from './assets/svgs/store-fill.svg'
 import StoreInactive from './assets/svgs/store-line.svg'
-// import More from './assets/svgs/more-fill.svg'
+import MoreIcon from './assets/svgs/more-fill.svg'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab' // This one is just annoying.
@@ -141,6 +141,20 @@ const HomeNav = createBottomTabNavigator(
           )
         }
       }
+    },
+    More: {
+      screen: () => null,
+      navigationOptions: {
+        tabBarLabel: props => {
+          return (
+            <>
+              <MoreIcon />
+              <Text style={getStyle(props.tintColor)}>More</Text>
+            </>
+          )
+        },
+        tabBarOnPress: props => props.navigation.openDrawer()
+      }
     }
   },
   {
@@ -152,6 +166,7 @@ const HomeNav = createBottomTabNavigator(
       labelStyle: {
         // fontFamily: Styles.fonts.awesomeSolid
       },
+      tabBar: props => console.log('taba ', props),
       tabStyle: {
         justifyContent: 'center',
         alignItems: 'center'
