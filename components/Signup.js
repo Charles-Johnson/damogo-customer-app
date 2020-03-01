@@ -78,7 +78,7 @@ export default class Login extends React.Component {
       }
 
       this.setState({errors})
-      if (Object.keys(errors).length > 0) {
+      if (Object.keys(errors).length > 1) {
         return
       }
       this.setState({requestLoading: true})

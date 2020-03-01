@@ -172,7 +172,8 @@ export default class DGPhoneVerification extends React.Component {
   }
 
   render() {
-    const {timerActive} = this.state
+    const {timerActive, phoneNumVerification} = this.state
+    const sendOtpDisabled = timerActive || this.state.phoneNum === ''
 
     return (
       <View style={styles.mainContainer}>
@@ -205,9 +206,9 @@ export default class DGPhoneVerification extends React.Component {
             maxLength={20}
           />
           <View>
-            <TouchableOpacity onPress={this.sendOTP} disabled={timerActive}>
+            <TouchableOpacity onPress={this.sendOTP} disabled={sendOtpDisabled}>
               <DGText
-                style={[styles.sendCodeText, timerActive && disabledStyle]}>
+                style={[styles.sendCodeText, sendOtpDisabled && disabledStyle]}>
                 {timerActive === null
                   ? Config.i18n('phoneLoginSendOTP')
                   : Config.i18n('phoneLoginResendOTP')}
@@ -218,11 +219,11 @@ export default class DGPhoneVerification extends React.Component {
         <View style={styles.otpWrapper}>
           <DGTextInput
             style={{width: '80%'}}
-            value={this.state.phoneNumVerification}
+            value={phoneNumVerification}
             onChangeText={val => this.setState({phoneNumVerification: val})}
             onEndEditing={() =>
               this.setState({
-                phoneNumVerification: this.state.phoneNumVerification.trim()
+                phoneNumVerification: phoneNumVerification.trim()
               })
             }
             placeholder={Config.i18n('placeholderPhoneVerification')}
@@ -241,17 +242,17 @@ export default class DGPhoneVerification extends React.Component {
           )}
         </View>
 
-        {this.state.phoneNumVerification ? (
-          <DGButton
-            style={styles.loginButton}
-            textStyle={{fontSize: 13, fontWeight: 'normal'}}
-            text={Config.i18n('buttonConfirm')}
-            onPress={this.confirmCode}
-            loading={this.state.loading}
-          />
-        ) : (
-          <View style={[styles.loginButton, styles.loginButtonDisabled]} />
-        )}
+        <DGButton
+          style={[
+            styles.loginButton,
+            !phoneNumVerification && styles.loginButtonDisabled
+          ]}
+          disabled={!phoneNumVerification}
+          textStyle={{fontSize: 13, fontWeight: 'normal'}}
+          text={Config.i18n('buttonConfirm')}
+          onPress={this.confirmCode}
+          loading={this.state.loading}
+        />
         <Modal
           animationType="slide"
           transparent={true}
