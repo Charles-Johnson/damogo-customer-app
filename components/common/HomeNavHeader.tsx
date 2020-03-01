@@ -7,6 +7,7 @@ import {withNavigation} from 'react-navigation'
 import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
+import Config from './Config'
 
 type Props = {
   navigation: Navigation<{}>
@@ -14,6 +15,7 @@ type Props = {
   rightIcon?: ReactElement
   inputValue: string
   title?: string
+  placeholder?: string
   containerStyle?: ViewStyle
   styleWrapper?: ViewStyle
   inputStyle?: ViewStyle
@@ -50,7 +52,7 @@ const HomeNavHeader = (props: Props) => {
             onEndEditing={onEndEditing}
             value={inputValue}
             style={[styles.inputStyle, props.inputStyle]}
-            placeholder="식당, 음식명으로 검색하기"
+            placeholder={props.placeholder || Config.i18n('searchPlaceholder')}
             maxLength={50}
             styleWrapper={[isWhiteBg && styles.noBorder, props.styleWrapper]}
           />

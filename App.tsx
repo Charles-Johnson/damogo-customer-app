@@ -95,7 +95,9 @@ const HomeNav = createBottomTabNavigator(
           return (
             <>
               {props.focused ? <StoreListActive /> : <StoreListInactive />}
-              <Text style={getStyle(props.tintColor)}>Store List</Text>
+              <Text style={getStyle(props.tintColor)}>
+                {Config.i18n('listTab')}
+              </Text>
             </>
           )
         }
@@ -110,7 +112,9 @@ const HomeNav = createBottomTabNavigator(
           return (
             <>
               {props.focused ? <MapActive /> : <MapInactive />}
-              <Text style={getStyle(props.tintColor)}>Map</Text>
+              <Text style={getStyle(props.tintColor)}>
+                {Config.i18n('mapTab')}
+              </Text>
             </>
           )
         }
@@ -123,7 +127,9 @@ const HomeNav = createBottomTabNavigator(
           return (
             <>
               {props.focused ? <FavouriteActive /> : <FavouriteInactive />}
-              <Text style={getStyle(props.tintColor)}>Favorites</Text>
+              <Text style={getStyle(props.tintColor)}>
+                {Config.i18n('likeTab')}
+              </Text>
             </>
           )
         }
@@ -136,7 +142,9 @@ const HomeNav = createBottomTabNavigator(
           return (
             <>
               {props.focused ? <StoreActive /> : <StoreInactive />}
-              <Text style={getStyle(props.tintColor)}>Purchases</Text>
+              <Text style={getStyle(props.tintColor)}>
+                {Config.i18n('purchaseTab')}
+              </Text>
             </>
           )
         }
@@ -149,7 +157,9 @@ const HomeNav = createBottomTabNavigator(
           return (
             <>
               <MoreIcon />
-              <Text style={getStyle(props.tintColor)}>More</Text>
+              <Text style={getStyle(props.tintColor)}>
+                {Config.i18n('moreTitle')}
+              </Text>
             </>
           )
         },
