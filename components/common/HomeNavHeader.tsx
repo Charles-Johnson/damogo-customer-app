@@ -1,38 +1,53 @@
-import React from 'react'
-import {View, StyleSheet} from 'react-native'
+import React, {ReactElement} from 'react'
+import {View, StyleSheet, ViewStyle} from 'react-native'
 
 import Styles from './Styles'
 //@ts-ignore
 import {withNavigation} from 'react-navigation'
-import FilterIcon from '../../assets/svgs/equalizer-line.svg'
-import SearchIcon from '../../assets/svgs/search.svg'
 import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
 
 type Props = {
   navigation: Navigation<{}>
-  onRightIconPress: () => void
-  left: 'back' | 'drawer' | {icon: string; onPress: () => void}
+  leftIcon?: ReactElement
+  rightIcon?: ReactElement
   inputValue: string
+  containerStyle?: ViewStyle
+  styleWrapper?: ViewStyle
+  inputStyle?: ViewStyle
+  left?: 'search' | 'filter'
+  right?: 'search' | 'filter'
   onChangeText: (str: string) => void
   onEndEditing: () => void
 }
 
 const HomeNavHeader = (props: Props) => {
-  const {onChangeText, onEndEditing, inputValue, onRightIconPress} = props
+  const {
+    onChangeText,
+    onEndEditing,
+    inputValue,
+    containerStyle,
+    inputStyle,
+    leftIcon,
+    rightIcon,
+    styleWrapper
+  } = props
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       <View style={styles.content}>
-        <SearchIcon style={styles.leftIconStyle} />
+        {leftIcon ? <View style={styles.leftIconStyle}>{leftIcon}</View> : null}
         <DGTextInput
           onChangeText={onChangeText}
           onEndEditing={onEndEditing}
           value={inputValue}
-          style={styles.inputStyle}
+          style={[styles.inputStyle, inputStyle]}
           placeholder="식당, 음식명으로 검색하기"
           maxLength={50}
+          styleWrapper={styleWrapper}
         />
-        <FilterIcon style={styles.rightIconStyle} onPress={onRightIconPress} />
+        {rightIcon ? (
+          <View style={styles.rightIconStyle}>{rightIcon}</View>
+        ) : null}
       </View>
     </View>
   )
@@ -45,18 +60,18 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.medBlue3,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingVertical: 5,
+    paddingHorizontal: 5,
     ...Styles.common.dropShadow
   },
   content: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    height: 50,
     width: '100%',
     position: 'relative'
   },
   inputStyle: {
-    width: '98%',
     backgroundColor: '#FFF',
     paddingHorizontal: 50,
     height: 40,

@@ -13,13 +13,14 @@ import Config from './common/Config'
 import DGText from './common/DGText'
 import FilterModal from './common/FilterModal'
 import DGToastMessage from './common/DGToastMessage'
-
 import {Store} from './models'
 
 import ApiConn from './services/ApiConn'
 import {Navigation, Listener} from './StoreOffers'
 import StoreItem from './common/StoreItem'
 import HomeNavHeader from './common/HomeNavHeader'
+import FilterIcon from '../assets/svgs/equalizer-line.svg'
+import SearchIcon from '../assets/svgs/search.svg'
 
 type Props = {
   navigation: Navigation<{}>
@@ -150,7 +151,8 @@ export default class AllStoresList extends React.Component<Props> {
     return (
       <View style={[Styles.common.mainContainer, styles.mainContainer]}>
         <HomeNavHeader
-          onRightIconPress={this.filterPressed}
+          leftIcon={<SearchIcon />}
+          rightIcon={<FilterIcon onPress={this.filterPressed} />}
           onChangeText={(inStr: string) => {
             Config.filterSearch = inStr
             this.setState({refreshToggle: !this.state.refreshToggle})
