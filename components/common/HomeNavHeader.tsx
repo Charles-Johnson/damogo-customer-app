@@ -6,15 +6,18 @@ import Styles from './Styles'
 import {withNavigation} from 'react-navigation'
 import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
+import DGText from './DGText'
 
 type Props = {
   navigation: Navigation<{}>
   leftIcon?: ReactElement
   rightIcon?: ReactElement
   inputValue: string
+  title?: string
   containerStyle?: ViewStyle
   styleWrapper?: ViewStyle
   inputStyle?: ViewStyle
+  isWhiteBg?: boolean
   left?: 'search' | 'filter'
   right?: 'search' | 'filter'
   onChangeText: (str: string) => void
@@ -25,26 +28,33 @@ const HomeNavHeader = (props: Props) => {
   const {
     onChangeText,
     onEndEditing,
-    inputValue,
-    containerStyle,
-    inputStyle,
+    inputValue = '',
     leftIcon,
     rightIcon,
-    styleWrapper
+    title,
+    isWhiteBg
   } = props
   return (
-    <View style={[styles.container, containerStyle]}>
+    <View
+      style={[
+        styles.container,
+        isWhiteBg && styles.whiteContainer,
+        props.containerStyle
+      ]}>
       <View style={styles.content}>
         {leftIcon ? <View style={styles.leftIconStyle}>{leftIcon}</View> : null}
-        <DGTextInput
-          onChangeText={onChangeText}
-          onEndEditing={onEndEditing}
-          value={inputValue}
-          style={[styles.inputStyle, inputStyle]}
-          placeholder="식당, 음식명으로 검색하기"
-          maxLength={50}
-          styleWrapper={styleWrapper}
-        />
+        {title ? <DGText style={styles.titleStyle}>{title}</DGText> : null}
+        {!title && onChangeText && onEndEditing ? (
+          <DGTextInput
+            onChangeText={onChangeText}
+            onEndEditing={onEndEditing}
+            value={inputValue}
+            style={[styles.inputStyle, props.inputStyle]}
+            placeholder="식당, 음식명으로 검색하기"
+            maxLength={50}
+            styleWrapper={[isWhiteBg && styles.noBorder, props.styleWrapper]}
+          />
+        ) : null}
         {rightIcon ? (
           <View style={styles.rightIconStyle}>{rightIcon}</View>
         ) : null}
@@ -61,8 +71,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 5,
-    paddingHorizontal: 5,
-    ...Styles.common.dropShadow
+    paddingHorizontal: 5
+    // ...Styles.common.dropShadow
   },
   content: {
     flexDirection: 'row',
@@ -70,6 +80,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     position: 'relative'
+  },
+  whiteContainer: {
+    paddingHorizontal: 0,
+    paddingVertical: 3,
+    backgroundColor: '#fff'
+  },
+  noBorder: {
+    borderWidth: 0
+  },
+  titleStyle: {
+    width: '100%',
+    paddingVertical: 5,
+    textAlign: 'center'
   },
   inputStyle: {
     backgroundColor: '#FFF',

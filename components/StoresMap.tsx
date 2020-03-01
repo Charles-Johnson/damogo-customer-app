@@ -27,7 +27,6 @@ import {Marker, Callout} from 'react-native-maps'
 import ClusteredMapView from 'react-native-maps-super-cluster'
 import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
-import FilterIcon from '../assets/svgs/equalizer-line.svg'
 import SearchIcon from '../assets/svgs/search.svg'
 // import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
 
@@ -511,8 +510,7 @@ export default class StoreMap extends React.Component<Props, State> {
       <View style={[Styles.common.mainContainer, styles.mainContainer]}>
         <HomeNavHeader
           leftIcon={<SearchIcon onPress={this.refreshList} />}
-          containerStyle={styles.headerContainerStyle}
-          styleWrapper={styles.headerStyleWrapper}
+          isWhiteBg={true}
           //   onRightIconPress={this.filterPressed}
           onChangeText={(inStr: string) => {
             Config.filterSearch = inStr
@@ -552,14 +550,6 @@ export default class StoreMap extends React.Component<Props, State> {
 }
 
 const styles = StyleSheet.create({
-  headerContainerStyle: {
-    paddingHorizontal: 0,
-    paddingVertical: 3,
-    backgroundColor: '#fff'
-  },
-  headerStyleWrapper: {
-    borderWidth: 0
-  },
   mainBody: {
     paddingBottom: 0
   },
