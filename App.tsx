@@ -70,10 +70,10 @@ export default class App extends Component {
     Config.log(5, 'App: render.')
     return (
       <SafeAreaView
-        style={{flex: 1, backgroundColor: Styles.colors.statusBarColor}}
+        style={{flex: 1, backgroundColor: Styles.colors.medBlue3}}
         forceInset={{bottom: 'never'}}>
         <StatusBar
-          backgroundColor={Styles.colors.statusBarColor}
+          backgroundColor={Styles.colors.medBlue3}
           barStyle={'light-content'}
         />
         <MainStack

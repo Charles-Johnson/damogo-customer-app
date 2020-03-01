@@ -10,9 +10,7 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import Header from './common/Header'
 import DGText from './common/DGText'
-import DGTextInput from './common/DGTextInput'
 import FilterModal from './common/FilterModal'
 import DGToastMessage from './common/DGToastMessage'
 
@@ -21,6 +19,7 @@ import {Store} from './models'
 import ApiConn from './services/ApiConn'
 import {Navigation, Listener} from './StoreOffers'
 import StoreItem from './common/StoreItem'
+import HomeNavHeader from './common/HomeNavHeader'
 
 type Props = {
   navigation: Navigation<{}>
@@ -144,46 +143,23 @@ export default class AllStoresList extends React.Component<Props> {
     this.refreshList()
   }
 
-  renderHeaderTitle() {
-    Config.log(3, 'AllStoresList: renderHeaderTitle.')
-    return (
-      <DGTextInput
-        styleWrapper={styles.searchHeader}
-        style={styles.searchText}
-        placeholder={Config.i18n('headerSearchPlaceholder')}
-        onChangeText={(inStr: string) => {
-          Config.filterSearch = inStr
-          this.setState({refreshToggle: !this.state.refreshToggle})
-        }}
-        onEndEditing={this.refreshList}
-        value={Config.filterSearch}
-        icon={'\uf002'}
-        iconWrapperStyle={{width: 25, paddingLeft: 7}}
-        iconRight={'\uf00d'}
-        iconRightWrapperStyle={{width: 20}}
-        iconRightClick={() => {
-          Config.filterSearch = ''
-          this.refreshList()
-        }}
-        maxLength={50}
-      />
-    )
-  }
-
   render() {
     const {navigation} = this.props
     Config.log(5, 'AllStoresList: render,')
 
     return (
       <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-        <Header
-          left="drawer"
-          title={this.renderHeaderTitle()}
-          right={{
-            // icon: '\uf0b0',
-            icon: Config.images.filterIcon,
-            onPress: this.filterPressed
+        <HomeNavHeader
+          onRightIconPress={this.filterPressed}
+          onChangeText={(inStr: string) => {
+            Config.filterSearch = inStr
+            this.setState({refreshToggle: !this.state.refreshToggle})
+            if (inStr === '') {
+              this.refreshList()
+            }
           }}
+          onEndEditing={this.refreshList}
+          inputValue={Config.filterSearch}
         />
         {/* TODO detect visible or not */}
         {/* 2 condition screen seen and article seen for close and close forever */}
@@ -225,14 +201,6 @@ export default class AllStoresList extends React.Component<Props> {
 const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: 'rgb(240, 255, 255)'
-  },
-  searchHeader: {
-    flex: 1,
-    fontSize: 12
-  },
-  searchText: {
-    flex: 1,
-    fontSize: 12
   },
   mainBody: {
     padding: 3,
