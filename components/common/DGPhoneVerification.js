@@ -10,7 +10,7 @@ import {
   Alert,
   Dimensions
 } from 'react-native'
-import {includesStr} from '../utils'
+import {includesStr, removeSpaces} from '../utils'
 // import Config from './Config';
 import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
@@ -31,7 +31,9 @@ const disabledStyle = {
   color: Styles.colors.midGrey4
 }
 const {height} = Dimensions.get('window')
-
+const isMinSixDigits = num => {
+  return /\d{6}/.test(removeSpaces(num))
+}
 export default class DGPhoneVerification extends React.Component {
   constructor(props) {
     super(props)
@@ -54,7 +56,7 @@ export default class DGPhoneVerification extends React.Component {
   }
 
   validatePhone = phone => {
-    const trimmedPhone = phone.trim().replace(/\D/g, '')
+    const trimmedPhone = removeSpaces(phone)
     if (trimmedPhone.startsWith('010') || trimmedPhone.startsWith('10')) {
       return `${this.state.cc}${trimmedPhone.replace(/^0/, '')}`
     } else {
@@ -173,7 +175,8 @@ export default class DGPhoneVerification extends React.Component {
 
   render() {
     const {timerActive, phoneNumVerification} = this.state
-    const sendOtpDisabled = timerActive || this.state.phoneNum === ''
+    const sendOtpDisabled = timerActive || !isMinSixDigits(this.state.phoneNum)
+    const isOtpValid = isMinSixDigits(phoneNumVerification)
 
     return (
       <View style={styles.mainContainer}>
@@ -245,9 +248,9 @@ export default class DGPhoneVerification extends React.Component {
         <DGButton
           style={[
             styles.loginButton,
-            !phoneNumVerification && styles.loginButtonDisabled
+            !isOtpValid && styles.loginButtonDisabled
           ]}
-          disabled={!phoneNumVerification}
+          disabled={!isOtpValid}
           textStyle={{fontSize: 13, fontWeight: 'normal'}}
           text={Config.i18n('buttonConfirm')}
           onPress={this.confirmCode}
