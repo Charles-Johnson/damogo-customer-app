@@ -154,7 +154,7 @@ export default class AllFavorites extends React.Component<Props, State> {
             store_id: thisItem.store_id
           })
         }>
-        <View style={styles.itemLeftWrapper}>
+        <View>
           <Image
             style={[Styles.common.itemPic, styles.itemPic]}
             source={itemPic}
@@ -235,52 +235,36 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF'
   },
   flatList: {
-    // marginTop: 10,
-    // paddingHorizontal: 5,
     width: '100%'
-    // backgroundColor: 'yellow',
   },
   itemWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    // width: '100%',
-    // padding: 5,
     margin: 5,
     padding: 5,
     backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'pink',
   },
-  itemLeftWrapper: {},
   itemPic: {},
   itemRightWrapper: {
     flex: 1,
     marginLeft: 10
-    // borderWidth: 1, borderColor: 'cyan',
   },
   itemRightUpperWrapper: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    // fontSize: 20,
     fontSize: 16
   },
   itemRightLowerWrapper: {
     flexDirection: 'row'
-    // justifyContent: 'space-between',
   },
   itemRightDetailsWrapper: {
     flex: 1
-    // backgroundColor: 'cyan',
   },
   itemPricesWrapper: {
     flexDirection: 'row'
-    // marginRight: 10,
-    // width: 55,
-    // backgroundColor: 'yellow',
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemPickupText: {
     fontSize: 12
@@ -299,11 +283,7 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   favoritesWrapper: {
-    // width: 25,
     flex: 1
-    // justifyContent: 'flex-start',
-    // alignItems: 'flex-start',
-    // backgroundColor: 'green',
   },
   noitemsText: {
     width: 250,
