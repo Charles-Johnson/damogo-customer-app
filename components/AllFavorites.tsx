@@ -49,7 +49,7 @@ export default class AllFavorites extends React.Component<Props, State> {
     Config.log(3, 'AllFavorites: componentDidMount.')
 
     this.focusListener = this.props.navigation.addListener('willFocus', () => {
-      // this.favoritesFocused()
+      this.favoritesFocused()
     })
 
     if (Config.sessionToken !== '') {
