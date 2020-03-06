@@ -1,118 +1,147 @@
-import React from 'react';
+import React from 'react'
 import {
-    TouchableOpacity,
-    StyleSheet,
-    Alert,
-    ViewStyle,
-    TextStyle,
-} from 'react-native';
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  ViewStyle,
+  TextStyle
+} from 'react-native'
 
 // import Config from './Config';
-import Styles from './Styles';
-import Config from './Config';
-import DGText from './DGText';
-import Analytics from 'appcenter-analytics';
+import Styles from './Styles'
+import Config from './Config'
+import DGText from './DGText'
+import Analytics from 'appcenter-analytics'
 
-import ApiConn from '../services/ApiConn';
+import ApiConn from '../services/ApiConn'
 
 type Props = {
-    store: {
-        store_id: number;
-    };
-    style: ViewStyle;
-    textStyle?: TextStyle;
-    iconStyle?: TextStyle;
-    onPress?: () => void;
-    simpleWord?: boolean;
-};
+  store: {
+    store_id: number
+  }
+  style: ViewStyle
+  textStyle?: TextStyle
+  iconStyle?: TextStyle
+  onPress?: () => void
+  simpleWord?: boolean
+}
 
-type State = { favorite: boolean, num_favorites: number };
+type State = {favorite: boolean; num_favorites: number}
 
-const refreshState = (self: { props: Props }): State => ({
-    favorite: Config.allFavorites.includes(self.props.store.store_id),
-    num_favorites: (() => {
-        const matchingStore = Config.allOffers.find((store) => store.store_id === self.props.store.store_id);
-        return matchingStore ? matchingStore.num_favorites : 0;
-    })(),
-});
+const refreshState = (self: {props: Props}): State => ({
+  favorite: Config.allFavorites.includes(self.props.store.store_id),
+  num_favorites: (() => {
+    const matchingStore = Config.allOffers.find(
+      store => store.store_id === self.props.store.store_id
+    )
+    return matchingStore ? matchingStore.num_favorites : 0
+  })()
+})
 
 export default class DGFavorites extends React.Component<Props, State> {
-    state = refreshState(this);
+  state = refreshState(this)
 
-    listener = () => this.setState(refreshState(this));
+  listener = () => this.setState(refreshState(this))
 
-    componentDidMount() {
-        Config.addFavoritesListener(this.listener);
+  componentDidMount() {
+    Config.addFavoritesListener(this.listener)
+  }
+
+  componentWillUnmount() {
+    Config.removeFavoritesListener(this.listener)
+  }
+
+  onFavoritesPress() {
+    Config.log(3, 'DGFavorites: onFavoritesPress.')
+
+    if (this.isFavorite()) {
+      ApiConn.removeFavorite(this.props.store.store_id)
+        .then(result => {
+          Config.log(
+            5,
+            'DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.'
+          )
+        })
+        .catch(error => {
+          Analytics.trackEvent('ERROR', {removeFavorite: JSON.stringify(error)})
+          Config.log(
+            1,
+            'DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:',
+            error
+          )
+        })
+    } else {
+      ApiConn.addFavorite(this.props.store.store_id)
+        .then(result => {
+          Config.log(5, 'DGFavorites: onFavoritesPress: addFavorite: SUCCESS.')
+        })
+        .catch(error => {
+          Analytics.trackEvent('ERROR', {addFavorite: JSON.stringify(error)})
+          Config.log(
+            1,
+            'DGFavorites: onFavoritesPress: addFavorite: CATCH: error:',
+            error
+          )
+        })
     }
 
-    componentWillUnmount() {
-        Config.removeFavoritesListener(this.listener);
-    }
+    this.props.onPress && this.props.onPress()
+  }
 
-    onFavoritesPress() {
-        Config.log(3, "DGFavorites: onFavoritesPress.");
+  isFavorite = () => this.state.favorite
 
-        if (this.isFavorite()) {
-            ApiConn.removeFavorite(this.props.store.store_id)
-                .then((result) => {
-                    Config.log(5, "DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.");
-                })
-                .catch((error) => {
-                    Analytics.trackEvent("ERROR", { "removeFavorite": JSON.stringify(error) });
-                    Config.log(1, "DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:", error);
-                });
-        }
-        else {
-            ApiConn.addFavorite(this.props.store.store_id)
-                .then((result) => {
-                    Config.log(5, "DGFavorites: onFavoritesPress: addFavorite: SUCCESS.");
-                })
-                .catch((error) => {
-                    Analytics.trackEvent("ERROR", { "addFavorite": JSON.stringify(error) });
-                    Config.log(1, "DGFavorites: onFavoritesPress: addFavorite: CATCH: error:", error);
-                });
-        }
-
-        this.props.onPress && this.props.onPress();
-    }
-
-    isFavorite = () => this.state.favorite;
-
-    alertLogin() {
-        // TODO i18n
-        Alert.alert("Please Log In", "Please log in for this feature");
-    }
-    render() {
-        return (
-            <TouchableOpacity
-                {...this.props}
-                style={[styles.wrapper, this.props.style]}
-                onPress={() => Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()}>
-                <DGText style={[styles.icon, (this.isFavorite() ? styles.iconFilled : null), this.props.iconStyle]}>{'\uf004'}</DGText>
-                {this.props.simpleWord ?
-                    <DGText style={[styles.text, this.props.textStyle]}>{this.isFavorite() ? Config.i18n('following') : Config.i18n('follow')}</DGText> :
-                    <DGText style={[styles.text, this.props.textStyle]}>{this.state.num_favorites}</DGText>}
-            </TouchableOpacity >
-        );
-    }
+  alertLogin() {
+    // TODO i18n
+    Alert.alert('Please Log In', 'Please log in for this feature')
+  }
+  render() {
+    return (
+      <TouchableOpacity
+        {...this.props}
+        style={[styles.wrapper, this.props.style]}
+        onPress={() =>
+          Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()
+        }>
+        <DGText
+          style={[
+            styles.icon,
+            this.isFavorite() ? styles.iconFilled : null,
+            this.props.iconStyle
+          ]}>
+          {'\uf004'}
+        </DGText>
+        {this.props.simpleWord ? (
+          <DGText style={[styles.text, this.props.textStyle]}>
+            {this.isFavorite()
+              ? Config.i18n('following')
+              : Config.i18n('follow')}
+          </DGText>
+        ) : (
+          <DGText style={[styles.text, this.props.textStyle]}>
+            {this.state.num_favorites}
+          </DGText>
+        )}
+      </TouchableOpacity>
+    )
+  }
 }
 
 const styles = StyleSheet.create({
-    wrapper: {
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    icon: {
-        fontFamily: Styles.fonts.awesomeRegular,
-        fontSize: 22,
-        color: Styles.colors.brightRed,
-        marginHorizontal: 5,
-    },
-    iconFilled: {
-        fontFamily: Styles.fonts.awesomeSolid,
-    },
-    text: {
-        color: Styles.colors.brightRed,
-        fontSize: 12,
-    },
-});
+  wrapper: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  icon: {
+    fontFamily: Styles.fonts.awesomeRegular,
+    fontSize: 22,
+    color: Styles.colors.brightRed,
+    marginHorizontal: 5
+  },
+  iconFilled: {
+    fontFamily: Styles.fonts.awesomeSolid
+  },
+  text: {
+    color: Styles.colors.brightRed,
+    fontSize: 12
+  }
+})
