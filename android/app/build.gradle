@@ -189,16 +189,16 @@ dependencies {
     } else {
         implementation jscFlavor
     }
-    implementation "com.google.firebase:firebase-core:17.2.3"
-    implementation "com.google.firebase:firebase-auth:19.2.0"
-    implementation "com.google.firebase:firebase-messaging:20.1.1"  
+    implementation "com.google.firebase:firebase-core:16.0.9"
+    implementation "com.google.firebase:firebase-auth:17.0.0"
+    implementation "com.google.firebase:firebase-messaging:18.0.0"  
     
 //     implementation(project(':react-native-maps')){
 //        exclude group: 'com.google.android.gms', module: 'play-services-base'
 //        exclude group: 'com.google.android.gms', module: 'play-services-maps'
 //    }
-    implementation 'com.google.android.gms:play-services-base:17.1.0'
-    implementation 'com.google.android.gms:play-services-maps:17.0.0'
+    implementation 'com.google.android.gms:play-services-base:16.0.1'
+    implementation 'com.google.android.gms:play-services-maps:16.0.0'
 
 
 

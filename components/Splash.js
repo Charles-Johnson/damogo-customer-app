@@ -42,7 +42,7 @@ export default class Splash extends React.Component {
                 })
             }
         } catch (err) {
-            Analytics.trackEvent("ERROR: Splash componentDidMount: INIT ", { Error: JSON.stringify(err) })
+            Analytics.trackEvent("ERROR", { "Splash componentDidMount: InitializeConfig": JSON.stringify(err) })
             Config.log(1, "Splash: componentDidMount: INIT ERROR:", err)
             this.moveTo("Carousel")
         }
@@ -70,7 +70,7 @@ export default class Splash extends React.Component {
                 }
             }
         } catch (err) {
-            Analytics.trackEvent("ERROR: Splash componentDidMount: CATCH ", { Error: JSON.stringify(err) })
+            Analytics.trackEvent("ERROR", { "Splash componentDidMount: checkinAndGetProfile": JSON.stringify(err) })
             Config.log(1, "Splash: componentDidMount: CATCH: err:", err)
             try {
                 const jsonObj = JSON.parse(err)

@@ -90,9 +90,7 @@ export default class Login extends React.Component {
       }
     } catch (err) {
       Config.log(1, 'Login: onLoginWithPhone: CATCH: err:', err);
-      Analytics.trackEvent('ERROR: Sign In with Phone', {
-        Error: JSON.stringify(err),
-      });
+      Analytics.trackEvent('ERROR', {"Sign In with Phone": JSON.stringify(err),});
 
       this.setState({requestLoading: false}); // Always close this box after doing our work.
 
@@ -155,20 +153,15 @@ export default class Login extends React.Component {
     }
   };
 
-  loginWithGoogle = async signUpStatus => {
-    // if (!this.state.phoneNumGoogle && signUpStatus) {
-    //     this.setState({ phoneModal: true, requestLoading: false });
-    //     return;
-    // }
+  loginWithGoogle = async () => {
 
     this.setState({requestLoading: true});
     try {
       await GoogleSignin.hasPlayServices();
-      await GoogleSignin.configure({
+      GoogleSignin.configure({
         // scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
-        webClientId:
-          '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
-        forceConsentPrompt: false, // [Android] if you want to show the authorization prompt at each login.
+        webClientId: '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com',
+        forceConsentPrompt: false,
       });
 
       const data = await GoogleSignin.signIn();
@@ -186,11 +179,7 @@ export default class Login extends React.Component {
           ApiConn.loginRequest(idTokenResult.token).then(
             async sessionReceived => {
               try {
-                Config.log(
-                  5,
-                  'DGPhoneVerification: loginCheck: loginRequest: sessionReceived:',
-                  sessionReceived,
-                );
+                Config.log(5,'loginWithGoogle: loginCheck: loginRequest: sessionReceived:',sessionReceived);
                 if (sessionReceived !== null && sessionReceived.session_id) {
                   // Assume successful login.
                   await Config.setToStorage(
@@ -201,14 +190,14 @@ export default class Login extends React.Component {
                   if (Config.setAppData(profileData)) {
                     ApiConn.getStores([]);
                     await ApiConn.loadFavorites(); // Load the user favorites.
-                    this.resetToMainDrawer();
+                    this.resetToDrawer();
                   } else {
                     this.setState({requestLoading: false});
                     throw {message: 'Could not determine user.'};
                   }
                 } else {
                   // User exists, but the login already exists?
-                  this.setState({requestLoading: false}); // Always close this box after doing our work.
+                  this.setState({requestLoading: false});
                   Alert.alert(
                     Config.i18n('alertAlreadyRegisteredTitle'),
                     Config.i18n(
@@ -217,8 +206,13 @@ export default class Login extends React.Component {
                     ),
                   );
                 }
-              } catch {
-                // error
+              } catch (err) {
+                Alert.alert(Config.i18n('alertLoginErrorTitle'), Config.i18n('alertLoginErrorText'));
+                this.setState({requestLoading: false});
+                Config.log(5,'loginWithGoogle: loginCheck: loginRequest: cATCH:',err);
+                Analytics.trackEvent('ERROR', {
+                  'Sign In with Google': JSON.stringify(err),
+                });
               }
             },
           );
@@ -228,19 +222,16 @@ export default class Login extends React.Component {
             Config.i18n('alertLoginErrorTitle'),
             Config.i18n('alertLoginErrorText'),
           );
-          this.props.setLoading(false);
+          this.setState({requestLoading: false});
           Config.log(
             5,
             'DGPhoneVerification: loginCheck: loginRequest: cATCH:',
             error,
           );
-          Analytics.trackEvent('ERROR: Sign In with Google', {
-            Error: JSON.stringify(error),
-          });
+          Analytics.trackEvent('ERROR', {"Sign In with Google": JSON.stringify(error)});
         });
     } catch (error) {
-      this.setState({phoneNumGoogle: '', requestLoading: false});
-      console.log(error);
+      this.setState({requestLoading: false});
     }
   };
 
@@ -353,7 +344,7 @@ export default class Login extends React.Component {
                     this.loginWithEmail,
                     styles.snsNobrand,
                   )}
-                  {/* {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)} */}
+                  {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
                   {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
                 </View>
               </View>

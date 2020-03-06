@@ -51,7 +51,7 @@ export default class SignOut extends React.Component {
                                 // await GoogleSignin.signOut();
                             }
                             catch (error) {
-                                Analytics.trackEvent("ERROR: componentDidMount: Signing out:", { "Error": JSON.stringify(error) });
+                                Analytics.trackEvent("ERROR", { "componentDidMount: Signing out": JSON.stringify(error) });
                                 Config.log(1, "SignOut: componentDidMount: Signing out: ERROR:", error);
                             }
 
@@ -75,7 +75,7 @@ export default class SignOut extends React.Component {
             );
         }
         catch (e) {
-            Analytics.trackEvent("ERROR: componentDidMount:", { "Error": JSON.stringify(e) });
+            Analytics.trackEvent("ERROR", { "componentDidMount: Signing out": JSON.stringify(e) });
             Config.log(1, "SignOut: componentDidMount: CATCH: e:", e);
         }
     }

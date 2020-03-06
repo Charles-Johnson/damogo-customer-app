@@ -105,7 +105,7 @@ export default class AllReceipts extends React.Component {
                 });
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: getAllReceipts", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "getAllReceipts": JSON.stringify(error) });
                 Config.log(1, "AllReceipts: refreshList: CATCH: error:", error);
                 this.setState({ refreshing: false, });
             });

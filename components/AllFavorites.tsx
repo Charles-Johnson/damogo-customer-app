@@ -114,7 +114,7 @@ export default class AllFavorites extends React.Component<Props, State> {
                 });
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: getAllFavorites", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "getAllFavorites": JSON.stringify(error) });
                 Config.log(1, "AllFavorites: refreshList: CATCH: error:", error);
                 this.setState({ refreshing: false, });
             });

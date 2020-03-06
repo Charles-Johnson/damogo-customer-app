@@ -53,14 +53,14 @@ export default class Settings extends React.Component {
                     })
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
-                        Analytics.trackEvent("ERROR: toggleLanguage: changeLanguage", { "Error": JSON.stringify(error) });
+                        Analytics.trackEvent("ERROR", { "toggleLanguage: changeLanguage": JSON.stringify(error) });
                         Config.log(1, "Settings: toggleLanguage: changeLanguage: ERROR:", error);
                     });  // Not gonna wait for this one
 
                 ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: toggleLanguage", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "toggleLanguage": JSON.stringify(error) });
                 this.setState({ refreshing: false, });
                 this.log(5, "Config: toggleLanguage: error:", error);
             });
@@ -89,14 +89,9 @@ export default class Settings extends React.Component {
     reauthenticate = (currentPassword) => {
         var user = firebase.auth().currentUser;
         console.log("       user:", user)
-        // user.providerData.forEach(function (profile) {
-        //     console.log("  profile:", profile);
-        //     console.log("  Sign-in provider: " + profile.providerId);
-        //     console.log("  Provider-specific UID: " + profile.uid);
-        //     console.log("  Name: " + profile.displayName);
-        //     console.log("  Email: " + profile.email);
-        //     console.log("  Photo URL: " + profile.photoURL);
-        // })
+        user.providerData.forEach(function (profile) {
+            console.log("  providerId:", profile.providerId);
+        })
         // var cred = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
         // return user.reauthenticateWithCredential(cred);
     }
@@ -121,7 +116,7 @@ export default class Settings extends React.Component {
                     });
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: changePassword: reauthenticate", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "changePassword: reauthenticate": JSON.stringify(error) });
                 Config.log(1, "Settings: changePassword: reauthenticate: CATCH: error:", error);
                 Alert.alert(Config.i18n("settingsBadPasswordTitle"), Config.i18n("settingsBadPasswordText"));
                 ;
@@ -140,13 +135,13 @@ export default class Settings extends React.Component {
                 ApiConn.changeNotification(newVal)
                     .catch((error) => {
                         // this.setState({ refreshing: false, });
-                        Analytics.trackEvent("ERROR: changeNotification: changeNotification", { "Error": JSON.stringify(error) });
+                        Analytics.trackEvent("ERROR", { "changeNotification: changeNotification": JSON.stringify(error) });
                         Config.log(5, "Settings: changeNotification: changeNotification: ERROR:", error);
                     });  // Not gonna wait for this one.
             })
             .catch((error) => {
                 // this.setState({ refreshing: false, });
-                Analytics.trackEvent("ERROR: changeNotification: setToStorage", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "changeNotification: setToStorage": JSON.stringify(error) });
                 Config.log(5, "Settings: changeNotification: setToStorage: error:", error);
             });
     }

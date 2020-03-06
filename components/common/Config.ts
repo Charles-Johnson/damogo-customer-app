@@ -32,7 +32,8 @@ type AllAsyncKeys = "sessionToken" |
 
 type NonAsyncKeys = "name" |
     "phone" |
-    "image_path";
+    "image_path" |
+    "user_id";
 
 class Config {
     versionNum = "a.0.1.0";  // EDIT THIS VALUE IN build.json!
@@ -138,6 +139,7 @@ class Config {
         "name",
         "phone",
         "image_path",
+        "user_id",
     ];
     name?: string;
     phone?: string;
@@ -185,7 +187,7 @@ class Config {
                 this.lon = position.coords.longitude;
             },
             (error) => {
-                Analytics.trackEvent("ERROR: getCurrentPosition", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "getCurrentPosition": JSON.stringify(error) });
                 this.log(1, "Config: getCurrentPosition: CATCH: error:", error);
             },
             positionOptions
@@ -223,7 +225,9 @@ class Config {
                     this.log(1, "Config: InitializeConfig: filters NOT exists, filters: ", this.filters)
                     this.setToStorage("filters", JSON.stringify(this.defaultFilters))
                         .then(() => { this.log(1, "Config: InitializeConfig: defaultfilters: filters: ", this.filters) })
-                        .catch((err) => { this.log(1, "Config: InitializeConfig: Catch: err: ", err); Analytics.trackEvent("ERROR: initializeConfig setToStorage filter", { "Error": JSON.stringify(err) }) })
+                        .catch((err) => { 
+                            this.log(1, "Config: InitializeConfig: Catch: err: ", err);
+                            Analytics.trackEvent("ERROR", { "initializeConfig setToStorage filter": JSON.stringify(err) }) })
                 }
                 else {
                     let fullFilterList = { ...this.defaultFilters, ...JSON.parse(this.filters) };
@@ -234,7 +238,7 @@ class Config {
                 Analytics.trackEvent("App launched, Logged In", { "User": `${this['user_id']} ${this['email']}` });
                 resolve(this['sessionToken']);
             } catch (e) {
-                Analytics.trackEvent("ERROR: initializeConfig", { "Error": JSON.stringify(e) });
+                Analytics.trackEvent("ERROR", { "initializeConfig": JSON.stringify(e) });
                 this.log(1, "Config: initializeConfig: CATCH: e:", e);
                 reject();
             }
@@ -274,7 +278,7 @@ class Config {
             return true;
         }
         catch (error) {
-            Analytics.trackEvent("ERROR: setAppData", { "inData": JSON.stringify(inData), "Error": JSON.stringify(error) });
+            Analytics.trackEvent("ERROR", { "setAppData": JSON.stringify(error)});
             this.log(1, "Config: setAppData: inData:", inData, " error:", error);
             return false;
         }
@@ -322,7 +326,7 @@ class Config {
                     resolve();
                 })
                 .catch((error) => {
-                    Analytics.trackEvent("ERROR: logout removeItem", { "Error": JSON.stringify(error) });
+                    Analytics.trackEvent("ERROR", { "logout: removeItem": JSON.stringify(error) });
                     this.log(1, "Config: logout: removeItem: CATCH: error:", error);
                 });
         })
@@ -448,7 +452,7 @@ class Config {
                         resolve();
                     })
                     .catch((error) => {
-                        Analytics.trackEvent("ERROR: setToStorage setItem", { "Error": JSON.stringify(error) });
+                        Analytics.trackEvent("ERROR", { "setToStorage: setItem": JSON.stringify(error) });
                         this.log(1, "Config: setToStorage: setItem: CATCH: error:", error);
                         reject();
                     });
@@ -475,7 +479,7 @@ class Config {
                         resolve();
                     })
                     .catch((error) => {
-                        Analytics.trackEvent("ERROR: setToStorage multiSet", { "Error": JSON.stringify(error) });
+                        Analytics.trackEvent("ERROR", { "setToStorage: multiSet": JSON.stringify(error) });
                         this.log(1, "Config: setToStorage: multiSet: CATCH: error:", error);
                         reject();
                     });

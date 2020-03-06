@@ -135,7 +135,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                 this.setState({ refreshing: false, refreshToggle: !this.state.refreshToggle, });
             })
             .catch((error: Error) => {
-                Analytics.trackEvent("ERROR: StoreOffers: refreshList: getStoreOffers ", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "StoreOffers: refreshList: getStoreOffers": JSON.stringify(error) });
                 Config.log(1, "StoreOffers: refreshList: getStoreOffers: CATCH: error:", error);
             });
     }
@@ -231,7 +231,7 @@ export default class StoreOffers extends React.Component<Props, State> {
             handledUrl = `telprompt:${url.replace(/\D+/g, "")}`
         }
         Linking.openURL(handledUrl).catch(err => {
-            Analytics.trackEvent("ERROR: Call clicked", { "Error": JSON.stringify(err) });
+            Analytics.trackEvent("ERROR", { "Call clicked": JSON.stringify(err) });
             Config.log(3, "Catched openURL url: ", err);
         });
     }
@@ -262,7 +262,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                 }
             })
             .catch(error => {
-                Analytics.trackEvent("ERROR: SNS clicked", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "SNS clicked": JSON.stringify(error) });
                 Config.log(3, "Catched canopen error: ", error);
             });
 
