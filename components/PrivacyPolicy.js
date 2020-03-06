@@ -1058,7 +1058,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap'
   },
   itemView: {
-    borderWidth: 00.5,
+    borderWidth: 0.5,
     borderColor: 'black',
     justifyContent: 'center',
     alignItems: 'center',

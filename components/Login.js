@@ -23,10 +23,6 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
-<<<<<<< HEAD
-
-=======
->>>>>>> master
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {
@@ -219,7 +215,11 @@ export default class Login extends React.Component {
                   Config.i18n('alertLoginErrorText')
                 )
                 this.setState({requestLoading: false})
-                Config.log(5,'loginWithGoogle: loginCheck: loginRequest: cATCH:',err)
+                Config.log(
+                  5,
+                  'loginWithGoogle: loginCheck: loginRequest: cATCH:',
+                  err
+                )
                 Analytics.trackEvent('ERROR', {
                   'Sign In with Google': JSON.stringify(err)
                 })
