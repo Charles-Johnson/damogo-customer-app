@@ -35,6 +35,7 @@ export type Navigation<T> = {
     navigate: (route: Route, params?: object) => void;
     addListener: (event: "willFocus" | "didFocus" | "willBlur" | "didBlur", callBack: () => void) => Listener;
     goBack: () => void;
+    openDrawer: () => void
     reset<U>(actions: { type: 'Navigation/NAVIGATE'; routeName: string; params?: U }[], key: number): void;
 }
 
