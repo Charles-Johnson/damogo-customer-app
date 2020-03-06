@@ -22,8 +22,6 @@ import {Store} from './models'
 
 import {Navigation, Listener} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
-import FilterIcon from '../assets/svgs/equalizer-line.svg'
-import CheckIcon from '../assets/svgs/check-fill.svg'
 
 type Props = {
   navigation: Navigation<{}>
@@ -216,8 +214,6 @@ export default class AllFavorites extends React.Component<Props, State> {
     return (
       <View style={Styles.common.mainContainer}>
         <HomeNavHeader
-          leftIcon={<FilterIcon />}
-          rightIcon={<CheckIcon />}
           isWhiteBg={true}
           title={Config.i18n('allFavoritesHeader')}
         />
