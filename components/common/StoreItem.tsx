@@ -54,7 +54,6 @@ const StoreItem = (props: Props) => {
               </DGText>
             </View>
           </View>
-          <DGFavorites style={styles.tileFavoritesWrapper} store={item} />
           <View style={styles.gradiend} />
           <View style={styles.distanceWrapper}>
             <MapIcon width={12} height={12} style={styles.mapIcon} />
@@ -117,6 +116,7 @@ const StoreItem = (props: Props) => {
         </View>
       </View>
       {tileOverlay}
+      <DGFavorites style={styles.tileFavoritesWrapper} store={item} />
     </TouchableOpacity>
   )
 }
@@ -304,7 +304,6 @@ const styles = StyleSheet.create({
   },
   tileFavoritesWrapper: {
     position: 'absolute',
-    zIndex: 99,
     top: 10,
     right: 20
   },
