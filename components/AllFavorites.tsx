@@ -13,7 +13,6 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import Header from './common/Header'
 import DGText from './common/DGText'
 import DGFavorites from './common/DGFavorites'
 
@@ -22,6 +21,7 @@ import ApiConn from './services/ApiConn'
 import {Store} from './models'
 
 import {Navigation, Listener} from './StoreOffers'
+import HomeNavHeader from './common/HomeNavHeader'
 
 type Props = {
   navigation: Navigation<{}>
@@ -140,7 +140,7 @@ export default class AllFavorites extends React.Component<Props, State> {
       ? {uri: Config.apiUrl + thisItem.image_path}
       : Config.images.noFoodPic
 
-    let rating = 5 // For alpha, all reviews are 5 stars!
+    // let rating = 5 // For alpha, all reviews are 5 stars!
 
     return (
       <TouchableOpacity
@@ -150,7 +150,7 @@ export default class AllFavorites extends React.Component<Props, State> {
             store_id: thisItem.store_id
           })
         }>
-        <View style={styles.itemLeftWrapper}>
+        <View>
           <Image
             style={[Styles.common.itemPic, styles.itemPic]}
             source={itemPic}
@@ -178,7 +178,6 @@ export default class AllFavorites extends React.Component<Props, State> {
                   }}
                 />
               </View>
-              <View />
             </View>
           </View>
         </View>
@@ -212,7 +211,10 @@ export default class AllFavorites extends React.Component<Props, State> {
 
     return (
       <View style={Styles.common.mainContainer}>
-        <Header left="drawer" title={Config.i18n('allFavoritesHeader')} />
+        <HomeNavHeader
+          isWhiteBg={true}
+          title={Config.i18n('allFavoritesHeader')}
+        />
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {mainBody}
         </View>
@@ -223,55 +225,40 @@ export default class AllFavorites extends React.Component<Props, State> {
 
 const styles = StyleSheet.create({
   mainBody: {
-    paddingBottom: 0
+    paddingBottom: 0,
+    backgroundColor: '#FFF'
   },
   flatList: {
-    // marginTop: 10,
-    // paddingHorizontal: 5,
     width: '100%'
-    // backgroundColor: 'yellow',
   },
   itemWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    // width: '100%',
-    // padding: 5,
     margin: 5,
     padding: 5,
     backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'pink',
   },
-  itemLeftWrapper: {},
   itemPic: {},
   itemRightWrapper: {
     flex: 1,
     marginLeft: 10
-    // borderWidth: 1, borderColor: 'cyan',
   },
   itemRightUpperWrapper: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    // fontSize: 20,
     fontSize: 16
   },
   itemRightLowerWrapper: {
     flexDirection: 'row'
-    // justifyContent: 'space-between',
   },
   itemRightDetailsWrapper: {
     flex: 1
-    // backgroundColor: 'cyan',
   },
   itemPricesWrapper: {
     flexDirection: 'row'
-    // marginRight: 10,
-    // width: 55,
-    // backgroundColor: 'yellow',
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemPickupText: {
     fontSize: 12
@@ -290,11 +277,7 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   favoritesWrapper: {
-    // width: 25,
     flex: 1
-    // justifyContent: 'flex-start',
-    // alignItems: 'flex-start',
-    // backgroundColor: 'green',
   },
   noitemsText: {
     width: 250,

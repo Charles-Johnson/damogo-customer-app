@@ -17,9 +17,7 @@ import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 import Geolocation from '@react-native-community/geolocation'
 import Styles from './common/Styles'
 import Config, {PositiveInteger} from './common/Config'
-import Header from './common/Header'
 import DGText from './common/DGText'
-import DGTextInput from './common/DGTextInput'
 import FilterModal from './common/FilterModal'
 import DGToastMessage from './common/DGToastMessage'
 
@@ -28,6 +26,8 @@ import ApiConn from './services/ApiConn'
 import {Marker, Callout} from 'react-native-maps'
 import ClusteredMapView from 'react-native-maps-super-cluster'
 import {Navigation} from './StoreOffers'
+import HomeNavHeader from './common/HomeNavHeader'
+import SearchIcon from '../assets/svgs/search.svg'
 // import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
 
 let {width, height} = Dimensions.get('window')
@@ -312,7 +312,7 @@ export default class StoreMap extends React.Component<Props, State> {
     this.setState({filterVisible: true})
   }
 
-  closeFilter = inFilters => {
+  closeFilter = () => {
     Config.log(3, 'StoresMap: closeFilter.')
     this.setState({filterVisible: false, refreshing: true})
 
@@ -329,7 +329,7 @@ export default class StoreMap extends React.Component<Props, State> {
     })
   }
   viewabilityConfig = {itemVisiblePercentThreshold: 75}
-  onViewableItemsChanged = ({viewableItems, changed}) => {
+  onViewableItemsChanged = ({viewableItems, changed: _}) => {
     Config.log(3, 'StoresMap: onViewableItemsChanged.')
     Config.log(
       5,
@@ -446,30 +446,6 @@ export default class StoreMap extends React.Component<Props, State> {
     )
   }
 
-  renderHeaderTitle() {
-    return (
-      <DGTextInput
-        styleWrapper={styles.searchHeader}
-        style={styles.searchText}
-        placeholder={Config.i18n('headerSearchPlaceholder')}
-        onChangeText={(inStr: string) => {
-          Config.filterSearch = inStr
-          this.setState({refreshToggle: !this.state.refreshToggle})
-        }}
-        onEndEditing={this.refreshList}
-        value={Config.filterSearch}
-        icon={'\uf002'}
-        iconWrapperStyle={{width: 25, paddingLeft: 7}}
-        iconRight={'\uf00d'}
-        iconRightWrapperStyle={{width: 20}}
-        iconRightClick={() => {
-          Config.filterSearch = ''
-          this.refreshList()
-        }}
-        maxLength={50}
-      />
-    )
-  }
   navigateToPressedStore = store => {
     this.map.mapview.animateToRegion(
       {
@@ -532,14 +508,19 @@ export default class StoreMap extends React.Component<Props, State> {
   render() {
     return (
       <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-        <Header
-          style={styles.headerText}
-          left="drawer"
-          title={this.renderHeaderTitle()}
-          right={{
-            icon: Config.images.filterIcon,
-            onPress: this.filterPressed
+        <HomeNavHeader
+          leftIcon={<SearchIcon onPress={this.refreshList} />}
+          isWhiteBg={true}
+          //   onRightIconPress={this.filterPressed}
+          onChangeText={(inStr: string) => {
+            Config.filterSearch = inStr
+            this.setState({refreshToggle: !this.state.refreshToggle})
+            if (inStr === '') {
+              this.refreshList()
+            }
           }}
+          onEndEditing={this.refreshList}
+          inputValue={Config.filterSearch}
         />
         {this.state.toastVisible ? (
           <DGToastMessage message={this.state.toastMessage} />
@@ -569,27 +550,16 @@ export default class StoreMap extends React.Component<Props, State> {
 }
 
 const styles = StyleSheet.create({
-  searchHeader: {
-    flex: 1,
-    // width: '100%',
-    fontSize: 12
-  },
-  searchText: {
-    flex: 1,
-    fontSize: 12
-  },
   mainBody: {
     paddingBottom: 0
-    // borderWidth: 1, borderColor: 'red',
   },
   mapWrapper: {
-    // ...StyleSheet.absoluteFillObject,
     flex: 1,
     width: '100%',
     justifyContent: 'flex-start',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'green'
+    alignItems: 'center'
+    // borderWidth: 1,
+    // borderColor: 'green'
   },
 
   clusterContainer: {
@@ -602,7 +572,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderColor: Styles.colors.textBlue,
     backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: "red",
   },
   clusterText: {
     fontSize: 13,

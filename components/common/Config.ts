@@ -33,7 +33,7 @@ type AllAsyncKeys =
   | 'filters'
   | 'news'
 
-type NonAsyncKeys = 'name' | 'phone' | 'image_path' | 'user_id'
+type NonAsyncKeys = 'name' | 'phone' | 'image_path'
 
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
@@ -81,7 +81,6 @@ class Config {
     noFoodPic: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
     filterIcon: require('../../assets/images/filter-white.png'),
-    passworToggle: require('../../assets/images/eye-line.png'),
     // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
     // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
     // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),
@@ -135,7 +134,7 @@ class Config {
   // We're not writing these into Async so that we don't have to keep this data in sync with the API.
   // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
   // Instead, we just write to the API, then navigate the app back to Splash, which reloads these into Config.
-  nonAsyncKeys: (NonAsyncKeys)[] = ['name', 'phone', 'image_path', 'user_id']
+  nonAsyncKeys: (NonAsyncKeys)[] = ['name', 'phone', 'image_path']
   name?: string
   phone?: string
   image_path?: string
@@ -289,10 +288,6 @@ class Config {
       return false
     }
   }
-  /**
-   * Sets the User info to AsyncStorage.
-   *
-   */
   async setAppData(inData: AppData & {[s in NonAsyncKeys]?: string}) {
     this.log(3, 'Config: setAppData.')
 
@@ -366,7 +361,7 @@ class Config {
   logout = () => {
     this.log(3, 'Config: logout.')
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, _) => {
       AsyncStorage.multiRemove(this.allAsyncKeys)
         .then(() => {
           this.log(5, 'Config: logout: removeItem: then: SUCCESS.')

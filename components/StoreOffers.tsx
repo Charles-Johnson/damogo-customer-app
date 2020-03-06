@@ -38,6 +38,7 @@ export type Navigation<T> = {
     callBack: () => void
   ) => Listener
   goBack: () => void
+  openDrawer: () => void
   reset<U>(
     actions: {type: 'Navigation/NAVIGATE'; routeName: string; params?: U}[],
     key: number

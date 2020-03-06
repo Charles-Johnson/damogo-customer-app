@@ -8,8 +8,6 @@ import {
   Platform,
   KeyboardAvoidingView,
   ScrollView,
-  Image,
-  Dimensions,
   Linking
 } from 'react-native'
 
@@ -23,10 +21,11 @@ import DGTextInput from './common/DGTextInput'
 import DGButton from './common/DGButton'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
+import PasswordShown from '../assets/svgs/eye-line.svg'
+import PasswordHidden from '../assets/svgs/eye-off-line.svg'
 
 import {StackActions, NavigationActions} from 'react-navigation'
-
-const {height} = Dimensions.get('window')
+import Back from './common/Back'
 
 export default class EmailLogin extends React.Component {
   constructor(props) {
@@ -234,11 +233,7 @@ export default class EmailLogin extends React.Component {
             contentContainerStyle={{flexGrow: 1}}
             style={{width: '100%'}}
             keyboardShouldPersistTaps="handled">
-            <View style={styles.header}>
-              <TouchableOpacity onPress={() => this.props.navigation.goBack()}>
-                <DGText style={styles.headerText}>{'\uf053'}</DGText>
-              </TouchableOpacity>
-            </View>
+            <Back />
             <DGLanguageToggle
               textStyle={{
                 color: Styles.colors.textBlue,
@@ -255,12 +250,12 @@ export default class EmailLogin extends React.Component {
               ]}
               behavior="padding"
               enabled={keyboardAvoid}>
-              <View
-                style={{width: '100%', alignItems: 'center', marginTop: 50}}>
-                <DGText style={styles.mainTitle}>
+              <View style={styles.formContent}>
+                <DGText style={Styles.common.mainTitle}>
                   {Config.i18n('emailLoginHeader')}
                 </DGText>
-                <DGText style={[styles.mainTitle, styles.subTitle]}>
+                <DGText
+                  style={[Styles.common.mainTitle, Styles.common.subTitle]}>
                   {Config.i18n('emailLoginDescription')}
                 </DGText>
                 <Text style={styles.label}>
@@ -298,7 +293,11 @@ export default class EmailLogin extends React.Component {
                   <TouchableOpacity
                     onPress={this.togglePassword}
                     style={styles.togglePassword}>
-                    <Image source={Config.images.passworToggle} />
+                    {this.state.hidePassword ? (
+                      <PasswordShown width={30} height={30} />
+                    ) : (
+                      <PasswordHidden width={30} height={30} />
+                    )}
                   </TouchableOpacity>
                 </View>
                 <TouchableOpacity
@@ -309,8 +308,7 @@ export default class EmailLogin extends React.Component {
                   </Text>
                 </TouchableOpacity>
               </View>
-              <View
-                style={{marginBottom: 50, width: '100%', alignItems: 'center'}}>
+              <View style={styles.formButtonsWrapper}>
                 <DGButton
                   style={[styles.loginButton, submitDisabled && {opacity: 0.5}]}
                   textStyle={styles.buttonText}
@@ -338,31 +336,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: Styles.colors.backgroundWhite
-  },
-  mainTitle: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-    width: '80%',
-    fontSize: height / 30,
-    lineHeight: height / 20,
-    fontWeight: 'bold'
-  },
-  subTitle: {
-    fontWeight: 'normal',
-    fontSize: 15,
-    color: Styles.colors.textGrey,
-    paddingBottom: height / 20
-  },
-  header: {
-    justifyContent: 'center',
-    margin: 20,
-    marginBottom: 0
-  },
-  headerText: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.medBlue3,
-    alignSelf: 'flex-start'
   },
   loginSection: {
     justifyContent: 'center',
@@ -425,5 +398,7 @@ const styles = StyleSheet.create({
   createButtonText: {
     fontFamily: Styles.fonts.mainFontRegular,
     color: Styles.colors.textBlue
-  }
+  },
+  formContent: {width: '100%', alignItems: 'center', marginTop: 50},
+  formButtonsWrapper: {marginBottom: 50, width: '100%', alignItems: 'center'}
 })

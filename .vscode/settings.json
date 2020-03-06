@@ -1,0 +1,7 @@
+{
+    "files.autoSave": "onFocusChange",
+    "eslint.format.enable": false,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": false
+    }
+}

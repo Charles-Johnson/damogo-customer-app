@@ -23,7 +23,10 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
+<<<<<<< HEAD
 
+=======
+>>>>>>> master
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {
@@ -216,11 +219,7 @@ export default class Login extends React.Component {
                   Config.i18n('alertLoginErrorText')
                 )
                 this.setState({requestLoading: false})
-                Config.log(
-                  5,
-                  'loginWithGoogle: loginCheck: loginRequest: cATCH:',
-                  err
-                )
+                Config.log(5,'loginWithGoogle: loginCheck: loginRequest: cATCH:',err)
                 Analytics.trackEvent('ERROR', {
                   'Sign In with Google': JSON.stringify(err)
                 })
@@ -259,34 +258,36 @@ export default class Login extends React.Component {
   }
 
   renderDisclaimer = () => {
-    const disclaimer = Config.i18nArray('phoneLoginAgreement')
+    const onPress = target => {
+      if (target === 'terms') {
+        this.props.navigation.navigate('TermsConditions', {
+          name: Config.i18n('termsAndConditions')
+        })
+      }
+      if (target === 'privacy') {
+        this.props.navigation.navigate('PrivacyPolicy', {
+          name: Config.i18n('privacyPolicy')
+        })
+      }
+    }
+    const disclaimerArray = Config.i18n('phoneLoginAgreement').split('_')
     return (
       <View style={styles.disclaimerWrapper}>
         <Text>
-          {disclaimer.map((text, index) => (
-            <DGText
-              key={text}
-              onPress={() => {
-                switch (index) {
-                  case 1:
-                    return this.props.navigation.navigate('TermsConditions', {
-                      name: Config.i18n('termsAndConditions')
-                    })
-                  case 3:
-                    return this.props.navigation.navigate('PrivacyPolicy', {
-                      name: Config.i18n('privacyPolicy')
-                    })
-                }
-              }}
-              style={[
-                styles.disclaimerText,
-                index === 1 || index === 3
-                  ? {textDecorationLine: 'underline'}
-                  : {}
-              ]}>
-              {text}
-            </DGText>
-          ))}
+          {disclaimerArray.map(section => {
+            const [text, target] = section.split('=')
+            return (
+              <DGText
+                key={text}
+                onPress={() => onPress(target)}
+                style={[
+                  styles.disclaimerText,
+                  target && {textDecorationLine: 'underline'}
+                ]}>
+                {text}
+              </DGText>
+            )
+          })}
         </Text>
       </View>
     )
@@ -333,23 +334,11 @@ export default class Login extends React.Component {
               />
               <View style={styles.snsWrapper}>
                 <View style={styles.snsTitle}>
-                  <View
-                    style={{
-                      height: 1,
-                      backgroundColor: Styles.colors.midGrey4,
-                      flex: 1
-                    }}
-                  />
+                  <View style={styles.snsBorder} />
                   <Text style={styles.loginWithText}>
                     {Config.i18n('signupWith')}
                   </Text>
-                  <View
-                    style={{
-                      height: 1,
-                      backgroundColor: Styles.colors.midGrey4,
-                      flex: 1
-                    }}
-                  />
+                  <View style={styles.snsBorder} />
                 </View>
                 <View style={styles.snsRow}>
                   {this.renderSnsCircle(
@@ -471,5 +460,10 @@ const styles = StyleSheet.create({
     marginTop: 25,
     alignItems: 'center',
     width: '80%'
+  },
+  snsBorder: {
+    height: 1,
+    flex: 1,
+    backgroundColor: Styles.colors.midGrey4
   }
 })

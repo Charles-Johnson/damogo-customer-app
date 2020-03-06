@@ -7,7 +7,6 @@ import {
   TextStyle
 } from 'react-native'
 
-// import Config from './Config';
 import Styles from './Styles'
 import Config from './Config'
 import DGText from './DGText'
@@ -56,7 +55,7 @@ export default class DGFavorites extends React.Component<Props, State> {
 
     if (this.isFavorite()) {
       ApiConn.removeFavorite(this.props.store.store_id)
-        .then(result => {
+        .then(() => {
           Config.log(
             5,
             'DGFavorites: onFavoritesPress: removeFavorite: SUCCESS.'
@@ -72,7 +71,7 @@ export default class DGFavorites extends React.Component<Props, State> {
         })
     } else {
       ApiConn.addFavorite(this.props.store.store_id)
-        .then(result => {
+        .then(() => {
           Config.log(5, 'DGFavorites: onFavoritesPress: addFavorite: SUCCESS.')
         })
         .catch(error => {

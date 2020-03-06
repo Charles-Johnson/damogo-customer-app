@@ -2,15 +2,11 @@ import React from 'react'
 import {
   StyleSheet,
   View,
-  Text,
-  TouchableOpacity,
   Alert,
-  Switch,
   KeyboardAvoidingView,
   ScrollView,
   Platform
 } from 'react-native'
-
 import firebase from 'react-native-firebase'
 import Analytics from 'appcenter-analytics'
 
@@ -18,24 +14,27 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import LoadingPopup from './common/LoadingPopup'
 import DGText from './common/DGText'
-import DGTextInput from './common/DGTextInput'
+import DGTextInputNew from './common/DGTextInputNew'
 import DGButton from './common/DGButton'
-// import DGPhoneVerification from './common/DGPhoneVerification';
-
 import ApiConn from './services/ApiConn'
 
 import {StackActions, NavigationActions} from 'react-navigation'
+import DGCheckbox from './common/DGCheckbox'
+import Back from './common/Back'
+
+const emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
 
 export default class Login extends React.Component {
   state = {
     requestLoading: false, // Loading spinner.
     fullName: '',
-    phoneNum: '',
+    // phoneNum: "",
     email: '',
     password: '',
     confirm: '',
     agreeTerms: false,
-    agreePrivacy: false
+    agreePrivacy: false,
+    errors: {}
     // switcher: false,
   }
 
@@ -57,74 +56,33 @@ export default class Login extends React.Component {
 
   onSubmit = async () => {
     Config.log(3, 'SignUp: onSubmit.')
-    this.setState({requestLoading: true})
+    const {fullName, email, password, confirm} = this.state
     var idTokenResult
     try {
-      if (this.state.fullName === '') {
-        throw {
-          title: Config.i18n('signupCheckFullNameTitle'),
-          text:
-            Config.i18n('placeholderFullName') +
-            ' ' +
-            Config.i18n('signupCheckText')
-        }
+      const errors = {submitted: true}
+      if (!fullName.trim()) {
+        errors.fullName = Config.i18n('signUpCheckFullName')
+      }
+      if (!emailRegex.test(email)) {
+        errors.email = Config.i18n('signUpCheckEmail')
+      }
+      if (password.length < 8) {
+        errors.password = Config.i18n('signupPasswordLength')
+      }
+      if (!confirm) {
+        // When both passwords are empty, password !== confirm condition returns false
+        errors.confirm = Config.i18n('signupPasswordLength')
+      }
+      if (password !== confirm) {
+        errors.confirm = Config.i18n('signupPasswordMismatch')
       }
 
-      if (this.state.phoneNum === '') {
-        throw {
-          title: Config.i18n('signupCheckPhoneTitle'),
-          text:
-            Config.i18n('placeholderPhone') +
-            ' ' +
-            Config.i18n('signupCheckText')
-        }
+      this.setState({errors})
+      if (Object.keys(errors).length > 1) {
+        return
       }
+      this.setState({requestLoading: true})
 
-      if (this.state.email === '') {
-        throw {
-          title: Config.i18n('signupCheckEmailTitle'),
-          text:
-            Config.i18n('placeholderEmail') +
-            ' ' +
-            Config.i18n('signupCheckText')
-        }
-      }
-
-      if (this.state.password === '') {
-        throw {
-          title: Config.i18n('signupCheckPasswordTitle'),
-          text:
-            Config.i18n('emailLoginPasswordPlaceholder') +
-            ' ' +
-            Config.i18n('signupCheckText')
-        }
-      }
-
-      if (this.state.password.length < 8) {
-        throw {
-          title: Config.i18n('signupCheckPasswordTitle'),
-          text: Config.i18n('signupPasswordLength')
-        }
-      }
-
-      if (this.state.password !== this.state.confirm) {
-        throw {
-          title: Config.i18n('signupCheckPasswordTitle'),
-          text: Config.i18n('signupPasswordMismatch')
-        }
-      }
-      if (
-        this.state.password === this.state.confirm &&
-        this.state.password.length < 8
-      ) {
-        throw {
-          title:
-            Config.i18n('signupCheckTitle') +
-            ' ' +
-            Config.i18n('emailLoginPasswordPlaceholder'),
-          text: Config.i18n('signupPasswordLess')
-        }
-      }
       if (
         this.state.agreeTerms === false ||
         this.state.agreePrivacy === false
@@ -171,7 +129,6 @@ export default class Login extends React.Component {
       try {
         var statusReceived = await ApiConn.signUp(
           this.state.fullName,
-          this.state.phoneNum,
           this.state.email,
           idTokenResult.token
         ) // Send to DB info about user, (email,pass) with token and full name and phone number
@@ -239,60 +196,43 @@ export default class Login extends React.Component {
       return <LoadingPopup />
     } else {
       return (
-        <ScrollView
-          contentContainerStyle={{flexGrow: 1}}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}>
-          <KeyboardAvoidingView
-            style={{flex: 1, backgroundColor: Styles.colors.backgroundWhite}}
-            behavior="padding"
-            enabled={keyboardAvoid}>
-            <TouchableOpacity
-              style={styles.header}
-              onPress={() => this.props.navigation.goBack()}>
-              <DGText style={styles.headerText}>{'\uf053'}</DGText>
-            </TouchableOpacity>
-
-            <View style={styles.formWrapper}>
-              <View style={styles.createWrapper}>
-                <DGText style={styles.createText}>
-                  {Config.i18n('signupCreateTitle')}
-                </DGText>
-              </View>
+        <KeyboardAvoidingView
+          style={styles.container}
+          behavior="padding"
+          enabled={keyboardAvoid}>
+          <Back />
+          <View style={styles.formWrapper}>
+            <DGText style={Styles.common.mainTitle}>
+              {Config.i18n('signUpHeader')}
+            </DGText>
+            <DGText
+              style={[
+                Styles.common.mainTitle,
+                Styles.common.subTitleWithoutPadding
+              ]}>
+              {Config.i18n('signUpDescription')}
+            </DGText>
+            <ScrollView
+              contentContainerStyle={[styles.formWrapper, {flexGrow: 1}]}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}>
               <View style={styles.inputWrapper}>
-                <DGTextInput
-                  style={styles.textInputs}
+                <DGTextInputNew
+                  label={Config.i18n('placeholderName')}
                   value={this.state.fullName}
                   onChangeText={val => this.setState({fullName: val})}
                   onEndEditing={() =>
                     this.setState({fullName: this.state.fullName.trim()})
                   }
-                  placeholder={Config.i18n('placeholderFullName')}
-                  icon={'\uf007'}
+                  placeholder={Config.i18n('signUpNamePlaceholder')}
                   autoCapitalize="words"
                   textContentType="name"
                   maxLength={45}
+                  errorText={this.state.errors.fullName}
+                  showCheckIcon={this.state.errors.submitted}
                 />
-                {/* <DGPhoneVerification
-                                    verifiedPhone={(val) => { this.setState({ phoneNum: val }) }}
-                                /> */}
-                <DGTextInput
-                  style={styles.textInputs}
-                  value={this.state.phoneNum}
-                  onChangeText={val => this.setState({phoneNum: val})}
-                  onEndEditing={() =>
-                    this.setState({phoneNum: this.state.phoneNum.trim()})
-                  }
-                  placeholder={`${Config.i18n(
-                    'placeholderPhone'
-                  )}010-1234-1234`}
-                  keyboardType="numeric"
-                  icon={'\uf095'}
-                  textContentType="telephoneNumber"
-                  maxLength={20}
-                />
-                <DGTextInput
-                  style={styles.textInputs}
+                <DGTextInputNew
+                  label={Config.i18n('emailLoginEmail')}
                   value={this.state.email}
                   onChangeText={inStr => {
                     this.setState({email: inStr.replace(/\s/g, '')})
@@ -302,13 +242,14 @@ export default class Login extends React.Component {
                     this.setState({email: this.state.email.trim()})
                   }
                   placeholder={Config.i18n('placeholderEmail')}
-                  icon={'\uf0e0'}
                   autoCapitalize="none"
                   textContentType="username"
                   maxLength={100}
+                  errorText={this.state.errors.email}
+                  showCheckIcon={this.state.errors.submitted}
                 />
-                <DGTextInput
-                  style={styles.textInputs}
+                <DGTextInputNew
+                  label={Config.i18n('emailLoginPassword')}
                   value={this.state.password}
                   onChangeText={val => this.setState({password: val})}
                   onEndEditing={() =>
@@ -316,165 +257,81 @@ export default class Login extends React.Component {
                   }
                   placeholder={Config.i18n('emailLoginPasswordPlaceholder')}
                   secureTextEntry={true} // Obscures the letters (*'s).
-                  icon={'\uf13e'}
                   autoCapitalize="none"
                   textContentType="password" // Allows autoentry of password from iOS keychain.
                   maxLength={36}
+                  errorText={this.state.errors.password}
+                  showCheckIcon={this.state.errors.submitted}
                 />
-                <DGTextInput
-                  style={styles.textInputs}
+                <DGTextInputNew
+                  label={Config.i18n('signupCheckPasswordTitle')}
                   value={this.state.confirm}
                   onChangeText={val => this.setState({confirm: val})}
                   onEndEditing={() =>
                     this.setState({confirm: this.state.confirm.trim()})
                   }
                   secureTextEntry={true} // Obscures the letters (*'s).
-                  placeholder={Config.i18n('placeholderConfirm')}
-                  icon={'\uf13e'}
+                  placeholder={Config.i18n('emailLoginPasswordPlaceholder')}
                   autoCapitalize="none"
                   textContentType="password" // Allows autoentry of password from iOS keychain.
                   maxLength={36}
+                  errorText={this.state.errors.confirm}
+                  showCheckIcon={this.state.errors.submitted}
                 />
-                <DGText style={styles.passwordHint}>
-                  {Config.i18n('passwordHint')}
-                </DGText>
-                {/* <DGButton
-                            text={Config.i18n("sendcode")}
-                            onPress={() => this.sendCode()}
-                        /> */}
               </View>
-              {/* <View>
-                        <DGTextInput
-                            value={this.state.confirm}
-                            onChangeText={(val) => this.setState({ confirm: val })}
-                        />
-                    </View>
-                    <View style={{ flexDirection: "row" }}>
-                        <Switch
-                            value={this.state.switcher}
-                            onValueChange={(val) => { this.setState({ switcher: val }) }}
-                        />
-                        <DGText>I also own a Business that I want to manageon this account</DGText>
-                    </View> */}
               <View style={styles.agreements}>
-                <View style={styles.settingsRowWrapper}>
-                  <View style={styles.settingsTextWrapper}>
-                    <DGText style={styles.settingsText}>
-                      {Config.i18n('signupAgreeTerms')}
-                    </DGText>
-                  </View>
-                  <View style={styles.settingsSwitchWrapper}>
-                    <Switch
-                      onValueChange={val => {
-                        this.setState({agreeTerms: val})
-                      }}
-                      // thumbColor={Styles.colors.darkBlue1}
-                      style={{transform: [{scaleX: 1.25}, {scaleY: 1.25}]}}
-                      value={this.state.agreeTerms}
-                    />
-                  </View>
-                </View>
-                <View style={styles.settingsRowWrapper}>
-                  <View style={styles.settingsTextWrapper}>
-                    <DGText style={styles.settingsText}>
-                      {Config.i18n('signupAgreePrivacy')}
-                    </DGText>
-                  </View>
-                  <View style={styles.settingsSwitchWrapper}>
-                    <Switch
-                      onValueChange={val => {
-                        this.setState({agreePrivacy: val})
-                      }}
-                      // thumbColor={Styles.colors.buttonBackground}
-                      style={{transform: [{scaleX: 1.25}, {scaleY: 1.25}]}}
-                      value={this.state.agreePrivacy}
-                    />
-                  </View>
-                </View>
+                <DGCheckbox
+                  onChange={val => this.setState({agreeTerms: val})}
+                  conditionText={Config.i18n('signupAgreeTerms')}
+                  checked={this.state.agreeTerms}
+                  containerStyle={{marginBottom: 12}}
+                />
+                <DGCheckbox
+                  onChange={val => this.setState({agreePrivacy: val})}
+                  conditionText={Config.i18n('signupAgreePrivacy')}
+                  checked={this.state.agreePrivacy}
+                />
               </View>
-              <DGButton
-                style={styles.signupButton}
-                text={Config.i18n('signup')}
-                onPress={() => this.onSubmit()}
-              />
-            </View>
-          </KeyboardAvoidingView>
-        </ScrollView>
+            </ScrollView>
+            <DGButton
+              style={styles.signupButton}
+              textStyle={styles.signupButtonText}
+              text={Config.i18n('signupButtonText')}
+              onPress={this.onSubmit}
+            />
+          </View>
+        </KeyboardAvoidingView>
       )
     }
   }
 }
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'blue',
-  },
-  header: {
-    height: 50,
-    width: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20
-    // backgroundColor: 'yellow',
-  },
-  headerText: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.darkBlue2,
-    alignSelf: 'flex-start'
-  },
+  container: {flex: 1, backgroundColor: Styles.colors.backgroundWhite},
   formWrapper: {
     flex: 1,
     width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  createWrapper: {
-    // marginTop: 50,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  createText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    color: Styles.colors.textBlue
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 20
   },
   inputWrapper: {
-    paddingHorizontal: 20,
     marginTop: 20,
-    width: '100%'
-  },
-  textInputs: {
-    flex: 1
-    // backgroundColor: 'yellow',
-  },
-  textInputsDisabled: {
-    flex: 1,
-    backgroundColor: Styles.colors.midGrey1
-  },
-  passwordHint: {
-    fontSize: 10,
-    color: Styles.colors.textBlue,
-    textAlign: 'right',
-    marginRight: 20
+    width: '80%'
   },
   agreements: {
-    marginTop: 10
-  },
-  settingsRowWrapper: {
-    flexDirection: 'row',
-    marginTop: 10
-  },
-  settingsTextWrapper: {
-    width: 200
-  },
-  settingsText: {
-    fontSize: 14
+    width: '80%',
+    marginBottom: 20
   },
   signupButton: {
-    marginTop: 40
+    width: '100%',
+    borderRadius: 0,
+    backgroundColor: Styles.colors.medBlue3,
+    height: 50,
+    marginVertical: 0
+  },
+  signupButtonText: {
+    fontSize: 14,
+    fontWeight: 'normal'
   }
 })
