@@ -196,26 +196,26 @@ export default class Login extends React.Component {
       return <LoadingPopup />
     } else {
       return (
-        <ScrollView
-          contentContainerStyle={{flexGrow: 1}}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}>
-          <KeyboardAvoidingView
-            style={styles.container}
-            behavior="padding"
-            enabled={keyboardAvoid}>
-            <Back />
-            <View style={styles.formWrapper}>
-              <DGText style={Styles.common.mainTitle}>
-                {Config.i18n('signUpHeader')}
-              </DGText>
-              <DGText
-                style={[
-                  Styles.common.mainTitle,
-                  Styles.common.subTitleWithoutPadding
-                ]}>
-                {Config.i18n('signUpDescription')}
-              </DGText>
+        <KeyboardAvoidingView
+          style={styles.container}
+          behavior="padding"
+          enabled={keyboardAvoid}>
+          <Back />
+          <View style={styles.formWrapper}>
+            <DGText style={Styles.common.mainTitle}>
+              {Config.i18n('signUpHeader')}
+            </DGText>
+            <DGText
+              style={[
+                Styles.common.mainTitle,
+                Styles.common.subTitleWithoutPadding
+              ]}>
+              {Config.i18n('signUpDescription')}
+            </DGText>
+            <ScrollView
+              contentContainerStyle={[styles.formWrapper, {flexGrow: 1}]}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}>
               <View style={styles.inputWrapper}>
                 <DGTextInputNew
                   label={Config.i18n('placeholderName')}
@@ -279,12 +279,6 @@ export default class Login extends React.Component {
                   showCheckIcon={this.state.errors.submitted}
                 />
               </View>
-              <DGButton
-                style={styles.signupButton}
-                textStyle={styles.signupButtonText}
-                text={Config.i18n('signupButtonText')}
-                onPress={this.onSubmit}
-              />
               <View style={styles.agreements}>
                 <DGCheckbox
                   onChange={val => this.setState({agreeTerms: val})}
@@ -298,9 +292,15 @@ export default class Login extends React.Component {
                   checked={this.state.agreePrivacy}
                 />
               </View>
-            </View>
-          </KeyboardAvoidingView>
-        </ScrollView>
+            </ScrollView>
+            <DGButton
+              style={styles.signupButton}
+              textStyle={styles.signupButtonText}
+              text={Config.i18n('signupButtonText')}
+              onPress={this.onSubmit}
+            />
+          </View>
+        </KeyboardAvoidingView>
       )
     }
   }
@@ -311,8 +311,9 @@ const styles = StyleSheet.create({
   formWrapper: {
     flex: 1,
     width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center'
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 20
   },
   inputWrapper: {
     marginTop: 20,
@@ -323,12 +324,11 @@ const styles = StyleSheet.create({
     marginBottom: 20
   },
   signupButton: {
-    marginTop: 50,
     width: '100%',
     borderRadius: 0,
     backgroundColor: Styles.colors.medBlue3,
     height: 50,
-    lineHeight: 50
+    marginVertical: 0
   },
   signupButtonText: {
     fontSize: 14,
