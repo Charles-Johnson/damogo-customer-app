@@ -114,8 +114,8 @@ export default class EmailLogin extends React.Component {
         }
       } catch (err) {
         Config.log(1, 'Login: onLogin: CATCH: err:', err)
-        Analytics.trackEvent('ERROR: Sign In with Email', {
-          Error: JSON.stringify(err)
+        Analytics.trackEvent('ERROR', {
+          'Sign In with Email': JSON.stringify(err)
         })
 
         this.setState({requestLoading: false}) // Always close this box after doing our work.
@@ -179,9 +179,7 @@ export default class EmailLogin extends React.Component {
           )
         })
         .catch(error => {
-          Analytics.trackEvent('ERROR: forgotPassword ', {
-            Error: JSON.stringify(error)
-          })
+          Analytics.trackEvent('ERROR', {forgotPassword: JSON.stringify(error)})
           Alert.alert(
             Config.i18n('alertErrorEmail'),
             Config.i18n('alertContactUs'),
@@ -203,9 +201,7 @@ export default class EmailLogin extends React.Component {
   emailToDamoGo = () => {
     Linking.openURL('mailto:dev@damogo.co.kr?subject=Log%20in%20problem').catch(
       err => {
-        Analytics.trackEvent('ERROR: emailToDamoGo', {
-          Error: JSON.stringify(err)
-        })
+        Analytics.trackEvent('ERROR', {emailToDamoGo: JSON.stringify(err)})
         Config.log(3, 'Catched openURL url: ', err)
       }
     )

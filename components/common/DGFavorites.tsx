@@ -62,9 +62,7 @@ export default class DGFavorites extends React.Component<Props, State> {
           )
         })
         .catch(error => {
-          Analytics.trackEvent('ERROR: removeFavorite', {
-            Error: JSON.stringify(error)
-          })
+          Analytics.trackEvent('ERROR', {removeFavorite: JSON.stringify(error)})
           Config.log(
             1,
             'DGFavorites: onFavoritesPress: removeFavorite: CATCH: error:',
@@ -77,9 +75,7 @@ export default class DGFavorites extends React.Component<Props, State> {
           Config.log(5, 'DGFavorites: onFavoritesPress: addFavorite: SUCCESS.')
         })
         .catch(error => {
-          Analytics.trackEvent('ERROR: addFavorite', {
-            Error: JSON.stringify(error)
-          })
+          Analytics.trackEvent('ERROR', {addFavorite: JSON.stringify(error)})
           Config.log(
             1,
             'DGFavorites: onFavoritesPress: addFavorite: CATCH: error:',

@@ -21,7 +21,7 @@
 #import <React/RCTPushNotificationManager.h>  // For react-native-push-notification.
 
 #import <GoogleMaps/GoogleMaps.h>  // For react-native-maps to use GoogleMaps on iOS
-
+#import <RNGoogleSignin/RNGoogleSignin.h>
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -62,6 +62,10 @@
     
   return YES;
 }
+// Enable to handle FaceBook and Goolge openURL
+//- (BOOL)application:(UIApplication *)application openURL:(nonnull NSURL *)url options:(nonnull NSDictionary<NSString *,id> *)options {
+//  return [[FBSDKApplicationDelegate sharedInstance] application:application openURL:url options:options] || [RNGoogleSignin application:application openURL:url options:options];
+//}
 
 // Required for the localNotification event.
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {

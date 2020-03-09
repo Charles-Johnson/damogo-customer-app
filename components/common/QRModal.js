@@ -32,7 +32,7 @@ export default class QRModal extends React.Component {
             qr.addData(text);
             qr.make();
         } catch (e) {
-            Analytics.trackEvent("ERROR: generateQR", { "Error": JSON.stringify(e) });
+            Analytics.trackEvent("ERROR", { "generateQR": JSON.stringify(e) });
             if (typeNumber >= 40) {
                 // throw new Error('Text too long to encode');
                 Config.log(1, "QRModal: generateQR: qrcode: ERROR:", e);

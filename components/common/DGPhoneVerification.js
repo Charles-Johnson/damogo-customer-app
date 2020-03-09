@@ -78,11 +78,9 @@ export default class DGPhoneVerification extends React.Component {
           .signInWithCredential(credential)
           .then(response => {
             response.user.getIdTokenResult().then(tokenResult => {
-              const {phoneNum} = this.state
-              const sendPhoneNum = this.validatePhone(phoneNum)
-              ApiConn.loginCheck(tokenResult.token, sendPhoneNum)
+              ApiConn.loginCheck(tokenResult.token)
                 .then(() => {
-                  ApiConn.loginRequest(tokenResult.token, true).then(
+                  ApiConn.loginRequest(tokenResult.token).then(
                     sessionReceived => {
                       Config.log(
                         5,
@@ -108,8 +106,8 @@ export default class DGPhoneVerification extends React.Component {
             })
           })
           .catch(error => {
-            Analytics.trackEvent('ERROR: confirmCode ', {
-              Error: JSON.stringify(error)
+            Analytics.trackEvent('ERROR', {
+              'PhoneVerification: confirmCode': JSON.stringify(error)
             })
             Alert.alert(
               Config.i18n('alertLoginErrorTitle'),

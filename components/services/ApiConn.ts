@@ -575,7 +575,7 @@ class ApiConn {
 
     // Use to do the login. Only requires an id_token.
     // flag is for phone login to differentiate between email and phone login for backend
-    loginRequest = async (id_token: string, flag = '') => {
+    loginRequest = async (id_token: string) => {
         Config.log(3, "ApiConn: loginRequest: id_token:", id_token);
 
         try {
@@ -589,12 +589,13 @@ class ApiConn {
             id_token: id_token,
             device_id: Config.deviceToken,
             lang: Config.lang,
-            phoneLogin: flag
         }
         return fetchJson('damogo_cust/loginCust', 'POST', jsonObj, Config);
     }
-
-    loginCheck = async (id_token: string, phoneNum: string) => {
+    /**
+     * Takes token, checks if uid exists in the DB, if not creates the account in the DB
+     */
+    loginCheck = async (id_token: string) => {
         Config.log(3, "ApiConn: loginCheck: id_token:", id_token);
 
         // try {
@@ -605,8 +606,7 @@ class ApiConn {
         // }
 
         const jsonObj = {
-            id_token: id_token,
-            phone: phoneNum,
+            id_token: id_token
             // device_id: Config.deviceToken,
             // lang: Config.lang,
         }

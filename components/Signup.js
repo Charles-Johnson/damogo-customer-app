@@ -104,8 +104,8 @@ export default class Login extends React.Component {
         // Config.log(5, "SignUp: onSubmit: token:", idTokenResult.token);
       } catch (err) {
         Config.log(1, 'SignUp: onSubmit: firebase: ERROR:', err)
-        Analytics.trackEvent('ERROR: Sign Up with Email FireBase', {
-          Error: JSON.stringify(err)
+        Analytics.trackEvent('ERROR', {
+          'Sign Up with Email: Firebase': JSON.stringify(err)
         })
 
         if (
@@ -170,8 +170,8 @@ export default class Login extends React.Component {
         // TODO: change Alerts
         Config.log(1, 'SignUp: onSubmit: CATCH: err:', err)
         this.setState({requestLoading: false}) // chage state b4 component unmount
-        Analytics.trackEvent('ERROR: Sign Up with Email DataBase', {
-          Error: JSON.stringify(err)
+        Analytics.trackEvent('ERROR', {
+          'Sign Up with Email: DataBase': JSON.stringify(err)
         })
 
         await firebase.auth().currentUser.delete() // Delete from FB (rolling back)
@@ -182,8 +182,8 @@ export default class Login extends React.Component {
         }
       }
     } catch (err) {
-      Analytics.trackEvent('ERROR: Sign Up with Email General', {
-        Error: JSON.stringify(err)
+      Analytics.trackEvent('ERROR', {
+        'Sign Up with Email: General': JSON.stringify(err)
       })
       this.setState({requestLoading: false})
       Alert.alert(err.title, err.text)

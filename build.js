@@ -2,17 +2,21 @@ const fs = require('fs');
 const util = require('util');
 const readFilePromise = util.promisify(fs.readFile);
 const writeFilePromise = util.promisify(fs.writeFile);
-
-console.log("Starting build process.");
+const {exec} = require('child_process');
+const readline = require('readline').createInterface({
+    input: process.stdin,
+    output: process.stdout
+  })
+console.log('Starting build process.');
 
 // process.argv [0] is location of node, [1] is location of build.js,
 // arguments after node coming [2] as a first argument and [3] as a second argument
-const cliEnvironment = process.argv.length > 2 ? process.argv[2].toLowerCase() : "staging";
-const cliVersion = process.argv.length > 3 && process.argv[3]
+const cliEnvironment = process.argv.length > 2 ? process.argv[2].toLowerCase() : 'staging';
+const cliVersion = process.argv.length > 3 && process.argv[3];
 
-if (cliEnvironment === "production") {
+if (cliEnvironment === 'production') {
     if (!cliVersion) {
-        throw new Error("For production please specify the version you want to use.(Semantic Versioning)");
+        throw new Error('For production please specify the version you want to use.(Semantic Versioning)');
     } else {
         let majorVersion;
         let minorVersion;
@@ -29,12 +33,31 @@ if (cliEnvironment === "production") {
     // Do not touch the build version
     // default to specific version to separate from production for analytics
     if (cliEnvironment !== 'staging' && cliEnvironment !== 'localhost') {
-        throw new Error("Argument must be in [production|staging|localhost] range")
+        throw new Error('Argument must be in [production|staging|localhost] range')
     }
     editBuildJson(cliEnvironment, 0, 777, 0);
     editNativeSide(0, 777);
+    console.log('Finished configuring', cliEnvironment, 'environment');
+    
+    exec('case "$OSTYPE" in solaris*) echo "SOLARIS" ;; darwin*)  echo "OSX" ;; linux*)   echo "LINUX" ;; bsd*)     echo "BSD" ;; msys*)    echo "WINDOWS" ;;*)        echo "unknown: $OSTYPE" ;;esac', (error, stdout, stderr) => {
+        readline.question(`Do you want to build the app in: \n1) ios simulator?\n2) Android emulator?\n`, (number) => {
+            if (number === '1') {
+                console.log('Running react-native run-ios...')
+                exec('react-native run-ios', (error, stdout, stderr) => {console.log(stdout)});
+                return;
+            }
+            else if (number === '2'){
+                console.log('Running react-native run-android...')
+                exec('react-native run-android', (error, stdout, stderr) => {console.log(stdout)});
+                return;
+            }
+            console.log('Unknown command, bye~')
+            readline.close()
+          })
+    });
+    
 }
-console.log("Finished configuring", cliEnvironment, "environment");
+
 /**
  * No arguments
  * tests if the version provided in arguments is following Semantic Versioning norms
@@ -42,22 +65,22 @@ console.log("Finished configuring", cliEnvironment, "environment");
  */
 function splitVersion() {
     if (/^\d+\.\d+(\.\d+){0,1}(?!.+)/.test(cliVersion)) {
-        let versionArray = cliVersion.split(".");
+        let versionArray = cliVersion.split('.');
         var majorVersion = versionArray[0];
         var minorVersion = versionArray[1];
-        var maintenanceVersion = versionArray[2] ? versionArray[2] : "0";
+        var maintenanceVersion = versionArray[2] ? versionArray[2] : '0';
     } else {
-        throw new Error("Check if your version follows semantic versioning standarts");
+        throw new Error('Check if your version follows semantic versioning standarts');
     }
     return [majorVersion, minorVersion, maintenanceVersion]
 }
 
 /**
  * Edits build.json depending on environment
- * @param {string} environment 
- * @param {number} majorVersion 
- * @param {number} minorVersion 
- * @param {number} maintenanceVersion 
+ * @param {string} environment
+ * @param {number} majorVersion
+ * @param {number} minorVersion
+ * @param {number} maintenanceVersion
  */
 function editBuildJson(environment, majorVersion, minorVersion, maintenanceVersion) {
     console.log(`Editing build.json for ${environment} v${majorVersion}.${minorVersion}.${maintenanceVersion}`)
@@ -71,10 +94,10 @@ function editBuildJson(environment, majorVersion, minorVersion, maintenanceVersi
         jsonObj.version.major = majorVersion;
         jsonObj.version.minor = minorVersion;
         jsonObj.version.maintenance = maintenanceVersion;
-        jsonObj.debug = environment === "production" ? 0 : 5;
-        jsonObj.apiUrl = environment === "production" ? productionUrl : environment === "staging" ? stagingUrl : localhostUrl;
-        jsonObj.errorAlerts = environment === "production" ? false : true;
-        jsonObj.paymentMode = environment === "production" ? "PROD" : "SKIP";
+        jsonObj.debug = environment === 'production' ? 0 : 5;
+        jsonObj.apiUrl = environment === 'production' ? productionUrl : environment === 'staging' ? stagingUrl : localhostUrl;
+        jsonObj.errorAlerts = environment === 'production' ? false : true;
+        jsonObj.paymentMode = environment === 'production' ? 'PROD' : 'SKIP';
         await writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4));
     }).catch(console.error);
 }
@@ -89,9 +112,9 @@ function editNativeSide(majorVersion, minorVersion) {
     readFilePromise('ios/damogoCust.xcodeproj/project.pbxproj', 'utf8').then(async (content) => {
         let iosString = content;
         let newIosString = iosString.replace(/MARKETING_VERSION = (\d+\.\d+);/g, `MARKETING_VERSION = ${majorVersion}.${minorVersion};`);
-        if (cliEnvironment === "production") {
-            console.log("Bumping up CURRENT_PROJECT_VERSION for iOS")
-            newIosString = newIosString.replace(/CURRENT_PROJECT_VERSION = (\d+);/g, (fullMatch, n) => "CURRENT_PROJECT_VERSION = " + (Number(n) + 1 + ";"))
+        if (cliEnvironment === 'production') {
+            console.log('Bumping up CURRENT_PROJECT_VERSION for iOS')
+            newIosString = newIosString.replace(/CURRENT_PROJECT_VERSION = (\d+);/g, (fullMatch, n) => 'CURRENT_PROJECT_VERSION = ' + (Number(n) + 1 + ';'))
         }
         await writeFilePromise('ios/damogoCust.xcodeproj/project.pbxproj', newIosString);
     }).catch(console.error);
@@ -99,11 +122,15 @@ function editNativeSide(majorVersion, minorVersion) {
     console.log(`Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Minor isn't included in native versions. because its handled by CodePush`)
     readFilePromise('android/app/build.gradle', 'utf8').then(async (content) => {
         let androidString = content;
-        let newandroidString = androidString.replace(/versionName \"\d+\.\d+\"/g, `versionName "${majorVersion}.${minorVersion}"`)
-        if (cliEnvironment === "production") {
-            console.log("Bumping up versionCode for Android")
-            newandroidString = newandroidString.replace(/versionCode (\d+)/g, (fullMatch, n) => "versionCode " + (Number(n) + 1))
+        let newandroidString = androidString.replace(/versionName \'\d+\.\d+\'/g, `versionName '${majorVersion}.${minorVersion}'`)
+        if (cliEnvironment === 'production') {
+            console.log('Bumping up versionCode for Android')
+            newandroidString = newandroidString.replace(/versionCode (\d+)/g, (fullMatch, n) => 'versionCode ' + (Number(n) + 1))
         }
         await writeFilePromise('android/app/build.gradle', newandroidString);
     }).catch(console.error);
+}
+
+function runApplication(){
+    console.log()
 }

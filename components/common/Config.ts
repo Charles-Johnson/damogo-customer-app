@@ -182,8 +182,8 @@ class Config {
         this.lon = position.coords.longitude
       },
       error => {
-        Analytics.trackEvent('ERROR: getCurrentPosition', {
-          Error: JSON.stringify(error)
+        Analytics.trackEvent('ERROR', {
+          getCurrentPosition: JSON.stringify(error)
         })
         this.log(1, 'Config: getCurrentPosition: CATCH: error:', error)
       },
@@ -247,10 +247,9 @@ class Config {
             })
             .catch(err => {
               this.log(1, 'Config: InitializeConfig: Catch: err: ', err)
-              Analytics.trackEvent(
-                'ERROR: initializeConfig setToStorage filter',
-                {Error: JSON.stringify(err)}
-              )
+              Analytics.trackEvent('ERROR', {
+                'initializeConfig setToStorage filter': JSON.stringify(err)
+              })
             })
         } else {
           let fullFilterList = {
@@ -266,9 +265,7 @@ class Config {
         })
         resolve(this.sessionToken)
       } catch (e) {
-        Analytics.trackEvent('ERROR: initializeConfig', {
-          Error: JSON.stringify(e)
-        })
+        Analytics.trackEvent('ERROR', {initializeConfig: JSON.stringify(e)})
         this.log(1, 'Config: initializeConfig: CATCH: e:', e)
         reject()
       }
@@ -291,7 +288,6 @@ class Config {
       return false
     }
   }
-
   async setAppData(inData: AppData & {[s in NonAsyncKeys]?: string}) {
     this.log(3, 'Config: setAppData.')
 
@@ -326,10 +322,7 @@ class Config {
 
       return true
     } catch (error) {
-      Analytics.trackEvent('ERROR: setAppData', {
-        inData: JSON.stringify(inData),
-        Error: JSON.stringify(error)
-      })
+      Analytics.trackEvent('ERROR', {setAppData: JSON.stringify(error)})
       this.log(1, 'Config: setAppData: inData:', inData, ' error:', error)
       return false
     }
@@ -390,8 +383,8 @@ class Config {
           resolve()
         })
         .catch(error => {
-          Analytics.trackEvent('ERROR: logout removeItem', {
-            Error: JSON.stringify(error)
+          Analytics.trackEvent('ERROR', {
+            'logout: removeItem': JSON.stringify(error)
           })
           this.log(1, 'Config: logout: removeItem: CATCH: error:', error)
         })
@@ -547,8 +540,8 @@ class Config {
             resolve()
           })
           .catch(error => {
-            Analytics.trackEvent('ERROR: setToStorage setItem', {
-              Error: JSON.stringify(error)
+            Analytics.trackEvent('ERROR', {
+              'setToStorage: setItem': JSON.stringify(error)
             })
             this.log(1, 'Config: setToStorage: setItem: CATCH: error:', error)
             reject()
@@ -578,8 +571,8 @@ class Config {
             resolve()
           })
           .catch(error => {
-            Analytics.trackEvent('ERROR: setToStorage multiSet', {
-              Error: JSON.stringify(error)
+            Analytics.trackEvent('ERROR', {
+              'setToStorage: multiSet': JSON.stringify(error)
             })
             this.log(1, 'Config: setToStorage: multiSet: CATCH: error:', error)
             reject()
