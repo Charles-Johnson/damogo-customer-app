@@ -3,6 +3,7 @@ stages:
   - dependencies
   - transpilation
   - api_compatibility
+  - format_and_style
 
 dependencies:
   stage: dependencies
@@ -26,5 +27,12 @@ api_compatibility:
   stage: api_compatibility
   script:
     - npm test --runInBand
+  only:
+    - merge_requests
+
+format_and_style:
+  stage: format_and_style
+  script:
+    - npx eslint $(git diff --name-only master)
   only:
     - merge_requests
