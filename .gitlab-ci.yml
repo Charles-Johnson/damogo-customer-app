@@ -37,6 +37,6 @@ api_compatibility:
 format_and_style:
   stage: format_and_style
   script:
-    - npx eslint $(git diff --name-only master)
+    - npx eslint $(git diff --name-only origin/master)
   only:
     - merge_requests
