@@ -35,12 +35,16 @@ export class StoreSummary extends APIData {
           return false
       }
     })()
-    this.lat = parseFloat(
-      this.typeCheck<string>(obj, 'lat', f => !isNaN(parseFloat(f)))
-    )
-    this.lon = parseFloat(
-      this.typeCheck<string>(obj, 'lon', f => !isNaN(parseFloat(f)))
-    )
+    this.lat = obj.lat
+      ? parseFloat(
+          this.typeCheck<string>(obj, 'lat', f => !isNaN(parseFloat(f)))
+        )
+      : 0
+    this.lon = obj.lon
+      ? parseFloat(
+          this.typeCheck<string>(obj, 'lon', f => !isNaN(parseFloat(f)))
+        )
+      : 0
     this.store_id = this.typeCheck<number>(
       obj,
       'store_id',
