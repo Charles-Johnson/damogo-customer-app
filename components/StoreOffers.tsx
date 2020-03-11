@@ -26,6 +26,7 @@ import ApiConn from './services/ApiConn'
 import DGFavorites from './common/DGFavorites'
 import {UnitOptions} from './common/Lang'
 import {displayScheduledTime, WeeklySchedule} from './models/Store'
+import {Action} from 'react-navigation'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -43,6 +44,7 @@ export type Navigation<T> = {
     actions: {type: 'Navigation/NAVIGATE'; routeName: string; params?: U}[],
     key: number
   ): void
+  dispatch<U>(action: Action<U>): void
 }
 
 type Route = 'OfferDetail' | 'StoresMap' | 'StoreOffers' | 'DGFirstData'

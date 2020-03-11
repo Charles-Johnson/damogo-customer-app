@@ -9,19 +9,17 @@ import {
   Dimensions
 } from 'react-native'
 
-import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
 import DGButton from './common/DGButton'
 import {StackActions, NavigationActions} from 'react-navigation'
-import DGUploadedImage from './common/DGUploadedImage'
 
 export default class WelcomeBack extends React.Component {
   state = {
-    name: Config.name,
-    phone: Config.phone,
-    image_path: Config.image_path
+    name: Config.profile.name,
+    phone: Config.profile.phone,
+    image_path: Config.profile.image_path
   }
   static navigationOptions = {header: null}
 
@@ -42,8 +40,8 @@ export default class WelcomeBack extends React.Component {
     let thisPic = Config.images.noFoodPic
     if (this.state.image_path !== '') {
       thisPic = {uri: Config.apiUrl + this.state.image_path}
-    } else if (Config.image_path !== null && Config.image_path !== '') {
-      thisPic = {uri: Config.apiUrl + Config.image_path}
+    } else if (Config.profile.image_path) {
+      thisPic = {uri: Config.apiUrl + Config.profile.image_path}
     }
     Config.log(5, 'Profile: render: thisPic:', thisPic)
 
@@ -53,8 +51,8 @@ export default class WelcomeBack extends React.Component {
           <View style={[Styles.common.mainBody, styles.mainBody]}>
             <Image style={styles.pic} resizeMode="cover" source={thisPic} />
             <View style={styles.inputsWrapper}>
-              <DGText style={styles.inputText}>{Config.name}</DGText>
-              <DGText style={styles.inputText}>{Config.phone}</DGText>
+              <DGText style={styles.inputText}>{Config.profile.name}</DGText>
+              <DGText style={styles.inputText}>{Config.profile.phone}</DGText>
               <DGButton
                 // TODO i18n
                 text={'Continue as ...'}

@@ -42,6 +42,7 @@ target 'damogoCust' do
   pod 'GoogleMaps'
   pod 'react-native-google-maps', :path => rn_maps_path
   pod 'Google-Maps-iOS-Utils'
+
   target 'damogoCustTests' do
     inherit! :search_paths
     # Pods for testing

@@ -409,6 +409,8 @@ PODS:
   - RNGoogleSignin (3.0.4):
     - GoogleSignIn (~> 5.0.0)
     - React
+  - RNLocalize (1.3.3):
+    - React
   - RNSVG (11.0.1):
     - React
   - SSZipArchive (2.2.2)
@@ -462,6 +464,7 @@ DEPENDENCIES:
   - "RNDateTimePicker (from `../node_modules/@react-native-community/datetimepicker`)"
   - RNFirebase (from `../node_modules/react-native-firebase/ios`)
   - "RNGoogleSignin (from `../node_modules/@react-native-community/google-signin`)"
+  - RNLocalize (from `../node_modules/react-native-localize`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
@@ -575,6 +578,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-firebase/ios"
   RNGoogleSignin:
     :path: "../node_modules/@react-native-community/google-signin"
+  RNLocalize:
+    :path: "../node_modules/react-native-localize"
   RNSVG:
     :path: "../node_modules/react-native-svg"
   Yoga:
@@ -648,10 +653,11 @@ SPEC CHECKSUMS:
   RNDateTimePicker: 501ab152e78882c183607e05074c37ce19ace5bf
   RNFirebase: 37daa9a346d070f9f6ee1f3b4aaf4c8e3b1d5d1c
   RNGoogleSignin: a00f87261ea13df9a5cea8deafa6927d6f2c3562
+  RNLocalize: 7ea191e47e1755d2ad48614a2e9d07d290abc58e
   RNSVG: 67f1f12dae2cef6ed59a42cae74a6b8f5a9e7b46
   SSZipArchive: fa16b8cc4cdeceb698e5e5d9f67e9558532fbf23
   Yoga: f2a7cd4280bfe2cca5a7aed98ba0eb3d1310f18b
 
-PODFILE CHECKSUM: 8d4fc03e96db044ce8ba4f7de0468ceca6021c37
+PODFILE CHECKSUM: 7c732b0f982dd39e61e2f7f6428546e2b6eb1a1d
 
 COCOAPODS: 1.8.4
