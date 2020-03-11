@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 
 import firebase from 'react-native-firebase'
-// import { AccessToken, LoginManager } from 'react-native-fbsdk';
+import {AccessToken, LoginManager} from 'react-native-fbsdk'
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
@@ -128,25 +128,35 @@ export default class Login extends React.Component {
   loginWithFacebook = async () => {
     // console.log("facebook login clicked")
     try {
-      // const result = await LoginManager.logInWithReadPermissions(['public_profile', 'email']);
-      // console.log("facebook login clicked: result: ", result)
-      //     if (result.isCancelled) {
-      //         // handle this however suites the flow of your app
-      //         throw new Error('User cancelled request');
-      //     }
-      //     console.log(`Login success with permissions: ${result.grantedPermissions.toString()}`);
-      //     // get the access token
-      //     const data = await AccessToken.getCurrentAccessToken();
-      //     if (!data) {
-      //         // handle this however suites the flow of your app
-      //         throw new Error('Something went wrong obtaining the users access token');
-      //     }
-      //     // create a new firebase credential with the token
-      //     const credential = firebase.auth.FacebookAuthProvider.credential(data.accessToken);
-      //     console.warn('credential', credential)
-      //     // login with credential
-      //     const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
-      //     console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
+      const result = await LoginManager.logInWithReadPermissions([
+        'public_profile',
+        'email'
+      ])
+      console.log('facebook login clicked: result: ', result)
+      if (result.isCancelled) {
+        // handle this however suites the flow of your app
+        throw new Error('User cancelled request')
+      }
+      console.log(
+        `Login success with permissions: ${result.grantedPermissions.toString()}`
+      )
+      // get the access token
+      const data = await AccessToken.getCurrentAccessToken()
+      if (!data) {
+        // handle this however suites the flow of your app
+        throw new Error('Something went wrong obtaining the users access token')
+      }
+      console.log('data: ', data)
+      // create a new firebase credential with the token
+      // const credential = firebase.auth.FacebookAuthProvider.credential(
+      //   data.accessToken
+      // )
+      // console.warn('credential', credential)
+      // // login with credential
+      // const firebaseUserCredential = await firebase
+      //   .auth()
+      //   .signInWithCredential(credential)
+      // console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
     } catch (e) {
       console.error(e)
     }
@@ -347,7 +357,7 @@ export default class Login extends React.Component {
                     styles.snsNobrand
                   )}
                   {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                  {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                  {this.renderSnsCircle('\uf39e', this.loginWithFacebook)}
                 </View>
               </View>
               {this.renderDisclaimer()}
