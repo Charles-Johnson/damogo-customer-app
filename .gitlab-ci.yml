@@ -6,8 +6,6 @@ before_script:
 stages:
   - dependencies
   - transpilation
-  - staging_api_compatibility
-  - production_api_compatibility
   - format_and_style
 
 dependencies:
@@ -27,22 +25,6 @@ typescript: # << new job
     - npx tsc --skipLibCheck
   only:
     - merge_requests
-
-staging_api_compatibility:
-  stage: staging_api_compatibility
-  script:
-    - APIURL=https://stagingapi.damogo.co.kr/ npm test --runInBand
-  only:
-    - merge_requests
-    - master
-
-production_api_compatibility:
-  stage: production_api_compatibility
-  script:
-    - APIURL=https://damogoapi.damogo.co.kr/ npm test --runInBand
-  only:
-    - merge_requests
-    - stable
 
 format_and_style:
   stage: format_and_style
