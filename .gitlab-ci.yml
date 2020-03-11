@@ -1,9 +1,14 @@
 image: node:10-alpine
+
+before_script:
+ - apk update && apk add git
+
 stages:
   - dependencies
   - transpilation
   - staging_api_compatibility
   - production_api_compatibility
+  - format_and_style
 
 dependencies:
   stage: dependencies
@@ -38,3 +43,10 @@ production_api_compatibility:
   only:
     - merge_requests
     - stable
+
+format_and_style:
+  stage: format_and_style
+  script:
+    - npx eslint --ignore-pattern **/*.json $(git diff --name-only origin/master)
+  only:
+    - merge_requests

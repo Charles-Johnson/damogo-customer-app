@@ -67,7 +67,7 @@ export default class FilterModal extends React.Component {
                 }
             })
             .catch((err) => {
-                Analytics.trackEvent("ERROR: getNeighborhoods", { "Error": JSON.stringify(err) });
+                Analytics.trackEvent("ERROR", { "getNeighborhoods": JSON.stringify(err) });
                 Config.log(1, "FilterModal: componentDidMount: getNeighborhoods: CATCH: err:", err);
             });
 
@@ -132,7 +132,7 @@ export default class FilterModal extends React.Component {
                 Config.log(1, "FilterModal: modalClosing: FINAL VERSION: Config.filters: ", Config.filters)
             })
             .catch((error) => {
-                Analytics.trackEvent("ERROR: modalClosing setToStorage", { "Error": JSON.stringify(error) });
+                Analytics.trackEvent("ERROR", { "modalClosing setToStorage": JSON.stringify(error) });
                 // this.setState({ refreshing: false, });
                 Config.log(5, "FilterModal: modalClosing: setToStorage: error:", error);
             })

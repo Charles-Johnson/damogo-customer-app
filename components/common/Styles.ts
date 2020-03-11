@@ -1,5 +1,5 @@
-import { ViewStyle } from "react-native";
-
+import { ViewStyle, Dimensions } from "react-native";
+const { height } = Dimensions.get('window')
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
     mainFontRegular: 'GibsonRegular',
@@ -45,6 +45,7 @@ const colors = {
     textBlue: "rgb(0, 147, 215)",
     textRed: "rgb(255, 46, 80)",
     textGrey: "rgb(119, 119, 119)",
+    textDark: "rgb(47, 47, 47)",
     textWhite: "rgb(250, 250, 250)",
     separatorGrey: "rgb(219, 214, 209)",
     disabledGrey: "rgb(196, 196, 196)",
@@ -128,6 +129,25 @@ class Styles {
             height: 1,
             borderBottomWidth: 1,
             borderBottomColor: colors.separatorGrey,
+        },
+        mainTitle: {
+            justifyContent: 'flex-start',
+            alignItems: 'flex-start',
+            width: '80%',
+            fontSize: height / 30,
+            lineHeight: height / 20,
+            fontWeight: 'bold',
+        },
+        subTitle: {
+            fontWeight: 'normal',
+            fontSize: 15,
+            color: colors.textGrey,
+            paddingBottom: height / 20,
+        },
+        subTitleWithoutPadding: {
+            fontWeight: 'normal',
+            fontSize: 15,
+            color: colors.textGrey,
         },
         outerListWrapper: {
             width: '100%',

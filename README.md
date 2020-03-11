@@ -24,13 +24,16 @@ To install project dependencies:
 - CocoaPods: `cd ios && pod install && cd ..`
 
 To switch between production, staging or localhost environment:
-- Run from the project root directory e.g. `node build.js` will change the environment to `staging`.
+
+- Run from the project root directory e.g. `node build.js` will change the environment to `staging` and ask if you want to build the app(and OS).
 - node build.js `[production|staging|localhost]` `[version]` version is only for production builds.
 - To run on a localhost you will need to setup the damogo-back project and start XAMPP. Run `adb reverse tcp:8080 tcp:8080` to allow the Android emulator to make HTTP requests to localhost.
 
+- If you didn't run the application from `node build.js` you can run it separately 
+
 To run the iOS simulator:
 
-- react-native run-ios --simulator 'iPhone 11 Pro Max'
+- react-native run-ios
 
 To run Android emulator:
 

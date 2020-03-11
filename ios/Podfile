@@ -5,6 +5,7 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 pod 'Firebase/Core', '~> 6.13.0'  # For react-native-firebase
 pod 'Firebase/Auth', '~> 6.13.0'
 pod 'Firebase/Messaging', '~> 6.13.0'
+pod 'GoogleSignIn', '~> 5.0.2'
 
 target 'damogoCust' do
   pod 'FBLazyVector', :path => "../node_modules/react-native/Libraries/FBLazyVector"
@@ -37,11 +38,10 @@ target 'damogoCust' do
   pod 'Folly', :podspec => '../node_modules/react-native/third-party-podspecs/Folly.podspec'
   pod 'React-RCTPushNotification', :path => '../node_modules/react-native/Libraries/PushNotificationIOS'
 
-  # rn_maps_path = '../node_modules/react-native-maps'
+  rn_maps_path = '../node_modules/react-native-maps'
   pod 'GoogleMaps'
-  # pod 'react-native-maps', :path => rn_maps_path
-  # pod 'react-native-google-maps', :path => rn_maps_path
-  # pod 'Google-Maps-iOS-Utils'
+  pod 'react-native-google-maps', :path => rn_maps_path
+  pod 'Google-Maps-iOS-Utils'
   target 'damogoCustTests' do
     inherit! :search_paths
     # Pods for testing

@@ -29,27 +29,6 @@
 		C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A92FE813779E434EB425306B /* GibsonRegular.otf */; };
 		E8E470F283FC9A41F52CCC68 /* libPods-damogoCust.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B5DB45E40E19B25B527F96D /* libPods-damogoCust.a */; };
 		EFECACC7E2CE463FBBF04CE1 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 039B96E49A324E8BA30EB98E /* libz.tbd */; };
-		F41FE3782273508800E9EA3B /* AIRDummyView.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE34E2273508800E9EA3B /* AIRDummyView.m */; };
-		F41FE3792273508800E9EA3B /* AIRGoogleMapUrlTile.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3502273508800E9EA3B /* AIRGoogleMapUrlTile.m */; };
-		F41FE37A2273508800E9EA3B /* AIRGoogleMapPolygonManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3532273508800E9EA3B /* AIRGoogleMapPolygonManager.m */; };
-		F41FE37B2273508800E9EA3B /* AIRGoogleMapMarker.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3562273508800E9EA3B /* AIRGoogleMapMarker.m */; };
-		F41FE37C2273508800E9EA3B /* AIRGMSPolygon.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE35A2273508800E9EA3B /* AIRGMSPolygon.m */; };
-		F41FE37D2273508800E9EA3B /* AIRGoogleMapURLTileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE35B2273508800E9EA3B /* AIRGoogleMapURLTileManager.m */; };
-		F41FE37E2273508800E9EA3B /* AIRGoogleMapCircle.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE35C2273508800E9EA3B /* AIRGoogleMapCircle.m */; };
-		F41FE37F2273508800E9EA3B /* AIRGoogleMapCircleManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3612273508800E9EA3B /* AIRGoogleMapCircleManager.m */; };
-		F41FE3802273508800E9EA3B /* AIRGoogleMapCalloutManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3632273508800E9EA3B /* AIRGoogleMapCalloutManager.m */; };
-		F41FE3812273508800E9EA3B /* AIRGoogleMapMarkerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3642273508800E9EA3B /* AIRGoogleMapMarkerManager.m */; };
-		F41FE3822273508800E9EA3B /* AIRGoogleMapPolyline.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3662273508800E9EA3B /* AIRGoogleMapPolyline.m */; };
-		F41FE3832273508800E9EA3B /* AIRGoogleMapOverlay.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3692273508800E9EA3B /* AIRGoogleMapOverlay.m */; };
-		F41FE3842273508800E9EA3B /* AIRGMSPolyline.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE36A2273508800E9EA3B /* AIRGMSPolyline.m */; };
-		F41FE3852273508800E9EA3B /* AIRGoogleMapPolylineManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE36B2273508800E9EA3B /* AIRGoogleMapPolylineManager.m */; };
-		F41FE3862273508800E9EA3B /* AIRGoogleMapManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE36C2273508800E9EA3B /* AIRGoogleMapManager.m */; };
-		F41FE3872273508800E9EA3B /* RCTConvert+GMSMapViewType.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE36F2273508800E9EA3B /* RCTConvert+GMSMapViewType.m */; };
-		F41FE3882273508800E9EA3B /* AIRGoogleMapCallout.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3702273508800E9EA3B /* AIRGoogleMapCallout.m */; };
-		F41FE3892273508800E9EA3B /* AIRGoogleMapOverlayManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3712273508800E9EA3B /* AIRGoogleMapOverlayManager.m */; };
-		F41FE38A2273508800E9EA3B /* AIRGoogleMap.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3722273508800E9EA3B /* AIRGoogleMap.m */; };
-		F41FE38B2273508800E9EA3B /* AIRGoogleMapPolygon.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3762273508800E9EA3B /* AIRGoogleMapPolygon.m */; };
-		F41FE38C2273508800E9EA3B /* AIRGMSMarker.m in Sources */ = {isa = PBXBuildFile; fileRef = F41FE3772273508800E9EA3B /* AIRGMSMarker.m */; };
 		F428529B22119C220055B01C /* libFirebaseAuth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529A22119C220055B01C /* libFirebaseAuth.a */; };
 		F428529D22119C220055B01C /* libFirebaseCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529C22119C220055B01C /* libFirebaseCore.a */; };
 		F428529F22119C220055B01C /* libFirebaseMessaging.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529E22119C220055B01C /* libFirebaseMessaging.a */; };
@@ -109,48 +88,6 @@
 		C27B1A3BBEE54371B0BE0C5C /* AppCenter-Config.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "AppCenter-Config.plist"; path = "damogoCust/AppCenter-Config.plist"; sourceTree = "<group>"; };
 		D6453E17F4354366909247A8 /* FontAwesome5FreeRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome5FreeRegular.otf; path = ../assets/fonts/FontAwesome5FreeRegular.otf; sourceTree = "<group>"; };
 		E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F41FE34E2273508800E9EA3B /* AIRDummyView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRDummyView.m; sourceTree = "<group>"; };
-		F41FE34F2273508800E9EA3B /* AIRGoogleMapPolyline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolyline.h; sourceTree = "<group>"; };
-		F41FE3502273508800E9EA3B /* AIRGoogleMapUrlTile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapUrlTile.m; sourceTree = "<group>"; };
-		F41FE3512273508800E9EA3B /* AIRGoogleMapMarkerManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapMarkerManager.h; sourceTree = "<group>"; };
-		F41FE3522273508800E9EA3B /* AIRGoogleMapCalloutManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCalloutManager.h; sourceTree = "<group>"; };
-		F41FE3532273508800E9EA3B /* AIRGoogleMapPolygonManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolygonManager.m; sourceTree = "<group>"; };
-		F41FE3542273508800E9EA3B /* RCTConvert+GMSMapViewType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "RCTConvert+GMSMapViewType.h"; sourceTree = "<group>"; };
-		F41FE3552273508800E9EA3B /* AIRGoogleMapManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapManager.h; sourceTree = "<group>"; };
-		F41FE3562273508800E9EA3B /* AIRGoogleMapMarker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapMarker.m; sourceTree = "<group>"; };
-		F41FE3572273508800E9EA3B /* AIRGMSPolyline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGMSPolyline.h; sourceTree = "<group>"; };
-		F41FE3582273508800E9EA3B /* AIRGoogleMapPolylineManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolylineManager.h; sourceTree = "<group>"; };
-		F41FE3592273508800E9EA3B /* AIRGoogleMapOverlay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapOverlay.h; sourceTree = "<group>"; };
-		F41FE35A2273508800E9EA3B /* AIRGMSPolygon.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGMSPolygon.m; sourceTree = "<group>"; };
-		F41FE35B2273508800E9EA3B /* AIRGoogleMapURLTileManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapURLTileManager.m; sourceTree = "<group>"; };
-		F41FE35C2273508800E9EA3B /* AIRGoogleMapCircle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCircle.m; sourceTree = "<group>"; };
-		F41FE35D2273508800E9EA3B /* AIRGoogleMap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMap.h; sourceTree = "<group>"; };
-		F41FE35E2273508800E9EA3B /* AIRGoogleMapOverlayManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapOverlayManager.h; sourceTree = "<group>"; };
-		F41FE35F2273508800E9EA3B /* AIRGoogleMapCallout.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCallout.h; sourceTree = "<group>"; };
-		F41FE3602273508800E9EA3B /* AIRGMSMarker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGMSMarker.h; sourceTree = "<group>"; };
-		F41FE3612273508800E9EA3B /* AIRGoogleMapCircleManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCircleManager.m; sourceTree = "<group>"; };
-		F41FE3622273508800E9EA3B /* AIRGoogleMapPolygon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolygon.h; sourceTree = "<group>"; };
-		F41FE3632273508800E9EA3B /* AIRGoogleMapCalloutManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCalloutManager.m; sourceTree = "<group>"; };
-		F41FE3642273508800E9EA3B /* AIRGoogleMapMarkerManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapMarkerManager.m; sourceTree = "<group>"; };
-		F41FE3652273508800E9EA3B /* AIRGoogleMapUrlTile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapUrlTile.h; sourceTree = "<group>"; };
-		F41FE3662273508800E9EA3B /* AIRGoogleMapPolyline.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolyline.m; sourceTree = "<group>"; };
-		F41FE3672273508800E9EA3B /* AIRDummyView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRDummyView.h; sourceTree = "<group>"; };
-		F41FE3682273508800E9EA3B /* AIRGMSPolygon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGMSPolygon.h; sourceTree = "<group>"; };
-		F41FE3692273508800E9EA3B /* AIRGoogleMapOverlay.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapOverlay.m; sourceTree = "<group>"; };
-		F41FE36A2273508800E9EA3B /* AIRGMSPolyline.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGMSPolyline.m; sourceTree = "<group>"; };
-		F41FE36B2273508800E9EA3B /* AIRGoogleMapPolylineManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolylineManager.m; sourceTree = "<group>"; };
-		F41FE36C2273508800E9EA3B /* AIRGoogleMapManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapManager.m; sourceTree = "<group>"; };
-		F41FE36D2273508800E9EA3B /* AIRGoogleMapMarker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapMarker.h; sourceTree = "<group>"; };
-		F41FE36E2273508800E9EA3B /* AIRGoogleMapPolygonManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolygonManager.h; sourceTree = "<group>"; };
-		F41FE36F2273508800E9EA3B /* RCTConvert+GMSMapViewType.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "RCTConvert+GMSMapViewType.m"; sourceTree = "<group>"; };
-		F41FE3702273508800E9EA3B /* AIRGoogleMapCallout.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCallout.m; sourceTree = "<group>"; };
-		F41FE3712273508800E9EA3B /* AIRGoogleMapOverlayManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapOverlayManager.m; sourceTree = "<group>"; };
-		F41FE3722273508800E9EA3B /* AIRGoogleMap.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMap.m; sourceTree = "<group>"; };
-		F41FE3732273508800E9EA3B /* AIRGoogleMapCircle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCircle.h; sourceTree = "<group>"; };
-		F41FE3742273508800E9EA3B /* AIRGoogleMapUrlTileManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapUrlTileManager.h; sourceTree = "<group>"; };
-		F41FE3752273508800E9EA3B /* AIRGoogleMapCircleManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCircleManager.h; sourceTree = "<group>"; };
-		F41FE3762273508800E9EA3B /* AIRGoogleMapPolygon.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolygon.m; sourceTree = "<group>"; };
-		F41FE3772273508800E9EA3B /* AIRGMSMarker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGMSMarker.m; sourceTree = "<group>"; };
 		F428529A22119C220055B01C /* libFirebaseAuth.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseAuth.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F428529C22119C220055B01C /* libFirebaseCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F428529E22119C220055B01C /* libFirebaseMessaging.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFirebaseMessaging.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -281,7 +218,6 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				EA0FC1608F8243E4814C58E0 /* Resources */,
 				C27B1A3BBEE54371B0BE0C5C /* AppCenter-Config.plist */,
-				F41FE34D2273508800E9EA3B /* AirGoogleMaps */,
 				52E8DA727BC89631E656AB1F /* Pods */,
 			);
 			indentWidth = 2;
@@ -312,56 +248,6 @@
 				0011ACF09CE24A908FFC8473 /* FontAwesome5FreeSolid.otf */,
 			);
 			name = Resources;
-			sourceTree = "<group>";
-		};
-		F41FE34D2273508800E9EA3B /* AirGoogleMaps */ = {
-			isa = PBXGroup;
-			children = (
-				F41FE34E2273508800E9EA3B /* AIRDummyView.m */,
-				F41FE34F2273508800E9EA3B /* AIRGoogleMapPolyline.h */,
-				F41FE3502273508800E9EA3B /* AIRGoogleMapUrlTile.m */,
-				F41FE3512273508800E9EA3B /* AIRGoogleMapMarkerManager.h */,
-				F41FE3522273508800E9EA3B /* AIRGoogleMapCalloutManager.h */,
-				F41FE3532273508800E9EA3B /* AIRGoogleMapPolygonManager.m */,
-				F41FE3542273508800E9EA3B /* RCTConvert+GMSMapViewType.h */,
-				F41FE3552273508800E9EA3B /* AIRGoogleMapManager.h */,
-				F41FE3562273508800E9EA3B /* AIRGoogleMapMarker.m */,
-				F41FE3572273508800E9EA3B /* AIRGMSPolyline.h */,
-				F41FE3582273508800E9EA3B /* AIRGoogleMapPolylineManager.h */,
-				F41FE3592273508800E9EA3B /* AIRGoogleMapOverlay.h */,
-				F41FE35A2273508800E9EA3B /* AIRGMSPolygon.m */,
-				F41FE35B2273508800E9EA3B /* AIRGoogleMapURLTileManager.m */,
-				F41FE35C2273508800E9EA3B /* AIRGoogleMapCircle.m */,
-				F41FE35D2273508800E9EA3B /* AIRGoogleMap.h */,
-				F41FE35E2273508800E9EA3B /* AIRGoogleMapOverlayManager.h */,
-				F41FE35F2273508800E9EA3B /* AIRGoogleMapCallout.h */,
-				F41FE3602273508800E9EA3B /* AIRGMSMarker.h */,
-				F41FE3612273508800E9EA3B /* AIRGoogleMapCircleManager.m */,
-				F41FE3622273508800E9EA3B /* AIRGoogleMapPolygon.h */,
-				F41FE3632273508800E9EA3B /* AIRGoogleMapCalloutManager.m */,
-				F41FE3642273508800E9EA3B /* AIRGoogleMapMarkerManager.m */,
-				F41FE3652273508800E9EA3B /* AIRGoogleMapUrlTile.h */,
-				F41FE3662273508800E9EA3B /* AIRGoogleMapPolyline.m */,
-				F41FE3672273508800E9EA3B /* AIRDummyView.h */,
-				F41FE3682273508800E9EA3B /* AIRGMSPolygon.h */,
-				F41FE3692273508800E9EA3B /* AIRGoogleMapOverlay.m */,
-				F41FE36A2273508800E9EA3B /* AIRGMSPolyline.m */,
-				F41FE36B2273508800E9EA3B /* AIRGoogleMapPolylineManager.m */,
-				F41FE36C2273508800E9EA3B /* AIRGoogleMapManager.m */,
-				F41FE36D2273508800E9EA3B /* AIRGoogleMapMarker.h */,
-				F41FE36E2273508800E9EA3B /* AIRGoogleMapPolygonManager.h */,
-				F41FE36F2273508800E9EA3B /* RCTConvert+GMSMapViewType.m */,
-				F41FE3702273508800E9EA3B /* AIRGoogleMapCallout.m */,
-				F41FE3712273508800E9EA3B /* AIRGoogleMapOverlayManager.m */,
-				F41FE3722273508800E9EA3B /* AIRGoogleMap.m */,
-				F41FE3732273508800E9EA3B /* AIRGoogleMapCircle.h */,
-				F41FE3742273508800E9EA3B /* AIRGoogleMapUrlTileManager.h */,
-				F41FE3752273508800E9EA3B /* AIRGoogleMapCircleManager.h */,
-				F41FE3762273508800E9EA3B /* AIRGoogleMapPolygon.m */,
-				F41FE3772273508800E9EA3B /* AIRGMSMarker.m */,
-			);
-			name = AirGoogleMaps;
-			path = "../node_modules/react-native-maps/lib/ios/AirGoogleMaps";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -415,6 +301,7 @@
 				2D02E4781E0B4A5D006451C7 /* Frameworks */,
 				2D02E4791E0B4A5D006451C7 /* Resources */,
 				2D02E4CB1E0B4B27006451C7 /* Bundle React Native Code And Images */,
+				5B19C8573DACFB548D5DEE2C /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -617,6 +504,24 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		5B19C8573DACFB548D5DEE2C /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-damogoCust-tvOS/Pods-damogoCust-tvOS-resources.sh",
+				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-damogoCust-tvOS/Pods-damogoCust-tvOS-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		BA0AEE03CA16E94A7F60D18B /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -668,15 +573,13 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-damogoCust/Pods-damogoCust-resources.sh",
-				"${PODS_ROOT}/FBSDKCoreKit/FacebookSDKStrings.bundle",
-				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
 				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
+				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -698,28 +601,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F41FE3792273508800E9EA3B /* AIRGoogleMapUrlTile.m in Sources */,
-				F41FE3872273508800E9EA3B /* RCTConvert+GMSMapViewType.m in Sources */,
-				F41FE37A2273508800E9EA3B /* AIRGoogleMapPolygonManager.m in Sources */,
-				F41FE3812273508800E9EA3B /* AIRGoogleMapMarkerManager.m in Sources */,
-				F41FE37E2273508800E9EA3B /* AIRGoogleMapCircle.m in Sources */,
-				F41FE37D2273508800E9EA3B /* AIRGoogleMapURLTileManager.m in Sources */,
-				F41FE37B2273508800E9EA3B /* AIRGoogleMapMarker.m in Sources */,
-				F41FE3852273508800E9EA3B /* AIRGoogleMapPolylineManager.m in Sources */,
-				F41FE3782273508800E9EA3B /* AIRDummyView.m in Sources */,
-				F41FE3832273508800E9EA3B /* AIRGoogleMapOverlay.m in Sources */,
-				F41FE3842273508800E9EA3B /* AIRGMSPolyline.m in Sources */,
-				F41FE37F2273508800E9EA3B /* AIRGoogleMapCircleManager.m in Sources */,
-				F41FE37C2273508800E9EA3B /* AIRGMSPolygon.m in Sources */,
-				F41FE3882273508800E9EA3B /* AIRGoogleMapCallout.m in Sources */,
-				F41FE3822273508800E9EA3B /* AIRGoogleMapPolyline.m in Sources */,
-				F41FE38C2273508800E9EA3B /* AIRGMSMarker.m in Sources */,
-				F41FE3892273508800E9EA3B /* AIRGoogleMapOverlayManager.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
-				F41FE38B2273508800E9EA3B /* AIRGoogleMapPolygon.m in Sources */,
-				F41FE3862273508800E9EA3B /* AIRGoogleMapManager.m in Sources */,
-				F41FE38A2273508800E9EA3B /* AIRGoogleMap.m in Sources */,
-				F41FE3802273508800E9EA3B /* AIRGoogleMapCalloutManager.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
