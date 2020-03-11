@@ -140,7 +140,9 @@ export default class Login extends React.Component {
           // Assume successful login.
           await Config.setToStorage('sessionToken', sessionReceived.session_id) // Save the session_id to use later.
           // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
-
+          await firebase
+            .auth()
+            .currentUser.updateProfile({displayName: this.state.fullName}) // Need to save name to firebase before ApiConn.checkinAndGetProfile()
           var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
 
           if (Config.setAppData(profileData)) {

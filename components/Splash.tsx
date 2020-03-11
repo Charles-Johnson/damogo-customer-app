@@ -8,12 +8,17 @@ import {StackActions, NavigationActions} from 'react-navigation'
 import codePush from 'react-native-code-push'
 
 import DGText from './common/DGText'
+import {Navigation} from './StoreOffers'
 
-export default class Splash extends React.Component {
+type Props = {
+  navigation: Navigation<{}>
+}
+
+export default class Splash extends React.Component<Props> {
   async componentDidMount() {
     Config.log(3, 'Splash: componentDidMount.')
 
-    let sessionToken = ''
+    let sessionToken: string | undefined
 
     // Just catching Config errors -- go to Carousel on errors.
     try {
@@ -59,20 +64,18 @@ export default class Splash extends React.Component {
         const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
         Config.log(5, 'Splash: componentDidMount: custData:', custData)
 
-        if (Config.userDataMatchesAppConfig(custData)) {
-          // See if profile cust names match up. Shallow test for session.
-          Config.setNonAsyncKeys(custData) // Set the cust data into Config.
+        // See if profile cust names match up. Shallow test for session.
+        Config.profile = custData // Set the cust data into Config.
 
-          ApiConn.getStores([])
+        ApiConn.getStores()
 
-          await ApiConn.loadFavorites() // Load the user favorites.
-          // if (await ApiConn.checkLatestNews()) {
-          // await ApiConn.loadNews();
-          // }
-          // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
-          this.moveTo('MainDrawer')
-          return // Short-circuit return.
-        }
+        await ApiConn.loadFavorites() // Load the user favorites.
+        // if (await ApiConn.checkLatestNews()) {
+        // await ApiConn.loadNews();
+        // }
+        // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
+        this.moveTo('MainDrawer')
+        return // Short-circuit return.
       }
     } catch (err) {
       Analytics.trackEvent('ERROR', {
@@ -89,11 +92,11 @@ export default class Splash extends React.Component {
           this.moveTo('Login')
           return // Short-circuit return.
         }
-      } catch (err) {
+      } catch (e) {
         Config.log(
           1,
           'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
-          err
+          e
         )
       }
     }
@@ -102,7 +105,7 @@ export default class Splash extends React.Component {
     // this.moveTo("Login") // For testing
   }
 
-  moveTo(nextScreen) {
+  moveTo(nextScreen: 'Carousel' | 'MainDrawer' | 'Login') {
     Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
     // setTimeout(() => {
     // Config.log(5, "Splash: componentDidMount: this.props.navigation:", this.props.navigation);

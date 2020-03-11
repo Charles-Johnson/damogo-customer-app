@@ -4,9 +4,14 @@ import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 import Geolocation from '@react-native-community/geolocation'
 
-import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
+import Lang, {
+  SimpleKey,
+  SupportedLanguage,
+  ArrayKey,
+  checkLangOrDefault
+} from './Lang'
 import {Navigation} from '../StoreOffers'
-import {Store} from '../models'
+import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
 
@@ -15,25 +20,13 @@ export type Notification = {
   receipt_code: string
 }
 
-export interface AppData {
-  user_id: string
-  email: string
-  lang?: string
-  notification_enable: boolean
-}
-
 type AllAsyncKeys =
   | 'sessionToken'
-  | 'user_id'
-  | 'email'
   | 'lang'
   | 'gps'
   | 'mute'
-  | 'notification_enable'
   | 'filters'
   | 'news'
-
-type NonAsyncKeys = 'name' | 'phone' | 'image_path'
 
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
@@ -101,23 +94,19 @@ class Config {
   // TODO: change notifications, gps to notification_enable in other files
   allAsyncKeys: AllAsyncKeys[] = [
     'sessionToken',
-    'user_id',
-    'email',
     'lang',
     'gps',
     'mute',
-    'notification_enable',
     'filters',
     'news'
   ]
 
+  profile?: Profile
+
   sessionToken?: string
-  user_id?: string
-  email?: string
-  lang: SupportedLanguage | '' = ''
+  lang: SupportedLanguage = checkLangOrDefault()
   gps?: string
   mute?: string
-  notification_enable?: string
   news?: string
 
   // default filters for "reset" buttonandfor initializing config
@@ -134,10 +123,6 @@ class Config {
   // We're not writing these into Async so that we don't have to keep this data in sync with the API.
   // When the store user edits the profile, we don't have to write to API, then Config, and AsyncStorage.
   // Instead, we just write to the API, then navigate the app back to Splash, which reloads these into Config.
-  nonAsyncKeys: (NonAsyncKeys)[] = ['name', 'phone', 'image_path']
-  name?: string
-  phone?: string
-  image_path?: string
 
   // Other data that's not part of the user data
   newLat = 0
@@ -155,7 +140,7 @@ class Config {
   // =======================================================================
 
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-  initializeConfig = () => {
+  initializeConfig = (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
 
     this.versionNum = `${BuildConfig.version.status}.${
@@ -220,7 +205,7 @@ class Config {
           )
           const key = this.allAsyncKeys[i]
           if (key === 'lang') {
-            this.lang = (results[i][1] as SupportedLanguage | '') || ''
+            this.lang = checkLangOrDefault(results[i][1])
           } else {
             this[key] = results[i][1] || ''
           }
@@ -261,7 +246,7 @@ class Config {
         }
 
         Analytics.trackEvent('App launched, Logged In', {
-          User: `${this.user_id} ${this.email}`
+          User: `${this.profile}`
         })
         resolve(this.sessionToken)
       } catch (e) {
@@ -272,53 +257,11 @@ class Config {
     })
   }
 
-  userDataMatchesAppConfig(inData: {email: string}) {
-    this.log(3, 'Config: userDataMatchesAppConfig.')
-
-    this.log(
-      5,
-      'Config: userDataMatchesAppConfig: inData.email:',
-      inData.email,
-      'Config.email:',
-      this.email
-    )
-    if (inData.email === this.email) {
-      return true
-    } else {
-      return false
-    }
-  }
-  async setAppData(inData: AppData & {[s in NonAsyncKeys]?: string}) {
+  async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
     try {
-      if (!inData.user_id) {
-        throw {message: 'user_id does not exist in the inData'}
-      }
-      if (!inData.email) {
-        throw {message: 'email does not exist in the inData'}
-      }
-      if (!inData.lang) {
-        inData.lang = ''
-      }
-
-      if (inData.lang === '' && typeof this.lang !== 'undefined') {
-        inData.lang = this.lang
-      }
-
-      await this.setToStorage(
-        ['user_id', 'email', 'lang', 'notification_enable'],
-        [
-          inData.user_id,
-          inData.email,
-          inData.lang,
-          '' + inData.notification_enable
-        ]
-      )
-      // await this.setToStorage('email', inData.email);
-      // await this.setToStorage('lang', inData.lang);
-
-      this.setNonAsyncKeys(inData) // Set the user data into Config.
+      this.profile = inData
 
       return true
     } catch (error) {
@@ -370,15 +313,14 @@ class Config {
               5,
               'Config: logout: Removing key[' + this.allAsyncKeys[i] + ']'
             )
-            this[this.allAsyncKeys[i]] = ''
+            const key = this.allAsyncKeys[i]
+            if (key === 'lang') {
+              this.lang = checkLangOrDefault()
+            } else {
+              this[key] = ''
+            }
           }
-          for (let i = 0; i < this.nonAsyncKeys.length; i++) {
-            this.log(
-              5,
-              'Config: logout: Removing key[' + this.nonAsyncKeys[i] + ']'
-            )
-            this[this.nonAsyncKeys[i]] = ''
-          }
+          this.profile = undefined
 
           resolve()
         })
@@ -397,9 +339,6 @@ class Config {
 
   // Gets strings for the language of the given key.
   i18n = (inKey: SimpleKey, inParams?: string[]): string => {
-    if (this.lang === '') {
-      this.lang = 'ko'
-    } // Set a default language.
     if (Lang[this.lang] && Lang[this.lang][inKey]) {
       let currString = Lang[this.lang][inKey]
 
@@ -423,26 +362,16 @@ class Config {
   }
 
   i18nArray = (inKey: ArrayKey): string[] => {
-    if (this.lang === '') {
-      this.lang = 'ko'
-    }
     return Lang[this.lang][inKey]
   }
 
   i18nUnitOptions = () => {
-    if (this.lang === '') {
-      this.lang = 'ko'
-    } // Set a default language.
     return Lang[this.lang].unitOptions
   }
 
   // Formats time in the regional preference.
   i18nTime = (inString: string) => {
     let returnStr = inString
-
-    if (typeof this.lang === 'undefined' || this.lang === '') {
-      this.lang = 'ko'
-    } // Set a default language.
 
     if (
       inString !== null &&
@@ -452,7 +381,7 @@ class Config {
       Lang[this.lang].timePM
     ) {
       const timeArr = inString.split(':')
-      let hours = parseInt(timeArr[0])
+      let hours = parseInt(timeArr[0], 10)
 
       const marker = hours >= 12 ? this.i18n('timePM') : this.i18n('timeAM') // Determine AM/PM
       hours = ((hours + 11) % 12) + 1 // Convert into 12hr format, preserving noon at 12.
@@ -579,30 +508,6 @@ class Config {
           })
       }
     })
-  }
-
-  // Using the API supplied profile data, set the Config properties.
-  setNonAsyncKeys(inProfile: {[s in NonAsyncKeys]?: string}) {
-    for (let i = 0; i < this.nonAsyncKeys.length; i++) {
-      let thisProfileKey = this.nonAsyncKeys[i]
-
-      if (
-        inProfile[thisProfileKey] !== null &&
-        inProfile[thisProfileKey] !== ''
-      ) {
-        this[thisProfileKey] = inProfile[thisProfileKey] // Write the profile data into Config.
-      } else {
-        this[thisProfileKey] = ''
-      }
-      this.log(
-        5,
-        'Config: setNonAsyncKeys: Config[' +
-          thisProfileKey +
-          '] set to [' +
-          this[thisProfileKey] +
-          ']'
-      )
-    }
   }
 
   // =======================================================================
@@ -928,8 +833,8 @@ class Config {
       inTimeStr !== ''
     ) {
       const timeArr = inTimeStr.split(':')
-      const hour = parseInt(timeArr[0])
-      const minute = parseInt(timeArr[1])
+      const hour = parseInt(timeArr[0], 10)
+      const minute = parseInt(timeArr[1], 10)
 
       newDate.setHours(hour)
       newDate.setMinutes(minute)

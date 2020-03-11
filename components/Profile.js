@@ -34,9 +34,9 @@ export default class Profile extends React.Component {
 
     this.state = {
       // Fill with values from Config.
-      name: Config.name === Config.phone ? '' : Config.name,
-      phone: Config.phone,
-      image_path: Config.image_path,
+      name: Config.profile.name,
+      phone: Config.profile.phone,
+      image_path: Config.profile.image_path,
 
       refreshing: false // For spinner while saving template.
     }
@@ -168,8 +168,8 @@ export default class Profile extends React.Component {
     let thisPic = Config.images.noFoodPic
     if (this.state.image_path !== '') {
       thisPic = {uri: Config.apiUrl + this.state.image_path}
-    } else if (Config.image_path !== null && Config.image_path !== '') {
-      thisPic = {uri: Config.apiUrl + Config.image_path}
+    } else if (Config.profile.image_path) {
+      thisPic = {uri: Config.apiUrl + Config.profile.image_path}
     }
     Config.log(5, 'Profile: render: thisPic:', thisPic)
 

@@ -431,9 +431,9 @@ export default class OfferDetail extends React.Component<Props, State> {
               product_name: offer.product_name,
               total_price: total_price,
               receipt_code: this.receipt_code,
-              cust_name: Config.name,
-              cust_phone: Config.phone,
-              cust_email: Config.email,
+              cust_name: Config.profile && Config.profile.name,
+              cust_phone: Config.profile && Config.profile.phone,
+              cust_email: Config.profile && Config.profile.email,
               store_name: offer.store.store_name,
               store_id: offer.store.store_id,
               product_id: offer.product_id
@@ -561,7 +561,7 @@ export default class OfferDetail extends React.Component<Props, State> {
           value={this.state.offer_qty}
           items={allQtys}
           style={pickerSelectStyles}
-          onValueChange={(itemValue, itemIndex) => {
+          onValueChange={itemValue => {
             this.setState({offer_qty: itemValue})
           }}
           Icon={() => {
@@ -588,14 +588,14 @@ export default class OfferDetail extends React.Component<Props, State> {
         'OfferDetail: renderOfferDetail: customer_user_id:',
         offer.customer_user_id,
         'user_id:',
-        Config.user_id,
+        Config.profile && Config.profile.user_id,
         'this.offer.order_status_code:',
         offer.order_status_code
       )
       if (
         offer.customer_user_id !== '' &&
-        Config.user_id !== '' &&
-        '' + offer.customer_user_id === '' + Config.user_id &&
+        Config.profile &&
+        '' + offer.customer_user_id === '' + Config.profile.user_id &&
         offer.order_status_code !== 'C'
       ) {
         orderQtyAndPrice = (
