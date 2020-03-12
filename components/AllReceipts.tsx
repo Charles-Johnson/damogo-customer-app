@@ -17,18 +17,29 @@ import Header from './common/Header'
 import DGText from './common/DGText'
 
 import ApiConn from './services/ApiConn'
+import {Navigation, Listener} from './StoreOffers'
+import {Receipt} from './models'
+
+type Props = {
+  navigation: Navigation<{}>
+}
+
+type State = {
+  refreshing: boolean
+  refreshToggle: boolean
+}
 
 // Display component for choosing a number.
-export default class AllReceipts extends React.Component {
+export default class AllReceipts extends React.Component<Props, State> {
   state = {
     refreshing: false,
     refreshToggle: false
   }
 
   // allReceipts = [];
-  allReceipts = null
+  allReceipts: Receipt[] | null = null
 
-  focusListener = null
+  focusListener: Listener | null = null
 
   componentDidMount() {
     Config.log(3, 'AllReceipts: componentDidMount.')
@@ -47,7 +58,7 @@ export default class AllReceipts extends React.Component {
   componentWillUnmount() {
     Config.log(3, 'AllReceipts: componentWillUnmount.')
 
-    this.focusListener.remove()
+    this.focusListener && this.focusListener.remove()
 
     // if (Config.sessionToken !== "") {
     //     Config.removeFavoritesListener(this.receiptsUpdatedHandler);
@@ -86,10 +97,11 @@ export default class AllReceipts extends React.Component {
                 'AllReceipts: componentDidMount: Not logged in, pressed Login!'
               )
 
-              Config.mainNavigation.reset(
-                [NavigationActions.navigate({routeName: 'Login'})],
-                0
-              )
+              Config.mainNavigation &&
+                Config.mainNavigation.reset(
+                  [NavigationActions.navigate({routeName: 'Login'})],
+                  0
+                )
             }
           }
         ]
@@ -118,20 +130,21 @@ export default class AllReceipts extends React.Component {
         })
       })
       .catch(error => {
-        Analytics.trackEvent('ERROR', {getAllReceipts: JSON.stringify(error)})
+        Analytics.trackEvent('ERROR: getAllReceipts', {
+          Error: JSON.stringify(error)
+        })
         Config.log(1, 'AllReceipts: refreshList: CATCH: error:', error)
         this.setState({refreshing: false})
       })
   }
 
-  renderListItem(inItem) {
+  renderListItem(inItem: {item: Receipt}) {
     const thisItem = inItem.item
     Config.log(5, 'AllReceipts: renderListItem: thisItem:', thisItem)
 
     const itemPic = thisItem.image_path
       ? {uri: Config.apiUrl + thisItem.image_path}
       : Config.images.noFoodPic
-
     return (
       <TouchableOpacity
         style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
@@ -158,20 +171,15 @@ export default class AllReceipts extends React.Component {
               <DGText style={styles.itemSoldTimeText}>
                 {Config.i18n('purchasedDate')} {thisItem.sold_datetime}
               </DGText>
-              <DGText style={styles.numOffersText}>
-                {Config.i18nName(thisItem.store_name)}
-              </DGText>
+              <DGText>{Config.i18nName(thisItem.store.store_name)}</DGText>
             </View>
             <View style={styles.itemPricesWrapper}>
               <View style={styles.itemPriceLeftWrapper}>
                 <DGText style={styles.itemPriceSale}>
-                  {Config.i18n('currencyFormat', [thisItem.sale_price])}
+                  {thisItem.store.displayPrice(Config, thisItem.sale_price)}
                 </DGText>
               </View>
-              <View style={styles.itemPriceRightWrapper}>
-                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText> */}
-              </View>
+              <View style={styles.itemPriceRightWrapper} />
             </View>
           </View>
         </View>
@@ -207,12 +215,8 @@ export default class AllReceipts extends React.Component {
     }
 
     return (
-      <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-        <Header
-          style={styles.headerText}
-          left="drawer"
-          title={Config.i18n('allReceiptsHeader')}
-        />
+      <View style={Styles.common.mainContainer}>
+        <Header left="drawer" title={Config.i18n('allReceiptsHeader')} />
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {mainBody}
         </View>

@@ -1,10 +1,9 @@
-// @ts-nocheck
 // Do not change this file to ts or tsx because bridge is looking specifically for index.js
-import { AppRegistry } from 'react-native';
-import App from './App';
-import { name as appName } from './app.json';
+import {AppRegistry} from 'react-native'
+import App from './App'
+import {name as appName} from './app.json'
 
-import codePush from "react-native-code-push";
+import codePush from 'react-native-code-push'
 
 // This won't work, because Config isn't loaded from AsyncStorage, yet. Moved to Splash page.
 // import Config from './components/common/Config';
@@ -24,8 +23,8 @@ import codePush from "react-native-code-push";
 //     mandatoryInstallMode: codePush.InstallMode.IMMEDIATE,  // Default is codePush.InstallMode.IMMEDIATE
 // }
 
-const codePushOptions = { checkFrequency: codePush.CheckFrequency.MANUAL };
+const codePushOptions = {checkFrequency: codePush.CheckFrequency.MANUAL}
 
-let myApp = codePush(codePushOptions)(App);
+let myApp = codePush(codePushOptions)(App)
 
-AppRegistry.registerComponent(appName, () => myApp);
+AppRegistry.registerComponent(appName, () => myApp)
