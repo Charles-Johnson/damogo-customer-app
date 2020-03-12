@@ -283,10 +283,7 @@ export default class DGPhoneVerification extends React.Component {
                       this.filteredCountries = this.allCountries.filter(
                         eachItem =>
                           includesStr(eachItem, currText) ||
-                          includesStr(
-                            countryCode[eachItem]?.['dial_code'],
-                            currText
-                          )
+                          includesStr(countryCode[eachItem].dial_code, currText)
                       )
                       this.setState({refreshToggle: !this.state.refreshToggle})
                     })
@@ -312,7 +309,7 @@ export default class DGPhoneVerification extends React.Component {
                         <View style={styles.countryRow}>
                           <Text style={styles.countryName}>{item}</Text>
                           <Text style={styles.countryCode}>
-                            {countryCode?.[item]?.['dial_code']}
+                            {countryCode[item].dial_code}
                           </Text>
                         </View>
                       </TouchableOpacity>

@@ -602,8 +602,8 @@ export default class OfferDetail extends React.Component<Props, State> {
           <DGText style={styles.lowerBodyQtyAndPrice}>
             {Config.i18n('offerQtyAndPrice', [
               offer.offer_qty.toString(),
-              Config.i18n('currencyFormat', [offer.sale_price.toString()]),
-              Config.i18n('currencyFormat', [offer.total_price.toString()])
+              offer.store.displayPrice(Config, offer.sale_price),
+              offer.store.displayPrice(Config, offer.total_price)
             ])}
           </DGText>
         )
@@ -691,9 +691,10 @@ export default class OfferDetail extends React.Component<Props, State> {
               {Config.i18n('offerTotalTitle')}:{' '}
             </DGText>
             <DGText style={styles.productBuyPrice}>
-              {Config.i18n('currencyFormat', [
-                (this.state.offer_qty * offer.sale_price).toString()
-              ])}
+              {offer.store.displayPrice(
+                Config,
+                this.state.offer_qty * offer.sale_price
+              )}
             </DGText>
           </View>
           <View style={styles.productBuyButtonView}>
@@ -742,7 +743,7 @@ export default class OfferDetail extends React.Component<Props, State> {
             <View style={styles.itemPricesWrapper}>
               <View style={styles.itemPriceLeftWrapper}>
                 <DGText style={styles.itemPriceSale}>
-                  {Config.i18n('currencyFormat', [offer.sale_price.toString()])}
+                  {offer.store.displayPrice(Config, offer.sale_price)}
                 </DGText>
               </View>
               <View style={styles.itemPriceRightWrapper}>
@@ -750,17 +751,11 @@ export default class OfferDetail extends React.Component<Props, State> {
                   -{offer.discount}%
                 </DGText>
                 <DGText style={styles.itemPriceOriginal}>
-                  {Config.i18n('currencyFormat', [
-                    offer.original_price.toString()
-                  ])}
+                  {offer.store.displayPrice(Config, offer.original_price)}
                 </DGText>
               </View>
             </View>
           </View>
-          {/* <View style={styles.ratingWrapper}>
-                        <DGText style={styles.ratingStars}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
-                        <DGText numberOfLines={1} ellipsizeMode='clip' style={[styles.ratingStars, styles.filledStars, { width: percentStars }]}>{'\uf005\uf005\uf005\uf005\uf005'}</DGText>
-                    </View> */}
           <TouchableOpacity
             style={styles.distanceAndAddressWrapper}
             onPress={() => {
@@ -825,12 +820,12 @@ export default class OfferDetail extends React.Component<Props, State> {
       return true
     }
     for (let i = 0; i < arrayTimeOld.length; i++) {
-      if (parseInt(arrayTimeOld[i]) < parseInt(arrayTimeNew[i])) {
+      if (parseInt(arrayTimeOld[i], 10) < parseInt(arrayTimeNew[i], 10)) {
         // Old time is lower than new, already should have notified
         // Need to update to now
         return true
       }
-      if (parseInt(arrayTimeOld[i]) > parseInt(arrayTimeNew[i])) {
+      if (parseInt(arrayTimeOld[i], 10) > parseInt(arrayTimeNew[i], 10)) {
         // Old time is later than new,
         // No need to update
         return false

@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import React from 'react'
 import {
   StyleSheet,
@@ -14,17 +12,19 @@ import {
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
-import Geolocation from '@react-native-community/geolocation'
+import Geolocation, {
+  GeolocationError
+} from '@react-native-community/geolocation'
 import Styles from './common/Styles'
-import Config, {PositiveInteger} from './common/Config'
+import Config from './common/Config'
 import DGText from './common/DGText'
 import FilterModal from './common/FilterModal'
 import DGToastMessage from './common/DGToastMessage'
 
 import ApiConn from './services/ApiConn'
 
-import {Marker, Callout} from 'react-native-maps'
-import ClusteredMapView from 'react-native-maps-super-cluster'
+import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
+import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
 import SearchIcon from '../assets/svgs/search.svg'
@@ -66,7 +66,7 @@ const emptyRiceBowl = (
   </Svg>
 )
 
-const offerNumberLabel = (numberOffers: PositiveInteger) => (
+const offerNumberLabel = (numberOffers: number) => (
   <Svg width="35" height="35" viewBox="0 0 47 43.678">
     <ClipPath id="clip-path">
       <Path
@@ -146,13 +146,15 @@ export default class StoreMap extends React.Component<Props, State> {
     searchStr: '',
     filterVisible: false,
     focusedItem: 1,
-    toastVisible: false
+    toastVisible: false,
+    toastMessage: ''
   }
   exitAllow = false
-  focusListener = null
-  locationWatcher = null
-  map = null
-  granted = null
+  locationWatcher: number | null = null
+  map: Map | null = null
+  granted = false
+  backHandler?: {remove: () => void}
+  timeOut?: NodeJS.Timeout
 
   blurListener = this.props.navigation.addListener('willBlur', () => {
     Config.log(3, 'StoreMap: willBlur.')
@@ -258,7 +260,7 @@ export default class StoreMap extends React.Component<Props, State> {
       Geolocation.clearWatch(this.locationWatcher)
     }
 
-    this.backHandler.remove()
+    this.backHandler && this.backHandler.remove()
     this.blurListener.remove()
     this.focusListener.remove()
 
@@ -271,7 +273,7 @@ export default class StoreMap extends React.Component<Props, State> {
     this.setState({refreshing: true}) // Start the spinner!
 
     Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores([]) // Get new list of uploads from the API server!
+    ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
   offersUpdatedHandler = () => {
@@ -285,7 +287,7 @@ export default class StoreMap extends React.Component<Props, State> {
 
   generatePoints = () => {
     Config.log(3, 'StoresMap: generatePoints.')
-    let allPoints = Config.allOffers.map((thisItem, index) => ({
+    const allPoints: Pin[] = Config.allOffers.map((thisItem, index) => ({
       itemIdx: index,
       id: thisItem.store_id,
       name: Config.i18nName(thisItem.store_name),
@@ -301,11 +303,6 @@ export default class StoreMap extends React.Component<Props, State> {
     this.setState({pins: allPoints})
   }
 
-  onRegionChange = inRegion => {
-    Config.log(3, 'StoresMap: onRegionChange.')
-    this.setState({region: inRegion})
-  }
-
   filterPressed = () => {
     Config.log(3, 'StoresMap: filterPressed.')
 
@@ -316,10 +313,10 @@ export default class StoreMap extends React.Component<Props, State> {
     Config.log(3, 'StoresMap: closeFilter.')
     this.setState({filterVisible: false, refreshing: true})
 
-    ApiConn.getStores([]) // Get new list of uploads from the API server!
+    ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
-  markerClick(pin) {
+  markerClick(pin: Pin) {
     Config.log(3, 'StoresMap: markerClick.')
     Config.log(5, 'StoresMap: markerClick: pin', pin)
 
@@ -329,27 +326,6 @@ export default class StoreMap extends React.Component<Props, State> {
     })
   }
   viewabilityConfig = {itemVisiblePercentThreshold: 75}
-  onViewableItemsChanged = ({viewableItems, changed: _}) => {
-    Config.log(3, 'StoresMap: onViewableItemsChanged.')
-    Config.log(
-      5,
-      'StoresMap: onViewableItemsChanged: viewableItems:',
-      viewableItems
-    )
-    // Config.log(5, "StoresMap: onViewableItemsChanged: changed", changed);
-
-    const newRegion = {
-      latitude: parseFloat(viewableItems[0].item.lat),
-      longitude: parseFloat(viewableItems[0].item.lon),
-      latitudeDelta: ZOOMED_LATITUDE_DELTA,
-      longitudeDelta: ZOOMED_LONGITUDE_DELTA
-    }
-
-    // Config.log(5, "StoresMap: onViewableItemsChanged: this.map:", this.map);
-
-    // Config.log(5, "StoresMap: onViewableItemsChanged: animateToRegion newRegion:", newRegion);
-    this.map.getMapRef().animateToRegion(newRegion, 500)
-  }
 
   moveToUserPosition() {
     const newRegion = {
@@ -358,7 +334,7 @@ export default class StoreMap extends React.Component<Props, State> {
       latitudeDelta: ZOOMED_LATITUDE_DELTA,
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
     }
-    this.map.mapview.animateToRegion(newRegion, 500)
+    this.map && this.map.mapview.animateToRegion(newRegion, 500)
   }
 
   async startWatchPosition() {
@@ -384,7 +360,15 @@ export default class StoreMap extends React.Component<Props, State> {
     )
   }
 
-  renderCluster = (cluster, onPress) => {
+  renderCluster = (
+    cluster: {clusterId: string; coordinate: LatLng; pointCount: number},
+    onPress?: (
+      event: MapEvent<{
+        action: 'marker-press'
+        id: string
+      }>
+    ) => void
+  ) => {
     return (
       <Marker
         identifier={`cluster-${cluster.clusterId}`}
@@ -398,7 +382,7 @@ export default class StoreMap extends React.Component<Props, State> {
     )
   }
 
-  renderMarker = pin => {
+  renderMarker = (pin: Pin) => {
     Config.log(5, 'StoresMap: renderMarker: pin:', pin)
     let thisIcon = null
     // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
@@ -446,18 +430,6 @@ export default class StoreMap extends React.Component<Props, State> {
     )
   }
 
-  navigateToPressedStore = store => {
-    this.map.mapview.animateToRegion(
-      {
-        latitude: parseFloat(store.lat),
-        longitude: parseFloat(store.lon),
-        latitudeDelta: ZOOMED_LATITUDE_DELTA,
-        longitudeDelta: ZOOMED_LONGITUDE_DELTA
-      },
-      1000
-    )
-  }
-
   promptForLocationOff() {
     Alert.alert(
       Config.i18n('alertLocationOffTitle'),
@@ -484,7 +456,7 @@ export default class StoreMap extends React.Component<Props, State> {
     )
   }
 
-  handleLocationError = async error => {
+  handleLocationError = async (error: GeolocationError) => {
     switch (error.code) {
       case 1: {
         this.promptForLocationPermission()
@@ -507,7 +479,7 @@ export default class StoreMap extends React.Component<Props, State> {
 
   render() {
     return (
-      <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+      <View style={Styles.common.mainContainer}>
         <HomeNavHeader
           leftIcon={<SearchIcon onPress={this.refreshList} />}
           isWhiteBg={true}
@@ -542,7 +514,7 @@ export default class StoreMap extends React.Component<Props, State> {
           {this.renderMyLocationButton()}
         </View>
         {this.state.filterVisible ? (
-          <FilterModal filters={this.allFilters} onClose={this.closeFilter} />
+          <FilterModal onClose={this.closeFilter} />
         ) : null}
       </View>
     )

@@ -7,10 +7,10 @@ import {
   Image,
   Linking,
   Platform,
-  ActionSheetIOS,
   Modal,
   TouchableWithoutFeedback,
-  ListRenderItemInfo
+  ListRenderItemInfo,
+  ActionSheetIOS
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import DGToastMessage from './common/DGToastMessage'
@@ -20,13 +20,14 @@ import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
 import DGText from './common/DGText'
 
-import {Offer, Store, StoreOffersType} from './models'
+import {Offer, StoreOffersType} from './models'
 
 import ApiConn from './services/ApiConn'
 import DGFavorites from './common/DGFavorites'
 import {UnitOptions} from './common/Lang'
-import {displayScheduledTime, WeeklySchedule} from './models/Store'
+import Store, {displayScheduledTime, WeeklySchedule} from './models/Store'
 import {Action} from 'react-navigation'
+import {StoreSummary} from './models/StoreSummary'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -178,7 +179,8 @@ export default class StoreOffers extends React.Component<Props, State> {
 
   renderListItem(
     inItem: ListRenderItemInfo<Offer>,
-    pickupSchedule: WeeklySchedule
+    pickupSchedule: WeeklySchedule,
+    store: StoreSummary
   ) {
     const thisItem = inItem.item
     Config.log(5, 'StoreOffers: renderListItem: thisItem:', thisItem)
@@ -228,16 +230,12 @@ export default class StoreOffers extends React.Component<Props, State> {
               <View style={styles.itemPriceRightWrapper}>
                 {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
                 <DGText style={styles.itemPriceOriginal}>
-                  {Config.i18n('currencyFormat', [
-                    thisItem.original_price.toString()
-                  ])}
+                  {store.displayPrice(Config, thisItem.original_price)}
                 </DGText>
               </View>
               <View style={styles.itemPriceLeftWrapper}>
                 <DGText style={styles.itemPriceSale}>
-                  {Config.i18n('currencyFormat', [
-                    thisItem.sale_price.toString()
-                  ])}
+                  {store.displayPrice(Config, thisItem.sale_price)}
                 </DGText>
               </View>
             </View>
@@ -359,7 +357,7 @@ export default class StoreOffers extends React.Component<Props, State> {
       type: this.androidList[index]
     })
     if (index === 0) {
-      Linking.openURL(`kakaomap://look?p=${lat},${lon}`).catch(e =>
+      Linking.openURL(`kakaomap://look?p=${lat},${lon}`).catch(_e =>
         this.toast2Seconds(
           Config.i18n('toastMessageInstall', [this.androidList[index]])
         )
@@ -367,7 +365,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     } else if (index === 1) {
       Linking.openURL(
         `nmap://place?lat=${lat}&lng=${lon}&name=${encodedName}`
-      ).catch(e =>
+      ).catch(_e =>
         this.toast2Seconds(
           Config.i18n('toastMessageInstall', [this.androidList[index]])
         )
@@ -375,7 +373,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     } else if (index === 2) {
       Linking.openURL(
         `https://maps.google.com/?q=loc:${lat},+${lon}+(${encodedName}))`
-      ).catch(e =>
+      ).catch(_e =>
         this.toast2Seconds(
           Config.i18n('toastMessageInstall', [this.androidList[index]])
         )
@@ -403,7 +401,7 @@ export default class StoreOffers extends React.Component<Props, State> {
         })
         if (buttonIndex === 1) {
           Linking.openURL(`kakaomap://look?p=${store.lat},${store.lon}`).catch(
-            e =>
+            _e =>
               this.toast2Seconds(
                 Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
               )
@@ -411,7 +409,7 @@ export default class StoreOffers extends React.Component<Props, State> {
         } else if (buttonIndex === 2) {
           Linking.openURL(
             `nmap://place?lat=${store.lat}&lng=${store.lon}&name=${encodedName}`
-          ).catch(e =>
+          ).catch(_e =>
             this.toast2Seconds(
               Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
             )
@@ -419,7 +417,7 @@ export default class StoreOffers extends React.Component<Props, State> {
         } else if (buttonIndex === 3) {
           Linking.openURL(
             `tmap://?rGoName=${encodedName}&rGoX=${store.lon}&rGoY=${store.lat}`
-          ).catch(e =>
+          ).catch(_e =>
             this.toast2Seconds(
               Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
             )
@@ -429,7 +427,7 @@ export default class StoreOffers extends React.Component<Props, State> {
             `https://maps.google.com/?q=loc:${store.lat},+${
               store.lon
             }+(${encodedName}))&api=1`
-          ).catch(e =>
+          ).catch(_e =>
             this.toast2Seconds(
               Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
             )
@@ -458,15 +456,6 @@ export default class StoreOffers extends React.Component<Props, State> {
       descriptionWrapper = (
         <DGText style={styles.descriptionText}>{store.description}</DGText>
       )
-    }
-
-    // Business hours
-    let timesIcon: JSX.Element | null = null
-    let openHoursString = ''
-    let openDaysString = ''
-    // if this store has open_hours or open_days prop, show the timer icon
-    if (openHoursString !== '' || openDaysString !== '') {
-      timesIcon = <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
     }
 
     const flatListHeader = (
@@ -601,11 +590,12 @@ export default class StoreOffers extends React.Component<Props, State> {
             this.storeAndOffers
               ? this.renderListItem(
                   item,
-                  this.storeAndOffers.offers_pickup_schedule[item.index]
+                  this.storeAndOffers.offers_pickup_schedule[item.index],
+                  this.storeAndOffers.store
                 )
               : null
           }
-          keyExtractor={(item, index) => index.toString()}
+          keyExtractor={(_item, index) => index.toString()}
           extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
           onRefresh={() => this.refreshList()} // For pull-down refreshing.
           refreshing={this.state.refreshing}

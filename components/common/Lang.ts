@@ -22,11 +22,10 @@ const lang: {
     timeAM: 'AM',
     dateFormat: '{{0}} {{1}}, {{2}}',
     timeFormat: '{{0}}:{{1}} {{2}}',
-    currencyFormat: '₩{{0}}',
+    currencyFormat: '{{0}}{{1}}',
+    koreanWon: '₩',
+    indonesianRupiah: 'Rp',
     backToQuit: 'Press back one more time to exit the app',
-    // currencySymbolPrefix: "",
-    // currencySymbolPostfix: "₩",
-    // currencySymbol: "₩",
     alertLoginToContinueTitle: 'Login to Continue',
     alertLoginToContinueText: 'You’ll have to login to use this function.',
     alertServerErrorTitle: 'Sorry!',
@@ -54,8 +53,8 @@ const lang: {
     placeholderAgreements: 'Agreements',
     passwordHint: '* minimum 8 characters',
     signupCreateTitle: 'Create new account',
-    signupAgreeTerms: '(필수)회원가입 시 다모고 이용약관에 동의합니다.',
-    signupAgreePrivacy: '(필수)회원가입 시 개인 정보 처리방침에 동의합니다.',
+    signupAgreeTerms: 'I have read and agree to the Terms and Conditions.',
+    signupAgreePrivacy: 'I have read and agree to the Privacy Policy.',
     signupCheckTitle: 'Check',
     signupCheckText: 'can not be empty.',
     signupCheckFullNameTitle: 'Check Full Name',
@@ -83,7 +82,6 @@ const lang: {
     disclaimer2b: 'and',
     disclaimer2c: '',
     privacyPolicy: 'Privacy Policy',
-
     phoneLoginAgreement:
       'By creating your DamoGO account, you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
     signupWith: 'Sign up with',
@@ -107,13 +105,6 @@ const lang: {
     phoneLoginHeader: 'Shall we rescue\nsome food?',
     phoneLoginDescription: 'Then you should sign up.',
     phoneLoginCountryPlaceholder: 'Search country by name or dial code',
-    //Sign up
-    signUpHeader: 'Sign Up',
-    signUpDescription: '회원가입 후 다모고의 서비스를 이용하세요.',
-    signUpNamePlaceholder: '홍길동',
-    signupButtonText: '회원 가입 및 로그인',
-    signUpCheckFullName: 'Name can not be empty',
-    signUpCheckEmail: 'Please enter a valid email',
     // Fogot Password
     alertEmptyEmail: 'Please fill in your email address!',
     alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
@@ -210,13 +201,6 @@ const lang: {
       'No current offers - follow this store to receive immediate notifications on new items!',
     follow: 'Follow',
     following: 'Following',
-    discoverTab: 'Discover',
-    listTab: 'List',
-    mapTab: 'Map',
-    likeTab: 'Like',
-    purchaseTab: 'Purchase',
-    moreTitle: 'More',
-    searchPlaceholder: '식당, 음식명으로 검색하기',
     // AllReceipts
     allReceiptsHeader: 'All Receipts',
     itemsSold: 'Sold',
@@ -382,7 +366,22 @@ const lang: {
     Tomorrow: 'Tomorrow',
     dayOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     now: 'Now',
-    timeIntervalSeparator: ' - '
+    timeIntervalSeparator: ' - ',
+    //Sign up
+    signUpHeader: 'Sign Up',
+    signUpDescription:
+      'You can place orders and follow stores after signing up',
+    signUpNamePlaceholder: 'John Smith',
+    signupButtonText: 'Sign up and log in',
+    signUpCheckFullName: 'Name can not be empty',
+    signUpCheckEmail: 'Please enter a valid email',
+    discoverTab: 'Discover',
+    listTab: 'List',
+    mapTab: 'Map',
+    likeTab: 'Like',
+    purchaseTab: 'Purchase',
+    moreTitle: 'More',
+    searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
     name: '한국어',
@@ -401,7 +400,9 @@ const lang: {
     timeAM: '오전',
     dateFormat: '{{0}} {{1}}일 {{2}}년',
     timeFormat: '{{2}} {{0}}:{{1}}',
-    currencyFormat: '{{0}}원',
+    currencyFormat: '{{1}}{{0}}',
+    koreanWon: '원',
+    indonesianRupiah: '루피아',
     backToQuit: '한 번 더 누르면 앱이 종료됩니다',
     // currencySymbolPrefix: "",
     // currencySymbolPostfix: "₩",
@@ -484,13 +485,6 @@ const lang: {
     phoneLoginHeader: '음식을 구하러\n가볼까요?',
     phoneLoginDescription: '회원가입이 필요합니다.',
     phoneLoginCountryPlaceholder: '국가명 또는 국가코드로 검색하기',
-    //Sign up
-    signUpHeader: '회원가입',
-    signUpDescription: '회원가입 후 다모고의 서비스를 이용하세요.',
-    signUpNamePlaceholder: '홍길동',
-    signupButtonText: '회원 가입 및 로그인',
-    signUpCheckFullName: 'Name can not be empty',
-    signUpCheckEmail: 'Please enter a valid email',
     // Fogot Password
     alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
     alertContactUs:
@@ -749,12 +743,21 @@ const lang: {
     Tomorrow: '내일',
     dayOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
     now: '현재',
-    timeIntervalSeparator: '~'
+    timeIntervalSeparator: '~',
+    //Sign up
+    signUpHeader: '회원가입',
+    signUpDescription: '회원가입 후 다모고의 서비스를 이용하세요.',
+    signUpNamePlaceholder: '홍길동',
+    signupButtonText: '회원 가입 및 로그인',
+    signUpCheckFullName: '성명이 비면 안 됩니다',
+    signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   }
 }
 
 export default lang
 export type SimpleKey =
+  | 'koreanWon'
+  | 'indonesianRupiah'
   | 'name'
   | 'timeIntervalSeparator'
   | 'now'
