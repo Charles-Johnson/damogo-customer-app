@@ -179,10 +179,7 @@ export default class AllReceipts extends React.Component<Props, State> {
                   {thisItem.store.displayPrice(Config, thisItem.sale_price)}
                 </DGText>
               </View>
-              <View style={styles.itemPriceRightWrapper}>
-                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                {/* <DGText style={styles.itemPriceOriginal}>{Config.i18n("currencyFormat", [thisItem.original_price])}</DGText> */}
-              </View>
+              <View style={styles.itemPriceRightWrapper} />
             </View>
           </View>
         </View>
