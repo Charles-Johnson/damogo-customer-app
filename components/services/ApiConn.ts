@@ -1,7 +1,7 @@
 import {Alert} from 'react-native'
 
 import Config from '../common/Config'
-import {Store, StoreOffersType, arrayCheck, Receipt} from '../models'
+import {Store, StoreOffersType, Profile, arrayCheck, Receipt} from '../models'
 import Notifications from './Notifications'
 import {
   fetchJson,
@@ -13,6 +13,7 @@ import {
 } from './TestableApiConn'
 import OfferDetails from '../models/OfferDetails'
 import {trackEvent} from 'appcenter-analytics'
+import firebase from 'react-native-firebase'
 
 class ApiConn {
   /**
@@ -59,9 +60,9 @@ class ApiConn {
               )
               if (bodyText !== null && bodyText !== '') {
                 try {
-                  let bodyObj = JSON.parse(bodyText)
-                  if (bodyObj.status === 'OK') {
-                    resolve(bodyObj.result)
+                  let body_obj = JSON.parse(bodyText)
+                  if (body_obj.status === 'OK') {
+                    resolve(body_obj.result)
                   }
                   // else reject("Data Error: Server has problems. [" + JSON.stringify(bodyText) + "]");
                   else {
@@ -735,7 +736,7 @@ class ApiConn {
   }
 
   // To get the store profile data. Only requires the sessionToken.
-  checkinAndGetProfile = async () => {
+  checkinAndGetProfile = async (): Promise<Profile> => {
     Config.log(3, 'ApiConn: checkinAndGetProfile.')
 
     try {
@@ -757,11 +758,11 @@ class ApiConn {
       params: {}
     }
 
-    return new Promise((resolve, _reject) => {
+    return new Promise((resolve, reject) => {
       fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
         .then(result => {
           Config.log(5, 'ApiConn: checkinAndGetProfile: result:', result)
-          resolve(result)
+          resolve(new Profile(false, result, firebase.auth().currentUser))
         })
         .catch(error => {
           if (error.indexOf('ERR_06') === -1) {
@@ -774,50 +775,9 @@ class ApiConn {
               )
             }
           }
+          reject(error)
         })
     })
-  }
-
-  /**
-   * Takes token, checks if uid exists in the DB, if not creates the account in the DB
-   */
-  loginCheck = async (id_token: string) => {
-    Config.log(3, 'ApiConn: loginCheck: id_token:', id_token)
-
-    // try {
-    //     await Notifications.getDeviceToken();
-    // }
-    // catch (error) {
-    //     Config.log(1, "ApiConn: loginCheck: getDeviceToken: ERRROR:", error);
-    // }
-
-    const jsonObj = {
-      id_token: id_token
-      // device_id: Config.deviceToken,
-      // lang: Config.lang,
-    }
-    return fetchJson('damogo_cust/loginCheck', 'POST', jsonObj, Config)
-  }
-
-  signUp = async (fullName: string, email: string, idToken: string) => {
-    Config.log(3, 'ApiConn: signUp: fullName:', fullName, 'email:', email)
-
-    // try {
-    //     await Notifications.getDeviceToken();
-    // }
-    // catch (error) {
-    //     Config.log(1, "ApiConn: signUp: getDeviceToken: ERROR:", error);
-    // }
-
-    const jsonObj = {
-      id_token: idToken,
-      // device_id: Config.deviceToken,
-      full_name: fullName,
-      // phone: phoneNum,
-      email
-    }
-
-    return fetchJson('damogo_cust/signupCust', 'POST', jsonObj, Config)
   }
 
   updateProfile = (inObj: {
@@ -865,6 +825,47 @@ class ApiConn {
       lang: Config.lang
     }
     return fetchJson('damogo_cust/loginCust', 'POST', jsonObj, Config)
+  }
+  /**
+   * Takes token, checks if uid exists in the DB, if not creates the account in the DB
+   */
+  loginCheck = async (id_token: string) => {
+    Config.log(3, 'ApiConn: loginCheck: id_token:', id_token)
+
+    // try {
+    //     await Notifications.getDeviceToken();
+    // }
+    // catch (error) {
+    //     Config.log(1, "ApiConn: loginCheck: getDeviceToken: ERRROR:", error);
+    // }
+
+    const jsonObj = {
+      id_token: id_token
+      // device_id: Config.deviceToken,
+      // lang: Config.lang,
+    }
+    return fetchJson('damogo_cust/loginCheck', 'POST', jsonObj, Config)
+  }
+
+  signUp = async (fullName: string, email: string, idToken: string) => {
+    Config.log(3, 'ApiConn: signUp: fullName:', fullName, 'email:', email)
+
+    // try {
+    //     await Notifications.getDeviceToken();
+    // }
+    // catch (error) {
+    //     Config.log(1, "ApiConn: signUp: getDeviceToken: ERROR:", error);
+    // }
+
+    const jsonObj = {
+      id_token: idToken,
+      // device_id: Config.deviceToken,
+      full_name: fullName,
+      // phone: phoneNum,
+      email
+    }
+
+    return fetchJson('damogo_cust/signupCust', 'POST', jsonObj, Config)
   }
 
   // Use to do the login. Only requires an id_token.

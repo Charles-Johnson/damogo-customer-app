@@ -1,13 +1,5 @@
 import React from 'react'
-import {
-  StyleSheet,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-  Modal,
-  Alert,
-  Switch
-} from 'react-native'
+import {StyleSheet, View, Modal, Switch} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
@@ -22,18 +14,8 @@ export default class RequestModal extends React.Component {
     super(props)
 
     this.state = {
-      notificationSwitch: true,
-      gpsSwitch: true
-    }
-  }
-  componentDidMount() {
-    // at first launch they are empty and not null
-    // if empty leave default on both true
-    if (Config.notification_enable !== '') {
-      this.setState({notificationSwitch: Config.notification_enable === '1'})
-    }
-    if (Config.gps !== '') {
-      this.setState({gpsSwitch: Config.gps === 'yes' ? true : false})
+      notificationSwitch: Config.profile && Config.profile.notification_enable,
+      gpsSwitch: Config.gps === 'yes' || Config.gps === '' ? true : false
     }
   }
 
@@ -70,7 +52,7 @@ export default class RequestModal extends React.Component {
         Config.log(5, 'RequestModal: closeAndSave: setToStorage: error:', error)
       })
 
-    Config.setToStorage('gps', this.state.gpsSwitch == true ? 'yes' : 'no')
+    Config.setToStorage('gps', this.state.gpsSwitch === true ? 'yes' : 'no')
     // function to reset navigation to MainDrawer
     this.props.resetToMainDrawer()
   }

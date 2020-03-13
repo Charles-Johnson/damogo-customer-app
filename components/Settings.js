@@ -20,7 +20,6 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
 import Lang from './common/Lang'
-import DGTextInput from './common/DGTextInput'
 import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
@@ -29,7 +28,7 @@ export default class Settings extends React.Component {
   static navigationOptions = {header: null}
 
   state = {
-    enableNotifications: Config.notification_enable === '1',
+    enableNotifications: Config.profile.notification_enable,
     // muteNotifications: (Config.mute === "1"),
     oldPassword: '',
     newPassword: '',

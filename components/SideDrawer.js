@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
   View,
   ScrollView,
-  Text,
   Image,
   Linking,
   Alert,
@@ -50,30 +49,6 @@ export default class SideDrawer extends React.Component {
         'SideDrawer: gotoLink': JSON.stringify(error)
       })
     })
-  }
-
-  renderDrawerItems = () => {
-    let allItems = []
-    for (let i = 0; i < inItems.length; i++) {
-      let thisKey = inItems[i].key
-      let thisName = thisKey
-      if (
-        this.props.descriptors &&
-        this.props.descriptors[thisKey] &&
-        this.props.descriptors[thisKey].options &&
-        this.props.descriptors[thisKey].options.descriptors
-      ) {
-        this.props.descriptors[thisKey].options.drawerLabel
-      }
-      let thisIcon = null
-      if (this.drawerIcons[thisKey]) {
-        thisIcon = this.drawerIcons[thisKey]
-      }
-
-      allItems.push(thisIcon, thisName)
-    }
-
-    return allItems
   }
 
   renderDrawerItem(inName) {
@@ -131,8 +106,8 @@ export default class SideDrawer extends React.Component {
     // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
     let profilePic = Config.images.noFoodPic
-    if (Config.image_path) {
-      profilePic = {uri: Config.apiUrl + Config.image_path}
+    if (Config.profile.image_path) {
+      profilePic = {uri: Config.apiUrl + Config.profile.image_path}
     }
 
     let editLink = () => {
@@ -145,8 +120,8 @@ export default class SideDrawer extends React.Component {
     if (Config.sessionToken !== '') {
       editLink = () =>
         this.gotoDrawerRoute('Profile', Config.i18n('drawerItemProfile'))
-      profileName = Config.name === Config.phone ? '' : Config.name
-      profileEmail = Config.email === Config.phone ? '' : Config.email
+      profileName = Config.profile.name
+      profileEmail = Config.profile.email
     }
 
     return (
@@ -160,9 +135,13 @@ export default class SideDrawer extends React.Component {
           <View style={styles.profileInfoWrapper}>
             <View style={styles.profileInfo}>
               <DGText style={styles.profileName}>{profileName}</DGText>
-              <DGText style={styles.profileOthers}>{profileEmail}</DGText>
-              {Config.phone !== '' ? (
-                <DGText style={styles.profileOthers}>{Config.phone}</DGText>
+              {profileEmail && (
+                <DGText style={styles.profileOthers}>{profileEmail}</DGText>
+              )}
+              {Config.profile.phone ? (
+                <DGText style={styles.profileOthers}>
+                  {Config.profile.phone}
+                </DGText>
               ) : null}
             </View>
             <View style={styles.profileEditWrapper}>

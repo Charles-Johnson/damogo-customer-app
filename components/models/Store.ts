@@ -125,11 +125,7 @@ export default class Store extends StoreSummary {
       'phone_num',
       s => typeof s === 'string' || s === undefined
     )
-    this.image_path = this.typeCheck<string | null>(
-      obj,
-      'image_path',
-      s => typeof s === 'string' || s === null
-    )
+    this.image_path = this.typeCheckNullableString(obj, 'image_path')
     this.store_type = this.typeCheck<StoreType | undefined>(
       obj,
       'store_type',
