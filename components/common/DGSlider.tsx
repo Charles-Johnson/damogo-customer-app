@@ -1,32 +1,29 @@
-// @ts-nocheck
-import React from 'react';
+import React from 'react'
 import {
-    View,
-    Text,
-    Animated,
-    PanResponder,
-    Alert,
-    PanResponderGestureState,
-    GestureResponderEvent,
-    PanResponderInstance,
-    Dimensions,
-    StyleSheet
-} from 'react-native';
-import Styles from './Styles';
-import DGText from './DGText';
+  View,
+  Animated,
+  PanResponder,
+  Alert,
+  PanResponderGestureState,
+  GestureResponderEvent,
+  PanResponderInstance,
+  Dimensions,
+  StyleSheet
+} from 'react-native'
+import Styles from './Styles'
+import DGText from './DGText'
 
 interface Props {
-    onDone: () => void;
-    text: string;
-
+  onDone: () => void
+  text: string
 }
-const screenWidth: number = Dimensions.get("screen").width;
-const fullLength: number = screenWidth * .8;
-const buttonSize: number = 80;
-const fullSwipeLength: number = fullLength - buttonSize;
-const halfLength: number = fullLength / 2;
-const fourthLength: number = fullLength / 4 - buttonSize;
-const minPosition: number = -3;
+const screenWidth: number = Dimensions.get('screen').width
+const fullLength: number = screenWidth * 0.8
+const buttonSize: number = 80
+const fullSwipeLength: number = fullLength - buttonSize
+const halfLength: number = fullLength / 2
+const fourthLength: number = fullLength / 4 - buttonSize
+const minPosition: number = -3
 /**
  * Calls onDone whenever swipe event if finished. Looking at the velocity of the swipe and distance. Accepts if its more than half or more than fourth with enough velocity.
  * IMPORTANT: do not render this element if the order is already received
@@ -34,101 +31,120 @@ const minPosition: number = -3;
  * @param text text displayed in the middle
  */
 export default class DGSlider extends React.Component<Props> {
+  _previousLeft: number = minPosition
+  left: Animated.Value = new Animated.Value(minPosition)
 
-    _previousLeft: number = minPosition;
-    left: Animated.Value = new Animated.Value(minPosition);
+  _handleStartShouldSetPanResponder = (
+    _event: GestureResponderEvent,
+    _gestureState: PanResponderGestureState
+  ): boolean => {
+    // Should we become active when the user presses down on the circle?
+    return true
+  }
 
-    _handleStartShouldSetPanResponder = (
-        event: GestureResponderEvent,
-        gestureState: PanResponderGestureState,
-    ): boolean => {
-        // Should we become active when the user presses down on the circle?
-        return true;
-    };
+  _handleMoveShouldSetPanResponder = (
+    _event: GestureResponderEvent,
+    _gestureState: PanResponderGestureState
+  ): boolean => {
+    // Should we become active when the user moves a touch over the circle?
+    return true
+  }
 
-    _handleMoveShouldSetPanResponder = (
-        event: GestureResponderEvent,
-        gestureState: PanResponderGestureState,
-    ): boolean => {
-        // Should we become active when the user moves a touch over the circle?
-        return true;
-    };
-
-    _validMove = (gestureState: PanResponderGestureState) => {
-        if (this._previousLeft + gestureState.dx > fullSwipeLength || this._previousLeft + gestureState.dx < minPosition) return false;
-        else return true;
+  _validMove = (gestureState: PanResponderGestureState) => {
+    if (
+      this._previousLeft + gestureState.dx > fullSwipeLength ||
+      this._previousLeft + gestureState.dx < minPosition
+    ) {
+      return false
+    } else {
+      return true
     }
+  }
 
-    _handlePanResponderMove = (event: GestureResponderEvent, gestureState: PanResponderGestureState) => {
-        if (this._validMove(gestureState)) {
-            this.left.setValue(this._previousLeft + gestureState.dx);
-        }
-    };
-
-    _moveFinished = (gestureState: PanResponderGestureState) => {
-        console.log("gestureState.vx: ", gestureState.vx)
-        console.log("gestureState.dx: ", gestureState.dx)
-        if ((gestureState.vx > 1 && gestureState.dx > fourthLength) || gestureState.dx > halfLength) {
-            Alert.alert("Done")
-            // Do whatever to thank the user
-            this.props.onDone();
-            Animated.timing(this.left, {
-                toValue: fullSwipeLength,
-                duration: 300,
-            }).start()
-        } else {
-            Animated.timing(this.left, {
-                toValue: minPosition,
-                duration: 300,
-            }).start();
-        }
+  _handlePanResponderMove = (
+    _event: GestureResponderEvent,
+    gestureState: PanResponderGestureState
+  ) => {
+    if (this._validMove(gestureState)) {
+      this.left.setValue(this._previousLeft + gestureState.dx)
     }
+  }
 
-    _handlePanResponderEnd = (event: GestureResponderEvent, gestureState: PanResponderGestureState) => {
-        this._moveFinished(gestureState);
-    };
-
-    _panResponder: PanResponderInstance = PanResponder.create({
-        onStartShouldSetPanResponder: this._handleStartShouldSetPanResponder,
-        onMoveShouldSetPanResponder: this._handleMoveShouldSetPanResponder,
-        onPanResponderMove: this._handlePanResponderMove,
-        onPanResponderRelease: this._handlePanResponderEnd,
-        onPanResponderTerminate: this._handlePanResponderEnd,
-    });
-
-    render() {
-        return (
-            <Animated.View style={styles.mainContainer}>
-                <View style={styles.swipeBorder} >
-                    <Animated.View style={[styles.runningCircle, { transform: [{ translateX: this.left }] }]}
-                        {...this._panResponder.panHandlers}>
-                    </Animated.View>
-                </View>
-                <View style={{ zIndex: 1, position: 'absolute' }}><DGText style={{ textAlign: 'center', }}>{this.props.text}</DGText></View>
-            </Animated.View >
-        )
+  _moveFinished = (gestureState: PanResponderGestureState) => {
+    console.log('gestureState.vx: ', gestureState.vx)
+    console.log('gestureState.dx: ', gestureState.dx)
+    if (
+      (gestureState.vx > 1 && gestureState.dx > fourthLength) ||
+      gestureState.dx > halfLength
+    ) {
+      Alert.alert('Done')
+      // Do whatever to thank the user
+      this.props.onDone()
+      Animated.timing(this.left, {
+        toValue: fullSwipeLength,
+        duration: 300
+      }).start()
+    } else {
+      Animated.timing(this.left, {
+        toValue: minPosition,
+        duration: 300
+      }).start()
     }
+  }
+
+  _handlePanResponderEnd = (
+    _event: GestureResponderEvent,
+    gestureState: PanResponderGestureState
+  ) => {
+    this._moveFinished(gestureState)
+  }
+
+  _panResponder: PanResponderInstance = PanResponder.create({
+    onStartShouldSetPanResponder: this._handleStartShouldSetPanResponder,
+    onMoveShouldSetPanResponder: this._handleMoveShouldSetPanResponder,
+    onPanResponderMove: this._handlePanResponderMove,
+    onPanResponderRelease: this._handlePanResponderEnd,
+    onPanResponderTerminate: this._handlePanResponderEnd
+  })
+
+  render() {
+    return (
+      <Animated.View style={styles.mainContainer}>
+        <View style={styles.swipeBorder}>
+          <Animated.View
+            style={[
+              styles.runningCircle,
+              {transform: [{translateX: this.left}]}
+            ]}
+            {...this._panResponder.panHandlers}
+          />
+        </View>
+        <View style={{zIndex: 1, position: 'absolute'}}>
+          <DGText style={{textAlign: 'center'}}>{this.props.text}</DGText>
+        </View>
+      </Animated.View>
+    )
+  }
 }
 const styles = StyleSheet.create({
-    mainContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-    swipeBorder: {
-        width: fullLength,
-        height: 75,
-        borderRadius: 50,
-        borderColor: 'black',
-        borderWidth: 1,
-        justifyContent: 'center'
-    },
-    runningCircle: {
-        width: buttonSize,
-        height: buttonSize,
-        borderRadius: 50,
-        backgroundColor: Styles.colors.backgroundBlue,
-        zIndex: 10
-    }
-
+  mainContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  swipeBorder: {
+    width: fullLength,
+    height: 75,
+    borderRadius: 50,
+    borderColor: 'black',
+    borderWidth: 1,
+    justifyContent: 'center'
+  },
+  runningCircle: {
+    width: buttonSize,
+    height: buttonSize,
+    borderRadius: 50,
+    backgroundColor: Styles.colors.backgroundBlue,
+    zIndex: 10
+  }
 })

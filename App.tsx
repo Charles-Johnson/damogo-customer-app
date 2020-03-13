@@ -1,12 +1,14 @@
-//@ts-nocheck
-
 import React, {Component} from 'react'
-import {YellowBox, StatusBar, Text} from 'react-native'
+import {YellowBox, StatusBar, Text, TextStyle} from 'react-native'
 
 import {
+  // @ts-ignore
   createDrawerNavigator,
+  // @ts-ignore
   createStackNavigator,
+  // @ts-ignore
   createBottomTabNavigator,
+  // @ts-ignore
   SafeAreaView
 } from 'react-navigation'
 
@@ -20,7 +22,7 @@ import Login from './components/Login'
 import EmailLogin from './components/EmailLogin'
 import Signup from './components/Signup'
 import SideDrawer from './components/SideDrawer' // MainDrawer
-import StoreOffers from './components/StoreOffers'
+import StoreOffers, {Navigation} from './components/StoreOffers'
 import OfferDetail from './components/OfferDetail'
 import TermsConditions from './components/TermsConditions'
 import PrivacyPolicy from './components/PrivacyPolicy'
@@ -77,7 +79,7 @@ export default class App extends Component {
           barStyle={'light-content'}
         />
         <MainStack
-          ref={navigatorRef => {
+          ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
             Config.mainNavigation = navigatorRef && navigatorRef._navigation //So we can get the top level navigator from deeply nested Stacks.
           }}
         />
@@ -91,7 +93,7 @@ const HomeNav = createBottomTabNavigator(
     AllStoresList: {
       screen: AllStoresList,
       navigationOptions: {
-        tabBarLabel: props => {
+        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
           return (
             <>
               {props.focused ? <StoreListActive /> : <StoreListInactive />}
@@ -108,7 +110,7 @@ const HomeNav = createBottomTabNavigator(
     StoresMap: {
       screen: StoresMap,
       navigationOptions: {
-        tabBarLabel: props => {
+        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
           return (
             <>
               {props.focused ? <MapActive /> : <MapInactive />}
@@ -123,7 +125,7 @@ const HomeNav = createBottomTabNavigator(
     AllFavorites: {
       screen: AllFavorites,
       navigationOptions: {
-        tabBarLabel: props => {
+        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
           return (
             <>
               {props.focused ? <FavouriteActive /> : <FavouriteInactive />}
@@ -138,7 +140,7 @@ const HomeNav = createBottomTabNavigator(
     AllReceipts: {
       screen: AllReceipts,
       navigationOptions: {
-        tabBarLabel: props => {
+        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
           return (
             <>
               {props.focused ? <StoreActive /> : <StoreInactive />}
@@ -153,7 +155,7 @@ const HomeNav = createBottomTabNavigator(
     More: {
       screen: () => null,
       navigationOptions: {
-        tabBarLabel: props => {
+        tabBarLabel: (props: {tintColor: string}) => {
           return (
             <>
               <MoreIcon />
@@ -163,7 +165,8 @@ const HomeNav = createBottomTabNavigator(
             </>
           )
         },
-        tabBarOnPress: props => props.navigation.openDrawer()
+        tabBarOnPress: (props: {navigation: Navigation<{}>}) =>
+          props.navigation.openDrawer()
       }
     }
   },
@@ -176,7 +179,7 @@ const HomeNav = createBottomTabNavigator(
       labelStyle: {
         // fontFamily: Styles.fonts.awesomeSolid
       },
-      tabBar: props => console.log('taba ', props),
+      tabBar: (props: any) => console.log('taba ', props),
       tabStyle: {
         justifyContent: 'center',
         alignItems: 'center'
@@ -277,7 +280,7 @@ const MainStack = createStackNavigator(
     headerMode: 'none'
   }
 )
-const getStyle = color => ({
+const getStyle = (color: string): TextStyle => ({
   fontWeight: 'bold',
   fontSize: 10,
   color
