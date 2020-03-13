@@ -2,7 +2,7 @@ import React from 'react'
 import {View, Alert} from 'react-native'
 
 import {NavigationActions, StackActions} from 'react-navigation'
-// import { GoogleSignin, statusCodes } from 'react-native-google-signin';
+import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -11,6 +11,7 @@ import Analytics from 'appcenter-analytics'
 import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import Notifications from './services/Notifications'
+import firebase from 'react-native-firebase'
 
 export default class SignOut extends React.Component {
   constructor() {
@@ -45,6 +46,8 @@ export default class SignOut extends React.Component {
               try {
                 await ApiConn.logout()
                 Notifications.unsubscribeFromFavorites()
+                await GoogleSignin.signOut()
+                await firebase.auth().signOut()
                 await Config.logout()
                 // await GoogleSignin.revokeAccess();
                 // await GoogleSignin.signOut();

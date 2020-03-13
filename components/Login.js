@@ -23,6 +23,8 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
+import ProviderButton from './auth/ProviderButton'
+import Google from './auth/Google'
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {
@@ -351,13 +353,17 @@ export default class Login extends React.Component {
                   <View style={styles.snsBorder} />
                 </View>
                 <View style={styles.snsRow}>
-                  {this.renderSnsCircle(
+                  {/* {this.renderSnsCircle(
                     '\uf0e0',
                     this.loginWithEmail,
                     styles.snsNobrand
                   )}
                   {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                  {this.renderSnsCircle('\uf39e', this.loginWithFacebook)}
+                  {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                  <Google onDone={this.resetToDrawer} />
+                  <ProviderButton type="email" onPress={this.loginWithEmail}>
+                    <Text style={styles.snsNobrand}>{'\uf0e0'}</Text>
+                  </ProviderButton>
                 </View>
               </View>
               {this.renderDisclaimer()}
