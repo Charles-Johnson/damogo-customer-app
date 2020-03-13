@@ -179,9 +179,9 @@ export default class OfferDetail extends React.Component<Props, State> {
             'OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:',
             results
           )
-          const store = await ApiConn.getStoresById(results.store.store_id)
-          this.pickupSchedule = store.pickupSchedule(results)
-          this.offer = results
+          const store = await ApiConn.getStoresById(results[0].store.store_id)
+          this.pickupSchedule = store.pickupSchedule(results[0])
+          this.offer = results[0]
 
           this.setState({
             gotOfferDetail: true,
@@ -515,7 +515,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
   markOrderPickedUp(inReceipt: string, inStoreId: number) {
     console.log(inReceipt, inStoreId)
-    // ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId);
+    ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId)
   }
 
   renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {

@@ -200,7 +200,7 @@ class ApiConn {
    * @param params.receipt_code
    * @param params.store_id
    */
-  pickupOrderByReceiptCode = (inReceiptCode: string, storeId: string) => {
+  pickupOrderByReceiptCode = (inReceiptCode: string, storeId: number) => {
     Config.log(
       3,
       'ApiConn: pickupOrderByReceiptCode: inReceiptCode:',
@@ -216,7 +216,7 @@ class ApiConn {
       }
     }
     return new Promise((resolve, reject) => {
-      fetchJson('damogo_cust/offer', 'POST', jsonObj, Config)
+      fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
         .then(result => {
           Config.log(5, 'ApiConn: pickupOrderByReceiptCode: result:', result)
           resolve()
@@ -653,7 +653,7 @@ class ApiConn {
 
   getOrderDetailsByReceiptCode = (
     inReceiptCode: string
-  ): Promise<OfferDetails> => {
+  ): Promise<OfferDetails[]> => {
     Config.log(
       3,
       'ApiConn: getOrderDetailsByReceiptCode: inReceiptCode:',
@@ -661,7 +661,7 @@ class ApiConn {
     )
 
     const jsonObj = {
-      route: 'get_store_order_by_receipt_code',
+      route: 'get_store_orders_by_receipt_code',
       session_id: Config.sessionToken,
       params: {
         receipt_code: inReceiptCode
@@ -676,7 +676,11 @@ class ApiConn {
             'ApiConn: getOrderDetailsByReceiptCode: result:',
             result
           )
-          resolve(new OfferDetails(result, Config, false))
+          resolve(
+            arrayCheck<object>(result, el => typeof el === 'object', false).map(
+              el => new OfferDetails(el, Config, false)
+            )
+          )
         })
         .catch(error => {
           if (Config.SHOW_ERROR_ALERTS) {
