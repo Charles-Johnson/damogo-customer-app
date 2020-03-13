@@ -29,6 +29,6 @@ typescript: # << new job
 format_and_style:
   stage: format_and_style
   script:
-    - npx eslint --ignore-pattern **/*.json $(git diff --name-only origin/master)
+    - npx eslint $(git diff --name-only origin/master -- `find components`)
   only:
     - merge_requests

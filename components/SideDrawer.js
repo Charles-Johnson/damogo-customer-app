@@ -51,30 +51,6 @@ export default class SideDrawer extends React.Component {
     })
   }
 
-  renderDrawerItems = () => {
-    let allItems = []
-    for (let i = 0; i < inItems.length; i++) {
-      let thisKey = inItems[i].key
-      let thisName = thisKey
-      if (
-        this.props.descriptors &&
-        this.props.descriptors[thisKey] &&
-        this.props.descriptors[thisKey].options &&
-        this.props.descriptors[thisKey].options.descriptors
-      ) {
-        this.props.descriptors[thisKey].options.drawerLabel
-      }
-      let thisIcon = null
-      if (this.drawerIcons[thisKey]) {
-        thisIcon = this.drawerIcons[thisKey]
-      }
-
-      allItems.push(thisIcon, thisName)
-    }
-
-    return allItems
-  }
-
   renderDrawerItem(inName) {
     let thisName = inName
     if (
