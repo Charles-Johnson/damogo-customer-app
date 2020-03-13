@@ -105,24 +105,25 @@ export default class SideDrawer extends React.Component {
   render() {
     // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
-    let profilePic = Config.images.noFoodPic
-    if (Config.profile.image_path) {
-      profilePic = {uri: Config.apiUrl + Config.profile.image_path}
-    }
-
-    let editLink = () => {
-      Config.log(5, 'SideDrawer: render: editLink: blank!')
-      this.props.navigation.navigate('Login')
-    }
-    let profileName = Config.i18n('drawerGuestName')
-    let profileEmail = Config.i18n('drawerGuestEmail')
-
-    if (Config.sessionToken !== '') {
-      editLink = () =>
-        this.gotoDrawerRoute('Profile', Config.i18n('drawerItemProfile'))
-      profileName = Config.profile.name
-      profileEmail = Config.profile.email
-    }
+    const [profilePic, profileName, profileEmail, editLink] = Config.profile
+      ? [
+          Config.profile.image_path
+            ? {uri: Config.apiUrl + Config.profile.image_path}
+            : Config.images.noFoodPic,
+          Config.profile.name,
+          Config.profile.email,
+          () =>
+            this.gotoDrawerRoute('Profile', Config.i18n('drawerItemProfile'))
+        ]
+      : [
+          Config.images.noFoodPic,
+          Config.i18n('drawerGuestName'),
+          Config.i18n('drawerGuestEmail'),
+          () => {
+            Config.log(5, 'SideDrawer: render: editLink: blank!')
+            this.props.navigation.navigate('Login')
+          }
+        ]
 
     return (
       <View style={styles.mainWrapper}>
@@ -138,7 +139,7 @@ export default class SideDrawer extends React.Component {
               {profileEmail && (
                 <DGText style={styles.profileOthers}>{profileEmail}</DGText>
               )}
-              {Config.profile.phone ? (
+              {Config.profile && Config.profile.phone ? (
                 <DGText style={styles.profileOthers}>
                   {Config.profile.phone}
                 </DGText>
