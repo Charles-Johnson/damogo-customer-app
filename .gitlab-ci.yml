@@ -29,6 +29,6 @@ typescript: # << new job
 format_and_style:
   stage: format_and_style
   script:
-    - npx eslint $(git diff --name-only origin/master -- `find components`)
+    - npx eslint $(git diff --name-only origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components`)
   only:
     - merge_requests
