@@ -22,16 +22,8 @@ export default class OfferDetails extends Offer {
       'order_id',
       n => typeof n === 'number' || n === ''
     )
-    this.receipt_code = this.typeCheck<string>(
-      obj,
-      'receipt_code',
-      rc => typeof rc === 'string'
-    )
-    this.customer_user_id = this.typeCheck<string>(
-      obj,
-      'customer_user_id',
-      cui => typeof cui === 'string'
-    )
+    this.receipt_code = this.typeCheckString(obj, 'receipt_code')
+    this.customer_user_id = this.typeCheckString(obj, 'customer_user_id')
     this.order_status_code = this.typeCheck<'C' | 'S' | undefined>(
       obj,
       'order_status_code',
@@ -40,13 +32,9 @@ export default class OfferDetails extends Offer {
     this.total_price = this.typeCheck<number>(
       obj,
       'total_price',
-      tp => typeof tp === 'number' || tp == undefined
+      tp => typeof tp === 'number' || tp === undefined
     )
-    this.pickedup_datetime = this.typeCheck<string>(
-      obj,
-      'pickedup_datetime',
-      pd => typeof pd === 'string'
-    )
+    this.pickedup_datetime = this.typeCheckString(obj, 'pickedup_datetime')
     this.description = this.typeCheck<string | undefined>(
       obj,
       'description',

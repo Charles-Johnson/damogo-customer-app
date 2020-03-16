@@ -45,22 +45,10 @@ export class StoreSummary extends APIData {
           this.typeCheck<string>(obj, 'lon', f => !isNaN(parseFloat(f)))
         )
       : 0
-    this.store_id = this.typeCheck<number>(
-      obj,
-      'store_id',
-      n => typeof n === 'number'
-    )
-    this.postal_address = this.typeCheck<string>(
-      obj,
-      'postal_address',
-      s => typeof s === 'string'
-    )
+    this.store_id = this.typeCheckNumber(obj, 'store_id')
+    this.postal_address = this.typeCheckString(obj, 'postal_address')
     this.distance = distance(location.lat, location.lon, this.lat, this.lon)
-    this.store_name = this.typeCheck<string>(
-      obj,
-      'store_name',
-      s => typeof s === 'string'
-    )
+    this.store_name = this.typeCheckString(obj, 'store_name')
   }
   displayPrice(i18nConfig: I18nConfig, price: number): string {
     const currencySymbol = i18nConfig.i18n(
