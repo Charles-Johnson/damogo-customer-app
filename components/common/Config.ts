@@ -4,12 +4,8 @@ import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 import Geolocation from '@react-native-community/geolocation'
 
-import Lang, {
-  SimpleKey,
-  SupportedLanguage,
-  ArrayKey,
-  checkLangOrDefault
-} from './Lang'
+import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
+import {checkLangOrDefault} from './langUtils'
 import {Navigation} from '../StoreOffers'
 import {Store, Profile} from '../models'
 
