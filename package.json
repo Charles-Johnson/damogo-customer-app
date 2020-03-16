@@ -43,11 +43,9 @@
     "@types/jest": "^25.1.2",
     "@types/react": "^16.9.17",
     "@types/react-native": "^0.60.26",
+    "@types/react-native-fbsdk": "^1.0.0",
     "babel-eslint": "^10.0.3",
     "babel-jest": "^24.8.0",
-    "jest": "^24.8.0",
-    "metro-react-native-babel-preset": "^0.56.0",
-    "react-test-renderer": "16.9.0",
     "eslint": "^6.8.0",
     "eslint-config-standard": "^14.1.0",
     "eslint-plugin-import": "^2.20.1",
@@ -56,6 +54,9 @@
     "eslint-plugin-react": "^7.18.3",
     "eslint-plugin-react-hooks": "^1.7.0",
     "eslint-plugin-standard": "^4.0.1",
+    "jest": "^24.8.0",
+    "metro-react-native-babel-preset": "^0.56.0",
+    "react-test-renderer": "16.9.0",
     "typescript": "=3.5.3"
   },
   "jest": {

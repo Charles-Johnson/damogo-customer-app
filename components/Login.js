@@ -25,6 +25,7 @@ import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
 import ProviderButton from './auth/ProviderButton'
 import Google from './auth/Google'
+import Facebook from './auth/Facebook'
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {
@@ -150,112 +151,17 @@ export default class Login extends React.Component {
       }
       console.log('data: ', data)
       // create a new firebase credential with the token
-      // const credential = firebase.auth.FacebookAuthProvider.credential(
-      //   data.accessToken
-      // )
-      // console.warn('credential', credential)
-      // // login with credential
-      // const firebaseUserCredential = await firebase
-      //   .auth()
-      //   .signInWithCredential(credential)
-      // console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
-    } catch (e) {
-      console.error(e)
-    }
-  }
-
-  loginWithGoogle = async () => {
-    this.setState({requestLoading: true})
-    try {
-      await GoogleSignin.hasPlayServices()
-      GoogleSignin.configure({
-        // scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
-        webClientId:
-          '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com',
-        forceConsentPrompt: false
-      })
-
-      const data = await GoogleSignin.signIn()
-      const credential = firebase.auth.GoogleAuthProvider.credential(
-        data.idToken,
+      const credential = firebase.auth.FacebookAuthProvider.credential(
         data.accessToken
       )
+      console.warn('credential', credential)
+      // login with credential
       const firebaseUserCredential = await firebase
         .auth()
         .signInWithCredential(credential)
-      var idTokenResult = await firebaseUserCredential.user.getIdTokenResult() // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
-
-      ApiConn.loginCheck(idTokenResult.token)
-        .then(() => {
-          ApiConn.loginRequest(idTokenResult.token).then(
-            async sessionReceived => {
-              try {
-                Config.log(
-                  5,
-                  'loginWithGoogle: loginCheck: loginRequest: sessionReceived:',
-                  sessionReceived
-                )
-                if (sessionReceived !== null && sessionReceived.session_id) {
-                  // Assume successful login.
-                  await Config.setToStorage(
-                    'sessionToken',
-                    sessionReceived.session_id
-                  ) // Save the session_id to use later.
-                  var profileData = await ApiConn.checkinAndGetProfile()
-                  if (Config.setAppData(profileData)) {
-                    ApiConn.getStores([])
-                    await ApiConn.loadFavorites() // Load the user favorites.
-                    this.resetToDrawer()
-                  } else {
-                    this.setState({requestLoading: false})
-                    throw {message: 'Could not determine user.'}
-                  }
-                } else {
-                  // User exists, but the login already exists?
-                  this.setState({requestLoading: false})
-                  Alert.alert(
-                    Config.i18n('alertAlreadyRegisteredTitle'),
-                    Config.i18n(
-                      'alertAlreadyRegisteredText',
-                      sessionReceived.message
-                    )
-                  )
-                }
-              } catch (err) {
-                Alert.alert(
-                  Config.i18n('alertLoginErrorTitle'),
-                  Config.i18n('alertLoginErrorText')
-                )
-                this.setState({requestLoading: false})
-                Config.log(
-                  5,
-                  'loginWithGoogle: loginCheck: loginRequest: cATCH:',
-                  err
-                )
-                Analytics.trackEvent('ERROR', {
-                  'Sign In with Google': JSON.stringify(err)
-                })
-              }
-            }
-          )
-        })
-        .catch(error => {
-          Alert.alert(
-            Config.i18n('alertLoginErrorTitle'),
-            Config.i18n('alertLoginErrorText')
-          )
-          this.setState({requestLoading: false})
-          Config.log(
-            5,
-            'DGPhoneVerification: loginCheck: loginRequest: cATCH:',
-            error
-          )
-          Analytics.trackEvent('ERROR', {
-            'Sign In with Google': JSON.stringify(error)
-          })
-        })
-    } catch (error) {
-      this.setState({requestLoading: false})
+      console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
+    } catch (e) {
+      console.error(e)
     }
   }
 
@@ -360,6 +266,7 @@ export default class Login extends React.Component {
                   )}
                   {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
                   {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                  <Facebook onDone={this.resetToDrawer} />
                   <Google onDone={this.resetToDrawer} />
                   <ProviderButton type="email" onPress={this.loginWithEmail}>
                     <Text style={styles.snsNobrand}>{'\uf0e0'}</Text>

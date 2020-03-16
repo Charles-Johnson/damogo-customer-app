@@ -20,22 +20,24 @@ function Google({onDone}: Props) {
   const {isOnlyProvider, variant} = getProviderButtonTitle(user, PROVIDER_ID)
 
   async function handleGoogle() {
-    if (!loading && user) {
+    if (!loading) {
       setLoading(true)
 
       try {
         await GoogleSignin.hasPlayServices()
 
-        if (variant === 'UNLINK') {
+        if (variant === 'UNLINK' && user) {
           await user.unlink(PROVIDER_ID)
         } else {
-          const data = await GoogleSignin.signIn()
+          await GoogleSignin.signIn()
+          const {accessToken, idToken} = await GoogleSignin.getTokens()
+
           const credential = firebase.auth.GoogleAuthProvider.credential(
-            data.idToken,
-            data.accessToken
+            idToken,
+            accessToken
           )
 
-          if (variant === 'LINK') {
+          if (variant === 'LINK' && user) {
             await user.linkWithCredential(credential)
           } else if (variant === 'SIGN_IN') {
             const firebaseUserCredential = await firebase
@@ -57,16 +59,14 @@ function Google({onDone}: Props) {
                           sessionReceived.session_id
                         ) // Save the session_id to use later.
                         var profileData = await ApiConn.checkinAndGetProfile()
-                        console.log('Profile here: ', profileData)
-                        // if (Config.setAppData(profileData)) {
-                        //   ApiConn.getStores()
-                        //   await ApiConn.loadFavorites() // Load the user favorites.
-                        //   onDone()
-                        // } else {
-                        //   //   this.setState({requestLoading: false})
-                        //   setLoading(false)
-                        //   throw {message: 'Could not determine user.'}
-                        // }
+                        if (Config.setAppData(profileData)) {
+                          ApiConn.getStores()
+                          await ApiConn.loadFavorites() // Load the user favorites.
+                          onDone()
+                        } else {
+                          setLoading(false)
+                          throw {message: 'Could not determine user.'}
+                        }
                       } else {
                         // User exists, but the login already exists?
                         setLoading(false)
@@ -83,11 +83,10 @@ function Google({onDone}: Props) {
                         Config.i18n('alertLoginErrorTitle'),
                         Config.i18n('alertLoginErrorText')
                       )
-                      //   this.setState({requestLoading: false})
                       setLoading(false)
                       Config.log(
                         5,
-                        'loginWithGoogle: loginCheck: loginRequest: cATCH:',
+                        'Google: loginCheck: loginRequest: CATCH:',
                         err
                       )
                       Analytics.trackEvent('ERROR', {
@@ -102,13 +101,8 @@ function Google({onDone}: Props) {
                   Config.i18n('alertLoginErrorTitle'),
                   Config.i18n('alertLoginErrorText')
                 )
-                // this.setState({requestLoading: false})
                 setLoading(false)
-                Config.log(
-                  5,
-                  'DGPhoneVerification: loginCheck: loginRequest: cATCH:',
-                  error
-                )
+                Config.log(5, 'Google: loginCheck: loginRequest: CATCH:', error)
                 Analytics.trackEvent('ERROR', {
                   'Sign In with Google': JSON.stringify(error)
                 })
