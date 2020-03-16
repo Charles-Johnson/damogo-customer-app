@@ -17,11 +17,7 @@ export class Profile extends APIData {
     } | null
   ) {
     super(test)
-    this.user_id = this.typeCheck<number>(
-      obj,
-      'user_id',
-      uid => typeof uid === 'number'
-    )
+    this.user_id = this.typeCheckNumber(obj, 'user_id')
     this.email =
       (firebase_user && firebase_user.email) ||
       // Backend could return 'null' as a string because the db column is NOT NULL

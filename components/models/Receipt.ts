@@ -2,7 +2,7 @@ import {OfferSummary} from './OfferSummary'
 import {StoreSummary} from './StoreSummary'
 
 export class Receipt extends OfferSummary {
-  order_status_code: 'C' | 'P' | 'S'
+  order_status_code: 'C' | 'P' | 'S' | 'R'
   image_path: string
   offer_qty: number
   product_name: string
@@ -16,35 +16,15 @@ export class Receipt extends OfferSummary {
   ) {
     super(obj, test)
     this.store = new StoreSummary(obj, location, test)
-    this.order_status_code = this.typeCheck<'C' | 'P' | 'S'>(
+    this.order_status_code = this.typeCheck<'C' | 'P' | 'S' | 'R'>(
       obj,
       'order_status_code',
-      sc => sc === 'C' || sc === 'P' || sc === 'S'
+      sc => sc === 'C' || sc === 'P' || sc === 'S' || sc === 'R'
     )
-    this.image_path = this.typeCheck<string>(
-      obj,
-      'image_path',
-      ip => typeof ip === 'string'
-    )
-    this.offer_qty = this.typeCheck<number>(
-      obj,
-      'offer_qty',
-      oq => typeof oq === 'number'
-    )
-    this.product_name = this.typeCheck<string>(
-      obj,
-      'product_name',
-      pn => typeof pn === 'string'
-    )
-    this.sold_datetime = this.typeCheck<string>(
-      obj,
-      'sold_datetime',
-      sd => typeof sd === 'string'
-    )
-    this.receipt_code = this.typeCheck<string>(
-      obj,
-      'receipt_code',
-      rc => typeof rc === 'string'
-    )
+    this.image_path = this.typeCheckString(obj, 'image_path')
+    this.offer_qty = this.typeCheckNumber(obj, 'offer_qty')
+    this.product_name = this.typeCheckString(obj, 'product_name')
+    this.sold_datetime = this.typeCheckString(obj, 'sold_datetime')
+    this.receipt_code = this.typeCheckString(obj, 'receipt_code')
   }
 }

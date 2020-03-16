@@ -23,11 +23,7 @@ export default class Store extends StoreSummary {
     test: boolean
   ) {
     super(obj, location, test)
-    this.num_favorites = this.typeCheck<number>(
-      obj,
-      'num_favorites',
-      n => typeof n === 'number'
-    )
+    this.num_favorites = this.typeCheckNumber(obj, 'num_favorites')
     this.all_neighborhoods = this.typeCheck<string | undefined>(
       obj,
       'all_neighborhoods',
@@ -56,10 +52,10 @@ export default class Store extends StoreSummary {
     this.open_days =
       obj.open_days === null
         ? [0, 1, 2, 3, 4, 5, 6] // Assume every day
-        : this.typeCheck<string>(obj, 'open_days', s => typeof s === 'string')
+        : this.typeCheckString(obj, 'open_days')
             .split('')
             .map((s: string) => {
-              const i = parseInt(s)
+              const i = parseInt(s, 10)
               if (isNaN(i) || i > 6 || i < 0) {
                 const instance = JSON.stringify(obj)
                 const key = 'open_days'
@@ -81,18 +77,14 @@ export default class Store extends StoreSummary {
       this.open_hours = emptySchedule()
       if (obj.open_hours !== null) {
         const open_hours = this.open_days.map(day => {
-          return this.typeCheck<string>(
-            obj,
-            'open_hours',
-            s => typeof s === 'string'
-          )
+          return this.typeCheckString(obj, 'open_hours')
             .split(';')[0] // Can specify odd hours after a semicolon later
             .split(',')
             .map((s: string) => {
               const [startTime, endTime] = s
                 .split('-')
-                .map((s: string) =>
-                  this.typeCheckTimeOfDay(obj, 'open_hours', s)
+                .map((str: string) =>
+                  this.typeCheckTimeOfDay(obj, 'open_hours', str)
                 )
               if (!endTime) {
                 const instance = JSON.stringify(obj)
@@ -310,11 +302,11 @@ const chronological = (before: TimeOfDay, after: TimeOfDay): boolean => {
 
 const formatTime = ({hour, minute}: TimeOfDay): string => {
   const formattedMinute = minute
-    ? ':' + (~~(minute / 10) ? `${minute}` : `0${minute}`)
+    ? ':' + (minute !== 5 ? `${minute}` : `0${minute}`)
     : ''
   const hoursPastNoonOrMidnight = hour % 12
   if (hoursPastNoonOrMidnight) {
-    if (~~(hour / 12)) {
+    if (hour >= 12) {
       return `${hoursPastNoonOrMidnight}${formattedMinute}pm`
     } else {
       return `${hoursPastNoonOrMidnight}${formattedMinute}am`
