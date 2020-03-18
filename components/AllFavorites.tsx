@@ -24,7 +24,6 @@ import DraggableFlatList from './common/DraggableList'
 import FilterModal from './common/FilterModal'
 import {useEffectDeep} from './hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
-const sortIds = [74, 77, 79]
 type Props = {
   navigation: Navigation<{}>
 }
@@ -55,7 +54,6 @@ const AllFavorites = (props: Props) => {
     custom: []
   })
 
-  console.log('allFavorites ', allFavorites)
   const allFilters = useRef(null)
   const {navigation} = props
 
@@ -84,16 +82,16 @@ const AllFavorites = (props: Props) => {
     const sortedByDistance = allFavorites.sort(
       (a, b) => a.distance - b.distance
     )
-
+    const favIds = Config.getFavoriteSortIds()
     const sortDefined: Store[] = []
     const sortUndefined: Store[] = []
     allFavorites.forEach(fav => {
-      sortIds.includes(fav.store_id)
+      favIds.includes(fav.store_id)
         ? sortDefined.push(fav)
         : sortUndefined.push(fav)
     })
     const sortDefinedSorted: Store[] = sortDefined.sort(
-      (a, b) => sortIds.indexOf(a.store_id) - sortIds.indexOf(b.store_id)
+      (a, b) => favIds.indexOf(a.store_id) - favIds.indexOf(b.store_id)
     )
     const newCustomSorting = [...sortDefinedSorted, ...sortUndefined]
     setSortedFavs({
@@ -152,7 +150,6 @@ const AllFavorites = (props: Props) => {
     ApiConn.getAllFavorites()
       .then(results => {
         Config.log(5, 'AllFavorites: refreshList: results:', results)
-        console.log('results ', results)
         setRefreshing(false)
         setAllFavorites(results)
         setRefreshToggle(prev => !prev)
@@ -177,21 +174,23 @@ const AllFavorites = (props: Props) => {
       </TouchableOpacity>
     )
   }
-  const renderItem = ({item, drag, isActive}: listItemProps) => (
-    <View style={isActive && {marginHorizontal: 10}} key={item.store_id}>
-      <StoreItem
-        {...{item, navigation}}
-        rightIcon={renderRightTopIcon(drag)}
-        leftIcon={
-          <Favourites
-            style={styles.favoritesWrapper}
-            store={item}
-            onComplete={() => favoritePressed(item.store_id)}
-          />
-        }
-      />
-    </View>
-  )
+  const renderItem = ({item, drag, isActive}: listItemProps) => {
+    return (
+      <View style={isActive && {marginHorizontal: 10}} key={item.store_id}>
+        <StoreItem
+          {...{item, navigation}}
+          rightIcon={renderRightTopIcon(drag)}
+          leftIcon={
+            <Favourites
+              style={styles.favoritesWrapper}
+              store={item}
+              onComplete={() => favoritePressed(item.store_id)}
+            />
+          }
+        />
+      </View>
+    )
+  }
 
   const closeFilter = () => {
     Config.log(3, 'AllStoresList: closeFilter.')
@@ -232,18 +231,22 @@ const AllFavorites = (props: Props) => {
           withTopBorder={true}
         />
         {activeTab === tabs[0].value ? (
-          <FlatList
-            style={styles.flatList}
+          <DraggableFlatList
+            wrapperStyle={styles.flatList}
             data={sortedFavs.custom}
-            renderItem={renderItem}
+            renderItem={({item, drag, isActive}) =>
+              renderItem({item, drag, isActive})
+            }
+            onDragEnd={({data}) =>
+              setSortedFavs(prev => ({distance: prev.distance, custom: data}))
+            }
             {...flatlistProps}
           />
         ) : (
-          <DraggableFlatList
-            wrapperStyle={styles.flatList}
+          <FlatList
+            style={styles.flatList}
             data={sortedFavs.distance}
             renderItem={renderItem}
-            onDragEnd={({data}) => setAllFavorites(data)}
             {...flatlistProps}
           />
         )}
@@ -261,7 +264,16 @@ const AllFavorites = (props: Props) => {
       return <View style={{width: 24}} />
     }
     if (editMode) {
-      return <CheckIcon onPress={() => setEditMode(false)} />
+      return (
+        <CheckIcon
+          onPress={() => {
+            Config.setFavoriteSortIds(
+              sortedFavs.custom.map(fav => fav.store_id)
+            )
+            setEditMode(false)
+          }}
+        />
+      )
     }
     return <PencilIcon onPress={() => setEditMode(true)} />
   }
