@@ -313,12 +313,12 @@ const styles = StyleSheet.create({
   formWrapper: {
     flex: 1,
     width: '100%',
-    justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: 20
   },
   inputWrapper: {
     marginTop: 20,
+    marginBottom: 40,
     width: '80%'
   },
   agreements: {
