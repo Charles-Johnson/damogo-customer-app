@@ -63,6 +63,12 @@ export class APIData {
       ns => typeof ns === 'string' || ns === null
     )
   }
+  typeCheckString(obj: {[s: string]: any}, key: string) {
+    return this.typeCheck<string>(obj, key, s => typeof s === 'string')
+  }
+  typeCheckNumber(obj: {[s: string]: any}, key: string) {
+    return this.typeCheck<number>(obj, key, n => typeof n === 'number')
+  }
 }
 
 export function arrayCheck<T>(
