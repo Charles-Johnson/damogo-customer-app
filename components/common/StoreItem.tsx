@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {ReactNode} from 'react'
 import Config from './Config'
 import {View, TouchableOpacity, StyleSheet, Image} from 'react-native'
 import DGText from './DGText'
@@ -12,10 +12,12 @@ import MapIcon from '../../assets/svgs/map-icon.svg'
 import DGFavorites from './Favourites'
 type Props = {
   item: Store
+  leftIcon?: ReactNode
+  rightIcon?: ReactNode
   navigation: Navigation<{}>
 }
 const StoreItem = (props: Props) => {
-  const {item} = props
+  const {item, leftIcon, rightIcon} = props
 
   const tilePic = item.image_path
     ? {uri: Config.apiUrl + item.image_path}
@@ -47,13 +49,15 @@ const StoreItem = (props: Props) => {
     } else {
       return (
         <View style={styles.tilePicPriceOverlay}>
-          <View style={styles.itemDiscountRibbon}>
-            <View style={styles.itemPriceRibbonMain}>
-              <DGText style={styles.itemPriceDiscount}>
-                {Math.round(offer.discount)}%
-              </DGText>
+          {!props.hasOwnProperty('leftIcon') ? (
+            <View style={styles.itemDiscountRibbon}>
+              <View style={styles.itemPriceRibbonMain}>
+                <DGText style={styles.itemPriceDiscount}>
+                  {Math.round(offer.discount)}%
+                </DGText>
+              </View>
             </View>
-          </View>
+          ) : null}
           <View style={styles.gradiend} />
           <View style={styles.distanceWrapper}>
             <MapIcon width={12} height={12} style={styles.mapIcon} />
@@ -67,12 +71,12 @@ const StoreItem = (props: Props) => {
           </View>
           <View style={styles.itemPriceOriginalWrapper}>
             <DGText style={styles.itemPriceOriginal}>
-              {item.displayPrice(Config, offer.original_price)}
+              {Config.i18n('currencyFormat', [offer.original_price.toString()])}
             </DGText>
           </View>
           <View style={styles.itemPriceSaleWrapper}>
             <DGText style={styles.itemPriceSale}>
-              {item.displayPrice(Config, offer.sale_price)}
+              {Config.i18n('currencyFormat', [offer.sale_price.toString()])}
             </DGText>
           </View>
         </View>
@@ -116,7 +120,12 @@ const StoreItem = (props: Props) => {
         </View>
       </View>
       {tileOverlay}
-      <DGFavorites style={styles.tileFavoritesWrapper} store={item} />
+      {leftIcon ? leftIcon : null}
+      {props.hasOwnProperty('rightIcon') ? (
+        <View style={styles.tileFavoritesWrapper}>{rightIcon}</View>
+      ) : (
+        <DGFavorites style={styles.tileFavoritesWrapper} store={item} />
+      )}
     </TouchableOpacity>
   )
 }
@@ -196,8 +205,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     height: 25,
-    width: '100%',
-    backgroundColor: Styles.colors.backgroundBlue
+    width: '100%'
   },
   itemPriceRibbonBottom: {
     width: 0,
@@ -214,7 +222,10 @@ const styles = StyleSheet.create({
   itemPriceDiscount: {
     textAlign: 'center',
     fontSize: 11,
-    color: Styles.colors.textWhite
+    lineHeight: 25,
+    width: '100%',
+    color: Styles.colors.textWhite,
+    backgroundColor: Styles.colors.backgroundBlue
   },
   itemPriceSaleWrapper: {
     position: 'absolute',

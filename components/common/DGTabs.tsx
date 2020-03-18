@@ -9,7 +9,7 @@ import {
 import React from 'react'
 import Styles from './Styles'
 
-export type Tab = { value: string; label: string }
+export type Tab = {value: string; label: string}
 type Prop = {
   tabs: Tab[]
   onTabChange: (tab: Tab) => void
@@ -41,7 +41,7 @@ const DGTabs = (props: Prop) => {
           <TouchableOpacity
             style={[
               styles.tab,
-              { flexBasis: `${100 / tabs.length}%` },
+              {flexBasis: `${100 / tabs.length}%`},
               isActive && styles.activeTab
             ]}
             onPress={() => onTabChange(tab)}>

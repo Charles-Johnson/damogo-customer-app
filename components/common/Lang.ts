@@ -247,6 +247,8 @@ const lang: {
       'Add your favorite stores by clicking on the heart on their profile! Choose to receive notifications when they upload new items!',
     notLoggedInFavoritesTitle: 'Login',
     notLoggedInFavoritesText: 'Log in to add your favorite stores here!',
+    customSettingTabLabel: 'Custom Setting',
+    nearestStoreTabLabel: 'Nearest Store',
     // Notifications
     notificationsPickedupTitle: 'Thank you!',
     // notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
@@ -628,6 +630,8 @@ const lang: {
       '프로필의 하트를 클릭하여 가장 좋아하는 상점을 추가하세요. 매장에서 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!',
     notLoggedInFavoritesTitle: '로그인이',
     notLoggedInFavoritesText: '좋아하는 매장을 추가하려면 로그인이 필요해요!',
+    customSettingTabLabel: '맞춤 설정',
+    nearestStoreTabLabel: '가까운 매장',
     // Notifications
     notificationsPickedupTitle: '감사해요!',
     // notificationsPickedupText: "주문해주셔서 감사해요! 이 매장은 어땠나요?",
@@ -970,6 +974,8 @@ export type SimpleKey =
   | 'allFavoritesNoItemsText'
   | 'notLoggedInFavoritesTitle'
   | 'notLoggedInFavoritesText'
+  | 'customSettingTabLabel'
+  | 'nearestStoreTabLabel'
   | 'notificationsPickedupTitle'
   | 'notificationsPickedupText'
   | 'notificationsPickedupButton'

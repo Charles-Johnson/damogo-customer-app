@@ -22,13 +22,13 @@ type Props = {
   style: ViewStyle
   textStyle?: TextStyle
   iconStyle?: TextStyle
-  onPress?: () => void
+  onComplete?: () => void
   simpleWord?: boolean
 }
 
-type State = {favorite: boolean; num_favorites: number}
+type State = { favorite: boolean; num_favorites: number }
 
-const refreshState = (self: {props: Props}): State => ({
+const refreshState = (self: { props: Props }): State => ({
   favorite: Config.allFavorites.includes(self.props.store.store_id),
   num_favorites: (() => {
     const matchingStore = Config.allOffers.find(
@@ -54,12 +54,7 @@ export default class Favorites extends React.Component<Props, State> {
   onFavoritesPress() {
     if (this.isFavorite()) {
       ApiConn.removeFavorite(this.props.store.store_id)
-        .then(() => {
-          Config.log(
-            5,
-            'DGFavorites onFavoritesPress: removeFavorite: SUCCESS.'
-          )
-        })
+        .then(() => { })
         .catch(error => {
           Analytics.trackEvent('ERROR: removeFavorite', {
             Error: JSON.stringify(error)
@@ -86,8 +81,7 @@ export default class Favorites extends React.Component<Props, State> {
           )
         })
     }
-
-    this.props.onPress && this.props.onPress()
+    this.props.onComplete && this.props.onComplete()
   }
 
   isFavorite = () => this.state.favorite
@@ -100,9 +94,9 @@ export default class Favorites extends React.Component<Props, State> {
     return (
       <TouchableOpacity
         style={[styles.wrapper, this.props.style]}
-        onPress={() =>
+        onPress={() => {
           Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()
-        }
+        }}
         {...this.props}>
         {this.isFavorite() ? <FollowFill /> : <Follow />}
       </TouchableOpacity>

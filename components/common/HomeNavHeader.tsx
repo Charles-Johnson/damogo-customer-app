@@ -1,5 +1,5 @@
 import React, {ReactElement} from 'react'
-import {View, StyleSheet, ViewStyle} from 'react-native'
+import {View, StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
 
 import Styles from './Styles'
 //@ts-ignore
@@ -44,7 +44,11 @@ const HomeNavHeader = (props: Props) => {
         props.containerStyle
       ]}>
       <View style={styles.content}>
-        {leftIcon ? <View style={styles.leftIconStyle}>{leftIcon}</View> : null}
+        {leftIcon ? (
+          <TouchableOpacity style={styles.leftIconStyle}>
+            {leftIcon}
+          </TouchableOpacity>
+        ) : null}
         {title ? <DGText style={styles.titleStyle}>{title}</DGText> : null}
         {!title && onChangeText && onEndEditing ? (
           <DGTextInput
@@ -58,7 +62,9 @@ const HomeNavHeader = (props: Props) => {
           />
         ) : null}
         {rightIcon ? (
-          <View style={styles.rightIconStyle}>{rightIcon}</View>
+          <TouchableOpacity style={styles.rightIconStyle}>
+            {rightIcon}
+          </TouchableOpacity>
         ) : null}
       </View>
     </View>
