@@ -64,7 +64,7 @@ const AllFavorites = (props: Props) => {
       favoritesFocused()
     })
     const didBlurListener = navigation.addListener('didBlur', () => {
-      editMode && setEditMode(false)
+      setEditMode(false)
     })
 
     if (Config.sessionToken !== '') {
@@ -98,7 +98,7 @@ const AllFavorites = (props: Props) => {
       distance: sortedByDistance,
       custom: newCustomSorting
     })
-  }, [allFavorites])
+  }, [allFavorites, editMode])
 
   const favoritesFocused = () => {
     if (Config.sessionToken === '') {
