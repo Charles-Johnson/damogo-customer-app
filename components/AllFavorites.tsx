@@ -22,9 +22,20 @@ import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
 import DraggableFlatList from './common/DraggableList'
 import FilterModal from './common/FilterModal'
-
+import {useEffectDeep} from './hooks/useEffectDeep'
+import {FlatList} from 'react-native-gesture-handler'
+const sortIds = [74, 77, 79]
 type Props = {
   navigation: Navigation<{}>
+}
+type sortedFavs = {
+  distance: Store[]
+  custom: Store[]
+}
+type listItemProps = {
+  item: Store
+  drag?: () => void
+  isActive?: boolean
 }
 
 const tabs: Tab[] = [
@@ -39,6 +50,12 @@ const AllFavorites = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState(false)
   const [activeTab, setActiveTab] = useState(() => tabs[0].value)
   const [allFavorites, setAllFavorites] = useState<Store[]>([])
+  const [sortedFavs, setSortedFavs] = useState<sortedFavs>({
+    distance: [],
+    custom: []
+  })
+
+  console.log('allFavorites ', allFavorites)
   const allFilters = useRef(null)
   const {navigation} = props
 
@@ -62,6 +79,28 @@ const AllFavorites = (props: Props) => {
       didBlurListener && didBlurListener.remove()
     }
   }, [])
+
+  useEffectDeep(() => {
+    const sortedByDistance = allFavorites.sort(
+      (a, b) => a.distance - b.distance
+    )
+
+    const sortDefined: Store[] = []
+    const sortUndefined: Store[] = []
+    allFavorites.forEach(fav => {
+      sortIds.includes(fav.store_id)
+        ? sortDefined.push(fav)
+        : sortUndefined.push(fav)
+    })
+    const sortDefinedSorted: Store[] = sortDefined.sort(
+      (a, b) => sortIds.indexOf(a.store_id) - sortIds.indexOf(b.store_id)
+    )
+    const newCustomSorting = [...sortDefinedSorted, ...sortUndefined]
+    setSortedFavs({
+      distance: sortedByDistance,
+      custom: newCustomSorting
+    })
+  }, [allFavorites])
 
   const favoritesFocused = () => {
     if (Config.sessionToken === '') {
@@ -113,6 +152,7 @@ const AllFavorites = (props: Props) => {
     ApiConn.getAllFavorites()
       .then(results => {
         Config.log(5, 'AllFavorites: refreshList: results:', results)
+        console.log('results ', results)
         setRefreshing(false)
         setAllFavorites(results)
         setRefreshToggle(prev => !prev)
@@ -126,8 +166,8 @@ const AllFavorites = (props: Props) => {
       })
   }
 
-  const renderRightTopIcon = (drag: () => void) => {
-    if (!editMode || activeTab === tabs[1].value) {
+  const renderRightTopIcon = (drag: (() => void) | undefined) => {
+    if (!editMode || activeTab === tabs[1].value || !drag) {
       return null
     }
 
@@ -137,6 +177,21 @@ const AllFavorites = (props: Props) => {
       </TouchableOpacity>
     )
   }
+  const renderItem = ({item, drag, isActive}: listItemProps) => (
+    <View style={isActive && {marginHorizontal: 10}} key={item.store_id}>
+      <StoreItem
+        {...{item, navigation}}
+        rightIcon={renderRightTopIcon(drag)}
+        leftIcon={
+          <Favourites
+            style={styles.favoritesWrapper}
+            store={item}
+            onComplete={() => favoritePressed(item.store_id)}
+          />
+        }
+      />
+    </View>
+  )
 
   const closeFilter = () => {
     Config.log(3, 'AllStoresList: closeFilter.')
@@ -160,6 +215,12 @@ const AllFavorites = (props: Props) => {
   }
   Config.log(3, 'AllFavorites: render.')
 
+  const flatlistProps = {
+    keyExtractor: (store: Store) => store.store_id.toString(),
+    extraData: refreshToggle, // Have the FlatList watch this for refresh.
+    onRefresh: refreshList, // For pull-down refreshing.
+    refreshing
+  }
   let mainBody: JSX.Element | null = null
   if (refreshing || allFavorites.length > 0) {
     mainBody = (
@@ -170,32 +231,22 @@ const AllFavorites = (props: Props) => {
           activeTab={activeTab}
           withTopBorder={true}
         />
-        <DraggableFlatList
-          wrapperStyle={styles.flatList}
-          data={allFavorites}
-          renderItem={({item, drag, isActive}) => (
-            <View
-              style={isActive && {marginHorizontal: 10}}
-              key={item.store_id}>
-              <StoreItem
-                {...{item, navigation}}
-                rightIcon={renderRightTopIcon(drag)}
-                leftIcon={
-                  <Favourites
-                    style={styles.favoritesWrapper}
-                    store={item}
-                    onComplete={() => favoritePressed(item.store_id)}
-                  />
-                }
-              />
-            </View>
-          )}
-          onDragEnd={({data}) => setAllFavorites(data)}
-          keyExtractor={(store: Store) => store.store_id.toString()}
-          extraData={refreshToggle} // Have the FlatList watch this for refresh.
-          onRefresh={refreshList} // For pull-down refreshing.
-          refreshing={refreshing}
-        />
+        {activeTab === tabs[0].value ? (
+          <FlatList
+            style={styles.flatList}
+            data={sortedFavs.custom}
+            renderItem={renderItem}
+            {...flatlistProps}
+          />
+        ) : (
+          <DraggableFlatList
+            wrapperStyle={styles.flatList}
+            data={sortedFavs.distance}
+            renderItem={renderItem}
+            onDragEnd={({data}) => setAllFavorites(data)}
+            {...flatlistProps}
+          />
+        )}
       </>
     )
   } else {

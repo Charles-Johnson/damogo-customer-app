@@ -39,6 +39,7 @@ const DGTabs = (props: Prop) => {
         const isActive = activeTab === tab.value
         return (
           <TouchableOpacity
+            key={tab.value}
             style={[
               styles.tab,
               {flexBasis: `${100 / tabs.length}%`},
