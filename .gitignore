@@ -31,14 +31,7 @@ local.properties
 
 # node.js
 #
-node_modules/*
-!node_modules/react-native
-node_modules/react-native/*
-!node_modules/react-native/React/
-node_modules/react-native/React/*
-!node_modules/react-native/React/Base/
-node_modules/react-native/React/Base/*
-!node_modules/react-native/React/Base/RCTModuleMethod.mm
+node_modules
 npm-debug.log
 yarn-error.log
 
