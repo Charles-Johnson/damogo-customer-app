@@ -219,7 +219,7 @@ export default class Login extends React.Component {
                   <View style={styles.snsBorder} />
                 </View>
                 <View style={styles.snsRow}>
-                  {/* <Facebook onDone={this.resetToDrawer} /> */}
+                  <Facebook onDone={this.resetToDrawer} />
                   <Google onDone={this.resetToDrawer} />
                   <Email onPress={this.loginWithEmail} />
                 </View>
