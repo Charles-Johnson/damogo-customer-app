@@ -693,6 +693,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
     cond(
       this.isHovering,
       [
+        //@ts-ignore
         set(this.disabled, 1),
         cond(defined(this.hoverClock), [
           cond(clockRunning(this.hoverClock), stopClock(this.hoverClock)),
@@ -743,6 +744,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
             not(this.disabled)
           ),
           [
+            //@ts-ignore
             cond(not(this.hasMoved), set(this.hasMoved, 1)),
             set(
               this.touchAbsolute,
@@ -918,6 +920,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
                     this.hoverAnimState,
                     this.hoverAnimConfig
                   ),
+                  //@ts-ignore
                   cond(eq(this.hoverAnimState.finished, 1), [
                     stopClock(this.hoverClock),
                     call(this.moveEndParams, this.onDragEnd),

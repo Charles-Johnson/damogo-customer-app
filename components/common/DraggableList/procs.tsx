@@ -44,6 +44,7 @@ export const getCellStart = proc(
 )
 
 export const getOnChangeTranslate = proc(
+  //@ts-ignore
   (
     translate: Animated.Node<number>,
     isAfterActive: Animated.Node<number>,
