@@ -1,4 +1,5 @@
 import {RNFirebase} from 'react-native-firebase'
+import Config from '../common/Config'
 
 type ProviderID = 'google.com' | 'facebook.com'
 

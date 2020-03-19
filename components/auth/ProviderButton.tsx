@@ -1,38 +1,23 @@
-import React from 'react'
+import React, {ReactChild} from 'react'
 import {StyleSheet, ViewStyle, TouchableOpacity, Text} from 'react-native'
 import Styles from '../common/Styles'
 
-type SocialType = 'facebook' | 'google' | 'email'
-
 interface Props {
   style?: ViewStyle
-  type: SocialType
   onPress: () => void
-  children: string
+  children: ReactChild
 }
 
-function getSocialColor(type: SocialType): string {
-  switch (type) {
-    case 'facebook':
-      return '#4267B2'
-    case 'google':
-      return '#F96458'
-    case 'email':
-      return '#b24292'
-  }
-}
-
-export default function ProviderButton({
-  style,
-  type,
-  onPress,
-  children
-}: Props) {
+export default function ProviderButton({style, onPress, children}: Props) {
   return (
     <TouchableOpacity
-      style={[styles.button, style, {backgroundColor: getSocialColor(type)}]}
+      style={[
+        styles.button,
+        style,
+        {backgroundColor: Styles.colors.backgroundWhite}
+      ]}
       onPress={() => onPress()}>
-      <Text>{children}</Text>
+      {children}
     </TouchableOpacity>
   )
 }
@@ -42,9 +27,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Styles.colors.separatorGrey,
     borderRadius: 50,
+    shadowColor: Styles.colors.separatorGrey,
+    shadowOffset: {width: 1, height: 1},
+    shadowOpacity: 0.8,
     marginHorizontal: 10,
     padding: 15,
     width: 55,
+    height: 55,
     justifyContent: 'center',
     alignItems: 'center'
   }

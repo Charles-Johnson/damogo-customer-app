@@ -1,10 +1,12 @@
 import React from 'react'
-import {StyleSheet, View, ViewStyle, Text} from 'react-native'
+import {StyleSheet, View, ViewStyle} from 'react-native'
+import Styles from '../common/Styles'
 
 interface Props {
   type: string
   active: boolean
   style?: ViewStyle
+  children: string
 }
 
 const providerMap: {[key: string]: string} = {
@@ -14,7 +16,7 @@ const providerMap: {[key: string]: string} = {
   phone: 'phone'
 }
 
-export default function Provider({type, active, style}: Props) {
+export default function Provider({type, active, style, children}: Props) {
   const icon = providerMap[type]
 
   if (!icon) {
@@ -23,19 +25,15 @@ export default function Provider({type, active, style}: Props) {
 
   return (
     <View style={[style, styles[active ? 'active' : 'inactive']]}>
-      {/* <Icon
-        name={icon}
-        size={24}
-        color={active ? theme.colors.primary : '#000'}
-      /> */}
-      <Text>{icon}</Text>
+      {children}
     </View>
   )
 }
 
 const styles = StyleSheet.create({
   inactive: {
-    opacity: 0.3
+    opacity: 1,
+    color: Styles.colors.disabledGrey
   },
   active: {
     opacity: 1

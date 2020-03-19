@@ -1,12 +1,13 @@
 import firebase from 'react-native-firebase'
 import React, {useEffect, useState} from 'react'
-import {Alert, Text} from 'react-native'
+import {Alert, Text, View, StyleSheet, ActivityIndicator} from 'react-native'
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import ProviderButton from './ProviderButton'
 import {getProviderButtonTitle} from '../utils/firebaseUtils'
 import ApiConn from '../services/ApiConn'
 import Config from '../common/Config'
 import Analytics from 'appcenter-analytics'
+import GoogleSVG from '../../assets/svgs/google.svg'
 const PROVIDER_ID = 'google.com'
 
 interface Props {
@@ -16,7 +17,6 @@ interface Props {
 function Google({onDone}: Props) {
   const [loading, setLoading] = useState(false)
   const user = firebase.auth().currentUser
-  console.log('USERR:', user)
   const {isOnlyProvider, variant} = getProviderButtonTitle(user, PROVIDER_ID)
 
   async function handleGoogle() {
@@ -140,10 +140,20 @@ function Google({onDone}: Props) {
   }
 
   return (
-    <ProviderButton onPress={handleGoogle} type="google">
-      {'\uf1a0'}
-    </ProviderButton>
+    <View style={styles.bodyGroup}>
+      <ProviderButton onPress={handleGoogle}>
+        {!loading ? <GoogleSVG /> : <ActivityIndicator />}
+      </ProviderButton>
+      <Text>Google</Text>
+    </View>
   )
 }
+const styles = StyleSheet.create({
+  bodyGroup: {
+    flexDirection: 'column',
+    // backgroundColor: 'red',
+    alignItems: 'center'
+  }
+})
 
 export default Google

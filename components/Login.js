@@ -11,9 +11,6 @@ import {
   Dimensions
 } from 'react-native'
 
-import firebase from 'react-native-firebase'
-import {AccessToken, LoginManager} from 'react-native-fbsdk'
-import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -23,9 +20,9 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
-import ProviderButton from './auth/ProviderButton'
 import Google from './auth/Google'
 import Facebook from './auth/Facebook'
+import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {
@@ -128,43 +125,6 @@ export default class Login extends React.Component {
     )
   }
 
-  loginWithFacebook = async () => {
-    // console.log("facebook login clicked")
-    try {
-      const result = await LoginManager.logInWithReadPermissions([
-        'public_profile',
-        'email'
-      ])
-      console.log('facebook login clicked: result: ', result)
-      if (result.isCancelled) {
-        // handle this however suites the flow of your app
-        throw new Error('User cancelled request')
-      }
-      console.log(
-        `Login success with permissions: ${result.grantedPermissions.toString()}`
-      )
-      // get the access token
-      const data = await AccessToken.getCurrentAccessToken()
-      if (!data) {
-        // handle this however suites the flow of your app
-        throw new Error('Something went wrong obtaining the users access token')
-      }
-      console.log('data: ', data)
-      // create a new firebase credential with the token
-      const credential = firebase.auth.FacebookAuthProvider.credential(
-        data.accessToken
-      )
-      console.warn('credential', credential)
-      // login with credential
-      const firebaseUserCredential = await firebase
-        .auth()
-        .signInWithCredential(credential)
-      console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
-    } catch (e) {
-      console.error(e)
-    }
-  }
-
   loginWithEmail = () => {
     this.props.navigation.navigate('EmailLogin')
   }
@@ -259,18 +219,9 @@ export default class Login extends React.Component {
                   <View style={styles.snsBorder} />
                 </View>
                 <View style={styles.snsRow}>
-                  {/* {this.renderSnsCircle(
-                    '\uf0e0',
-                    this.loginWithEmail,
-                    styles.snsNobrand
-                  )}
-                  {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                  {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
-                  <Facebook onDone={this.resetToDrawer} />
+                  {/* <Facebook onDone={this.resetToDrawer} /> */}
                   <Google onDone={this.resetToDrawer} />
-                  <ProviderButton type="email" onPress={this.loginWithEmail}>
-                    <Text style={styles.snsNobrand}>{'\uf0e0'}</Text>
-                  </ProviderButton>
+                  <Email onPress={this.loginWithEmail} />
                 </View>
               </View>
               {this.renderDisclaimer()}
