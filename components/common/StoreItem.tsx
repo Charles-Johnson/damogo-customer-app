@@ -13,11 +13,12 @@ import DGFavorites from './Favourites'
 type Props = {
   item: Store
   leftIcon?: ReactNode
+  onLongPress?: () => void
   rightIcon?: ReactNode
   navigation: Navigation<{}>
 }
 const StoreItem = (props: Props) => {
-  const {item, leftIcon, rightIcon} = props
+  const {item, leftIcon, rightIcon, onLongPress} = props
 
   const tilePic = item.image_path
     ? {uri: Config.apiUrl + item.image_path}
@@ -97,7 +98,8 @@ const StoreItem = (props: Props) => {
   return (
     <TouchableOpacity
       style={[Styles.common.dropShadowShallow, styles.tileOuterWrapper]}
-      onPress={onPress}>
+      onPress={onPress}
+      onLongPress={onLongPress}>
       <View style={styles.tileInnerWrapper}>
         <View style={styles.imageSection}>
           <Image style={styles.tilePic} source={tilePic} />

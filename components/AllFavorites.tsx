@@ -170,23 +170,31 @@ const AllFavorites = (props: Props) => {
       })
   }
 
-  const renderRightTopIcon = (drag: (() => void) | undefined) => {
-    if (!editMode || activeTab === tabs[1].value || !drag) {
+  const renderRightTopIcon = () => {
+    if (!editMode || activeTab === tabs[1].value) {
       return null
     }
 
     return (
-      <TouchableOpacity onLongPress={drag}>
+      <TouchableOpacity>
         <BurgerIcon height={35} width={35} />
       </TouchableOpacity>
     )
   }
   const renderItem = ({item, drag, isActive}: listItemProps) => {
     return (
-      <View style={isActive && {marginHorizontal: 10}} key={item.store_id}>
+      <View
+        style={isActive && {transform: [{scaleX: 0.9}, {scaleY: 0.9}]}}
+        key={item.store_id}>
         <StoreItem
+          onLongPress={() => {
+            if (typeof drag === 'function') {
+              setEditMode(true)
+              drag()
+            }
+          }}
           {...{item, navigation}}
-          rightIcon={renderRightTopIcon(drag)}
+          rightIcon={renderRightTopIcon()}
           leftIcon={
             <Favourites
               style={styles.favoritesWrapper}
