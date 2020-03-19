@@ -49,13 +49,34 @@ const AllFavorites = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState(false)
   const [activeTab, setActiveTab] = useState(() => tabs[0].value)
   const [allFavorites, setAllFavorites] = useState<Store[]>([])
-  const [sortedFavs, setSortedFavs] = useState<sortedFavs>({
-    distance: [],
-    custom: []
-  })
-
+  const [favsByDistance, setFavsByDistance] = useState<Store[]>([])
+  const [favsByCustomSort, setFavsByCustomSort] = useState<Store[]>([])
   const allFilters = useRef(null)
+
   const {navigation} = props
+
+  const sortFavsByDistance = () => {
+    const sortedByDistance = allFavorites.sort(
+      (a, b) => a.distance - b.distance
+    )
+    setFavsByDistance(sortedByDistance)
+  }
+
+  const sortFavsByCustomSort = () => {
+    const favIds = Config.getFavoriteSortIds()
+    const sortDefined: Store[] = []
+    const sortUndefined: Store[] = []
+    allFavorites.forEach(fav => {
+      favIds.includes(fav.store_id)
+        ? sortDefined.push(fav)
+        : sortUndefined.push(fav)
+    })
+    const sortDefinedSorted: Store[] = sortDefined.sort(
+      (a, b) => favIds.indexOf(a.store_id) - favIds.indexOf(b.store_id)
+    )
+    const newCustomSorting = [...sortDefinedSorted, ...sortUndefined]
+    setFavsByCustomSort(newCustomSorting)
+  }
 
   useEffect(() => {
     Config.log(3, 'AllFavorites: componentDidMount.')
@@ -64,7 +85,10 @@ const AllFavorites = (props: Props) => {
       favoritesFocused()
     })
     const didBlurListener = navigation.addListener('didBlur', () => {
-      setEditMode(false)
+      if (editMode) {
+        setEditMode(false)
+        sortFavsByCustomSort()
+      }
     })
 
     if (Config.sessionToken !== '') {
@@ -79,26 +103,9 @@ const AllFavorites = (props: Props) => {
   }, [])
 
   useEffectDeep(() => {
-    const sortedByDistance = allFavorites.sort(
-      (a, b) => a.distance - b.distance
-    )
-    const favIds = Config.getFavoriteSortIds()
-    const sortDefined: Store[] = []
-    const sortUndefined: Store[] = []
-    allFavorites.forEach(fav => {
-      favIds.includes(fav.store_id)
-        ? sortDefined.push(fav)
-        : sortUndefined.push(fav)
-    })
-    const sortDefinedSorted: Store[] = sortDefined.sort(
-      (a, b) => favIds.indexOf(a.store_id) - favIds.indexOf(b.store_id)
-    )
-    const newCustomSorting = [...sortDefinedSorted, ...sortUndefined]
-    setSortedFavs({
-      distance: sortedByDistance,
-      custom: newCustomSorting
-    })
-  }, [allFavorites, editMode])
+    sortFavsByDistance()
+    sortFavsByCustomSort()
+  }, [allFavorites])
 
   const favoritesFocused = () => {
     if (Config.sessionToken === '') {
@@ -209,6 +216,7 @@ const AllFavorites = (props: Props) => {
   const onTabChange = (tab: Tab) => {
     if (editMode) {
       setEditMode(false)
+      sortFavsByCustomSort()
     }
     setActiveTab(tab.value)
   }
@@ -233,19 +241,17 @@ const AllFavorites = (props: Props) => {
         {activeTab === tabs[0].value ? (
           <DraggableFlatList
             wrapperStyle={styles.flatList}
-            data={sortedFavs.custom}
+            data={favsByCustomSort}
             renderItem={({item, drag, isActive}) =>
               renderItem({item, drag, isActive})
             }
-            onDragEnd={({data}) =>
-              setSortedFavs(prev => ({distance: prev.distance, custom: data}))
-            }
+            onDragEnd={({data}) => setFavsByCustomSort(data)}
             {...flatlistProps}
           />
         ) : (
           <FlatList
             style={styles.flatList}
-            data={sortedFavs.distance}
+            data={favsByDistance}
             renderItem={renderItem}
             {...flatlistProps}
           />
@@ -267,9 +273,7 @@ const AllFavorites = (props: Props) => {
       return (
         <CheckIcon
           onPress={() => {
-            Config.setFavoriteSortIds(
-              sortedFavs.custom.map(fav => fav.store_id)
-            )
+            Config.setFavoriteSortIds(favsByCustomSort.map(fav => fav.store_id))
             setEditMode(false)
           }}
         />
