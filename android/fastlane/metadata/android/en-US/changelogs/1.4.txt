@@ -1,0 +1,11 @@
+What's up! DamoGO 1.4 is out! 
+
+Here's cool stuffs we added for you :
+- Major performance improvements
+- Get directions to the stores feature
+- Minor UI updates
+- Map navigation on receipt and from offer screen
+- Automatically sign in after signing up
+
+Happy food rescuing!
+PS: Our dev-team loves ice cream
