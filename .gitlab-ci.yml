@@ -5,9 +5,7 @@ before_script:
 
 stages:
   - dependencies
-  - transpilation
-  - format_and_style
-  - unit_tests
+  - test
 
 dependencies:
   stage: dependencies
@@ -21,21 +19,21 @@ dependencies:
     - merge_requests
 
 typescript: # << new job 
-  stage: transpilation
+  stage: test
   script:
     - npx tsc --skipLibCheck
   only:
     - merge_requests
 
-format_and_style:
-  stage: format_and_style
+eslint:
+  stage: test
   script:
     - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components`)
   only:
     - merge_requests
 
 unit_tests:
-  stage: unit_tests
+  stage: test
   script:
     - npm test
   only:
