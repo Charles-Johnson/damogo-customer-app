@@ -1,5 +1,5 @@
 import React, {useEffect, useState, useRef} from 'react'
-import {StyleSheet, TouchableOpacity, View, Alert} from 'react-native'
+import {StyleSheet, View, Alert} from 'react-native'
 
 import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
@@ -27,10 +27,7 @@ import {FlatList} from 'react-native-gesture-handler'
 type Props = {
   navigation: Navigation<{}>
 }
-type sortedFavs = {
-  distance: Store[]
-  custom: Store[]
-}
+
 type listItemProps = {
   item: Store
   drag?: () => void
@@ -45,6 +42,7 @@ const tabs: Tab[] = [
 const AllFavorites = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
   const [editMode, setEditMode] = useState(false)
+  const [screenFocused, setScreenFocused] = useState(true)
   const [filterVisible, setFilterVisible] = useState(false)
   const [refreshToggle, setRefreshToggle] = useState(false)
   const [activeTab, setActiveTab] = useState(() => tabs[0].value)
@@ -82,13 +80,11 @@ const AllFavorites = (props: Props) => {
     Config.log(3, 'AllFavorites: componentDidMount.')
 
     const focusListener = navigation.addListener('willFocus', () => {
+      setScreenFocused(true)
       favoritesFocused()
     })
     const didBlurListener = navigation.addListener('didBlur', () => {
-      if (editMode) {
-        setEditMode(false)
-        sortFavsByCustomSort()
-      }
+      setScreenFocused(false)
     })
 
     if (Config.sessionToken !== '') {
@@ -101,6 +97,12 @@ const AllFavorites = (props: Props) => {
       didBlurListener && didBlurListener.remove()
     }
   }, [])
+  useEffect(() => {
+    if (screenFocused) {
+      setEditMode(false)
+      sortFavsByCustomSort()
+    }
+  }, [screenFocused])
 
   useEffectDeep(() => {
     sortFavsByDistance()
@@ -175,11 +177,7 @@ const AllFavorites = (props: Props) => {
       return null
     }
 
-    return (
-      <TouchableOpacity>
-        <BurgerIcon height={35} width={35} />
-      </TouchableOpacity>
-    )
+    return <BurgerIcon height={35} width={35} />
   }
   const renderItem = ({item, drag, isActive}: listItemProps) => {
     return (
@@ -247,15 +245,24 @@ const AllFavorites = (props: Props) => {
           withTopBorder={true}
         />
         {activeTab === tabs[0].value ? (
-          <DraggableFlatList
-            wrapperStyle={styles.flatList}
-            data={favsByCustomSort}
-            renderItem={({item, drag, isActive}) =>
-              renderItem({item, drag, isActive})
-            }
-            onDragEnd={({data}) => setFavsByCustomSort(data)}
-            {...flatlistProps}
-          />
+          <>
+            {screenFocused ? (
+              /*
+              We are re-arranging lists according to saved sort ids if dragged lists are left without Saving.
+              But draggableList is keeping positions of those unsaved dragged items instead of new arranged items.
+              Thus unmounting DraggableList in focus blur clears old positions.
+              */
+              <DraggableFlatList
+                wrapperStyle={styles.flatList}
+                data={favsByCustomSort}
+                renderItem={({item, drag, isActive}) =>
+                  renderItem({item, drag, isActive})
+                }
+                onDragEnd={({data}) => setFavsByCustomSort(data)}
+                {...flatlistProps}
+              />
+            ) : null}
+          </>
         ) : (
           <FlatList
             style={styles.flatList}
