@@ -26,9 +26,9 @@ type Props = {
   simpleWord?: boolean
 }
 
-type State = { favorite: boolean; num_favorites: number }
+type State = {favorite: boolean; num_favorites: number}
 
-const refreshState = (self: { props: Props }): State => ({
+const refreshState = (self: {props: Props}): State => ({
   favorite: Config.allFavorites.includes(self.props.store.store_id),
   num_favorites: (() => {
     const matchingStore = Config.allOffers.find(
@@ -54,7 +54,7 @@ export default class Favorites extends React.Component<Props, State> {
   onFavoritesPress() {
     if (this.isFavorite()) {
       ApiConn.removeFavorite(this.props.store.store_id)
-        .then(() => { })
+        .then(() => {})
         .catch(error => {
           Analytics.trackEvent('ERROR: removeFavorite', {
             Error: JSON.stringify(error)

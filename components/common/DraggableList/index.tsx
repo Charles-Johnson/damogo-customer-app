@@ -1,5 +1,5 @@
 //source: https://github.com/computerjazz/react-native-draggable-flatlist
-import React from "react";
+import React from 'react'
 import {
   Platform,
   StyleSheet,
@@ -8,18 +8,18 @@ import {
   ViewStyle,
   FlatList as RNFlatList,
   NativeScrollEvent
-} from "react-native";
+} from 'react-native'
 import {
   PanGestureHandler,
   State as GestureState,
   FlatList,
   GestureHandlerGestureEventNativeEvent,
   PanGestureHandlerEventExtra
-} from "react-native-gesture-handler";
-import Animated from "react-native-reanimated";
-import { springFill, setupCell } from "./procs";
+} from 'react-native-gesture-handler'
+import Animated from 'react-native-reanimated'
+import {springFill, setupCell} from './procs'
 
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 const {
   Value,
@@ -49,11 +49,11 @@ const {
   defined,
   max,
   debug
-} = Animated;
+} = Animated
 
 // Fire onScrollComplete when within this many
 // px of target offset
-const scrollPositionTolerance = 2;
+const scrollPositionTolerance = 2
 const defaultAnimationConfig = {
   damping: 20,
   mass: 0.2,
@@ -61,7 +61,7 @@ const defaultAnimationConfig = {
   overshootClamping: false,
   restSpeedThreshold: 0.2,
   restDisplacementThreshold: 0.2
-};
+}
 
 const defaultProps = {
   autoscrollThreshold: 30,
@@ -69,152 +69,147 @@ const defaultProps = {
   animationConfig: defaultAnimationConfig as Animated.SpringConfig,
   scrollEnabled: true,
   activationDistance: 0
-};
+}
 
-type DefaultProps = Readonly<typeof defaultProps>;
+type DefaultProps = Readonly<typeof defaultProps>
 
-const debugGestureState = (state: GestureState, context: string) => {
-  const stateStr = Object.entries(GestureState).find(([k, v]) => v === state);
-  console.log(`## ${context} debug gesture state: ${state} - ${stateStr}`);
-};
-
-type AnimatedFlatListType<T> = { getNode: () => RNFlatList<T> };
+type AnimatedFlatListType<T> = {getNode: () => RNFlatList<T>}
 
 export type DragEndParams<T> = {
-  data: T[];
-  from: number;
-  to: number;
-};
+  data: T[]
+  from: number
+  to: number
+}
 
 export type RenderItemParams<T> = {
-  item: T;
-  index?: number; // This is technically a "last known index" since cells don't necessarily rerender when their index changes
-  drag: () => void;
-  isActive: boolean;
-};
+  item: T
+  index?: number // This is technically a "last known index" since cells don't necessarily rerender when their index changes
+  drag: () => void
+  isActive: boolean
+}
 
-type Modify<T, R> = Omit<T, keyof R> & R;
+type Modify<T, R> = Omit<T, keyof R> & R
 type Props<T> = Modify<
   VirtualizedListProps<T>,
   {
-    autoscrollSpeed?: number;
-    autoscrollThreshold?: number;
-    data: T[];
-    onRef?: (ref: React.RefObject<AnimatedFlatListType<T>>) => void;
-    onDragBegin?: (index: number) => void;
-    onRelease?: (index: number) => void;
-    onDragEnd?: (params: DragEndParams<T>) => void;
-    renderItem: (params: RenderItemParams<T>) => React.ReactNode;
-    animationConfig: Partial<Animated.SpringConfig>;
-    activationDistance?: number;
-    debug?: boolean;
-    layoutInvalidationKey?: string;
-    onScrollOffsetChange?: (scrollOffset: number) => void;
-    wrapperStyle?: ViewStyle;
+    autoscrollSpeed?: number
+    autoscrollThreshold?: number
+    data: T[]
+    onRef?: (ref: React.RefObject<AnimatedFlatListType<T>>) => void
+    onDragBegin?: (index: number) => void
+    onRelease?: (index: number) => void
+    onDragEnd?: (params: DragEndParams<T>) => void
+    renderItem: (params: RenderItemParams<T>) => React.ReactNode
+    animationConfig: Partial<Animated.SpringConfig>
+    activationDistance?: number
+    debug?: boolean
+    layoutInvalidationKey?: string
+    onScrollOffsetChange?: (scrollOffset: number) => void
+    wrapperStyle?: ViewStyle
   } & Partial<DefaultProps>
->;
+>
 
 type State = {
-  activeKey: string | null;
-  hoverComponent: React.ReactNode | null;
-};
+  activeKey: string | null
+  hoverComponent: React.ReactNode | null
+}
 
 type CellData = {
-  size: Animated.Value<number>;
-  offset: Animated.Value<number>;
+  size: Animated.Value<number>
+  offset: Animated.Value<number>
   measurements: {
-    size: number;
-    offset: number;
-  };
-  style: Animated.AnimateProps<ViewStyle, {}>;
-  currentIndex: Animated.Value<number>;
-  onLayout: () => void;
-  onUnmount: () => void;
-};
+    size: number
+    offset: number
+  }
+  style: Animated.AnimateProps<ViewStyle, {}>
+  currentIndex: Animated.Value<number>
+  onLayout: () => void
+  onUnmount: () => void
+}
 
 // Run callback on next paint:
 // https://stackoverflow.com/questions/26556436/react-after-render-code
 function onNextFrame(callback: () => void) {
   setTimeout(function() {
-    requestAnimationFrame(callback);
-  });
+    requestAnimationFrame(callback)
+  })
 }
 
 class DraggableFlatList<T> extends React.Component<Props<T>, State> {
   state: State = {
     activeKey: null,
     hoverComponent: null
-  };
+  }
 
-  containerRef = React.createRef<Animated.View>();
-  flatlistRef = React.createRef<AnimatedFlatListType<T>>();
-  panGestureHandlerRef = React.createRef<PanGestureHandler>();
+  containerRef = React.createRef<Animated.View>()
+  flatlistRef = React.createRef<AnimatedFlatListType<T>>()
+  panGestureHandlerRef = React.createRef<PanGestureHandler>()
 
-  containerSize = new Value<number>(0);
+  containerSize = new Value<number>(0)
 
-  activationDistance = new Value<number>(0);
-  touchAbsolute = new Value<number>(0);
-  touchCellOffset = new Value<number>(0);
-  panGestureState = new Value(GestureState.UNDETERMINED);
+  activationDistance = new Value<number>(0)
+  touchAbsolute = new Value<number>(0)
+  touchCellOffset = new Value<number>(0)
+  panGestureState = new Value(GestureState.UNDETERMINED)
 
   isPressedIn = {
     native: new Value<number>(0),
     js: false
-  };
+  }
 
-  hasMoved = new Value(0);
-  disabled = new Value(0);
+  hasMoved = new Value(0)
+  disabled = new Value(0)
 
-  activeIndex = new Value<number>(-1);
-  isHovering = greaterThan(this.activeIndex, -1);
+  activeIndex = new Value<number>(-1)
+  isHovering = greaterThan(this.activeIndex, -1)
 
-  spacerIndex = new Value<number>(-1);
-  activeCellSize = new Value<number>(0);
+  spacerIndex = new Value<number>(-1)
+  activeCellSize = new Value<number>(0)
 
-  scrollOffset = new Value<number>(0);
-  scrollViewSize = new Value<number>(0);
-  isScrolledUp = lessOrEq(sub(this.scrollOffset, scrollPositionTolerance), 0);
+  scrollOffset = new Value<number>(0)
+  scrollViewSize = new Value<number>(0)
+  isScrolledUp = lessOrEq(sub(this.scrollOffset, scrollPositionTolerance), 0)
   isScrolledDown = greaterOrEq(
     add(this.scrollOffset, this.containerSize, scrollPositionTolerance),
     this.scrollViewSize
-  );
-  hoverAnim = sub(this.touchAbsolute, this.touchCellOffset);
-  hoverMid = add(this.hoverAnim, divide(this.activeCellSize, 2));
-  hoverOffset = add(this.hoverAnim, this.scrollOffset);
+  )
+  hoverAnim = sub(this.touchAbsolute, this.touchCellOffset)
+  hoverMid = add(this.hoverAnim, divide(this.activeCellSize, 2))
+  hoverOffset = add(this.hoverAnim, this.scrollOffset)
 
-  hoverTo = new Value(0);
-  hoverClock = new Clock();
+  hoverTo = new Value(0)
+  hoverClock = new Clock()
   hoverAnimState = {
     finished: new Value(0),
     velocity: new Value(0),
     position: new Value(0),
     time: new Value(0)
-  };
+  }
 
   hoverAnimConfig = {
     ...defaultAnimationConfig,
     ...this.props.animationConfig,
     toValue: this.hoverTo
-  };
+  }
 
-  distToTopEdge = max(0, this.hoverAnim);
+  distToTopEdge = max(0, this.hoverAnim)
   distToBottomEdge = max(
     0,
     sub(this.containerSize, add(this.hoverAnim, this.activeCellSize))
-  );
+  )
 
   cellAnim = new Map<
     string,
     {
-      config: Animated.SpringConfig;
-      state: Animated.SpringState;
-      clock: Animated.Clock;
+      config: Animated.SpringConfig
+      state: Animated.SpringState
+      clock: Animated.Clock
     }
-  >();
-  cellData = new Map<string, CellData>();
-  cellRefs = new Map<string, React.RefObject<Animated.View>>();
+  >()
+  cellData = new Map<string, CellData>()
+  cellRefs = new Map<string, React.RefObject<Animated.View>>()
 
-  moveEndParams = [this.activeIndex, this.spacerIndex];
+  moveEndParams = [this.activeIndex, this.spacerIndex]
 
   resetHoverSpring = [
     set(this.hoverAnimState.time, 0),
@@ -224,106 +219,108 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
     set(this.hoverAnimState.finished, 0),
     set(this.hoverAnimState.velocity, 0),
     set(this.hasMoved, 0)
-  ];
+  ]
 
-  keyToIndex = new Map<string, number>();
+  keyToIndex = new Map<string, number>()
 
   isAutoscrolling = {
     native: new Value<number>(0),
     js: false
-  };
+  }
 
-  queue: (() => void | Promise<void>)[] = [];
+  queue: (() => void | Promise<void>)[] = []
 
   static getDerivedStateFromProps(props: Props<any>) {
     return {
       extraData: props.extraData
-    };
+    }
   }
 
-  static defaultProps = defaultProps;
+  static defaultProps = defaultProps
 
   constructor(props: Props<T>) {
-    super(props);
-    const { data, onRef } = props;
+    super(props)
+    const {data, onRef} = props
     data.forEach((item, index) => {
-      const key = this.keyExtractor(item, index);
-      this.keyToIndex.set(key, index);
-    });
-    onRef && onRef(this.flatlistRef);
+      const key = this.keyExtractor(item, index)
+      this.keyToIndex.set(key, index)
+    })
+    onRef && onRef(this.flatlistRef)
   }
 
   dataHasChanged = (a: T[], b: T[]) => {
-    const lengthHasChanged = a.length !== b.length;
-    if (lengthHasChanged) return true;
+    const lengthHasChanged = a.length !== b.length
+    if (lengthHasChanged) {
+      return true
+    }
 
-    const aKeys = a.map((d, i) => this.keyExtractor(d, i));
-    const bKeys = b.map((d, i) => this.keyExtractor(d, i));
+    const aKeys = a.map((d, i) => this.keyExtractor(d, i))
+    const bKeys = b.map((d, i) => this.keyExtractor(d, i))
 
-    const sameKeys = aKeys.every(k => bKeys.includes(k));
-    return !sameKeys;
-  };
+    const sameKeys = aKeys.every(k => bKeys.includes(k))
+    return !sameKeys
+  }
 
   componentDidUpdate = async (prevProps: Props<T>, prevState: State) => {
     if (prevProps.data !== this.props.data) {
       this.props.data.forEach((item, index) => {
-        const key = this.keyExtractor(item, index);
-        this.keyToIndex.set(key, index);
-      });
+        const key = this.keyExtractor(item, index)
+        this.keyToIndex.set(key, index)
+      })
       // Remeasure on next paint
-      this.updateCellData(this.props.data);
-      onNextFrame(this.flushQueue);
+      this.updateCellData(this.props.data)
+      onNextFrame(this.flushQueue)
       const layoutInvalidationKeyHasChanged =
-        prevProps.layoutInvalidationKey !== this.props.layoutInvalidationKey;
+        prevProps.layoutInvalidationKey !== this.props.layoutInvalidationKey
 
       if (
         layoutInvalidationKeyHasChanged ||
         this.dataHasChanged(prevProps.data, this.props.data)
       ) {
-        this.queue.push(() => this.measureAll(this.props.data));
+        this.queue.push(() => this.measureAll(this.props.data))
       }
     }
 
     if (!prevState.activeKey && this.state.activeKey) {
-      const index = this.keyToIndex.get(this.state.activeKey);
+      const index = this.keyToIndex.get(this.state.activeKey)
       if (index !== undefined) {
-        this.spacerIndex.setValue(index);
-        this.activeIndex.setValue(index);
-        this.touchCellOffset.setValue(0);
-        this.isPressedIn.native.setValue(1);
+        this.spacerIndex.setValue(index)
+        this.activeIndex.setValue(index)
+        this.touchCellOffset.setValue(0)
+        this.isPressedIn.native.setValue(1)
       }
-      const cellData = this.cellData.get(this.state.activeKey);
+      const cellData = this.cellData.get(this.state.activeKey)
       if (cellData) {
-        this.touchAbsolute.setValue(sub(cellData.offset, this.scrollOffset));
-        this.activeCellSize.setValue(cellData.measurements.size);
+        this.touchAbsolute.setValue(sub(cellData.offset, this.scrollOffset))
+        this.activeCellSize.setValue(cellData.measurements.size)
       }
     }
-  };
+  }
 
   flushQueue = async () => {
-    this.queue.forEach(fn => fn());
-    this.queue = [];
-  };
+    this.queue.forEach(fn => fn())
+    this.queue = []
+  }
 
   resetHoverState = () => {
-    this.activeIndex.setValue(-1);
-    this.spacerIndex.setValue(-1);
-    this.disabled.setValue(0);
+    this.activeIndex.setValue(-1)
+    this.spacerIndex.setValue(-1)
+    this.disabled.setValue(0)
     if (this.state.hoverComponent !== null || this.state.activeKey !== null) {
       this.setState({
         hoverComponent: null,
         activeKey: null
-      });
+      })
     }
-  };
+  }
 
   drag = (hoverComponent: React.ReactNode, activeKey: string) => {
     if (this.state.hoverComponent) {
       // We can't drag more than one row at a time
       // TODO: Put action on queue?
-      console.log("## Can't set multiple active items");
+      console.log("## Can't set multiple active items")
     } else {
-      this.isPressedIn.js = true;
+      this.isPressedIn.js = true
 
       this.setState(
         {
@@ -331,91 +328,96 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           hoverComponent
         },
         () => {
-          const index = this.keyToIndex.get(activeKey);
-          const { onDragBegin } = this.props;
+          const index = this.keyToIndex.get(activeKey)
+          const {onDragBegin} = this.props
           if (index !== undefined && onDragBegin) {
-            onDragBegin(index);
+            onDragBegin(index)
           }
         }
-      );
+      )
     }
-  };
+  }
 
-  onRelease = ([index]: readonly number[]) => {
-    const { onRelease } = this.props;
-    this.isPressedIn.js = false;
-    onRelease && onRelease(index);
-  };
+  onRelease = (indices: ReadonlyArray<number>) => {
+    const {onRelease} = this.props
+    this.isPressedIn.js = false
+    onRelease && onRelease(indices[0])
+  }
 
-  onDragEnd = ([from, to]: readonly number[]) => {
-    const { onDragEnd } = this.props;
+  onDragEnd = (fromto: ReadonlyArray<number>) => {
+    const [from, to] = fromto
+    const {onDragEnd} = this.props
     if (onDragEnd) {
-      const { data } = this.props;
-      let newData = [...data];
+      const {data} = this.props
+      let newData = [...data]
       if (from !== to) {
-        newData.splice(from, 1);
-        newData.splice(to, 0, data[from]);
+        newData.splice(from, 1)
+        newData.splice(to, 0, data[from])
       }
 
-      onDragEnd({ from, to, data: newData });
+      onDragEnd({from, to, data: newData})
     }
 
-    const lo = Math.min(from, to) - 1;
-    const hi = Math.max(from, to) + 1;
+    const lo = Math.min(from, to) - 1
+    const hi = Math.max(from, to) + 1
     for (let i = lo; i < hi; i++) {
       this.queue.push(() => {
-        const item = this.props.data[i];
-        if (!item) return;
-        const key = this.keyExtractor(item, i);
-        return this.measureCell(key);
-      });
+        const item = this.props.data[i]
+        if (!item) {
+          return
+        }
+        const key = this.keyExtractor(item, i)
+        return this.measureCell(key)
+      })
     }
 
-    this.resetHoverState();
-  };
+    this.resetHoverState()
+  }
 
   updateCellData = (data: T[] = []) =>
     data.forEach((item: T, index: number) => {
-      const key = this.keyExtractor(item, index);
-      const cell = this.cellData.get(key);
-      if (cell) cell.currentIndex.setValue(index);
-    });
+      const key = this.keyExtractor(item, index)
+      const cell = this.cellData.get(key)
+      if (cell) {
+        cell.currentIndex.setValue(index)
+      }
+    })
 
   setCellData = (key: string, index: number) => {
-    const clock = new Clock();
-    const currentIndex = new Value(index);
+    const clock = new Clock()
+    const currentIndex = new Value(index)
 
     const config = {
       ...this.hoverAnimConfig,
       toValue: new Value(0)
-    };
+    }
 
     const state = {
       position: new Value(0),
       velocity: new Value(0),
       time: new Value(0),
       finished: new Value(0)
-    };
+    }
 
-    this.cellAnim.set(key, { clock, state, config });
+    this.cellAnim.set(key, {clock, state, config})
 
-    const initialized = new Value(0);
-    const size = new Value<number>(0);
-    const offset = new Value<number>(0);
-    const isAfterActive = new Value(0);
-    const translate = new Value(0);
+    const initialized = new Value(0)
+    const size = new Value<number>(0)
+    const offset = new Value<number>(0)
+    const isAfterActive = new Value(0)
+    const translate = new Value(0)
 
     const runSrping = cond(
       clockRunning(clock),
       springFill(clock, state, config)
-    );
-    const onHasMoved = startClock(clock);
-    const onChangeSpacerIndex = cond(clockRunning(clock), stopClock(clock));
+    )
+    const onHasMoved = startClock(clock)
+    const onChangeSpacerIndex = cond(clockRunning(clock), stopClock(clock))
 
-    const onFinished = stopClock(clock);
+    const onFinished = stopClock(clock)
 
-    const prevTrans = new Value(0);
-    const prevSpacerIndex = new Value(-1);
+    const prevTrans = new Value(0)
+    const prevSpacerIndex = new Value(-1)
 
     const anim = setupCell(
       currentIndex,
@@ -443,16 +445,15 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       onChangeSpacerIndex,
       onFinished,
       this.isPressedIn.native
-    );
+    )
 
-    const tapState = new Value<GestureState>(GestureState.UNDETERMINED);
     const transform = this.props.horizontal
-      ? [{ translateX: anim }]
-      : [{ translateY: anim }];
+      ? [{translateX: anim}]
+      : [{translateY: anim}]
 
     const style = {
       transform
-    };
+    }
 
     const cellData = {
       initialized,
@@ -461,128 +462,142 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       offset,
       style,
       onLayout: () => {
-        if (this.state.activeKey !== key) this.measureCell(key);
+        if (this.state.activeKey !== key) {
+          this.measureCell(key)
+        }
       },
       onUnmount: () => initialized.setValue(0),
       measurements: {
         size: 0,
         offset: 0
       }
-    };
-    this.cellData.set(key, cellData);
-  };
+    }
+    this.cellData.set(key, cellData)
+  }
 
   measureAll = (data: T[]) => {
     data.forEach((d, i) => {
-      const key = this.keyExtractor(d, i);
-      this.measureCell(key);
-    });
-  };
+      const key = this.keyExtractor(d, i)
+      this.measureCell(key)
+    })
+  }
 
   measureCell = (key: string): Promise<void> => {
-    return new Promise((resolve, reject) => {
-      const { horizontal } = this.props;
+    return new Promise((resolve, _reject) => {
+      const {horizontal} = this.props
 
       const onComplete = (x: number, y: number, w: number, h: number) => {
-        const { activeKey } = this.state;
-        const isHovering = activeKey !== null;
-        const cellData = this.cellData.get(key);
-        const thisKeyIndex = this.keyToIndex.get(key);
+        const {activeKey} = this.state
+        const isHovering = activeKey !== null
+        const cellData = this.cellData.get(key)
+        const thisKeyIndex = this.keyToIndex.get(key)
         const activeKeyIndex = activeKey
           ? this.keyToIndex.get(activeKey)
-          : undefined;
-        const baseOffset = horizontal ? x : y;
-        let extraOffset = 0;
+          : undefined
+        const baseOffset = horizontal ? x : y
+        let extraOffset = 0
         if (
           thisKeyIndex !== undefined &&
           activeKeyIndex !== undefined &&
           activeKey
         ) {
-          const isAfterActive = thisKeyIndex > activeKeyIndex;
-          const activeCellData = this.cellData.get(activeKey);
+          const isAfterActive = thisKeyIndex > activeKeyIndex
+          const activeCellData = this.cellData.get(activeKey)
           if (isHovering && isAfterActive && activeCellData) {
-            extraOffset = activeCellData.measurements.size;
+            extraOffset = activeCellData.measurements.size
           }
         }
 
-        const size = horizontal ? w : h;
-        const offset = baseOffset + extraOffset;
+        const size = horizontal ? w : h
+        const offset = baseOffset + extraOffset
         // console.log(`measure key ${key}: wdith ${w} height ${h} x ${x} y ${y} size ${size} offset ${offset}`)
         if (cellData) {
-          cellData.size.setValue(size);
-          cellData.offset.setValue(offset);
-          cellData.measurements.size = size;
-          cellData.measurements.offset = offset;
+          cellData.size.setValue(size)
+          cellData.offset.setValue(offset)
+          cellData.measurements.size = size
+          cellData.measurements.offset = offset
         }
 
         // remeasure on next layout if hovering
-        if (isHovering) this.queue.push(() => this.measureCell(key));
-        resolve();
-      };
+        if (isHovering) {
+          this.queue.push(() => this.measureCell(key))
+        }
+        resolve()
+      }
 
       const onFail = () => {
-        console.log("## measureLayout fail!", key);
-      };
+        console.log('## measureLayout fail!', key)
+      }
 
-      const ref = this.cellRefs.get(key);
-      const viewNode = ref && ref.current && ref.current.getNode();
+      const ref = this.cellRefs.get(key)
+      const viewNode = ref && ref.current && ref.current.getNode()
       const flatListNode =
-        this.flatlistRef.current && this.flatlistRef.current.getNode();
+        this.flatlistRef.current && this.flatlistRef.current.getNode()
 
       if (viewNode && flatListNode) {
-        const nodeHandle = findNodeHandle(flatListNode);
-        if (nodeHandle) viewNode.measureLayout(nodeHandle, onComplete, onFail);
+        const nodeHandle = findNodeHandle(flatListNode)
+        if (nodeHandle) {
+          viewNode.measureLayout(nodeHandle, onComplete, onFail)
+        }
       } else {
         let reason = !ref
-          ? "no ref"
+          ? 'no ref'
           : !flatListNode
-          ? "no flatlist node"
-          : "invalid ref";
-        console.log(`## can't measure ${key} reason: ${reason}`);
-        this.queue.push(() => this.measureCell(key));
-        return resolve();
+          ? 'no flatlist node'
+          : 'invalid ref'
+        console.log(`## can't measure ${key} reason: ${reason}`)
+        this.queue.push(() => this.measureCell(key))
+        return resolve()
       }
-    });
-  };
+    })
+  }
 
   keyExtractor = (item: T, index: number) => {
-    if (this.props.keyExtractor) return this.props.keyExtractor(item, index);
-    else
-      throw new Error("You must provide a keyExtractor to DraggableFlatList");
-  };
+    if (this.props.keyExtractor) {
+      return this.props.keyExtractor(item, index)
+    } else {
+      throw new Error('You must provide a keyExtractor to DraggableFlatList')
+    }
+  }
 
   onContainerLayout = () => {
-    const { horizontal } = this.props;
-    const containerRef = this.containerRef.current;
+    const {horizontal} = this.props
+    const containerRef = this.containerRef.current
     if (containerRef) {
       containerRef.getNode().measure((x, y, w, h) => {
-        this.containerSize.setValue(horizontal ? w : h);
-      });
+        this.containerSize.setValue(horizontal ? w : h)
+      })
     }
-  };
+  }
 
   onListContentSizeChange = (w: number, h: number) => {
-    this.scrollViewSize.setValue(this.props.horizontal ? w : h);
-    if (this.props.onContentSizeChange) this.props.onContentSizeChange(w, h);
-  };
+    this.scrollViewSize.setValue(this.props.horizontal ? w : h)
+    if (this.props.onContentSizeChange) {
+      this.props.onContentSizeChange(w, h)
+    }
+  }
 
-  targetScrollOffset = new Value<number>(0);
-  resolveAutoscroll?: (scrollParams: readonly number[]) => void;
+  targetScrollOffset = new Value<number>(0)
+  resolveAutoscroll?: (scrollParams: ReadonlyArray<number>) => void
 
-  onAutoscrollComplete = (params: readonly number[]) => {
-    this.isAutoscrolling.js = false;
-    if (this.resolveAutoscroll) this.resolveAutoscroll(params);
-  };
+  onAutoscrollComplete = (params: ReadonlyArray<number>) => {
+    this.isAutoscrolling.js = false
+    if (this.resolveAutoscroll) {
+      this.resolveAutoscroll(params)
+    }
+  }
 
-  scrollToAsync = (offset: number): Promise<readonly number[]> =>
-    new Promise((resolve, reject) => {
-      this.resolveAutoscroll = resolve;
-      this.targetScrollOffset.setValue(offset);
-      this.isAutoscrolling.native.setValue(1);
-      this.isAutoscrolling.js = true;
-      const flatlistRef = this.flatlistRef.current;
-      if (flatlistRef) flatlistRef.getNode().scrollToOffset({ offset });
-    });
+  scrollToAsync = (offset: number): Promise<ReadonlyArray<number>> =>
+    new Promise((resolve, _reject) => {
+      this.resolveAutoscroll = resolve
+      this.targetScrollOffset.setValue(offset)
+      this.isAutoscrolling.native.setValue(1)
+      this.isAutoscrolling.js = true
+      const flatlistRef = this.flatlistRef.current
+      if (flatlistRef) {
+        flatlistRef.getNode().scrollToOffset({offset})
+      }
+    })
 
   getScrollTargetOffset = (
     distFromTop: number,
@@ -591,54 +606,58 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
     isScrolledUp: boolean,
     isScrolledDown: boolean
   ) => {
-    if (this.isAutoscrolling.js) return -1;
-    const { autoscrollThreshold, autoscrollSpeed } = this.props;
-    const scrollUp = distFromTop < autoscrollThreshold!;
-    const scrollDown = distFromBottom < autoscrollThreshold!;
+    if (this.isAutoscrolling.js) {
+      return -1
+    }
+    const {autoscrollThreshold, autoscrollSpeed} = this.props
+    const scrollUp = distFromTop < autoscrollThreshold!
+    const scrollDown = distFromBottom < autoscrollThreshold!
     if (
       !(scrollUp || scrollDown) ||
       (scrollUp && isScrolledUp) ||
       (scrollDown && isScrolledDown)
-    )
-      return -1;
-    const distFromEdge = scrollUp ? distFromTop : distFromBottom;
-    const speedPct = 1 - distFromEdge / autoscrollThreshold!;
+    ) {
+      return -1
+    }
+    const distFromEdge = scrollUp ? distFromTop : distFromBottom
+    const speedPct = 1 - distFromEdge / autoscrollThreshold!
     // Android scroll speed seems much faster than ios
     const speed =
-      Platform.OS === "ios" ? autoscrollSpeed! : autoscrollSpeed! / 10;
-    const offset = speedPct * speed;
+      Platform.OS === 'ios' ? autoscrollSpeed! : autoscrollSpeed! / 10
+    const offset = speedPct * speed
     const targetOffset = scrollUp
       ? Math.max(0, scrollOffset - offset)
-      : scrollOffset + offset;
-    return targetOffset;
-  };
+      : scrollOffset + offset
+    return targetOffset
+  }
 
-  autoscroll = async ([
-    distFromTop,
-    distFromBottom,
-    scrollOffset,
-    isScrolledUp,
-    isScrolledDown
-  ]: readonly number[]) => {
+  autoscroll = async (options: ReadonlyArray<number>) => {
+    const [
+      distFromTop,
+      distFromBottom,
+      scrollOffset,
+      isScrolledUp,
+      isScrolledDown
+    ] = options
     const targetOffset = this.getScrollTargetOffset(
       distFromTop,
       distFromBottom,
       scrollOffset,
       !!isScrolledUp,
       !!isScrolledDown
-    );
+    )
     if (targetOffset >= 0 && this.isPressedIn.js) {
-      const nextScrollParams = await this.scrollToAsync(targetOffset);
-      this.autoscroll(nextScrollParams);
+      const nextScrollParams = await this.scrollToAsync(targetOffset)
+      this.autoscroll(nextScrollParams)
     }
-  };
+  }
 
-  isAtTopEdge = lessOrEq(this.distToTopEdge, this.props.autoscrollThreshold!);
+  isAtTopEdge = lessOrEq(this.distToTopEdge, this.props.autoscrollThreshold!)
   isAtBottomEdge = lessOrEq(
     this.distToBottomEdge,
     this.props.autoscrollThreshold!
-  );
-  isAtEdge = or(this.isAtBottomEdge, this.isAtTopEdge);
+  )
+  isAtEdge = or(this.isAtBottomEdge, this.isAtTopEdge)
 
   autoscrollParams = [
     this.distToTopEdge,
@@ -646,7 +665,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
     this.scrollOffset,
     this.isScrolledUp,
     this.isScrolledDown
-  ];
+  ]
 
   checkAutoscroll = cond(
     and(
@@ -657,11 +676,11 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       not(this.isAutoscrolling.native)
     ),
     call(this.autoscrollParams, this.autoscroll)
-  );
+  )
 
   onScroll = event([
     {
-      nativeEvent: ({ contentOffset }: NativeScrollEvent) =>
+      nativeEvent: ({contentOffset}: NativeScrollEvent) =>
         block([
           set(
             this.scrollOffset,
@@ -687,7 +706,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           )
         ])
     }
-  ]);
+  ])
 
   onGestureRelease = [
     cond(
@@ -704,7 +723,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       ],
       call([this.activeIndex], this.resetHoverState)
     )
-  ];
+  ]
 
   onPanStateChange = event([
     {
@@ -732,11 +751,11 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           )
         ])
     }
-  ]);
+  ])
 
   onPanGestureEvent = event([
     {
-      nativeEvent: ({ x, y }: PanGestureHandlerEventExtra) =>
+      nativeEvent: ({x, y}: PanGestureHandlerEventExtra) =>
         cond(
           and(
             this.isHovering,
@@ -753,22 +772,22 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           ]
         )
     }
-  ]);
+  ])
 
   hoverComponentTranslate = cond(
     clockRunning(this.hoverClock),
     this.hoverAnimState.position,
     this.hoverAnim
-  );
+  )
 
   hoverComponentOpacity = and(
     this.isHovering,
     neq(this.panGestureState, GestureState.CANCELLED)
-  );
+  )
 
   renderHoverComponent = () => {
-    const { hoverComponent } = this.state;
-    const { horizontal } = this.props;
+    const {hoverComponent} = this.state
+    const {horizontal} = this.props
 
     return (
       <Animated.View
@@ -780,25 +799,26 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
             opacity: this.hoverComponentOpacity,
             transform: [
               {
-                [`translate${horizontal ? "X" : "Y"}`]: this
+                [`translate${horizontal ? 'X' : 'Y'}`]: this
                   .hoverComponentTranslate
               }
             ]
           }
-        ]}
-      >
+        ]}>
         {hoverComponent}
       </Animated.View>
-    );
-  };
+    )
+  }
 
-  renderItem = ({ item, index }: { item: T; index: number }) => {
-    const key = this.keyExtractor(item, index);
-    const { renderItem } = this.props;
-    if (!this.cellData.get(key)) this.setCellData(key, index);
-    const { onUnmount } = this.cellData.get(key) || {
-      onUnmount: () => console.log("## error, no cellData")
-    };
+  renderItem = ({item, index}: {item: T; index: number}) => {
+    const key = this.keyExtractor(item, index)
+    const {renderItem} = this.props
+    if (!this.cellData.get(key)) {
+      this.setCellData(key, index)
+    }
+    const {onUnmount} = this.cellData.get(key) || {
+      onUnmount: () => console.log('## error, no cellData')
+    }
     return (
       <RowItem
         extraData={this.props.extraData}
@@ -809,59 +829,61 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
         drag={this.drag}
         onUnmount={onUnmount}
       />
-    );
-  };
+    )
+  }
 
   CellRendererComponent = (cellProps: any) => {
-    const { item, index, children, onLayout } = cellProps;
-    const { horizontal } = this.props;
-    const { activeKey } = this.state;
-    const key = this.keyExtractor(item, index);
-    if (!this.cellData.get(key)) this.setCellData(key, index);
-    const cellData = this.cellData.get(key);
-    if (!cellData) return null;
-    const { style, onLayout: onCellLayout } = cellData;
-    let ref = this.cellRefs.get(key);
-    if (!ref) {
-      ref = React.createRef();
-      this.cellRefs.set(key, ref);
+    const {item, index, children, onLayout} = cellProps
+    const {horizontal} = this.props
+    const {activeKey} = this.state
+    const key = this.keyExtractor(item, index)
+    if (!this.cellData.get(key)) {
+      this.setCellData(key, index)
     }
-    const isActiveCell = activeKey === key;
+    const cellData = this.cellData.get(key)
+    if (!cellData) {
+      return null
+    }
+    const {style, onLayout: onCellLayout} = cellData
+    let ref = this.cellRefs.get(key)
+    if (!ref) {
+      ref = React.createRef()
+      this.cellRefs.set(key, ref)
+    }
+    const isActiveCell = activeKey === key
     return (
       <Animated.View onLayout={onLayout} style={style}>
         <Animated.View
-          pointerEvents={activeKey ? "none" : "auto"}
+          pointerEvents={activeKey ? 'none' : 'auto'}
           style={{
-            flexDirection: horizontal ? "row" : "column"
-          }}
-        >
+            flexDirection: horizontal ? 'row' : 'column'
+          }}>
           <Animated.View
             ref={ref}
             onLayout={onCellLayout}
-            style={isActiveCell ? { opacity: 0 } : undefined}
-          >
+            style={isActiveCell ? {opacity: 0} : undefined}>
             {children}
           </Animated.View>
         </Animated.View>
       </Animated.View>
-    );
-  };
+    )
+  }
 
   renderDebug() {
     return (
       <Animated.Code>
         {() =>
           block([
-            onChange(this.spacerIndex, debug("spacerIndex: ", this.spacerIndex))
+            onChange(this.spacerIndex, debug('spacerIndex: ', this.spacerIndex))
           ])
         }
       </Animated.Code>
-    );
+    )
   }
 
   onContainerTouchEnd = () => {
-    this.isPressedIn.native.setValue(0);
-  };
+    this.isPressedIn.native.setValue(0)
+  }
 
   render() {
     const {
@@ -871,28 +893,26 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       wrapperStyle,
       activationDistance,
       onScrollOffsetChange
-    } = this.props;
-    const { hoverComponent } = this.state;
-    let dynamicProps = {};
+    } = this.props
+    const {hoverComponent} = this.state
+    let dynamicProps = {}
     if (activationDistance) {
-      const activeOffset = [-activationDistance, activationDistance];
+      const activeOffset = [-activationDistance, activationDistance]
       dynamicProps = horizontal
-        ? { activeOffsetX: activeOffset }
-        : { activeOffsetY: activeOffset };
+        ? {activeOffsetX: activeOffset}
+        : {activeOffsetY: activeOffset}
     }
     return (
       <PanGestureHandler
         ref={this.panGestureHandlerRef}
         onGestureEvent={this.onPanGestureEvent}
         onHandlerStateChange={this.onPanStateChange}
-        {...dynamicProps}
-      >
+        {...dynamicProps}>
         <Animated.View
           style={[styles.flex, wrapperStyle]}
           ref={this.containerRef}
           onLayout={this.onContainerLayout}
-          onTouchEnd={this.onContainerTouchEnd}
-        >
+          onTouchEnd={this.onContainerTouchEnd}>
           <AnimatedFlatList
             {...this.props}
             CellRendererComponent={this.CellRendererComponent}
@@ -946,61 +966,61 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           {debug && this.renderDebug()}
         </Animated.View>
       </PanGestureHandler>
-    );
+    )
   }
 }
 
-export default DraggableFlatList;
+export default DraggableFlatList
 
 type RowItemProps<T> = {
-  extraData?: any;
-  drag: (hoverComponent: React.ReactNode, itemKey: string) => void;
-  keyToIndex: Map<string, number>;
-  item: T;
-  renderItem: (params: RenderItemParams<T>) => React.ReactNode;
-  itemKey: string;
-  onUnmount: () => void;
-};
+  extraData?: any
+  drag: (hoverComponent: React.ReactNode, itemKey: string) => void
+  keyToIndex: Map<string, number>
+  item: T
+  renderItem: (params: RenderItemParams<T>) => React.ReactNode
+  itemKey: string
+  onUnmount: () => void
+}
 
 class RowItem<T> extends React.PureComponent<RowItemProps<T>> {
   drag = () => {
-    const { drag, renderItem, item, keyToIndex, itemKey } = this.props;
+    const {drag, renderItem, item, keyToIndex, itemKey} = this.props
     const hoverComponent = renderItem({
       isActive: true,
       item,
       index: keyToIndex.get(itemKey),
-      drag: () => console.log("## attempt to call drag() on hovering component")
-    });
-    drag(hoverComponent, itemKey);
-  };
+      drag: () => console.log('## attempt to call drag() on hovering component')
+    })
+    drag(hoverComponent, itemKey)
+  }
 
   componentWillUnmount() {
-    this.props.onUnmount();
+    this.props.onUnmount()
   }
 
   render() {
-    const { renderItem, item, keyToIndex, itemKey } = this.props;
+    const {renderItem, item, keyToIndex, itemKey} = this.props
     return renderItem({
       isActive: false,
       item,
       index: keyToIndex.get(itemKey),
       drag: this.drag
-    });
+    })
   }
 }
 
 const styles = StyleSheet.create({
   flex: {
-    flex: 1,
+    flex: 1
   },
   hoverComponentVertical: {
-    position: "absolute",
+    position: 'absolute',
     left: 0,
     right: 0
   },
   hoverComponentHorizontal: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     top: 0
   }
-});
+})
