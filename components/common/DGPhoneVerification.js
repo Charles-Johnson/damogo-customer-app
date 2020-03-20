@@ -143,6 +143,9 @@ export default class DGPhoneVerification extends React.Component {
               break
             case firebase.auth.PhoneAuthState.ERROR: // or 'error'
               Alert.alert(Config.i18n('wrongPhoneNumber'))
+              Analytics.trackEvent('ERROR: Phone Verification', {
+                snapshot: JSON.stringify(phoneAuthSnapshot.error)
+              })
               break
             // ---------------------
             // ANDROID ONLY EVENTS

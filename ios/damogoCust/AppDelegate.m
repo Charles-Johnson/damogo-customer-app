@@ -20,6 +20,7 @@
 
 #import <React/RCTPushNotificationManager.h>  // For react-native-push-notification.
 
+#import <FBSDKCoreKit/FBSDKCoreKit.h>
 #import <GoogleMaps/GoogleMaps.h>  // For react-native-maps to use GoogleMaps on iOS
 #import <RNGoogleSignin/RNGoogleSignin.h>
 @implementation AppDelegate
@@ -27,24 +28,28 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   NSURL *jsCodeLocation;
-
-
+  
+  // Set up Facebook SDK
+  [[FBSDKApplicationDelegate sharedInstance] application:application
+                           didFinishLaunchingWithOptions:launchOptions];
+                           
+  // For Firebase
   [FIRApp configure];
   [RNFirebaseNotifications configure]; //  For react-native-firebase
   
-
+  // For Appcenter
   [AppCenterReactNative register];  // Initialize AppCenter 
   [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];
   [AppCenterReactNativeCrashes registerWithAutomaticProcessing];
+  #ifdef DEBUG
+      jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];
+  #else
+      jsCodeLocation = [CodePush bundleURL];
+  #endif
 
-  [GMSServices provideAPIKey:@"AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI"];  // For react-native-maps to use GoogleMaps on iOS
+  // For react-native-maps to use GoogleMaps on iOS
+  [GMSServices provideAPIKey:@"AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI"]; 
   
-  
-                #ifdef DEBUG
-                    jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];
-                #else
-                    jsCodeLocation = [CodePush bundleURL];
-                #endif
 
   RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation
                                                       moduleName:@"damogoCust"
@@ -62,11 +67,22 @@
     
   return YES;
 }
-// Enable to handle FaceBook and Goolge openURL
-//- (BOOL)application:(UIApplication *)application openURL:(nonnull NSURL *)url options:(nonnull NSDictionary<NSString *,id> *)options {
-//  return [[FBSDKApplicationDelegate sharedInstance] application:application openURL:url options:options] || [RNGoogleSignin application:application openURL:url options:options];
-//}
 
+- (BOOL)application:(UIApplication *)application
+            openURL:(NSURL *)url
+            options:
+                (NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options {
+
+  BOOL facebook = [[FBSDKApplicationDelegate sharedInstance]
+            application:application
+                openURL:url
+      sourceApplication:options[UIApplicationOpenURLOptionsSourceApplicationKey]
+             annotation:options[UIApplicationOpenURLOptionsAnnotationKey]];
+
+  BOOL google = [RNGoogleSignin application:application openURL:url options:options];
+
+  return facebook || google;
+}
 // Required for the localNotification event.
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
   // For react-native-firebase.

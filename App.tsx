@@ -274,7 +274,6 @@ const MainStack = createStackNavigator(
     TermsConditions,
     PrivacyPolicy,
     DGFirstData
-    // WelcomeBack,
   },
   {
     initialRouteName: 'Splash',
