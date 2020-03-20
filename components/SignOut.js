@@ -46,9 +46,9 @@ export default class SignOut extends React.Component {
               try {
                 await ApiConn.logout()
                 Notifications.unsubscribeFromFavorites()
+                await Config.logout()
                 await GoogleSignin.signOut()
                 await firebase.auth().signOut()
-                await Config.logout()
                 // await GoogleSignin.revokeAccess();
                 // await GoogleSignin.signOut();
               } catch (error) {
