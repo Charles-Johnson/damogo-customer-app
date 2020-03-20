@@ -1,5 +1,5 @@
 import React, {ReactChild} from 'react'
-import {StyleSheet, ViewStyle, TouchableOpacity, Text} from 'react-native'
+import {StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
 import Styles from '../common/Styles'
 
 interface Props {

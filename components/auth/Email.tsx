@@ -1,5 +1,5 @@
 import React from 'react'
-import {Alert, Text, View, StyleSheet} from 'react-native'
+import {Text, View} from 'react-native'
 import ProviderButton from './ProviderButton'
 import MailSVG from '../../assets/svgs/mail-line.svg'
 
