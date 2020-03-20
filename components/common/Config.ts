@@ -23,6 +23,7 @@ type AllAsyncKeys =
   | 'mute'
   | 'filters'
   | 'news'
+  | 'favoriteIds'
 
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
@@ -94,16 +95,17 @@ class Config {
     'gps',
     'mute',
     'filters',
-    'news'
+    'news',
+    'favoriteIds'
   ]
 
   profile?: Profile
-
   sessionToken?: string
   lang: SupportedLanguage = checkLangOrDefault()
   gps?: string
   mute?: string
   news?: string
+  favoriteIds: string = ''
 
   // default filters for "reset" buttonandfor initializing config
   // First luanch
@@ -296,7 +298,12 @@ class Config {
       ]
     )
   }
-
+  setFavoriteSortIds = (ids: number[]) => {
+    this.setToStorage('favoriteIds', JSON.stringify(ids))
+  }
+  getFavoriteSortIds = () => {
+    return this.favoriteIds ? JSON.parse(this.favoriteIds) : []
+  }
   logout = () => {
     this.log(3, 'Config: logout.')
 

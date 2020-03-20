@@ -44,6 +44,8 @@ target 'damogoCust' do
   pod 'FBSDKLoginKit'
   pod 'GoogleSignIn', '~> 5.0.2'
 
+  pod 'RNGestureHandler', :path => '../node_modules/react-native-gesture-handler'
+
   target 'damogoCustTests' do
     inherit! :search_paths
     # Pods for testing

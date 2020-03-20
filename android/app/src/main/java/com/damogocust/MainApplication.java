@@ -5,6 +5,7 @@ import android.content.Context;
 import com.facebook.react.PackageList;
 
 import com.facebook.react.ReactApplication;
+import com.swmansion.gesturehandler.react.RNGestureHandlerPackage;
 // import com.dieam.reactnativepushnotification.ReactNativePushNotificationPackage;  // For react-native-push-notification.
 import com.microsoft.appcenter.reactnative.crashes.AppCenterReactNativeCrashesPackage;
 import com.microsoft.appcenter.reactnative.analytics.AppCenterReactNativeAnalyticsPackage;
@@ -45,8 +46,7 @@ public class MainApplication extends Application implements ReactApplication {
           // Packages that cannot be autolinked yet can be added manually here, for example:
           packages.add(new RNFirebaseNotificationsPackage()); 
           packages.add(new RNFirebaseAuthPackage()); 
-          packages.add(new RNFirebaseMessagingPackage()); 
-          // packages.add(new FBSDKPackage()); 
+          packages.add(new RNFirebaseMessagingPackage());
           return packages;
     }
 
