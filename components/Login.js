@@ -210,7 +210,7 @@ export default class Login extends React.Component {
                   this.setState({requestLoading: val})
                 }}
               />
-              <View style={styles.snsWrapper}>
+              {/* <View style={styles.snsWrapper}>
                 <View style={styles.snsTitle}>
                   <View style={styles.snsBorder} />
                   <Text style={styles.loginWithText}>
@@ -223,7 +223,7 @@ export default class Login extends React.Component {
                   <Google onDone={this.resetToDrawer} />
                   <Email onPress={this.loginWithEmail} />
                 </View>
-              </View>
+              </View> */}
               {this.renderDisclaimer()}
             </KeyboardAvoidingView>
           </ScrollView>
