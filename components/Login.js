@@ -11,9 +11,6 @@ import {
   Dimensions
 } from 'react-native'
 
-import firebase from 'react-native-firebase'
-// import { AccessToken, LoginManager } from 'react-native-fbsdk';
-import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -23,6 +20,9 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
+import Google from './auth/Google'
+import Facebook from './auth/Facebook'
+import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {
@@ -125,128 +125,6 @@ export default class Login extends React.Component {
     )
   }
 
-  loginWithFacebook = async () => {
-    // console.log("facebook login clicked")
-    try {
-      // const result = await LoginManager.logInWithReadPermissions(['public_profile', 'email']);
-      // console.log("facebook login clicked: result: ", result)
-      //     if (result.isCancelled) {
-      //         // handle this however suites the flow of your app
-      //         throw new Error('User cancelled request');
-      //     }
-      //     console.log(`Login success with permissions: ${result.grantedPermissions.toString()}`);
-      //     // get the access token
-      //     const data = await AccessToken.getCurrentAccessToken();
-      //     if (!data) {
-      //         // handle this however suites the flow of your app
-      //         throw new Error('Something went wrong obtaining the users access token');
-      //     }
-      //     // create a new firebase credential with the token
-      //     const credential = firebase.auth.FacebookAuthProvider.credential(data.accessToken);
-      //     console.warn('credential', credential)
-      //     // login with credential
-      //     const firebaseUserCredential = await firebase.auth().signInWithCredential(credential);
-      //     console.warn(JSON.stringify(firebaseUserCredential.user.toJSON()))
-    } catch (e) {
-      console.error(e)
-    }
-  }
-
-  loginWithGoogle = async () => {
-    this.setState({requestLoading: true})
-    try {
-      await GoogleSignin.hasPlayServices()
-      GoogleSignin.configure({
-        // scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
-        webClientId:
-          '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com',
-        forceConsentPrompt: false
-      })
-
-      const data = await GoogleSignin.signIn()
-      const credential = firebase.auth.GoogleAuthProvider.credential(
-        data.idToken,
-        data.accessToken
-      )
-      const firebaseUserCredential = await firebase
-        .auth()
-        .signInWithCredential(credential)
-      var idTokenResult = await firebaseUserCredential.user.getIdTokenResult() // Get idTokenResult so we can check claim. Otherwise, idToken is fine.
-
-      ApiConn.loginCheck(idTokenResult.token)
-        .then(() => {
-          ApiConn.loginRequest(idTokenResult.token).then(
-            async sessionReceived => {
-              try {
-                Config.log(
-                  5,
-                  'loginWithGoogle: loginCheck: loginRequest: sessionReceived:',
-                  sessionReceived
-                )
-                if (sessionReceived !== null && sessionReceived.session_id) {
-                  // Assume successful login.
-                  await Config.setToStorage(
-                    'sessionToken',
-                    sessionReceived.session_id
-                  ) // Save the session_id to use later.
-                  var profileData = await ApiConn.checkinAndGetProfile()
-                  if (Config.setAppData(profileData)) {
-                    ApiConn.getStores([])
-                    await ApiConn.loadFavorites() // Load the user favorites.
-                    this.resetToDrawer()
-                  } else {
-                    this.setState({requestLoading: false})
-                    throw {message: 'Could not determine user.'}
-                  }
-                } else {
-                  // User exists, but the login already exists?
-                  this.setState({requestLoading: false})
-                  Alert.alert(
-                    Config.i18n('alertAlreadyRegisteredTitle'),
-                    Config.i18n(
-                      'alertAlreadyRegisteredText',
-                      sessionReceived.message
-                    )
-                  )
-                }
-              } catch (err) {
-                Alert.alert(
-                  Config.i18n('alertLoginErrorTitle'),
-                  Config.i18n('alertLoginErrorText')
-                )
-                this.setState({requestLoading: false})
-                Config.log(
-                  5,
-                  'loginWithGoogle: loginCheck: loginRequest: cATCH:',
-                  err
-                )
-                Analytics.trackEvent('ERROR', {
-                  'Sign In with Google': JSON.stringify(err)
-                })
-              }
-            }
-          )
-        })
-        .catch(error => {
-          Alert.alert(
-            Config.i18n('alertLoginErrorTitle'),
-            Config.i18n('alertLoginErrorText')
-          )
-          this.setState({requestLoading: false})
-          Config.log(
-            5,
-            'DGPhoneVerification: loginCheck: loginRequest: cATCH:',
-            error
-          )
-          Analytics.trackEvent('ERROR', {
-            'Sign In with Google': JSON.stringify(error)
-          })
-        })
-    } catch (error) {
-      this.setState({requestLoading: false})
-    }
-  }
-
   loginWithEmail = () => {
     this.props.navigation.navigate('EmailLogin')
   }
@@ -332,7 +210,7 @@ export default class Login extends React.Component {
                   this.setState({requestLoading: val})
                 }}
               />
-              <View style={styles.snsWrapper}>
+              {/* <View style={styles.snsWrapper}>
                 <View style={styles.snsTitle}>
                   <View style={styles.snsBorder} />
                   <Text style={styles.loginWithText}>
@@ -341,15 +219,11 @@ export default class Login extends React.Component {
                   <View style={styles.snsBorder} />
                 </View>
                 <View style={styles.snsRow}>
-                  {this.renderSnsCircle(
-                    '\uf0e0',
-                    this.loginWithEmail,
-                    styles.snsNobrand
-                  )}
-                  {this.renderSnsCircle('\uf1a0', this.loginWithGoogle)}
-                  {/* {this.renderSnsCircle('\uf39e', this.loginWithFacebook)} */}
+                  <Facebook onDone={this.resetToDrawer} />
+                  <Google onDone={this.resetToDrawer} />
+                  <Email onPress={this.loginWithEmail} />
                 </View>
-              </View>
+              </View> */}
               {this.renderDisclaimer()}
             </KeyboardAvoidingView>
           </ScrollView>

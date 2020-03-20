@@ -20,6 +20,7 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -27,10 +28,17 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>fb2388023711419323</string>
 				<string>com.googleusercontent.apps.970232425845-oifpv2f718sov652i0009nogfl56ke7j</string>
 			</array>
 		</dict>
 	</array>
+
+	<key>FacebookAppID</key>
+	<string>2388023711419323</string>
+	<key>FacebookDisplayName</key>
+	<string>DamoGO</string>
+
 	<key>CFBundleVersion</key>
 	<string>17</string>
 	<key>CodePushDeploymentKey</key>
@@ -44,6 +52,20 @@
 		<string>kakaomap</string>
 		<string>googlechromes</string>
 		<string>comgooglemaps</string>
+		<string>fbapi</string>
+		<string>fbapi20130214</string>
+		<string>fbapi20130410</string>
+		<string>fbapi20130702</string>
+		<string>fbapi20131010</string>
+		<string>fbapi20131219</string>
+		<string>fbapi20140410</string>
+		<string>fbapi20140116</string>
+		<string>fbapi20150313</string>
+		<string>fbapi20150629</string>
+		<string>fbapi20160328</string>
+		<string>fbauth</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

@@ -1,5 +1,3 @@
-/* eslint-disable import/extensions */
-/* eslint-disable import/no-unresolved */
 import * as React from 'react'
 import {
   StyleSheet,
@@ -96,7 +94,7 @@ const Carousel = props => {
         ))}
       </ScrollView>
       <View style={styles.circleContainer}>
-        {toArray(slides.slice(0, length - 1)).map((item, i) => (
+        {toArray(slides.slice(0, length)).map((item, i) => (
           <View
             key={item.key}
             style={[styles.circle, {opacity: i === currentIndex ? 1 : 0.5}]}
