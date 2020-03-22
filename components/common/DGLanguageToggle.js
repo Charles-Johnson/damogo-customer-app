@@ -34,6 +34,8 @@ export default class DGLanguageToggle extends React.Component {
   }
 
   render() {
+    const {medBlue3, midGrey4} = Styles.colors
+
     return (
       <OutsideClickWrapper
         visible={this.state.dropped}
@@ -50,7 +52,7 @@ export default class DGLanguageToggle extends React.Component {
               <DGText
                 style={{
                   fontFamily: Styles.fonts.awesomeSolid,
-                  color: Styles.colors.medBlue3
+                  color: medBlue3
                 }}>
                 {' \uf0dd'}
               </DGText>
@@ -58,29 +60,18 @@ export default class DGLanguageToggle extends React.Component {
           </TouchableOpacity>
           {this.state.dropped && (
             <View style={[styles.droppedWrapper]}>
-              {Object.keys(languages).map(key => (
-                <TouchableOpacity
-                  style={{
-                    marginVertical: 5,
-                    paddingHorizontal: 8
-                    // zIndex: 9,
-                  }}
-                  key={key}
-                  onPress={() => this.toggleLanguage(key)}>
-                  <Text
-                    style={{
-                      fontSize: 11,
-                      color:
-                        Styles.colors[
-                          Config.lang === key ? 'medBlue3' : 'midGrey4'
-                        ],
-                      fontWeight: '600',
-                      width: '100%'
-                    }}>
-                    {languages[key]}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+              {Object.keys(languages).map(key => {
+                const color = Config.lang === key ? medBlue3 : midGrey4
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    onPress={() => this.toggleLanguage(key)}>
+                    <Text style={[styles.langText, {color}]}>
+                      {languages[key]}
+                    </Text>
+                  </TouchableOpacity>
+                )
+              })}
             </View>
           )}
         </View>
@@ -119,7 +110,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     borderRadius: 5,
     backgroundColor: '#FFFFFF',
-    paddingVertical: 5,
+    // paddingVertical: 5,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -129,5 +120,13 @@ const styles = StyleSheet.create({
     shadowRadius: 3.84,
 
     elevation: 5
+  },
+  langText: {
+    fontSize: 11,
+    paddingHorizontal: 10,
+    textAlign: 'center',
+    paddingVertical: 10,
+    fontWeight: '600',
+    width: '100%'
   }
 })
