@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
   droppedWrapper: {
     marginVertical: 10,
     minWidth: 80,
+    paddingVertical: 4,
     minHeight: 0,
     borderRadius: 5,
     backgroundColor: '#FFFFFF',
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     paddingHorizontal: 10,
     textAlign: 'center',
-    paddingVertical: 10,
+    paddingVertical: 8,
     fontWeight: '600',
     width: '100%'
   }
