@@ -11,7 +11,7 @@ import {
   Platform,
   Dimensions,
   ScrollView,
-  SafeAreaView,
+  SafeAreaView
 } from 'react-native'
 
 import RNPickerSelect from 'react-native-picker-select'
@@ -263,7 +263,7 @@ export default class FilterModal extends React.Component {
         transparent={false}
         visible={true}
         onRequestClose={() => this.justCloseModal()}>
-        <SafeAreaView style={{flex: 1}>
+        <SafeAreaView style={{flex: 1}}>
           <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
             <View style={styles.modalFilter}>
               <View style={styles.modalHeader}>
