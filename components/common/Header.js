@@ -117,7 +117,7 @@ class Header extends React.Component {
       <View
         style={{
           width: '100%',
-          backgroundColor: Styles.colors.headerBackground,
+          backgroundColor: Styles.colors.medBlue3,
           justifyContent: 'center',
           alignItems: 'center',
           ...Styles.common.dropShadow

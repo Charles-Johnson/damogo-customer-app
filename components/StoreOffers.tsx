@@ -85,6 +85,13 @@ export default class StoreOffers extends React.Component<Props, State> {
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetGoogleMap')
   ]
+  iosMapsList: Array<string> = [
+    Config.i18n('actionSheetCancel'),
+    Config.i18n('actionSheetKakaoMap'),
+    Config.i18n('actionSheetNaverMap'),
+    Config.i18n('actionSheetTMap'),
+    Config.i18n('actionSheetGoogleMap')
+  ]
   androidListCancel: string = this.androidList.shift()!
 
   componentDidMount() {
@@ -350,6 +357,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     }, 2500)
   }
   getDirectionAndroid = (index: number, store: Store) => {
+    console.log('storeand', store)
     const {store_name, lat, lon} = store
     let encodedName = encodeURIComponent(Config.i18nName(store_name))
     this.setVisibleDirectionAndroid(false)
@@ -380,30 +388,39 @@ export default class StoreOffers extends React.Component<Props, State> {
       )
     }
   }
+  openGoogleMapIOS = (store: Store, btnIndex: number) => {
+    Linking.openURL(
+      `https://maps.google.com/?q=loc:${store.lat},+${
+        store.lon
+      }+(${this.getEncodeName(store)}))&api=1`
+    ).catch(_e =>
+      this.toast2Seconds(
+        Config.i18n('toastMessageInstall', [this.iosMapsList[btnIndex]])
+      )
+    )
+  }
+  getEncodeName = (store: Store) =>
+    encodeURIComponent(Config.i18nName(store.store_name))
+
   getDirectionIOS = (store: Store) => {
-    let encodedName = encodeURIComponent(Config.i18nName(store.store_name))
-    const allMapOptions = [
-      Config.i18n('actionSheetCancel'),
-      Config.i18n('actionSheetKakaoMap'),
-      Config.i18n('actionSheetNaverMap'),
-      Config.i18n('actionSheetTMap'),
-      Config.i18n('actionSheetGoogleMap')
-    ]
+    const encodedName = this.getEncodeName(store)
     ActionSheetIOS.showActionSheetWithOptions(
       {
-        options: allMapOptions,
+        options: this.iosMapsList,
         // destructiveButtonIndex: 1,
         cancelButtonIndex: 0
       },
       buttonIndex => {
         Analytics.trackEvent('Get direction iOS', {
-          type: allMapOptions[buttonIndex]
+          type: this.iosMapsList[buttonIndex]
         })
         if (buttonIndex === 1) {
           Linking.openURL(`kakaomap://look?p=${store.lat},${store.lon}`).catch(
             _e =>
               this.toast2Seconds(
-                Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
+                Config.i18n('toastMessageInstall', [
+                  this.iosMapsList[buttonIndex]
+                ])
               )
           )
         } else if (buttonIndex === 2) {
@@ -411,7 +428,9 @@ export default class StoreOffers extends React.Component<Props, State> {
             `nmap://place?lat=${store.lat}&lng=${store.lon}&name=${encodedName}`
           ).catch(_e =>
             this.toast2Seconds(
-              Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
+              Config.i18n('toastMessageInstall', [
+                this.iosMapsList[buttonIndex]
+              ])
             )
           )
         } else if (buttonIndex === 3) {
@@ -419,19 +438,13 @@ export default class StoreOffers extends React.Component<Props, State> {
             `tmap://?rGoName=${encodedName}&rGoX=${store.lon}&rGoY=${store.lat}`
           ).catch(_e =>
             this.toast2Seconds(
-              Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
+              Config.i18n('toastMessageInstall', [
+                this.iosMapsList[buttonIndex]
+              ])
             )
           )
         } else if (buttonIndex === 4) {
-          Linking.openURL(
-            `https://maps.google.com/?q=loc:${store.lat},+${
-              store.lon
-            }+(${encodedName}))&api=1`
-          ).catch(_e =>
-            this.toast2Seconds(
-              Config.i18n('toastMessageInstall', [allMapOptions[buttonIndex]])
-            )
-          )
+          this.openGoogleMapIOS(store, 4)
         }
       }
     )
@@ -440,6 +453,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     this.setState({directionAndroidModal: val})
   }
   renderStoreDetails(store: Store) {
+    const isIndonesianStore = store.cca2 === 'ID'
     // Store pic or default pic.
     const storePic = store.image_path
       ? {uri: Config.apiUrl + store.image_path}
@@ -502,18 +516,17 @@ export default class StoreOffers extends React.Component<Props, State> {
         </View>
         <View style={[styles.mid, Styles.common.dropShadowShallow]}>
           <TouchableOpacity
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              flex: 1,
-              borderRightWidth: 0.5,
-              borderRightColor: Styles.colors.lightGrey
-            }}
+            style={styles.directionBtn}
             onPress={() => {
-              // this.toast2Seconds()
-              Platform.OS === 'android'
-                ? this.setVisibleDirectionAndroid(true)
-                : this.getDirectionIOS(store)
+              if (isIndonesianStore) {
+                Platform.OS === 'android'
+                  ? this.getDirectionAndroid(2, store)
+                  : this.openGoogleMapIOS(store, 4)
+              } else {
+                Platform.OS === 'android'
+                  ? this.setVisibleDirectionAndroid(true)
+                  : this.getDirectionIOS(store)
+              }
             }}>
             <DGText
               style={{fontFamily: Styles.fonts.awesomeSolid, fontSize: 20}}>
@@ -581,8 +594,6 @@ export default class StoreOffers extends React.Component<Props, State> {
 
     return (
       <View style={[Styles.common.mainBody, styles.mainBody]}>
-        {/* <View style={styles.lower}> */}
-        {/* {flatListHeader} */}
         <FlatList
           style={styles.flatList}
           data={this.offers}
@@ -599,11 +610,9 @@ export default class StoreOffers extends React.Component<Props, State> {
           extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
           onRefresh={() => this.refreshList()} // For pull-down refreshing.
           refreshing={this.state.refreshing}
-          // numColumns={2}
           ListHeaderComponent={flatListHeader} // To have the store details scroll up, along with the list.
           ListFooterComponent={noOffersText}
         />
-        {/* </View> */}
       </View>
     )
   }
@@ -618,73 +627,49 @@ export default class StoreOffers extends React.Component<Props, State> {
             <DGToastMessage message={this.state.toastMessage} />
           ) : null}
           <Header left="back" title={Config.i18nName(store.store_name)} />
-          <Modal
-            animationType="fade"
-            transparent={true}
-            visible={this.state.directionAndroidModal}>
-            <TouchableOpacity
-              activeOpacity={1}
-              onPressOut={() => {
-                this.setVisibleDirectionAndroid(false)
-              }}
-              style={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: '100%',
-                backgroundColor: '#00000070'
-              }}>
-              <TouchableWithoutFeedback>
-                <View
-                  style={{
-                    width: '80%',
-                    backgroundColor: Styles.colors.backgroundWhite,
-                    alignItems: 'center',
-                    borderRadius: 10
-                  }}>
-                  {this.androidList.map((item, index) => {
-                    return (
+          {store.cca2 !== 'ID' && (
+            <Modal
+              animationType="fade"
+              transparent={true}
+              visible={this.state.directionAndroidModal}>
+              <TouchableOpacity
+                activeOpacity={1}
+                onPressOut={() => {
+                  this.setVisibleDirectionAndroid(false)
+                }}
+                style={styles.modalContent}>
+                <TouchableWithoutFeedback>
+                  <View style={styles.optionsContainer}>
+                    {this.androidList.map((item, index) => {
+                      return (
+                        <TouchableOpacity
+                          style={styles.optionBtn}
+                          onPress={() => {
+                            this.getDirectionAndroid(index, store)
+                          }}
+                          key={index}>
+                          <DGText style={{color: Styles.colors.textBlue}}>
+                            {item}
+                          </DGText>
+                        </TouchableOpacity>
+                      )
+                    })}
+                    {
                       <TouchableOpacity
-                        style={{
-                          height: 50,
-                          width: '100%',
-                          padding: 10,
-                          borderBottomColor: Styles.colors.separatorGrey,
-                          borderBottomWidth: 0.5,
-                          alignItems: 'center',
-                          justifyContent: 'center'
-                        }}
+                        style={styles.cancelBtn}
                         onPress={() => {
-                          this.getDirectionAndroid(index, store)
-                        }}
-                        key={index}>
-                        <DGText style={{color: Styles.colors.textBlue}}>
-                          {item}
+                          this.setVisibleDirectionAndroid(false)
+                        }}>
+                        <DGText style={{color: 'red'}}>
+                          {this.androidListCancel}
                         </DGText>
                       </TouchableOpacity>
-                    )
-                  })}
-                  {
-                    <TouchableOpacity
-                      style={{
-                        height: 50,
-                        width: '100%',
-                        padding: 10,
-                        alignItems: 'center',
-                        borderRadius: 10,
-                        justifyContent: 'center'
-                      }}
-                      onPress={() => {
-                        this.setVisibleDirectionAndroid(false)
-                      }}>
-                      <DGText style={{color: 'red'}}>
-                        {this.androidListCancel}
-                      </DGText>
-                    </TouchableOpacity>
-                  }
-                </View>
-              </TouchableWithoutFeedback>
-            </TouchableOpacity>
-          </Modal>
+                    }
+                  </View>
+                </TouchableWithoutFeedback>
+              </TouchableOpacity>
+            </Modal>
+          )}
           {this.renderStoreDetails(store)}
         </View>
       )
@@ -698,6 +683,35 @@ const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
   },
+  modalContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    backgroundColor: '#00000070'
+  },
+  optionsContainer: {
+    width: '80%',
+    backgroundColor: Styles.colors.backgroundWhite,
+    alignItems: 'center',
+    borderRadius: 10
+  },
+  optionBtn: {
+    height: 50,
+    width: '100%',
+    padding: 10,
+    borderBottomColor: Styles.colors.separatorGrey,
+    borderBottomWidth: 0.5,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  cancelBtn: {
+    height: 50,
+    width: '100%',
+    padding: 10,
+    alignItems: 'center',
+    borderRadius: 10,
+    justifyContent: 'center'
+  },
   upper: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -707,11 +721,9 @@ const styles = StyleSheet.create({
     // paddingHorizontal: 30,
     // backgroundColor: 'pink',
   },
-
   listHeader: {
     width: '100%'
   },
-
   picWrapper: {
     width: '100%',
     // borderRadius: 10,
@@ -805,6 +817,13 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.backgroundWhite,
     // backgroundColor: 'blue',
     marginBottom: 10
+  },
+  directionBtn: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    borderRightWidth: 0.5,
+    borderRightColor: Styles.colors.lightGrey
   },
   midLeft: {
     flex: 3,
