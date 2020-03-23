@@ -1,1 +1,1 @@
-export const toArray = arr => Array.isArray(arr) ? arr : []
+export const toArray = arr => (Array.isArray(arr) ? arr : [])
