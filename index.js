@@ -2,7 +2,7 @@
 import {AppRegistry} from 'react-native'
 import App from './App'
 import {name as appName} from './app.json'
-
+import 'react-native-gesture-handler' // documentation says that it must be imported in index file otherwise ONLY released version might crash even if debug works
 import codePush from 'react-native-code-push'
 
 // This won't work, because Config isn't loaded from AsyncStorage, yet. Moved to Splash page.

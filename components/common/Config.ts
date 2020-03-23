@@ -68,7 +68,8 @@ class Config {
     damogoLogo: require('../../assets/images/logo.png'),
     damogoLogoWhite: require('../../assets/images/logo2.png'),
     defaultFoodPic: require('../../assets/images/default_sm.jpg'),
-    noFoodPic: require('../../assets/images/logogreyblue.png'),
+    noFoodPic: require('../../assets/images/noFoodPic.png'),
+    logoGreyBlue: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
     filterIcon: require('../../assets/images/filter-white.png'),
     // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
@@ -156,11 +157,13 @@ class Config {
       timeout: 30000, // Wait max in milliseconds.
       maximumAge: Platform.OS === 'ios' ? 30000 : 0 // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
     }
-
+    console.log(Geolocation)
+    // Geolocation.requestAuthorization()
     // Use GPS to get the current location of the user.
     Geolocation.getCurrentPosition(
       position => {
         this.log(5, 'Config: getCurrentPosition: position:', position)
+        console.log('Config: getCurrentPosition: position:', position)
         this.lat = position.coords.latitude
         this.lon = position.coords.longitude
       },
@@ -169,6 +172,7 @@ class Config {
           getCurrentPosition: JSON.stringify(error)
         })
         this.log(1, 'Config: getCurrentPosition: CATCH: error:', error)
+        console.log('Config: getCurrentPosition: CATCH: error:', error)
       },
       positionOptions
     )

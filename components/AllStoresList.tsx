@@ -163,9 +163,6 @@ export default class AllStoresList extends React.Component<Props> {
           onEndEditing={this.refreshList}
           inputValue={Config.filterSearch}
         />
-        {/* TODO detect visible or not */}
-        {/* 2 condition screen seen and article seen for close and close forever */}
-        {/* {(JSON.parse(Config.news).article_seen === "no") ? < DGPopUpNews /> : null} */}
         {this.state.toastVisible ? (
           <DGToastMessage message={this.state.toastMessage} />
         ) : null}

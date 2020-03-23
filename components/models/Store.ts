@@ -6,6 +6,7 @@ import {ArrayKey, SimpleKey} from '../common/Lang'
 
 export default class Store extends StoreSummary {
   image_path: string | null
+  logo_path: string | null
   description?: string | null
   open_hours: WeeklySchedule
   num_favorites: number
@@ -118,6 +119,7 @@ export default class Store extends StoreSummary {
       s => typeof s === 'string' || s === undefined
     )
     this.image_path = this.typeCheckNullableString(obj, 'image_path')
+    this.logo_path = this.typeCheckNullableString(obj, 'logo_path')
     this.store_type = this.typeCheck<StoreType | undefined>(
       obj,
       'store_type',

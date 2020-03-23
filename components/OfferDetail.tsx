@@ -24,10 +24,11 @@ import RatingModal from './common/RatingModal'
 import Offer from './models/OfferDetails'
 
 import ApiConn from './services/ApiConn'
-import DGSlider from './common/DGSlider'
+// import DGSlider from './common/DGSlider'
 import {Navigation} from './StoreOffers'
 import {UnitOptions} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
+import QRModal from './common/QRModal'
 
 type Props = {
   navigation: Navigation<
@@ -52,6 +53,7 @@ type State = {
   offer_qty: number
   displayNotify: boolean
   displayRating: boolean
+  displayQR: boolean
   refreshing: boolean
 }
 
@@ -74,7 +76,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     offer_qty: 1,
     displayNotify: false,
     displayRating: false,
-    // displayQR: false,
+    displayQR: false,
     refreshing: true
   }
 
@@ -117,7 +119,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       // First, close other dialog/modals.
       this.setState({
         displayNotify: false,
-        // displayQR: false,
+        displayQR: false,
         displayRating: false
       })
 
@@ -248,11 +250,10 @@ export default class OfferDetail extends React.Component<Props, State> {
       })
   }
 
-  // closeModalQR() {
-  //     Config.log(3, "OfferDetail: closeModalRating.");
-
-  //     this.setState({ displayQR: false, });
-  // }
+  closeModalQR() {
+    Config.log(3, 'OfferDetail: closeModalRating.')
+    this.setState({displayQR: false})
+  }
 
   buySuccess = () => {
     Config.log(3, 'OfferDetail: buySuccess.')
@@ -513,16 +514,16 @@ export default class OfferDetail extends React.Component<Props, State> {
     }
   }
 
-  markOrderPickedUp(inReceipt: string, inStoreId: number) {
-    console.log(inReceipt, inStoreId)
-    ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId)
-  }
+  // markOrderPickedUp(inReceipt: string, inStoreId: number) {
+  //   console.log(inReceipt, inStoreId)
+  //   ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId)
+  // }
 
   renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
     // Store pic or default pic.
     const offerPic = offer.image_path
       ? {uri: Config.apiUrl + offer.image_path}
-      : Config.images.noFoodPic
+      : Config.images.logoGreyBlue
 
     // Ratings
     // let rating = this.offer.rating;
@@ -618,11 +619,31 @@ export default class OfferDetail extends React.Component<Props, State> {
 
         if (offer.order_status_code === 'S') {
           lowerBody = (
-            <View
-              style={[
-                styles.lowerBodyBoughtWrapper,
-                {flexDirection: 'column'}
-              ]}>
+            // <View
+            //   style={[
+            //     styles.lowerBodyBoughtWrapper,
+            //     {flexDirection: 'column'}
+            //   ]}>
+            //   <View style={styles.lowerBodyBoughtTextWrapper}>
+            //     <DGText style={styles.lowerBodyBoughtTextTitle}>
+            //       {Config.i18n('offerBoughtTitle')}
+            //     </DGText>
+            //     <DGText style={styles.lowerBodyBoughtText}>
+            //       {Config.i18n('offerBoughtText')}
+            //     </DGText>
+            //   </View>
+            //   <DGSlider
+            //     text="Meow" // TODO i18n
+            //     // onPress={() => this.setState({ displayQR: true, })}
+            //     onDone={() =>
+            //       this.markOrderPickedUp(
+            //         offer.receipt_code,
+            //         offer.store.store_id
+            //       )
+            //     }
+            //   />
+            // </View>
+            <View style={styles.lowerBodyBoughtWrapper}>
               <View style={styles.lowerBodyBoughtTextWrapper}>
                 <DGText style={styles.lowerBodyBoughtTextTitle}>
                   {Config.i18n('offerBoughtTitle')}
@@ -631,15 +652,11 @@ export default class OfferDetail extends React.Component<Props, State> {
                   {Config.i18n('offerBoughtText')}
                 </DGText>
               </View>
-              <DGSlider
-                text="Meow" // TODO i18n
-                // onPress={() => this.setState({ displayQR: true, })}
-                onDone={() =>
-                  this.markOrderPickedUp(
-                    offer.receipt_code,
-                    offer.store.store_id
-                  )
-                }
+              <DGButton
+                style={styles.lowerBodyQRButton}
+                text={'\uf029'}
+                textStyle={styles.lowerBodyQRButtonText}
+                onPress={() => this.setState({displayQR: true})}
               />
             </View>
           )
@@ -884,17 +901,17 @@ export default class OfferDetail extends React.Component<Props, State> {
       )
     }
 
-    // let qrModal = null;
-    // if (this.state.displayQR) {
-    //     qrModal = (
-    //         <QRModal
-    //             visible={this.state.displayQR}
-    //             onRequestClose={() => this.closeModalQR()}
-    //             qrData={{ receipt_code: receipt_code }}
-    //             title={this.offer.offer_qty + "x " + headerName}
-    //         />
-    //     );
-    // }
+    let qrModal = null
+    if (this.state.displayQR) {
+      qrModal = (
+        <QRModal
+          visible={this.state.displayQR}
+          onRequestClose={() => this.closeModalQR()}
+          qrData={{receipt_code: receipt_code}}
+          title={this.offer!.offer_qty + 'x ' + headerName}
+        />
+      )
+    }
 
     // Need to use Dimensions for the ScrollView crappiness.
     const fullWidth = Dimensions.get('window').width //full width
@@ -903,7 +920,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       <View style={Styles.common.mainContainer}>
         {notificationModal}
         {ratingModal}
-        {/* {qrModal} */}
+        {qrModal}
         <Header
           titleStyle={styles.headerText}
           left="back"
