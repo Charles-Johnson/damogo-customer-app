@@ -28,8 +28,7 @@ export default class Settings extends React.Component {
   static navigationOptions = {header: null}
 
   state = {
-    //@ts-ignore
-    enableNotifications: Config?.profile?.notification_enable,
+    enableNotifications: Config.profile && Config.profile.notification_enable,
     oldPassword: '',
     newPassword: '',
     confirmPassword: '',
