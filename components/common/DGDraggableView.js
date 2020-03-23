@@ -53,7 +53,7 @@ export default class DGDraggableView extends Component {
 
     this.panGesture = PanResponder.create({
       onMoveShouldSetPanResponder: (evt, gestureState) => {
-        // Config.log(5, "DGDraggableView: componentWillMount: onMoveShouldSetPanResponder.");
+        // Config.log(5, "DGDraggableView: componentDidMount: onMoveShouldSetPanResponder.");
         // console.log(">>>>>> GESTURE:", gestureState.moveY, " LOCATION:", evt.nativeEvent.locationY, "PAGE:", evt.nativeEvent.pageY);
         if (
           this.touched &&

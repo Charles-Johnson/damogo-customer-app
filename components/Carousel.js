@@ -118,6 +118,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     position: 'relative',
+    paddingHorizontal: 20,
     alignItems: 'center'
   },
   title: {
