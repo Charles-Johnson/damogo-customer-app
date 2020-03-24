@@ -20,9 +20,9 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
-import Google from './auth/Google'
-import Facebook from './auth/Facebook'
-import Email from './auth/Email'
+// import Google from './auth/Google'
+// import Facebook from './auth/Facebook'
+// import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 
 export default class Login extends React.Component {

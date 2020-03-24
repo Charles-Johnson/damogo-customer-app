@@ -6,15 +6,13 @@ import {
   Text,
   Dimensions,
   Platform,
-  PermissionsAndroid,
   Alert,
-  BackHandler
+  BackHandler,
+  ActivityIndicator
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
-import Geolocation, {
-  GeolocationError
-} from '@react-native-community/geolocation'
+import Geolocation from '@react-native-community/geolocation'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
@@ -35,6 +33,8 @@ const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
 const LATITUDE_DELTA = 0.2 // Higher numbers zoom out.
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO
+const KOREA_INDONESIA_DELTA = 70
+const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 // const ZOOMED_LATITUDE_DELTA = 0.001;
 const ZOOMED_LATITUDE_DELTA = 0.01 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
@@ -134,12 +134,20 @@ type State = {}
 
 export default class StoreMap extends React.Component<Props, State> {
   state = {
-    region: {
-      latitude: 37.5665, // center of seoul latitude
-      longitude: 126.978,
-      latitudeDelta: LATITUDE_DELTA,
-      longitudeDelta: LONGITUDE_DELTA
-    },
+    region:
+      Config.lat && Config.lon
+        ? {
+            latitude: Config.lat, // center of seoul latitude
+            longitude: Config.lon,
+            latitudeDelta: LATITUDE_DELTA,
+            longitudeDelta: LONGITUDE_DELTA
+          }
+        : {
+            latitude: 17.002975, // Between Indonesia and Korea
+            longitude: 123.392826,
+            latitudeDelta: KOREA_INDONESIA_DELTA,
+            longitudeDelta: KOREA_INDONESIA_LON_DELTA
+          },
     pins: [],
     refreshing: false,
     refreshToggle: false,
@@ -147,7 +155,8 @@ export default class StoreMap extends React.Component<Props, State> {
     filterVisible: false,
     focusedItem: 1,
     toastVisible: false,
-    toastMessage: ''
+    toastMessage: '',
+    geolocationProcessing: true
   }
   exitAllow = false
   locationWatcher: number | null = null
@@ -155,7 +164,6 @@ export default class StoreMap extends React.Component<Props, State> {
   granted = false
   backHandler?: {remove: () => void}
   timeOut?: NodeJS.Timeout
-
   blurListener = this.props.navigation.addListener('willBlur', () => {
     Config.log(3, 'StoreMap: willBlur.')
     if (this.locationWatcher !== null) {
@@ -218,37 +226,39 @@ export default class StoreMap extends React.Component<Props, State> {
       this.setState({toastVisible: false, toastMessage: ''})
     }, 2500)
   }
+  /**
+   * Calls Config.androidCheckOrRequest which revokes the permission request
+   * and
+   */
+  handleRequestAndWatch() {
+    Config.androidCheckOrRequest().then(() => {
+      this.locationWatcher = Geolocation.watchPosition(
+        position => {
+          // Update the app's copies of the lat/lon.
+          Config.lat = position.coords.latitude
+          Config.lon = position.coords.longitude
+          Config.log(
+            5,
+            'StoreMap: watchPosition: coords:',
+            position.coords.latitude,
+            position.coords.longitude
+          )
+          this.setState({geolocationProcessing: false})
+        },
+        error => {
+          Config.log(1, 'StoreMap: moveToUserPosition: CATCH:', error)
+          Alert.alert(error.message)
+        }
+      )
+    })
+  }
 
   componentDidMount() {
     Config.log(3, 'StoreMap: componentDidMount.')
-    if (Platform.OS === 'android') {
-      PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
-      )
-        .then(granted => {
-          this.granted = granted === PermissionsAndroid.RESULTS.GRANTED
-        })
-        .catch(() => (this.granted = false))
-    } else {
-      // If the os is IOS, don't need to check permissions
-      this.granted = true
-    }
 
     // Listen for any changes in the templates list.
     Config.addOffersUpdatedListener(this.offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-
-    this.locationWatcher = Geolocation.watchPosition(
-      position => {
-        // Update the app's copies of the lat/lon.
-        Config.lat = position.coords.latitude
-        Config.lon = position.coords.longitude
-      },
-      error => {
-        Config.log(1, 'StoreMap: moveToUserPosition: CATCH:', error)
-        this.handleLocationError(error)
-      }
-    )
-
+    this.handleRequestAndWatch()
     Config.log(5, 'StoreMap: didFocus: locationWatcher:', this.locationWatcher)
 
     this.generatePoints()
@@ -337,25 +347,20 @@ export default class StoreMap extends React.Component<Props, State> {
     this.map && this.map.mapview.animateToRegion(newRegion, 500)
   }
 
-  async startWatchPosition() {
-    if (this.granted) {
-      this.moveToUserPosition()
-    } else {
-      // If you try to access user's location when you don't have a permission,
-      // the app sometimes crashes on Android. Check if you have the permission first.
-      this.promptForLocationPermission()
-    }
-  }
-
   renderMyLocationButton() {
     return (
       <TouchableOpacity
         style={styles.myLocationWrapper}
         onPress={() => {
-          // start watching user's position when he clicks the GPS button
-          this.startWatchPosition()
+          this.state.geolocationProcessing
+            ? this.handleRequestAndWatch() // in case user denied and wants to invoke request again.
+            : this.moveToUserPosition() // start watching user's position when he clicks the GPS button
         }}>
-        <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
+        {this.state.geolocationProcessing ? (
+          <ActivityIndicator />
+        ) : (
+          <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
+        )}
       </TouchableOpacity>
     )
   }
@@ -428,53 +433,6 @@ export default class StoreMap extends React.Component<Props, State> {
         {iosCallOut}
       </Marker>
     )
-  }
-
-  promptForLocationOff() {
-    Alert.alert(
-      Config.i18n('alertLocationOffTitle'),
-      Config.i18n('alertLocationOffText'),
-      [
-        {
-          text: Config.i18n('alertOk'),
-          onPress: () => {}
-        }
-      ]
-    )
-  }
-
-  promptForLocationPermission() {
-    Alert.alert(
-      Config.i18n('alertLocationPermissionTitle'),
-      Config.i18n('alertLocationPermissionText'),
-      [
-        {
-          text: Config.i18n('alertOk'),
-          onPress: () => {}
-        }
-      ]
-    )
-  }
-
-  handleLocationError = async (error: GeolocationError) => {
-    switch (error.code) {
-      case 1: {
-        this.promptForLocationPermission()
-        break
-      }
-      case 2: {
-        // error code 2 : POSITION_UNAVAILABLE
-        this.promptForLocationOff()
-        break
-      }
-      case 3: {
-        // error code 3 : TIMEOUT
-        break
-      }
-      default: {
-        break
-      }
-    }
   }
 
   render() {

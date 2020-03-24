@@ -63,7 +63,6 @@ const StoreItem = (props: Props) => {
               </View>
             </View>
           ) : null}
-          {/* <View style={styles.gradiend} /> */}
           <LinearGradient
             colors={['#FFFFFF00', '#000']}
             style={styles.gradiend}

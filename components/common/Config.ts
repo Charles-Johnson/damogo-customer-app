@@ -1,4 +1,4 @@
-import {Alert, Platform} from 'react-native'
+import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
@@ -128,6 +128,7 @@ class Config {
   newLon = 0
   lat = 0
   lon = 0
+  granted: boolean = false
   deviceToken = ''
   filterSearch = ''
   notifyTime = ''
@@ -152,36 +153,15 @@ class Config {
     this.PAYMENT_MODE = BuildConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
 
-    const positionOptions = {
-      enableHighAccuracy: Platform.OS === 'ios', // Use device GPS.
-      timeout: 30000, // Wait max in milliseconds.
-      maximumAge: Platform.OS === 'ios' ? 30000 : 0 // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
-    }
-    console.log(Geolocation)
     // Geolocation.requestAuthorization()
     // Use GPS to get the current location of the user.
-    Geolocation.getCurrentPosition(
-      position => {
-        this.log(5, 'Config: getCurrentPosition: position:', position)
-        console.log('Config: getCurrentPosition: position:', position)
-        this.lat = position.coords.latitude
-        this.lon = position.coords.longitude
-      },
-      error => {
-        Analytics.trackEvent('ERROR', {
-          getCurrentPosition: JSON.stringify(error)
-        })
-        this.log(1, 'Config: getCurrentPosition: CATCH: error:', error)
-        console.log('Config: getCurrentPosition: CATCH: error:', error)
-      },
-      positionOptions
-    )
 
     return new Promise(async (resolve, reject) => {
       // async function () {
       // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
 
       try {
+        this.geolocationRequest()
         // await AsyncStorage.removeItem("@damogo-store:sessionToken");  // Removing old keys.
         // await AsyncStorage.removeItem("@damogo-store:user_name");  // Removing old keys.
         // await AsyncStorage.removeItem("user_name");  // Removing old keys.
@@ -271,6 +251,64 @@ class Config {
       this.log(1, 'Config: setAppData: inData:', inData, ' error:', error)
       return false
     }
+  }
+  /**
+   * Revoked permission request on android devices, resolves only on GRANTED
+   */
+  androidCheckOrRequest() {
+    return new Promise((resolve, reject) => {
+      if (Platform.OS === 'android') {
+        PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
+        )
+          .then(granted => {
+            this.granted = granted === PermissionsAndroid.RESULTS.GRANTED
+            if (this.granted) {
+              resolve()
+            } else if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+              Alert.alert('User denied access to location services')
+              reject()
+            } else {
+              reject()
+            }
+          })
+          .catch(() => {
+            this.granted = false
+            reject()
+          })
+      } else {
+        // If the os is IOS, don't need to check permissions
+        this.granted = true
+        resolve()
+      }
+    })
+  }
+  /**
+   * Supposed to be called only on initial app launch. Slower than watchPosition
+   */
+  geolocationRequest() {
+    const positionOptions = {
+      enableHighAccuracy: Platform.OS === 'ios', // Use device GPS.
+      timeout: 30000, // Wait max in milliseconds.
+      maximumAge: Platform.OS === 'ios' ? 30000 : 0 // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
+    }
+    Geolocation.getCurrentPosition(
+      // includes Android and iOS permission request
+      position => {
+        this.log(5, 'Config: getCurrentPosition: position:', position)
+        console.log('Config: getCurrentPosition: position:', position)
+        this.granted = true
+        this.lat = position.coords.latitude
+        this.lon = position.coords.longitude
+      },
+      error => {
+        Analytics.trackEvent('ERROR', {
+          getCurrentPosition: JSON.stringify(error)
+        })
+        this.log(1, 'Config: getCurrentPosition: CATCH: error:', error)
+      },
+      positionOptions
+    )
   }
 
   promptForLogin() {

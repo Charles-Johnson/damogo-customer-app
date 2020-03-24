@@ -46,6 +46,7 @@ export default class AllStoresList extends React.Component<Props> {
         'hardwareBackPress',
         this.handleBackPress
       )
+      this.refreshList()
     }
   )
   exitAllow = false
