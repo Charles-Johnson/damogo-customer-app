@@ -109,14 +109,14 @@ export default class SideDrawer extends React.Component {
       ? [
           Config.profile.image_path
             ? {uri: Config.apiUrl + Config.profile.image_path}
-            : Config.images.noFoodPic,
+            : Config.images.logoGreyBlue,
           Config.profile.name,
           Config.profile.email,
           () =>
             this.gotoDrawerRoute('Profile', Config.i18n('drawerItemProfile'))
         ]
       : [
-          Config.images.noFoodPic,
+          Config.images.logoGreyBlue,
           Config.i18n('drawerGuestName'),
           Config.i18n('drawerGuestEmail'),
           () => {

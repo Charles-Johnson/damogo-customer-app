@@ -763,7 +763,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
-				PRODUCT_NAME = damogoCust;
+				PRODUCT_NAME = DamoGO;
 				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -813,7 +813,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
-				PRODUCT_NAME = damogoCust;
+				PRODUCT_NAME = DamoGO;
 				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp";
 				VERSIONING_SYSTEM = "apple-generic";
 			};

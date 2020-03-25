@@ -10,6 +10,7 @@ import Restaurant from '../../assets/svgs/restaurant.svg'
 import Clock from '../../assets/svgs/clock.svg'
 import MapIcon from '../../assets/svgs/map-icon.svg'
 import DGFavorites from './Favourites'
+import LinearGradient from 'react-native-linear-gradient'
 type Props = {
   item: Store
   leftIcon?: ReactNode
@@ -23,6 +24,9 @@ const StoreItem = (props: Props) => {
   const tilePic = item.image_path
     ? {uri: Config.apiUrl + item.image_path}
     : Config.images.noFoodPic
+  const logoPic = item.logo_path
+    ? {uri: Config.apiUrl + item.logo_path}
+    : Config.images.logoGreyBlue
 
   const offer = item.offerInfo.cheapestOffer
 
@@ -53,16 +57,21 @@ const StoreItem = (props: Props) => {
           {!props.hasOwnProperty('leftIcon') ? (
             <View style={styles.itemDiscountRibbon}>
               <View style={styles.itemPriceRibbonMain}>
-                <DGText style={styles.itemPriceDiscount}>
+                {/* <DGText style={styles.itemPriceDiscount}>
                   {Math.round(offer.discount)}%
-                </DGText>
+                </DGText> */}
               </View>
             </View>
           ) : null}
-          <View style={styles.gradiend} />
+          <LinearGradient
+            colors={['#FFFFFF00', '#000']}
+            style={styles.gradiend}
+          />
           <View style={styles.distanceWrapper}>
             <MapIcon width={12} height={12} style={styles.mapIcon} />
-            <DGText style={styles.locationName}>{item.postal_address}</DGText>
+            <DGText style={styles.locationName} numberOfLines={2}>
+              {item.postal_address}
+            </DGText>
             <DGText style={styles.tileNumbersText}>
               {item.distance > 99 ? '99+' : item.distance.toFixed(1)}
             </DGText>
@@ -70,14 +79,12 @@ const StoreItem = (props: Props) => {
               {Config.i18n('storeDistance')}
             </DGText>
           </View>
-          <View style={styles.itemPriceOriginalWrapper}>
-            <DGText style={styles.itemPriceOriginal}>
-              {item.displayPrice(Config, offer.original_price)}
-            </DGText>
-          </View>
-          <View style={styles.itemPriceSaleWrapper}>
+          <View style={styles.itemPriceWrapper}>
             <DGText style={styles.itemPriceSale}>
               {item.displayPrice(Config, offer.sale_price)}
+            </DGText>
+            <DGText style={styles.itemPriceOriginal}>
+              {item.displayPrice(Config, offer.original_price)}
             </DGText>
           </View>
         </View>
@@ -104,7 +111,7 @@ const StoreItem = (props: Props) => {
         <View style={styles.imageSection}>
           <Image style={styles.tilePic} source={tilePic} />
           {renderPrice()}
-          <Image style={styles.magnifyingIcon} source={tilePic} />
+          <Image style={styles.magnifyingIcon} source={logoPic} />
         </View>
         <View style={styles.detailsFooter}>
           <View style={styles.upperRow}>
@@ -149,7 +156,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   tilePic: {
-    height: 100,
+    height: 150,
     width: '100%'
   },
   magnifyingIcon: {
@@ -159,7 +166,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: '-10%',
     borderWidth: 2,
-    borderColor: '#FFF'
+    borderColor: '#FFF',
+    opacity: 0.75
   },
   thisItemNoItemsOverlay: {
     position: 'absolute',
@@ -186,8 +194,8 @@ const styles = StyleSheet.create({
     width: '100%'
   },
   gradiend: {
-    backgroundColor: '#000',
-    opacity: 0.3,
+    // backgroundColor: '#000',
+    opacity: 0.7,
     top: 0,
     bottom: 0,
     left: 0,
@@ -229,15 +237,13 @@ const styles = StyleSheet.create({
     color: Styles.colors.textWhite,
     backgroundColor: Styles.colors.backgroundBlue
   },
-  itemPriceSaleWrapper: {
+  itemPriceWrapper: {
     position: 'absolute',
-    bottom: 5,
+    bottom: '10%',
     right: 10,
-    backgroundColor: Styles.colors.backgroundBlue,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 7,
-    borderRadius: 20
+    flexDirection: 'row'
   },
   noOffersOverlayWrapper: {
     position: 'absolute',
@@ -249,23 +255,15 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontSize: 20,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhite,
+    paddingHorizontal: 5
   },
-  itemPriceOriginalWrapper: {
-    position: 'absolute',
-    bottom: 27,
-    right: 7,
-    backgroundColor: Styles.colors.backgroundWhite,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 5,
-    borderRadius: 20
-  },
+
   itemPriceOriginal: {
-    fontSize: 12,
+    fontSize: 20,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid',
-    color: Styles.colors.textBlue
+    color: Styles.colors.midGrey3
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -345,7 +343,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     left: 10,
     paddingHorizontal: 10,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    width: '35%'
   },
   mapIcon: {
     transform: [{translateX: -3}, {translateY: -1}]
@@ -356,12 +355,13 @@ const styles = StyleSheet.create({
     lineHeight: 12,
     color: '#FFF',
     marginRight: 3
+    // backgroundColor: 'red'
   },
   tileNumbersText: {
     fontSize: 12,
     lineHeight: 12,
     fontWeight: 'bold',
-    color: Styles.colors.medBlue3
+    color: Styles.colors.midGrey3
   },
   tileCaptionText: {
     fontSize: 11,
@@ -372,6 +372,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 11,
     fontWeight: 'bold',
-    color: Styles.colors.medBlue3
+    color: Styles.colors.midGrey3
   }
 })

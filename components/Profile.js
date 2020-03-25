@@ -165,7 +165,7 @@ export default class Profile extends React.Component {
     const thisName = this.props.navigation.state.params.name
     Config.log(5, 'Profile: render: thisName:', thisName)
 
-    let thisPic = Config.images.noFoodPic
+    let thisPic = Config.images.logoGreyBlue
     if (this.state.image_path !== '') {
       thisPic = {uri: Config.apiUrl + this.state.image_path}
     } else if (Config.profile.image_path) {

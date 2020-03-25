@@ -144,7 +144,7 @@ export default class AllReceipts extends React.Component<Props, State> {
 
     const itemPic = thisItem.image_path
       ? {uri: Config.apiUrl + thisItem.image_path}
-      : Config.images.noFoodPic
+      : Config.images.logoGreyBlue
     return (
       <TouchableOpacity
         style={[styles.itemWrapper, Styles.common.dropShadowShallow]}

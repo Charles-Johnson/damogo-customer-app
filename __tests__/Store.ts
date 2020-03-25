@@ -7,7 +7,7 @@ const i18nConfig = {
 }
 
 const testData = {
-  image_path: 'https://some.image.com',
+  image_path: 'https://example.com/image.jpg',
   open_hours: '17-2',
   open_days: '1256',
   num_favorites: 0,
@@ -19,7 +19,8 @@ const testData = {
   postal_address: 'Postal Address',
   store_name: 'Store Name',
   cca2: 'KR',
-  pilot: 'false'
+  pilot: 'false',
+  logo_path: 'https://example.com/logo.jpg'
 }
 
 const storeByHour = new Store(testData, {lat: 0, lon: 0}, true)

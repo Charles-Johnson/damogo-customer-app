@@ -194,7 +194,7 @@ export default class StoreOffers extends React.Component<Props, State> {
 
     const itemPic = thisItem.image_path
       ? {uri: Config.apiUrl + thisItem.image_path}
-      : Config.images.noFoodPic
+      : Config.images.logoGreyBlue
 
     let unitText = ''
     if (thisItem.unit) {
@@ -457,7 +457,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     // Store pic or default pic.
     const storePic = store.image_path
       ? {uri: Config.apiUrl + store.image_path}
-      : Config.images.noFoodPic
+      : Config.images.logoGreyBlue
 
     // Ratings
     let rating = 5 // For alpha, all reviews are 5 stars!
