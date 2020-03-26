@@ -387,7 +387,7 @@ class Config {
   // Gets strings for the language of the given key.
   i18n = (inKey: SimpleKey, inParams?: string[]): string => {
     if (isObj(Lang[this.lang]) && Lang[this.lang].hasOwnProperty(inKey)) {
-      let currString = Lang[this.lang][inKey] || ''
+      let currString = Lang[this.lang][inKey]
 
       if (Array.isArray(inParams) && typeof currString !== 'object') {
         for (let i = 0; i < inParams.length; i++) {
