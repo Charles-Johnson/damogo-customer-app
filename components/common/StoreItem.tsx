@@ -11,6 +11,7 @@ import Clock from '../../assets/svgs/clock.svg'
 import MapIcon from '../../assets/svgs/map-icon.svg'
 import DGFavorites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
+import {scaledSize} from '../utils/sizeUtils'
 type Props = {
   item: Store
   leftIcon?: ReactNode
@@ -228,7 +229,7 @@ const styles = StyleSheet.create({
   },
   itemPriceDiscount: {
     textAlign: 'center',
-    fontSize: 11,
+    fontSize: scaledSize(11, {maxDiff: 2}),
     lineHeight: 25,
     width: '100%',
     color: Styles.colors.textWhite,
@@ -251,20 +252,20 @@ const styles = StyleSheet.create({
     borderRadius: 20
   },
   itemPriceSale: {
-    fontSize: 20,
+    fontSize: scaledSize(20, {minSize: 13}),
     color: Styles.colors.textWhite,
     paddingHorizontal: 5
   },
 
   itemPriceOriginal: {
-    fontSize: 20,
+    fontSize: scaledSize(20, {maxDiff: 2}),
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid',
     color: Styles.colors.midGrey3
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 12,
+    fontSize: scaledSize(12, {minSize: 11, maxSize: 14}),
     marginTop: 5,
     textAlign: 'center'
   },
@@ -298,17 +299,17 @@ const styles = StyleSheet.create({
   tileStoreRatingIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     color: Styles.colors.lightBlue2,
-    fontSize: 14
+    fontSize: scaledSize(14, {maxDiff: 2})
   },
   tileStoreRatingText: {
     color: Styles.colors.lightBlue2,
-    fontSize: 12
+    fontSize: scaledSize(12, {maxDiff: 2})
   },
   tileStoreHours: {
     flexDirection: 'row'
   },
   tileStoreHoursText: {
-    fontSize: 11
+    fontSize: scaledSize(11, {maxDiff: 2})
   },
   tileFavoritesWrapper: {
     position: 'absolute',
@@ -317,7 +318,7 @@ const styles = StyleSheet.create({
   },
   tileFavorites: {},
   tileFavoritesIcon: {
-    fontSize: 16
+    fontSize: scaledSize(16, {maxDiff: 2})
   },
   tileLowerRight: {
     flex: 1,
@@ -347,7 +348,7 @@ const styles = StyleSheet.create({
     transform: [{translateX: -3}, {translateY: -1}]
   },
   locationName: {
-    fontSize: 12,
+    fontSize: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
     lineHeight: 12,
     color: '#FFF',
@@ -355,18 +356,18 @@ const styles = StyleSheet.create({
     // backgroundColor: 'red'
   },
   tileNumbersText: {
-    fontSize: 12,
+    fontSize: scaledSize(12, {maxDiff: 2}),
     lineHeight: 12,
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
   },
   tileCaptionText: {
-    fontSize: 11,
+    fontSize: scaledSize(11, {maxDiff: 2}),
     fontWeight: 'bold',
     color: Styles.colors.textGrey
   },
   storeDistance: {
-    fontSize: 11,
+    fontSize: scaledSize(11, {maxDiff: 2}),
     lineHeight: 11,
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
