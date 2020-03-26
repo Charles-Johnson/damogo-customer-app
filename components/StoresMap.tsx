@@ -158,7 +158,7 @@ export default class StoreMap extends React.Component<Props, State> {
     toastMessage: '',
     geolocationProcessing: true
   }
-  referenceObject = {}
+  referenceObject: {[id: string]: Marker | null} = {}
   exitAllow = false
   locationWatcher: number | null = null
   map: Map | null = null
@@ -201,7 +201,8 @@ export default class StoreMap extends React.Component<Props, State> {
         1000
       )
       setTimeout(() => {
-        this.referenceObject[Config.newStoreId.toString()].showCallout()
+        const markerRef = this.referenceObject[Config.newStoreId.toString()]
+        markerRef && markerRef.showCallout()
         Config.newStoreId = 0 // cleaning pointer after showling callout
       }, 1100)
       Config.newLat = 0
