@@ -4,7 +4,6 @@ const lang: {
   } & {[k in ArrayKey]: string[]}
 } = {
   en: {
-    name: 'ENGLISH',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     // General
@@ -384,7 +383,6 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
-    name: '한국어',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     // General
@@ -753,14 +751,14 @@ const lang: {
     signupButtonText: '회원 가입 및 로그인',
     signUpCheckFullName: '성명이 비면 안 됩니다',
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
-  }
+  },
+  id: {}
 }
 
 export default lang
 export type SimpleKey =
   | 'koreanWon'
   | 'indonesianRupiah'
-  | 'name'
   | 'timeIntervalSeparator'
   | 'now'
   | 'Today'
@@ -1058,4 +1056,4 @@ export type UnitOptions =
   | 'cake'
   | 'sandwiches'
   | 'custom'
-export type SupportedLanguage = 'ko' | 'en'
+export type SupportedLanguage = 'ko' | 'en' | 'id'

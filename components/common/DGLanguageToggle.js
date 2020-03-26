@@ -9,7 +9,8 @@ import OutsideClickWrapper from './OutsideClickWrapper'
 
 const languages = {
   en: 'English',
-  ko: '한국어'
+  ko: '한국어',
+  id: 'Bahasa Indonesia'
 }
 export default class DGLanguageToggle extends React.Component {
   state = {
@@ -93,7 +94,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    minWidth: 80,
+    minWidth: 100,
     padding: 8,
     borderColor: Styles.colors.medBlue3,
     borderWidth: 1,
