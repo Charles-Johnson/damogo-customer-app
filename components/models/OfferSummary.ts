@@ -1,4 +1,4 @@
-import {APIData, TimeOfDay} from './utils'
+import {APIData, TimeOfDay, TrackEvent} from './utils'
 
 export class OfferSummary extends APIData {
   discount: number
@@ -6,8 +6,8 @@ export class OfferSummary extends APIData {
   sale_price: number
   pickup_start_time: TimeOfDay
   pickup_end_time: TimeOfDay
-  constructor(obj: {[s: string]: any}, test: boolean) {
-    super(test)
+  constructor(obj: {[s: string]: any}, trackEvent?: TrackEvent) {
+    super(trackEvent)
     this.discount = this.typeCheckNumber(obj, 'discount')
     this.original_price = this.typeCheckNumber(obj, 'original_price')
     this.sale_price = this.typeCheckNumber(obj, 'sale_price')

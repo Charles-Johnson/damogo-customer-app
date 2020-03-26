@@ -1,8 +1,6 @@
-import {PositiveInteger, ZeroToSix, TimeOfDay} from './utils'
+import {PositiveInteger, ZeroToSix, TimeOfDay, TrackEvent} from './utils'
 import {OfferSummary} from './OfferSummary'
 import {StoreSummary} from './StoreSummary'
-import {trackEvent} from 'appcenter-analytics'
-import {ArrayKey, SimpleKey} from '../common/Lang'
 
 export default class Store extends StoreSummary {
   image_path: string | null
@@ -21,9 +19,9 @@ export default class Store extends StoreSummary {
   constructor(
     obj: {[s: string]: any},
     location: {lat: number; lon: number},
-    test: boolean
+    trackEvent?: TrackEvent
   ) {
-    super(obj, location, test)
+    super(obj, location, trackEvent)
     this.num_favorites = this.typeCheckNumber(obj, 'num_favorites')
     this.all_neighborhoods = this.typeCheck<string | undefined>(
       obj,
@@ -47,7 +45,7 @@ export default class Store extends StoreSummary {
             'offer_qty',
             oq => typeof oq === 'number' && Math.round(oq) === oq && oq > 0
           ),
-          cheapestOffer: new OfferSummary(obj, test)
+          cheapestOffer: new OfferSummary(obj, trackEvent)
         }
       : {offer_qty: 0, cheapestOffer: undefined}
     this.open_days =
@@ -62,12 +60,12 @@ export default class Store extends StoreSummary {
                 const key = 'open_days'
                 const value = obj.open_days
                 const payload = {key, value, instance}
-                if (test) {
+                if (trackEvent) {
+                  trackEvent('APIData type warning', payload)
+                } else {
                   throw new TypeError(
                     'APIData type warning ' + JSON.stringify(payload)
                   )
-                } else {
-                  trackEvent('APIData type warning', payload)
                 }
               }
               return i as ZeroToSix
@@ -91,13 +89,13 @@ export default class Store extends StoreSummary {
                 const instance = JSON.stringify(obj)
                 const value = obj.open_hours
                 const payload = {key: 'open_hours', value, instance}
-                if (this.test) {
+                if (trackEvent) {
+                  trackEvent('APIData type warning', payload)
+                  return {startTime, endTime}
+                } else {
                   throw new TypeError(
                     'APIData type warning ' + JSON.stringify(payload)
                   )
-                } else {
-                  trackEvent('APIData type warning', payload)
-                  return {startTime, endTime}
                 }
               }
               return splitTimeInterval(
@@ -365,6 +363,6 @@ export type WeeklySchedule = {[day in ZeroToSix]: TimeInterval[]}
 const emptySchedule = () => ({0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: []})
 
 interface I18nConfig {
-  i18n: (key: SimpleKey) => string
-  i18nArray: (key: ArrayKey) => string[]
+  i18n: (key: 'timeIntervalSeparator' | 'Today' | 'Tomorrow' | 'now') => string
+  i18nArray: (key: 'dayOfTheWeek') => string[]
 }

@@ -1,5 +1,6 @@
 import {OfferSummary} from './OfferSummary'
 import {StoreSummary} from './StoreSummary'
+import {TrackEvent} from './utils'
 
 export class Receipt extends OfferSummary {
   order_status_code: 'C' | 'P' | 'S' | 'R'
@@ -12,10 +13,10 @@ export class Receipt extends OfferSummary {
   constructor(
     obj: {[s: string]: any},
     location: {lat: number; lon: number},
-    test: boolean
+    trackEvent?: TrackEvent
   ) {
-    super(obj, test)
-    this.store = new StoreSummary(obj, location, test)
+    super(obj, trackEvent)
+    this.store = new StoreSummary(obj, location, trackEvent)
     this.order_status_code = this.typeCheck<'C' | 'P' | 'S' | 'R'>(
       obj,
       'order_status_code',

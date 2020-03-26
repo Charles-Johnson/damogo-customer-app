@@ -1,4 +1,5 @@
 import {OfferSummary} from './OfferSummary'
+import {TrackEvent} from './utils'
 
 export default class Offer extends OfferSummary {
   sell_by_date: string
@@ -8,8 +9,8 @@ export default class Offer extends OfferSummary {
   offer_state?: 'U'
   product_id: number
   image_path: string
-  constructor(obj: {[s: string]: any}, test: boolean) {
-    super(obj, test)
+  constructor(obj: {[s: string]: any}, trackEvent?: TrackEvent) {
+    super(obj, trackEvent)
     this.sell_by_date = this.typeCheckString(obj, 'sell_by_date')
     this.offer_qty = this.typeCheckNumber(obj, 'offer_qty')
     this.unit = this.typeCheck<string | undefined>(

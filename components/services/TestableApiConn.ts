@@ -1,5 +1,6 @@
 import {Store, arrayCheck, StoreOffersType} from '../models'
 import OfferDetails from '../models/OfferDetails'
+import {TrackEvent} from '../models/utils'
 
 /**
  * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
@@ -88,10 +89,10 @@ export function fetchJson(
 }
 
 export const testableGetStores = async (
-  test: boolean,
   filter: object,
   search_entry: string,
-  config: APIConfig
+  config: APIConfig,
+  trackEvent?: TrackEvent
 ): Promise<Store[]> => {
   const jsonObj = {
     route: 'get_stores',
@@ -106,17 +107,17 @@ export const testableGetStores = async (
   const checkedResult = arrayCheck<{[s: string]: any}>(
     result,
     e => typeof e === 'object',
-    test
+    trackEvent
   )
   return checkedResult.map(
-    (r: {[s: string]: any}) => new Store(r, config, test)
+    (r: {[s: string]: any}) => new Store(r, config, trackEvent)
   ) // Notify, regardlesss if empty, since some are waiting. (Spinners)
 }
 
 export const testableGetStoreById = async (
-  test: boolean,
   store_id: number,
-  config: APIConfig
+  config: APIConfig,
+  trackEvent?: TrackEvent
 ): Promise<Store> => {
   const jsonObj = {
     route: 'get_store_by_id',
@@ -126,12 +127,12 @@ export const testableGetStoreById = async (
   }
   const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
   config.log(5, 'ApiConn: getStoresById: result:', result)
-  return new Store(result, config, test)
+  return new Store(result, config, trackEvent)
 }
 
 export const testableGetAllFavorites = async (
-  test: boolean,
-  config: APIConfig
+  config: APIConfig,
+  trackEvent?: TrackEvent
 ): Promise<Store[]> => {
   const jsonObj = {
     route: 'get_favorites',
@@ -149,15 +150,15 @@ export const testableGetAllFavorites = async (
   const checkedResult = arrayCheck<{[s: string]: any}>(
     result,
     el => typeof el === 'object',
-    test
+    trackEvent
   )
-  return checkedResult.map(store => new Store(store, config, test))
+  return checkedResult.map(store => new Store(store, config, trackEvent))
 }
 
 export const testableGetStoreOffers = async (
-  test: boolean,
   inStoreId: number,
-  config: APIConfig
+  config: APIConfig,
+  trackEvent?: TrackEvent
 ): Promise<StoreOffersType> => {
   config.log(3, 'ApiConn: getStoreoffers.')
 
@@ -172,16 +173,16 @@ export const testableGetStoreOffers = async (
   }
   const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
   config.log(5, 'ApiConn: getStoreoffers: result:', result)
-  return new StoreOffersType(result, config, test)
+  return new StoreOffersType(result, config, trackEvent)
 }
 
 export const testableGetOfferDetails = async (
-  test: boolean,
   inStoreId: number,
   inProductId: number,
   inOrderId: number | undefined,
   inSellByDate: string,
-  config: APIConfig
+  config: APIConfig,
+  trackEvent?: TrackEvent
 ): Promise<OfferDetails> => {
   const jsonObj = {
     route: 'get_store_offer_by_id',
@@ -196,7 +197,7 @@ export const testableGetOfferDetails = async (
 
   const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
   config.log(5, 'ApiConn: getOfferDetails: result:', result)
-  return new OfferDetails(result, config, test)
+  return new OfferDetails(result, config, trackEvent)
 }
 
 export interface APIConfig {

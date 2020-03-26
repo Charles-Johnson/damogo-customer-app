@@ -23,7 +23,7 @@ const testData = {
   logo_path: 'https://example.com/logo.jpg'
 }
 
-const storeByHour = new Store(testData, {lat: 0, lon: 0}, true)
+const storeByHour = new Store(testData, {lat: 0, lon: 0})
 
 const storeByHourAndMinute = new Store(
   {
@@ -31,8 +31,7 @@ const storeByHourAndMinute = new Store(
     open_hours: '10:05-18:30',
     open_days: '0234'
   },
-  {lat: 0, lon: 0},
-  true
+  {lat: 0, lon: 0}
 )
 
 const storeWithOffer = new Store(
@@ -45,8 +44,7 @@ const storeWithOffer = new Store(
     pickup_start_time: '00:00:00',
     pickup_end_time: '12:00:00'
   },
-  {lat: 0, lon: 0},
-  true
+  {lat: 0, lon: 0}
 )
 
 describe('Store', () => {

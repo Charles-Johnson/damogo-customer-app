@@ -1,4 +1,4 @@
-import {APIData} from './utils'
+import {APIData, TrackEvent} from './utils'
 
 export class Profile extends APIData {
   readonly name: string | null
@@ -8,15 +8,15 @@ export class Profile extends APIData {
   readonly image_path: string | null
   readonly notification_enable: boolean
   constructor(
-    test: boolean,
     obj: {[s: string]: any},
     firebase_user: {
       displayName: string | null
       email: string | null
       phoneNumber: string | null
-    } | null
+    } | null,
+    trackEvent?: TrackEvent
   ) {
-    super(test)
+    super(trackEvent)
     this.user_id = this.typeCheckNumber(obj, 'user_id')
     this.email =
       (firebase_user && firebase_user.email) ||

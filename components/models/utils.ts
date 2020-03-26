@@ -1,9 +1,16 @@
-import Analytics from 'appcenter-analytics'
+export type TrackEvent = (
+  eventName: string,
+  properties?:
+    | {
+        [name: string]: string
+      }
+    | undefined
+) => Promise<void>
 
 export class APIData {
-  protected test: boolean
-  constructor(test: boolean) {
-    this.test = test
+  protected trackEvent?: TrackEvent
+  constructor(trackEvent?: TrackEvent) {
+    this.trackEvent = trackEvent
   }
   typeCheck<T>(
     obj: {[s: string]: any},
@@ -18,11 +25,11 @@ export class APIData {
       const value = JSON.stringify(obj[key])
       const instance = JSON.stringify(obj)
       const info = {className, key, value, instance}
-      if (this.test) {
-        throw new TypeError(kind + ' ' + JSON.stringify(info))
-      } else {
-        Analytics.trackEvent(kind, info)
+      if (this.trackEvent) {
+        this.trackEvent(kind, info)
         return obj[key]
+      } else {
+        throw new TypeError(kind + ' ' + JSON.stringify(info))
       }
     }
   }
@@ -48,10 +55,10 @@ export class APIData {
       const className = this.constructor.name
       const value = obj[key]
       const payload = {className, key, value, instance}
-      if (this.test) {
-        throw new TypeError('APIData type warning ' + JSON.stringify(payload))
+      if (this.trackEvent) {
+        this.trackEvent('APIData type warning', payload)
       } else {
-        Analytics.trackEvent('APIData type warning', payload)
+        throw new TypeError('APIData type warning ' + JSON.stringify(payload))
       }
     }
     return {hour, minute} as TimeOfDay
@@ -74,7 +81,7 @@ export class APIData {
 export function arrayCheck<T>(
   obj: {[s: string]: any},
   condition: (element: any) => boolean,
-  test: boolean
+  trackEvent?: TrackEvent
 ): T[] {
   if (Array.isArray(obj)) {
     return obj.map(element => {
@@ -82,7 +89,12 @@ export function arrayCheck<T>(
         return element
       } else {
         const kind = 'Array element is not the expected type. '
-        if (test) {
+        if (trackEvent) {
+          trackEvent(kind, {
+            element: JSON.stringify(element),
+            array: JSON.stringify(obj)
+          })
+        } else {
           throw new TypeError(
             kind +
               'Element: ' +
@@ -90,21 +102,16 @@ export function arrayCheck<T>(
               '. Array: ' +
               JSON.stringify(obj)
           )
-        } else {
-          Analytics.trackEvent(kind, {
-            element: JSON.stringify(element),
-            array: JSON.stringify(obj)
-          })
         }
       }
     })
   } else {
     const problem = 'Object is not an Array. Object: ' + JSON.stringify(obj)
-    if (test) {
-      throw new TypeError(problem)
-    } else {
-      Analytics.trackEvent('Not an Array type warning', {problem})
+    if (trackEvent) {
+      trackEvent('Not an Array type warning', {problem})
       return obj as T[]
+    } else {
+      throw new TypeError(problem)
     }
   }
 }
@@ -134,3 +141,44 @@ type MinuteOfTheHour = 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55
 export type TimeOfDay =
   | {hour: HourOfTheDay; minute: MinuteOfTheHour}
   | {hour: 24; minute: 0}
+
+const earthRadius = 6371
+const rad = Math.PI / 180
+
+const haverSin = (theta: number) => {
+  var s = Math.sin(theta / 2)
+  return s * s
+}
+
+const haverSinDistPartial = (
+  haverSinDLon: number,
+  cosLat1: number,
+  lat1: number,
+  lat2: number
+) => {
+  return (
+    cosLat1 * Math.cos(lat2 * rad) * haverSinDLon +
+    haverSin((lat1 - lat2) * rad)
+  )
+}
+
+const haverSinDist = (
+  lon1: number,
+  lat1: number,
+  lon2: number,
+  lat2: number,
+  cosLat1: number
+) => {
+  var haverSinDLon = haverSin((lon1 - lon2) * rad)
+  return haverSinDistPartial(haverSinDLon, cosLat1, lat1, lat2)
+}
+
+export const distance = (
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+) => {
+  var h = haverSinDist(lon1, lat1, lon2, lat2, Math.cos(lat1 * rad))
+  return 2 * earthRadius * Math.asin(Math.sqrt(h))
+}

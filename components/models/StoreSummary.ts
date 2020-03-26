@@ -1,5 +1,5 @@
-import {APIData} from './utils'
-import {distance} from '../services/GeoDistance'
+import {APIData, TrackEvent} from './utils'
+import {distance} from './utils'
 
 export class StoreSummary extends APIData {
   lat: number
@@ -13,9 +13,9 @@ export class StoreSummary extends APIData {
   constructor(
     obj: {[s: string]: any},
     location: {lat: number; lon: number},
-    test: boolean
+    trackEvent?: TrackEvent
   ) {
-    super(test)
+    super(trackEvent)
     this.cca2 = this.typeCheck<'KR' | 'ID'>(
       obj,
       'cca2',
