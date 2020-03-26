@@ -542,6 +542,7 @@ export default class StoreOffers extends React.Component<Props, State> {
 
               Config.newLat = parseFloat(String(store.lat))
               Config.newLon = parseFloat(String(store.lon))
+              Config.newStoreId = store.store_id
               this.props.navigation.navigate('StoresMap')
             }}>
             <View style={styles.distanceWrapper}>

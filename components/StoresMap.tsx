@@ -158,6 +158,7 @@ export default class StoreMap extends React.Component<Props, State> {
     toastMessage: '',
     geolocationProcessing: true
   }
+  referenceObject = {}
   exitAllow = false
   locationWatcher: number | null = null
   map: Map | null = null
@@ -177,12 +178,19 @@ export default class StoreMap extends React.Component<Props, State> {
   focusListener = this.props.navigation.addListener('didFocus', () => {
     Config.log(
       3,
-      'StoreMap: didFocus. Config.lat: ',
-      Config.lat,
-      'lon: ',
-      Config.lon
+      'StoreMap: didFocus. Config.newLat: ',
+      Config.newLat,
+      'newLon: ',
+      Config.newLon,
+      'newStoreId: ',
+      Config.newStoreId
     )
-    if (Config.newLat !== 0 && Config.newLon !== 0 && this.map) {
+    if (
+      Config.newLat !== 0 &&
+      Config.newLon !== 0 &&
+      Config.newStoreId !== 0 &&
+      this.map
+    ) {
       this.map.getMapRef().animateToRegion(
         {
           latitude: Config.newLat,
@@ -192,6 +200,10 @@ export default class StoreMap extends React.Component<Props, State> {
         },
         1000
       )
+      setTimeout(() => {
+        this.referenceObject[Config.newStoreId.toString()].showCallout()
+        Config.newStoreId = 0 // cleaning pointer after showling callout
+      }, 1100)
       Config.newLat = 0
       Config.newLon = 0
     }
@@ -417,6 +429,9 @@ export default class StoreMap extends React.Component<Props, State> {
     return (
       <Marker
         key={pin.id}
+        ref={ref => {
+          this.referenceObject[pin.id.toString()] = ref
+        }}
         title={pin.name}
         description={pin.numOffers + ' ' + Config.i18n('storeOffers')}
         coordinate={pin.location}
