@@ -1,0 +1,3 @@
+[submodule "components/models"]
+	path = components/models
+	url = https://gitlab.com/CharlesThomasJohnson/damogo-models.git
