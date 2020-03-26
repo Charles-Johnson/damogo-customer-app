@@ -9,7 +9,8 @@ import {
   Dimensions,
   Alert,
   StyleSheet,
-  Platform
+  Platform,
+  KeyboardAvoidingView
 } from 'react-native'
 
 import firebase from 'react-native-firebase'
@@ -23,6 +24,7 @@ import Lang from './common/Lang'
 import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
+import DGLanguageToggle from './common/DGLanguageToggle'
 
 export default class Settings extends React.Component {
   static navigationOptions = {header: null}
@@ -32,7 +34,8 @@ export default class Settings extends React.Component {
     oldPassword: '',
     newPassword: '',
     confirmPassword: '',
-    refreshing: false
+    refreshing: false,
+    toggleRefresh: false
   }
 
   toggleLanguage = () => {
@@ -227,128 +230,55 @@ export default class Settings extends React.Component {
       scaleUpSwitch = {transform: [{scaleX: 1.25}, {scaleY: 1.25}]}
     }
 
+    const keyboardAvoid = Platform.OS === 'ios'
+    // return (
+    //   <DGLanguageToggle
+    //     textStyle={{
+    //       color: Styles.colors.textBlue,
+    //       borderColor: Styles.colors.textBlue
+    //     }}
+    //     onToggle={() => {
+    //       this.setState({toggleRefresh: !this.state.toggleRefresh})
+    //     }}
+    //   />
+    // )
     return (
       <View style={Styles.common.mainContainer}>
         <Header style={styles.headerText} title={thisName} left="back" />
-        <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
-          <View style={styles.body}>
-            <View style={styles.notificationWrapper}>
-              <DGText style={styles.sectionText}>
-                {Config.i18n('settingsLanguageTitle')}
-              </DGText>
-              <View style={styles.languageToggleWrapper}>
+        <View style={styles.body}>
+          <DGLanguageToggle
+            textStyle={{
+              color: Styles.colors.textBlue,
+              borderColor: Styles.colors.textBlue
+            }}
+            onToggle={() => {
+              this.setState({toggleRefresh: !this.state.toggleRefresh})
+            }}
+          />
+          <View style={styles.notificationWrapper}>
+            <DGText style={styles.sectionText}>
+              {Config.i18n('settingsNotificationsTitle')}
+            </DGText>
+            <View style={styles.settingsRowWrapper}>
+              <View style={styles.settingsTextWrapper}>
                 <DGText style={styles.settingsText}>
-                  {Config.i18n('settingsLanguageText')}
+                  {Config.i18n('settingsNotificationsEnable')}
                 </DGText>
-                <TouchableOpacity onPress={this.toggleLanguage}>
-                  <DGText style={styles.languageToggle}>
-                    {Config.lang === 'en' ? Lang.ko.name : Lang.en.name}
-                  </DGText>
-                </TouchableOpacity>
               </View>
+              <Switch
+                onValueChange={this.changeNotification}
+                thumbColor={Styles.colors.buttonBackground}
+                trackColor={{
+                  false: Styles.colors.disabledGrey,
+                  true: 'limegreen'
+                }}
+                ios_backgroundColor={Styles.colors.disabledGrey}
+                style={scaleUpSwitch}
+                value={this.state.enableNotifications}
+              />
             </View>
-            <View style={styles.notificationWrapper}>
-              <DGText style={styles.sectionText}>
-                {Config.i18n('settingsNotificationsTitle')}
-              </DGText>
-              <View style={styles.settingsRowWrapper}>
-                <View style={styles.settingsTextWrapper}>
-                  <DGText style={styles.settingsText}>
-                    {Config.i18n('settingsNotificationsEnable')}
-                  </DGText>
-                </View>
-                <View style={styles.settingsSwitchWrapper}>
-                  <Switch
-                    onValueChange={this.changeNotification}
-                    thumbColor={Styles.colors.buttonBackground}
-                    trackColor={{
-                      false: Styles.colors.disabledGrey,
-                      true: 'limegreen'
-                    }}
-                    ios_backgroundColor={Styles.colors.disabledGrey}
-                    style={scaleUpSwitch}
-                    value={this.state.enableNotifications}
-                  />
-                </View>
-              </View>
-              <View style={styles.notificationWrapper}>
-                {/* <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText> */}
-                {/* <View style={styles.languageToggleWrapper}> */}
-                {/* <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText> */}
-                {/* <TouchableOpacity onPress={this.reauthenticate}> */}
-                {/* <DGText style={styles.deleteAcc}>Delete account</DGText>
-                                </TouchableOpacity> */}
-                {/* </View> */}
-              </View>
-              {/* <View style={styles.notificationWrapper}>
-                                <DGText style={styles.sectionText}>{"PAYMENT OPTIONS"}</DGText>
-                                <View style={styles.languageToggleWrapper}>
-                                    <DGText style={styles.settingsText}>{"Coming Soon"}</DGText>
-                                    <TouchableOpacity onPress={this.toggleLanguage}>
-                                        <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
-                                    </TouchableOpacity>
-                                </View>
-                            </View> */}
-              {/* <View style={styles.settingsRowWrapper}>
-                                <View style={styles.settingsTextWrapper}>
-                                    <DGText style={styles.settingsText}>{Config.i18n("settingsNotificationsMute")}</DGText>
-                                </View>
-                                <View style={styles.settingsSwitchWrapper}>
-                                    <Switch
-                                        onValueChange={(val) => { this.changeMute(val); }}
-                                        thumbColor={Styles.colors.buttonBackground}
-                                        trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
-                                        ios_backgroundColor={Styles.colors.disabledGrey}
-                                        style={scaleUpSwitch}
-                                        value={this.state.muteNotifications}
-                                    />
-                                </View>
-                            </View> */}
-            </View>
-            {/* <View style={styles.passwordWrapper}>
-                            <DGText style={styles.sectionText}>{Config.i18n("settingsChangePasswordTitle")}</DGText>
-                            <DGText style={styles.settingsText}>{Config.i18n("settingsChangePasswordText")}</DGText>
-                            <DGTextInput
-                                placeholder={Config.i18n("settingsChangePasswordOld")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                onChangeText={(inStr) => { this.setState({ oldPassword: inStr }); }}
-                                onEndEditing={() => this.setState({ oldPassword: this.state.oldPassword.trim() })}
-                                value={this.state.oldPassword}
-                                autoCapitalize='none'
-                            />
-                            <DGTextInput
-                                placeholder={Config.i18n("settingsChangePasswordNew")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                onChangeText={(inStr) => { this.setState({ newPassword: inStr }); }}
-                                onEndEditing={() => this.setState({ newPassword: this.state.newPassword.trim() })}
-                                value={this.state.newPassword}
-                                autoCapitalize='none'
-                            />
-                            <DGTextInput
-                                placeholder={Config.i18n("settingsChangePasswordConfirm")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                onChangeText={(inStr) => { this.setState({ confirmPassword: inStr }); }}
-                                onEndEditing={() => this.setState({ confirmPassword: this.state.confirmPassword.trim() })}
-                                value={this.state.confirmPassword}
-                                autoCapitalize='none'
-                            />
-                            <TouchableOpacity
-                                style={styles.buttonWrapper}
-                                onPress={this.reauthenticate}>
-                                <DGText style={styles.buttonText}>{Config.i18n("settingsChangePasswordButton")}</DGText>
-                            </TouchableOpacity>
-                        </View> */}
           </View>
-        </ScrollView>
+        </View>
         {refreshSpinner}
       </View>
     )
@@ -370,7 +300,7 @@ const styles = StyleSheet.create({
   },
   deleteAcc: {color: 'red'},
   notificationWrapper: {
-    marginTop: 20
+    marginTop: '15%'
   },
   sectionText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -382,7 +312,8 @@ const styles = StyleSheet.create({
     marginTop: 10
   },
   settingsTextWrapper: {
-    flex: 1
+    flex: 1,
+    justifyContent: 'center'
   },
   settingsText: {
     fontSize: 14
