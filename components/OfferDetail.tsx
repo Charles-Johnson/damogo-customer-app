@@ -781,6 +781,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               })
               Config.newLat = offer.store.lat
               Config.newLon = offer.store.lon
+              Config.newStoreId = offer.store.store_id
               this.props.navigation.navigate('StoresMap')
             }}>
             <View>

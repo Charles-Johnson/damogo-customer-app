@@ -126,6 +126,7 @@ class Config {
   // Other data that's not part of the user data
   newLat = 0
   newLon = 0
+  newStoreId = 0
   lat = 0
   lon = 0
   granted: boolean = false
@@ -402,7 +403,7 @@ class Config {
         ' inKey:',
         inKey
       )
-      return ''
+      return `${inKey} MISS`
     }
   }
 
