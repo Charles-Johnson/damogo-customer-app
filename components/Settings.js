@@ -1,17 +1,5 @@
 import React from 'react'
-import {
-  View,
-  ScrollView,
-  // Text,
-  // TextInput,
-  TouchableOpacity,
-  Switch,
-  Dimensions,
-  Alert,
-  StyleSheet,
-  Platform,
-  KeyboardAvoidingView
-} from 'react-native'
+import {View, Switch, Alert, StyleSheet, Platform} from 'react-native'
 
 import firebase from 'react-native-firebase'
 
@@ -20,7 +8,6 @@ import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
-import Lang from './common/Lang'
 import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
@@ -218,7 +205,7 @@ export default class Settings extends React.Component {
     const thisName = this.props.navigation.state.params.name
 
     // Need to use Dimensions for the ScrollView crappiness.
-    const fullWidth = Dimensions.get('window').width //full width
+    // const fullWidth = Dimensions.get('window').width //full width
 
     let refreshSpinner = null
     if (this.state.refreshing) {
@@ -230,18 +217,6 @@ export default class Settings extends React.Component {
       scaleUpSwitch = {transform: [{scaleX: 1.25}, {scaleY: 1.25}]}
     }
 
-    const keyboardAvoid = Platform.OS === 'ios'
-    // return (
-    //   <DGLanguageToggle
-    //     textStyle={{
-    //       color: Styles.colors.textBlue,
-    //       borderColor: Styles.colors.textBlue
-    //     }}
-    //     onToggle={() => {
-    //       this.setState({toggleRefresh: !this.state.toggleRefresh})
-    //     }}
-    //   />
-    // )
     return (
       <View style={Styles.common.mainContainer}>
         <Header style={styles.headerText} title={thisName} left="back" />
