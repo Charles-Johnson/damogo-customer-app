@@ -42,9 +42,9 @@ export function fetchJson(
           response.text().then(bodyText => {
             if (bodyText !== null && bodyText !== '') {
               try {
-                let bodyObj = JSON.parse(bodyText)
-                if (bodyObj.status === 'OK') {
-                  resolve(bodyObj.result)
+                let body_obj = JSON.parse(bodyText)
+                if (body_obj.status === 'OK') {
+                  resolve(body_obj.result)
                 } else {
                   reject(bodyText)
                 }
