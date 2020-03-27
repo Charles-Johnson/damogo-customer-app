@@ -475,13 +475,6 @@ class Config {
       new Error('This language is already active or does not exist')
     )
   }
-  toggleLanguage() {
-    if (this.lang === 'en') {
-      return this.setToStorage('lang', 'ko')
-    } else {
-      return this.setToStorage('lang', 'en')
-    }
-  }
 
   // =======================================================================
   // CONFIG STATE

@@ -25,40 +25,6 @@ export default class Settings extends React.Component {
     toggleRefresh: false
   }
 
-  toggleLanguage = () => {
-    this.setState({refreshing: true})
-
-    Config.toggleLanguage()
-      .then(() => {
-        this.setState({refreshing: false})
-        // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
-
-        ApiConn.changeLanguage()
-          .then(() => {
-            Config.log(5, 'Settings: toggleLanguage: changeLanguage: UPDATED!')
-            // ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
-          })
-          .catch(error => {
-            // this.setState({ refreshing: false, });
-            Analytics.trackEvent('ERROR', {
-              'toggleLanguage: changeLanguage': JSON.stringify(error)
-            })
-            Config.log(
-              1,
-              'Settings: toggleLanguage: changeLanguage: ERROR:',
-              error
-            )
-          }) // Not gonna wait for this one
-
-        ApiConn.getStores([]) // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
-      })
-      .catch(error => {
-        Analytics.trackEvent('ERROR', {toggleLanguage: JSON.stringify(error)})
-        this.setState({refreshing: false})
-        this.log(5, 'Config: toggleLanguage: error:', error)
-      })
-  }
-
   changePasswordPressed = () => {
     Config.log(3, 'Settings: changePasswordPressed.')
 
@@ -201,9 +167,6 @@ export default class Settings extends React.Component {
     Config.log(3, 'Settings: render.')
     // Config.log(5, "Faq: render: this.props:", this.props);
 
-    // const thisName = "FAQ";
-    const thisName = this.props.navigation.state.params.name
-
     // Need to use Dimensions for the ScrollView crappiness.
     // const fullWidth = Dimensions.get('window').width //full width
 
@@ -218,8 +181,16 @@ export default class Settings extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
+      <View
+        style={[
+          Styles.common.mainContainer,
+          {backgroundColor: Styles.colors.lightGrey}
+        ]}>
+        <Header
+          style={styles.headerText}
+          title={Config.i18n('drawerItemSettings')}
+          left="back"
+        />
         <View style={styles.body}>
           <DGLanguageToggle
             textStyle={{
@@ -262,10 +233,10 @@ export default class Settings extends React.Component {
 
 const styles = StyleSheet.create({
   body: {
-    flex: 1,
+    // flex: 1,
     width: '100%',
-    padding: 20,
-    backgroundColor: Styles.colors.lightGrey
+    padding: 20
+    // backgroundColor: Styles.colors.lightGrey
     // backgroundColor: 'pink',
   },
   languageToggleWrapper: {
