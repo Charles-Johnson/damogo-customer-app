@@ -181,7 +181,11 @@ export default class Settings extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
+      <View
+        style={[
+          Styles.common.mainContainer,
+          {backgroundColor: Styles.colors.lightGrey}
+        ]}>
         <Header
           style={styles.headerText}
           title={Config.i18n('drawerItemSettings')}
@@ -229,10 +233,10 @@ export default class Settings extends React.Component {
 
 const styles = StyleSheet.create({
   body: {
-    flex: 1,
+    // flex: 1,
     width: '100%',
-    padding: 20,
-    backgroundColor: Styles.colors.lightGrey
+    padding: 20
+    // backgroundColor: Styles.colors.lightGrey
     // backgroundColor: 'pink',
   },
   languageToggleWrapper: {
