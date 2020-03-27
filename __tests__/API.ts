@@ -32,21 +32,19 @@ describe('Typechecking backend APIs', () => {
   )
   test('damogo_cust/store/get_stores', async () => {
     // Don't filter stores. Need to check that all stores returned are of correct type
-    storesPromise = testableGetStores(true, {}, '', apiConfig)
+    storesPromise = testableGetStores({}, '', apiConfig)
     await storesPromise
   })
   test('damogo_cust/store/get_store_by_id', async () => {
     const stores = await storesPromise
     await Promise.all(
-      stores.map(store => testableGetStoreById(true, store.store_id, apiConfig))
+      stores.map(store => testableGetStoreById(store.store_id, apiConfig))
     )
   })
   test('damogo_cust/store/get_store_info', async () => {
     const stores = await storesPromise
     storeOffersPromise = Promise.all(
-      stores.map(store =>
-        testableGetStoreOffers(true, store.store_id, apiConfig)
-      )
+      stores.map(store => testableGetStoreOffers(store.store_id, apiConfig))
     )
     await storeOffersPromise
   })
@@ -57,7 +55,6 @@ describe('Typechecking backend APIs', () => {
         Promise.all(
           storeOffer.offers.map(offer => {
             return testableGetOfferDetails(
-              true,
               storeOffer.store.store_id,
               offer.product_id,
               undefined,

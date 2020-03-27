@@ -69,14 +69,12 @@ const StoreItem = (props: Props) => {
           />
           <View style={styles.distanceWrapper}>
             <MapIcon width={12} height={12} style={styles.mapIcon} />
-            <DGText style={styles.locationName} numberOfLines={2}>
+            <DGText style={styles.locationName} numberOfLines={1}>
               {item.postal_address}
             </DGText>
             <DGText style={styles.tileNumbersText}>
               {item.distance > 99 ? '99+' : item.distance.toFixed(1)}
-            </DGText>
-            <DGText style={styles.storeDistance}>
-              {Config.i18n('storeDistance')}
+              {' ' + Config.i18n('storeDistance')}
             </DGText>
           </View>
           <View style={styles.itemPriceWrapper}>
@@ -166,8 +164,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: '-10%',
     borderWidth: 2,
-    borderColor: '#FFF',
-    opacity: 0.75
+    borderColor: '#FFF'
   },
   thisItemNoItemsOverlay: {
     position: 'absolute',
@@ -272,7 +269,7 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   detailsFooter: {
-    paddingTop: 5
+    paddingTop: 10
   },
   upperRow: {},
   lowerRow: {
@@ -344,7 +341,7 @@ const styles = StyleSheet.create({
     left: 10,
     paddingHorizontal: 10,
     flexDirection: 'row',
-    width: '35%'
+    width: '30%'
   },
   mapIcon: {
     transform: [{translateX: -3}, {translateY: -1}]

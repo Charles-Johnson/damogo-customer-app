@@ -1,16 +1,5 @@
 import React from 'react'
-import {
-  View,
-  ScrollView,
-  // Text,
-  // TextInput,
-  TouchableOpacity,
-  Switch,
-  Dimensions,
-  Alert,
-  StyleSheet,
-  Platform
-} from 'react-native'
+import {View, Switch, Alert, StyleSheet, Platform} from 'react-native'
 
 import firebase from 'react-native-firebase'
 
@@ -19,10 +8,10 @@ import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
-import Lang from './common/Lang'
 import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
+import DGLanguageToggle from './common/DGLanguageToggle'
 
 export default class Settings extends React.Component {
   static navigationOptions = {header: null}
@@ -32,41 +21,8 @@ export default class Settings extends React.Component {
     oldPassword: '',
     newPassword: '',
     confirmPassword: '',
-    refreshing: false
-  }
-
-  toggleLanguage = () => {
-    this.setState({refreshing: true})
-
-    Config.toggleLanguage()
-      .then(() => {
-        this.setState({refreshing: false})
-        // Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "SplashScreen" })], 0);
-
-        ApiConn.changeLanguage()
-          .then(() => {
-            Config.log(5, 'Settings: toggleLanguage: changeLanguage: UPDATED!')
-            // ApiConn.getStores([]);  // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
-          })
-          .catch(error => {
-            // this.setState({ refreshing: false, });
-            Analytics.trackEvent('ERROR', {
-              'toggleLanguage: changeLanguage': JSON.stringify(error)
-            })
-            Config.log(
-              1,
-              'Settings: toggleLanguage: changeLanguage: ERROR:',
-              error
-            )
-          }) // Not gonna wait for this one
-
-        ApiConn.getStores([]) // To force refresh of AllStores and StoresMap's FlatLists. Ugly. Don't want to create another dispatcher. Fix with redux.
-      })
-      .catch(error => {
-        Analytics.trackEvent('ERROR', {toggleLanguage: JSON.stringify(error)})
-        this.setState({refreshing: false})
-        this.log(5, 'Config: toggleLanguage: error:', error)
-      })
+    refreshing: false,
+    toggleRefresh: false
   }
 
   changePasswordPressed = () => {
@@ -211,11 +167,8 @@ export default class Settings extends React.Component {
     Config.log(3, 'Settings: render.')
     // Config.log(5, "Faq: render: this.props:", this.props);
 
-    // const thisName = "FAQ";
-    const thisName = this.props.navigation.state.params.name
-
     // Need to use Dimensions for the ScrollView crappiness.
-    const fullWidth = Dimensions.get('window').width //full width
+    // const fullWidth = Dimensions.get('window').width //full width
 
     let refreshSpinner = null
     if (this.state.refreshing) {
@@ -228,127 +181,50 @@ export default class Settings extends React.Component {
     }
 
     return (
-      <View style={Styles.common.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
-        <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
-          <View style={styles.body}>
-            <View style={styles.notificationWrapper}>
-              <DGText style={styles.sectionText}>
-                {Config.i18n('settingsLanguageTitle')}
-              </DGText>
-              <View style={styles.languageToggleWrapper}>
+      <View
+        style={[
+          Styles.common.mainContainer,
+          {backgroundColor: Styles.colors.lightGrey}
+        ]}>
+        <Header
+          style={styles.headerText}
+          title={Config.i18n('drawerItemSettings')}
+          left="back"
+        />
+        <View style={styles.body}>
+          <DGLanguageToggle
+            textStyle={{
+              color: Styles.colors.textBlue,
+              borderColor: Styles.colors.textBlue
+            }}
+            onToggle={() => {
+              this.setState({toggleRefresh: !this.state.toggleRefresh})
+            }}
+          />
+          <View style={styles.notificationWrapper}>
+            <DGText style={styles.sectionText}>
+              {Config.i18n('settingsNotificationsTitle')}
+            </DGText>
+            <View style={styles.settingsRowWrapper}>
+              <View style={styles.settingsTextWrapper}>
                 <DGText style={styles.settingsText}>
-                  {Config.i18n('settingsLanguageText')}
+                  {Config.i18n('settingsNotificationsEnable')}
                 </DGText>
-                <TouchableOpacity onPress={this.toggleLanguage}>
-                  <DGText style={styles.languageToggle}>
-                    {Config.lang === 'en' ? Lang.ko.name : Lang.en.name}
-                  </DGText>
-                </TouchableOpacity>
               </View>
+              <Switch
+                onValueChange={this.changeNotification}
+                thumbColor={Styles.colors.buttonBackground}
+                trackColor={{
+                  false: Styles.colors.disabledGrey,
+                  true: 'limegreen'
+                }}
+                ios_backgroundColor={Styles.colors.disabledGrey}
+                style={scaleUpSwitch}
+                value={this.state.enableNotifications}
+              />
             </View>
-            <View style={styles.notificationWrapper}>
-              <DGText style={styles.sectionText}>
-                {Config.i18n('settingsNotificationsTitle')}
-              </DGText>
-              <View style={styles.settingsRowWrapper}>
-                <View style={styles.settingsTextWrapper}>
-                  <DGText style={styles.settingsText}>
-                    {Config.i18n('settingsNotificationsEnable')}
-                  </DGText>
-                </View>
-                <View style={styles.settingsSwitchWrapper}>
-                  <Switch
-                    onValueChange={this.changeNotification}
-                    thumbColor={Styles.colors.buttonBackground}
-                    trackColor={{
-                      false: Styles.colors.disabledGrey,
-                      true: 'limegreen'
-                    }}
-                    ios_backgroundColor={Styles.colors.disabledGrey}
-                    style={scaleUpSwitch}
-                    value={this.state.enableNotifications}
-                  />
-                </View>
-              </View>
-              <View style={styles.notificationWrapper}>
-                {/* <DGText style={styles.sectionText}>{Config.i18n("settingsLanguageTitle")}</DGText> */}
-                {/* <View style={styles.languageToggleWrapper}> */}
-                {/* <DGText style={styles.settingsText}>{Config.i18n("settingsLanguageText")}</DGText> */}
-                {/* <TouchableOpacity onPress={this.reauthenticate}> */}
-                {/* <DGText style={styles.deleteAcc}>Delete account</DGText>
-                                </TouchableOpacity> */}
-                {/* </View> */}
-              </View>
-              {/* <View style={styles.notificationWrapper}>
-                                <DGText style={styles.sectionText}>{"PAYMENT OPTIONS"}</DGText>
-                                <View style={styles.languageToggleWrapper}>
-                                    <DGText style={styles.settingsText}>{"Coming Soon"}</DGText>
-                                    <TouchableOpacity onPress={this.toggleLanguage}>
-                                        <DGText style={styles.languageToggle}>{(Config.lang === "en") ? Config.i18n("name_ko") : Config.i18n("name_en")}</DGText>
-                                    </TouchableOpacity>
-                                </View>
-                            </View> */}
-              {/* <View style={styles.settingsRowWrapper}>
-                                <View style={styles.settingsTextWrapper}>
-                                    <DGText style={styles.settingsText}>{Config.i18n("settingsNotificationsMute")}</DGText>
-                                </View>
-                                <View style={styles.settingsSwitchWrapper}>
-                                    <Switch
-                                        onValueChange={(val) => { this.changeMute(val); }}
-                                        thumbColor={Styles.colors.buttonBackground}
-                                        trackColor={{ false: Styles.colors.disabledGrey, true: 'limegreen', }}
-                                        ios_backgroundColor={Styles.colors.disabledGrey}
-                                        style={scaleUpSwitch}
-                                        value={this.state.muteNotifications}
-                                    />
-                                </View>
-                            </View> */}
-            </View>
-            {/* <View style={styles.passwordWrapper}>
-                            <DGText style={styles.sectionText}>{Config.i18n("settingsChangePasswordTitle")}</DGText>
-                            <DGText style={styles.settingsText}>{Config.i18n("settingsChangePasswordText")}</DGText>
-                            <DGTextInput
-                                placeholder={Config.i18n("settingsChangePasswordOld")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                onChangeText={(inStr) => { this.setState({ oldPassword: inStr }); }}
-                                onEndEditing={() => this.setState({ oldPassword: this.state.oldPassword.trim() })}
-                                value={this.state.oldPassword}
-                                autoCapitalize='none'
-                            />
-                            <DGTextInput
-                                placeholder={Config.i18n("settingsChangePasswordNew")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                onChangeText={(inStr) => { this.setState({ newPassword: inStr }); }}
-                                onEndEditing={() => this.setState({ newPassword: this.state.newPassword.trim() })}
-                                value={this.state.newPassword}
-                                autoCapitalize='none'
-                            />
-                            <DGTextInput
-                                placeholder={Config.i18n("settingsChangePasswordConfirm")}
-                                placeholderTextColor={Styles.colors.textInputPlaceholder}
-                                maxLength={36}
-                                secureTextEntry={true}  // Obscures the letters (*'s).
-                                textContentType="password"  // Allows autoentry of password from iOS keychain.
-                                onChangeText={(inStr) => { this.setState({ confirmPassword: inStr }); }}
-                                onEndEditing={() => this.setState({ confirmPassword: this.state.confirmPassword.trim() })}
-                                value={this.state.confirmPassword}
-                                autoCapitalize='none'
-                            />
-                            <TouchableOpacity
-                                style={styles.buttonWrapper}
-                                onPress={this.reauthenticate}>
-                                <DGText style={styles.buttonText}>{Config.i18n("settingsChangePasswordButton")}</DGText>
-                            </TouchableOpacity>
-                        </View> */}
           </View>
-        </ScrollView>
+        </View>
         {refreshSpinner}
       </View>
     )
@@ -357,10 +233,10 @@ export default class Settings extends React.Component {
 
 const styles = StyleSheet.create({
   body: {
-    flex: 1,
+    // flex: 1,
     width: '100%',
-    padding: 20,
-    backgroundColor: Styles.colors.lightGrey
+    padding: 20
+    // backgroundColor: Styles.colors.lightGrey
     // backgroundColor: 'pink',
   },
   languageToggleWrapper: {
@@ -370,7 +246,7 @@ const styles = StyleSheet.create({
   },
   deleteAcc: {color: 'red'},
   notificationWrapper: {
-    marginTop: 20
+    marginTop: '15%'
   },
   sectionText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -382,7 +258,8 @@ const styles = StyleSheet.create({
     marginTop: 10
   },
   settingsTextWrapper: {
-    flex: 1
+    flex: 1,
+    justifyContent: 'center'
   },
   settingsText: {
     fontSize: 14

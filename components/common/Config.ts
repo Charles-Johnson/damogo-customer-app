@@ -10,6 +10,7 @@ import {Navigation} from '../StoreOffers'
 import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
+import {isObj} from '../utils/objectUtils'
 
 export type Notification = {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -385,10 +386,10 @@ class Config {
 
   // Gets strings for the language of the given key.
   i18n = (inKey: SimpleKey, inParams?: string[]): string => {
-    if (Lang[this.lang] && Lang[this.lang][inKey]) {
+    if (isObj(Lang[this.lang]) && Lang[this.lang].hasOwnProperty(inKey)) {
       let currString = Lang[this.lang][inKey]
 
-      if (inParams && typeof currString !== 'object') {
+      if (Array.isArray(inParams) && typeof currString !== 'object') {
         for (let i = 0; i < inParams.length; i++) {
           currString = currString.replace('{{' + i + '}}', inParams[i])
         }
@@ -474,13 +475,6 @@ class Config {
     return Promise.reject(
       new Error('This language is already active or does not exist')
     )
-  }
-  toggleLanguage() {
-    if (this.lang === 'en') {
-      return this.setToStorage('lang', 'ko')
-    } else {
-      return this.setToStorage('lang', 'en')
-    }
   }
 
   // =======================================================================

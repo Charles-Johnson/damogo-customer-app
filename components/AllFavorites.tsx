@@ -148,10 +148,6 @@ const AllFavorites = (props: Props) => {
     }
   }
 
-  const favoritePressed = (inStoreId: number) => {
-    setAllFavorites(prev => prev.filter(fav => fav.store_id !== inStoreId))
-  }
-
   const refreshList = () => {
     Config.log(3, 'AllFavorites: refreshList.')
     setRefreshing(true)
@@ -193,13 +189,7 @@ const AllFavorites = (props: Props) => {
           }}
           {...{item, navigation}}
           rightIcon={renderRightTopIcon()}
-          leftIcon={
-            <Favourites
-              style={styles.favoritesWrapper}
-              store={item}
-              onComplete={() => favoritePressed(item.store_id)}
-            />
-          }
+          leftIcon={<Favourites style={styles.favoritesWrapper} store={item} />}
         />
       </View>
     )

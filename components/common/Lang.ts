@@ -752,7 +752,195 @@ const lang: {
     signUpCheckFullName: '성명이 비면 안 됩니다',
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
-  id: {}
+  id: {
+    discoverTab: 'Masuk tanpa login',
+    listTab: 'Mitra buat kamu',
+    mapTab: 'Peta',
+    likeTab: 'Favorit kamu',
+    moreTab: 'Lebih lanjut',
+    shareMessage:
+      'Makasih kak! Mari ajak lebih banyak orang untuk bergabung bersama kami! \n{{0}}',
+    buttonOk: 'Ok',
+    buttonCancel: 'Batalkan',
+    buttonPay: 'Bayar',
+    pleasePickUp: 'Mohon di pick-up itemnya kak!',
+    //Time
+    Today: 'Hari ini',
+    Tomorrow: 'Besuk',
+    Monday: 'Senin',
+    Tuesday: 'Selasa',
+    Wednesday: 'Rabu',
+    Thursday: 'Kamis',
+    Friday: 'Jumat',
+    Saturday: 'Sabtu',
+    Sunday: 'Minggu',
+    // Carousel
+    carouselheader1: 'Pasang Pengingat Alarm',
+    carouselbody1:
+      'Dengan menekan tombol hati, Kakak akan menjadi orang pertama yang tahu saat mitra kami upload item baru!',
+    carouselheader2: 'Konfirmasi waktu pick-up',
+    carouselbody2:
+      'Bayar langsung melalui aplikasi, dan ambil item-nya kak sesuai waktu pick-up yang tertera!',
+    carouselheader3: 'Nota pembayaran slider',
+    carouselbody3:
+      'Kakak cukup datang ke gerai toko, tunjukin slider pembayaran notanya, and that’s it! Simpel kan?',
+    // Phone Login
+    phoneLoginHeader: 'Mau Makan Apa Hari Ini?',
+    phoneLoginDescription: 'Login dulu yuk.',
+    phoneLoginPhonePlaceholder: '08123456789',
+    phoneLoginOTPPlaceholder: 'Kata sandi minimum 6 karakter',
+    phoneLoginSendOTP: 'Kode konfirmasi terkirim',
+    phoneLoginResendOTP: 'Kirim ulang kode',
+    phoneLoginMoreLogin: 'Atau login dengan',
+    phoneLoginAgreement:
+      'Dengan mendaftarkan diri atau login, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi kami.',
+    phoneLoginGuest: 'Masuk tanpa login',
+    phoneLoginCountryPlaceholder: 'Pilih negara dan kode negara kamu',
+    // Email Login
+    emailLoginHeader: 'Login dengan email',
+    emailLoginDescription: 'Login dulu deh kak 😊.',
+    emailLoginEmail: 'email',
+    emailLoginEmailPlaceholder: 'damogo@com',
+    emailLoginPassword: 'Kata sandi',
+    emailLoginPasswordPlaceholder: 'Masukkan kata sandi minimum 8 digit',
+    emailLoginForgotPassword: 'Lupa kata sandinya ya? ☹',
+    emailLoginButton: 'Masuk',
+    emailLoginSignup: 'Registrasi akun baru',
+    // Email Sign Up
+    signUpHeader: 'Registrasi akun baru',
+    signUpDescription: 'Registrasi dulu baru bisa pakai fitur ini.',
+    signUpName: 'Nama Kakak',
+    signUpNamePlaceholder: 'Bambang Kim',
+    signUpEmail: 'Email',
+    signUpEmailPlaceholder: 'damogo@com',
+    signUpPassword: 'Kata sandi',
+    signUpPasswordPlaceholder: ' Masukkan kata sandi minimum 8 digit ',
+    signUpPasswordConfirm: 'Konfirmasi kata sandi',
+    signUpPasswordConfirmPlaceholder: ' Masukkan kata sandi minimum 8 digit ',
+    signUpAgreement1: '(Wajib) Saya menyetujui Ketentuan Layanan DamoGO.',
+    signUpAgreement2: '(Wajib) Saya menyetujui Kebijakan Privasi DamoGO.',
+    signUpButton: 'Registrasi lalu masuk ke App',
+    signUpWarning: 'Salah format kak ☹',
+    // Discover
+    discoverFreshFood: 'Mitra terbaru kami',
+    discoverNearbyFood: 'Gokil, mitra terdekat dari kakak nih',
+    discoverPopularFood: 'Mitra paling hits',
+    discoverBanner: 'Konten mantab buat kamu',
+    discoverMore: 'Pelajari lebih tentang aplikasi DamoGO…',
+    // Pick Location
+    pickLocationHeader: 'Pilih lokasi untuk melihat makanan yang tersedia',
+    pickLocationSearchPlaceholder:
+      'Ketik kota, nama jalan, atau alamat yang kakak cari',
+    pickLocationChangeAddressType: 'Cari berdasarkan alamat',
+    pickLocationButton: 'Gunakan lokasi ini',
+    // Store Offers
+    storeFollow: 'follow',
+    storeFollowing: 'following',
+    storeFoodSafetyTitle: 'Informasi keamanaan makanan',
+    storeFoodSafetyBody1: '- Segera mengonsumsi produk setelah pembelian.',
+    storeFoodSafetyBody2:
+      '- Saat menyimpan produk, silahkan disimpan di bawah 5 derajat celcius dan segera dikonsumsi dalam jangka waktu 24 jam.',
+    storeFoodSafetyBody3:
+      '- Untuk mendapatkan rasa dan tekstur lebih baik, silahkan dipanaskan dalam suhu 75 derajat celcius atau lebih.',
+    storeMenu: 'Menu',
+    storeAbout: 'Informasi Mitra',
+    storeAboutBodyTitle: 'Sekilas tentang kami',
+    storeMoreInfoTitle: 'Informasi Mitra',
+    storeAddToCart: 'Taruh dalam Shopping cart',
+    storeOutOfStock: 'Yah stok habis..',
+    storeImageLoading: 'Foto lezat sedang kami persiapkan!',
+    // Offer Details
+    offerDetailsPickUpTime: 'jam pick up',
+    offerDetailsAddToCart: 'Tambah ke Shopping cart',
+    offerDetailsBuyNow: 'Langsung beli ',
+    offerDetailsInformation: 'Informasi',
+    offerDetailsDisclaimerTitle: 'Disclaimer',
+    offerDetailsDisclaimerBody:
+      'Kakak bertanggung jawab untuk memahami "Disclaimer" yang tercantum di halaman aplikasi DamoGO terhadap logistik yang aman, penyimpanan, serta konsumsi produk yang Kakak beli. Mitra kami tidak akan bertanggung jawab atas segala kerusakan yang ditimbulkan oleh Pengguna atau pihak ketiga mana pun karena logistik, penyimpanan, konsumsi, atau perubahan barang di luar tempat usaha Mitra kami, kecuali ada kelalaian atau kesalahan yang dilakukan secara sengaja. ',
+    offerDetailsDisclaimerCheckBox: 'Setuju',
+    // Checkout
+    checkoutTitle: 'Shopping cart',
+    checkoutlistTitle: 'Riwayat pemesanan',
+    checkoutAddMore: 'Beli lebih banyak',
+    checkoutTotal: 'Total harga',
+    checkoutFDKorean: '',
+    checkoutFDForeign: '',
+    // listTab
+    listSearchPlaceholder: 'Cari restoran, atau makanan disini!', // langsung cari restoran atau makanan yang Kakak mau
+    // Filter
+    filterTitle: 'Filter',
+    filterTypeTitle: 'Jenis restoran',
+    filterTypeRest: 'Restoran',
+    filterTypeCafe: 'Kafe',
+    filterTypeBake: 'Bakery',
+    filterTypeMart: 'Minimarket',
+    filterTypeGroc: 'Swalayan',
+    filterTypeOther: 'Lain-lain', //?
+    filterOptionTitle: 'Jenis makanan',
+    filterOptionVegan: 'Vegan',
+    filterOptionVegeterian: 'Vegetarian',
+    filterSelectTitle: 'Lihat pilihan',
+    filterSelectOnlyOffers: 'Tampilkan mitra yang sedang aktif',
+    // Map
+    mapNoticeTitle:
+      'Wait! Klik deh tombol hati untuk langsung menerima pemberitahuan begitu toko favorit Kakak upload makanan baru.',
+    // Favorites
+    favoritesTitle: 'Pencarian terfavorit',
+    favoritesCustom: 'Pengaturan khusus',
+    favoritesNearby: 'Terdekat dari lokasi',
+    // More
+    moreTitle: 'Lihat lebih',
+    moreAccountSettings: 'Akun saya',
+    // Profile
+    accountSettingsProfile: 'Edit profil',
+    profileSettings: 'Setting',
+    languageSettings: 'Ganti bahasa',
+    notificationSettings: 'Pengaturan alarm',
+    logout: 'Keluar dari app',
+    //Payment
+    accountSettingsPayment: 'Metode pembayaran',
+    paymentSettings: 'Atur metode pembayaran',
+    paymentAddOption: 'Tambah metode pembayaran',
+    // Contact Us
+    accountSettingsContactUs: 'Tanya langsung CS kami',
+    contuctUsByEmail: 'Tanya melalui email',
+    // About Us
+    accountSettingsAboutUs: 'Apa sih DamoGO?',
+    aboutUsBody: '', //?
+    accountSettings: 'Tulis lebih lanjut', //?
+
+    moreOrderHistory: 'Riwayat pembayaran',
+    // Receipt ?
+    receipt: 'Nota pembayaran',
+    refeiptDescription: 'Tunjukkan slider pembayaran ke pemilik restoran.',
+    pickedUp: 'Selesai pickup!',
+    canceled: 'Batal', //?
+    receiptShowMore: 'Lebih lanjut',
+    receiptCancelOrder: 'Batalkan pemesanan',
+    receiptCardPayment: 'Pembayaran Kartu Debit/Kredit',
+    // receiptCashPayment
+    // receiptCreditPayment
+    receiptAlarm: 'Atur alarm pemberitahuan',
+    receiptDirection: 'Cari lokasi',
+    // Cancel Order
+    cancelOrderTitle: 'Batalkan pemesanan',
+    cancelOrderDescription: 'Tolong beri kami saran kak',
+    cancelOrderR1: 'Item tidak ada di restoran',
+    cancelOrderR2: 'Di cancel oleh pemilik restoran',
+    cancelOrderR3: 'Restoran sudah tutup',
+    cancelOrderR4: 'Pemilik restoran tidak dapat dihubungi',
+    cancelOrderR5: 'Alasan lain?',
+    cancelOrderReject: 'Kembali ke layar sebelumnya',
+    cancelOrderAccept: 'Batalkan Pemesanan',
+    // Swiper
+    swiperTitle: 'Datang pickup ke restoran untuk menyelesaikan pemesanan',
+    swiperDisabledMessage: 'Waktu yang tersisa {{0}} ', // Format 00:35:35
+    swiperEnabledMessage: 'Geser slider untuk menyelesaikan pemesanan',
+    swiperPickedupMessage: 'Pickup selesai!',
+    swiperWarning: 'Tunjukkan ke staf restoran untuk menggeser!',
+    swiperRateTitle: 'Gokil, Kakak sudah rescued makanan nih!',
+    swiperRateStars: 'Rate kami ya Kak!'
+  }
 }
 
 export default lang
