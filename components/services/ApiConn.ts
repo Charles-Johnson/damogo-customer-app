@@ -133,10 +133,10 @@ class ApiConn {
     }
     try {
       const stores = await testableGetStores(
-        false,
         filterObj,
         Config.filterSearch,
-        Config
+        Config,
+        trackEvent
       )
       Config.log(5, 'ApiConn: getStores: result:', stores)
       this._newOffersReceived(stores)
@@ -156,7 +156,7 @@ class ApiConn {
 
   getStoresById = async (store_id: number) => {
     try {
-      return testableGetStoreById(false, store_id, Config)
+      return testableGetStoreById(store_id, Config, trackEvent)
     } catch (error) {
       if (Config.SHOW_ERROR_ALERTS) {
         Alert.alert('API ERROR', error.message)
@@ -282,7 +282,7 @@ class ApiConn {
    */
   getAllFavorites = (): Promise<Store[]> => {
     Config.log(3, 'ApiConn: getAllFavorites.')
-    return testableGetAllFavorites(false, Config).catch((error: Error) => {
+    return testableGetAllFavorites(Config, trackEvent).catch((error: Error) => {
       if (Config.SHOW_ERROR_ALERTS) {
         Alert.alert('API ERROR', error.message)
       } else {
@@ -445,8 +445,8 @@ class ApiConn {
             arrayCheck<{[s: string]: any}>(
               result,
               el => typeof el === 'object',
-              true
-            ).map(el => new Receipt(el, Config, true))
+              trackEvent
+            ).map(el => new Receipt(el, Config, trackEvent))
           )
         })
         .catch(error => {
@@ -632,12 +632,12 @@ class ApiConn {
       inSellByDate
     )
     return testableGetOfferDetails(
-      false,
       inStoreId,
       inProductId,
       inOrderId,
       inSellByDate,
-      Config
+      Config,
+      trackEvent
     ).catch(error => {
       if (Config.SHOW_ERROR_ALERTS) {
         Alert.alert('API ERROR', error.message)
@@ -677,9 +677,11 @@ class ApiConn {
             result
           )
           resolve(
-            arrayCheck<object>(result, el => typeof el === 'object', false).map(
-              el => new OfferDetails(el, Config, false)
-            )
+            arrayCheck<object>(
+              result,
+              el => typeof el === 'object',
+              trackEvent
+            ).map(el => new OfferDetails(el, Config, trackEvent))
           )
         })
         .catch(error => {
@@ -697,17 +699,19 @@ class ApiConn {
   }
 
   getStoreOffers = (inStoreId: number): Promise<StoreOffersType> => {
-    return testableGetStoreOffers(false, inStoreId, Config).catch(error => {
-      if (Config.SHOW_ERROR_ALERTS) {
-        Alert.alert('API ERROR', error.message)
-      } else {
-        Alert.alert(
-          Config.i18n('alertServerErrorTitle'),
-          Config.i18n('alertServerErrorText')
-        )
+    return testableGetStoreOffers(inStoreId, Config, trackEvent).catch(
+      error => {
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error.message)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
+          )
+        }
+        throw error
       }
-      throw error
-    })
+    )
   }
 
   getNeighborhoods = () => {
@@ -766,7 +770,7 @@ class ApiConn {
       fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
         .then(result => {
           Config.log(5, 'ApiConn: checkinAndGetProfile: result:', result)
-          resolve(new Profile(false, result, firebase.auth().currentUser))
+          resolve(new Profile(result, firebase.auth().currentUser, trackEvent))
         })
         .catch(error => {
           if (error.indexOf('ERR_06') === -1) {
