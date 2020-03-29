@@ -13,7 +13,8 @@ import {toArray} from './utils/index'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
-
+import {scaledSize} from './utils/sizeUtils'
+console.log('height ', height)
 const {height} = Dimensions.get('window')
 const slides = [
   {
@@ -40,6 +41,7 @@ const slides = [
   }
 ]
 const {length} = slides
+console.log('height ', height)
 
 const Carousel = props => {
   const scrollRef = React.useRef()
@@ -73,31 +75,22 @@ const Carousel = props => {
         onMomentumScrollEnd={setSelectedIndex}
         ref={scrollRef.current}>
         {slides.map(item => (
-          <View
-            key={item.key}
-            style={[
-              styles.content,
-              {
-                backgroundColor:
-                  item.background || styles.content.backgroundColor
-              }
-            ]}>
+          <View key={item.key} style={[styles.content]}>
+            <View style={styles.imageContainer}>
+              <Image style={{flex: 1, width: '100%'}} source={item.icon} />
+            </View>
             <View style={styles.textContainer}>
               <Text style={styles.title}>{item.title}</Text>
               <DGText style={styles.text}>{item.text}</DGText>
-            </View>
-
-            <View style={styles.imageContainer}>
-              <Image style={{flex: 1}} source={item.icon} />
             </View>
           </View>
         ))}
       </ScrollView>
       <View style={styles.circleContainer}>
-        {toArray(slides.slice(0, length)).map((item, i) => (
+        {toArray(slides.slice(0, length - 1)).map((item, i) => (
           <View
             key={item.key}
-            style={[styles.circle, {opacity: i === currentIndex ? 1 : 0.5}]}
+            style={i === currentIndex ? styles.activeCircle : styles.circle}
             active={i === currentIndex}
           />
         ))}
@@ -111,54 +104,65 @@ export default Carousel
 const styles = StyleSheet.create({
   content: {
     height: '100%',
-    backgroundColor: Styles.colors.carouselBackground,
+    flex: 1,
+    // backgroundColor: Styles.colors.carouselBackground,
     width: Dimensions.get('window').width
   },
   textContainer: {
-    flex: 1,
     justifyContent: 'flex-end',
-    position: 'relative',
     paddingHorizontal: 20,
+    flex: 1,
     alignItems: 'center'
   },
   title: {
     fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
-    fontSize: height / 30,
-    marginTop: height / 20,
+    fontSize: scaledSize(25, {maxDiff: 5}),
+    lineHeight: scaledSize(30, {maxDiff: 5}),
+    fontWeight: '600',
+    marginTop: 10,
     marginBottom: 10,
-    // fontWeight: '500',
-    color: Styles.colors.textWhite,
+    color: Styles.colors.medBlue3,
     textAlign: 'center'
   },
   text: {
-    fontSize: height / 40,
-    lineHeight: height / 25,
-    color: Styles.colors.textWhite,
+    fontSize: scaledSize(18, {maxDiff: 3}),
+    lineHeight: scaledSize(26, {maxDiff: 5}),
+    color: Styles.colors.medBlue3,
     textAlign: 'center',
     flex: 1
   },
   imageContainer: {
     flex: 2,
+    marginTop: 50,
     position: 'relative',
     justifyContent: 'flex-start',
     alignItems: 'center'
   },
   circleContainer: {
     position: 'absolute',
-    bottom: height * (2 / 3),
+    bottom: height > 600 ? scaledSize(50) : scaledSize(35),
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '100%',
-    height: 20
+    width: '100%'
+    // height: 20
   },
   circle: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    margin: 5,
+    width: scaledSize(10, {maxDiff: 2}),
+    height: scaledSize(10, {maxDiff: 2}),
+    borderRadius: scaledSize(5, {maxDiff: 1}),
+    margin: scaledSize(5, {maxDiff: 1}),
+    borderColor: Styles.colors.medBlue3,
+    borderWidth: 1,
     backgroundColor: '#fff'
+  },
+  activeCircle: {
+    width: scaledSize(11, {maxDiff: 2}),
+    height: scaledSize(11, {maxDiff: 2}),
+    borderRadius: scaledSize(5.5, {maxDiff: 1}),
+    margin: scaledSize(5, {maxDiff: 1}),
+    backgroundColor: Styles.colors.medBlue3
   },
   button: {
     position: 'relative',
