@@ -42,7 +42,7 @@ export default class DGPhoneVerification extends React.Component {
       phoneNum: '', // Number input
       timerActive: null, // null = otp is not sent yet
       verificationEditable: false, // disabled/enabled confirm input
-      phoneNumVerification: '212132', // verification code
+      phoneNumVerification: '', // verification code
       verificationId: '', // verification id for verification
       verifiedNumber: false, // display that phone was verified
       cc: countryCode['Korea, Republic of South Korea'].dial_code,
