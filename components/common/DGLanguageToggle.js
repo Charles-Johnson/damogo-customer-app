@@ -6,6 +6,7 @@ import Config from './Config'
 import Styles from './Styles'
 import DGText from './DGText'
 import OutsideClickWrapper from './OutsideClickWrapper'
+import {scaledSize} from '../utils/sizeUtils'
 
 const languages = {
   en: 'English',
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     right: 0,
-    margin: 20,
+    margin: scaledSize(20, {maxDiff: 5}),
     justifyContent: 'center',
     alignItems: 'center'
   },
@@ -93,14 +94,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    minWidth: 80,
-    padding: 8,
+    minWidth: scaledSize(80, {minSize: 75}),
+    padding: scaledSize(8, {maxDiff: 2}),
     borderColor: Styles.colors.medBlue3,
     borderWidth: 1,
     borderRadius: 15
   },
   selectedLang: {
-    fontSize: 14,
+    fontSize: scaledSize(14, {maxDiff: 2}),
     color: Styles.colors.medBlue3,
     width: '100%'
   },

@@ -2,6 +2,7 @@ import React from 'react'
 import {View, TouchableOpacity, Text, TextInput, StyleSheet} from 'react-native'
 
 import Styles from './Styles'
+import {scaledSize} from '../utils/sizeUtils'
 
 export default class DGTextInput extends React.Component {
   render() {
@@ -67,7 +68,6 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    // justifyContent: 'center',
     backgroundColor: Styles.colors.textInputBackground,
     borderRadius: 5,
     borderWidth: 1,
@@ -86,14 +86,14 @@ const styles = StyleSheet.create({
   },
   icon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 18,
+    fontSize: scaledSize(18),
     color: Styles.colors.textBlue
   },
   textInput: {
     fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: 18,
+    fontSize: scaledSize(18),
     width: '100%',
-    padding: 7,
+    padding: scaledSize(7),
     color: Styles.colors.textDark
   }
 })

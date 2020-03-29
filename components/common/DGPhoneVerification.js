@@ -25,6 +25,7 @@ import Timer from './Timer'
 
 import BackIcon from '../../assets/svgs/arrow-left.svg'
 import SearchIcon from '../../assets/svgs/search.svg'
+import {scaledSize} from '../utils/sizeUtils'
 
 const disabledStyle = {
   borderColor: Styles.colors.midGrey4,
@@ -41,7 +42,7 @@ export default class DGPhoneVerification extends React.Component {
       phoneNum: '', // Number input
       timerActive: null, // null = otp is not sent yet
       verificationEditable: false, // disabled/enabled confirm input
-      phoneNumVerification: '', // verification code
+      phoneNumVerification: '212132', // verification code
       verificationId: '', // verification id for verification
       verifiedNumber: false, // display that phone was verified
       cc: countryCode['Korea, Republic of South Korea'].dial_code,
@@ -187,7 +188,7 @@ export default class DGPhoneVerification extends React.Component {
             onPress={() => {
               this.setState({pickerVisible: !this.state.pickerVisible})
             }}>
-            <Text style={{marginRight: 7, paddingTop: 5}}>{this.state.cc}</Text>
+            <Text style={styles.selectedCountryCode}>{this.state.cc}</Text>
             <Text
               style={{
                 fontFamily: Styles.fonts.awesomeSolid,
@@ -252,7 +253,7 @@ export default class DGPhoneVerification extends React.Component {
             !isOtpValid && styles.loginButtonDisabled
           ]}
           disabled={!isOtpValid}
-          textStyle={{fontSize: 13, fontWeight: 'normal'}}
+          textStyle={styles.loginButtonText}
           text={Config.i18n('buttonConfirm')}
           onPress={this.confirmCode}
           loading={this.state.loading}
@@ -338,6 +339,11 @@ const styles = StyleSheet.create({
     borderBottomColor: Styles.colors.medBlue3,
     paddingHorizontal: 3
   },
+  selectedCountryCode: {
+    marginRight: 7,
+    paddingTop: scaledSize(4),
+    fontSize: scaledSize(14)
+  },
   mainContainer: {
     width: '80%',
     alignItems: 'center'
@@ -374,32 +380,32 @@ const styles = StyleSheet.create({
     borderColor: Styles.colors.medBlue3
   },
 
-  iconRightWrapperDisabled: {
-    backgroundColor: Styles.colors.lightBlue1,
-    borderRadius: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: '100%',
-    width: 60,
-    textAlign: 'center',
-    flexDirection: 'row'
-  },
+  // iconRightWrapperDisabled: {
+  //   backgroundColor: Styles.colors.lightBlue1,
+  //   borderRadius: 5,
+  //   alignItems: 'center',
+  //   justifyContent: 'center',
+  //   height: '100%',
+  //   width: 60,
+  //   textAlign: 'center',
+  //   flexDirection: 'row'
+  // },
 
-  iconWrapper: {
-    width: 35,
-    paddingLeft: 10
-  },
-  icon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 18,
-    color: Styles.colors.textBlue
-  },
-  textInput: {
-    fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: 18,
-    width: '100%',
-    padding: 7
-  },
+  // iconWrapper: {
+  //   width: 35,
+  //   paddingLeft: 10
+  // },
+  // icon: {
+  //   fontFamily: Styles.fonts.awesomeSolid,
+  //   fontSize: 18,
+  //   color: Styles.colors.textBlue
+  // },
+  // textInput: {
+  //   fontFamily: Styles.fonts.mainFontRegular,
+  //   fontSize: 18,
+  //   width: '100%',
+  //   padding: 7
+  // },
   textInputsDisabled: {
     color: Styles.colors.midGrey1
   },
@@ -407,20 +413,24 @@ const styles = StyleSheet.create({
     marginTop: height / 20,
     backgroundColor: Styles.colors.medBlue3,
     marginBottom: height / 40,
-    height: 40,
+    height: scaledSize(40, {maxDiff: 5}),
     borderRadius: 8,
     width: '100%'
+  },
+  loginButtonText: {
+    fontSize: scaledSize(13, {maxDiff: 2}),
+    fontWeight: 'normal'
   },
   loginButtonDisabled: {
     backgroundColor: 'transparent',
     opacity: 0
   },
   sendCodeText: {
-    fontSize: 12,
+    fontSize: scaledSize(12, {maxDiff: 1}),
     letterSpacing: 1,
     lineHeight: 16,
     textAlign: 'center',
-    paddingVertical: 10,
+    paddingVertical: scaledSize(10),
     borderColor: Styles.colors.textGrey,
     paddingHorizontal: 10,
     color: Styles.colors.textGrey,

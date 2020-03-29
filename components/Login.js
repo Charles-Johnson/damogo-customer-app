@@ -20,6 +20,7 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
+import {scaledSize} from './utils/sizeUtils'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
@@ -252,13 +253,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     width: '80%',
-    fontSize: height / 30,
-    lineHeight: height / 20,
+    fontSize: scaledSize(30),
+    lineHeight: scaledSize(50),
     fontWeight: 'bold'
   },
   subTitle: {
     fontWeight: 'normal',
-    fontSize: 15,
+    fontSize: scaledSize(15, {minSize: 12}),
     color: Styles.colors.textGrey,
     paddingBottom: height / 20
   },
@@ -279,9 +280,9 @@ const styles = StyleSheet.create({
     marginBottom: 10
   },
   disclaimerText: {
-    fontSize: 12,
+    fontSize: scaledSize(12, {maxDiff: 1}),
     color: Styles.colors.textGrey,
-    lineHeight: 20,
+    lineHeight: scaledSize(20, {maxDiff: 2}),
     letterSpacing: 1
   },
   snsWrapper: {
@@ -326,7 +327,7 @@ const styles = StyleSheet.create({
   },
   withoutLogin: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 14,
+    fontSize: scaledSize(14, {maxDiff: 2}),
     color: Styles.colors.midGrey5
   },
   snsTitle: {
