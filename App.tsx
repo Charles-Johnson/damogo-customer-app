@@ -103,8 +103,6 @@ const HomeNav = createBottomTabNavigator(
             </>
           )
         }
-        // tabBarLabel: '\uf02c'
-        // tabBarIcon: <Text style={{ fontFamily: Styles.fonts.awesomeSolid, fontSize: 20, }}>{'\uf02c'}</Text>
       }
     },
     StoresMap: {
@@ -183,11 +181,6 @@ const HomeNav = createBottomTabNavigator(
       tabStyle: {
         justifyContent: 'center',
         alignItems: 'center'
-        // width: 100,
-        // backgroundColor: 'red'
-      },
-      style: {
-        // backgroundColor: Styles.colors.headerBackground
       }
     }
   }
