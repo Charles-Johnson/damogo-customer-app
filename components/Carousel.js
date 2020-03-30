@@ -18,7 +18,10 @@ import Carousel2 from '../assets/svgs/carousel2.svg'
 import Carousel3 from '../assets/svgs/carousel3.svg'
 import DGText from './common/DGText'
 
-const {height} = Dimensions.get('window')
+const {height, width} = Dimensions.get('window')
+const ratio = height > width ? height / width : width / height
+const maxLength = height > width ? height : width
+
 const slides = [
   {
     key: 'carouselOne',
@@ -73,18 +76,18 @@ const Carousel = props => {
         style={{backgroundColor: 'white'}}
         onMomentumScrollEnd={setSelectedIndex}
         ref={scrollRef.current}>
-        {slides.map(({Icon, ...item}, index) => (
-          <View key={item.key} style={[styles.content]}>
+        {slides.map(({Icon, ...rest}) => (
+          <View key={rest.key} style={[styles.content]}>
             <View style={styles.imageContainer}>
               <Icon
-                height="100%"
+                style={styles.imageIcon}
                 width="100%"
-                preserveAspectRatio="xMinYMin slice"
+                preserveAspectRatio="none"
               />
             </View>
             <View style={styles.textContainer}>
-              <Text style={styles.title}>{item.title}</Text>
-              <DGText style={styles.text}>{item.text}</DGText>
+              <Text style={styles.title}>{rest.title}</Text>
+              <DGText style={styles.text}>{rest.text}</DGText>
             </View>
           </View>
         ))}
@@ -151,6 +154,9 @@ const styles = StyleSheet.create({
     position: 'relative',
     justifyContent: 'flex-start',
     alignItems: 'center'
+  },
+  imageIcon: {
+    marginTop: ratio > 2 ? scaledSize((ratio * maxLength) / 30) : 0
   },
   circleContainer: {
     position: 'absolute',
