@@ -81,6 +81,7 @@ const Carousel = props => {
             <View style={styles.imageContainer}>
               <Icon
                 style={styles.imageIcon}
+                // height="100%"
                 width="100%"
                 preserveAspectRatio="none"
               />
@@ -156,7 +157,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   imageIcon: {
-    marginTop: ratio > 2 ? scaledSize((ratio * maxLength) / 30) : 0
+    marginTop: ratio > 2 ? scaledSize((ratio * maxLength) / 25) : 0
   },
   circleContainer: {
     position: 'absolute',
