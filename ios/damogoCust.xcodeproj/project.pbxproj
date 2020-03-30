@@ -61,7 +61,7 @@
 		00E356F21AD99517003FC87E /* damogoCustTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = damogoCustTests.m; sourceTree = "<group>"; };
 		039B96E49A324E8BA30EB98E /* libz.tbd */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		0AEED247240876F95E018177 /* Pods-damogoCust-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoCust-tvOSTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-damogoCust-tvOSTests/Pods-damogoCust-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* damogoCust.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = damogoCust.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07F961A680F5B00A75B9A /* DamoGO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DamoGO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = damogoCust/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = damogoCust/AppDelegate.m; sourceTree = "<group>"; };
 		13B07FB21A68108700A75B9A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
@@ -228,7 +228,7 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* damogoCust.app */,
+				13B07F961A680F5B00A75B9A /* DamoGO.app */,
 				00E356EE1AD99517003FC87E /* damogoCustTests.xctest */,
 				2D02E47B1E0B4A5D006451C7 /* damogoCust-tvOS.app */,
 				2D02E4901E0B4A5D006451C7 /* damogoCust-tvOSTests.xctest */,
@@ -289,7 +289,7 @@
 			);
 			name = damogoCust;
 			productName = "Hello World";
-			productReference = 13B07F961A680F5B00A75B9A /* damogoCust.app */;
+			productReference = 13B07F961A680F5B00A75B9A /* DamoGO.app */;
 			productType = "com.apple.product-type.application";
 		};
 		2D02E47A1E0B4A5D006451C7 /* damogoCust-tvOS */ = {
@@ -724,9 +724,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "Apple Distribution: DamoGO Inc. (N24M95S8P9)";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 19;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -764,7 +764,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = DamoGO;
-				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp";
+				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp 1585530363";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -775,9 +775,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "Apple Distribution: DamoGO Inc. (N24M95S8P9)";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -814,7 +814,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = DamoGO;
-				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp";
+				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp 1585530363";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
