@@ -4,44 +4,45 @@ import {
   View,
   ScrollView,
   Dimensions,
-  Image,
   Text,
-  Platform
+  Platform,
+  TouchableOpacity
 } from 'react-native'
 import {StackActions, NavigationActions} from 'react-navigation'
 import {toArray} from './utils/index'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './common/DGText'
 import {scaledSize} from './utils/sizeUtils'
-console.log('height ', height)
+import Carousel1 from '../assets/svgs/carousel1.svg'
+import Carousel2 from '../assets/svgs/carousel2.svg'
+import Carousel3 from '../assets/svgs/carousel3.svg'
+import DGText from './common/DGText'
+
 const {height} = Dimensions.get('window')
 const slides = [
   {
     key: 'carouselOne',
     title: Config.i18n('slideOneTitle'),
     text: Config.i18n('slideOneText'),
-    icon: Config.images.carouselIcon1
+    Icon: Carousel1
+    // icon: Config.images.carouselIcon1
   },
   {
     key: 'carouselTwo',
     title: Config.i18n('slideTwoTitle'),
     text: Config.i18n('slideTwoText'),
-    icon: Config.images.carouselIcon2
+    Icon: Carousel2
+    // icon: Config.images.carouselIcon2
   },
   {
     key: 'carouselThree',
     title: Config.i18n('slideThreeTitle'),
     text: Config.i18n('slideThreeText'),
-    icon: Config.images.carouselIcon3
-  },
-  {
-    key: 'Just to improve transition',
-    background: Styles.colors.backgroundWhite
+    Icon: Carousel3
+    // icon: Config.images.carouselIcon3
   }
 ]
 const {length} = slides
-console.log('height ', height)
 
 const Carousel = props => {
   const scrollRef = React.useRef()
@@ -53,31 +54,33 @@ const Carousel = props => {
 
     // Divide the horizontal offset by the width of the view to see which page is visible
     const selectedIndex = Math.floor(contentOffset.x / viewSize.width)
-
-    if (selectedIndex === length - 1) {
-      const resetAction = StackActions.reset({
-        // Redirect to MainDrawer.
-        index: 0,
-        actions: [NavigationActions.navigate({routeName: 'Login'})]
-      })
-      props.navigation.dispatch(resetAction)
-    } else {
-      setIndex(selectedIndex)
-    }
+    setIndex(selectedIndex)
   }
-
+  const onDone = () => {
+    const resetAction = StackActions.reset({
+      // Redirect to MainDrawer.
+      index: 0,
+      actions: [NavigationActions.navigate({routeName: 'Login'})]
+    })
+    props.navigation.dispatch(resetAction)
+  }
   return (
     <View style={{height: '100%', width: '100%'}}>
       <ScrollView
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
+        style={{backgroundColor: 'white'}}
         onMomentumScrollEnd={setSelectedIndex}
         ref={scrollRef.current}>
-        {slides.map(item => (
+        {slides.map(({Icon, ...item}, index) => (
           <View key={item.key} style={[styles.content]}>
             <View style={styles.imageContainer}>
-              <Image style={{flex: 1, width: '100%'}} source={item.icon} />
+              <Icon
+                height="100%"
+                width="100%"
+                preserveAspectRatio="xMinYMin slice"
+              />
             </View>
             <View style={styles.textContainer}>
               <Text style={styles.title}>{item.title}</Text>
@@ -86,15 +89,23 @@ const Carousel = props => {
           </View>
         ))}
       </ScrollView>
-      <View style={styles.circleContainer}>
-        {toArray(slides.slice(0, length - 1)).map((item, i) => (
-          <View
-            key={item.key}
-            style={i === currentIndex ? styles.activeCircle : styles.circle}
-            active={i === currentIndex}
-          />
-        ))}
-      </View>
+      {currentIndex === length - 1 ? (
+        <View style={styles.doneBtnWrapper}>
+          <TouchableOpacity onPress={onDone} style={styles.doneBtn}>
+            <DGText style={styles.doneBtnText}>Done</DGText>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <View style={styles.circleContainer}>
+          {toArray(slides.slice(0, length)).map((item, i) => (
+            <View
+              key={item.key}
+              style={i === currentIndex ? styles.activeCircle : styles.circle}
+              active={i === currentIndex}
+            />
+          ))}
+        </View>
+      )}
     </View>
   )
 }
@@ -111,13 +122,16 @@ const styles = StyleSheet.create({
   textContainer: {
     justifyContent: 'flex-end',
     paddingHorizontal: 20,
+    width: '100%',
+    position: 'absolute',
+    bottom: height > 600 ? scaledSize(100) : scaledSize(85),
     flex: 1,
     alignItems: 'center'
   },
   title: {
     fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
-    fontSize: scaledSize(25, {maxDiff: 5}),
-    lineHeight: scaledSize(30, {maxDiff: 5}),
+    fontSize: scaledSize(25, {maxDiff: 10}),
+    lineHeight: scaledSize(30, {maxDiff: 10}),
     fontWeight: '600',
     marginTop: 10,
     marginBottom: 10,
@@ -125,15 +139,15 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   text: {
-    fontSize: scaledSize(18, {maxDiff: 3}),
-    lineHeight: scaledSize(26, {maxDiff: 5}),
+    fontSize: scaledSize(16, {maxDiff: 4}),
+    lineHeight: scaledSize(26, {maxDiff: 8}),
     color: Styles.colors.medBlue3,
     textAlign: 'center',
     flex: 1
   },
   imageContainer: {
-    flex: 2,
-    marginTop: 50,
+    flex: 1,
+    // aspectRatio: 1,
     position: 'relative',
     justifyContent: 'flex-start',
     alignItems: 'center'
@@ -147,6 +161,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: '100%'
     // height: 20
+  },
+  doneBtnWrapper: {
+    position: 'absolute',
+    bottom: height > 600 ? scaledSize(45) : scaledSize(30),
+    width: '100%',
+    alignItems: 'center'
+  },
+  doneBtn: {
+    backgroundColor: Styles.colors.medBlue3,
+    borderRadius: scaledSize(8),
+    paddingHorizontal: scaledSize(30),
+    minWidth: scaledSize(150),
+    height: scaledSize(35),
+    lineHeight: scaledSize(35)
+  },
+  doneBtnText: {
+    fontSize: scaledSize(16),
+    color: '#fff',
+    textAlign: 'center',
+    lineHeight: scaledSize(35)
   },
   circle: {
     width: scaledSize(10, {maxDiff: 2}),
