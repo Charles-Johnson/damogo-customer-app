@@ -59,31 +59,15 @@ class Config {
 
   // Default images.
   images = {
-    carouselIcon1: require('../../assets/images/carouselNew1.png'),
-    carouselIcon2: require('../../assets/images/carouselNew2.png'),
-    carouselIcon3: require('../../assets/images/carouselNew3.png'),
     howToIcon1: require('../../assets/images/howtouse1.png'),
     howToIcon2: require('../../assets/images/howtouse2.png'),
     howToIconKor2: require('../../assets/images/howtousekor2.png'),
     howToIcon3: require('../../assets/images/howtouse3.png'),
     damogoLogo: require('../../assets/images/logo.png'),
     damogoLogoWhite: require('../../assets/images/logo2.png'),
-    defaultFoodPic: require('../../assets/images/default_sm.jpg'),
     noFoodPic: require('../../assets/images/noFoodPic.png'),
     logoGreyBlue: require('../../assets/images/logogreyblue.png'),
-    bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
-    filterIcon: require('../../assets/images/filter-white.png'),
-    // filterIconRest: require('../../assets/images/filterIcon-rest.png'),
-    // filterIconRestEnabled: require('../../assets/images/filterIcon-rest-enabled.png'),
-    // filterIconGroc: require('../../assets/images/filterIcon-groc.png'),
-    // filterIconGrocEnabled: require('../../assets/images/filterIcon-groc-enabled.png'),
-    // filterIconCoff: require('../../assets/images/filterIcon-coff.png'),
-    // filterIconCoffEnabled: require('../../assets/images/filterIcon-coff-enabled.png'),
-    // filterIconBake: require('../../assets/images/filterIcon-bake.png'),
-    // filterIconBakeEnabled: require('../../assets/images/filterIcon-bake-enabled.png'),
-    filterIconPin: require('../../assets/images/filterIcon-pin.png'),
-    filterIconPinEnabled: require('../../assets/images/filterIcon-pin-enabled.png'),
-    filterIconPinNoOffers: require('../../assets/images/filterIcon-pin-noOffers.png')
+    bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
   }
 
   // Used by AllStoresList and StoreMaps.
