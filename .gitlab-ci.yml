@@ -31,7 +31,7 @@ typescript: # << new job
 eslint:
   stage: test
   script:
-    - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components`)
+    - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components -regex '.*\.[jt]sx*'`)
   only:
     - merge_requests
 
