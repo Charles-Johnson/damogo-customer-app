@@ -8,6 +8,7 @@ import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import Config from './Config'
+import {scaledSize} from '../utils/sizeUtils'
 
 type Props = {
   navigation: Navigation<{}>
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     paddingHorizontal: 50,
     height: 40,
-    fontSize: 15
+    fontSize: scaledSize(15, {maxDiff: 3})
   },
   inIconStyle: {
     fontFamily: Styles.fonts.awesomeSolid,
