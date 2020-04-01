@@ -1,7 +1,7 @@
 import {Alert} from 'react-native'
 
 import Config from '../common/Config'
-import {Store, StoreOffersType, Profile, arrayCheck, Receipt} from '../models'
+import {Store, StoreOffersType, typeCheckAPIData} from '../models'
 import Notifications from './Notifications'
 import {
   fetchJson,
@@ -428,7 +428,7 @@ class ApiConn {
     })
   }
 
-  getAllReceipts = (): Promise<Receipt[]> => {
+  getAllReceipts = () => {
     Config.log(3, 'ApiConn: getAllReceipts.')
 
     const jsonObj = {
@@ -437,30 +437,28 @@ class ApiConn {
       params: {}
     }
 
-    return new Promise((resolve, reject) => {
-      fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
-        .then(result => {
-          Config.log(5, 'ApiConn: getAllReceipts: result:', result)
-          resolve(
-            arrayCheck<{[s: string]: any}>(
-              result,
-              el => typeof el === 'object',
-              trackEvent
-            ).map(el => new Receipt(el, Config, trackEvent))
+    return fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
+      .then(result => {
+        Config.log(5, 'ApiConn: getAllReceipts: result:', result)
+        return typeCheckAPIData(
+          'damogo_cust/order/get_all_orders',
+          result,
+          null,
+          trackEvent,
+          Config
+        )
+      })
+      .catch(error => {
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error.message)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
           )
-        })
-        .catch(error => {
-          if (Config.SHOW_ERROR_ALERTS) {
-            Alert.alert('API ERROR', error.message)
-          } else {
-            Alert.alert(
-              Config.i18n('alertServerErrorTitle'),
-              Config.i18n('alertServerErrorText')
-            )
-          }
-          reject(error)
-        })
-    })
+        }
+        throw error
+      })
   }
 
   createOrder = (
@@ -651,9 +649,7 @@ class ApiConn {
     })
   }
 
-  getOrderDetailsByReceiptCode = (
-    inReceiptCode: string
-  ): Promise<OfferDetails[]> => {
+  getOrderDetailsByReceiptCode = (inReceiptCode: string) => {
     Config.log(
       3,
       'ApiConn: getOrderDetailsByReceiptCode: inReceiptCode:',
@@ -668,34 +664,28 @@ class ApiConn {
       }
     }
 
-    return new Promise((resolve, reject) => {
-      fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
-        .then(result => {
-          Config.log(
-            5,
-            'ApiConn: getOrderDetailsByReceiptCode: result:',
-            result
+    return fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
+      .then(result => {
+        Config.log(5, 'ApiConn: getOrderDetailsByReceiptCode: result:', result)
+        return typeCheckAPIData(
+          'damogo_cust/store/get_store_orders_by_receipt_code',
+          result,
+          null,
+          trackEvent,
+          Config
+        )
+      })
+      .catch(error => {
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error.message)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
           )
-          resolve(
-            arrayCheck<object>(
-              result,
-              el => typeof el === 'object',
-              trackEvent
-            ).map(el => new OfferDetails(el, Config, trackEvent))
-          )
-        })
-        .catch(error => {
-          if (Config.SHOW_ERROR_ALERTS) {
-            Alert.alert('API ERROR', error.message)
-          } else {
-            Alert.alert(
-              Config.i18n('alertServerErrorTitle'),
-              Config.i18n('alertServerErrorText')
-            )
-          }
-          reject(error)
-        })
-    })
+        }
+        throw error
+      })
   }
 
   getStoreOffers = (inStoreId: number): Promise<StoreOffersType> => {
@@ -744,7 +734,7 @@ class ApiConn {
   }
 
   // To get the store profile data. Only requires the sessionToken.
-  checkinAndGetProfile = async (): Promise<Profile> => {
+  checkinAndGetProfile = async () => {
     Config.log(3, 'ApiConn: checkinAndGetProfile.')
 
     try {
@@ -766,26 +756,29 @@ class ApiConn {
       params: {}
     }
 
-    return new Promise((resolve, reject) => {
-      fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
-        .then(result => {
-          Config.log(5, 'ApiConn: checkinAndGetProfile: result:', result)
-          resolve(new Profile(result, firebase.auth().currentUser, trackEvent))
-        })
-        .catch(error => {
-          if (error.indexOf('ERR_06') === -1) {
-            if (Config.SHOW_ERROR_ALERTS) {
-              Alert.alert('API ERROR', error.message)
-            } else {
-              Alert.alert(
-                Config.i18n('alertServerErrorTitle'),
-                Config.i18n('alertServerErrorText')
-              )
-            }
+    return fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
+      .then(result => {
+        Config.log(5, 'ApiConn: checkinAndGetProfile: result:', result)
+        return typeCheckAPIData(
+          'damogo_cust/profile/check_in_and_get_profile',
+          result,
+          firebase.auth().currentUser,
+          trackEvent
+        )
+      })
+      .catch(error => {
+        if (error.indexOf('ERR_06') === -1) {
+          if (Config.SHOW_ERROR_ALERTS) {
+            Alert.alert('API ERROR', error.message)
+          } else {
+            Alert.alert(
+              Config.i18n('alertServerErrorTitle'),
+              Config.i18n('alertServerErrorText')
+            )
           }
-          reject(error)
-        })
-    })
+        }
+        throw error
+      })
   }
 
   updateProfile = (inObj: {

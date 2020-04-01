@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
   View,
   Modal,
-  Image,
   Switch,
   // Picker,
   // TimePickerAndroid,
@@ -21,6 +20,7 @@ import Styles from './Styles'
 import Config from './Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
+import FilterIcon from '../../assets/svgs/equalizer-line.svg'
 
 import ApiConn from '../services/ApiConn'
 
@@ -274,10 +274,7 @@ export default class FilterModal extends React.Component {
                   {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                 </TouchableOpacity>
                 {/* <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText> */}
-                <Image
-                  style={styles.modalFilterIconImage}
-                  source={Config.images.filterIcon}
-                />
+                <FilterIcon style={styles.modalFilterIconImage} />
                 <DGText style={styles.modalHeaderText}>
                   {Config.i18n('filterModalTitle')}
                 </DGText>

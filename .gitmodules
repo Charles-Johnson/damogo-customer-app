@@ -1,4 +1,3 @@
 [submodule "components/models"]
 	path = components/models
 	url = ../damogo-models.git
-	ignore = all

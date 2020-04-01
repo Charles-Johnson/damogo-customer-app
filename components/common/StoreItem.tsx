@@ -11,6 +11,7 @@ import Clock from '../../assets/svgs/clock.svg'
 import MapIcon from '../../assets/svgs/map-icon.svg'
 import DGFavorites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
+import {scaledSize} from '../utils/sizeUtils'
 type Props = {
   item: Store
   leftIcon?: ReactNode
@@ -36,7 +37,10 @@ const StoreItem = (props: Props) => {
   const renderPickUpText = (store: Store) =>
     store.offerInfo.offer_qty ? (
       <>
-        <Clock style={styles.tileStoreHoursIcon} />
+        <Clock
+          style={styles.tileStoreHoursIcon}
+          height={scaledSize(13, {maxDiff: 1})}
+        />
         <DGText style={styles.tileStoreHoursText}>
           {store.displayOpeningTime(Config)}
         </DGText>
@@ -118,7 +122,10 @@ const StoreItem = (props: Props) => {
             </DGText>
           </View>
           <View style={styles.lowerRow}>
-            <Restaurant style={styles.offerQuantityIcon} />
+            <Restaurant
+              style={styles.offerQuantityIcon}
+              height={scaledSize(13, {maxDiff: 1})}
+            />
             <DGText style={styles.tileCaptionText}>
               {item.offerInfo.offer_qty} {Config.i18n('storeOffers')}
             </DGText>
@@ -226,14 +233,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: 13,
     borderBottomColor: 'transparent'
   },
-  itemPriceDiscount: {
-    textAlign: 'center',
-    fontSize: 11,
-    lineHeight: 25,
-    width: '100%',
-    color: Styles.colors.textWhite,
-    backgroundColor: Styles.colors.backgroundBlue
-  },
+  // itemPriceDiscount: {
+  //   textAlign: 'center',
+  //   fontSize: scaledSize(11, {maxDiff: 2}),
+  //   lineHeight: scaledSize(25, {maxDiff: 2}),
+  //   width: '100%',
+  //   color: Styles.colors.textWhite,
+  //   backgroundColor: Styles.colors.backgroundBlue
+  // },
   itemPriceWrapper: {
     position: 'absolute',
     bottom: '10%',
@@ -251,20 +258,20 @@ const styles = StyleSheet.create({
     borderRadius: 20
   },
   itemPriceSale: {
-    fontSize: 20,
+    fontSize: scaledSize(20, {minSize: 13}),
     color: Styles.colors.textWhite,
     paddingHorizontal: 5
   },
 
   itemPriceOriginal: {
-    fontSize: 20,
+    fontSize: scaledSize(20, {maxDiff: 2}),
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid',
     color: Styles.colors.midGrey3
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 12,
+    fontSize: scaledSize(12, {minSize: 11, maxSize: 14}),
     marginTop: 5,
     textAlign: 'center'
   },
@@ -298,17 +305,17 @@ const styles = StyleSheet.create({
   tileStoreRatingIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     color: Styles.colors.lightBlue2,
-    fontSize: 14
+    fontSize: scaledSize(14, {maxDiff: 2})
   },
   tileStoreRatingText: {
     color: Styles.colors.lightBlue2,
-    fontSize: 12
+    fontSize: scaledSize(12, {maxDiff: 2})
   },
   tileStoreHours: {
     flexDirection: 'row'
   },
   tileStoreHoursText: {
-    fontSize: 11
+    fontSize: scaledSize(11, {maxDiff: 1})
   },
   tileFavoritesWrapper: {
     position: 'absolute',
@@ -317,7 +324,7 @@ const styles = StyleSheet.create({
   },
   tileFavorites: {},
   tileFavoritesIcon: {
-    fontSize: 16
+    fontSize: scaledSize(16, {maxDiff: 2})
   },
   tileLowerRight: {
     flex: 1,
@@ -347,27 +354,27 @@ const styles = StyleSheet.create({
     transform: [{translateX: -3}, {translateY: -1}]
   },
   locationName: {
-    fontSize: 12,
+    fontSize: scaledSize(12, {maxDiff: 2}),
+    lineHeight: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
-    lineHeight: 12,
     color: '#FFF',
     marginRight: 3
     // backgroundColor: 'red'
   },
   tileNumbersText: {
-    fontSize: 12,
-    lineHeight: 12,
+    fontSize: scaledSize(12, {maxDiff: 2}),
+    lineHeight: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
   },
   tileCaptionText: {
-    fontSize: 11,
+    fontSize: scaledSize(11, {maxDiff: 2}),
     fontWeight: 'bold',
     color: Styles.colors.textGrey
   },
   storeDistance: {
-    fontSize: 11,
-    lineHeight: 11,
+    fontSize: scaledSize(11, {minSize: 10, maxSize: 13}),
+    lineHeight: scaledSize(11, {minSize: 10, maxSize: 13}),
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
   }
