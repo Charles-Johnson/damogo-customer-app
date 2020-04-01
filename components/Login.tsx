@@ -8,26 +8,40 @@ import {
   Platform,
   KeyboardAvoidingView,
   ScrollView,
-  Dimensions
+  Dimensions,
+  TextStyle
 } from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
-import {scaledSize} from './utils/sizeUtils'
+import {scaledSize} from './damogo-ui/sizeUtils'
+import {Navigation} from './StoreOffers'
+import Disclaimer from './damogo-ui/Disclaimer'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 
-export default class Login extends React.Component {
-  constructor(props) {
+type Props = {
+  navigation: Navigation<{}>
+}
+
+type State = {
+  toggleRefresh: boolean
+  requestLoading: boolean
+  modal: boolean
+  email: string
+}
+
+export default class Login extends React.Component<Props, State> {
+  constructor(props: Props) {
     super(props)
 
     this.state = {
@@ -52,7 +66,10 @@ export default class Login extends React.Component {
     this.props.navigation.dispatch(resetAction)
   }
 
-  onLoginWithPhone = async sessionReceived => {
+  onLoginWithPhone = async (sessionReceived: {
+    session_id?: string
+    message: string
+  }) => {
     Analytics.trackEvent('Sign In with Phone')
 
     this.setState({requestLoading: true})
@@ -66,7 +83,7 @@ export default class Login extends React.Component {
         var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
         console.log('profileData', profileData)
         if (Config.setAppData(profileData)) {
-          ApiConn.getStores([])
+          ApiConn.getStores()
 
           await ApiConn.loadFavorites() // Load the user favorites.
 
@@ -85,7 +102,7 @@ export default class Login extends React.Component {
         this.setState({requestLoading: false}) // Always close this box after doing our work.
         Alert.alert(
           Config.i18n('alertAlreadyRegisteredTitle'),
-          Config.i18n('alertAlreadyRegisteredText', sessionReceived.message)
+          Config.i18n('alertAlreadyRegisteredText', [sessionReceived.message])
         )
       }
     } catch (err) {
@@ -104,7 +121,7 @@ export default class Login extends React.Component {
   continueWithoutLogin = () => {
     Config.log(3, 'Login: continueWithoutLogin.')
 
-    ApiConn.getStores([])
+    ApiConn.getStores()
 
     const resetAction = StackActions.reset({
       // Redirect to MainDrawer.
@@ -114,7 +131,11 @@ export default class Login extends React.Component {
     this.props.navigation.dispatch(resetAction)
   }
 
-  renderSnsCircle = (inIcon, onPress, ownStyle) => {
+  renderSnsCircle = (
+    inIcon: string,
+    onPress: () => void,
+    ownStyle: TextStyle
+  ) => {
     return (
       <TouchableOpacity
         style={styles.snsIconWrapper}
@@ -128,48 +149,6 @@ export default class Login extends React.Component {
 
   loginWithEmail = () => {
     this.props.navigation.navigate('EmailLogin')
-  }
-
-  showCondition = screen => {
-    const key =
-      screen === 'PrivacyPolicy' ? 'privacyPolicy' : 'termsAndConditions'
-    this.props.navigation.navigate(screen, {name: Config.i18n(key)})
-  }
-
-  renderDisclaimer = () => {
-    const onPress = target => {
-      if (target === 'terms') {
-        this.props.navigation.navigate('TermsConditions', {
-          name: Config.i18n('termsAndConditions')
-        })
-      }
-      if (target === 'privacy') {
-        this.props.navigation.navigate('PrivacyPolicy', {
-          name: Config.i18n('privacyPolicy')
-        })
-      }
-    }
-    const disclaimerArray = Config.i18n('phoneLoginAgreement').split('_')
-    return (
-      <View style={styles.disclaimerWrapper}>
-        <Text>
-          {disclaimerArray.map(section => {
-            const [text, target] = section.split('=')
-            return (
-              <DGText
-                key={text}
-                onPress={() => onPress(target)}
-                style={[
-                  styles.disclaimerText,
-                  target && {textDecorationLine: 'underline'}
-                ]}>
-                {text}
-              </DGText>
-            )
-          })}
-        </Text>
-      </View>
-    )
   }
 
   render() {
@@ -204,10 +183,13 @@ export default class Login extends React.Component {
                 {Config.i18n('phoneLoginDescription')}
               </DGText>
               <DGPhoneVerification
-                onDone={sessionReceived => {
+                onDone={(sessionReceived: {
+                  session_id?: string
+                  message: string
+                }) => {
                   this.onLoginWithPhone(sessionReceived)
                 }}
-                setLoading={val => {
+                setLoading={(val: boolean) => {
                   this.setState({requestLoading: val})
                 }}
               />
@@ -225,7 +207,19 @@ export default class Login extends React.Component {
                   <Email onPress={this.loginWithEmail} />
                 </View>
               </View> */}
-              {this.renderDisclaimer()}
+              <Disclaimer
+                localizedDisclaimer={Config.i18n('phoneLoginAgreement')}
+                termsHandler={() =>
+                  this.props.navigation.navigate('TermsConditions', {
+                    name: Config.i18n('termsAndConditions')
+                  })
+                }
+                privacyHandler={() =>
+                  this.props.navigation.navigate('PrivacyPolicy', {
+                    name: Config.i18n('privacyPolicy')
+                  })
+                }
+              />
             </KeyboardAvoidingView>
           </ScrollView>
           <TouchableOpacity
@@ -272,18 +266,6 @@ const styles = StyleSheet.create({
   loginSection: {
     justifyContent: 'center',
     alignItems: 'center'
-  },
-  disclaimerWrapper: {
-    width: '80%',
-    fontSize: 12,
-    marginTop: 25,
-    marginBottom: 10
-  },
-  disclaimerText: {
-    fontSize: scaledSize(12, {maxDiff: 1}),
-    color: Styles.colors.textGrey,
-    lineHeight: scaledSize(20, {maxDiff: 2}),
-    letterSpacing: 1
   },
   snsWrapper: {
     justifyContent: 'center',

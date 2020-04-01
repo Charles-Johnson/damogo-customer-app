@@ -7,7 +7,7 @@ import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
 import codePush from 'react-native-code-push'
 
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 import {Navigation} from './StoreOffers'
 
 type Props = {

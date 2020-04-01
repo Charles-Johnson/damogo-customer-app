@@ -16,7 +16,7 @@ import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
 import DGTextInput from './DGTextInput'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 import firebase from 'react-native-firebase'
 import {countryCode} from './CountryCode'
 import DGButton from './DGButton'
@@ -25,7 +25,7 @@ import Timer from './Timer'
 
 import BackIcon from '../../assets/svgs/arrow-left.svg'
 import SearchIcon from '../../assets/svgs/search.svg'
-import {scaledSize} from '../utils/sizeUtils'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 const disabledStyle = {
   borderColor: Styles.colors.midGrey4,

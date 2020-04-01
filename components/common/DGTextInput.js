@@ -2,7 +2,7 @@ import React from 'react'
 import {View, TouchableOpacity, Text, TextInput, StyleSheet} from 'react-native'
 
 import Styles from './Styles'
-import {scaledSize} from '../utils/sizeUtils'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 export default class DGTextInput extends React.Component {
   render() {

@@ -15,7 +15,7 @@ import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 import Geolocation from '@react-native-community/geolocation'
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 import FilterModal from './common/FilterModal'
 import DGToastMessage from './common/DGToastMessage'
 

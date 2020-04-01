@@ -18,7 +18,7 @@ import RNPickerSelect from 'react-native-picker-select'
 import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/equalizer-line.svg'
 

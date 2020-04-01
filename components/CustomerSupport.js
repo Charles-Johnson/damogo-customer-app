@@ -11,7 +11,7 @@ import {
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 export default class CustomerSupport extends React.Component {
   static navigationOptions = {header: null}
