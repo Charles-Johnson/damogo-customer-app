@@ -10,7 +10,8 @@ import {
   Modal,
   TouchableWithoutFeedback,
   ListRenderItemInfo,
-  ActionSheetIOS
+  ActionSheetIOS,
+  TextStyle
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import DGToastMessage from './common/DGToastMessage'
@@ -687,6 +688,20 @@ export default class StoreOffers extends React.Component<Props, State> {
   }
 }
 
+const ratingStars: TextStyle = {
+  fontFamily: Styles.fonts.awesomeSolid,
+  minHeight: 20,
+  width: '100%',
+  color: Styles.colors.disabledGrey,
+  fontSize: 20
+}
+
+const filledStars: TextStyle = {
+  position: 'absolute',
+  top: 0,
+  color: Styles.colors.textBlue
+}
+
 const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
@@ -788,20 +803,8 @@ const styles = StyleSheet.create({
     minWidth: 114
     // backgroundColor: 'green',
   },
-  ratingStars: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    minHeight: 20,
-    width: '100%',
-    color: Styles.colors.disabledGrey,
-    fontSize: 20
-  },
-  filledStars: {
-    position: 'absolute',
-    top: 0,
-    color: Styles.colors.textBlue
-    // height: 30,
-    // backgroundColor: 'red',
-  },
+  ratingStars,
+  filledStars,
   favoritesWrapper: {
     // position: 'absolute',
     // top: 20,
