@@ -1,3 +1,6 @@
 [submodule "components/models"]
 	path = components/models
 	url = ../damogo-models.git
+[submodule "components/damogo-ui"]
+	path = components/damogo-ui
+	url = ../damogo-ui

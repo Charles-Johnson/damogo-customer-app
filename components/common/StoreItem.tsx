@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react'
 import Config from './Config'
 import {View, TouchableOpacity, StyleSheet, Image} from 'react-native'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 import {Store} from '../models'
 import Styles from './Styles'
 import {Navigation} from '../StoreOffers'
@@ -11,7 +11,7 @@ import Clock from '../../assets/svgs/clock.svg'
 import MapIcon from '../../assets/svgs/map-icon.svg'
 import DGFavorites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
-import {scaledSize} from '../utils/sizeUtils'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 type Props = {
   item: Store
   leftIcon?: ReactNode

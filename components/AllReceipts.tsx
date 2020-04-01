@@ -14,7 +14,7 @@ import Analytics from 'appcenter-analytics'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import Header from './common/Header'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 import ApiConn from './services/ApiConn'
 import {Navigation, Listener} from './StoreOffers'

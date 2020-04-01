@@ -18,7 +18,7 @@ import Styles from './common/Styles'
 import Config, {Notification} from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 import {Offer, StoreOffersType} from './models'
 
@@ -48,7 +48,14 @@ export type Navigation<T> = {
   dispatch<U>(action: Action<U>): void
 }
 
-type Route = 'OfferDetail' | 'StoresMap' | 'StoreOffers' | 'DGFirstData'
+type Route =
+  | 'OfferDetail'
+  | 'StoresMap'
+  | 'StoreOffers'
+  | 'DGFirstData'
+  | 'EmailLogin'
+  | 'TermsConditions'
+  | 'PrivacyPolicy'
 
 type Props = {
   navigation: Navigation<{store_id: number}>
@@ -466,7 +473,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     const percentStars = Math.round((rating / 5) * 10) * 10 + '%' // Rounded to the nearest 10's %
 
     let descriptionWrapper: JSX.Element | null = null
-    if (store.description !== null && store.description !== '') {
+    if (store.description) {
       descriptionWrapper = (
         <DGText style={styles.descriptionText}>{store.description}</DGText>
       )
