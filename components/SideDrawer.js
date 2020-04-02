@@ -15,7 +15,7 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 export default class SideDrawer extends React.Component {
   drawerIcons = {

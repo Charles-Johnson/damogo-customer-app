@@ -10,7 +10,8 @@ import {
   Modal,
   TouchableWithoutFeedback,
   ListRenderItemInfo,
-  ActionSheetIOS
+  ActionSheetIOS,
+  TextStyle
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import DGToastMessage from './common/DGToastMessage'
@@ -18,7 +19,7 @@ import Styles from './common/Styles'
 import Config, {Notification} from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 import {Offer, StoreOffersType} from './models'
 
@@ -48,7 +49,14 @@ export type Navigation<T> = {
   dispatch<U>(action: Action<U>): void
 }
 
-type Route = 'OfferDetail' | 'StoresMap' | 'StoreOffers' | 'DGFirstData'
+type Route =
+  | 'OfferDetail'
+  | 'StoresMap'
+  | 'StoreOffers'
+  | 'DGFirstData'
+  | 'EmailLogin'
+  | 'TermsConditions'
+  | 'PrivacyPolicy'
 
 type Props = {
   navigation: Navigation<{store_id: number}>
@@ -466,7 +474,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     const percentStars = Math.round((rating / 5) * 10) * 10 + '%' // Rounded to the nearest 10's %
 
     let descriptionWrapper: JSX.Element | null = null
-    if (store.description !== null && store.description !== '') {
+    if (store.description) {
       descriptionWrapper = (
         <DGText style={styles.descriptionText}>{store.description}</DGText>
       )
@@ -680,6 +688,20 @@ export default class StoreOffers extends React.Component<Props, State> {
   }
 }
 
+const ratingStars: TextStyle = {
+  fontFamily: Styles.fonts.awesomeSolid,
+  minHeight: 20,
+  width: '100%',
+  color: Styles.colors.disabledGrey,
+  fontSize: 20
+}
+
+const filledStars: TextStyle = {
+  position: 'absolute',
+  top: 0,
+  color: Styles.colors.textBlue
+}
+
 const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
@@ -781,20 +803,8 @@ const styles = StyleSheet.create({
     minWidth: 114
     // backgroundColor: 'green',
   },
-  ratingStars: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    minHeight: 20,
-    width: '100%',
-    color: Styles.colors.disabledGrey,
-    fontSize: 20
-  },
-  filledStars: {
-    position: 'absolute',
-    top: 0,
-    color: Styles.colors.textBlue
-    // height: 30,
-    // backgroundColor: 'red',
-  },
+  ratingStars,
+  filledStars,
   favoritesWrapper: {
     // position: 'absolute',
     // top: 20,

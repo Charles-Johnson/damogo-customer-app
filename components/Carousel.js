@@ -12,11 +12,11 @@ import {StackActions, NavigationActions} from 'react-navigation'
 import {toArray} from './utils/index'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import {scaledSize} from './utils/sizeUtils'
+import {scaledSize} from './damogo-ui/sizeUtils'
 import Carousel1 from '../assets/svgs/carousel1.svg'
 import Carousel2 from '../assets/svgs/carousel2.svg'
 import Carousel3 from '../assets/svgs/carousel3.svg'
-import DGText from './common/DGText'
+import DGText from './damogo-ui/DGText'
 
 const {height, width} = Dimensions.get('window')
 const ratio = height > width ? height / width : width / height

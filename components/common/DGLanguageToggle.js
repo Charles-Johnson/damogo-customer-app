@@ -4,9 +4,9 @@ import Analytics from 'appcenter-analytics'
 
 import Config from './Config'
 import Styles from './Styles'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 import OutsideClickWrapper from './OutsideClickWrapper'
-import {scaledSize} from '../utils/sizeUtils'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 const languages = {
   en: 'English',

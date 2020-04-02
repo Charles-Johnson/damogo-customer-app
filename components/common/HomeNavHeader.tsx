@@ -6,9 +6,9 @@ import Styles from './Styles'
 import {withNavigation} from 'react-navigation'
 import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 import Config from './Config'
-import {scaledSize} from '../utils/sizeUtils'
+import {scaledSize} from '../damogo-ui/sizeUtils'
 
 type Props = {
   navigation: Navigation<{}>

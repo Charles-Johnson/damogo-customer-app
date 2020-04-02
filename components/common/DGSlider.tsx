@@ -11,7 +11,7 @@ import {
   StyleSheet
 } from 'react-native'
 import Styles from './Styles'
-import DGText from './DGText'
+import DGText from '../damogo-ui/DGText'
 
 interface Props {
   onDone: () => void
