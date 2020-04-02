@@ -10,7 +10,8 @@ import {scaledSize} from '../damogo-ui/sizeUtils'
 
 const languages = {
   en: 'English',
-  ko: '한국어'
+  ko: '한국어',
+  id: 'Bahasa Indonesia'
 }
 export default class DGLanguageToggle extends React.Component {
   state = {
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    minWidth: scaledSize(80, {minSize: 75}),
+    minWidth: scaledSize(100, {minSize: 75}),
     padding: scaledSize(8, {maxDiff: 2}),
     borderColor: Styles.colors.medBlue3,
     borderWidth: 1,

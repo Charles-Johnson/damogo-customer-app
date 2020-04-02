@@ -4,7 +4,6 @@ const lang: {
   } & {[k in ArrayKey]: string[]}
 } = {
   en: {
-    name: 'ENGLISH',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     // General
@@ -22,7 +21,7 @@ const lang: {
     timeFormat: '{{0}}:{{1}} {{2}}',
     currencyFormat: '{{0}}{{1}}',
     koreanWon: '₩',
-    indonesianRupiah: 'Rp',
+    indonesianRupiah: 'Rp ',
     backToQuit: 'Press back one more time to exit the app',
     alertLoginToContinueTitle: 'Login to Continue',
     alertLoginToContinueText: 'You’ll have to login to use this function.',
@@ -384,7 +383,6 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
-    name: '한국어',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     // General
@@ -753,6 +751,399 @@ const lang: {
     signupButtonText: '회원 가입 및 로그인',
     signUpCheckFullName: '성명이 비면 안 됩니다',
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
+  },
+  id: {
+    linkSNSFacebook: 'https://www.facebook.com/damogoindonesia/',
+    linkSNSInstagram: 'https://instagram.com/damogo_id',
+    // General
+    alertCancel: 'Batal',
+    alertDiscard: 'Hapus',
+    alertSave: 'SIMPAN',
+    alertSubmit: 'SUBMIT',
+    alertDelete: 'HAPUS',
+    alertClose: 'TUTUP',
+    alertLogin: 'LOGIN',
+    alertOk: 'OK',
+    timePM: 'PM',
+    timeAM: 'AM',
+    dateFormat: '{{0}} {{1}}, {{2}}',
+    timeFormat: '{{0}}:{{1}} {{2}}',
+    currencyFormat: '{{0}}{{1}}',
+    koreanWon: '₩',
+    indonesianRupiah: 'Rp ',
+    backToQuit: 'Klik sekali lagi deh kak untuk menutup aplikasi',
+    alertLoginToContinueTitle: 'Login dulu buat lanjut',
+    alertLoginToContinueText: 'Login dulu kak untuk menggunakan fitur ini.',
+    alertServerErrorTitle: 'Maaf!',
+    alertServerErrorText:
+      'Yah, ada kesalahan teknis di server kami. Coba yaa bentar lagi kak!',
+    alertBadLinkingTitle: 'Link',
+    alertBadLinkingText: '{{0}}',
+    alertLocationOffTitle: 'Fitur lokasi off ya?',
+    alertLocationOffText: 'Tolong aktifkan fitur lokasi di hape kakak ya',
+    alertLocationPermissionTitle: 'Izin menggunakan lokasi',
+    alertLocationPermissionText:
+      'Tolong izinkan kami menggunakan fitur lokasi dan coba lagi kak!',
+    // Splash
+    logoTagLine: 'Create taste, not waste.',
+    // Login
+    signInText: 'Masuk dengan akun kakak',
+    emailLoginEmail: 'Email',
+    emailLoginPassword: 'Kata sandi',
+    placeholderFullName: 'Nama lengkap',
+    placeholderPhone: 'ex. ',
+    placeholderPhoneVerification: 'Kode verifikasi',
+    placeholderEmail: 'damogo@co.kr',
+    emailLoginPasswordPlaceholder: 'Masukkan minimum 8 karakter ya',
+    placeholderConfirm: 'Konfirmasi kata sandi',
+    placeholderAgreements: 'Persetujuan',
+    passwordHint: '* minimum 8 karakter',
+    signupCreateTitle: 'Buat akun baru',
+    signupAgreeTerms:
+      'Saya telah membaca dan setuju terhadap Terms and Conditions yang berlaku.',
+    signupAgreePrivacy:
+      'Saya telah membaca dan setuju terhadap Privacy Policy.',
+    signupCheckTitle: 'Cek kak!',
+    signupCheckText: 'ga bisa kosong :( .',
+    signupCheckFullNameTitle: 'Cek nama lengkap kakak',
+    signupCheckPhoneTitle: 'Cek nomor hape',
+    signupCheckEmailTitle: 'Cek email',
+    signupCheckPasswordTitle: 'Cek kata sandi',
+    signupCheckAgreementsTitle: 'Cek Agreements',
+    signupPasswordLength: 'Kata sandi yang diinput minimum 8 karakter kak.',
+    signupPasswordMismatch: 'Yah kata sandinya ga sama ☹',
+    signupPasswordLess: 'Kata sandi minimum 8 karakter kak!',
+    signupMustAgree:
+      'Kamu harus setuju terhadap Terms & Conditions dan Privacy Policy untuk membuka akun baru.',
+    signupSuccessTitle: 'SUKSES',
+    signupSuccessText:
+      'Akun kakak sukses dibuat. Kembali ke menu utama dan masuk menggunakan email dan kata sandi ya!',
+    signupFailureTitle: 'YAH ERROR ☹',
+    signupFailureText: 'Kayaknya ada error deh ☹. Coba lagi ya kak.',
+    forgotPassword: 'Lupa kata sandi?',
+    buttonSignin: 'MASUK',
+    buttonCreateAccount: 'BUAT AKUN BARU',
+    disclaimer1: 'Dengan membuat akun baru di DamoGO, kamu menyetujui',
+    disclaimer2a: 'terhadap',
+    termsAndConditions: 'Kebijakan Penggunaan',
+    disclaimer2b: 'dan',
+    disclaimer2c: '',
+    privacyPolicy: 'Kebijakan Publik kami',
+    phoneLoginAgreement:
+      'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebiajakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
+    signupWith: 'Daftar dengan',
+    phoneLoginSendOTP: 'Konfirmasi',
+    phoneLoginResendOTP: 'Kirim ulang',
+    verifyPhonePlease: 'Verifikasi dulu nomor hape kamu ya',
+    wrongPhoneNumber: 'Pastikan nomor hape yang kakak masukkan benar deh!',
+    viewWithoutLogin: 'Liat-liat dulu tanpa masuk',
+    alertSessionErrorTitle: 'Terjadi kesalahan ☹',
+    alertSessionErrorText:
+      'Ada masalah dengan sesi kakak deh. Tolong coba masuk lagi ya',
+    alertAlreadyRegisteredTitle: 'Sudah register kak?',
+    alertAlreadyRegisteredText:
+      'Tolong hubungi segera tim DamoGO untuk memverifikasi akun kakak ya. \n For Debug: {{0}}',
+    alertBadLoginTitle: 'Salah kata sandi atau ID yang kaka masukkan ☹',
+    alertBadLoginText: 'Coba lagi kak atau langsung kontak tim CS kami ya.',
+    alertLoginErrorTitle: 'Yah, sedih, Ada kesalahan saat masuk ☹',
+    alertLoginErrorText: 'Cek koneksi internet kak daan coba lagi.',
+    emailLoginHeader: 'Masuk dengan email',
+    emailLoginDescription: 'Masukkan detail email kakak',
+    phoneLoginHeader: 'Mau rescue\napa hari ini?',
+    phoneLoginDescription: 'Nah kakak harus daftar dulu dong.',
+    phoneLoginCountryPlaceholder:
+      'Cari negara berdasarkan nama atau kode nomor',
+    // Fogot Password
+    alertEmptyEmail: 'Masukkan alamat email kakak ya!',
+    alertContactUs:
+      'Ada masalah ya kak? Cus hubungi kita langsung di cs@damogo.co.kr!',
+    contactUs: 'Kontak kami',
+    alertSentEmail: 'Email berhasil terkirim!',
+    alertSentEmailText: 'Cek inbox email kakak ya!',
+    alertErrorEmail: 'Yaaah,, error kak :( Coba lagi yuk!',
+    // Carousel
+    slideOneTitle: 'Follow',
+    slideOneText:
+      'Klih tombol hati untuk follow restoran favorit kakak nah terus dapet pemberitahuan deh kalau tempat kakak upload item baru!',
+    slideTwoTitle: 'Konfirmasi waktu pickup!',
+    slideTwoText:
+      'Beli langsung melalui app,\ndan kunjungi aja sesuai jam pickup ya!',
+    slideThreeTitle: 'Swipe kak untuk konfirmasi pembayaran',
+    slideThreeText:
+      'Tunjukkan screen ini ke restoran\ndan pickup langsung pemesanan kakak ya!',
+    slideDone: 'Selesai',
+    // SlideDrawer
+    drawerItemOffersTabs: 'Offers',
+    drawerItemProfile: 'Profil',
+    drawerItemSettings: 'Pengaturan',
+    drawerItemCustomerSupport: 'Customer Support',
+    drawerItemHowToUse: 'Bagaimana cara menggunakan app?',
+    drawerItemFaq: 'FAQ',
+    drawerItemTermsConditions: 'Terms & Conditions',
+    drawerItemSignOut: 'Keluar',
+    drawerItemSignUp: 'Daftar',
+    drawerItemAbout: 'Tentang DamoGO',
+    drawerItemPrivacy: 'Privacy Policy',
+    drawerItemShare: 'Bagi kita ke temen-temen yu!',
+    shareAppMessage:
+      'Eh sob coba deh cek app ini untuk berbagi ke sesama DAN reduce food waste bareng-bareng! \n{{0}}',
+    drawerGuestName: 'Guest',
+    drawerGuestEmail: 'Masuk atau buat akun baru kak!',
+    drawerSNSTitle: 'Temui kami disini juga ada kok...',
+    drawerBetaMessage:
+      'Kami terus berusaha untuk update kinerja app ini kak. Kamu bisa terus menggunakan app untuk rescue makanan tapi sabar ya, kita lagi nyiapin surprise manteb buat kakak kok!',
+    // Offer Details
+    offerDetailsHeader: 'Detail item',
+    offerQty: 'Qty:',
+    selectQty: 'Pilih Kuantitas',
+    alertOrderErrorTitle: 'Coba lagi kak',
+    alertInsufficientItemsText:
+      'Itemnya tidak cukup untuk memenuhi order. Cek kuantitas dan coba lagi ya kak.',
+    buttonBuy: 'BELI',
+    buttonBuyTitle: 'Beli dengan',
+    buttonBuyDomestic: 'KARTU KOREA',
+    buttonBuyForeign: 'KARTU INTERNASIONAL',
+    offerTotalTitle: 'Total Harga',
+    offerBoughtTitle: 'TERBELI!',
+    offerBoughtText:
+      'Pastikan kamu mengambil item di restoran sesuai jam pickup yaa. Klik ikon biru di samping dan tunjukkan untuk scan QR yak!.',
+    offerPickedUpTitle: 'REDEEMED',
+    offerPickedUpText: 'Item ini sudah di redeemed {{0}}.',
+    offerSoldOutTitle: 'SOLD OUT!',
+    offerPickupPrefix: 'Pick up',
+    offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
+    alertBuyButtonTitle: 'Konfirmasi pembelian?',
+    alertBuyButtonText:
+      'Kamu yakin untuk membeli? Jangan LUPA bayar di tempat dulu ya sewaktu pick up.',
+    alertBuyProblemTitle: 'Yah ada masalah dengan pembayaran ☹ hiks',
+    alertBuyProblemText:
+      'Ada masalah saat memproses pembayaran kakak deh. Tolong coba lagi yaa.',
+    // Profile
+    placeholderName: 'Nama',
+    buttonSaveProfile: 'SIMPAN PROFIL',
+    alertChangesMadeTitle: 'Simpan perubahan?',
+    alertChangesMadeText:
+      'Perubahan berhasil. Kakak yakin ingin kembali ke menu sebelumnya?',
+    alertProfileSavedTitle: 'Profil tersimpan',
+    alertProfileSavedText: 'Data kakak sudah berhasil tersimpan!',
+    alertNoChangesTitle: 'Tidak ada perubahan',
+    alertNoChangesText: 'Tidak ada yang diubah :/.',
+    // DGUploadedImage
+    popupTitleSelectImage: 'Pilih foto',
+    // Sign Out
+    signOutConfirmTitle: 'Keluar?',
+    signOutConfirmText: 'Kakak yakin ingin keluar?',
+    signOutOK: 'KELUAR',
+    // Store and Offers
+    headerSearchPlaceholder:
+      'Cari berdasarkan nama restoran atau jenis makanan',
+    storePickup: 'Pick up',
+    storeOpenHours: 'Jam buka',
+    storeOffers: 'Offers',
+    storeDistance: 'km',
+    storePickupUntil: 'Pick up sampai pukul',
+    itemsAvailable: 'tersedia',
+    neighborhoodPickerPlaceholder: 'Proses mencari di sekitar kakak...',
+    overlaySoldOut: 'SOLD OUT',
+    overlayNoOffers: 'TIDAK ADA OFFERS',
+    emptyOffersList:
+      'Tidak ada restoran tersedia dengan filter yang kakak set deh huhu ☹.',
+    storeNoOffersList:
+      'Tidak ada offer tersedia – yu follow restoran ini aja, jaga-jaga pas mereka upload item baru!',
+    follow: 'Follow',
+    following: 'Following',
+    // AllReceipts
+    allReceiptsHeader: 'Semua Histori Pembayaran',
+    itemsSold: 'Terjual',
+    purchasedDate: 'Tanggal Penjualan',
+    allReceiptsNoItemsText:
+      'Tidak ada penjualan tercatat kak. Saat melakukan pembelian, nota pembayaran kakak akan muncul disini.',
+    notLoggedInReceiptsTitle: 'Masuk',
+    notLoggedInReceiptsText: 'Masuk dulu untuk melihat nota pembayaran!',
+    // QRModal
+    qrModalTitle: 'Scan kode QR',
+    qrModalText:
+      'Tunjukkan kode QR di bawah ini kepada pemilik gerai untuk mengambil itemnya ya.',
+    // RatingModal
+    ratingModalTitle: 'Rating',
+    ratingModalText:
+      'Gimana pengalaman kakak dengan gerai ini? Tolong di rate ya',
+    // Filter Modal
+    filterModalTitle: 'FILTER',
+    fliterModalPickupTimes: 'Waktu untuk pick up',
+    filterModalShowOnly: '',
+    filterModalShowFavoritesOnly: 'Hanya lihat favorit',
+    filterModalShowOnlyAvailable: 'Hanya lihat gerai yang tersedia item',
+    filterModalShowClosestToMe: 'Terdekat dari kakak nih',
+    filterModalShowNeighborhood: 'Cari berdasar alamat',
+    filterOptionREST: 'RESTORAN',
+    filterOptionGROC: 'SWALAYAN',
+    filterOptionCOFF: 'KAFE',
+    filterOptionBAKE: 'TOKO ROTI',
+    buttonReset: 'RESET',
+    buttonConfirm: 'KONFIRMASI',
+    // Notification Modal
+    notificationModalTitle: 'Notifikasi pick up',
+    notificationModalText: 'Set waktu untuk mendapatkan notifikasi pick up',
+    // Notification Permission modal
+    permissionModalTitle:
+      'Biar DamoGO makin manteb, kita butuh aktifin fitur ini kak',
+    permissionModalLocation:
+      'Nyalakan lokasi biar kamu tau kalau ada makanan enak yang muncul tiba-tiba',
+    permissionModalNotifications:
+      'Dapatkan notifikasi realtime saat restoran upload item baru!',
+    permissionModalLater: 'Bisa dirubah nanti juga kok kak!',
+    permissionModalButton: 'Simpan',
+    // All Favorites
+    allFavoritesHeader: 'Favorit',
+    allFavoritesNoItemsText:
+      'Tambahkan sebagai gerai favorit kamu dengan klik tombol hati di profil mereka deh! Dapatkan notifikasi langsung sewaktu mereka upload item baru!',
+    notLoggedInFavoritesTitle: 'Masuk',
+    notLoggedInFavoritesText: 'Masuk untuk menambah restoran favorit disini!',
+    customSettingTabLabel: 'Pengaturan Custom',
+    nearestStoreTabLabel: 'Gerai terdekat',
+    // Notifications
+    notificationsPickedupTitle: 'Makasih kak!',
+    // notificationsPickedupText: "Ecieh yang habis ambil pesanannya! Mau meninggalkan review untuk pemilik item?",
+    notificationsPickedupText: 'Makasih sudah ambil pemesanannya kak!',
+    notificationsPickedupButton: 'REVIEW',
+    notificationsCancelledTitle: 'Yah, maaf kak!',
+    notificationsCancelledText:
+      'Mohon maaf, tapi order kamu sudah di cancel oleh pemilik gerai.',
+    notificationsCancelledButton: 'REVIEW',
+    notificationsNewOfferTitle: 'Offer baru!',
+    notificationsNewOfferText: '{{0}} baru aja upload item baru nih!',
+    notificationsNewOfferButton: 'CEK TOKO',
+    // Settings
+    settingsLanguageTitle: 'BAHASA',
+    settingsBadPasswordTitle: 'Error kata sandi',
+    settingsBadPasswordText:
+      'Ada masalah nih saat mengganti passwordnya. Tolong cek kata sandi kakak terus coba lagi ya!',
+    // settingsLanguageText: "Habis ganti bahasa nih butuh restart ulang: ",
+    settingsLanguageText: 'Ganti bahasa ke:',
+    settingsNotificationsTitle: 'NOTIFIKASI',
+    settingsNotificationsEnable:
+      'Nyalakan notifikasi untuk mendapatkan pemberitahuan item baru',
+    settingsNotificationsMute: 'Matikan pemberitahuan notifikasi.',
+    // settingsDefaultPickupTitle: "DEFAULT JAM PICKUP",
+    settingsChangePasswordTitle: 'GANTI KATA SANDI',
+    settingsChangePasswordText: 'Kata sandi minimum 6 karakter',
+    settingsChangePasswordOld: 'Kata sandi lama',
+    settingsChangePasswordNew: 'Kata sandi baru',
+    settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
+    settingsChangePasswordButton: 'SIMPAN KATA SANDI',
+    //FAQ
+    faqQuestion1: 'Apa sih DamoGO itu?',
+    faqAnswer1:
+      'Restoran, toko kelontong, swalayan, toko roti, kedai kopi, dan pengecer makanan lainnya membuang makanan yang sangat baik hanya karena tidak dijual pada akhir hari, alias belum laku. Aplikasi kami adalah solusi untuk masalah bego ini. Perangi limbah makanan dan bantu bumi ini sekaligus menghemat uang untuk mencicipi makanan lezat dari toko-toko lokal terdekat dari Anda',
+    faqQuestion2: 'Apakah makanan belum laku aman dikonsumsi?',
+    faqAnswer2:
+      'Banget! Ini makanan segar yang sering Anda lihat setiap hari di restoran dan toko makanan. Makanan dibuang hanya karena belum laku atau kebanyakan stock. Itu akan memiliki dampak negatif terhadap lingkungan. Makanya yuk rescue makanan bareng-bareng!',
+    faqQuestion3: 'Bagaimana cara kerjanya?',
+    faqAnswer3:
+      'Ketika restoran DamoGO atau mitra kami memiliki item surplus untuk hari itu, mereka mengunggahnya ke aplikasi merchant DamoGO dengan diskon rata-rata 50% dari harga reguler untuk Anda temukan dan beli. Anda dapat mencari berdasarkan lokasi atau mengikuti toko favorit Anda untuk mendapatkan notifikasi instan saat makanan lezat tersedia. Nah, yang harus Anda lakukan adalah membeli makanan dan pergi ke toko pada jangka waktu yang ditentukan dan menunjukkan kwitansi Anda pada aplikasi. Saat itu juga Anda sudah membantu lingkungan dengan menyelamatkan makanan yang sangat baik agar tidak dibuang ke tempat sampah!',
+    faqQuestion4: 'Sewaktu pick up saya harus bagaimana?',
+    faqAnswer4:
+      'Setelah Anda melakukan pembelian di aplikasi DamoGO, Anda akan melihat tanda terima transaksi di ikon keranjang belanja (kanan bawah aplikasi). Perlihatkan toko kode QR pada tanda terima dan toko akan memindai dan tanda terima kemudian akan ditandai sebagai "redeemed". Ambillah makanan Anda dan Anda sudah membantu planet ini dengan mencegah makanan yang sangat baik tidak terbuang sia-sia! Gampang kan?',
+    faqQuestion5: 'Apa sih yang bisa saya dapatkan?',
+    faqAnswer5:
+      'Makanan sangat bervariasi tergantung pada toko. Beberapa toko mungkin memiliki item menu biasa yang dapat Anda pilih untuk dibeli bila tersedia. Beberapa mungkin memiliki item lezat di luar menu yang mereka buat berdasarkan kelebihan bahan yang mereka miliki di akhir hari. Beberapa mungkin merupakan "makanan" yang bisa menjadi item menu apa pun yang mereka miliki karena belum laku di akhir hari (baca profil toko untuk melihat item apa yang mungkin Anda dapatkan sebagai "makanan"). Dalam setiap pembelian ini, mereka akan selalu mendapat potongan harga rata-rata 50% dari harga reguler! ',
+    faqQuestion6: 'Dapatkah saya membatalkan order?',
+    faqAnswer6:
+      'Pembatalan bisa dilakukan dalam waktu 20 menit setelah pembelian. Kontak aja Customer Service kami untuk mendapatkan bantuan ya!.',
+    faqQuestion7:
+      ' Saya tidak ingin melihat opsi yang sudah terjual habis untuk hari itu?',
+    faqAnswer7:
+      'Jika Anda ingin aplikasi DamoGO hanya menampilkan toko yang memiliki barang yang tersedia untuk dibeli, nah Anda dapat pergi ke filter dalam menu “offer” atau “map” dan memilih untuk hanya menampilkan toko yang saat ini memiliki barang yang tersedia.',
+    faqQuestion8: 'Bisa ga orang lain ambil order saya?',
+    faqAnswer8:
+      'Banget dong. Cukup ambil screenshot layar tanda terima Anda dan kirimkan ke orang yang ingin ambil pesanan Anda. Instruksikan mereka untuk menunjukkan tanda terima ke toko saat pengambilan. Ketika kode QR dipindai, tanda terima pada aplikasi Anda akan secara otomatis ditandai "redeemed". Simpel sob.',
+    aboutDamogo:
+      '⅓ dari semua makanan di dunia akan dibuang. Ini adalah statistik yang mengkhawatirkan yang seharusnya tidak terjadi ketika begitu banyak orang di dunia kelaparan. \n\nDamoGO adalah aplikasi yang membantu mengurangi masalah. Kami membantu Anda menemukan makanan lezat dengan diskon sangaat murah sebelum toko membuang makanan yang tidak terjual. The best part adalah bahwa Anda membantu lingkungan dengan mengurangi jumlah makanan yang terbuang! \n\nIni adalah kasus dengan situasi win-win, semua menang. Anda menghemat banyak makanan lezat. Nah para toko ini menghasilkan uang tambahan untuk makanan yang seringkali dibuang. Planet dan lingkungan kita menang dengan mengurangi gas rumah kaca dari sisa makanan yang membusuk.',
+    aboutDamogoLegalInfo:
+      'PT Solusi Cerdas Nusantara COO: MUHAMMAD FARRAS\n Alamat: Block 71, Indonesia\n Nomor telpon: 0813-1756-1379\n Email: cs@damogo.co.kr',
+    howToUse1: '1. CARI DEH MAKANAN MANTEB DI SEKITAR KAMU',
+    howToUseAnswer1:
+      'Terima pemberitahuan instan untuk makanan diskon yang tersedia dari toko favorit Anda atau jelajahi toko terdekat dengan lokasi.',
+    howToUse2: '2. TANPA FAFIFU, BELI LANGSUNG DI APP',
+    howToUseAnswer2:
+      'Lakukan pembelian tepat di aplikasi kami, pergi ke toko selama waktu pickup, dan tunjukkan pada mereka tanda terima kode QR Anda.',
+    howToUse3: '3. WIN-WIN BUAT SEMUA PIHAK',
+    howToUseAnswer3:
+      ' Anda menghemat hingga 80% pada makanan lezat, pemilik bisnis mendapatkan penghasilan tambahan, dan kita semua membantu mengurangi limbah makanan dan menyelamatkan planet ini! There is no planet B dude!',
+    // Units.
+    unitOptions: {
+      // orders: "Satuan",
+      grams: 'Gram',
+      small: 'Kecil',
+      medium: 'Medium',
+      large: 'Besar',
+      regular: 'Reguler',
+      ml: 'mL',
+      pieces: 'Jumlah(s)',
+      cups: 'Gelas(s)',
+      bottles: 'Botol(s)',
+      packs: 'Pack(s)',
+      boxes: 'Boks(es)',
+      sets: 'Set(s)',
+      portions: 'Porsi(s)',
+      bunches: 'Helai(es)',
+      cake: 'Kue(s)',
+      sandwiches: 'Roti(es)',
+      custom: 'Tulis sendiri'
+    },
+    // Customer Support
+    customerSupportText:
+      'Untuk mendapatkan bantuan, langsung saja hubungi tim kami di:',
+    reminderAlertTitle: 'Pemberitahuan dari DamoGO!',
+    reminderAlertText: 'Jangan lupa ambil pemesanannya kak',
+    // CodePush Update Dialog
+    updateDescriptionPrefix: ' Changes: ',
+    updateMandatoryContinueButtonLabel: 'Lanjutkan',
+    updateMandatoryUpdateMessage: 'Ada update baru yang harus di install nih.',
+    updateOptionalIgnoreButtonLabel: 'Abaikan',
+    updateOptionalInstallButtonLabel: 'Install',
+    updateOptionalUpdateMessage: 'Ada update baru nih. Install aja yuk kak?',
+    updateTitle: 'Ada update manteb nih!',
+    // Get Directions
+    toastMessageInstall:
+      'Tolong install {{0}} fitur ini untuk melanjutkan akses!',
+    toastMessageAndroid:
+      'Tolong install aplikasi Google Map untuk akses Map kak!',
+    actionSheetCancel: 'Batal',
+    actionSheetKakaoMap: 'KakaoMap',
+    actionSheetNaverMap: 'NAVER Map',
+    actionSheetTMap: 'T Map',
+    actionSheetGoogleMap: 'Google Maps',
+    // Time
+    Today: 'Hari ini',
+    Tomorrow: 'Besuk',
+    dayOfTheWeek: [
+      'Minggu',
+      'Senin',
+      'Selasa',
+      'Rabu',
+      'Kamis',
+      'Jumat',
+      'Sabtu'
+    ],
+    now: 'Sekarang',
+    timeIntervalSeparator: ' - ',
+    //Sign up
+    signUpHeader: 'Daftar',
+    signUpDescription:
+      'Kamu bisa mulai memesan dan follow toko yang kamu suka setelah daftar akun baru ya',
+    signUpNamePlaceholder: 'Kim Bambang',
+    signupButtonText: 'Daftar dan masuk ke app',
+    signUpCheckFullName: 'Nama ga bisa kosong kak ☹',
+    signUpCheckEmail: 'Tolong masukkan email yang valid kak',
+    discoverTab: 'Discover',
+    listTab: 'List',
+    mapTab: 'Peta',
+    likeTab: 'Like',
+    purchaseTab: 'Beli',
+    moreTitle: 'Lebih',
+    searchPlaceholder: 'Cari berdasar nama restoran atau nama item'
   }
 }
 
@@ -760,7 +1151,6 @@ export default lang
 export type SimpleKey =
   | 'koreanWon'
   | 'indonesianRupiah'
-  | 'name'
   | 'timeIntervalSeparator'
   | 'now'
   | 'Today'
@@ -1058,4 +1448,4 @@ export type UnitOptions =
   | 'cake'
   | 'sandwiches'
   | 'custom'
-export type SupportedLanguage = 'ko' | 'en'
+export type SupportedLanguage = 'ko' | 'en' | 'id'
