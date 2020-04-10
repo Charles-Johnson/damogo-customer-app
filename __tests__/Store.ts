@@ -20,7 +20,8 @@ const testData = {
   store_name: 'Store Name',
   cca2: 'KR',
   pilot: 'false',
-  logo_path: 'https://example.com/logo.jpg'
+  logo_path: 'https://example.com/logo.jpg',
+  store_type: 'BAKE'
 }
 
 const storeByHour = new Store(testData, {lat: 0, lon: 0})
