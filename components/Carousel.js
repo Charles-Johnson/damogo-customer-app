@@ -1,163 +1,170 @@
-import React from 'react';
+/* eslint-disable import/extensions */
+/* eslint-disable import/no-unresolved */
+import * as React from 'react';
 import {
-    View,
-    Text,
-    Image,
-    Platform,
-    Dimensions,
+  StyleSheet, View, ScrollView, Dimensions, Image, Text, Platform,
 } from 'react-native';
-
-import AppIntroSlider from 'react-native-app-intro-slider';
-
+import { StackActions, NavigationActions } from 'react-navigation';
+import { toArray } from './utils/index'
 import Config from './common/Config';
 import Styles from './common/Styles';
 import DGText from './common/DGText';
-import { StackActions, NavigationActions } from 'react-navigation';
-import DGLanguageToggle from './common/DGLanguageToggle';
 
 const { height } = Dimensions.get('window');
+const slides = [
+  {
+    key: 'carouselOne',
+    title: Config.i18n('slideOneTitle'),
+    text: Config.i18n('slideOneText'),
+    icon: Config.images.carouselIcon1,
+  },
+  {
+    key: 'carouselTwo',
+    title: Config.i18n('slideTwoTitle'),
+    text: Config.i18n('slideTwoText'),
+    icon: Config.images.carouselIcon2,
+  },
+  {
+    key: 'carouselThree',
+    title: Config.i18n('slideThreeTitle'),
+    text: Config.i18n('slideThreeText'),
+    icon: Config.images.carouselIcon3,
+  },
+  {
+    key:'Just to improve transition',
+    background: Styles.colors.backgroundWhite
+  }
+];
+const { length } = slides;
 
-export default class Carousel extends React.Component {
-    state = {
-        toggleRefresh: false,
-    };
+const Carousel = props => {
+  const scrollRef = React.useRef();
+  const [currentIndex, setIndex] = React.useState(0);
 
-    _onDone = () => {
-        // ApiConn.getStores([]);
-        // this.props.navigation.navigate("MainDrawer");
-        const resetAction = StackActions.reset({  // Redirect to MainDrawer.
-            index: 0,
-            actions: [NavigationActions.navigate({ routeName: 'Login' })],
-        });
-        this.props.navigation.dispatch(resetAction);
+  const setSelectedIndex = (event) => {
+    const { contentOffset } = event.nativeEvent;
+    const viewSize = event.nativeEvent.layoutMeasurement;
+
+    // Divide the horizontal offset by the width of the view to see which page is visible
+    const selectedIndex = Math.floor(contentOffset.x / viewSize.width);
+
+    if (selectedIndex === length - 1) {
+      const resetAction = StackActions.reset({ // Redirect to MainDrawer.
+        index: 0,
+        actions: [NavigationActions.navigate({ routeName: 'Login' })],
+      });
+      props.navigation.dispatch(resetAction);
+    }else{
+      setIndex(selectedIndex);
     }
+  };
 
-    _renderItem = (props) => {
-        const thisIcon = (
-            <Image
-                style={{
-                    // width: 200,
-                    flex: 1,
-                    // minHeight: 100,
-                    // maxHeight: 400,
-                }}
-                resizeMode='contain'
-                source={props.icon}
-            />
-        );
-
-        return (
-            <View style={{
-                backgroundColor: props.backgroundColor,
-                width: props.width,
-                flex: 1,
-                justifyContent: 'center',
-                alignItems: 'center',
-            }}>
-                <DGLanguageToggle
-                    textStyle={{ color: Styles.colors.textBlue, borderColor: Styles.colors.textBlue, }}
-                    onToggle={() => { this.setState({ toggleRefresh: !this.state.toggleRefresh, }); }} />
-
-                <View
-                    style={{ position: 'absolute', top: 40, left: 35, zIndex: 3 }}>
-                    <Text
-                        style={{
-                            fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
-                            fontSize: 35,
-                            fontWeight: '900',
-                            color: Styles.colors.darkBlue2,
-                        }}>
-                        {props.position}
-                    </Text>
-                </View>
-                <View style={{
-                    flex: 2,
-                    marginTop: height / 10,
-                    marginBottom: height / 50,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                }}>
-                    {thisIcon}
-                </View>
-                <View style={{
-                    flex: 1,
-                    justifyContent: 'flex-end',
-                    alignItems: 'center',
-                }}>
-                    <Text style={{
-                        fontFamily: (Platform.OS === 'android') ? 'sans-serif' : 'Helvetica',
-                        fontSize: height / 20,
-                        fontWeight: '900',
-                        color: Styles.colors.textBlue,
-                        marginBottom: height / 60,
-                        textAlign: 'center',
-                    }}>{props.title}</Text>
-                    <DGText style={{
-                        fontSize: height / 40,
-                        color: Styles.colors.darkBlue2,
-                        textAlign: 'center',
-                        flex: 1,
-                    }}>{props.text}</DGText>
-                </View>
+  return (
+    <View style={{ height: '100%', width: '100%' }}>
+      <ScrollView
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={setSelectedIndex}
+        ref={scrollRef.current}
+      >
+        {slides.map((item) => (
+          <View
+            key={item.key}
+            style={[
+              styles.content, 
+              { backgroundColor: item.background || styles.content.backgroundColor }
+            ]}
+          >
+            <View style={styles.textContainer}>
+              <Text style={styles.title}>
+                {item.title}
+              </Text>
+              <DGText style={styles.text}>
+                {item.text}
+              </DGText>
             </View>
-        );
-    }
 
-    render() {
-        // StatusBar.setTranslucent(true);
-        slides = [
-            {
-                key: 'carouselOne',
-                title: Config.i18n("slideOneTitle"),
-                text: Config.i18n("slideOneText"),
-                icon: Config.images.carouselIcon1,
-                backgroundColor: Styles.colors.carouselSlide1Background,
-                position: 1
-            },
-            {
-                key: 'carouselTwo',
-                title: Config.i18n("slideTwoTitle"),
-                text: Config.i18n("slideTwoText"),
-                icon: Config.images.carouselIcon2,
-                backgroundColor: Styles.colors.carouselSlide2Background,
-                position: 2
-            },
-            {
-                key: 'carouselThree',
-                title: Config.i18n("slideThreeTitle"),
-                text: Config.i18n("slideThreeText"),
-                icon: Config.images.carouselIcon3,
-                backgroundColor: Styles.colors.carouselSlide3Background,
-                position: 3
-            },
-        ];
+            <View style={styles.imageContainer}>
+              <Image
+                style={{ flex: 1 }}
+                source={item.icon}
+              />
+            </View>
+          </View>
+        ))}
+      </ScrollView>
+      <View style={styles.circleContainer}>
+        {toArray(slides.slice(0, length-1 )).map((item, i) => (
+          <View
+            key={item.key}
+            style={[
+              styles.circle,
+              { opacity: i === currentIndex ?  1 : 0.5 },
+            ]}
+            active={i === currentIndex}
+          />
+        ))}
+      </View>
+    </View>
+  );
+};
 
-        return (
-            <AppIntroSlider
-                slides={slides}
-                renderItem={this._renderItem}
-                onDone={this._onDone}
-                hideNextButton={true}
-                showSkipButton={true}
-                onSkip={this._onDone}
-                bottomButton={true}
-                activeDotStyle={{ backgroundColor: Styles.colors.backgroundBlue }}
-                renderSkipButton={() => (<Text style={{ fontSize: height / 40, textAlign: 'center', color: Styles.colors.textBlue, }}>{Config.i18n("slideSkip")}</Text>)}
-                renderDoneButton={() => (
-                    <Text style={{
-                        fontSize: height / 40,
-                        textAlign: 'center',
-                        marginHorizontal: 30,
-                        paddingVertical: height / 80,
-                        borderRadius: 10,
-                        color: Styles.colors.textWhite,
-                        backgroundColor: Styles.colors.backgroundBlue,
-                        overflow: "hidden"
-                    }}>
-                        {Config.i18n("slideDone")}
-                    </Text>
-                )}
-            />
-        );
-    }
-}
+export default Carousel;
+
+const styles = StyleSheet.create({
+  content: {
+    height: '100%',
+    backgroundColor: Styles.colors.carouselBackground,
+    width: Dimensions.get('window').width,
+  },
+  textContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    position: 'relative',
+    alignItems: 'center',
+  },
+  title: {
+    fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
+    fontSize: height / 30,
+    marginTop: height / 20,
+    marginBottom: 10,
+    // fontWeight: '500',
+    color: Styles.colors.textWhite,
+    textAlign: 'center',
+  },
+  text: {
+    fontSize: height / 40,
+    lineHeight: height / 25,
+    color: Styles.colors.textWhite,
+    textAlign: 'center',
+    flex: 1,
+  },
+  imageContainer: {
+    flex: 2,
+    position: 'relative',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  },
+  circleContainer: {
+    position: 'absolute',
+    bottom: height * (2 / 3),
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    height: 20,
+  },
+  circle: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    margin: 5,
+    backgroundColor: '#fff',
+  },
+  button: {
+    position: 'relative',
+    bottom: 30,
+  },
+});
