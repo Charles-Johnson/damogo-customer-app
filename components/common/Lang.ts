@@ -98,12 +98,11 @@ class Lang {
                 alertErrorEmail: 'Oh snap! There was an error:( Try again!',
                 // Carousel
                 slideOneTitle: "Follow",
-                slideOneText: "Follow❤️ your favorite stores\nto receive immediate\nnotifications on new food!",
-                slideTwoTitle: "Pick-up time",
-                slideTwoText: "Buy now and pick-up anytime\nduring store's pick-up time!",
-                slideThreeTitle: "QR Code Receipt",
-                slideThreeText: "After purchase,\nshow the store your QR code receipt!",
-                slideSkip: "Skip",
+                slideOneText: "하트 버튼을 눌러두면, 내가 좋아하는\n매장에서 아이템이 등록되는 즉시\n알림을 받을 수 있어요!",
+                slideTwoTitle: "픽업 시간 확인",
+                slideTwoText: "앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!",
+                slideThreeTitle: "슬라이딩 영수증",
+                slideThreeText: "매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!",
                 slideDone: "Done",
                 // SlideDrawer
                 drawerItemOffersTabs: "Offers",
@@ -406,12 +405,11 @@ class Lang {
                 alertErrorEmail: '앗 죄송합니다 :( 다시 한 번 시도해주세요!',
                 // Carousel
                 slideOneTitle: "알림신청",
-                slideOneText: "❤️ 버튼을 눌러두면,\n내가 좋아하는 매장에서 아이템이\n등록되는 즉시 알림을 받을 수 있어요!",
+                slideOneText: "하트 버튼을 눌러두면, 내가 좋아하는\n매장에서 아이템이 등록되는 즉시\n알림을 받을 수 있어요!",
                 slideTwoTitle: "픽업 시간 확인",
                 slideTwoText: "앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!",
-                slideThreeTitle: "QR코드 영수증",
+                slideThreeTitle: "슬라이딩 영수증",
                 slideThreeText: "매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!",
-                slideSkip: "건너뛰기",
                 slideDone: "완료",
                 // SlideDrawer
                 drawerItemOffersTabs: "구매 가능",
