@@ -10,6 +10,16 @@ stages:
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
 
+upstream:
+  script:
+    - cd components/models && git checkout origin/$MODELS_BRANCH && cd ../..
+    - npm install
+    - npx tsc --skipLibCheck
+    - npm test
+  rules:
+    - if: $MODELS_BRANCH
+      when: always
+
 dependencies:
   stage: dependencies
   script:
@@ -41,4 +51,3 @@ unit_tests:
     - npm test
   only:
     - merge_requests
-
