@@ -15,7 +15,7 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 
 export default class SideDrawer extends React.Component {
   drawerIcons = {
@@ -71,6 +71,57 @@ export default class SideDrawer extends React.Component {
       <TouchableOpacity
         style={styles.drawerItemWrapper}
         onPress={() => this.gotoDrawerRoute(inName, Config.i18n(thisName))}>
+        <View style={styles.drawerItemIconWrapper}>
+          <DGText style={styles.drawerItemIcon}>{thisIcon}</DGText>
+        </View>
+        <DGText style={styles.drawerItemText}>{Config.i18n(thisName)}</DGText>
+      </TouchableOpacity>
+    )
+  }
+
+  renderDrawerLink = (inName, inLink) => {
+    let thisName = inName
+    if (
+      this.props.descriptors &&
+      this.props.descriptors[inName] &&
+      this.props.descriptors[inName].options &&
+      this.props.descriptors[inName].options.drawerLabel
+    ) {
+      thisName = this.props.descriptors[inName].options.drawerLabel
+    }
+
+    let thisIcon = null
+    if (this.drawerIcons[inName]) {
+      thisIcon = this.drawerIcons[inName]
+    }
+
+    return (
+      <TouchableOpacity
+        style={styles.drawerItemWrapper}
+        onPress={() => {
+          Alert.alert(Config.i18n('regionPickerTitle'), '', [
+            {
+              text: Config.i18n('alertCancel'),
+              onPress: () => {},
+              style: 'cancel'
+            },
+            {
+              text: Config.i18n('indonesiaRegion'),
+              onPress: () => {
+                Linking.openURL(
+                  `${Config.apiUrl}pdf/Indonesia_cust_${inLink}.pdf`
+                )
+              }
+            },
+            {
+              text: Config.i18n('koreaRegion'),
+              onPress: () => {
+                Linking.openURL(`${Config.apiUrl}pdf/Korea_cust_${inLink}.pdf`)
+              }
+            }
+          ])
+          // Linking.openURL()
+        }}>
         <View style={styles.drawerItemIconWrapper}>
           <DGText style={styles.drawerItemIcon}>{thisIcon}</DGText>
         </View>
@@ -159,8 +210,8 @@ export default class SideDrawer extends React.Component {
               {this.renderDrawerItem('HowToUse')}
               {this.renderDrawerItem('Faq')}
               {this.renderDrawerItem('AboutDamogo')}
-              {this.renderDrawerItem('TermsConditions')}
-              {this.renderDrawerItem('PrivacyPolicy')}
+              {this.renderDrawerLink('TermsConditions', 'TC')}
+              {this.renderDrawerLink('PrivacyPolicy', 'PP')}
 
               <TouchableOpacity
                 style={styles.drawerItemWrapper}
@@ -193,7 +244,27 @@ export default class SideDrawer extends React.Component {
               </TouchableOpacity>
             </View>
             <View style={styles.lowerDrawers}>
-              {this.renderDrawerItem('SignOut')}
+              <TouchableOpacity
+                style={styles.drawerItemWrapper}
+                onPress={() =>
+                  Config.profile
+                    ? this.gotoDrawerRoute(
+                        'SignOut',
+                        Config.i18n('drawerItemSignOut')
+                      )
+                    : this.props.navigation.navigate('Login')
+                }>
+                <View style={styles.drawerItemIconWrapper}>
+                  <DGText style={styles.drawerItemIcon}>
+                    {this.drawerIcons.SignOut}
+                  </DGText>
+                </View>
+                <DGText style={styles.drawerItemText}>
+                  {Config.profile
+                    ? Config.i18n('drawerItemSignOut')
+                    : Config.i18n('buttonSignin')}
+                </DGText>
+              </TouchableOpacity>
             </View>
             <View style={styles.versionWrapper}>
               <DGText style={styles.versionText}>{Config.versionNum}</DGText>

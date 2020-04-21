@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* damogoCustTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* damogoCustTests.m */; };
-		1222EDA3543F43B28F6A39C7 /* GibsonSemibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 28EDFDAF3F8D4A0FA3D6BEEA /* GibsonSemibold.otf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB11A68108700A75B9A /* LaunchScreen.xib */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
@@ -19,14 +18,21 @@
 		2D02E4BF1E0B4AB3006451C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2D16E6881FA4F8E400B85C8A /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D16E6891FA4F8E400B85C8A /* libReact.a */; };
 		2DCD954D1E0B4F2C00145EB5 /* damogoCustTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* damogoCustTests.m */; };
-		5A59FC4892834569B1DE13A1 /* GibsonLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 982FE9A097AD46B9B8F16116 /* GibsonLight.otf */; };
 		5FEFAAF8B605064F3D46D2D0 /* libPods-damogoCustTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AD2A4AD3C1915EFECAC0C4BD /* libPods-damogoCustTests.a */; };
 		7170DC95122142B58C2AB30F /* FontAwesome5FreeRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D6453E17F4354366909247A8 /* FontAwesome5FreeRegular.otf */; };
 		81856A88D67E4DDEB0EE45F9 /* FontAwesome5FreeSolid.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0011ACF09CE24A908FFC8473 /* FontAwesome5FreeSolid.otf */; };
 		89A71606D17946AB7E55434E /* libPods-damogoCust-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B4312BFD0129D9F7957FE799 /* libPods-damogoCust-tvOS.a */; };
 		9348E9C25F4C4C2F929FC299 /* FontAwesome5BrandsRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A856B87BB5624A84BAAF8CEC /* FontAwesome5BrandsRegular.otf */; };
+		BD45F6A124484B8C0073C93C /* NotoSansKR-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = BD45F69B24484B8C0073C93C /* NotoSansKR-Bold.otf */; };
+		BD45F6A224484B8C0073C93C /* NotoSansKR-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = BD45F69C24484B8C0073C93C /* NotoSansKR-Light.otf */; };
+		BD45F6A324484B8C0073C93C /* NotoSansKR-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = BD45F69D24484B8C0073C93C /* NotoSansKR-Medium.otf */; };
+		BD45F6A424484B8C0073C93C /* NotoSansKR-Thin.otf in Resources */ = {isa = PBXBuildFile; fileRef = BD45F69E24484B8C0073C93C /* NotoSansKR-Thin.otf */; };
+		BD45F6A524484B8C0073C93C /* NotoSansKR-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = BD45F69F24484B8C0073C93C /* NotoSansKR-Regular.otf */; };
+		BD45F6A624484B8C0073C93C /* NotoSansKR-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = BD45F6A024484B8C0073C93C /* NotoSansKR-Black.otf */; };
+		BDD31FD524498ECF00534E6C /* GibsonLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = BDD31FD224498ECF00534E6C /* GibsonLight.otf */; };
+		BDD31FD624498ECF00534E6C /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = BDD31FD324498ECF00534E6C /* GibsonRegular.otf */; };
+		BDD31FD724498ECF00534E6C /* GibsonSemibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = BDD31FD424498ECF00534E6C /* GibsonSemibold.otf */; };
 		BE7751466B45E2D1179DEC5E /* libPods-damogoCust-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */; };
-		C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A92FE813779E434EB425306B /* GibsonRegular.otf */; };
 		E8E470F283FC9A41F52CCC68 /* libPods-damogoCust.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B5DB45E40E19B25B527F96D /* libPods-damogoCust.a */; };
 		EFECACC7E2CE463FBBF04CE1 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 039B96E49A324E8BA30EB98E /* libz.tbd */; };
 		F428529B22119C220055B01C /* libFirebaseAuth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F428529A22119C220055B01C /* libFirebaseAuth.a */; };
@@ -69,7 +75,6 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = damogoCust/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = damogoCust/main.m; sourceTree = "<group>"; };
 		21E55EB2CEDFDBB51E7A828F /* Pods-damogoCustTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoCustTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-damogoCustTests/Pods-damogoCustTests.debug.xcconfig"; sourceTree = "<group>"; };
-		28EDFDAF3F8D4A0FA3D6BEEA /* GibsonSemibold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonSemibold.otf; path = ../assets/fonts/GibsonSemibold.otf; sourceTree = "<group>"; };
 		2CD9EA3B4A915BC94932ACEF /* Pods-damogoCust.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoCust.release.xcconfig"; path = "Pods/Target Support Files/Pods-damogoCust/Pods-damogoCust.release.xcconfig"; sourceTree = "<group>"; };
 		2D02E47B1E0B4A5D006451C7 /* damogoCust-tvOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "damogoCust-tvOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D02E4901E0B4A5D006451C7 /* damogoCust-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "damogoCust-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,11 +85,18 @@
 		7AA218DD46CD47D583385672 /* FontAwesome.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome.ttf; path = ../assets/fonts/FontAwesome.ttf; sourceTree = "<group>"; };
 		895C3A97C85BCDB77DB86D05 /* Pods-damogoCust.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-damogoCust.debug.xcconfig"; path = "Pods/Target Support Files/Pods-damogoCust/Pods-damogoCust.debug.xcconfig"; sourceTree = "<group>"; };
 		8B5DB45E40E19B25B527F96D /* libPods-damogoCust.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		982FE9A097AD46B9B8F16116 /* GibsonLight.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonLight.otf; path = ../assets/fonts/GibsonLight.otf; sourceTree = "<group>"; };
 		A856B87BB5624A84BAAF8CEC /* FontAwesome5BrandsRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome5BrandsRegular.otf; path = ../assets/fonts/FontAwesome5BrandsRegular.otf; sourceTree = "<group>"; };
-		A92FE813779E434EB425306B /* GibsonRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonRegular.otf; path = ../assets/fonts/GibsonRegular.otf; sourceTree = "<group>"; };
 		AD2A4AD3C1915EFECAC0C4BD /* libPods-damogoCustTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCustTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B4312BFD0129D9F7957FE799 /* libPods-damogoCust-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD45F69B24484B8C0073C93C /* NotoSansKR-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSansKR-Bold.otf"; path = "../assets/fonts/NotoSansKR-Bold.otf"; sourceTree = "<group>"; };
+		BD45F69C24484B8C0073C93C /* NotoSansKR-Light.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSansKR-Light.otf"; path = "../assets/fonts/NotoSansKR-Light.otf"; sourceTree = "<group>"; };
+		BD45F69D24484B8C0073C93C /* NotoSansKR-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSansKR-Medium.otf"; path = "../assets/fonts/NotoSansKR-Medium.otf"; sourceTree = "<group>"; };
+		BD45F69E24484B8C0073C93C /* NotoSansKR-Thin.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSansKR-Thin.otf"; path = "../assets/fonts/NotoSansKR-Thin.otf"; sourceTree = "<group>"; };
+		BD45F69F24484B8C0073C93C /* NotoSansKR-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSansKR-Regular.otf"; path = "../assets/fonts/NotoSansKR-Regular.otf"; sourceTree = "<group>"; };
+		BD45F6A024484B8C0073C93C /* NotoSansKR-Black.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "NotoSansKR-Black.otf"; path = "../assets/fonts/NotoSansKR-Black.otf"; sourceTree = "<group>"; };
+		BDD31FD224498ECF00534E6C /* GibsonLight.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = GibsonLight.otf; path = ../assets/fonts/GibsonLight.otf; sourceTree = "<group>"; };
+		BDD31FD324498ECF00534E6C /* GibsonRegular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = GibsonRegular.otf; path = ../assets/fonts/GibsonRegular.otf; sourceTree = "<group>"; };
+		BDD31FD424498ECF00534E6C /* GibsonSemibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = GibsonSemibold.otf; path = ../assets/fonts/GibsonSemibold.otf; sourceTree = "<group>"; };
 		C27B1A3BBEE54371B0BE0C5C /* AppCenter-Config.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "AppCenter-Config.plist"; path = "damogoCust/AppCenter-Config.plist"; sourceTree = "<group>"; };
 		D6453E17F4354366909247A8 /* FontAwesome5FreeRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome5FreeRegular.otf; path = ../assets/fonts/FontAwesome5FreeRegular.otf; sourceTree = "<group>"; };
 		E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -239,10 +251,16 @@
 		EA0FC1608F8243E4814C58E0 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				BDD31FD224498ECF00534E6C /* GibsonLight.otf */,
+				BDD31FD324498ECF00534E6C /* GibsonRegular.otf */,
+				BDD31FD424498ECF00534E6C /* GibsonSemibold.otf */,
+				BD45F6A024484B8C0073C93C /* NotoSansKR-Black.otf */,
+				BD45F69B24484B8C0073C93C /* NotoSansKR-Bold.otf */,
+				BD45F69C24484B8C0073C93C /* NotoSansKR-Light.otf */,
+				BD45F69D24484B8C0073C93C /* NotoSansKR-Medium.otf */,
+				BD45F69F24484B8C0073C93C /* NotoSansKR-Regular.otf */,
+				BD45F69E24484B8C0073C93C /* NotoSansKR-Thin.otf */,
 				7AA218DD46CD47D583385672 /* FontAwesome.ttf */,
-				982FE9A097AD46B9B8F16116 /* GibsonLight.otf */,
-				A92FE813779E434EB425306B /* GibsonRegular.otf */,
-				28EDFDAF3F8D4A0FA3D6BEEA /* GibsonSemibold.otf */,
 				A856B87BB5624A84BAAF8CEC /* FontAwesome5BrandsRegular.otf */,
 				D6453E17F4354366909247A8 /* FontAwesome5FreeRegular.otf */,
 				0011ACF09CE24A908FFC8473 /* FontAwesome5FreeSolid.otf */,
@@ -345,7 +363,7 @@
 					};
 					13B07F861A680F5B00A75B9A = {
 						DevelopmentTeam = N24M95S8P9;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.BackgroundModes = {
 								enabled = 1;
@@ -400,14 +418,20 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BDD31FD524498ECF00534E6C /* GibsonLight.otf in Resources */,
+				BDD31FD624498ECF00534E6C /* GibsonRegular.otf in Resources */,
+				BDD31FD724498ECF00534E6C /* GibsonSemibold.otf in Resources */,
+				BD45F6A124484B8C0073C93C /* NotoSansKR-Bold.otf in Resources */,
+				BD45F6A224484B8C0073C93C /* NotoSansKR-Light.otf in Resources */,
+				BD45F6A324484B8C0073C93C /* NotoSansKR-Medium.otf in Resources */,
+				BD45F6A424484B8C0073C93C /* NotoSansKR-Thin.otf in Resources */,
+				BD45F6A524484B8C0073C93C /* NotoSansKR-Regular.otf in Resources */,
+				BD45F6A624484B8C0073C93C /* NotoSansKR-Black.otf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
 				F4FC36DA21F5E8A200B60E63 /* GoogleService-Info.plist in Resources */,
 				14766A7DC1A947E6B6851FA8 /* FontAwesome.ttf in Resources */,
 				FB579F2FF9814C8982912672 /* AppCenter-Config.plist in Resources */,
-				5A59FC4892834569B1DE13A1 /* GibsonLight.otf in Resources */,
-				C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */,
-				1222EDA3543F43B28F6A39C7 /* GibsonSemibold.otf in Resources */,
 				9348E9C25F4C4C2F929FC299 /* FontAwesome5BrandsRegular.otf in Resources */,
 				7170DC95122142B58C2AB30F /* FontAwesome5FreeRegular.otf in Resources */,
 				81856A88D67E4DDEB0EE45F9 /* FontAwesome5FreeSolid.otf in Resources */,
@@ -724,11 +748,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Distribution: DamoGO Inc. (N24M95S8P9)";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
 				DEAD_CODE_STRIPPING = NO;
-				DEVELOPMENT_TEAM = N24M95S8P9;
+				DEVELOPMENT_TEAM = "";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"COCOAPODS=1",
@@ -764,7 +788,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = DamoGO;
-				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp 1585530363";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -775,10 +799,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Distribution: DamoGO Inc. (N24M95S8P9)";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20;
-				DEVELOPMENT_TEAM = N24M95S8P9;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = "";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"COCOAPODS=1",
@@ -814,7 +838,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = DamoGO;
-				PROVISIONING_PROFILE_SPECIFIER = "match AppStore com.damogo.damogoapp 1585530363";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;

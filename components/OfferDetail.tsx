@@ -16,7 +16,7 @@ import Styles from './common/Styles'
 import Config, {Notification} from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import DGButton from './common/DGButton'
 import NotificationModal from './common/NotificationModal'
 import RatingModal from './common/RatingModal'
@@ -285,8 +285,13 @@ export default class OfferDetail extends React.Component<Props, State> {
         this.getOfferDetail() // Get the info again, and refresh display!
 
         if (this.navigationParams.type === 'BROWSE') {
-          this.navigationParams.refreshStoreOffers()
-        } // Refresh the parent's component, as well.
+          this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+          this.props.navigation.replace('OfferDetail', {
+            // for displaying receipt after purchase, later on receipt will be different screen anyway
+            type: 'RECEIPT',
+            receipt_code: this.receipt_code
+          })
+        }
       })
       .catch(error => {
         Analytics.trackEvent('ERROR', {
@@ -334,6 +339,93 @@ export default class OfferDetail extends React.Component<Props, State> {
           text: Config.i18n('alertOk'),
           onPress: () => {
             Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
+          }
+        }
+      ]
+    )
+  }
+  /** This is called regardless of Dev or Prod. SKIP is for payment only, since we dont have payment,
+   * this will be for orders with price 0 or pilot stores.
+   * For determining between dev and prod we have different DB*/
+  reserveButtonPressed(offer: Offer) {
+    this.setState({refreshing: true})
+    Alert.alert(
+      Config.i18n('reserveConfirmationTitle'),
+      Config.i18n('reserveConfirmation'),
+      [
+        {
+          text: Config.i18n('alertCancel'),
+          onPress: () => {
+            this.setState({refreshing: false})
+          }
+        },
+        {
+          text: Config.i18n('alertOk'),
+          onPress: async () => {
+            Analytics.trackEvent('Reserve item', {
+              store: offer.store.store_name
+            })
+            if (Config.sessionToken !== '') {
+              ApiConn.createOrder(
+                offer.store.store_id,
+                offer.product_id,
+                this.state.offer_qty,
+                offer.sale_price,
+                offer.store.distance.toFixed(1),
+                Config.convertISO8601ToSQLDate(offer.sell_by_date)
+              )
+                .then(result => {
+                  this.receipt_code = result
+                  this.setState({refreshing: false})
+                  this.getOfferDetail() // Get the info again, and refresh display!
+
+                  if (this.navigationParams.type === 'BROWSE') {
+                    this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+                    this.props.navigation.replace('OfferDetail', {
+                      // for displaying receipt after purchase, later on receipt will be different screen anyway
+                      type: 'RECEIPT',
+                      receipt_code: this.receipt_code
+                    })
+                  }
+                })
+                .catch(error => {
+                  Config.log(
+                    1,
+                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
+                    error,
+                    typeof error
+                  )
+                  Analytics.trackEvent('ERROR', {
+                    'reserveButtonPressed: createOrder': JSON.stringify(error)
+                  })
+
+                  this.setState({refreshing: false})
+
+                  try {
+                    const errObj = JSON.parse(error)
+
+                    if (errObj.message === 'INSUFFICENT_ITEMS') {
+                      Alert.alert(
+                        Config.i18n('alertOrderErrorTitle'),
+                        Config.i18n('alertInsufficientItemsText')
+                      )
+                    } else {
+                      Config.log(
+                        5,
+                        'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
+                      )
+                    }
+                  } catch (err) {
+                    Config.log(
+                      5,
+                      'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+                    )
+                  }
+                })
+            } else {
+              Config.promptForLogin()
+              this.setState({refreshing: false})
+            }
           }
         }
       ]
@@ -521,6 +613,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
   renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
     // Store pic or default pic.
+    Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
       ? {uri: Config.apiUrl + offer.image_path}
       : Config.images.logoGreyBlue
@@ -582,29 +675,18 @@ export default class OfferDetail extends React.Component<Props, State> {
     let orderQtyAndPrice = null
     let notifyBell = null
 
-    if (offer.receipt_code !== '') {
-      // If there's a receipt_code, it's S or P.
-      Config.log(
-        5,
-        'OfferDetail: renderOfferDetail: customer_user_id:',
-        offer.customer_user_id,
-        'user_id:',
-        Config.profile && Config.profile.user_id,
-        'this.offer.order_status_code:',
-        offer.order_status_code
-      )
-      if (
-        offer.customer_user_id !== '' &&
-        Config.profile &&
-        '' + offer.customer_user_id === '' + Config.profile.user_id &&
-        offer.order_status_code !== 'C'
-      ) {
+    if (offer.receipt_code !== '' && offer.receipt_code !== undefined) {
+      // If there's a receipt_code, it's S or P or R.
+      if (offer.order_status_code !== 'C') {
         orderQtyAndPrice = (
           <DGText style={styles.lowerBodyQtyAndPrice}>
             {Config.i18n('offerQtyAndPrice', [
               offer.offer_qty.toString(),
               offer.store.displayPrice(Config, offer.sale_price),
-              offer.store.displayPrice(Config, offer.total_price)
+              offer.store.displayPrice(
+                Config,
+                offer.sale_price * offer.offer_qty
+              )
             ])}
           </DGText>
         )
@@ -619,30 +701,6 @@ export default class OfferDetail extends React.Component<Props, State> {
 
         if (offer.order_status_code === 'S') {
           lowerBody = (
-            // <View
-            //   style={[
-            //     styles.lowerBodyBoughtWrapper,
-            //     {flexDirection: 'column'}
-            //   ]}>
-            //   <View style={styles.lowerBodyBoughtTextWrapper}>
-            //     <DGText style={styles.lowerBodyBoughtTextTitle}>
-            //       {Config.i18n('offerBoughtTitle')}
-            //     </DGText>
-            //     <DGText style={styles.lowerBodyBoughtText}>
-            //       {Config.i18n('offerBoughtText')}
-            //     </DGText>
-            //   </View>
-            //   <DGSlider
-            //     text="Meow" // TODO i18n
-            //     // onPress={() => this.setState({ displayQR: true, })}
-            //     onDone={() =>
-            //       this.markOrderPickedUp(
-            //         offer.receipt_code,
-            //         offer.store.store_id
-            //       )
-            //     }
-            //   />
-            // </View>
             <View style={styles.lowerBodyBoughtWrapper}>
               <View style={styles.lowerBodyBoughtTextWrapper}>
                 <DGText style={styles.lowerBodyBoughtTextTitle}>
@@ -660,10 +718,33 @@ export default class OfferDetail extends React.Component<Props, State> {
               />
             </View>
           )
+        } else if (offer.order_status_code === 'R') {
+          lowerBody = (
+            <View style={styles.lowerBodyBoughtWrapper}>
+              <View style={styles.lowerBodyBoughtTextWrapper}>
+                <DGText style={styles.lowerBodyBoughtTextTitle}>
+                  {Config.i18n('offerReservedTitle')}
+                </DGText>
+                <DGText style={styles.lowerBodyBoughtText}>
+                  {Config.i18n('offerBoughtText')}
+                </DGText>
+              </View>
+              <DGButton
+                style={styles.lowerBodyQRButton}
+                text={'\uf029'}
+                textStyle={styles.lowerBodyQRButtonText}
+                onPress={() => this.setState({displayQR: true})}
+              />
+            </View>
+          )
         } else {
+          // should be P
           let newDate = ''
           let newTime = ''
-          if (offer.pickedup_datetime !== '') {
+          if (
+            offer.pickedup_datetime !== '' &&
+            offer.pickedup_datetime !== undefined
+          ) {
             const dateTimeArr = offer.pickedup_datetime.split(' ')
             newDate = dateTimeArr[0]
             newTime = Config.i18nTime(dateTimeArr[1])
@@ -689,14 +770,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               <DGText style={styles.lowerBodyBoughtTextTitle}>
                 {Config.i18n('offerSoldOutTitle')}
               </DGText>
-              {/* <DGText style={styles.lowerBodyBoughtText}>Click on the blue button at right to show the QR code to the store.</DGText> */}
             </View>
-            {/* <DGButton
-                                style={styles.lowerBodyQRButton}
-                                text={'\uf029'}
-                                textStyle={styles.lowerBodyQRButtonText}
-                                onPress={() => this.setState({ displayQR: true, })}
-                            /> */}
           </View>
         )
       }
@@ -715,31 +789,43 @@ export default class OfferDetail extends React.Component<Props, State> {
             </DGText>
           </View>
           <View style={styles.productBuyButtonView}>
-            <View style={styles.productBuyButtonTitleWrapper}>
-              <View style={styles.productBuyButtonTitleLines} />
-              <DGText style={styles.productBuyButtonTitle}>
-                {Config.i18n('buttonBuyTitle')}
-              </DGText>
-            </View>
-            <View style={styles.productBuyButtonWrapper}>
-              <DGButton
-                style={styles.productBuyButton}
-                text={Config.i18n('buttonBuyDomestic')}
-                onPress={() => this.buyButtonPressed(0, offer)}
-              />
-              <DGButton
-                style={styles.productBuyButton}
-                text={Config.i18n('buttonBuyForeign')}
-                onPress={() => this.buyButtonPressed(1, offer)}
-              />
-            </View>
+            {offer.store.pilot ? (
+              <View>
+                <DGButton
+                  style={styles.productBuyButton}
+                  text={Config.i18n('buttonReserve')}
+                  onPress={() => this.reserveButtonPressed(offer)}
+                />
+              </View>
+            ) : (
+              <>
+                <View style={styles.productBuyButtonTitleWrapper}>
+                  <View style={styles.productBuyButtonTitleLines} />
+                  <DGText style={styles.productBuyButtonTitle}>
+                    {Config.i18n('buttonBuyTitle')}
+                  </DGText>
+                </View>
+                <View style={styles.productBuyButtonWrapper}>
+                  <DGButton
+                    style={styles.productBuyButton}
+                    text={Config.i18n('buttonBuyDomestic')}
+                    onPress={() => this.buyButtonPressed(0, offer)}
+                  />
+                  <DGButton
+                    style={styles.productBuyButton}
+                    text={Config.i18n('buttonBuyForeign')}
+                    onPress={() => this.buyButtonPressed(1, offer)}
+                  />
+                </View>
+              </>
+            )}
           </View>
         </View>
       )
     }
 
     let unitText = ''
-    if (offer.unit !== '') {
+    if (offer.unit !== '' && offer.unit !== undefined) {
       const localizedUnitOption = Config.i18nUnitOptions()[
         offer.unit as UnitOptions
       ]

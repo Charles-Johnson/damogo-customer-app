@@ -4,8 +4,12 @@ const lang: {
   } & {[k in ArrayKey]: string[]}
 } = {
   en: {
-    linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
-    linkSNSInstagram: 'https://instagram.com/damogo_kr',
+    regionPickerTitle: 'Please, choose your region',
+    indonesiaRegion: 'Indonesia',
+    koreaRegion: 'South Korea',
+    linkSNSFacebook: 'https://www.facebook.com/damogoindonesia/',
+    linkSNSInstagram: 'https://instagram.com/damogo_id',
+    linkWAMe: 'https://wa.me/6281317561379',
     // General
     alertCancel: 'Cancel',
     alertDiscard: 'Discard',
@@ -116,7 +120,7 @@ const lang: {
     slideTwoTitle: 'Confirm Pickup Time',
     slideTwoText:
       'Purchase through the app,\nvisit the store within the pickup time!',
-    slideThreeTitle: 'Swipe to Confirm Receipt',
+    slideThreeTitle: 'Scan QR code to confirm the order',
     slideThreeText: 'Show your screen in the store\nand pickup your order!',
     slideDone: 'Done',
     // SlideDrawer
@@ -150,6 +154,11 @@ const lang: {
     buttonBuyTitle: 'Buy with',
     buttonBuyDomestic: 'KOREAN CARD',
     buttonBuyForeign: 'FOREIGN CARD',
+    buttonReserve: 'RESERVE',
+    reserveConfirmationTitle: 'Confirm Payment',
+    reserveConfirmation:
+      'By clicking "OK", you MUST pay for the item at the store',
+    offerReservedTitle: 'RESERVED',
     offerTotalTitle: 'Total',
     offerBoughtTitle: 'BOUGHT!',
     offerBoughtText:
@@ -377,14 +386,18 @@ const lang: {
     discoverTab: 'Discover',
     listTab: 'List',
     mapTab: 'Map',
-    likeTab: 'Like',
-    purchaseTab: 'Purchase',
+    likeTab: 'Favorites',
+    purchaseTab: 'Receipts',
     moreTitle: 'More',
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
+    regionPickerTitle: '지역을 선택해주세요',
+    indonesiaRegion: '인도네시아',
+    koreaRegion: '대한민국',
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
+    linkWAMe: 'https://wa.me/6281317561379',
     // General
     alertCancel: '취소',
     alertDiscard: '삭제',
@@ -498,7 +511,7 @@ const lang: {
     slideTwoTitle: '픽업 시간 확인',
     slideTwoText:
       '앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!',
-    slideThreeTitle: '슬라이딩 영수증',
+    slideThreeTitle: '주문 완료하기 위해 QR 코드를 스캔하세요',
     slideThreeText: '매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!',
     slideDone: '완료',
     // SlideDrawer
@@ -532,6 +545,11 @@ const lang: {
     buttonBuyTitle: '결제방법',
     buttonBuyDomestic: '국내카드',
     buttonBuyForeign: '해외카드',
+    buttonReserve: 'RESERVE',
+    reserveConfirmationTitle: '결제 확인',
+    reserveConfirmation:
+      '확인을 클릭하시면 반드시 음식점에서 결제를 하셔야 합니다.',
+    offerReservedTitle: 'RESERVED',
     offerTotalTitle: '총 금액',
     offerBoughtTitle: '구매 완료!',
     offerBoughtText:
@@ -753,8 +771,12 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
+    regionPickerTitle: 'Pilih negara kamu dong kak!',
+    indonesiaRegion: 'Indonesia',
+    koreaRegion: 'Korea Selatan',
     linkSNSFacebook: 'https://www.facebook.com/damogoindonesia/',
     linkSNSInstagram: 'https://instagram.com/damogo_id',
+    linkWAMe: 'https://wa.me/6281317561379',
     // General
     alertCancel: 'Batal',
     alertDiscard: 'Hapus',
@@ -868,7 +890,7 @@ const lang: {
     slideTwoTitle: 'Konfirmasi waktu pickup!',
     slideTwoText:
       'Beli langsung melalui app,\ndan kunjungi aja sesuai jam pickup ya!',
-    slideThreeTitle: 'Swipe kak untuk konfirmasi pembayaran',
+    slideThreeTitle: 'Scan kode QR saat mengambil pesanan ya kak',
     slideThreeText:
       'Tunjukkan screen ini ke restoran\ndan pickup langsung pemesanan kakak ya!',
     slideDone: 'Selesai',
@@ -889,7 +911,7 @@ const lang: {
       'Eh sob coba deh cek app ini untuk berbagi ke sesama DAN reduce food waste bareng-bareng! \n{{0}}',
     drawerGuestName: 'Guest',
     drawerGuestEmail: 'Masuk atau buat akun baru kak!',
-    drawerSNSTitle: 'Temui kami disini juga ada kok...',
+    drawerSNSTitle: 'Temui kami disini \njuga ada kok...',
     drawerBetaMessage:
       'Kami terus berusaha untuk update kinerja app ini kak. Kamu bisa terus menggunakan app untuk rescue makanan tapi sabar ya, kita lagi nyiapin surprise manteb buat kakak kok!',
     // Offer Details
@@ -903,6 +925,11 @@ const lang: {
     buttonBuyTitle: 'Beli dengan',
     buttonBuyDomestic: 'KARTU KOREA',
     buttonBuyForeign: 'KARTU INTERNASIONAL',
+    buttonReserve: 'RESERVE',
+    reserveConfirmationTitle: 'Konfirmasi pembayaran',
+    reserveConfirmation:
+      'Dengan mengklik "OK", kamu HARUS datang dan membayar di toko',
+    offerReservedTitle: 'RESERVED',
     offerTotalTitle: 'Total Harga',
     offerBoughtTitle: 'TERBELI!',
     offerBoughtText:
@@ -1140,7 +1167,7 @@ const lang: {
     discoverTab: 'Discover',
     listTab: 'List',
     mapTab: 'Peta',
-    likeTab: 'Like',
+    likeTab: 'Follow',
     purchaseTab: 'Beli',
     moreTitle: 'Lebih',
     searchPlaceholder: 'Cari berdasar nama restoran atau nama item'
@@ -1169,8 +1196,12 @@ export type SimpleKey =
   | 'signUpCheckFullName'
   | 'signUpCheckEmail'
   | 'phoneLoginResendOTP'
+  | 'regionPickerTitle'
+  | 'indonesiaRegion'
+  | 'koreaRegion'
   | 'linkSNSFacebook'
   | 'linkSNSInstagram'
+  | 'linkWAMe'
   | 'alertCancel'
   | 'alertDiscard'
   | 'alertSave'
@@ -1285,6 +1316,10 @@ export type SimpleKey =
   | 'buttonBuyTitle'
   | 'buttonBuyDomestic'
   | 'buttonBuyForeign'
+  | 'buttonReserve'
+  | 'reserveConfirmationTitle'
+  | 'reserveConfirmation'
+  | 'offerReservedTitle'
   | 'offerTotalTitle'
   | 'offerBoughtTitle'
   | 'offerBoughtText'

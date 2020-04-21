@@ -11,7 +11,7 @@ import {
   StyleSheet
 } from 'react-native'
 import Styles from './Styles'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 
 interface Props {
   onDone: () => void
@@ -71,8 +71,6 @@ export default class DGSlider extends React.Component<Props> {
   }
 
   _moveFinished = (gestureState: PanResponderGestureState) => {
-    console.log('gestureState.vx: ', gestureState.vx)
-    console.log('gestureState.dx: ', gestureState.dx)
     if (
       (gestureState.vx > 1 && gestureState.dx > fourthLength) ||
       gestureState.dx > halfLength

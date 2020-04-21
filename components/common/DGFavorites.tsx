@@ -9,7 +9,7 @@ import {
 
 import Styles from './Styles'
 import Config from './Config'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import Analytics from 'appcenter-analytics'
 
 import ApiConn from '../services/ApiConn'

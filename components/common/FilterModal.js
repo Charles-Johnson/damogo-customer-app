@@ -18,7 +18,7 @@ import RNPickerSelect from 'react-native-picker-select'
 import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/equalizer-line.svg'
 
@@ -290,19 +290,6 @@ export default class FilterModal extends React.Component {
                   <View style={styles.modalToggleRow}>
                     <Switch
                       onValueChange={val => {
-                        this.setState({showFavoritesOnly: val})
-                      }}
-                      // thumbColor={Styles.colors.darkBlue1}
-                      style={scaleUpSwitch}
-                      value={this.state.showFavoritesOnly}
-                    />
-                    <DGText style={[styles.modalText, styles.modalToggleText]}>
-                      {Config.i18n('filterModalShowFavoritesOnly')}
-                    </DGText>
-                  </View>
-                  <View style={styles.modalToggleRow}>
-                    <Switch
-                      onValueChange={val => {
                         this.setState({showAvailableOnly: val})
                       }}
                       // thumbColor={Styles.colors.darkBlue1}
@@ -346,52 +333,6 @@ export default class FilterModal extends React.Component {
                       {Config.i18n('filterModalShowClosestToMe')}
                     </DGText>
                   </TouchableOpacity>
-                  <TouchableOpacity
-                    style={styles.modalLocationRow}
-                    onPress={() => {
-                      this.setState({
-                        filterLocationByMe: false,
-                        showOnlyHood: 1
-                      })
-                    }}>
-                    <View
-                      style={[
-                        styles.modalLocationButton,
-                        this.state.filterLocationByMe
-                          ? styles.modalButtonDisabled
-                          : null
-                      ]}
-                    />
-                    <DGText
-                      style={[
-                        styles.modalText,
-                        styles.modalToggleText,
-                        this.state.filterLocationByMe
-                          ? styles.modalTextDisabled
-                          : null
-                      ]}>
-                      {Config.i18n('filterModalShowNeighborhood')}:
-                    </DGText>
-                  </TouchableOpacity>
-                  <View style={styles.showOnlyHoodPickerWrapper}>
-                    <RNPickerSelect
-                      value={this.state.showOnlyHood}
-                      items={this.allUnits}
-                      style={pickerSelectStyles}
-                      onValueChange={(itemValue, itemIndex) => {
-                        this.setState({showOnlyHood: itemValue})
-                      }}
-                      disabled={this.state.filterLocationByMe ? true : false}
-                      Icon={() => {
-                        return (
-                          <DGText style={pickerSelectStyles.arrow}>
-                            {'\uf0dd'}
-                          </DGText>
-                        )
-                      }}
-                      // useNativeAndroidPickerStyle={false}
-                    />
-                  </View>
                 </View>
               </View>
               <View style={styles.modalActionWrapper}>

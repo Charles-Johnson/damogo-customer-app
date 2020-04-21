@@ -1,7 +1,7 @@
 import React, {ReactNode} from 'react'
 import Config from './Config'
 import {View, TouchableOpacity, StyleSheet, Image} from 'react-native'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import {Store} from '../models'
 import Styles from './Styles'
 import {Navigation} from '../StoreOffers'
@@ -18,9 +18,10 @@ type Props = {
   onLongPress?: () => void
   rightIcon?: ReactNode
   navigation: Navigation<{}>
+  favorites?: boolean
 }
 const StoreItem = (props: Props) => {
-  const {item, leftIcon, rightIcon, onLongPress} = props
+  const {item, leftIcon, rightIcon, onLongPress, favorites} = props
 
   const tilePic = item.image_path
     ? {uri: Config.apiUrl + item.image_path}
@@ -31,15 +32,15 @@ const StoreItem = (props: Props) => {
 
   const offer = item.offerInfo.cheapestOffer
 
-  const tileOverlay = offer ? null : (
-    <View style={styles.thisItemNoItemsOverlay} />
-  )
+  // const tileOverlay = offer ? null : (
+  //   <View style={styles.thisItemNoItemsOverlay} />
+  // )
   const renderPickUpText = (store: Store) =>
     store.offerInfo.offer_qty ? (
       <>
         <Clock
           style={styles.tileStoreHoursIcon}
-          height={scaledSize(13, {maxDiff: 1})}
+          height={scaledSize(14, {maxDiff: 1})}
         />
         <DGText style={styles.tileStoreHoursText}>
           {store.displayOpeningTime(Config)}
@@ -112,7 +113,7 @@ const StoreItem = (props: Props) => {
       <View style={styles.tileInnerWrapper}>
         <View style={styles.imageSection}>
           <Image style={styles.tilePic} source={tilePic} />
-          {renderPrice()}
+          {favorites ? null : renderPrice()}
           <Image style={styles.magnifyingIcon} source={logoPic} />
         </View>
         <View style={styles.detailsFooter}>
@@ -122,18 +123,24 @@ const StoreItem = (props: Props) => {
             </DGText>
           </View>
           <View style={styles.lowerRow}>
-            <Restaurant
-              style={styles.offerQuantityIcon}
-              height={scaledSize(13, {maxDiff: 1})}
-            />
-            <DGText style={styles.tileCaptionText}>
-              {item.offerInfo.offer_qty} {Config.i18n('storeOffers')}
-            </DGText>
-            <View style={styles.tileStoreHours}>{renderPickUpText(item)}</View>
+            {favorites ? null : (
+              <>
+                <Restaurant
+                  style={styles.offerQuantityIcon}
+                  height={scaledSize(13, {maxDiff: 1})}
+                />
+                <DGText style={styles.tileCaptionText}>
+                  {item.offerInfo.offer_qty} {Config.i18n('storeOffers')}
+                </DGText>
+                <View style={styles.tileStoreHours}>
+                  {renderPickUpText(item)}
+                </View>
+              </>
+            )}
           </View>
         </View>
       </View>
-      {tileOverlay}
+      {/* {tileOverlay} */}
       {leftIcon ? leftIcon : null}
       {props.hasOwnProperty('rightIcon') ? (
         <View style={styles.tileFavoritesWrapper}>{rightIcon}</View>
@@ -161,7 +168,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   tilePic: {
-    height: 150,
+    height: 175,
     width: '100%'
   },
   magnifyingIcon: {
@@ -186,7 +193,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF90'
   },
   thisPicNoItemsText: {
     marginTop: 50,
@@ -271,7 +279,7 @@ const styles = StyleSheet.create({
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: scaledSize(12, {minSize: 11, maxSize: 14}),
+    fontSize: scaledSize(14, {minSize: 12, maxSize: 15}),
     marginTop: 5,
     textAlign: 'center'
   },
@@ -312,10 +320,11 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(12, {maxDiff: 2})
   },
   tileStoreHours: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    alignItems: 'center'
   },
   tileStoreHoursText: {
-    fontSize: scaledSize(11, {maxDiff: 1})
+    fontSize: scaledSize(12, {maxDiff: 1})
   },
   tileFavoritesWrapper: {
     position: 'absolute',
@@ -368,7 +377,7 @@ const styles = StyleSheet.create({
     color: Styles.colors.midGrey3
   },
   tileCaptionText: {
-    fontSize: scaledSize(11, {maxDiff: 2}),
+    fontSize: scaledSize(13, {maxDiff: 2}),
     fontWeight: 'bold',
     color: Styles.colors.textGrey
   },

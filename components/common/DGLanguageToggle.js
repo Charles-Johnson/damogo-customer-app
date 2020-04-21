@@ -4,7 +4,7 @@ import Analytics from 'appcenter-analytics'
 
 import Config from './Config'
 import Styles from './Styles'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import OutsideClickWrapper from './OutsideClickWrapper'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 
@@ -36,7 +36,7 @@ export default class DGLanguageToggle extends React.Component {
   }
 
   render() {
-    const {medBlue3, midGrey4} = Styles.colors
+    const {medBlue1, midGrey4} = Styles.colors
 
     return (
       <OutsideClickWrapper
@@ -54,7 +54,7 @@ export default class DGLanguageToggle extends React.Component {
               <DGText
                 style={{
                   fontFamily: Styles.fonts.awesomeSolid,
-                  color: medBlue3
+                  color: medBlue1
                 }}>
                 {' \uf0dd'}
               </DGText>
@@ -63,7 +63,7 @@ export default class DGLanguageToggle extends React.Component {
           {this.state.dropped && (
             <View style={[styles.droppedWrapper]}>
               {Object.keys(languages).map(key => {
-                const color = Config.lang === key ? medBlue3 : midGrey4
+                const color = Config.lang === key ? medBlue1 : midGrey4
                 return (
                   <TouchableOpacity
                     key={key}
@@ -97,13 +97,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minWidth: scaledSize(100, {minSize: 75}),
     padding: scaledSize(8, {maxDiff: 2}),
-    borderColor: Styles.colors.medBlue3,
+    borderColor: Styles.colors.medBlue1,
     borderWidth: 1,
     borderRadius: 15
   },
   selectedLang: {
     fontSize: scaledSize(14, {maxDiff: 2}),
-    color: Styles.colors.medBlue3,
+    color: Styles.colors.medBlue1,
     width: '100%'
   },
   droppedWrapper: {

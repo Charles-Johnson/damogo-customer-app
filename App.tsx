@@ -44,7 +44,7 @@ import AllFavorites from './components/AllFavorites'
 import AllReceipts from './components/AllReceipts'
 
 import Notifications from './components/services/Notifications'
-
+// import codePush from 'react-native-code-push'
 import StoreListActive from './assets/svgs/stores-list-fill.svg'
 import StoreListInactive from './assets/svgs/stores-list-line.svg'
 import FavouriteActive from './assets/svgs/heart-fill.svg'
@@ -67,15 +67,34 @@ export default class App extends Component {
   componentWillUnmount() {
     Notifications.stopListeners()
   }
+  // codePushStatusDidChange(status: CodePush.SyncStatus) {
+  //   switch (status) {
+  //     case codePush.SyncStatus.CHECKING_FOR_UPDATE:
+  //       console.log('Checking for updates.')
+  //       break
+  //     case codePush.SyncStatus.DOWNLOADING_PACKAGE:
+  //       console.log('Downloading package.')
+  //       break
+  //     case codePush.SyncStatus.INSTALLING_UPDATE:
+  //       console.log('Installing update.')
+  //       break
+  //     case codePush.SyncStatus.UP_TO_DATE:
+  //       console.log('Up-to-date.')
+  //       break
+  //     case codePush.SyncStatus.UPDATE_INSTALLED:
+  //       console.log('Update installed.')
+  //       break
+  //   }
+  // }
 
   render() {
     Config.log(5, 'App: render.')
     return (
       <SafeAreaView
-        style={{flex: 1, backgroundColor: Styles.colors.medBlue3}}
+        style={{flex: 1, backgroundColor: Styles.colors.medBlue1}}
         forceInset={{bottom: 'never'}}>
         <StatusBar
-          backgroundColor={Styles.colors.medBlue3}
+          backgroundColor={Styles.colors.medBlue1}
           barStyle={'light-content'}
         />
         <MainStack
@@ -170,7 +189,7 @@ const HomeNav = createBottomTabNavigator(
   },
   {
     tabBarOptions: {
-      activeTintColor: Styles.colors.medBlue3,
+      activeTintColor: Styles.colors.medBlue1,
       inactiveTintColor: Styles.colors.midGrey4,
       // showLabel: false,
       showIcon: false,

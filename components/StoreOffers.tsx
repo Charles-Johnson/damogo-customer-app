@@ -19,7 +19,7 @@ import Styles from './common/Styles'
 import Config, {Notification} from './common/Config'
 import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 
 import {Offer, StoreOffersType} from './models'
 
@@ -36,6 +36,7 @@ export type Navigation<T> = {
     params: T
   }
   navigate: (route: Route, params?: object) => void
+  replace: (route: Route, params?: object) => void
   addListener: (
     event: 'willFocus' | 'didFocus' | 'willBlur' | 'didBlur',
     callBack: () => void
@@ -365,7 +366,6 @@ export default class StoreOffers extends React.Component<Props, State> {
     }, 2500)
   }
   getDirectionAndroid = (index: number, store: Store) => {
-    console.log('storeand', store)
     const {store_name, lat, lon} = store
     let encodedName = encodeURIComponent(Config.i18nName(store_name))
     this.setVisibleDirectionAndroid(false)
@@ -605,6 +605,7 @@ export default class StoreOffers extends React.Component<Props, State> {
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         <FlatList
           style={styles.flatList}
+          showsVerticalScrollIndicator={false}
           data={this.offers}
           renderItem={item =>
             this.storeAndOffers

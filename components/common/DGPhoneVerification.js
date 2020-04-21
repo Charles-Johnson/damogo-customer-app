@@ -16,7 +16,7 @@ import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
 import DGTextInput from './DGTextInput'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import firebase from 'react-native-firebase'
 import {countryCode} from './CountryCode'
 import DGButton from './DGButton'
@@ -192,7 +192,7 @@ export default class DGPhoneVerification extends React.Component {
             <Text
               style={{
                 fontFamily: Styles.fonts.awesomeSolid,
-                color: Styles.colors.medBlue3
+                color: Styles.colors.medBlue1
               }}>
               {' \uf0dd'}
             </Text>
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: Styles.colors.medBlue3,
+    borderBottomColor: Styles.colors.medBlue1,
     paddingHorizontal: 3
   },
   selectedCountryCode: {
@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomColor: Styles.colors.medBlue3
+    borderBottomColor: Styles.colors.medBlue1
   },
   otpInput: {
     borderWidth: 0,
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     margin: 0,
     marginHorizontal: 10,
     borderBottomWidth: 1,
-    borderColor: Styles.colors.medBlue3
+    borderColor: Styles.colors.medBlue1
   },
 
   // iconRightWrapperDisabled: {
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
   },
   loginButton: {
     marginTop: height / 20,
-    backgroundColor: Styles.colors.medBlue3,
+    backgroundColor: Styles.colors.medBlue1,
     marginBottom: height / 40,
     height: scaledSize(40, {maxDiff: 5}),
     borderRadius: 8,
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
   renderLetterStyle: letter => ({
     paddingTop: letter === 'A' ? 0 : 30,
     marginHorizontal: 20,
-    color: Styles.colors.medBlue3,
+    color: Styles.colors.medBlue1,
     fontWeight: 'bold'
   }),
   modalMainContainer: {

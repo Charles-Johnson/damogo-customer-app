@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.medBlue3,
+    color: Styles.colors.medBlue1,
     alignSelf: 'flex-start'
   }
 })

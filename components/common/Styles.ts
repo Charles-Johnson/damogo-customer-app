@@ -3,14 +3,7 @@ const {height} = Dimensions.get('window')
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
   mainFontRegular: 'GibsonRegular',
-  // mainFontRegular: 'GibsonLight',
-  // mainFontRegular: 'GothicA1-Regular',
-  // mainFontRegularItalic: 'Gibson-RegularItalic',
   mainFontBold: 'GibsonSemibold',
-  // mainFontBold: 'GibsonRegular',
-  // mainFontBold: 'GothicA1-SemiBold',
-  // mainFontBold: 'GothicA1-Bold',
-  // mainFontBoldItalic: 'Gibson-BoldItalic',
   awesomeRegular: 'FontAwesome5FreeRegular',
   awesomeSolid: 'FontAwesome5FreeSolid',
   awesomeBrands: 'FontAwesome5BrandsRegular'
@@ -23,7 +16,6 @@ const colors = {
   lightBlue2: 'rgb(68, 178, 232)',
   medBlue1: 'rgb(0, 147, 215)',
   medBlue2: 'rgb(0, 117, 191)',
-  medBlue3: 'rgb(21, 185, 255)',
   darkBlue1: 'rgb(0, 109, 182)',
   darkBlue2: 'rgb(3, 46, 71)',
   greyBlue: 'rgb(116, 139, 155)',

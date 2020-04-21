@@ -13,7 +13,7 @@ import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import DGTextInputNew from './common/DGTextInputNew'
 import DGButton from './common/DGButton'
 import ApiConn from './services/ApiConn'
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
   signupButton: {
     width: '100%',
     borderRadius: 0,
-    backgroundColor: Styles.colors.medBlue3,
+    backgroundColor: Styles.colors.medBlue1,
     height: 50,
     marginVertical: 0
   },

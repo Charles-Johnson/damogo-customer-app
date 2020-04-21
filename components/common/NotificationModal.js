@@ -3,7 +3,7 @@ import {StyleSheet, TouchableOpacity, View, Modal} from 'react-native'
 
 import Styles from './Styles'
 import Config from './Config'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import DGButton from './DGButton'
 
 // import ApiConn from '../services/ApiConn';

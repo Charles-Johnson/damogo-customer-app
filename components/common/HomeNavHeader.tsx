@@ -6,7 +6,7 @@ import Styles from './Styles'
 import {withNavigation} from 'react-navigation'
 import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
-import DGText from '../damogo-ui/DGText'
+import DGText from './DGText'
 import Config from './Config'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 
@@ -76,7 +76,7 @@ export default withNavigation(HomeNavHeader)
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: Styles.colors.medBlue3,
+    backgroundColor: Styles.colors.medBlue1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 5,

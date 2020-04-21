@@ -16,40 +16,40 @@ import {scaledSize} from './damogo-ui/sizeUtils'
 import Carousel1 from '../assets/svgs/carousel1.svg'
 import Carousel2 from '../assets/svgs/carousel2.svg'
 import Carousel3 from '../assets/svgs/carousel3.svg'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 
 const {height, width} = Dimensions.get('window')
 const ratio = height > width ? height / width : width / height
 const maxLength = height > width ? height : width
 
-const slides = [
-  {
-    key: 'carouselOne',
-    title: Config.i18n('slideOneTitle'),
-    text: Config.i18n('slideOneText'),
-    Icon: Carousel1
-    // icon: Config.images.carouselIcon1
-  },
-  {
-    key: 'carouselTwo',
-    title: Config.i18n('slideTwoTitle'),
-    text: Config.i18n('slideTwoText'),
-    Icon: Carousel2
-    // icon: Config.images.carouselIcon2
-  },
-  {
-    key: 'carouselThree',
-    title: Config.i18n('slideThreeTitle'),
-    text: Config.i18n('slideThreeText'),
-    Icon: Carousel3
-    // icon: Config.images.carouselIcon3
-  }
-]
-const {length} = slides
-
 const Carousel = props => {
   const scrollRef = React.useRef()
   const [currentIndex, setIndex] = React.useState(0)
+
+  const slides = [
+    {
+      key: 'carouselOne',
+      title: Config.i18n('slideTwoTitle'),
+      text: Config.i18n('slideTwoText'),
+      Icon: Carousel1
+      // icon: Config.images.carouselIcon1
+    },
+    {
+      key: 'carouselTwo',
+      title: Config.i18n('slideThreeTitle'),
+      text: Config.i18n('slideThreeText'),
+      Icon: Carousel2
+      // icon: Config.images.carouselIcon2
+    },
+    {
+      key: 'carouselThree',
+      title: Config.i18n('slideOneTitle'),
+      text: Config.i18n('slideOneText'),
+      Icon: Carousel3
+      // icon: Config.images.carouselIcon3
+    }
+  ]
+  const {length} = slides
 
   const setSelectedIndex = event => {
     const {contentOffset} = event.nativeEvent
@@ -81,7 +81,7 @@ const Carousel = props => {
             <View style={styles.imageContainer}>
               <Icon
                 style={styles.imageIcon}
-                // height="100%"
+                height="100%"
                 width="100%"
                 preserveAspectRatio="none"
               />
@@ -96,7 +96,9 @@ const Carousel = props => {
       {currentIndex === length - 1 ? (
         <View style={styles.doneBtnWrapper}>
           <TouchableOpacity onPress={onDone} style={styles.doneBtn}>
-            <DGText style={styles.doneBtnText}>Done</DGText>
+            <DGText style={styles.doneBtnText}>
+              {Config.i18n('slideDone')}
+            </DGText>
           </TouchableOpacity>
         </View>
       ) : (
@@ -120,7 +122,6 @@ const styles = StyleSheet.create({
   content: {
     height: '100%',
     flex: 1,
-    // backgroundColor: Styles.colors.carouselBackground,
     width: Dimensions.get('window').width
   },
   textContainer: {
@@ -139,13 +140,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 10,
     marginBottom: 10,
-    color: Styles.colors.medBlue3,
+    color: Styles.colors.medBlue1,
     textAlign: 'center'
   },
   text: {
     fontSize: scaledSize(16, {maxDiff: 4}),
     lineHeight: scaledSize(26, {maxDiff: 8}),
-    color: Styles.colors.medBlue3,
+    color: Styles.colors.medBlue1,
     textAlign: 'center',
     flex: 1
   },
@@ -157,7 +158,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   imageIcon: {
-    marginTop: ratio > 2 ? scaledSize((ratio * maxLength) / 25) : 0
+    // marginTop: ratio > 2 ? scaledSize((ratio * maxLength) / 25) : 0
   },
   circleContainer: {
     position: 'absolute',
@@ -176,7 +177,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   doneBtn: {
-    backgroundColor: Styles.colors.medBlue3,
+    backgroundColor: Styles.colors.medBlue1,
     borderRadius: scaledSize(8),
     paddingHorizontal: scaledSize(30),
     minWidth: scaledSize(150),
@@ -194,7 +195,7 @@ const styles = StyleSheet.create({
     height: scaledSize(10, {maxDiff: 2}),
     borderRadius: scaledSize(5, {maxDiff: 1}),
     margin: scaledSize(5, {maxDiff: 1}),
-    borderColor: Styles.colors.medBlue3,
+    borderColor: Styles.colors.medBlue1,
     borderWidth: 1,
     backgroundColor: '#fff'
   },
@@ -203,7 +204,7 @@ const styles = StyleSheet.create({
     height: scaledSize(11, {maxDiff: 2}),
     borderRadius: scaledSize(5.5, {maxDiff: 1}),
     margin: scaledSize(5, {maxDiff: 1}),
-    backgroundColor: Styles.colors.medBlue3
+    backgroundColor: Styles.colors.medBlue1
   },
   button: {
     position: 'relative',

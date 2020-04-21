@@ -20,7 +20,6 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
-
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -33,16 +32,14 @@
 			</array>
 		</dict>
 	</array>
-
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CodePushDeploymentKey</key>
+	<string>0SQ-KOpF7xswmhpii9sS3knlsXA-SyneE_xiV</string>
 	<key>FacebookAppID</key>
 	<string>2388023711419323</string>
 	<key>FacebookDisplayName</key>
 	<string>DamoGO</string>
-
-	<key>CFBundleVersion</key>
-	<string>20</string>
-	<key>CodePushDeploymentKey</key>
-	<string>0SQ-KOpF7xswmhpii9sS3knlsXA-SyneE_xiV</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -84,11 +81,11 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your camera for profile photos.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to use your location to find you delicious food nearby.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your location to find you delicious food nearby.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to use your location to find you delicious food nearby.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your location to find you delicious food nearby.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to save profile photos to your photo gallery.</string>
@@ -97,12 +94,19 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>FontAwesome.ttf</string>
-		<string>GibsonLight.otf</string>
-		<string>GibsonRegular.otf</string>
-		<string>GibsonSemibold.otf</string>
 		<string>FontAwesome5BrandsRegular.otf</string>
 		<string>FontAwesome5FreeRegular.otf</string>
 		<string>FontAwesome5FreeSolid.otf</string>
+		<string>GibsonLight.otf</string>
+		<string>GibsonRegular.otf</string>
+		<string>GibsonSemibold.otf</string>
+		<string>NotoSansKR-Black.otf</string>
+		<string>NotoSansKR-Bold.otf</string>
+		<string>NotoSansKR-Light.otf</string>
+		<string>NotoSansKR-Medium.otf</string>
+		<string>NotoSansKR-Regular.otf</string>
+		<string>NotoSansKR-Thin.otf</string>
+
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

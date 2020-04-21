@@ -14,7 +14,7 @@ import Analytics from 'appcenter-analytics'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import Header from './common/Header'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 
 import ApiConn from './services/ApiConn'
 import {Navigation, Listener} from './StoreOffers'
@@ -176,7 +176,10 @@ export default class AllReceipts extends React.Component<Props, State> {
             <View style={styles.itemPricesWrapper}>
               <View style={styles.itemPriceLeftWrapper}>
                 <DGText style={styles.itemPriceSale}>
-                  {thisItem.store.displayPrice(Config, thisItem.sale_price)}
+                  {thisItem.store.displayPrice(
+                    Config,
+                    thisItem.sale_price * thisItem.offer_qty
+                  )}
                 </DGText>
               </View>
               <View style={styles.itemPriceRightWrapper} />
