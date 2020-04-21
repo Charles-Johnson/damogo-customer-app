@@ -41,7 +41,7 @@ class Config {
   LOG_LEVEL = 5 // EDIT THIS VALUE IN build.json!
   SHOW_ERROR_ALERTS = true // EDIT THIS VALUE IN build.json!
   // SHOW_ERROR_ALERTS = false;
-  CODEPUSH_ENABLED = true
+
   PAYMENT_MODE = 'TEST' // EDIT THIS VALUE IN build.json!
 
   // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
@@ -135,7 +135,6 @@ class Config {
     this.LOG_LEVEL = BuildConfig.debug
     this.apiUrl = BuildConfig.apiUrl
     this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts
-    this.CODEPUSH_ENABLED = BuildConfig.codePushEnabled
     this.PAYMENT_MODE = BuildConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
 
@@ -282,7 +281,6 @@ class Config {
       // includes Android and iOS permission request
       position => {
         this.log(5, 'Config: getCurrentPosition: position:', position)
-        console.log('Config: getCurrentPosition: position:', position)
         this.granted = true
         this.lat = position.coords.latitude
         this.lon = position.coords.longitude

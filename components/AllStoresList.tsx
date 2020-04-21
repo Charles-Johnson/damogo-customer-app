@@ -10,7 +10,7 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import FilterModal from './common/FilterModal'
 import DGToastMessage from './common/DGToastMessage'
 import {Store} from './models'

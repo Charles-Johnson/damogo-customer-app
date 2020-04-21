@@ -9,14 +9,15 @@ import {
   KeyboardAvoidingView,
   ScrollView,
   Dimensions,
-  TextStyle
+  TextStyle,
+  Linking
 } from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
@@ -73,7 +74,6 @@ export default class Login extends React.Component<Props, State> {
     Analytics.trackEvent('Sign In with Phone')
 
     this.setState({requestLoading: true})
-    console.log('sessionReceived', sessionReceived)
     try {
       if (sessionReceived !== null && sessionReceived.session_id) {
         // Assume successful login.
@@ -81,7 +81,6 @@ export default class Login extends React.Component<Props, State> {
         // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
         var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
-        console.log('profileData', profileData)
         if (Config.setAppData(profileData)) {
           ApiConn.getStores()
 
@@ -210,14 +209,16 @@ export default class Login extends React.Component<Props, State> {
               <Disclaimer
                 localizedDisclaimer={Config.i18n('phoneLoginAgreement')}
                 termsHandler={() =>
-                  this.props.navigation.navigate('TermsConditions', {
-                    name: Config.i18n('termsAndConditions')
-                  })
+                  Linking.openURL(
+                    `${Config.apiUrl}pdf/${Config.lang}TermsAndConditions.pdf`
+                  )
                 }
                 privacyHandler={() =>
-                  this.props.navigation.navigate('PrivacyPolicy', {
-                    name: Config.i18n('privacyPolicy')
-                  })
+                  Linking.openURL(
+                    `${Config.apiUrl}pdf/${
+                      Config.lang
+                    }CustomerPrivacyPolicy.pdf`
+                  )
                 }
               />
             </KeyboardAvoidingView>

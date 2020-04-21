@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react'
+import React, {useEffect, useState} from 'react'
 import {StyleSheet, View, Alert} from 'react-native'
 
 import {NavigationActions} from 'react-navigation'
@@ -6,11 +6,10 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
 import Config from './common/Config'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import Favourites from './common/Favourites'
 import StoreItem from './common/StoreItem'
 import BurgerIcon from '../assets/svgs/burger-menu.svg'
-import FilterIcon from '../assets/svgs/equalizer-line.svg'
 import PencilIcon from '../assets/svgs/pencil-fill.svg'
 import CheckIcon from '../assets/svgs/check-fill.svg'
 import DGTabs, {Tab} from './common/DGTabs'
@@ -21,7 +20,6 @@ import {Store} from './models'
 import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
 import DraggableFlatList from './common/DraggableList'
-import FilterModal from './common/FilterModal'
 import {useEffectDeep} from './hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
 type Props = {
@@ -43,13 +41,11 @@ const AllFavorites = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const [screenFocused, setScreenFocused] = useState(true)
-  const [filterVisible, setFilterVisible] = useState(false)
   const [refreshToggle, setRefreshToggle] = useState(false)
   const [activeTab, setActiveTab] = useState(() => tabs[0].value)
   const [allFavorites, setAllFavorites] = useState<Store[]>([])
   const [favsByDistance, setFavsByDistance] = useState<Store[]>([])
   const [favsByCustomSort, setFavsByCustomSort] = useState<Store[]>([])
-  const allFilters = useRef(null)
 
   const {navigation} = props
 
@@ -151,12 +147,18 @@ const AllFavorites = (props: Props) => {
   const refreshList = () => {
     Config.log(3, 'AllFavorites: refreshList.')
     setRefreshing(true)
-
+    // ApiConn.getStores()
     ApiConn.getAllFavorites()
       .then(results => {
         Config.log(5, 'AllFavorites: refreshList: results:', results)
         setRefreshing(false)
         setAllFavorites(results)
+        // TODO send only IDs in API call
+        // let favIdArray = results.map(item => item.store_id)
+        // let filteredItems = Config.allOffers.filter(item =>
+        //   favIdArray.includes(item.store_id)
+        // )
+        // setAllFavorites(filteredItems)
         setRefreshToggle(prev => !prev)
       })
       .catch(error => {
@@ -190,25 +192,26 @@ const AllFavorites = (props: Props) => {
           {...{item, navigation}}
           rightIcon={renderRightTopIcon()}
           leftIcon={<Favourites style={styles.favoritesWrapper} store={item} />}
+          favorites={true}
         />
       </View>
     )
   }
 
-  const closeFilter = () => {
-    Config.log(3, 'AllStoresList: closeFilter.')
-    Config.log(
-      5,
-      'AllStoresList: closeFilter: filters:',
-      JSON.parse(Config.filters)
-    )
-    Analytics.trackEvent('Filter closed', {Filters: Config.filters})
+  // const closeFilter = () => {
+  //   Config.log(3, 'AllStoresList: closeFilter.')
+  //   Config.log(
+  //     5,
+  //     'AllStoresList: closeFilter: filters:',
+  //     JSON.parse(Config.filters)
+  //   )
+  //   Analytics.trackEvent('Filter closed', {Filters: Config.filters})
 
-    // allFilters.current = inFilters;
-    setFilterVisible(false)
+  //   // allFilters.current = inFilters;
+  //   setFilterVisible(false)
 
-    refreshList()
-  }
+  //   refreshList()
+  // }
   const onTabChange = (tab: Tab) => {
     if (editMode) {
       setEditMode(false)
@@ -291,14 +294,10 @@ const AllFavorites = (props: Props) => {
     <View style={Styles.common.mainContainer}>
       <HomeNavHeader
         containerStyle={{paddingVertical: 10}}
-        leftIcon={<FilterIcon onPress={() => setFilterVisible(true)} />}
         rightIcon={renderNavRightIcon()}
         isWhiteBg={true}
         title={Config.i18n('allFavoritesHeader')}
       />
-      {filterVisible ? (
-        <FilterModal filters={allFilters.current} onClose={closeFilter} />
-      ) : null}
       <View style={[Styles.common.mainBody, styles.mainBody]}>{mainBody}</View>
     </View>
   )

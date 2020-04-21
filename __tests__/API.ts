@@ -36,6 +36,7 @@ describe('Typechecking backend APIs', () => {
     await storesPromise
   })
   test('damogo_cust/store/get_store_by_id', async () => {
+    jest.setTimeout(10000)
     const stores = await storesPromise
     await Promise.all(
       stores.map(store => testableGetStoreById(store.store_id, apiConfig))

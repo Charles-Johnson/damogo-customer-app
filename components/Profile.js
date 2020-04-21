@@ -95,7 +95,7 @@ export default class Profile extends React.Component {
       .then(results => {
         Config.log(
           5,
-          'DGText: changeImage: SUCCESS. New image URL: ',
+          'Profile: changeImage: SUCCESS. New image URL: ',
           results[0]
         )
 
@@ -110,7 +110,7 @@ export default class Profile extends React.Component {
       .catch(error => {
         // this.setState({ refreshing: false, });
         Analytics.trackEvent('ERROR', {changeImage: JSON.stringify(error)})
-        Config.log(1, 'DGText: changeImage: ERROR:', error)
+        Config.log(1, 'Profile: changeImage: ERROR:', error)
       })
   }
 
@@ -155,7 +155,15 @@ export default class Profile extends React.Component {
   }
 
   render() {
-    Config.log(5, 'Profile: render: Config:', Config, 'this.state:', this.state)
+    Config.log(
+      5,
+      'Profile: render: Config:',
+      Config,
+      'this.state:',
+      this.state,
+      'changesMade: ',
+      this.changesMade
+    )
 
     let loadingIcon = null
     if (this.state.refreshing) {
@@ -166,7 +174,7 @@ export default class Profile extends React.Component {
     Config.log(5, 'Profile: render: thisName:', thisName)
 
     let thisPic = Config.images.logoGreyBlue
-    if (this.state.image_path !== '') {
+    if (this.state.image_path !== '' && this.state.image_path !== null) {
       thisPic = {uri: Config.apiUrl + this.state.image_path}
     } else if (Config.profile.image_path) {
       thisPic = {uri: Config.apiUrl + Config.profile.image_path}
@@ -186,10 +194,6 @@ export default class Profile extends React.Component {
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           <View style={[Styles.common.mainBody, styles.mainBody]}>
-            <DGUploadedImage
-              source={thisPic}
-              onChange={inPic => this.handleNewPic(inPic)}
-            />
             <View style={styles.inputsWrapper}>
               <DGTextInput
                 style={styles.inputText}
@@ -197,6 +201,7 @@ export default class Profile extends React.Component {
                 onChangeText={inStr => {
                   this.changesMade = true
                   this.setState({name: inStr})
+                  console.log('CHANGING VALUES')
                 }}
                 value={this.state.name}
                 icon={'\uf2bb'}
@@ -243,7 +248,8 @@ const styles = StyleSheet.create({
   inputsWrapper: {
     width: '100%',
     paddingHorizontal: 20,
-    alignItems: 'center'
+    alignItems: 'center',
+    marginTop: 50
   },
   inputLabel: {},
   inputText: {

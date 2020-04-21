@@ -7,7 +7,7 @@ import Analytics from 'appcenter-analytics'
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
@@ -52,10 +52,10 @@ export default class Settings extends React.Component {
   // If this requirement isn't met, ask the user to authenticate again and then call User#reauthenticateWithCredential.
   reauthenticate = currentPassword => {
     var user = firebase.auth().currentUser
-    console.log('       user:', user)
-    user.providerData.forEach(function(profile) {
-      console.log('  providerId:', profile.providerId)
-    })
+    // console.log('       user:', user)
+    // user.providerData.forEach(function(profile) {
+    //   console.log('  providerId:', profile.providerId)
+    // })
     // var cred = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
     // return user.reauthenticateWithCredential(cred);
   }

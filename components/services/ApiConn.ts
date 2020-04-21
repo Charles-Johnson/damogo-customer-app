@@ -894,7 +894,7 @@ class ApiConn {
       // Assuming there is a session...
       const jsonObj = {
         route: 'change_notification',
-        id_token: Config.sessionToken,
+        session_id: Config.sessionToken,
         params: {
           // user_id: Config.user_id,
           notification_enable

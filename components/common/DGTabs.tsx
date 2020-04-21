@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     paddingVertical: 15
   },
   activeTab: {
-    borderBottomColor: Styles.colors.medBlue3,
+    borderBottomColor: Styles.colors.medBlue1,
     borderBottomWidth: 2
   },
   label: {
@@ -82,6 +82,6 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   activeLabel: {
-    color: Styles.colors.medBlue3
+    color: Styles.colors.medBlue1
   }
 })

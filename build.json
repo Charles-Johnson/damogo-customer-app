@@ -9,6 +9,5 @@
     "apiUrl": "https://stagingapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": true,
-    "codePushEnabled": true,
     "paymentMode": "SKIP"
 }

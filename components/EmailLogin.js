@@ -16,7 +16,7 @@ import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import LoadingPopup from './common/LoadingPopup'
-import DGText from './damogo-ui/DGText'
+import DGText from './common/DGText'
 import DGTextInput from './common/DGTextInput'
 import DGButton from './common/DGButton'
 import DGLanguageToggle from './common/DGLanguageToggle'
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
     width: '80%',
     marginBottom: 15,
     borderBottomWidth: 1,
-    borderColor: Styles.colors.medBlue3
+    borderColor: Styles.colors.medBlue1
   },
   inputPass: {
     width: 275
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
   loginButton: {
     marginTop: 15,
     marginBottom: 10,
-    backgroundColor: Styles.colors.medBlue3,
+    backgroundColor: Styles.colors.medBlue1,
     width: '80%'
   },
   createButton: {

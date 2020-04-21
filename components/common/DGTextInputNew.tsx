@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 5,
     borderBottomWidth: 1,
-    borderColor: Styles.colors.medBlue3
+    borderColor: Styles.colors.medBlue1
   },
   iconWrapper: {
     width: 35,

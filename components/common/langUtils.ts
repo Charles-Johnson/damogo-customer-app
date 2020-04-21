@@ -1,7 +1,7 @@
 import {SupportedLanguage} from './Lang'
 
 import {getLocales} from 'react-native-localize'
-const supportedLanguages: SupportedLanguage[] = ['en', 'ko']
+const supportedLanguages: SupportedLanguage[] = ['en', 'ko', 'id']
 
 export const checkLangOrDefault = (language?: string | null) => {
   // getLocales is ordered by user preference

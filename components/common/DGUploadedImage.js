@@ -9,7 +9,7 @@ import ImagePicker from 'react-native-image-picker'
 export default class DGUploadedImage extends React.Component {
   // When the user clicks on the image to change it.
   changeImage() {
-    Config.log(3, 'DGText: changeImage.')
+    Config.log(3, 'DGUploadedImage: changeImage.')
 
     const options = {
       title: Config.i18n('popupTitleSelectImage'),
@@ -28,14 +28,21 @@ export default class DGUploadedImage extends React.Component {
 
     ImagePicker.showImagePicker(options, response => {
       // ImagePicker.launchImageLibrary(options, (response) => {
-      Config.log(3, 'DGText: changeImage: showImagePicker: response:', response)
+      Config.log(
+        3,
+        'DGUploadedImage: changeImage: showImagePicker: response:',
+        response
+      )
 
       if (response.didCancel) {
-        Config.log(3, 'DGText: changeImage: showImagePicker: cancelled.')
+        Config.log(
+          3,
+          'DGUploadedImage: changeImage: showImagePicker: cancelled.'
+        )
       } else if (response.error) {
         Config.log(
           3,
-          'DGText: changeImage: showImagePicker: Error: ',
+          'DGUploadedImage: changeImage: showImagePicker: Error: ',
           response.error
         )
       } else {

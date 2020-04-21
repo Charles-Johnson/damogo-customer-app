@@ -18,6 +18,7 @@ import {
 } from 'react-native-gesture-handler'
 import Animated from 'react-native-reanimated'
 import {springFill, setupCell} from './procs'
+import Config from '../Config'
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
@@ -318,7 +319,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
     if (this.state.hoverComponent) {
       // We can't drag more than one row at a time
       // TODO: Put action on queue?
-      console.log("## Can't set multiple active items")
+      Config.log(5, "## Can't set multiple active items")
     } else {
       this.isPressedIn.js = true
 
@@ -526,7 +527,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       }
 
       const onFail = () => {
-        console.log('## measureLayout fail!', key)
+        Config.log(5, '## measureLayout fail!', key)
       }
 
       const ref = this.cellRefs.get(key)
@@ -545,7 +546,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           : !flatListNode
           ? 'no flatlist node'
           : 'invalid ref'
-        console.log(`## can't measure ${key} reason: ${reason}`)
+        Config.log(5, `## can't measure ${key} reason: ${reason}`)
         this.queue.push(() => this.measureCell(key))
         return resolve()
       }
@@ -817,7 +818,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
       this.setCellData(key, index)
     }
     const {onUnmount} = this.cellData.get(key) || {
-      onUnmount: () => console.log('## error, no cellData')
+      onUnmount: () => Config.log(5, '## error, no cellData')
     }
     return (
       <RowItem
@@ -989,7 +990,8 @@ class RowItem<T> extends React.PureComponent<RowItemProps<T>> {
       isActive: true,
       item,
       index: keyToIndex.get(itemKey),
-      drag: () => console.log('## attempt to call drag() on hovering component')
+      drag: () =>
+        Config.log(5, '## attempt to call drag() on hovering component')
     })
     drag(hoverComponent, itemKey)
   }
