@@ -870,7 +870,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               Config.newStoreId = offer.store.store_id
               this.props.navigation.navigate('StoresMap')
             }}>
-            <View>
+            <View style={{width: '50%'}}>
               <DGText style={styles.storeNameText}>
                 {Config.i18nName(offer.store.store_name)}
               </DGText>
@@ -1039,7 +1039,7 @@ const styles = StyleSheet.create({
     // paddingTop: 20,
     // paddingBottom: 10,
     // paddingHorizontal: 30,
-    // backgroundColor: 'pink',
+    // backgroundColor: 'pink'
   },
   favoritesWrapper: {
     position: 'absolute',
@@ -1048,14 +1048,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
     // backgroundColor: 'green',
-  },
-  tileFavoritesIcon: {
-    fontFamily: Styles.fonts.awesomeRegular,
-    fontSize: 30,
-    color: Styles.colors.brightRed
-  },
-  tileFavoritesIconFilled: {
-    fontFamily: Styles.fonts.awesomeSolid
   },
   tileFavoritesText: {
     color: Styles.colors.brightRed
@@ -1153,7 +1145,24 @@ const styles = StyleSheet.create({
   distanceAndAddressWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 10
+    justifyContent: 'center',
+    marginTop: 10,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    // width: '100%',
+    borderColor: Styles.colors.textInputBorder,
+    borderWidth: 1,
+    borderRadius: 10,
+    // For Android.
+    elevation: 5,
+    borderTopWidth: 0, // Sometimes the drop shadow doesn't show unless there's a border.
+
+    // For iOS.
+    shadowOffset: {width: 1, height: 1},
+    shadowColor: 'grey',
+    shadowOpacity: 0.5,
+    backgroundColor: 'white',
+    shadowRadius: 3
   },
   distanceWrapper: {
     flexDirection: 'row',

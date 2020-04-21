@@ -9,7 +9,7 @@ import Analytics from 'appcenter-analytics'
 import Restaurant from '../../assets/svgs/restaurant.svg'
 import Clock from '../../assets/svgs/clock.svg'
 import MapIcon from '../../assets/svgs/map-icon.svg'
-import DGFavorites from './Favourites'
+import Favourites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 type Props = {
@@ -145,7 +145,7 @@ const StoreItem = (props: Props) => {
       {props.hasOwnProperty('rightIcon') ? (
         <View style={styles.tileFavoritesWrapper}>{rightIcon}</View>
       ) : (
-        <DGFavorites style={styles.tileFavoritesWrapper} store={item} />
+        <Favourites style={styles.tileFavoritesWrapper} store={item} />
       )}
     </TouchableOpacity>
   )
