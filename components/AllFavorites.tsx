@@ -153,12 +153,6 @@ const AllFavorites = (props: Props) => {
         Config.log(5, 'AllFavorites: refreshList: results:', results)
         setRefreshing(false)
         setAllFavorites(results)
-        // TODO send only IDs in API call
-        // let favIdArray = results.map(item => item.store_id)
-        // let filteredItems = Config.allOffers.filter(item =>
-        //   favIdArray.includes(item.store_id)
-        // )
-        // setAllFavorites(filteredItems)
         setRefreshToggle(prev => !prev)
       })
       .catch(error => {

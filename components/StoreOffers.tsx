@@ -24,7 +24,7 @@ import DGText from './common/DGText'
 import {Offer, StoreOffersType} from './models'
 
 import ApiConn from './services/ApiConn'
-import DGFavorites from './common/DGFavorites'
+import Favourites from './common/Favourites'
 import {UnitOptions} from './common/Lang'
 import Store, {displayScheduledTime, WeeklySchedule} from './models/Store'
 import {Action} from 'react-navigation'
@@ -513,9 +513,8 @@ export default class StoreOffers extends React.Component<Props, State> {
               </DGText>
             </View>
             <View style={styles.favoritesWrapper}>
-              <DGFavorites
+              <Favourites
                 style={styles.favorites}
-                iconStyle={styles.favoritesIcon}
                 store={store}
                 simpleWord={true}
               />
@@ -812,8 +811,8 @@ const styles = StyleSheet.create({
     // right: 30,
     marginLeft: 30,
     justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: 'green',
+    alignItems: 'center',
+    textAlign: 'center'
   },
   favorites: {
     flexDirection: 'row'

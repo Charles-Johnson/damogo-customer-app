@@ -4,7 +4,8 @@ import {
   StyleSheet,
   Alert,
   ViewStyle,
-  TextStyle
+  TextStyle,
+  View
 } from 'react-native'
 
 import Follow from '../../assets/svgs/follow.svg'
@@ -14,6 +15,7 @@ import Config from './Config'
 import Analytics from 'appcenter-analytics'
 
 import ApiConn from '../services/ApiConn'
+import DGText from './DGText'
 
 type Props = {
   store: {
@@ -61,14 +63,14 @@ export default class Favorites extends React.Component<Props, State> {
           })
           Config.log(
             1,
-            'DGFavorites onFavoritesPress: removeFavorite: CATCH: error:',
+            'Favourites onFavoritesPress: removeFavorite: CATCH: error:',
             error
           )
         })
     } else {
       ApiConn.addFavorite(this.props.store.store_id)
         .then(() => {
-          Config.log(5, 'DGFavorites onFavoritesPress: addFavorite: SUCCESS.')
+          Config.log(5, 'Favourites onFavoritesPress: addFavorite: SUCCESS.')
         })
         .catch(error => {
           Analytics.trackEvent('ERROR: addFavorite', {
@@ -76,7 +78,7 @@ export default class Favorites extends React.Component<Props, State> {
           })
           Config.log(
             1,
-            'DGFavorites onFavoritesPress: addFavorite: CATCH: error:',
+            'Favourites onFavoritesPress: addFavorite: CATCH: error:',
             error
           )
         })
@@ -93,12 +95,21 @@ export default class Favorites extends React.Component<Props, State> {
   render() {
     return (
       <TouchableOpacity
-        style={[styles.wrapper, this.props.style]}
+        style={this.props.style}
         onPress={() => {
           Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()
         }}
         {...this.props}>
-        {this.isFavorite() ? <FollowFill /> : <Follow />}
+        <View style={styles.wrapper}>
+          {this.isFavorite() ? <FollowFill /> : <Follow />}
+          {this.props.simpleWord ? (
+            <DGText style={[styles.text, this.props.textStyle]}>
+              {this.isFavorite()
+                ? Config.i18n('following')
+                : Config.i18n('follow')}
+            </DGText>
+          ) : null}
+        </View>
       </TouchableOpacity>
     )
   }
@@ -107,7 +118,9 @@ export default class Favorites extends React.Component<Props, State> {
 const styles = StyleSheet.create({
   wrapper: {
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    textAlign: 'center',
+    flexDirection: 'row'
   },
   icon: {
     fontFamily: Styles.fonts.awesomeRegular,

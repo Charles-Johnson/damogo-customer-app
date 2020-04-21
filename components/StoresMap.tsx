@@ -204,7 +204,7 @@ export default class StoreMap extends React.Component<Props, State> {
         const markerRef = this.referenceObject[Config.newStoreId.toString()]
         markerRef && markerRef.showCallout()
         Config.newStoreId = 0 // cleaning pointer after showling callout
-      }, 1100)
+      }, 1200)
       Config.newLat = 0
       Config.newLon = 0
     }

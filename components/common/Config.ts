@@ -274,7 +274,7 @@ class Config {
   geolocationRequest() {
     const positionOptions = {
       enableHighAccuracy: Platform.OS === 'ios', // Use device GPS.
-      timeout: 30000, // Wait max in milliseconds.
+      timeout: 5000, // Wait max in milliseconds.
       maximumAge: Platform.OS === 'ios' ? 30000 : 0 // If the devices already has a cached reading younger than this, use it. NOTE: May cause timeout bug.
     }
     Geolocation.getCurrentPosition(
