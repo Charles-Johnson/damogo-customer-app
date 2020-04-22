@@ -143,7 +143,7 @@ function editBuildJson(
  */
 function editNativeSide(majorVersion, minorVersion) {
   console.log(
-    `Editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}. Minor isn't included in native versions. because its handled by CodePush`
+    `Editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
   )
   readFilePromise('ios/damogoCust.xcodeproj/project.pbxproj', 'utf8')
     .then(async content => {

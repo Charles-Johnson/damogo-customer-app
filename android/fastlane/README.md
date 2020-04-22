@@ -21,6 +21,11 @@ or alternatively using `brew cask install fastlane`
 fastlane android test
 ```
 Runs all the tests
+### android slack_test
+```
+fastlane android slack_test
+```
+Test Slack API
 ### android internal
 ```
 fastlane android internal
