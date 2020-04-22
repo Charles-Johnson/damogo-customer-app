@@ -431,9 +431,9 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textAlign: 'center',
     paddingVertical: scaledSize(10),
-    borderColor: Styles.colors.textGrey,
+    borderColor: Styles.colors.medBlue1,
     paddingHorizontal: 10,
-    color: Styles.colors.textGrey,
+    color: Styles.colors.medBlue1,
     minWidth: 80,
     borderWidth: 1,
     borderRadius: 10
