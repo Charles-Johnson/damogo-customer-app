@@ -16,6 +16,11 @@ or alternatively using `brew cask install fastlane`
 
 # Available Actions
 ## iOS
+### ios slack_test
+```
+fastlane ios slack_test
+```
+Test Slack API
 ### ios beta
 ```
 fastlane ios beta

@@ -21,14 +21,38 @@ platform :android do
     gradle(task: "test")
   end
 
+  desc "Test Slack API"
+  lane :slack_test do
+    slack(
+      message: 'Testing SlackAPI'
+    )
+  end
+
   desc "Submit a new Beta Build to Internal test track"
   lane :internal do
     # Bump version code for uploading
     increment_version_code 
 
-    gradle(task: "clean bundleRelease")   
+    gradle(task: "bundleRelease")   
 
     # Upload to internal
-    supply(track: 'internal')
+    supply(
+      track: 'internal',
+      skip_upload_apk: true
+    )
+    slack(
+      message: "New internal test version of DamoGO User successfully uploaded",
+      channel: "#android-testers",  # Optional, by default will post to the default channel configured for the POST URL.
+      success: true,        # Optional, defaults to true.
+      payload: {  # Optional, lets you specify any number of your own Slack attachments.
+        "Build Date" => Time.new.to_s,
+        "Built by" => ENV["USER"],
+      },
+      default_payloads: nil, # Optional, lets you specify a whitelist of default payloads to include. Pass an empty array to suppress all the default payloads.
+            # Don't add this key, or pass nil, if you want all the default payloads. The available default payloads are: `lane`, `test_result`, `git_branch`, `git_author`, `last_git_commit`, `last_git_commit_hash`.
+      attachment_properties: { # Optional, lets you specify any other properties available for attachments in the slack API (see https://api.slack.com/docs/attachments).
+          # This hash is deep merged with the existing properties set using the other properties above. This allows your own fields properties to be appended to the existing fields that were created using the `payload` property for instance.
+      }
+    )
   end
 end
