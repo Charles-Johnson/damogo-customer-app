@@ -719,7 +719,7 @@ class ApiConn {
       fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
         .then(result => {
           Config.log(5, 'ApiConn: getNeighborhoods: result:', result)
-          resolve(result as any)
+          resolve(result as [{id: number; name_en?: string; name_ko?: string}])
         })
         .catch(error => {
           if (Config.SHOW_ERROR_ALERTS) {

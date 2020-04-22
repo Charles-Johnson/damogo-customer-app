@@ -93,7 +93,6 @@ class Config {
   mute?: string
   news?: string
   favoriteIds: string = ''
-  allNeigborhoods?: [{id: number; name_en?: string; name_ko?: string}]
   neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
 
   // default filters for "reset" buttonandfor initializing config
@@ -150,8 +149,8 @@ class Config {
 
       try {
         this.geolocationRequest()
-        this.allNeigborhoods = await ApiConn.getNeighborhoods()
-        this.neighborhoodById = this.allNeigborhoods.reduce((o, key) =>
+        let allNeigborhoods = await ApiConn.getNeighborhoods()
+        this.neighborhoodById = allNeigborhoods.reduce((o, key) =>
           Object.assign(o, {
             [key.id]: {name_en: key.name_en, name_ko: key.name_ko}
           })
