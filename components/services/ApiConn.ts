@@ -704,7 +704,9 @@ class ApiConn {
     )
   }
 
-  getNeighborhoods = () => {
+  getNeighborhoods = (): Promise<
+    [{id: number; name_en?: string; name_ko?: string}]
+  > => {
     Config.log(3, 'ApiConn: getNeighborhoods.')
 
     const jsonObj = {
@@ -717,7 +719,7 @@ class ApiConn {
       fetchJson('damogo_cust/store', 'POST', jsonObj, Config)
         .then(result => {
           Config.log(5, 'ApiConn: getNeighborhoods: result:', result)
-          resolve(result)
+          resolve(result as [{id: number; name_en?: string; name_ko?: string}])
         })
         .catch(error => {
           if (Config.SHOW_ERROR_ALERTS) {
