@@ -11,7 +11,6 @@ import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
-import ApiConn from '../services/ApiConn'
 
 export type Notification = {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
