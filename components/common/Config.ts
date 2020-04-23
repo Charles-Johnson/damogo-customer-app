@@ -11,7 +11,6 @@ import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
-import ApiConn from '../services/ApiConn'
 
 export type Notification = {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -93,7 +92,6 @@ class Config {
   mute?: string
   news?: string
   favoriteIds: string = ''
-  neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
 
   // default filters for "reset" buttonandfor initializing config
   // First luanch
@@ -149,12 +147,7 @@ class Config {
 
       try {
         this.geolocationRequest()
-        let allNeigborhoods = await ApiConn.getNeighborhoods()
-        this.neighborhoodById = allNeigborhoods.reduce((o, key) =>
-          Object.assign(o, {
-            [key.id]: {name_en: key.name_en, name_ko: key.name_ko}
-          })
-        )
+
         if (this.LOG_LEVEL >= 5) {
           const allKeys = await AsyncStorage.getAllKeys()
           this.log(5, 'Config: initializeConfig: allKeys:', allKeys)
