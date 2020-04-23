@@ -824,7 +824,7 @@ const lang: {
     signupAgreeTerms:
       'Saya telah membaca dan setuju terhadap Kebijakan Penggunaan yang berlaku.',
     signupAgreePrivacy:
-      'Saya telah membaca dan setuju terhadap Kebijakan Publik.',
+      'Saya telah membaca dan setuju terhadap Kebijakan Privasi.',
     signupCheckTitle: 'Cek deh!',
     signupCheckText: 'ga bisa kosong :( .',
     signupCheckFullNameTitle: 'Cek nama lengkap kamu',
@@ -850,9 +850,9 @@ const lang: {
     termsAndConditions: 'Kebijakan Penggunaan',
     disclaimer2b: 'dan',
     disclaimer2c: '',
-    privacyPolicy: 'Kebijakan Publik kami',
+    privacyPolicy: 'Kebijakan Privasi kami',
     phoneLoginAgreement:
-      'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
+      'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
     signupWith: 'Daftar dengan',
     phoneLoginSendOTP: 'Konfirmasi',
     phoneLoginResendOTP: 'Kirim ulang',
@@ -884,15 +884,15 @@ const lang: {
     alertSentEmailText: 'Cek inbox email kamu ya!',
     alertErrorEmail: 'Yaaah,, error  :( Coba lagi yuk!',
     // Carousel
-    slideOneTitle: 'Follow',
+    slideOneTitle: 'Follow gerai yang kamu suka',
     slideOneText:
-      'Klih tombol hati untuk follow restoran favorit kamu nah terus dapet pemberitahuan deh kalau tempat kamu upload item baru!',
-    slideTwoTitle: 'Konfirmasi waktu pickup!',
+      'Kamu bisa klik tombol hati untuk follow gerai yang kamu suka, terus dapetin pemberitahuan kalau mereka upload item baru!',
+    slideTwoTitle: 'Pickup kapanpun, sesukamu!',
     slideTwoText:
-      'Beli langsung melalui app,\ndan kunjungi aja sesuai jam pickup ya!',
-    slideThreeTitle: 'Scan kode QR saat mengambil pesanan ya ',
+      'Pesan makanan langsung melalui app,\ndan kamu tinggal pickup deh di jam yang udah kamu atur!',
+    slideThreeTitle: 'Cukup scan kode QR saat mengambil pesanan',
     slideThreeText:
-      'Tunjukkan screen ini ke restoran\ndan pickup langsung pemesanan kamu ya!',
+      'Tunjukkan screen QR pembayaran kamu di restoran\npada saat pickup pesanan kamu. Simpel!',
     slideDone: 'Selesai',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
