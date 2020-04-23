@@ -771,7 +771,7 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
-    regionPickerTitle: 'Pilih negara kamu dong kak!',
+    regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'Korea Selatan',
     linkSNSFacebook: 'https://www.facebook.com/damogoindonesia/',
@@ -793,23 +793,23 @@ const lang: {
     currencyFormat: '{{0}}{{1}}',
     koreanWon: '₩',
     indonesianRupiah: 'Rp ',
-    backToQuit: 'Klik sekali lagi deh kak untuk menutup aplikasi',
+    backToQuit: 'Klik sekali lagi deh  untuk menutup aplikasi',
     alertLoginToContinueTitle: 'Login dulu buat lanjut',
-    alertLoginToContinueText: 'Login dulu kak untuk menggunakan fitur ini.',
+    alertLoginToContinueText: 'Login dulu  untuk menggunakan fitur ini.',
     alertServerErrorTitle: 'Maaf!',
     alertServerErrorText:
-      'Yah, ada kesalahan teknis di server kami. Coba yaa bentar lagi kak!',
+      'Yah, ada kesalahan teknis di server kami. Coba yaa bentar lagi!',
     alertBadLinkingTitle: 'Link',
     alertBadLinkingText: '{{0}}',
-    alertLocationOffTitle: 'Fitur lokasi off ya?',
-    alertLocationOffText: 'Tolong aktifkan fitur lokasi di hape kakak ya',
+    alertLocationOffTitle: 'Fitur lokasi mati ya?',
+    alertLocationOffText: 'Tolong aktifkan fitur lokasi di hape kamu deh',
     alertLocationPermissionTitle: 'Izin menggunakan lokasi',
     alertLocationPermissionText:
-      'Tolong izinkan kami menggunakan fitur lokasi dan coba lagi kak!',
+      'Tolong izinkan kami menggunakan fitur lokasi dan coba lagi !',
     // Splash
     logoTagLine: 'Create taste, not waste.',
     // Login
-    signInText: 'Masuk dengan akun kakak',
+    signInText: 'Masuk dengan akun kamu',
     emailLoginEmail: 'Email',
     emailLoginPassword: 'Kata sandi',
     placeholderFullName: 'Nama lengkap',
@@ -822,26 +822,26 @@ const lang: {
     passwordHint: '* minimum 8 karakter',
     signupCreateTitle: 'Buat akun baru',
     signupAgreeTerms:
-      'Saya telah membaca dan setuju terhadap Terms and Conditions yang berlaku.',
+      'Saya telah membaca dan setuju terhadap Kebijakan Penggunaan yang berlaku.',
     signupAgreePrivacy:
-      'Saya telah membaca dan setuju terhadap Privacy Policy.',
-    signupCheckTitle: 'Cek kak!',
+      'Saya telah membaca dan setuju terhadap Kebijakan Publik.',
+    signupCheckTitle: 'Cek deh!',
     signupCheckText: 'ga bisa kosong :( .',
-    signupCheckFullNameTitle: 'Cek nama lengkap kakak',
+    signupCheckFullNameTitle: 'Cek nama lengkap kamu',
     signupCheckPhoneTitle: 'Cek nomor hape',
     signupCheckEmailTitle: 'Cek email',
     signupCheckPasswordTitle: 'Cek kata sandi',
-    signupCheckAgreementsTitle: 'Cek Agreements',
-    signupPasswordLength: 'Kata sandi yang diinput minimum 8 karakter kak.',
+    signupCheckAgreementsTitle: 'Cek dokumen persetujuan',
+    signupPasswordLength: 'Kata sandi yang diinput minimum 8 karakter .',
     signupPasswordMismatch: 'Yah kata sandinya ga sama ☹',
-    signupPasswordLess: 'Kata sandi minimum 8 karakter kak!',
+    signupPasswordLess: 'Kata sandi minimum 8 karakter !',
     signupMustAgree:
-      'Kamu harus setuju terhadap Terms & Conditions dan Privacy Policy untuk membuka akun baru.',
+      'Kamu harus setuju terhadap Kebijakan Penggunaan dan Kebijakan Privasi untuk membuka akun baru.',
     signupSuccessTitle: 'SUKSES',
     signupSuccessText:
-      'Akun kakak sukses dibuat. Kembali ke menu utama dan masuk menggunakan email dan kata sandi ya!',
+      'Akun kamu sukses dibuat. Kembali ke menu utama dan masuk menggunakan email dan kata sandi ya!',
     signupFailureTitle: 'YAH ERROR ☹',
-    signupFailureText: 'Kayaknya ada error deh ☹. Coba lagi ya kak.',
+    signupFailureText: 'Kayaknya ada error deh ☹. Coba lagi ya .',
     forgotPassword: 'Lupa kata sandi?',
     buttonSignin: 'MASUK',
     buttonCreateAccount: 'BUAT AKUN BARU',
@@ -852,75 +852,75 @@ const lang: {
     disclaimer2c: '',
     privacyPolicy: 'Kebijakan Publik kami',
     phoneLoginAgreement:
-      'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebiajakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
+      'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Publik kami=privacy_',
     signupWith: 'Daftar dengan',
     phoneLoginSendOTP: 'Konfirmasi',
     phoneLoginResendOTP: 'Kirim ulang',
     verifyPhonePlease: 'Verifikasi dulu nomor hape kamu ya',
-    wrongPhoneNumber: 'Pastikan nomor hape yang kakak masukkan benar deh!',
-    viewWithoutLogin: 'Liat-liat dulu tanpa masuk',
+    wrongPhoneNumber: 'Pastikan nomor hape yang kamu masukkan benar deh!',
+    viewWithoutLogin: 'Lihat dulu tanpa daftar',
     alertSessionErrorTitle: 'Terjadi kesalahan ☹',
     alertSessionErrorText:
-      'Ada masalah dengan sesi kakak deh. Tolong coba masuk lagi ya',
-    alertAlreadyRegisteredTitle: 'Sudah register kak?',
+      'Ada masalah dengan sesi kamu deh. Tolong coba masuk lagi ya',
+    alertAlreadyRegisteredTitle: 'Sudah mendaftar?',
     alertAlreadyRegisteredText:
-      'Tolong hubungi segera tim DamoGO untuk memverifikasi akun kakak ya. \n For Debug: {{0}}',
-    alertBadLoginTitle: 'Salah kata sandi atau ID yang kaka masukkan ☹',
-    alertBadLoginText: 'Coba lagi kak atau langsung kontak tim CS kami ya.',
-    alertLoginErrorTitle: 'Yah, sedih, Ada kesalahan saat masuk ☹',
-    alertLoginErrorText: 'Cek koneksi internet kak daan coba lagi.',
+      'Tolong hubungi segera tim DamoGO untuk memverifikasi akun kamu ya. \n For Debug: {{0}}',
+    alertBadLoginTitle: 'Salah kata sandi atau ID yang kamu masukin ☹',
+    alertBadLoginText: 'Coba lagi  atau langsung kontak tim CS kami ya.',
+    alertLoginErrorTitle: 'Yah, sedih, ada kesalahan saat masuk ☹',
+    alertLoginErrorText: 'Cek koneksi internet dan coba lagi.',
     emailLoginHeader: 'Masuk dengan email',
-    emailLoginDescription: 'Masukkan detail email kakak',
-    phoneLoginHeader: 'Mau rescue\napa hari ini?',
-    phoneLoginDescription: 'Nah kakak harus daftar dulu dong.',
+    emailLoginDescription: 'Masukkan detail email kamu',
+    phoneLoginHeader: 'Mau rescue\napa kamu hari ini?',
+    phoneLoginDescription: 'Daftar dulu yuk sebagai #rekandamogo.',
     phoneLoginCountryPlaceholder:
       'Cari negara berdasarkan nama atau kode nomor',
     // Fogot Password
-    alertEmptyEmail: 'Masukkan alamat email kakak ya!',
+    alertEmptyEmail: 'Masukkan alamat email kamu ya!',
     alertContactUs:
-      'Ada masalah ya kak? Cus hubungi kita langsung di cs@damogo.co.kr!',
+      'Ada masalah ya ? Cus hubungi kita langsung di cs@damogo.co.kr!',
     contactUs: 'Kontak kami',
     alertSentEmail: 'Email berhasil terkirim!',
-    alertSentEmailText: 'Cek inbox email kakak ya!',
-    alertErrorEmail: 'Yaaah,, error kak :( Coba lagi yuk!',
+    alertSentEmailText: 'Cek inbox email kamu ya!',
+    alertErrorEmail: 'Yaaah,, error  :( Coba lagi yuk!',
     // Carousel
     slideOneTitle: 'Follow',
     slideOneText:
-      'Klih tombol hati untuk follow restoran favorit kakak nah terus dapet pemberitahuan deh kalau tempat kakak upload item baru!',
+      'Klih tombol hati untuk follow restoran favorit kamu nah terus dapet pemberitahuan deh kalau tempat kamu upload item baru!',
     slideTwoTitle: 'Konfirmasi waktu pickup!',
     slideTwoText:
       'Beli langsung melalui app,\ndan kunjungi aja sesuai jam pickup ya!',
-    slideThreeTitle: 'Scan kode QR saat mengambil pesanan ya kak',
+    slideThreeTitle: 'Scan kode QR saat mengambil pesanan ya ',
     slideThreeText:
-      'Tunjukkan screen ini ke restoran\ndan pickup langsung pemesanan kakak ya!',
+      'Tunjukkan screen ini ke restoran\ndan pickup langsung pemesanan kamu ya!',
     slideDone: 'Selesai',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profil',
     drawerItemSettings: 'Pengaturan',
     drawerItemCustomerSupport: 'Customer Support',
-    drawerItemHowToUse: 'Bagaimana cara menggunakan app?',
+    drawerItemHowToUse: 'Panduan menggunakan app?',
     drawerItemFaq: 'FAQ',
-    drawerItemTermsConditions: 'Terms & Conditions',
+    drawerItemTermsConditions: 'Kebijakan Penggunaan',
     drawerItemSignOut: 'Keluar',
     drawerItemSignUp: 'Daftar',
     drawerItemAbout: 'Tentang DamoGO',
-    drawerItemPrivacy: 'Privacy Policy',
-    drawerItemShare: 'Bagi kita ke temen-temen yu!',
+    drawerItemPrivacy: 'Kebijakan Privasi',
+    drawerItemShare: 'Bagi kita ke temen kamu!',
     shareAppMessage:
       'Eh sob coba deh cek app ini untuk berbagi ke sesama DAN reduce food waste bareng-bareng! \n{{0}}',
     drawerGuestName: 'Guest',
-    drawerGuestEmail: 'Masuk atau buat akun baru kak!',
-    drawerSNSTitle: 'Temui kami disini \njuga ada kok...',
+    drawerGuestEmail: 'Masuk atau buat akun baru !',
+    drawerSNSTitle: 'Temui kami disini \njuga :',
     drawerBetaMessage:
-      'Kami terus berusaha untuk update kinerja app ini kak. Kamu bisa terus menggunakan app untuk rescue makanan tapi sabar ya, kita lagi nyiapin surprise manteb buat kakak kok!',
+      'Kami terus berusaha untuk update kinerja app ini . Kamu bisa terus menggunakan app untuk rescue makanan tapi sabar ya, kita lagi nyiapin surprise manteb buat kamu kok!',
     // Offer Details
     offerDetailsHeader: 'Detail item',
     offerQty: 'Qty:',
     selectQty: 'Pilih Kuantitas',
-    alertOrderErrorTitle: 'Coba lagi kak',
+    alertOrderErrorTitle: 'Coba lagi ',
     alertInsufficientItemsText:
-      'Itemnya tidak cukup untuk memenuhi order. Cek kuantitas dan coba lagi ya kak.',
+      'Itemnya tidak cukup untuk memenuhi order. Cek kuantitas dan coba lagi ya .',
     buttonBuy: 'BELI',
     buttonBuyTitle: 'Beli dengan',
     buttonBuyDomestic: 'KARTU KOREA',
@@ -928,7 +928,7 @@ const lang: {
     buttonReserve: 'RESERVE',
     reserveConfirmationTitle: 'Konfirmasi pembayaran',
     reserveConfirmation:
-      'Dengan mengklik "OK", kamu HARUS datang dan membayar di toko',
+      'Dengan mengklik "OK", kamu HARUS datang dan mengambil barang di gerai',
     offerReservedTitle: 'RESERVED',
     offerTotalTitle: 'Total Harga',
     offerBoughtTitle: 'TERBELI!',
@@ -944,22 +944,22 @@ const lang: {
       'Kamu yakin untuk membeli? Jangan LUPA bayar di tempat dulu ya sewaktu pick up.',
     alertBuyProblemTitle: 'Yah ada masalah dengan pembayaran ☹ hiks',
     alertBuyProblemText:
-      'Ada masalah saat memproses pembayaran kakak deh. Tolong coba lagi yaa.',
+      'Ada masalah saat memproses pembayaran kamu deh. Tolong coba lagi yaa.',
     // Profile
     placeholderName: 'Nama',
     buttonSaveProfile: 'SIMPAN PROFIL',
     alertChangesMadeTitle: 'Simpan perubahan?',
     alertChangesMadeText:
-      'Perubahan berhasil. Kakak yakin ingin kembali ke menu sebelumnya?',
+      'Perubahan berhasil. kamu yakin ingin kembali ke menu sebelumnya?',
     alertProfileSavedTitle: 'Profil tersimpan',
-    alertProfileSavedText: 'Data kakak sudah berhasil tersimpan!',
+    alertProfileSavedText: 'Data kamu sudah berhasil tersimpan!',
     alertNoChangesTitle: 'Tidak ada perubahan',
     alertNoChangesText: 'Tidak ada yang diubah :/.',
     // DGUploadedImage
     popupTitleSelectImage: 'Pilih foto',
     // Sign Out
     signOutConfirmTitle: 'Keluar?',
-    signOutConfirmText: 'Kakak yakin ingin keluar?',
+    signOutConfirmText: 'kamu yakin ingin keluar?',
     signOutOK: 'KELUAR',
     // Store and Offers
     headerSearchPlaceholder:
@@ -970,21 +970,21 @@ const lang: {
     storeDistance: 'km',
     storePickupUntil: 'Pick up sampai pukul',
     itemsAvailable: 'tersedia',
-    neighborhoodPickerPlaceholder: 'Proses mencari di sekitar kakak...',
+    neighborhoodPickerPlaceholder: 'Proses mencari di sekitar kamu...',
     overlaySoldOut: 'SOLD OUT',
-    overlayNoOffers: 'TIDAK ADA OFFERS',
+    overlayNoOffers: 'TIDAK ADA OFFER',
     emptyOffersList:
-      'Tidak ada restoran tersedia dengan filter yang kakak set deh huhu ☹.',
+      'Tidak ada restoran tersedia dengan filter yang kamu set deh huhu ☹.',
     storeNoOffersList:
       'Tidak ada offer tersedia – yu follow restoran ini aja, jaga-jaga pas mereka upload item baru!',
     follow: 'Follow',
     following: 'Following',
     // AllReceipts
-    allReceiptsHeader: 'Semua Histori Pembayaran',
+    allReceiptsHeader: 'Semua histori pembayaran',
     itemsSold: 'Terjual',
     purchasedDate: 'Tanggal Penjualan',
     allReceiptsNoItemsText:
-      'Tidak ada penjualan tercatat kak. Saat melakukan pembelian, nota pembayaran kakak akan muncul disini.',
+      'Tidak ada penjualan tercatat . Saat melakukan pembelian, nota pembayaran kamu akan muncul disini.',
     notLoggedInReceiptsTitle: 'Masuk',
     notLoggedInReceiptsText: 'Masuk dulu untuk melihat nota pembayaran!',
     // QRModal
@@ -994,32 +994,32 @@ const lang: {
     // RatingModal
     ratingModalTitle: 'Rating',
     ratingModalText:
-      'Gimana pengalaman kakak dengan gerai ini? Tolong di rate ya',
+      'Gimana pengalaman kamu dengan gerai ini? Tolong di rate ya',
     // Filter Modal
     filterModalTitle: 'FILTER',
     fliterModalPickupTimes: 'Waktu untuk pick up',
     filterModalShowOnly: '',
-    filterModalShowFavoritesOnly: 'Hanya lihat favorit',
-    filterModalShowOnlyAvailable: 'Hanya lihat gerai yang tersedia item',
-    filterModalShowClosestToMe: 'Terdekat dari kakak nih',
+    filterModalShowFavoritesOnly: 'Lihat gerai favorit',
+    filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
+    filterModalShowClosestToMe: 'Lihat gerai terdekat',
     filterModalShowNeighborhood: 'Cari berdasar alamat',
     filterOptionREST: 'RESTORAN',
     filterOptionGROC: 'SWALAYAN',
     filterOptionCOFF: 'KAFE',
     filterOptionBAKE: 'TOKO ROTI',
-    buttonReset: 'RESET',
+    buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
     // Notification Modal
     notificationModalTitle: 'Notifikasi pick up',
     notificationModalText: 'Set waktu untuk mendapatkan notifikasi pick up',
     // Notification Permission modal
     permissionModalTitle:
-      'Biar DamoGO makin manteb, kita butuh aktifin fitur ini kak',
+      'Biar DamoGO makin manteb, kita butuh aktifin fitur ini',
     permissionModalLocation:
       'Nyalakan lokasi biar kamu tau kalau ada makanan enak yang muncul tiba-tiba',
     permissionModalNotifications:
       'Dapatkan notifikasi realtime saat restoran upload item baru!',
-    permissionModalLater: 'Bisa dirubah nanti juga kok kak!',
+    permissionModalLater: 'Bisa dirubah nanti juga kok !',
     permissionModalButton: 'Simpan',
     // All Favorites
     allFavoritesHeader: 'Favorit',
@@ -1030,11 +1030,11 @@ const lang: {
     customSettingTabLabel: 'Pengaturan Custom',
     nearestStoreTabLabel: 'Gerai terdekat',
     // Notifications
-    notificationsPickedupTitle: 'Makasih kak!',
+    notificationsPickedupTitle: 'Makasih !',
     // notificationsPickedupText: "Ecieh yang habis ambil pesanannya! Mau meninggalkan review untuk pemilik item?",
-    notificationsPickedupText: 'Makasih sudah ambil pemesanannya kak!',
+    notificationsPickedupText: 'Makasih sudah ambil pemesanannya !',
     notificationsPickedupButton: 'REVIEW',
-    notificationsCancelledTitle: 'Yah, maaf kak!',
+    notificationsCancelledTitle: 'Yah, maaf !',
     notificationsCancelledText:
       'Mohon maaf, tapi order kamu sudah di cancel oleh pemilik gerai.',
     notificationsCancelledButton: 'REVIEW',
@@ -1045,7 +1045,7 @@ const lang: {
     settingsLanguageTitle: 'BAHASA',
     settingsBadPasswordTitle: 'Error kata sandi',
     settingsBadPasswordText:
-      'Ada masalah nih saat mengganti passwordnya. Tolong cek kata sandi kakak terus coba lagi ya!',
+      'Ada masalah nih saat mengganti passwordnya. Tolong cek kata sandi kamu terus coba lagi ya!',
     // settingsLanguageText: "Habis ganti bahasa nih butuh restart ulang: ",
     settingsLanguageText: 'Ganti bahasa ke:',
     settingsNotificationsTitle: 'NOTIFIKASI',
@@ -1123,20 +1123,19 @@ const lang: {
     customerSupportText:
       'Untuk mendapatkan bantuan, langsung saja hubungi tim kami di:',
     reminderAlertTitle: 'Pemberitahuan dari DamoGO!',
-    reminderAlertText: 'Jangan lupa ambil pemesanannya kak',
+    reminderAlertText: 'Jangan lupa ambil pemesanannya ',
     // CodePush Update Dialog
     updateDescriptionPrefix: ' Changes: ',
     updateMandatoryContinueButtonLabel: 'Lanjutkan',
     updateMandatoryUpdateMessage: 'Ada update baru yang harus di install nih.',
     updateOptionalIgnoreButtonLabel: 'Abaikan',
     updateOptionalInstallButtonLabel: 'Install',
-    updateOptionalUpdateMessage: 'Ada update baru nih. Install aja yuk kak?',
+    updateOptionalUpdateMessage: 'Ada update baru nih. Install aja yuk ?',
     updateTitle: 'Ada update manteb nih!',
     // Get Directions
     toastMessageInstall:
       'Tolong install {{0}} fitur ini untuk melanjutkan akses!',
-    toastMessageAndroid:
-      'Tolong install aplikasi Google Map untuk akses Map kak!',
+    toastMessageAndroid: 'Tolong install aplikasi Google Map untuk akses Map !',
     actionSheetCancel: 'Batal',
     actionSheetKakaoMap: 'KakaoMap',
     actionSheetNaverMap: 'NAVER Map',
@@ -1162,15 +1161,15 @@ const lang: {
       'Kamu bisa mulai memesan dan follow toko yang kamu suka setelah daftar akun baru ya',
     signUpNamePlaceholder: 'Kim Bambang',
     signupButtonText: 'Daftar dan masuk ke app',
-    signUpCheckFullName: 'Nama ga bisa kosong kak ☹',
-    signUpCheckEmail: 'Tolong masukkan email yang valid kak',
+    signUpCheckFullName: 'Nama ga bisa kosong ☹',
+    signUpCheckEmail: 'Tolong masukkan email yang valid ',
     discoverTab: 'Discover',
     listTab: 'List',
     mapTab: 'Peta',
-    likeTab: 'Follow',
-    purchaseTab: 'Beli',
-    moreTitle: 'Lebih',
-    searchPlaceholder: 'Cari berdasar nama restoran atau nama item'
+    likeTab: 'Favorit',
+    purchaseTab: 'Histori',
+    moreTitle: 'Lainnya',
+    searchPlaceholder: 'Cari berdasar nama restoran atau item'
   }
 }
 
