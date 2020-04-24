@@ -364,7 +364,6 @@ const styles = StyleSheet.create({
   },
   locationName: {
     fontSize: scaledSize(12, {maxDiff: 2}),
-    lineHeight: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
     color: '#FFF',
     marginRight: 3
@@ -372,7 +371,6 @@ const styles = StyleSheet.create({
   },
   tileNumbersText: {
     fontSize: scaledSize(12, {maxDiff: 2}),
-    lineHeight: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
   },
@@ -383,7 +381,6 @@ const styles = StyleSheet.create({
   },
   storeDistance: {
     fontSize: scaledSize(11, {minSize: 10, maxSize: 13}),
-    lineHeight: scaledSize(11, {minSize: 10, maxSize: 13}),
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
   }
