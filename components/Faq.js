@@ -14,7 +14,7 @@ export default class Faq extends React.Component {
 
     // const thisName = "FAQ";
     const thisName = this.props.navigation.state.params.name
-    renderList = [1, 2, 3, 4, 5, 6, 7, 8]
+    const renderList = [1, 2, 3, 4, 5, 6, 7, 8]
     let List = []
     for (let i = 0; i < renderList.length; i++) {
       List.push(
