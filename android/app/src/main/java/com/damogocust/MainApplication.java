@@ -46,6 +46,7 @@ public class MainApplication extends Application implements ReactApplication {
           packages.add(new RNFirebaseNotificationsPackage()); 
           packages.add(new RNFirebaseAuthPackage()); 
           packages.add(new RNFirebaseMessagingPackage());
+          packages.add(new CustomWebViewPackage());
           return packages;
     }
 
