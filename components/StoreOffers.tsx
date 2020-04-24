@@ -567,12 +567,14 @@ export default class StoreOffers extends React.Component<Props, State> {
             {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
             {(() => {
               const {phone_num} = store
-              phone_num && (
-                <TouchableOpacity
-                  style={{flex: 1, justifyContent: 'center'}}
-                  onPress={() => this.linkingHandlerPhone(phone_num)}>
-                  <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
-                </TouchableOpacity>
+              return (
+                phone_num && (
+                  <TouchableOpacity
+                    style={{flex: 1, justifyContent: 'center'}}
+                    onPress={() => this.linkingHandlerPhone(phone_num)}>
+                    <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
+                  </TouchableOpacity>
+                )
               )
             })()}
 
