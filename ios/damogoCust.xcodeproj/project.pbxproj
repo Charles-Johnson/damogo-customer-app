@@ -25,6 +25,8 @@
 		81856A88D67E4DDEB0EE45F9 /* FontAwesome5FreeSolid.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0011ACF09CE24A908FFC8473 /* FontAwesome5FreeSolid.otf */; };
 		89A71606D17946AB7E55434E /* libPods-damogoCust-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B4312BFD0129D9F7957FE799 /* libPods-damogoCust-tvOS.a */; };
 		9348E9C25F4C4C2F929FC299 /* FontAwesome5BrandsRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A856B87BB5624A84BAAF8CEC /* FontAwesome5BrandsRegular.otf */; };
+		BD224457245302BA00F03951 /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = BD224456245302B900F03951 /* main.jsbundle */; };
+		BD22445B245305C000F03951 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = BD22445A245305C000F03951 /* assets */; };
 		BE7751466B45E2D1179DEC5E /* libPods-damogoCust-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */; };
 		C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A92FE813779E434EB425306B /* GibsonRegular.otf */; };
 		E8E470F283FC9A41F52CCC68 /* libPods-damogoCust.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B5DB45E40E19B25B527F96D /* libPods-damogoCust.a */; };
@@ -84,6 +86,8 @@
 		A92FE813779E434EB425306B /* GibsonRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonRegular.otf; path = ../assets/fonts/GibsonRegular.otf; sourceTree = "<group>"; };
 		AD2A4AD3C1915EFECAC0C4BD /* libPods-damogoCustTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCustTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B4312BFD0129D9F7957FE799 /* libPods-damogoCust-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD224456245302B900F03951 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
+		BD22445A245305C000F03951 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = ../assets; sourceTree = "<group>"; };
 		C27B1A3BBEE54371B0BE0C5C /* AppCenter-Config.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "AppCenter-Config.plist"; path = "damogoCust/AppCenter-Config.plist"; sourceTree = "<group>"; };
 		D6453E17F4354366909247A8 /* FontAwesome5FreeRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome5FreeRegular.otf; path = ../assets/fonts/FontAwesome5FreeRegular.otf; sourceTree = "<group>"; };
 		E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -159,11 +163,13 @@
 				F43C62B1222440C500CE7FD5 /* damogoCust.entitlements */,
 				F4FC36D921F5E8A100B60E63 /* GoogleService-Info.plist */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
+				BD224456245302B900F03951 /* main.jsbundle */,
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				13B07FB11A68108700A75B9A /* LaunchScreen.xib */,
 				13B07FB71A68108700A75B9A /* main.m */,
+				BD22445A245305C000F03951 /* assets */,
 			);
 			name = damogoCust;
 			sourceTree = "<group>";
@@ -397,9 +403,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BD22445B245305C000F03951 /* assets in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
 				F4FC36DA21F5E8A200B60E63 /* GoogleService-Info.plist in Resources */,
+				BD224457245302BA00F03951 /* main.jsbundle in Resources */,
 				14766A7DC1A947E6B6851FA8 /* FontAwesome.ttf in Resources */,
 				FB579F2FF9814C8982912672 /* AppCenter-Config.plist in Resources */,
 				5A59FC4892834569B1DE13A1 /* GibsonLight.otf in Resources */,
@@ -721,7 +729,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -769,7 +777,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
