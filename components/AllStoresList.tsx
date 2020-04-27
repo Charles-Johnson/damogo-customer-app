@@ -169,7 +169,7 @@ export default class AllStoresList extends React.Component<Props> {
         ) : null}
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {this.state.filterVisible ? (
-            <FilterModal filters={this.allFilters} onClose={this.closeFilter} />
+            <FilterModal onClose={this.closeFilter} />
           ) : null}
           {this.state.showEmpty ? (
             <TouchableOpacity

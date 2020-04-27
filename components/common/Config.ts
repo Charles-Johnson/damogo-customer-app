@@ -11,6 +11,7 @@ import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
+import {storeTypesArray, StoreType} from '../models/utils'
 
 export type Notification = {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -96,12 +97,12 @@ class Config {
   // default filters for "reset" buttonandfor initializing config
   // First luanch
   defaultFilters = {
-    storesEnabled: ['REST', 'GROC', 'COFF', 'BAKE'],
+    storesEnabled: [...storeTypesArray],
     showFavoritesOnly: false,
     showAvailableOnly: false,
     filterLocationByMe: true,
     showOnlyHood: ''
-  }
+  } as const
 
   // Set by Login and Splash, after reading from Profile API.
   // We're not writing these into Async so that we don't have to keep this data in sync with the API.
@@ -385,6 +386,9 @@ class Config {
       return `${inKey} MISS`
     }
   }
+
+  i18nFilterOption = (type: StoreType): string =>
+    Lang[this.lang].filterOption[type]
 
   i18nArray = (inKey: ArrayKey): string[] => {
     return Lang[this.lang][inKey]
