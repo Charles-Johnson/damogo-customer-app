@@ -6,7 +6,7 @@ const lang: {
   } & {[k in ArrayKey]: string[]} & {filterOption: {[t in StoreType]: string}}
 } = {
   en: {
-    whatsappSharer: 'Whatsapp Sharer to arrange pick up',
+    whatsappSharer: 'WhatsApp Sharer to arrange pick up',
     free: 'FREE',
     regionPickerTitle: 'Please, choose your region',
     indonesiaRegion: 'Indonesia',
@@ -783,7 +783,7 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
-    whatsappSharer: 'Untuk pengambilan item langsung chat Whatsapp ya',
+    whatsappSharer: 'Chat WhatsApp untuk mengambil item',
     free: 'GRATIS',
     regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
