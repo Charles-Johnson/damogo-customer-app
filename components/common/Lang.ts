@@ -399,6 +399,7 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
+    whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
     free: '무료',
     regionPickerTitle: '지역을 선택해주세요',
     indonesiaRegion: '인도네시아',
@@ -782,6 +783,8 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
+    whatsappSharer: 'Untuk pengambilan item langsung chat Whatsapp ya',
+    free: 'GRATIS',
     regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'Korea Selatan',
