@@ -59,6 +59,7 @@ class Config {
 
   // Default images.
   images = {
+    damogoLogoWhite: require('../../assets/images/logo2.png'),
     noFoodPic: require('../../assets/images/noFoodPic.png'),
     logoGreyBlue: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
