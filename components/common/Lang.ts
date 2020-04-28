@@ -1,9 +1,13 @@
+import {StoreType} from '../models/utils'
+
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
     unitOptions: {[u in UnitOptions]: string}
-  } & {[k in ArrayKey]: string[]}
+  } & {[k in ArrayKey]: string[]} & {filterOption: {[t in StoreType]: string}}
 } = {
   en: {
+    whatsappSharer: 'WhatsApp Sharer to arrange pick up',
+    free: 'FREE',
     regionPickerTitle: 'Please, choose your region',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'South Korea',
@@ -211,6 +215,7 @@ const lang: {
     allReceiptsHeader: 'All Receipts',
     itemsSold: 'Sold',
     purchasedDate: 'Purchase date',
+    reservedDate: 'Reserved date',
     allReceiptsNoItemsText:
       'You have no purchases. Once you make a purchase, your receipts will show here.',
     notLoggedInReceiptsTitle: 'Login',
@@ -230,10 +235,13 @@ const lang: {
     filterModalShowOnlyAvailable: 'Only show stores with available items',
     filterModalShowClosestToMe: 'Closest to me',
     filterModalShowNeighborhood: 'By neighborhood',
-    filterOptionREST: 'RESTAURANT',
-    filterOptionGROC: 'GROCERY',
-    filterOptionCOFF: 'COFFEE',
-    filterOptionBAKE: 'BAKERY',
+    filterOption: {
+      REST: 'RESTAURANT',
+      GROC: 'COFFEE',
+      COFF: 'COFFEE',
+      BAKE: 'BAKERY',
+      SHAR: 'SHARER'
+    },
     buttonReset: 'RESET',
     buttonConfirm: 'CONFIRM',
     // Notification Modal
@@ -392,6 +400,8 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
+    whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
+    free: '무료',
     regionPickerTitle: '지역을 선택해주세요',
     indonesiaRegion: '인도네시아',
     koreaRegion: '대한민국',
@@ -605,6 +615,7 @@ const lang: {
     allReceiptsHeader: '모든 영수증 표시하기',
     itemsSold: '재고 없음',
     purchasedDate: '구매 일자',
+    reservedDate: '주문 일자',
     allReceiptsNoItemsText:
       '현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.',
     notLoggedInReceiptsTitle: '로그인이',
@@ -623,10 +634,13 @@ const lang: {
     filterModalShowOnlyAvailable: '구매 가능한 매장만 표시하기',
     filterModalShowClosestToMe: '현 위치에서 가까운 매장',
     filterModalShowNeighborhood: '주변에 있는 모든 매장',
-    filterOptionREST: '레스토랑',
-    filterOptionGROC: '식료품점',
-    filterOptionCOFF: '카페',
-    filterOptionBAKE: '베이커리',
+    filterOption: {
+      REST: '레스토랑',
+      GROC: '식료품점',
+      COFF: '카페',
+      BAKE: '베이커리',
+      SHAR: '쉐어인'
+    },
     buttonReset: '재설정',
     buttonConfirm: '확인',
     // Notification Modal
@@ -771,6 +785,8 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
+    whatsappSharer: 'Chat WhatsApp untuk mengambil item',
+    free: 'GRATIS',
     regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'Korea Selatan',
@@ -1003,10 +1019,13 @@ const lang: {
     filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
     filterModalShowClosestToMe: 'Lihat gerai terdekat',
     filterModalShowNeighborhood: 'Cari berdasar alamat',
-    filterOptionREST: 'RESTORAN',
-    filterOptionGROC: 'SWALAYAN',
-    filterOptionCOFF: 'KAFE',
-    filterOptionBAKE: 'TOKO ROTI',
+    filterOption: {
+      REST: 'RESTORAN',
+      GROC: 'SWALAYAN',
+      COFF: 'KAFE',
+      BAKE: 'TOKO ROTI',
+      SHAR: 'SHARER'
+    },
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
     // Notification Modal
@@ -1367,6 +1386,7 @@ export type SimpleKey =
   | 'allReceiptsHeader'
   | 'itemsSold'
   | 'purchasedDate'
+  | 'reservedDate'
   | 'allReceiptsNoItemsText'
   | 'notLoggedInReceiptsTitle'
   | 'notLoggedInReceiptsText'
@@ -1381,10 +1401,6 @@ export type SimpleKey =
   | 'filterModalShowOnlyAvailable'
   | 'filterModalShowClosestToMe'
   | 'filterModalShowNeighborhood'
-  | 'filterOptionREST'
-  | 'filterOptionGROC'
-  | 'filterOptionCOFF'
-  | 'filterOptionBAKE'
   | 'buttonReset'
   | 'buttonConfirm'
   | 'notificationModalTitle'
@@ -1463,6 +1479,8 @@ export type SimpleKey =
   | 'actionSheetNaverMap'
   | 'actionSheetTMap'
   | 'actionSheetGoogleMap'
+  | 'free'
+  | 'whatsappSharer'
 export type ArrayKey = 'dayOfTheWeek'
 export type UnitOptions =
   | 'grams'

@@ -40,13 +40,9 @@ export function fetchJson(
       if (response.status === 200) {
         return response.text().then(bodyText => {
           if (bodyText !== null && bodyText !== '') {
+            let body_obj = null
             try {
-              let body_obj = JSON.parse(bodyText)
-              if (body_obj.status === 'OK') {
-                return body_obj.result
-              } else {
-                throw bodyText
-              }
+              body_obj = JSON.parse(bodyText)
             } catch (err) {
               config.log(
                 1,
@@ -58,6 +54,12 @@ export function fetchJson(
                 err
               )
               throw 'Data Error: Bad format.'
+            } finally {
+              if (body_obj.status === 'OK') {
+                return body_obj.result
+              } else {
+                throw bodyText
+              }
             }
           } else {
             throw 'Data Error: Server has problems. No body!'

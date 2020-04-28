@@ -29,6 +29,7 @@ import {UnitOptions} from './common/Lang'
 import Store, {displayScheduledTime, WeeklySchedule} from './models/Store'
 import {Action} from 'react-navigation'
 import {StoreSummary} from './models/StoreSummary'
+import {phoneLinkHandler} from './services/PhoneLink'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -235,26 +236,17 @@ export default class StoreOffers extends React.Component<Props, State> {
           <View style={styles.itemRightLowerWrapper}>
             <View>
               <DGText style={styles.itemPickupText}>
-                {Config.i18n('storePickup')}{' '}
-                {displayScheduledTime(pickupSchedule, Config)}
+                {store.store_type === 'SHAR'
+                  ? Config.i18n('whatsappSharer')
+                  : Config.i18n('storePickup') +
+                    ' ' +
+                    displayScheduledTime(pickupSchedule, Config)}
               </DGText>
               <DGText>
                 {thisItem.offer_qty} {Config.i18n('itemsAvailable')}
               </DGText>
             </View>
-            <View style={styles.itemPricesWrapper}>
-              <View style={styles.itemPriceRightWrapper}>
-                {/* <DGText style={styles.itemPriceDiscount}>-{thisItem.discount}%</DGText> */}
-                <DGText style={styles.itemPriceOriginal}>
-                  {store.displayPrice(Config, thisItem.original_price)}
-                </DGText>
-              </View>
-              <View style={styles.itemPriceLeftWrapper}>
-                <DGText style={styles.itemPriceSale}>
-                  {store.displayPrice(Config, thisItem.sale_price)}
-                </DGText>
-              </View>
-            </View>
+            <Price offer={thisItem} store={store} />
           </View>
         </View>
       </View>
@@ -305,20 +297,6 @@ export default class StoreOffers extends React.Component<Props, State> {
     } else {
       return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
     }
-  }
-  linkingHandlerPhone(url: string) {
-    Analytics.trackEvent('Call clicked', {'Phone Number': url})
-
-    let handledUrl = ''
-    if (Platform.OS === 'android') {
-      handledUrl = `tel:${url.replace(/\D+/g, '')}`
-    } else {
-      handledUrl = `telprompt:${url.replace(/\D+/g, '')}`
-    }
-    Linking.openURL(handledUrl).catch(err => {
-      Analytics.trackEvent('ERROR', {'Call clicked': JSON.stringify(err)})
-      Config.log(3, 'Catched openURL url: ', err)
-    })
   }
   linkingHandlerApps(url?: string) {
     Analytics.trackEvent('SNS clicked', {
@@ -571,7 +549,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                 phone_num && (
                   <TouchableOpacity
                     style={{flex: 1, justifyContent: 'center'}}
-                    onPress={() => this.linkingHandlerPhone(phone_num)}>
+                    onPress={() => phoneLinkHandler(phone_num, store)}>
                     <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
                   </TouchableOpacity>
                 )
@@ -689,6 +667,24 @@ export default class StoreOffers extends React.Component<Props, State> {
     }
   }
 }
+
+const Price = (props: {offer: Offer; store: StoreSummary}) =>
+  props.store.store_type === 'SHAR' ? (
+    <DGText>{Config.i18n('free')}</DGText>
+  ) : (
+    <View style={styles.itemPricesWrapper}>
+      <View style={styles.itemPriceRightWrapper}>
+        <DGText style={styles.itemPriceOriginal}>
+          {props.store.displayPrice(Config, props.offer.original_price)}
+        </DGText>
+      </View>
+      <View style={styles.itemPriceLeftWrapper}>
+        <DGText style={styles.itemPriceSale}>
+          {props.store.displayPrice(Config, props.offer.sale_price)}
+        </DGText>
+      </View>
+    </View>
+  )
 
 const ratingStars: TextStyle = {
   fontFamily: Styles.fonts.awesomeSolid,
@@ -943,7 +939,8 @@ const styles = StyleSheet.create({
   itemPic: {},
   itemRightWrapper: {
     flex: 1,
-    marginLeft: 10
+    marginLeft: 10,
+    marginRight: 10
     // borderWidth: 1, borderColor: 'cyan',
   },
   itemRightUpperWrapper: {
