@@ -59,12 +59,6 @@ class Config {
 
   // Default images.
   images = {
-    howToIcon1: require('../../assets/images/howtouse1.png'),
-    howToIcon2: require('../../assets/images/howtouse2.png'),
-    howToIconKor2: require('../../assets/images/howtousekor2.png'),
-    howToIcon3: require('../../assets/images/howtouse3.png'),
-    damogoLogo: require('../../assets/images/logo.png'),
-    damogoLogoWhite: require('../../assets/images/logo2.png'),
     noFoodPic: require('../../assets/images/noFoodPic.png'),
     logoGreyBlue: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
