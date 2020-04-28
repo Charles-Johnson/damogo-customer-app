@@ -11,6 +11,7 @@ import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
+import ApiConn from '../services/ApiConn'
 
 export type Notification = {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -59,7 +60,6 @@ class Config {
 
   // Default images.
   images = {
-    damogoLogoWhite: require('../../assets/images/logo2.png'),
     noFoodPic: require('../../assets/images/noFoodPic.png'),
     logoGreyBlue: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
@@ -113,6 +113,7 @@ class Config {
   deviceToken = ''
   filterSearch = ''
   notifyTime = ''
+  neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
 
   notificationNavigation: (() => void) | null = null
 
@@ -142,7 +143,14 @@ class Config {
 
       try {
         this.geolocationRequest()
-
+        let allNeigborhoods = await ApiConn.getNeighborhoods()
+        this.neighborhoodById = allNeigborhoods.reduce(
+          (accumulator, item) =>
+            Object.assign(accumulator, {
+              [item.id]: {name_en: item.name_en, name_ko: item.name_ko}
+            }),
+          {}
+        )
         if (this.LOG_LEVEL >= 5) {
           const allKeys = await AsyncStorage.getAllKeys()
           this.log(5, 'Config: initializeConfig: allKeys:', allKeys)

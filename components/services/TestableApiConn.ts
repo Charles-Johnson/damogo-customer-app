@@ -21,71 +21,69 @@ export function fetchJson(
     bodyObj
   )
 
-  return new Promise((resolve, reject) => {
-    fetch(config.apiUrl + address, {
-      method: type,
-      headers: {
-        Accept: 'application/json',
-        'Content-type': 'application/json'
-      },
-      body: JSON.stringify(bodyObj)
-    })
-      .then(response => {
+  return fetch(config.apiUrl + address, {
+    method: type,
+    headers: {
+      Accept: 'application/json',
+      'Content-type': 'application/json'
+    },
+    body: JSON.stringify(bodyObj)
+  })
+    .then(response => {
+      config.log(
+        5,
+        'ApiConn: fetchJson: fetch: address:',
+        address,
+        'response:',
+        response
+      )
+      if (response.status === 200) {
+        return response.text().then(bodyText => {
+          if (bodyText !== null && bodyText !== '') {
+            try {
+              let body_obj = JSON.parse(bodyText)
+              if (body_obj.status === 'OK') {
+                return body_obj.result
+              } else {
+                throw bodyText
+              }
+            } catch (err) {
+              config.log(
+                1,
+                'ApiConn: fetchJson: fetch: JSON ERROR: address:',
+                address,
+                'bodyText:',
+                bodyText,
+                'err:',
+                err
+              )
+              throw 'Data Error: Bad format.'
+            }
+          } else {
+            throw 'Data Error: Server has problems. No body!'
+          }
+        })
+      } else {
         config.log(
-          5,
-          'ApiConn: fetchJson: fetch: address:',
+          1,
+          'ApiConn: fetchJson: fetch: BAD RESPONSE: address:',
           address,
           'response:',
           response
         )
-        if (response.status === 200) {
-          response.text().then(bodyText => {
-            if (bodyText !== null && bodyText !== '') {
-              try {
-                let body_obj = JSON.parse(bodyText)
-                if (body_obj.status === 'OK') {
-                  resolve(body_obj.result)
-                } else {
-                  reject(bodyText)
-                }
-              } catch (err) {
-                config.log(
-                  1,
-                  'ApiConn: fetchJson: fetch: JSON ERROR: address:',
-                  address,
-                  'bodyText:',
-                  bodyText,
-                  'err:',
-                  err
-                )
-                reject('Data Error: Bad format.')
-              }
-            } else {
-              reject('Data Error: Server has problems. No body!')
-            }
-          })
-        } else {
-          config.log(
-            1,
-            'ApiConn: fetchJson: fetch: BAD RESPONSE: address:',
-            address,
-            'response:',
-            response
-          )
-          reject('Server Error: Bad response.')
-        }
-      })
-      .catch(err => {
-        config.log(
-          1,
-          'ApiConn: fetchJson: fetch: CATCH: address:',
-          address,
-          'err:',
-          err
-        )
-        reject('Server Error: Unable to complete request.')
-      })
-  })
+        throw 'Server Error: Bad response.'
+      }
+    })
+    .catch(err => {
+      config.log(
+        1,
+        'ApiConn: fetchJson: fetch: CATCH: address:',
+        address,
+        'err:',
+        err
+      )
+      throw 'Server Error: Unable to complete request.'
+    })
 }
 
 export const testableGetStores = async (
