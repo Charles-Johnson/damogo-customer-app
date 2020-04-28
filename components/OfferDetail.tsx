@@ -356,18 +356,21 @@ export default class OfferDetail extends React.Component<Props, State> {
     if (offer.receipt_code !== '' && offer.receipt_code !== undefined) {
       // If there's a receipt_code, it's S or P or R.
       if (offer.order_status_code !== 'C') {
-        orderQtyAndPrice = (
-          <DGText style={styles.lowerBodyQtyAndPrice}>
-            {Config.i18n('offerQtyAndPrice', [
-              offer.offer_qty.toString(),
-              offer.store.displayPrice(Config, offer.sale_price),
-              offer.store.displayPrice(
-                Config,
-                offer.sale_price * offer.offer_qty
-              )
-            ])}
-          </DGText>
-        )
+        orderQtyAndPrice =
+          offer.store.store_type === 'SHAR' ? (
+            <WhatsAppButton offer={offer} />
+          ) : (
+            <DGText style={styles.lowerBodyQtyAndPrice}>
+              {Config.i18n('offerQtyAndPrice', [
+                offer.offer_qty.toString(),
+                offer.store.displayPrice(Config, offer.sale_price),
+                offer.store.displayPrice(
+                  Config,
+                  offer.sale_price * offer.offer_qty
+                )
+              ])}
+            </DGText>
+          )
 
         notifyBell = (
           <TouchableOpacity
@@ -702,19 +705,10 @@ const OrderButton = (props: {
     <View style={styles.lowerBodyNotBoughtWrapper}>
       {offer.store.store_type === 'SHAR' ? (
         <View style={styles.productBuyButtonView}>
-          <DGButton
-            onPress={() => {
-              const store = Config.allOffers.find(
-                ({store_id}) => store_id === offer.store.store_id
-              )
-              store &&
-                store.phone_num &&
-                phoneLinkHandler(store.phone_num, offer.store)
-              setHasWhatsApped(true)
-            }}
-            style={styles.productBuyButton}>
-            {WhatsAppWhite}
-          </DGButton>
+          <WhatsAppButton
+            offer={offer}
+            afterPress={() => setHasWhatsApped(true)}
+          />
         </View>
       ) : (
         <View style={styles.productBuyPriceWrapper}>
@@ -782,6 +776,25 @@ const OrderButton = (props: {
         )}
       </View>
     </View>
+  )
+}
+
+const WhatsAppButton = (props: {offer: Offer; afterPress?: () => void}) => {
+  const {afterPress, offer} = props
+  return (
+    <DGButton
+      onPress={() => {
+        const store = Config.allOffers.find(
+          ({store_id}) => store_id === offer.store.store_id
+        )
+        store &&
+          store.phone_num &&
+          phoneLinkHandler(store.phone_num, offer.store)
+        afterPress && afterPress()
+      }}
+      style={styles.productBuyButton}>
+      {WhatsAppWhite}
+    </DGButton>
   )
 }
 
