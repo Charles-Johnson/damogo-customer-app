@@ -1,6 +1,12 @@
 import React, {ReactNode} from 'react'
 import Config from './Config'
-import {View, TouchableOpacity, StyleSheet, Image} from 'react-native'
+import {
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+  Dimensions
+} from 'react-native'
 import DGText from './DGText'
 import {Store} from '../models'
 import Styles from './Styles'
@@ -85,9 +91,12 @@ const StoreItem = (props: Props) => {
             </DGText>
           </View>
           {item.store_type === 'SHAR' ? (
-            <ShareIcon
-              style={[styles.itemPriceWrapper, {minHeight: 100, minWidth: 100}]}
-            />
+            <View style={[styles.itemPriceWrapper, {flexDirection: 'column'}]}>
+              <ShareIcon style={styles.shareIcon} />
+              <DGText style={{color: Styles.colors.textWhite}}>
+                {Config.i18n('free')}
+              </DGText>
+            </View>
           ) : (
             <View style={styles.itemPriceWrapper}>
               <DGText style={styles.itemPriceSale}>
@@ -159,6 +168,8 @@ const StoreItem = (props: Props) => {
   )
 }
 export default StoreItem
+
+const {width} = Dimensions.get('window')
 
 const styles = StyleSheet.create({
   tileOuterWrapper: {
@@ -391,5 +402,9 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(11, {minSize: 10, maxSize: 13}),
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
+  },
+  shareIcon: {
+    width: width / 4,
+    height: width / 7
   }
 })
