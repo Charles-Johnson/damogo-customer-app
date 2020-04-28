@@ -1,6 +1,12 @@
 import React, {ReactNode} from 'react'
 import Config from './Config'
-import {View, TouchableOpacity, StyleSheet, Image} from 'react-native'
+import {
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+  Dimensions
+} from 'react-native'
 import DGText from './DGText'
 import {Store} from '../models'
 import Styles from './Styles'
@@ -12,6 +18,8 @@ import MapIcon from '../../assets/svgs/map-icon.svg'
 import Favourites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
+import ShareIcon from '../../assets/svgs/ShareIcon.svg'
+
 type Props = {
   item: Store
   leftIcon?: ReactNode
@@ -51,7 +59,7 @@ const StoreItem = (props: Props) => {
   let arrayNeighborhood =
     item.all_neighborhoods && item.all_neighborhoods.split(', ')
 
-  const renderPrice = () => {
+  const renderOverlay = () => {
     if (!offer) {
       const totalText = Config.i18n('overlaySoldOut') // Assuming it is sold out.
       return (
@@ -101,14 +109,23 @@ const StoreItem = (props: Props) => {
               {' ' + Config.i18n('storeDistance')}
             </DGText>
           </View>
-          <View style={styles.itemPriceWrapper}>
-            <DGText style={styles.itemPriceSale}>
-              {item.displayPrice(Config, offer.sale_price)}
-            </DGText>
-            <DGText style={styles.itemPriceOriginal}>
-              {item.displayPrice(Config, offer.original_price)}
-            </DGText>
-          </View>
+          {item.store_type === 'SHAR' ? (
+            <View style={[styles.itemPriceWrapper, {flexDirection: 'column'}]}>
+              <ShareIcon style={styles.shareIcon} />
+              <DGText style={{color: Styles.colors.textWhite}}>
+                {Config.i18n('free')}
+              </DGText>
+            </View>
+          ) : (
+            <View style={styles.itemPriceWrapper}>
+              <DGText style={styles.itemPriceSale}>
+                {item.displayPrice(Config, offer.sale_price)}
+              </DGText>
+              <DGText style={styles.itemPriceOriginal}>
+                {item.displayPrice(Config, offer.original_price)}
+              </DGText>
+            </View>
+          )}
         </View>
       )
     }
@@ -132,7 +149,7 @@ const StoreItem = (props: Props) => {
       <View style={styles.tileInnerWrapper}>
         <View style={styles.imageSection}>
           <Image style={styles.tilePic} source={tilePic} />
-          {favorites ? null : renderPrice()}
+          {favorites ? null : renderOverlay()}
           <Image style={styles.magnifyingIcon} source={logoPic} />
         </View>
         <View style={styles.detailsFooter}>
@@ -170,6 +187,8 @@ const StoreItem = (props: Props) => {
   )
 }
 export default StoreItem
+
+const {width} = Dimensions.get('window')
 
 const styles = StyleSheet.create({
   tileOuterWrapper: {
@@ -402,5 +421,9 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(11, {minSize: 10, maxSize: 13}),
     fontWeight: 'bold',
     color: Styles.colors.midGrey3
+  },
+  shareIcon: {
+    width: width / 4,
+    height: width / 7
   }
 })

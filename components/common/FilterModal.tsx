@@ -13,8 +13,6 @@ import {
   SafeAreaView
 } from 'react-native'
 
-import RNPickerSelect from 'react-native-picker-select'
-
 import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
@@ -23,29 +21,48 @@ import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/equalizer-line.svg'
 
 import ApiConn from '../services/ApiConn'
+import {StoreType} from '../models/utils'
 
-export default class FilterModal extends React.Component {
-  state = {
-    refreshToggle: false,
-    pickup_start_time: '18:00', // Starting values.
-    pickup_end_time: '22:00', // Starting values.
-    storesEnabled: ['REST', 'GROC', 'COFF', 'BAKE'], // Starting values.
-    showFavoritesOnly: false,
-    showAvailableOnly: false,
-    filterLocationByMe: true,
-    showOnlyHood: ''
+type Props = {
+  onClose: () => void
+}
+
+type State = {
+  refreshToggle: false
+  pickup_start_time: '18:00'
+  pickup_end_time: '22:00'
+  storesEnabled: ReadonlyArray<StoreType>
+  showFavoritesOnly: false
+  showAvailableOnly: boolean
+  filterLocationByMe: true
+  showOnlyHood: ''
+  toggleRefresh?: boolean
+}
+
+export default class FilterModal extends React.Component<Props, State> {
+  constructor(props: Props) {
+    super(props)
+    this.state = {
+      refreshToggle: false,
+      pickup_start_time: '18:00', // Starting values.
+      pickup_end_time: '22:00', // Starting values.
+      ...Config.defaultFilters
+    }
   }
 
   // All the kinda of stores.
-  storeOptions = [
+  storeOptions: ({code: StoreType; icon: string})[] = [
     {code: 'REST', icon: '\uf2e7'},
     {code: 'GROC', icon: '\uf094'},
     {code: 'COFF', icon: '\uf0f4'},
-    {code: 'BAKE', icon: '\uf54e'}
+    {code: 'BAKE', icon: '\uf54e'},
+    {code: 'SHAR', icon: '\uf4be'}
   ]
 
   // allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
-  allUnits = [{label: 'Getting neighborhoods...', value: 0}] // For the neighborhood picker.
+  allUnits: ({label?: string; value: number})[] = [
+    {label: 'Getting neighborhoods...', value: 0}
+  ] // For the neighborhood picker.
 
   componentDidMount() {
     Config.log(3, 'FilterModal: componentDidMount.')
@@ -66,7 +83,8 @@ export default class FilterModal extends React.Component {
           this.allUnits = [] // Empty out the current contents (eg. default values)
           for (let i = 0; i < unitOptions.length; i++) {
             // Fill the picker options array.
-            const newOption = unitOptions[i]['name_' + Config.lang]
+            const newOption =
+              unitOptions[i][Config.lang === 'ko' ? 'name_ko' : 'name_en']
             const value = unitOptions[i].id
             Config.log(5, 'VALUE: ', value)
             // Config.log(5, "unitOptions[i]", unitOptions[i], "Config.lang", Config.lang, "newOption:", newOption);
@@ -119,7 +137,7 @@ export default class FilterModal extends React.Component {
     }
   }
 
-  modalSelectPressed(inName) {
+  modalSelectPressed(inName: StoreType) {
     Config.log(3, 'FilterModal: modalSelectPressed: inName:', inName)
 
     const currPos = this.state.storesEnabled.indexOf(inName)
@@ -138,22 +156,21 @@ export default class FilterModal extends React.Component {
   }
 
   modalClosing() {
-    let newFiltersToAsync = {}
-    let newFiltersToConfig = {}
-
     let newStores = []
     for (let i = 0; i < this.state.storesEnabled.length; i++) {
       newStores.push(this.state.storesEnabled[i].substr(0, 4)) // Only get the first 4 characters. These are the codes in the DB.
     }
-    let oldFilters = JSON.parse(Config.filters)
-    newFiltersToConfig.storesEnabled = newStores
 
-    // if (this.state.pickup_start_time !== "") newFilters.pickup_start_time = this.state.pickup_start_time;
-    // if (this.state.pickup_end_time !== "") newFilters.pickup_end_time = this.state.pickup_end_time;
-    newFiltersToAsync.showFavoritesOnly = this.state.showFavoritesOnly
-    newFiltersToAsync.showAvailableOnly = this.state.showAvailableOnly
-    newFiltersToConfig.filterLocationByMe = this.state.filterLocationByMe
-    newFiltersToConfig.showOnlyHood = this.state.showOnlyHood
+    const newFiltersToAsync = {
+      showFavoritesOnly: this.state.showFavoritesOnly,
+      showAvailableOnly: this.state.showAvailableOnly
+    }
+
+    const newFiltersToConfig = {
+      storesEnabled: newStores,
+      filterLocationByMe: this.state.filterLocationByMe,
+      showOnlyHood: this.state.showOnlyHood
+    }
 
     Config.setToStorage('filters', JSON.stringify(newFiltersToAsync))
       .then(() => {
@@ -225,7 +242,7 @@ export default class FilterModal extends React.Component {
 
       if (this.state.storesEnabled.indexOf(this.storeOptions[i].code) !== -1) {
         selectItemEnabledBack = styles.modalSelectEnabledBack
-        selectItemEnabledTextIcon = styles.modalSelectEnabledText
+        selectItemEnabledTextIcon = styles.modalSelectEnabledTextIcon
         selectItemEnabledTextCaption = styles.modalSelectEnabledCaption
       }
 
@@ -245,7 +262,7 @@ export default class FilterModal extends React.Component {
               styles.modalSelectText,
               selectItemEnabledTextCaption
             ]}>
-            {Config.i18n('filterOption' + this.storeOptions[i].code)}
+            {Config.i18nFilterOption(this.storeOptions[i].code)}
           </DGText>
         </TouchableOpacity>
       )
@@ -525,48 +542,5 @@ const styles = StyleSheet.create({
   },
   modalActionButton: {
     width: 125
-  }
-})
-
-const pickerSelectStyles = StyleSheet.create({
-  // underline: {
-  //     borderTopWidth: 0,
-  //     // borderTopColor: '#888988',
-  //     // marginHorizontal: 4,
-  //     // backgroundColor: 'pink',
-  // },
-  // inputAndroidContainer: {
-  //     flex: 1,
-  //     width: '100%',
-  //     // backgroundColor: 'green',
-  // },
-  inputAndroid: {
-    width: '100%',
-    height: 35,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  inputIOS: {
-    width: '100%',
-    height: 35,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    textAlign: 'center',
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  viewContainer: {
-    margin: 0
-    // backgroundColor: 'pink',
-  },
-  arrow: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25
-    // color: 'black',
   }
 })
