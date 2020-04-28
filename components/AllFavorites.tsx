@@ -1,283 +1,368 @@
-import React from 'react';
-import {
-    StyleSheet,
-    TouchableOpacity,
-    View,
-    Image,
-    FlatList,
-    Alert,
-} from 'react-native';
+import React, {useEffect, useState} from 'react'
+import {StyleSheet, View, Alert} from 'react-native'
 
-import { NavigationActions } from 'react-navigation';
-import Analytics from 'appcenter-analytics';
+import {NavigationActions} from 'react-navigation'
+import Analytics from 'appcenter-analytics'
 
-import Styles from './common/Styles';
-import Config, { Store } from './common/Config';
-import Header from './common/Header';
-import DGText from './common/DGText';
-import DGFavorites from './common/DGFavorites';
+import Styles from './common/Styles'
+import Config from './common/Config'
+import DGText from './common/DGText'
+import Favourites from './common/Favourites'
+import StoreItem from './common/StoreItem'
+import BurgerIcon from '../assets/svgs/burger-menu.svg'
+import PencilIcon from '../assets/svgs/pencil-fill.svg'
+import CheckIcon from '../assets/svgs/check-fill.svg'
+import DGTabs, {Tab} from './common/DGTabs'
+import ApiConn from './services/ApiConn'
 
-import ApiConn from './services/ApiConn';
-import { Navigation, Listener } from './StoreOffers';
+import {Store} from './models'
 
+import {Navigation} from './StoreOffers'
+import HomeNavHeader from './common/HomeNavHeader'
+import DraggableFlatList from './common/DraggableList'
+import {useEffectDeep} from './hooks/useEffectDeep'
+import {FlatList} from 'react-native-gesture-handler'
 type Props = {
-    navigation: Navigation<{}>;
+  navigation: Navigation<{}>
 }
 
-type State = {
-    refreshing: boolean;
-    refreshToggle: boolean;
+type listItemProps = {
+  item: Store
+  drag?: () => void
+  isActive?: boolean
 }
 
+const tabs: Tab[] = [
+  {label: Config.i18n('customSettingTabLabel'), value: 'first'},
+  {label: Config.i18n('nearestStoreTabLabel'), value: 'label'}
+]
 // Display component for choosing a number.
-export default class AllFavorites extends React.Component<Props, State> {
+const AllFavorites = (props: Props) => {
+  const [refreshing, setRefreshing] = useState(false)
+  const [editMode, setEditMode] = useState(false)
+  const [screenFocused, setScreenFocused] = useState(true)
+  const [refreshToggle, setRefreshToggle] = useState(false)
+  const [activeTab, setActiveTab] = useState(() => tabs[0].value)
+  const [allFavorites, setAllFavorites] = useState<Store[]>([])
+  const [favsByDistance, setFavsByDistance] = useState<Store[]>([])
+  const [favsByCustomSort, setFavsByCustomSort] = useState<Store[]>([])
 
-    state = {
-        refreshing: false,
-        refreshToggle: false,
+  const {navigation} = props
+
+  const sortFavsByDistance = () => {
+    const sortedByDistance = allFavorites.sort(
+      (a, b) => a.distance - b.distance
+    )
+    setFavsByDistance(sortedByDistance)
+  }
+
+  const sortFavsByCustomSort = () => {
+    const favIds = Config.getFavoriteSortIds()
+    const sortDefined: Store[] = []
+    const sortUndefined: Store[] = []
+    allFavorites.forEach(fav => {
+      favIds.includes(fav.store_id)
+        ? sortDefined.push(fav)
+        : sortUndefined.push(fav)
+    })
+    const sortDefinedSorted: Store[] = sortDefined.sort(
+      (a, b) => favIds.indexOf(a.store_id) - favIds.indexOf(b.store_id)
+    )
+    const newCustomSorting = [...sortDefinedSorted, ...sortUndefined]
+    setFavsByCustomSort(newCustomSorting)
+  }
+
+  useEffect(() => {
+    Config.log(3, 'AllFavorites: componentDidMount.')
+
+    const focusListener = navigation.addListener('willFocus', () => {
+      setScreenFocused(true)
+      favoritesFocused()
+    })
+    const didBlurListener = navigation.addListener('didBlur', () => {
+      setScreenFocused(false)
+    })
+
+    if (Config.sessionToken !== '') {
+      // Get templates from API server from beginning.
+      refreshList()
     }
-
-    allFavorites: Store[] = [];
-
-    focusListener: Listener | null = null;
-
-    componentDidMount() {
-        Config.log(3, "AllFavorites: componentDidMount.");
-
-        this.focusListener = this.props.navigation.addListener('willFocus', () => { this.favoritesFocused(); });
-
-        if (Config.sessionToken !== "") {
-            // Get templates from API server from beginning.
-            this.refreshList();
-        }
+    return () => {
+      Config.log(3, 'AllFavorites: componentWillUnmount.')
+      focusListener && focusListener.remove()
+      didBlurListener && didBlurListener.remove()
     }
-
-    componentWillUnmount() {
-        Config.log(3, "AllFavorites: componentWillUnmount.");
-
-        this.focusListener && this.focusListener.remove();
+  }, [])
+  useEffect(() => {
+    if (screenFocused) {
+      setEditMode(false)
+      sortFavsByCustomSort()
     }
+  }, [screenFocused])
 
-    favoritesFocused() {
-        if (Config.sessionToken === "") {
-            Alert.alert(
-                Config.i18n("notLoggedInFavoritesTitle"),
-                Config.i18n("notLoggedInFavoritesText"),
-                [
-                    {
-                        text: Config.i18n("alertCancel"), onPress: async () => {
-                            Config.log(5, "AllFavorites: componentDidMount: Not logged in, pressed Cancel!");
+  useEffectDeep(() => {
+    sortFavsByDistance()
+    sortFavsByCustomSort()
+  }, [allFavorites])
 
-                            this.props.navigation.goBack();
-                        }
-                    },
-                    {
-                        text: Config.i18n("alertLogin"), onPress: async () => {
-                            Config.log(5, "AllFavorites: componentDidMount: Not logged in, pressed Login!");
+  const favoritesFocused = () => {
+    if (Config.sessionToken === '') {
+      Alert.alert(
+        Config.i18n('notLoggedInFavoritesTitle'),
+        Config.i18n('notLoggedInFavoritesText'),
+        [
+          {
+            text: Config.i18n('alertCancel'),
+            onPress: async () => {
+              Config.log(
+                5,
+                'AllFavorites: componentDidMount: Not logged in, pressed Cancel!'
+              )
 
-                            Config.mainNavigation && Config.mainNavigation.reset([NavigationActions.navigate({ routeName: "Login" })], 0);
-                        }
-                    },
-                ]
-            );
-        }
-        else {
-            this.refreshList();
-        }
-    }
-
-    favoritePressed(inStoreId: number) {
-        for (let i = 0; i < this.allFavorites.length; i++) {
-            if (this.allFavorites[i].store_id === inStoreId) {
-                this.allFavorites.splice(i, 1);
+              navigation.goBack()
             }
-        }
+          },
+          {
+            text: Config.i18n('alertLogin'),
+            onPress: async () => {
+              Config.log(
+                5,
+                'AllFavorites: componentDidMount: Not logged in, pressed Login!'
+              )
+
+              Config.mainNavigation &&
+                Config.mainNavigation.reset(
+                  [NavigationActions.navigate({routeName: 'Login'})],
+                  0
+                )
+            }
+          }
+        ]
+      )
+    } else {
+      refreshList()
+    }
+  }
+
+  const refreshList = () => {
+    Config.log(3, 'AllFavorites: refreshList.')
+    setRefreshing(true)
+    // ApiConn.getStores()
+    ApiConn.getAllFavorites()
+      .then(results => {
+        Config.log(5, 'AllFavorites: refreshList: results:', results)
+        setRefreshing(false)
+        setAllFavorites(results)
+        setRefreshToggle(prev => !prev)
+      })
+      .catch(error => {
+        Analytics.trackEvent('ERROR: getAllFavorites', {
+          Error: JSON.stringify(error)
+        })
+        Config.log(1, 'AllFavorites: refreshList: CATCH: error:', error)
+        setRefreshing(false)
+      })
+  }
+
+  const renderRightTopIcon = () => {
+    if (!editMode || activeTab === tabs[1].value) {
+      return null
     }
 
-    refreshList() {
-        Config.log(3, "AllFavorites: refreshList.");
+    return <BurgerIcon height={35} width={35} />
+  }
+  const renderItem = ({item, drag, isActive}: listItemProps) => {
+    return (
+      <View
+        style={isActive && {transform: [{scaleX: 0.9}, {scaleY: 0.9}]}}
+        key={item.store_id}>
+        <StoreItem
+          onLongPress={() => {
+            if (typeof drag === 'function') {
+              setEditMode(true)
+              drag()
+            }
+          }}
+          {...{item, navigation}}
+          rightIcon={renderRightTopIcon()}
+          leftIcon={<Favourites style={styles.favoritesWrapper} store={item} />}
+          favorites={true}
+        />
+      </View>
+    )
+  }
 
-        this.setState({ refreshing: true, });
+  // const closeFilter = () => {
+  //   Config.log(3, 'AllStoresList: closeFilter.')
+  //   Config.log(
+  //     5,
+  //     'AllStoresList: closeFilter: filters:',
+  //     JSON.parse(Config.filters)
+  //   )
+  //   Analytics.trackEvent('Filter closed', {Filters: Config.filters})
 
-        ApiConn.getAllFavorites()
-            .then((results) => {
-                Config.log(5, "AllFavorites: refreshList: results:", results);
+  //   // allFilters.current = inFilters;
+  //   setFilterVisible(false)
 
-                this.allFavorites = results;
-
-                this.setState({
-                    refreshing: false,
-                    refreshToggle: !this.state.refreshToggle,
-                });
-            })
-            .catch((error) => {
-                Analytics.trackEvent("ERROR: getAllFavorites", { "Error": JSON.stringify(error) });
-                Config.log(1, "AllFavorites: refreshList: CATCH: error:", error);
-                this.setState({ refreshing: false, });
-            });
+  //   refreshList()
+  // }
+  const onTabChange = (tab: Tab) => {
+    if (editMode) {
+      setEditMode(false)
+      sortFavsByCustomSort()
     }
+    setActiveTab(tab.value)
+  }
+  Config.log(3, 'AllFavorites: render.')
 
-    renderListItem(inItem: { item: Store }) {
-        const thisItem = inItem.item;
-        Config.log(5, "AllFavorites: renderListItem: thisItem:", thisItem);
-
-        const itemPic = (Config.exists("image_path", thisItem)) ? { uri: Config.apiUrl + thisItem.image_path, } : Config.images.noFoodPic;
-
-        let rating = 5;  // For alpha, all reviews are 5 stars!
-
-        return (
-            <TouchableOpacity
-                style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-                onPress={() => this.props.navigation.navigate("StoreOffers", { store_id: thisItem.store_id, })}
-            >
-                <View style={styles.itemLeftWrapper}>
-                    <Image style={[Styles.common.itemPic, styles.itemPic]} source={itemPic} />
-                </View>
-                <View style={styles.itemRightWrapper}>
-                    <View style={styles.itemRightUpperWrapper}>
-                        <DGText style={styles.itemNameText}>{Config.i18nName(thisItem.store_name)}</DGText>
-                    </View>
-                    <View style={styles.itemRightLowerWrapper}>
-                        <View style={styles.itemRightDetailsWrapper}>
-                            <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.postal_address}</DGText>
-                            {/* <DGText style={styles.itemPickupText} numberOfLines={1}>{thisItem.open_days} - {thisItem.open_hours}</DGText> */}
-                        </View>
-                        <View style={styles.itemPricesWrapper}>
-                            <View>
-                                <DGFavorites
-                                    style={styles.favoritesWrapper}
-                                    store={thisItem}
-                                    onPress={() => { this.favoritePressed(thisItem.store_id); }}
-                                />
-                            </View>
-                            <View>
-                            </View>
-                        </View>
-                    </View>
-                </View>
-            </TouchableOpacity>
-        );
+  const flatlistProps = {
+    keyExtractor: (store: Store) => store.store_id.toString(),
+    extraData: refreshToggle, // Have the FlatList watch this for refresh.
+    onRefresh: refreshList, // For pull-down refreshing.
+    refreshing
+  }
+  let mainBody: JSX.Element | null = null
+  if (refreshing || allFavorites.length > 0) {
+    mainBody = (
+      <>
+        <DGTabs
+          tabs={tabs}
+          onTabChange={onTabChange}
+          activeTab={activeTab}
+          withTopBorder={true}
+        />
+        {activeTab === tabs[0].value ? (
+          <>
+            {screenFocused ? (
+              /*
+              We are re-arranging lists according to saved sort ids if dragged lists are left without Saving.
+              But draggableList is keeping positions of those unsaved dragged items instead of new arranged items.
+              Thus unmounting DraggableList in focus blur clears old positions.
+              */
+              <DraggableFlatList
+                wrapperStyle={styles.flatList}
+                data={favsByCustomSort}
+                renderItem={({item, drag, isActive}) =>
+                  renderItem({item, drag, isActive})
+                }
+                onDragEnd={({data}) => setFavsByCustomSort(data)}
+                {...flatlistProps}
+              />
+            ) : null}
+          </>
+        ) : (
+          <FlatList
+            style={styles.flatList}
+            data={favsByDistance}
+            renderItem={renderItem}
+            {...flatlistProps}
+          />
+        )}
+      </>
+    )
+  } else {
+    mainBody = (
+      <DGText style={styles.noitemsText}>
+        {Config.i18n('allFavoritesNoItemsText')}
+      </DGText>
+    )
+  }
+  const renderNavRightIcon = () => {
+    if (activeTab === tabs[1].value) {
+      return <View style={{width: 24}} />
     }
-
-    render() {
-        Config.log(3, "AllFavorites: render.");
-
-        let mainBody: JSX.Element | null = null;
-        if (this.state.refreshing || this.allFavorites.length > 0) {
-            mainBody = (
-                <FlatList
-                    style={styles.flatList}
-                    data={this.allFavorites}
-                    renderItem={(item: { item: Store; }) => this.renderListItem(item)}
-                    keyExtractor={(item: Store) => item.store_id.toString()}
-                    extraData={this.state.refreshToggle}  // Have the FlatList watch this for refresh.
-                    onRefresh={() => this.refreshList()}  // For pull-down refreshing.
-                    refreshing={this.state.refreshing}
-                />
-            );
-        }
-        else {
-            mainBody = (
-                <DGText style={styles.noitemsText}>{Config.i18n("allFavoritesNoItemsText")}</DGText>
-            );
-        }
-
-        return (
-            <View style={Styles.common.mainContainer}>
-                <Header
-                    left="drawer"
-                    title={Config.i18n("allFavoritesHeader")}
-                />
-                <View style={[Styles.common.mainBody, styles.mainBody]}>
-                    {mainBody}
-                </View>
-            </View >
-        );
+    if (editMode) {
+      return (
+        <CheckIcon
+          onPress={() => {
+            Config.setFavoriteSortIds(favsByCustomSort.map(fav => fav.store_id))
+            setEditMode(false)
+          }}
+        />
+      )
     }
+    return <PencilIcon onPress={() => setEditMode(true)} />
+  }
+
+  return (
+    <View style={Styles.common.mainContainer}>
+      <HomeNavHeader
+        containerStyle={{paddingVertical: 10}}
+        rightIcon={renderNavRightIcon()}
+        isWhiteBg={true}
+        title={Config.i18n('allFavoritesHeader')}
+      />
+      <View style={[Styles.common.mainBody, styles.mainBody]}>{mainBody}</View>
+    </View>
+  )
 }
-
+export default AllFavorites
 const styles = StyleSheet.create({
-    mainBody: {
-        paddingBottom: 0,
-    },
-    flatList: {
-        // marginTop: 10,
-        // paddingHorizontal: 5,
-        width: '100%',
-        // backgroundColor: 'yellow',
-    },
-    itemWrapper: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        // width: '100%',
-        // padding: 5,
-        margin: 5,
-        padding: 5,
-        backgroundColor: Styles.colors.backgroundWhite,
-        // backgroundColor: 'pink',
-    },
-    itemLeftWrapper: {},
-    itemPic: {},
-    itemRightWrapper: {
-        flex: 1,
-        marginLeft: 10,
-        // borderWidth: 1, borderColor: 'cyan',
-    },
-    itemRightUpperWrapper: {
-        justifyContent: 'flex-start',
-        alignItems: 'flex-start',
-        // borderWidth: 1, borderColor: 'blue',
-    },
-    itemNameText: {
-        fontFamily: Styles.fonts.mainFontBold,
-        // fontSize: 20,
-        fontSize: 16,
-    },
-    itemRightLowerWrapper: {
-        flexDirection: 'row',
-        // justifyContent: 'space-between',
-    },
-    itemRightDetailsWrapper: {
-        flex: 1,
-        // backgroundColor: 'cyan',
-    },
-    itemPricesWrapper: {
-        flexDirection: 'row',
-        // marginRight: 10,
-        // width: 55,
-        // backgroundColor: 'yellow',
-        // borderWidth: 1, borderColor: 'blue',
-    },
-    itemPickupText: {
-        fontSize: 12,
-    },
-    ratingWrapper: {
-        flexDirection: 'row',
-    },
-    ratingIcon: {
-        fontFamily: Styles.fonts.awesomeSolid,
-        color: Styles.colors.lightBlue2,
-        fontSize: 11,
-        marginRight: 5,
-    },
-    ratingText: {
-        color: Styles.colors.lightBlue2,
-        fontSize: 12,
-    },
-    favoritesWrapper: {
-        // width: 25,
-        flex: 1,
-        // justifyContent: 'flex-start',
-        // alignItems: 'flex-start',
-        // backgroundColor: 'green',
-    },
-    noitemsText: {
-        width: 250,
-        textAlign: 'center',
-        padding: 10,
-        margin: 20,
-        borderWidth: 1,
-        borderColor: Styles.colors.disabledGrey,
-        borderRadius: 10,
-    },
-});
+  mainBody: {
+    paddingBottom: 0,
+    backgroundColor: '#FFF'
+  },
+  flatList: {
+    width: '100%'
+  },
+  itemWrapper: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    margin: 5,
+    padding: 5,
+    backgroundColor: Styles.colors.backgroundWhite
+  },
+  itemPic: {},
+  itemRightWrapper: {
+    flex: 1,
+    marginLeft: 10
+  },
+  itemRightUpperWrapper: {
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start'
+  },
+  itemNameText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: 16
+  },
+  itemRightLowerWrapper: {
+    flexDirection: 'row'
+  },
+  itemRightDetailsWrapper: {
+    flex: 1
+  },
+  itemPricesWrapper: {
+    flexDirection: 'row'
+  },
+  itemPickupText: {
+    fontSize: 12
+  },
+  ratingWrapper: {
+    flexDirection: 'row'
+  },
+  ratingIcon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    color: Styles.colors.lightBlue2,
+    fontSize: 11,
+    marginRight: 5
+  },
+  ratingText: {
+    color: Styles.colors.lightBlue2,
+    fontSize: 12
+  },
+  favoritesWrapper: {
+    flex: 1,
+    position: 'absolute',
+    left: 10,
+    top: 10
+  },
+  noitemsText: {
+    width: 250,
+    textAlign: 'center',
+    padding: 10,
+    margin: 20,
+    borderWidth: 1,
+    borderColor: Styles.colors.disabledGrey,
+    borderRadius: 10
+  }
+})

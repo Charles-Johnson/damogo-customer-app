@@ -1,0 +1,47 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Test Slack API"
+  lane :slack_test do
+    slack(
+      message: 'Testing SlackAPI',
+      channel: "#ios-testers"  # Optional, by default will post to the default channel configured for the POST URL.
+    )
+  end
+
+  desc "Push a new beta build to TestFlight"
+  lane :beta do
+    increment_build_number(xcodeproj: "damogoCust.xcodeproj")
+    build_app(export_method: "app-store", workspace: "damogoCust.xcworkspace", scheme: "damogoCust")
+    upload_to_testflight
+    slack(
+      message: "New internal test version of DamoGO User successfully uploaded",
+      channel: "#ios-testers",  # Optional, by default will post to the default channel configured for the POST URL.
+      success: true,        # Optional, defaults to true.
+      payload: {  # Optional, lets you specify any number of your own Slack attachments.
+        "Build Date" => Time.new.to_s,
+        "Built by" => ENV["USER"],
+      },
+      default_payloads: nil, # Optional, lets you specify a whitelist of default payloads to include. Pass an empty array to suppress all the default payloads.
+            # Don't add this key, or pass nil, if you want all the default payloads. The available default payloads are: `lane`, `test_result`, `git_branch`, `git_author`, `last_git_commit`, `last_git_commit_hash`.
+      attachment_properties: { # Optional, lets you specify any other properties available for attachments in the slack API (see https://api.slack.com/docs/attachments).
+          # This hash is deep merged with the existing properties set using the other properties above. This allows your own fields properties to be appended to the existing fields that were created using the `payload` property for instance.
+      }
+    )
+  end
+end

@@ -15,6 +15,38 @@
       },
       "oauth_client": [
         {
+          "client_id": "970232425845-80ovln0g7tlhirqch3schqk397p588ja.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.damogocust",
+            "certificate_hash": "aaf0993b41137081cb64ac3a01c1af9d2a6e7e3f"
+          }
+        },
+        {
+          "client_id": "970232425845-bs6c55fj2opqo7lq1ph7u979gmpdo3os.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.damogocust",
+            "certificate_hash": "869a3b37cce506b5b1261e65d30bf0ef080d24d6"
+          }
+        },
+        {
+          "client_id": "970232425845-cv8pao79j0h5379l3c2ahs14gug1gmv6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.damogocust",
+            "certificate_hash": "13e4d0b3f72451e92ba3b62847f480c39590ee91"
+          }
+        },
+        {
+          "client_id": "970232425845-1tuhpb1nqnt4k5icp01kk5rg3557506v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.damogocust",
+            "certificate_hash": "c7dae4ff200ec3f3ff6f1c0f89c5ba489ad35f8b"
+          }
+        },
+        {
           "client_id": "970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -25,15 +57,21 @@
         }
       ],
       "services": {
-        "analytics_service": {
-          "status": 1
-        },
         "appinvite_service": {
-          "status": 1,
-          "other_platform_oauth_client": []
-        },
-        "ads_service": {
-          "status": 2
+          "other_platform_oauth_client": [
+            {
+              "client_id": "970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "970232425845-oifpv2f718sov652i0009nogfl56ke7j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.damogo.damogoapp",
+                "app_store_id": "1460679727"
+              }
+            }
+          ]
         }
       }
     }

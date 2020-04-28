@@ -1,170 +1,213 @@
-/* eslint-disable import/extensions */
-/* eslint-disable import/no-unresolved */
-import * as React from 'react';
+import * as React from 'react'
 import {
-  StyleSheet, View, ScrollView, Dimensions, Image, Text, Platform,
-} from 'react-native';
-import { StackActions, NavigationActions } from 'react-navigation';
-import { toArray } from './utils/index'
-import Config from './common/Config';
-import Styles from './common/Styles';
-import DGText from './common/DGText';
+  StyleSheet,
+  View,
+  ScrollView,
+  Dimensions,
+  Text,
+  Platform,
+  TouchableOpacity
+} from 'react-native'
+import {StackActions, NavigationActions} from 'react-navigation'
+import {toArray} from './utils/index'
+import Config from './common/Config'
+import Styles from './common/Styles'
+import {scaledSize} from './damogo-ui/sizeUtils'
+import Carousel1 from '../assets/svgs/carousel1.svg'
+import Carousel2 from '../assets/svgs/carousel2.svg'
+import Carousel3 from '../assets/svgs/carousel3.svg'
+import DGText from './common/DGText'
 
-const { height } = Dimensions.get('window');
-const slides = [
-  {
-    key: 'carouselOne',
-    title: Config.i18n('slideOneTitle'),
-    text: Config.i18n('slideOneText'),
-    icon: Config.images.carouselIcon1,
-  },
-  {
-    key: 'carouselTwo',
-    title: Config.i18n('slideTwoTitle'),
-    text: Config.i18n('slideTwoText'),
-    icon: Config.images.carouselIcon2,
-  },
-  {
-    key: 'carouselThree',
-    title: Config.i18n('slideThreeTitle'),
-    text: Config.i18n('slideThreeText'),
-    icon: Config.images.carouselIcon3,
-  },
-  {
-    key:'Just to improve transition',
-    background: Styles.colors.backgroundWhite
-  }
-];
-const { length } = slides;
+const {height, width} = Dimensions.get('window')
+const ratio = height > width ? height / width : width / height
+const maxLength = height > width ? height : width
 
 const Carousel = props => {
-  const scrollRef = React.useRef();
-  const [currentIndex, setIndex] = React.useState(0);
+  const scrollRef = React.useRef()
+  const [currentIndex, setIndex] = React.useState(0)
 
-  const setSelectedIndex = (event) => {
-    const { contentOffset } = event.nativeEvent;
-    const viewSize = event.nativeEvent.layoutMeasurement;
+  const slides = [
+    {
+      key: 'carouselOne',
+      title: Config.i18n('slideTwoTitle'),
+      text: Config.i18n('slideTwoText'),
+      Icon: Carousel1
+      // icon: Config.images.carouselIcon1
+    },
+    {
+      key: 'carouselTwo',
+      title: Config.i18n('slideThreeTitle'),
+      text: Config.i18n('slideThreeText'),
+      Icon: Carousel2
+      // icon: Config.images.carouselIcon2
+    },
+    {
+      key: 'carouselThree',
+      title: Config.i18n('slideOneTitle'),
+      text: Config.i18n('slideOneText'),
+      Icon: Carousel3
+      // icon: Config.images.carouselIcon3
+    }
+  ]
+  const {length} = slides
+
+  const setSelectedIndex = event => {
+    const {contentOffset} = event.nativeEvent
+    const viewSize = event.nativeEvent.layoutMeasurement
 
     // Divide the horizontal offset by the width of the view to see which page is visible
-    const selectedIndex = Math.floor(contentOffset.x / viewSize.width);
-
-    if (selectedIndex === length - 1) {
-      const resetAction = StackActions.reset({ // Redirect to MainDrawer.
-        index: 0,
-        actions: [NavigationActions.navigate({ routeName: 'Login' })],
-      });
-      props.navigation.dispatch(resetAction);
-    }else{
-      setIndex(selectedIndex);
-    }
-  };
-
+    const selectedIndex = Math.floor(contentOffset.x / viewSize.width)
+    setIndex(selectedIndex)
+  }
+  const onDone = () => {
+    const resetAction = StackActions.reset({
+      // Redirect to MainDrawer.
+      index: 0,
+      actions: [NavigationActions.navigate({routeName: 'Login'})]
+    })
+    props.navigation.dispatch(resetAction)
+  }
   return (
-    <View style={{ height: '100%', width: '100%' }}>
+    <View style={{height: '100%', width: '100%'}}>
       <ScrollView
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
+        style={{backgroundColor: 'white'}}
         onMomentumScrollEnd={setSelectedIndex}
-        ref={scrollRef.current}
-      >
-        {slides.map((item) => (
-          <View
-            key={item.key}
-            style={[
-              styles.content, 
-              { backgroundColor: item.background || styles.content.backgroundColor }
-            ]}
-          >
-            <View style={styles.textContainer}>
-              <Text style={styles.title}>
-                {item.title}
-              </Text>
-              <DGText style={styles.text}>
-                {item.text}
-              </DGText>
-            </View>
-
+        ref={scrollRef.current}>
+        {slides.map(({Icon, ...rest}) => (
+          <View key={rest.key} style={[styles.content]}>
             <View style={styles.imageContainer}>
-              <Image
-                style={{ flex: 1 }}
-                source={item.icon}
+              <Icon
+                style={styles.imageIcon}
+                height="100%"
+                width="100%"
+                preserveAspectRatio="none"
               />
+            </View>
+            <View style={styles.textContainer}>
+              <Text style={styles.title}>{rest.title}</Text>
+              <DGText style={styles.text}>{rest.text}</DGText>
             </View>
           </View>
         ))}
       </ScrollView>
-      <View style={styles.circleContainer}>
-        {toArray(slides.slice(0, length-1 )).map((item, i) => (
-          <View
-            key={item.key}
-            style={[
-              styles.circle,
-              { opacity: i === currentIndex ?  1 : 0.5 },
-            ]}
-            active={i === currentIndex}
-          />
-        ))}
-      </View>
+      {currentIndex === length - 1 ? (
+        <View style={styles.doneBtnWrapper}>
+          <TouchableOpacity onPress={onDone} style={styles.doneBtn}>
+            <DGText style={styles.doneBtnText}>
+              {Config.i18n('slideDone')}
+            </DGText>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <View style={styles.circleContainer}>
+          {toArray(slides.slice(0, length)).map((item, i) => (
+            <View
+              key={item.key}
+              style={i === currentIndex ? styles.activeCircle : styles.circle}
+              active={i === currentIndex}
+            />
+          ))}
+        </View>
+      )}
     </View>
-  );
-};
+  )
+}
 
-export default Carousel;
+export default Carousel
 
 const styles = StyleSheet.create({
   content: {
     height: '100%',
-    backgroundColor: Styles.colors.carouselBackground,
-    width: Dimensions.get('window').width,
+    flex: 1,
+    width: Dimensions.get('window').width
   },
   textContainer: {
-    flex: 1,
     justifyContent: 'flex-end',
-    position: 'relative',
-    alignItems: 'center',
+    paddingHorizontal: 20,
+    width: '100%',
+    position: 'absolute',
+    bottom: height > 600 ? scaledSize(100) : scaledSize(85),
+    flex: 1,
+    alignItems: 'center'
   },
   title: {
     fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
-    fontSize: height / 30,
-    marginTop: height / 20,
+    fontSize: scaledSize(25, {maxDiff: 10}),
+    lineHeight: scaledSize(30, {maxDiff: 10}),
+    fontWeight: '600',
+    marginTop: 10,
     marginBottom: 10,
-    // fontWeight: '500',
-    color: Styles.colors.textWhite,
-    textAlign: 'center',
+    color: Styles.colors.medBlue1,
+    textAlign: 'center'
   },
   text: {
-    fontSize: height / 40,
-    lineHeight: height / 25,
-    color: Styles.colors.textWhite,
+    fontSize: scaledSize(16, {maxDiff: 4}),
+    lineHeight: scaledSize(26, {maxDiff: 8}),
+    color: Styles.colors.medBlue1,
     textAlign: 'center',
-    flex: 1,
+    flex: 1
   },
   imageContainer: {
-    flex: 2,
+    flex: 1,
+    // aspectRatio: 1,
     position: 'relative',
     justifyContent: 'flex-start',
-    alignItems: 'center',
+    alignItems: 'center'
+  },
+  imageIcon: {
+    // marginTop: ratio > 2 ? scaledSize((ratio * maxLength) / 25) : 0
   },
   circleContainer: {
     position: 'absolute',
-    bottom: height * (2 / 3),
+    bottom: height > 600 ? scaledSize(50) : scaledSize(35),
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    width: '100%'
+    // height: 20
+  },
+  doneBtnWrapper: {
+    position: 'absolute',
+    bottom: height > 600 ? scaledSize(45) : scaledSize(30),
     width: '100%',
-    height: 20,
+    alignItems: 'center'
+  },
+  doneBtn: {
+    backgroundColor: Styles.colors.medBlue1,
+    borderRadius: scaledSize(8),
+    paddingHorizontal: scaledSize(30),
+    minWidth: scaledSize(150),
+    height: scaledSize(35),
+    lineHeight: scaledSize(35)
+  },
+  doneBtnText: {
+    fontSize: scaledSize(16),
+    color: '#fff',
+    textAlign: 'center',
+    lineHeight: scaledSize(35)
   },
   circle: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    margin: 5,
-    backgroundColor: '#fff',
+    width: scaledSize(10, {maxDiff: 2}),
+    height: scaledSize(10, {maxDiff: 2}),
+    borderRadius: scaledSize(5, {maxDiff: 1}),
+    margin: scaledSize(5, {maxDiff: 1}),
+    borderColor: Styles.colors.medBlue1,
+    borderWidth: 1,
+    backgroundColor: '#fff'
+  },
+  activeCircle: {
+    width: scaledSize(11, {maxDiff: 2}),
+    height: scaledSize(11, {maxDiff: 2}),
+    borderRadius: scaledSize(5.5, {maxDiff: 1}),
+    margin: scaledSize(5, {maxDiff: 1}),
+    backgroundColor: Styles.colors.medBlue1
   },
   button: {
     position: 'relative',
-    bottom: 30,
-  },
-});
+    bottom: 30
+  }
+})

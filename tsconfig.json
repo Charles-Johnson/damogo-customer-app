@@ -1,17 +1,19 @@
 {
     "compilerOptions": {
         "allowJs": true,
+        "checkJs": false,
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,
         "isolatedModules": true,
         "jsx": "react-native",
         "lib": [
-            "es7"
+            "dom",
+            "es2019"
         ],
         "moduleResolution": "node",
         "noEmit": true,
         "strict": true,
-        "target": "esnext",
+        "target": "es2019",
         "resolveJsonModule": true,
         "typeRoots": [
             "./node_modules/@types",

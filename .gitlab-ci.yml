@@ -1,7 +1,24 @@
 image: node:10-alpine
+
+before_script:
+ - apk update && apk add git
+
 stages:
   - dependencies
-  - transpilation
+  - test
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+
+upstream:
+  script:
+    - cd components/models && git checkout origin/$MODELS_BRANCH && cd ../..
+    - npm install
+    - npx tsc --skipLibCheck
+    - npm test
+  rules:
+    - if: $MODELS_BRANCH
+      when: always
 
 dependencies:
   stage: dependencies
@@ -15,8 +32,22 @@ dependencies:
     - merge_requests
 
 typescript: # << new job 
-  stage: transpilation
+  stage: test
   script:
     - npx tsc --skipLibCheck
+  only:
+    - merge_requests
+
+eslint:
+  stage: test
+  script:
+    - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components -regex '.*\.[jt]sx*'`)
+  only:
+    - merge_requests
+
+unit_tests:
+  stage: test
+  script:
+    - npm test
   only:
     - merge_requests

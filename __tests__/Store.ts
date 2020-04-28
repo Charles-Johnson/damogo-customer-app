@@ -1,0 +1,85 @@
+import {Store} from '../components/models'
+import lang, {SimpleKey, ArrayKey} from '../components/common/Lang'
+
+const i18nConfig = {
+  i18n: (key: SimpleKey) => lang.en[key],
+  i18nArray: (key: ArrayKey) => lang.en[key]
+}
+
+const testData = {
+  image_path: 'https://example.com/image.jpg',
+  open_hours: '17-2',
+  open_days: '1256',
+  num_favorites: 0,
+  phone_num: '0123456789',
+  offer_qty: 0,
+  lat: 0,
+  lon: 0,
+  store_id: 0,
+  postal_address: 'Postal Address',
+  store_name: 'Store Name',
+  cca2: 'KR',
+  pilot: 'false',
+  logo_path: 'https://example.com/logo.jpg',
+  store_type: 'BAKE'
+}
+
+const storeByHour = new Store(testData, {lat: 0, lon: 0})
+
+const storeByHourAndMinute = new Store(
+  {
+    ...testData,
+    open_hours: '10:05-18:30',
+    open_days: '0234'
+  },
+  {lat: 0, lon: 0}
+)
+
+const storeWithOffer = new Store(
+  {
+    ...testData,
+    discount: 50,
+    original_price: 5000,
+    sale_price: 2500,
+    offer_qty: 1,
+    pickup_start_time: '00:00:00',
+    pickup_end_time: '12:00:00'
+  },
+  {lat: 0, lon: 0}
+)
+
+describe('Store', () => {
+  test('Before store opens that day', () => {
+    expect(
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))
+    ).toBe('Today 5pm - 2am')
+  })
+  test('When store next opens tomorrow', () => {
+    expect(
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 4, 10, 15))
+    ).toBe('Tomorrow 5pm - 2am')
+  })
+  test('When store next opens on Friday', () => {
+    expect(
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 3, 18, 55))
+    ).toBe('Fri 5pm - 2am')
+  })
+  test('When store in currently open', () => {
+    expect(
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 3, 1))
+    ).toBe('Now - 2am')
+  })
+  test('Displays minutes if open times not on the hour', () => {
+    expect(
+      storeByHourAndMinute.displayOpeningTime(
+        i18nConfig,
+        new Date(0, 0, 0, 9, 30)
+      )
+    ).toBe('Today 10:05am - 6:30pm')
+  })
+  test('Ignores open hours if offers are available and goes by pickup time', () => {
+    expect(
+      storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))
+    ).toBe('Tomorrow 12am - 12pm')
+  })
+})
