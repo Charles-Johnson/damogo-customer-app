@@ -12,6 +12,8 @@ import MapIcon from '../../assets/svgs/map-icon.svg'
 import Favourites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
+import ShareIcon from '../../assets/svgs/ShareIcon.svg'
+
 type Props = {
   item: Store
   leftIcon?: ReactNode
@@ -48,7 +50,7 @@ const StoreItem = (props: Props) => {
       </>
     ) : null
 
-  const renderPrice = () => {
+  const renderOverlay = () => {
     if (!offer) {
       const totalText = Config.i18n('overlaySoldOut') // Assuming it is sold out.
       return (
@@ -82,14 +84,20 @@ const StoreItem = (props: Props) => {
               {' ' + Config.i18n('storeDistance')}
             </DGText>
           </View>
-          <View style={styles.itemPriceWrapper}>
-            <DGText style={styles.itemPriceSale}>
-              {item.displayPrice(Config, offer.sale_price)}
-            </DGText>
-            <DGText style={styles.itemPriceOriginal}>
-              {item.displayPrice(Config, offer.original_price)}
-            </DGText>
-          </View>
+          {item.store_type === 'SHAR' ? (
+            <ShareIcon
+              style={[styles.itemPriceWrapper, {minHeight: 100, minWidth: 100}]}
+            />
+          ) : (
+            <View style={styles.itemPriceWrapper}>
+              <DGText style={styles.itemPriceSale}>
+                {item.displayPrice(Config, offer.sale_price)}
+              </DGText>
+              <DGText style={styles.itemPriceOriginal}>
+                {item.displayPrice(Config, offer.original_price)}
+              </DGText>
+            </View>
+          )}
         </View>
       )
     }
@@ -113,7 +121,7 @@ const StoreItem = (props: Props) => {
       <View style={styles.tileInnerWrapper}>
         <View style={styles.imageSection}>
           <Image style={styles.tilePic} source={tilePic} />
-          {favorites ? null : renderPrice()}
+          {favorites ? null : renderOverlay()}
           <Image style={styles.magnifyingIcon} source={logoPic} />
         </View>
         <View style={styles.detailsFooter}>
