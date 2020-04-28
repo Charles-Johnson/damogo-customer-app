@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
-    "postinstall": "jetify"
+    "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle"
   },
   "dependencies": {
     "@react-native-community/async-storage": "^1.7.1",
