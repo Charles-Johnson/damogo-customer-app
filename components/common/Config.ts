@@ -144,10 +144,12 @@ class Config {
       try {
         this.geolocationRequest()
         let allNeigborhoods = await ApiConn.getNeighborhoods()
-        this.neighborhoodById = allNeigborhoods.reduce((o, key) =>
-          Object.assign(o, {
-            [key.id]: {name_en: key.name_en, name_ko: key.name_ko}
-          })
+        this.neighborhoodById = allNeigborhoods.reduce(
+          (accumulator, item) =>
+            Object.assign(accumulator, {
+              [item.id]: {name_en: item.name_en, name_ko: item.name_ko}
+            }),
+          {}
         )
         if (this.LOG_LEVEL >= 5) {
           const allKeys = await AsyncStorage.getAllKeys()

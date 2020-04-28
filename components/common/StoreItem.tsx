@@ -48,6 +48,9 @@ const StoreItem = (props: Props) => {
       </>
     ) : null
 
+  let arrayNeighborhood =
+    item.all_neighborhoods && item.all_neighborhoods.split(', ')
+
   const renderPrice = () => {
     if (!offer) {
       const totalText = Config.i18n('overlaySoldOut') // Assuming it is sold out.
@@ -73,21 +76,26 @@ const StoreItem = (props: Props) => {
             style={styles.gradiend}
           />
           <View style={styles.distanceWrapper}>
-            <MapIcon width={12} height={12} style={styles.mapIcon} />
-            <DGText style={styles.locationName} numberOfLines={1}>
-              {arrayNeighborhood.map(idString => {
-                return (
-                  <DGText style={styles.locationName} numberOfLines={1}>
-                    {(Config.neighborhoodById &&
-                      Config.neighborhoodById[parseInt(idString)][
-                        Config.lang === 'ko' ? 'name_ko' : 'name_en'
-                      ]) ||
-                      (Config.neighborhoodById &&
-                        Config.neighborhoodById[parseInt(idString)].name_en)}
-                  </DGText>
-                )
-              })}
-            </DGText>
+            {arrayNeighborhood ? (
+              <>
+                <MapIcon width={12} height={12} style={styles.mapIcon} />
+                <View style={{flexDirection: 'column'}}>
+                  {arrayNeighborhood.map(idString => {
+                    return (
+                      <DGText style={styles.locationName} numberOfLines={1}>
+                        {(Config.neighborhoodById &&
+                          Config.neighborhoodById[parseInt(idString)][
+                            Config.lang === 'ko' ? 'name_ko' : 'name_en'
+                          ]) ||
+                          (Config.neighborhoodById &&
+                            Config.neighborhoodById[parseInt(idString)]
+                              .name_en)}
+                      </DGText>
+                    )
+                  })}
+                </View>
+              </>
+            ) : null}
             <DGText style={styles.tileNumbersText}>
               {item.distance > 99 ? '99+' : item.distance.toFixed(1)}
               {' ' + Config.i18n('storeDistance')}
