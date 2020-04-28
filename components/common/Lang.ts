@@ -999,6 +999,7 @@ const lang: {
     allReceiptsHeader: 'Semua histori pembayaran',
     itemsSold: 'Terjual',
     purchasedDate: 'Tanggal Penjualan',
+    reservedDate: 'Tanggal pemesanan',
     allReceiptsNoItemsText:
       'Tidak ada penjualan tercatat . Saat melakukan pembelian, nota pembayaran kamu akan muncul disini.',
     notLoggedInReceiptsTitle: 'Masuk',
