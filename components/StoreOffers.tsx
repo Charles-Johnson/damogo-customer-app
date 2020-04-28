@@ -29,6 +29,7 @@ import {UnitOptions} from './common/Lang'
 import Store, {displayScheduledTime, WeeklySchedule} from './models/Store'
 import {Action} from 'react-navigation'
 import {StoreSummary} from './models/StoreSummary'
+import {phoneLinkHandler} from './services/PhoneLink'
 
 export type Listener = {remove: () => void}
 export type Navigation<T> = {
@@ -297,20 +298,6 @@ export default class StoreOffers extends React.Component<Props, State> {
       return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
     }
   }
-  linkingHandlerPhone(url: string, store: StoreSummary) {
-    Analytics.trackEvent('Call clicked', {'Phone Number': url})
-
-    const handledUrl =
-      (store.store_type === 'SHAR'
-        ? 'https://wa.me/'
-        : Platform.OS === 'android'
-        ? 'tel:'
-        : 'telprompt:') + url.replace(/\D+/g, '')
-    Linking.openURL(handledUrl).catch(err => {
-      Analytics.trackEvent('ERROR', {'Call clicked': JSON.stringify(err)})
-      Config.log(3, 'Catched openURL url: ', err)
-    })
-  }
   linkingHandlerApps(url?: string) {
     Analytics.trackEvent('SNS clicked', {
       URL: url ? url : `No address. Store id: ${this.store_id}`
@@ -562,7 +549,7 @@ export default class StoreOffers extends React.Component<Props, State> {
                 phone_num && (
                   <TouchableOpacity
                     style={{flex: 1, justifyContent: 'center'}}
-                    onPress={() => this.linkingHandlerPhone(phone_num, store)}>
+                    onPress={() => phoneLinkHandler(phone_num, store)}>
                     <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
                   </TouchableOpacity>
                 )

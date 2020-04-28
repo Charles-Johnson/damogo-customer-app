@@ -29,6 +29,8 @@ import {Navigation} from './StoreOffers'
 import {UnitOptions} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
 import QRModal from './common/QRModal'
+import WhatsAppWhite from './svg/WhatsAppWhite'
+import {phoneLinkHandler} from './services/PhoneLink'
 
 type Props = {
   navigation: Navigation<
@@ -777,26 +779,41 @@ export default class OfferDetail extends React.Component<Props, State> {
     } else {
       lowerBody = (
         <View style={styles.lowerBodyNotBoughtWrapper}>
-          <View style={styles.productBuyPriceWrapper}>
-            <DGText style={styles.productBuyTitle}>
-              {Config.i18n('offerTotalTitle')}:{' '}
-            </DGText>
-            <DGText style={styles.productBuyPrice}>
-              {offer.store.displayPrice(
-                Config,
-                this.state.offer_qty * offer.sale_price
-              )}
-            </DGText>
-          </View>
+          {offer.store.store_type === 'SHAR' ? (
+            <View style={styles.productBuyButtonView}>
+              <DGButton
+                onPress={() => {
+                  const store = Config.allOffers.find(
+                    ({store_id}) => store_id === offer.store.store_id
+                  )
+                  store &&
+                    store.phone_num &&
+                    phoneLinkHandler(store.phone_num, offer.store)
+                }}
+                style={styles.productBuyButton}>
+                {WhatsAppWhite}
+              </DGButton>
+            </View>
+          ) : (
+            <View style={styles.productBuyPriceWrapper}>
+              <DGText style={styles.productBuyTitle}>
+                {Config.i18n('offerTotalTitle')}:{' '}
+              </DGText>
+              <DGText style={styles.productBuyPrice}>
+                {offer.store.displayPrice(
+                  Config,
+                  this.state.offer_qty * offer.sale_price
+                )}
+              </DGText>
+            </View>
+          )}
           <View style={styles.productBuyButtonView}>
             {offer.store.pilot ? (
-              <View>
-                <DGButton
-                  style={styles.productBuyButton}
-                  text={Config.i18n('buttonReserve')}
-                  onPress={() => this.reserveButtonPressed(offer)}
-                />
-              </View>
+              <DGButton
+                style={styles.productBuyButton}
+                text={Config.i18n('buttonReserve')}
+                onPress={() => this.reserveButtonPressed(offer)}
+              />
             ) : (
               <>
                 <View style={styles.productBuyButtonTitleWrapper}>
@@ -844,19 +861,27 @@ export default class OfferDetail extends React.Component<Props, State> {
               <Image style={styles.pic} source={offerPic} />
             </View>
             <View style={styles.itemPricesWrapper}>
-              <View style={styles.itemPriceLeftWrapper}>
+              {offer.store.store_type === 'SHAR' ? (
                 <DGText style={styles.itemPriceSale}>
-                  {offer.store.displayPrice(Config, offer.sale_price)}
+                  {Config.i18n('free')}
                 </DGText>
-              </View>
-              <View style={styles.itemPriceRightWrapper}>
-                <DGText style={styles.itemPriceDiscount}>
-                  -{offer.discount}%
-                </DGText>
-                <DGText style={styles.itemPriceOriginal}>
-                  {offer.store.displayPrice(Config, offer.original_price)}
-                </DGText>
-              </View>
+              ) : (
+                <>
+                  <View style={styles.itemPriceLeftWrapper}>
+                    <DGText style={styles.itemPriceSale}>
+                      {offer.store.displayPrice(Config, offer.sale_price)}
+                    </DGText>
+                  </View>
+                  <View style={styles.itemPriceRightWrapper}>
+                    <DGText style={styles.itemPriceDiscount}>
+                      -{offer.discount}%
+                    </DGText>
+                    <DGText style={styles.itemPriceOriginal}>
+                      {offer.store.displayPrice(Config, offer.original_price)}
+                    </DGText>
+                  </View>
+                </>
+              )}
             </View>
           </View>
           <TouchableOpacity
@@ -901,8 +926,11 @@ export default class OfferDetail extends React.Component<Props, State> {
           <View style={styles.midRight}>
             <View style={styles.pickupTextWrapper}>
               <DGText style={styles.pickupText}>
-                {Config.i18n('offerPickupPrefix')}{' '}
-                {displayScheduledTime(pickupSchedule, Config)}
+                {offer.store.store_type === 'SHAR'
+                  ? Config.i18n('whatsappSharer')
+                  : Config.i18n('offerPickupPrefix') +
+                    ' ' +
+                    displayScheduledTime(pickupSchedule, Config)}
               </DGText>
             </View>
             {notifyBell}
