@@ -31,7 +31,7 @@ type State = {
   refreshToggle: false
   pickup_start_time: '18:00'
   pickup_end_time: '22:00'
-  storesEnabled: readonly StoreType[]
+  storesEnabled: ReadonlyArray<StoreType>
   showFavoritesOnly: false
   showAvailableOnly: boolean
   filterLocationByMe: true
@@ -156,7 +156,6 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   modalClosing() {
-
     let newStores = []
     for (let i = 0; i < this.state.storesEnabled.length; i++) {
       newStores.push(this.state.storesEnabled[i].substr(0, 4)) // Only get the first 4 characters. These are the codes in the DB.
@@ -543,48 +542,5 @@ const styles = StyleSheet.create({
   },
   modalActionButton: {
     width: 125
-  }
-})
-
-const pickerSelectStyles = StyleSheet.create({
-  // underline: {
-  //     borderTopWidth: 0,
-  //     // borderTopColor: '#888988',
-  //     // marginHorizontal: 4,
-  //     // backgroundColor: 'pink',
-  // },
-  // inputAndroidContainer: {
-  //     flex: 1,
-  //     width: '100%',
-  //     // backgroundColor: 'green',
-  // },
-  inputAndroid: {
-    width: '100%',
-    height: 35,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  inputIOS: {
-    width: '100%',
-    height: 35,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    textAlign: 'center',
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  viewContainer: {
-    margin: 0
-    // backgroundColor: 'pink',
-  },
-  arrow: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25
-    // color: 'black',
   }
 })
