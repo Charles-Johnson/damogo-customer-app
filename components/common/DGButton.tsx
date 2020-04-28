@@ -6,7 +6,8 @@ import {
   ActivityIndicator,
   ViewStyle,
   StyleProp,
-  TextStyle
+  TextStyle,
+  TouchableOpacityProps
 } from 'react-native'
 
 // import Config from './Config';
@@ -19,7 +20,7 @@ type Props = {
   text?: string
   loading?: boolean
   children?: ReactChild
-}
+} & TouchableOpacityProps
 
 export default class DGButton extends React.Component<Props> {
   render() {
