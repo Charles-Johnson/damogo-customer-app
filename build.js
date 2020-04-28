@@ -7,7 +7,7 @@ const readline = require('readline').createInterface({
   input: process.stdin,
   output: process.stdout
 })
-console.log('Starting build process.')
+console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
 
 // process.argv [0] is location of node, [1] is location of build.js,
 // arguments after node coming [2] as a first argument and [3] as a second argument
@@ -17,9 +17,11 @@ const cliVersion = process.argv.length > 3 && process.argv[3]
 
 if (cliEnvironment === 'production') {
   if (!cliVersion) {
-    throw new Error(
+    console.log(
+      '\x1b[31m%s\x1b[0m',
       'For production please specify the version you want to use.(Semantic Versioning)'
     )
+    process.exit()
   } else {
     let majorVersion
     let minorVersion
@@ -40,33 +42,47 @@ if (cliEnvironment === 'production') {
   // Do not touch the build version
   // default to specific version to separate from production for analytics
   if (cliEnvironment !== 'staging' && cliEnvironment !== 'localhost') {
-    throw new Error('Argument must be in [production|staging|localhost] range')
+    // throw new Error('Argument must be in [production|staging|localhost] range')
+    console.log(
+      '\x1b[31m%s\x1b[0m',
+      'Argument must be in [production|staging|localhost] range'
+    )
+    process.exit()
   }
   editBuildJson(cliEnvironment, 0, 777, 0)
   editNativeSide(0, 777)
-  console.log('Finished configuring', cliEnvironment, 'environment')
+  console.log(
+    '\x1b[32m%s\x1b[0m',
+    `Finished configuring ${cliEnvironment} environment`
+  )
 
   exec(
     'case "$OSTYPE" in solaris*) echo "SOLARIS" ;; darwin*)  echo "OSX" ;; linux*)   echo "LINUX" ;; bsd*)     echo "BSD" ;; msys*)    echo "WINDOWS" ;;*)        echo "unknown: $OSTYPE" ;;esac',
     (error, stdout, stderr) => {
       readline.question(
-        'Do you want to build the app in: \n1) ios simulator?\n2) Android emulator?\n',
+        'Do you want to build the app in: \n(1) ios simulator?\n(2) Android emulator?\n(3) Exit\n',
         number => {
           if (number === '1') {
-            console.log('Running react-native run-ios...')
+            console.log('\x1b[33m%s\x1b[0m', 'Running react-native run-ios...')
             exec('react-native run-ios', (error, stdout, stderr) => {
               console.log(stdout)
             })
-            return
+            process.exit()
           } else if (number === '2') {
-            console.log('Running react-native run-android...')
+            console.log(
+              '\x1b[33m%s\x1b[0m',
+              'Running react-native run-android...'
+            )
             exec('react-native run-android', (error, stdout, stderr) => {
               console.log(stdout)
             })
-            return
+            process.exit()
+          } else if (number === '3') {
+            console.log('\x1b[33m%s\x1b[0m', 'Exiting, bye~')
+            process.exit()
           }
-          console.log('Unknown command, bye~')
-          readline.close()
+          console.log('\x1b[33m%s\x1b[0m', 'Unknown command, bye~')
+          process.exit()
         }
       )
     }
@@ -85,9 +101,11 @@ function splitVersion() {
     var minorVersion = versionArray[1]
     var maintenanceVersion = versionArray[2] ? versionArray[2] : '0'
   } else {
-    throw new Error(
+    console.log(
+      '\x1b[31m%s\x1b[0m',
       'Check if your version follows semantic versioning standarts'
     )
+    process.exit()
   }
   return [majorVersion, minorVersion, maintenanceVersion]
 }
@@ -106,6 +124,7 @@ function editBuildJson(
   maintenanceVersion
 ) {
   console.log(
+    '\x1b[36m%s\x1b[0m',
     `Editing build.json for ${environment} v${majorVersion}.${minorVersion}.${maintenanceVersion}`
   )
   readFilePromise('build.json')
@@ -143,6 +162,7 @@ function editBuildJson(
  */
 function editNativeSide(majorVersion, minorVersion) {
   console.log(
+    '\x1b[36m%s\x1b[0m',
     `Editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
   )
   readFilePromise('ios/damogoCust.xcodeproj/project.pbxproj', 'utf8')
@@ -152,13 +172,6 @@ function editNativeSide(majorVersion, minorVersion) {
         /MARKETING_VERSION = (\d+\.\d+);/g,
         `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
       )
-      if (cliEnvironment === 'production') {
-        console.log('Bumping up CURRENT_PROJECT_VERSION for iOS')
-        newIosString = newIosString.replace(
-          /CURRENT_PROJECT_VERSION = (\d+);/g,
-          (fullMatch, n) => 'CURRENT_PROJECT_VERSION = ' + (Number(n) + 1 + ';')
-        )
-      }
       await writeFilePromise(
         'ios/damogoCust.xcodeproj/project.pbxproj',
         newIosString
@@ -167,7 +180,8 @@ function editNativeSide(majorVersion, minorVersion) {
     .catch(console.error)
 
   console.log(
-    `Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Minor isn't included in native versions. because its handled by CodePush`
+    '\x1b[36m%s\x1b[0m',
+    `Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
   )
   readFilePromise('android/app/build.gradle', 'utf8')
     .then(async content => {
@@ -176,48 +190,7 @@ function editNativeSide(majorVersion, minorVersion) {
         /versionName \'\d+\.\d+\'/g,
         `versionName '${majorVersion}.${minorVersion}'`
       )
-      if (cliEnvironment === 'production') {
-        console.log('Bumping up versionCode for Android')
-        newandroidString = newandroidString.replace(
-          /versionCode (\d+)/g,
-          (fullMatch, n) => 'versionCode ' + (Number(n) + 1)
-        )
-      }
       await writeFilePromise('android/app/build.gradle', newandroidString)
     })
     .catch(console.error)
 }
-
-function runApplication() {
-  console.log()
-}
-
-// Color Reference for Console.log
-// console.log('\x1b[36m%s\x1b[0m', 'I am cyan');
-// WARNING Needs to be injected as %s to stop terminal from continuing to desplay certain color
-
-// Reset = "\x1b[0m"
-// Bright = "\x1b[1m"
-// Dim = "\x1b[2m"
-// Underscore = "\x1b[4m"
-// Blink = "\x1b[5m"
-// Reverse = "\x1b[7m"
-// Hidden = "\x1b[8m"
-
-// FgBlack = "\x1b[30m"
-// FgRed = "\x1b[31m"
-// FgGreen = "\x1b[32m"
-// FgYellow = "\x1b[33m"
-// FgBlue = "\x1b[34m"
-// FgMagenta = "\x1b[35m"
-// FgCyan = "\x1b[36m"
-// FgWhite = "\x1b[37m"
-
-// BgBlack = "\x1b[40m"
-// BgRed = "\x1b[41m"
-// BgGreen = "\x1b[42m"
-// BgYellow = "\x1b[43m"
-// BgBlue = "\x1b[44m"
-// BgMagenta = "\x1b[45m"
-// BgCyan = "\x1b[46m"
-// BgWhite = "\x1b[47m"
