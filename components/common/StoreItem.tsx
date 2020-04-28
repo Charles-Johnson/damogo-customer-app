@@ -75,7 +75,18 @@ const StoreItem = (props: Props) => {
           <View style={styles.distanceWrapper}>
             <MapIcon width={12} height={12} style={styles.mapIcon} />
             <DGText style={styles.locationName} numberOfLines={1}>
-              {item.postal_address}
+              {arrayNeighborhood.map(idString => {
+                return (
+                  <DGText style={styles.locationName} numberOfLines={1}>
+                    {(Config.neighborhoodById &&
+                      Config.neighborhoodById[parseInt(idString)][
+                        Config.lang === 'ko' ? 'name_ko' : 'name_en'
+                      ]) ||
+                      (Config.neighborhoodById &&
+                        Config.neighborhoodById[parseInt(idString)].name_en)}
+                  </DGText>
+                )
+              })}
             </DGText>
             <DGText style={styles.tileNumbersText}>
               {item.distance > 99 ? '99+' : item.distance.toFixed(1)}
