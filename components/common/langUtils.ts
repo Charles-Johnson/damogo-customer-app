@@ -18,11 +18,17 @@ export const checkLangOrDefault = (language?: string | null) => {
 }
 
 export const getCountryCC = () => {
-  let returnedCountry: string = getCountry()
-  for (let [key, value] of Object.entries(countryCode)) {
-    if (value.code === returnedCountry) {
-      return key
+  let returnedCountryCode: string = getCountry()
+  for (let [countryName, countryObject] of Object.entries(countryCode)) {
+    if (countryObject.code === returnedCountryCode) {
+      return countryName
     }
   }
   return 'Indonesia'
+
+  // Alternative way
+  // let returnedArray = Object.entries(countryCode).find(
+  //   ([countryName, countryObject]) => countryObject.code === returnedCountryCode
+  // )
+  // return returnedArray?[0] || 'Indonesia'
 }
