@@ -6,8 +6,8 @@
         "maintenance": "0"
     },
     "debug": 0,
-    "apiUrl": "https://stagingapi.damogo.co.kr/",
+    "apiUrl": "https://damogoapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": false,
-    "paymentMode": "SKIP"
+    "paymentMode": "PROD"
 }

@@ -107,7 +107,7 @@ function splitVersion() {
   } else {
     console.log(
       '\x1b[31m%s\x1b[0m',
-      'Check if your version follows semantic versioning standarts'
+      'Check if your version follows semantic versioning standards'
     )
     process.exit()
   }
@@ -156,7 +156,9 @@ function editBuildJson(
         JSON.stringify(jsonObj, undefined, 4)
       )
     })
-    .catch(console.error)
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
 }
 
 /**
@@ -181,7 +183,9 @@ function editNativeSide(majorVersion, minorVersion) {
         newIosString
       )
     })
-    .catch(console.error)
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
   console.log(
     '\x1b[32m%s\x1b[0m',
     `Finished editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}`
@@ -199,7 +203,9 @@ function editNativeSide(majorVersion, minorVersion) {
       )
       await writeFilePromise('android/app/build.gradle', newandroidString)
     })
-    .catch(console.error)
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
   console.log(
     '\x1b[32m%s\x1b[0m',
     `Finished editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}`
