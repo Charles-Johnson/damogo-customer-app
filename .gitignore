@@ -71,3 +71,5 @@ android/vendor
 
 # Google Play API credentials
 google-play.json
+
+build.json
