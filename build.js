@@ -23,6 +23,7 @@ if (cliEnvironment === 'production') {
     )
     process.exit()
   } else {
+    exec('git update-index --no-assume-unchanged build.json')
     let majorVersion
     let minorVersion
     let maintenanceVersion
@@ -42,6 +43,7 @@ if (cliEnvironment === 'production') {
     }
   }
 } else {
+  exec('git update-index --assume-unchanged build.json')
   // staging or localhost:
   // Do not touch the build version
   // default to specific version to separate from production for analytics
