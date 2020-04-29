@@ -1028,7 +1028,7 @@ const lang: {
     filterModalShowNeighborhood: 'Cari berdasar alamat',
     filterOption: {
       REST: 'RESTORAN',
-      GROC: 'SUPERMARKET',
+      GROC: 'SWALAYAN',
       COFF: 'KAFE',
       BAKE: 'TOKO ROTI',
       SHAR: 'SHARER'
@@ -1088,7 +1088,7 @@ const lang: {
     //FAQ
     faqQuestion1: 'Apa sih DamoGO itu?',
     faqAnswer1:
-      'Restoran, toko kelontong, supermarket, toko roti, kedai kopi, dan pengecer makanan lainnya membuang makanan yang sangat baik hanya karena tidak dijual pada akhir hari, alias belum laku. Aplikasi kami adalah solusi untuk masalah bego ini. Perangi limbah makanan dan bantu bumi ini sekaligus menghemat uang untuk mencicipi makanan lezat dari toko-toko lokal terdekat dari Anda',
+      'Restoran, toko kelontong, swalayan, toko roti, kedai kopi, dan pengecer makanan lainnya membuang makanan yang sangat baik hanya karena tidak dijual pada akhir hari, alias belum laku. Aplikasi kami adalah solusi untuk masalah bego ini. Perangi limbah makanan dan bantu bumi ini sekaligus menghemat uang untuk mencicipi makanan lezat dari toko-toko lokal terdekat dari Anda',
     faqQuestion2: 'Apakah makanan belum laku aman dikonsumsi?',
     faqAnswer2:
       'Banget! Ini makanan segar yang sering Anda lihat setiap hari di restoran dan toko makanan. Makanan dibuang hanya karena belum laku atau kebanyakan stock. Itu akan memiliki dampak negatif terhadap lingkungan. Makanya yuk rescue makanan bareng-bareng!',
