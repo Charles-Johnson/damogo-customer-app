@@ -407,7 +407,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   {Config.i18n('offerReservedTitle')}
                 </DGText>
                 <DGText style={styles.lowerBodyBoughtText}>
-                  {Config.i18n('offerBoughtText')}
+                  {Config.i18n('offerReservedText')}
                 </DGText>
               </View>
               <DGButton

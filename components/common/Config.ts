@@ -5,7 +5,7 @@ import Analytics from 'appcenter-analytics'
 import Geolocation from '@react-native-community/geolocation'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
-import {checkLangOrDefault} from './langUtils'
+import {checkLangOrDefault, getCountryCC} from './langUtils'
 import {Navigation} from '../StoreOffers'
 import {Store, Profile} from '../models'
 
@@ -115,6 +115,7 @@ class Config {
   filterSearch = ''
   notifyTime = ''
   neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
+  initialCC: string = 'Indonesia'
 
   notificationNavigation: (() => void) | null = null
 
@@ -144,6 +145,7 @@ class Config {
 
       try {
         this.geolocationRequest()
+        this.initialCC = getCountryCC()
         let allNeigborhoods = await ApiConn.getNeighborhoods()
         this.neighborhoodById = allNeigborhoods.reduce(
           (accumulator, item) =>

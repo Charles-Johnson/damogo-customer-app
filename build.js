@@ -35,6 +35,10 @@ if (cliEnvironment === 'production') {
         maintenanceVersion
       )
       editNativeSide(majorVersion, minorVersion)
+      // exits before editing mb chagne to promises. For now just a timeout
+      setTimeout(() => {
+        process.exit()
+      }, 1000)
     }
   }
 } else {
@@ -103,7 +107,7 @@ function splitVersion() {
   } else {
     console.log(
       '\x1b[31m%s\x1b[0m',
-      'Check if your version follows semantic versioning standarts'
+      'Check if your version follows semantic versioning standards'
     )
     process.exit()
   }
@@ -152,7 +156,9 @@ function editBuildJson(
         JSON.stringify(jsonObj, undefined, 4)
       )
     })
-    .catch(console.error)
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
 }
 
 /**
@@ -177,8 +183,13 @@ function editNativeSide(majorVersion, minorVersion) {
         newIosString
       )
     })
-    .catch(console.error)
-
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
+  console.log(
+    '\x1b[32m%s\x1b[0m',
+    `Finished editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+  )
   console.log(
     '\x1b[36m%s\x1b[0m',
     `Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
@@ -192,5 +203,11 @@ function editNativeSide(majorVersion, minorVersion) {
       )
       await writeFilePromise('android/app/build.gradle', newandroidString)
     })
-    .catch(console.error)
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
+  console.log(
+    '\x1b[32m%s\x1b[0m',
+    `Finished editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+  )
 }

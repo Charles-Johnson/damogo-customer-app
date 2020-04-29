@@ -45,7 +45,7 @@ export default class DGPhoneVerification extends React.Component {
       phoneNumVerification: '', // verification code
       verificationId: '', // verification id for verification
       verifiedNumber: false, // display that phone was verified
-      cc: countryCode['Korea, Republic of South Korea'].dial_code,
+      cc: countryCode[Config.initialCC].dial_code,
       pickerVisible: false,
       loading: false,
       spamDisabled: false

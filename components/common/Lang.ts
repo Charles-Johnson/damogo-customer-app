@@ -167,6 +167,8 @@ const lang: {
     offerBoughtTitle: 'BOUGHT!',
     offerBoughtText:
       'Make sure to pick up your item within the store’s pick up time. Click on the blue button on the right and show the QR code to the store.',
+    offerReservedText:
+      'Make sure to message the Sharer to arrange pickup via the WhatsApp button above.',
     offerPickedUpTitle: 'REDEEMED',
     offerPickedUpText: 'This item was redeemed {{0}}.',
     offerSoldOutTitle: 'SOLD OUT!',
@@ -564,6 +566,8 @@ const lang: {
     offerBoughtTitle: '구매 완료!',
     offerBoughtText:
       '구매 완료! 반드시, 정해진 시간 내에 제품을 픽업해주세요. 매장 방문 시 우측 파란색 버튼을 클릭하여 QR 코드를 보여주세요.',
+    offerReservedText:
+      'Make sure to message the Sharer to arrange pickup via the WhatsApp button above.',
     offerPickedUpTitle: '픽업 완료',
     offerPickedUpText: '이 제품을 픽업했습니다 {{0}}.',
     offerSoldOutTitle: '재고 없음!',
@@ -950,6 +954,8 @@ const lang: {
     offerBoughtTitle: 'TERBELI!',
     offerBoughtText:
       'Pastikan kamu mengambil item di restoran sesuai jam pickup yaa. Klik ikon biru di samping dan tunjukkan untuk scan QR yak!.',
+    offerReservedText:
+      'Untuk pengambilan item, chat langsung ya melalui WhatsApp dengan klik tombol di atas.',
     offerPickedUpTitle: 'REDEEMED',
     offerPickedUpText: 'Item ini sudah di redeemed {{0}}.',
     offerSoldOutTitle: 'SOLD OUT!',
@@ -1342,6 +1348,7 @@ export type SimpleKey =
   | 'offerTotalTitle'
   | 'offerBoughtTitle'
   | 'offerBoughtText'
+  | 'offerReservedText'
   | 'offerPickedUpTitle'
   | 'offerPickedUpText'
   | 'offerSoldOutTitle'

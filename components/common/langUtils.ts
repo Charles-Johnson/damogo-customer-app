@@ -1,6 +1,6 @@
 import {SupportedLanguage} from './Lang'
-
-import {getLocales} from 'react-native-localize'
+import {countryCode} from './CountryCode'
+import {getLocales, getCountry} from 'react-native-localize'
 const supportedLanguages: SupportedLanguage[] = ['en', 'ko', 'id']
 
 export const checkLangOrDefault = (language?: string | null) => {
@@ -15,4 +15,20 @@ export const checkLangOrDefault = (language?: string | null) => {
   }
   // return default language for the app if no other languages are supported
   return supportedLanguages[0]
+}
+
+export const getCountryCC = () => {
+  let returnedCountryCode: string = getCountry()
+  for (let [countryName, countryObject] of Object.entries(countryCode)) {
+    if (countryObject.code === returnedCountryCode) {
+      return countryName
+    }
+  }
+  return 'Indonesia'
+
+  // Alternative way
+  // let returnedArray = Object.entries(countryCode).find(
+  //   ([countryName, countryObject]) => countryObject.code === returnedCountryCode
+  // )
+  // return returnedArray?[0] || 'Indonesia'
 }
