@@ -35,6 +35,10 @@ if (cliEnvironment === 'production') {
         maintenanceVersion
       )
       editNativeSide(majorVersion, minorVersion)
+      // exits before editing mb chagne to promises. For now just a timeout
+      setTimeout(() => {
+        process.exit()
+      }, 1000)
     }
   }
 } else {
@@ -178,7 +182,10 @@ function editNativeSide(majorVersion, minorVersion) {
       )
     })
     .catch(console.error)
-
+  console.log(
+    '\x1b[32m%s\x1b[0m',
+    `Finished editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+  )
   console.log(
     '\x1b[36m%s\x1b[0m',
     `Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
@@ -193,4 +200,8 @@ function editNativeSide(majorVersion, minorVersion) {
       await writeFilePromise('android/app/build.gradle', newandroidString)
     })
     .catch(console.error)
+  console.log(
+    '\x1b[32m%s\x1b[0m',
+    `Finished editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+  )
 }
