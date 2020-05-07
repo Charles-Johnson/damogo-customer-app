@@ -911,7 +911,11 @@ const buyButtonPressed = (
             type: inType,
             success: () =>
               buySuccess(result, setRefreshing, navigation, getOfferDetail),
-            failure: () => buyFailure(result, setRefreshing)
+            failure: () => buyFailure(result, setRefreshing),
+            goBack: () => {
+              navigation.goBack()
+              setRefreshing(false)
+            }
           })
         }
       })
