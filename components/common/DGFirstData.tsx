@@ -13,7 +13,6 @@ import {Navigation} from '../StoreOffers'
 type Props = {
   navigation: Navigation<{
     failure: () => void
-    goBack: () => void
     success: () => void
     order: {
       offer_qty: number
@@ -27,6 +26,7 @@ type Props = {
       store_id: number
       product_id: number
     }
+    goBack: () => void
     type: 1 | 0
   }>
 }
@@ -250,7 +250,7 @@ export default class DGFirstData extends React.Component<Props> {
           title={Config.i18n('buttonBuy')}
           left={{
             icon: '\uf053',
-            onPress: this.failure
+            onPress: this.props.navigation.state.params.goBack
           }}
         />
         <DGWebView
