@@ -46,12 +46,7 @@ export default class EmailLogin extends React.Component {
   }
 
   resetToDrawer = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('HomeNav')
   }
 
   onLogin = async () => {
@@ -208,10 +203,6 @@ export default class EmailLogin extends React.Component {
 
   createAccount = () => {
     Config.log(3, 'Login: createAccount.')
-    // const resetAction = StackActions.push({
-    //     routeName: 'Signup'
-    // });
-    // this.props.navigation.dispatch(resetAction);
     this.props.navigation.navigate('Signup')
     // TODO: Go to sign up screens.
   }

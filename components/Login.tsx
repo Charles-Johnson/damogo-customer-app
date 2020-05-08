@@ -58,12 +58,7 @@ export default class Login extends React.Component<Props, State> {
   }
 
   resetToDrawer = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('HomeNav')
   }
 
   onLoginWithPhone = async (sessionReceived: {
@@ -120,13 +115,7 @@ export default class Login extends React.Component<Props, State> {
     Config.log(3, 'Login: continueWithoutLogin.')
 
     ApiConn.getStores()
-
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('HomeNav')
   }
 
   renderSnsCircle = (

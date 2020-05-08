@@ -85,11 +85,7 @@ export default class Splash extends React.Component<Props> {
     // Config.log(5, "Splash: componentDidMount: Config.mainNavigation:", Config.mainNavigation);
 
     // Go to the next page. However, don't make it possible to come back to the splash screen.
-    const resetAction = StackActions.reset({
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: nextScreen})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate(nextScreen)
     // }, 500);
   }
 

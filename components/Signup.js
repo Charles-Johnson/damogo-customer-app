@@ -45,12 +45,7 @@ export default class Login extends React.Component {
   //     // TODO: phone verification docs not clear
   // }
   resetToDrawer = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('HomeNav')
   }
 
   onSubmit = async () => {
