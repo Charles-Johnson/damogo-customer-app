@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
-import Geolocation from '@react-native-community/geolocation'
+import Geolocation from 'react-native-geolocation-service'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
@@ -248,6 +248,7 @@ export default class StoreMap extends React.Component<Props, State> {
       this.locationWatcher = Geolocation.watchPosition(
         position => {
           // Update the app's copies of the lat/lon.
+          console.log(123)
           Config.lat = position.coords.latitude
           Config.lon = position.coords.longitude
           Config.log(

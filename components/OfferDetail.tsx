@@ -192,9 +192,9 @@ export default class OfferDetail extends React.Component<Props, State> {
 
           this.setState({
             gotOfferDetail: true,
-            refreshing: false,
+            refreshing: false
             // offer_qty: newNum,
-            displayRating: this.showReviewDialog
+            // displayRating: this.showReviewDialog
           })
 
           this.showReviewDialog = false // Reset the flag.

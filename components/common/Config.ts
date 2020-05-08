@@ -2,7 +2,7 @@ import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
-import Geolocation from '@react-native-community/geolocation'
+import Geolocation from 'react-native-geolocation-service'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
 import {checkLangOrDefault, getCountryCC} from './langUtils'
@@ -249,8 +249,10 @@ class Config {
           PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
         )
           .then(granted => {
+            console.log(granted)
             this.granted = granted === PermissionsAndroid.RESULTS.GRANTED
             if (this.granted) {
+              console.log('GRANTEEED')
               resolve()
             } else if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
               Alert.alert('User denied access to location services')
