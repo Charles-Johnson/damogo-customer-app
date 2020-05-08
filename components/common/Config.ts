@@ -1,12 +1,10 @@
 import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
-import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 import Geolocation from '@react-native-community/geolocation'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
 import {checkLangOrDefault, getCountryCC} from './langUtils'
-import {Navigation} from '../StoreOffers'
 import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
@@ -57,7 +55,8 @@ class Config {
   pageSize = 10
 
   // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-  mainNavigation: Navigation<{}> | null = null
+  mainNavigation?: NavigationScreenProp<{}, NavigationParams> &
+    NavigationProp<{}>
 
   // Default images.
   images = {

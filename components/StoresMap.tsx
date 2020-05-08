@@ -26,7 +26,6 @@ import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
 import SearchIcon from '../assets/svgs/search.svg'
-// import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height

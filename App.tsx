@@ -1,16 +1,10 @@
 import React, {Component} from 'react'
 import {YellowBox, StatusBar, Text, TextStyle} from 'react-native'
-
-import {
-  // @ts-ignore
-  createDrawerNavigator,
-  // @ts-ignore
-  createStackNavigator,
-  // @ts-ignore
-  createBottomTabNavigator,
-  // @ts-ignore
-  SafeAreaView
-} from 'react-navigation'
+import {NavigationContainer} from '@react-navigation/native'
+import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context'
+import {createStackNavigator} from '@react-navigation/stack'
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
+import {createDrawerNavigator} from '@react-navigation/drawer'
 
 import Config from './components/common/Config'
 import Styles from './components/common/Styles'
@@ -21,11 +15,9 @@ import Carousel from './components/Carousel'
 import Login from './components/Login'
 import EmailLogin from './components/EmailLogin'
 import Signup from './components/Signup'
-import SideDrawer from './components/SideDrawer' // MainDrawer
+import {SideDrawer} from './components/SideDrawer' // MainDrawer
 import StoreOffers, {Navigation} from './components/StoreOffers'
 import OfferDetail from './components/OfferDetail'
-import TermsConditions from './components/TermsConditions'
-import PrivacyPolicy from './components/PrivacyPolicy'
 import DGFirstData from './components/common/DGFirstData'
 
 // For MainDrawer
@@ -90,24 +82,56 @@ export default class App extends Component {
   render() {
     Config.log(5, 'App: render.')
     return (
-      <SafeAreaView
-        style={{flex: 1, backgroundColor: Styles.colors.medBlue1}}
-        forceInset={{bottom: 'never'}}>
+      <SafeAreaProvider>
         <StatusBar
           backgroundColor={Styles.colors.medBlue1}
           barStyle={'light-content'}
         />
-        <MainStack
-          ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
-            Config.mainNavigation = navigatorRef && navigatorRef._navigation //So we can get the top level navigator from deeply nested Stacks.
-          }}
-        />
-      </SafeAreaView>
+        <NavigationContainer>
+          <MainStack.Navigator initialRouteName="Splash">
+            <MainStack.Screen name="Splash" component={Splash} />
+            {Config.sessionToken || (
+              <MainStack.Screen name="Carousel" component={Carousel} />
+            )}
+            {Config.sessionToken || (
+              <MainStack.Screen name="Login" component={Login} />
+            )}
+            {Config.sessionToken || (
+              <MainStack.Screen name="EmailLogin" component={EmailLogin} />
+            )}
+            {Config.sessionToken || (
+              <MainStack.Screen name="Signup" component={Signup} />
+            )}
+            <MainStack.Screen name="HomeNav" component={HomeNav} />
+            <MainStack.Screen name="MainDrawer" component={MainDrawer} />
+            <MainStack.Screen name="StoreOffers" component={StoreOffers} />
+            <MainStack.Screen name="OfferDetail" component={OfferDetail} />
+            <MainStack.Screen name="DGFirstData" component={DGFirstData} />
+          </MainStack.Navigator>
+        </NavigationContainer>
+      </SafeAreaProvider>
     )
   }
 }
 
-const HomeNav = createBottomTabNavigator(
+export const safeAreaify = (screen: JSX.Element): JSX.Element => (
+  <SafeAreaView style={{flex: 1, backgroundColor: Styles.colors.medBlue1}}>
+    {screen}
+  </SafeAreaView>
+)
+
+const TabNav = createBottomTabNavigator()
+
+const HomeNav = () => (
+  <TabNav.Navigator>
+    <TabNav.Screen name="AllStoresList" component={AllStoresList} />
+    <TabNav.Screen name="StoresMap" component={StoresMap} />
+    <TabNav.Screen name="AllFavorites" component={AllFavorites} />
+    <TabNav.Screen name="AllReceipts" component={AllReceipts} />
+    <TabNav.Screen name="More" component={() => null} />
+  </TabNav.Navigator>
+)
+const config = [
   {
     AllStoresList: {
       screen: AllStoresList,
@@ -196,102 +220,29 @@ const HomeNav = createBottomTabNavigator(
       labelStyle: {
         // fontFamily: Styles.fonts.awesomeSolid
       },
-      tabBar: (props: any) => console.log('taba ', props),
       tabStyle: {
         justifyContent: 'center',
         alignItems: 'center'
       }
     }
   }
+]
+
+const DrawerNav = createDrawerNavigator()
+const MainDrawer = () => (
+  <DrawerNav.Navigator drawerContent={SideDrawer}>
+    <DrawerNav.Screen name="Profile" component={Profile} />
+    <DrawerNav.Screen name="Settings" component={Settings} />
+    <DrawerNav.Screen name="CustomerSupport" component={CustomerSupport} />
+    <DrawerNav.Screen name="HowToUse" component={HowToUse} />
+    <DrawerNav.Screen name="Faq" component={Faq} />
+    <DrawerNav.Screen name="AboutDamogo" component={AboutDamogo} />
+    <DrawerNav.Screen name="Signout" component={SignOut} />
+  </DrawerNav.Navigator>
 )
 
-const MainDrawer = createDrawerNavigator(
-  {
-    OffersTabs: {
-      screen: HomeNav,
-      navigationOptions: {
-        drawerLabel: 'drawerItemOffersTabs'
-      }
-    },
-    Profile: {
-      screen: Profile,
-      navigationOptions: {
-        drawerLabel: 'drawerItemProfile'
-      }
-    },
-    Settings: {
-      screen: Settings,
-      navigationOptions: {
-        drawerLabel: 'drawerItemSettings'
-      }
-    },
-    CustomerSupport: {
-      screen: CustomerSupport,
-      navigationOptions: {
-        drawerLabel: 'drawerItemCustomerSupport'
-      }
-    },
-    HowToUse: {
-      screen: HowToUse,
-      navigationOptions: {
-        drawerLabel: 'drawerItemHowToUse'
-      }
-    },
-    Faq: {
-      screen: Faq,
-      navigationOptions: {
-        drawerLabel: 'drawerItemFaq'
-      }
-    },
-    TermsConditions: {
-      screen: TermsConditions,
-      navigationOptions: {
-        drawerLabel: 'drawerItemTermsConditions'
-      }
-    },
-    AboutDamogo: {
-      screen: AboutDamogo,
-      navigationOptions: {
-        drawerLabel: 'drawerItemAbout'
-      }
-    },
-    PrivacyPolicy: {
-      screen: PrivacyPolicy,
-      navigationOptions: {
-        drawerLabel: 'drawerItemPrivacy'
-      }
-    },
-    SignOut: {
-      screen: SignOut,
-      navigationOptions: {
-        drawerLabel: 'drawerItemSignOut'
-      }
-    }
-  },
-  {
-    contentComponent: SideDrawer
-  }
-)
+const MainStack = createStackNavigator()
 
-const MainStack = createStackNavigator(
-  {
-    Splash,
-    Carousel,
-    MainDrawer,
-    Login,
-    EmailLogin,
-    Signup,
-    StoreOffers,
-    OfferDetail,
-    TermsConditions,
-    PrivacyPolicy,
-    DGFirstData
-  },
-  {
-    initialRouteName: 'Splash',
-    headerMode: 'none'
-  }
-)
 const getStyle = (color: string): TextStyle => ({
   fontWeight: 'bold',
   fontSize: 10,

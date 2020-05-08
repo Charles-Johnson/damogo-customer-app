@@ -13,7 +13,6 @@ import {
   BackHandler
 } from 'react-native'
 
-import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 
 import Config from './common/Config'

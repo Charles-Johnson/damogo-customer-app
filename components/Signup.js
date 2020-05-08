@@ -18,7 +18,6 @@ import DGTextInputNew from './common/DGTextInputNew'
 import DGButton from './common/DGButton'
 import ApiConn from './services/ApiConn'
 
-import {StackActions, NavigationActions} from 'react-navigation'
 import DGCheckbox from './common/DGCheckbox'
 import Back from './common/Back'
 
@@ -202,7 +201,7 @@ export default class Login extends React.Component {
           style={styles.container}
           behavior="padding"
           enabled={keyboardAvoid}>
-          <Back />
+          <Back navigation={this.props.navigation} />
           <View style={styles.formWrapper}>
             <DGText style={Styles.common.mainTitle}>
               {Config.i18n('signUpHeader')}

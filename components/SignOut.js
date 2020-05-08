@@ -1,7 +1,6 @@
 import React from 'react'
 import {View, Alert} from 'react-native'
 
-import {NavigationActions, StackActions} from 'react-navigation'
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 
 import Config from './common/Config'

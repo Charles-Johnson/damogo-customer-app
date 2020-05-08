@@ -8,7 +8,6 @@ import {
   Alert
 } from 'react-native'
 
-import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'

@@ -27,7 +27,6 @@ import ApiConn from './services/ApiConn'
 import Favourites from './common/Favourites'
 import {UnitOptions} from './common/Lang'
 import Store, {displayScheduledTime, WeeklySchedule} from './models/Store'
-import {Action} from 'react-navigation'
 import {StoreSummary} from './models/StoreSummary'
 import {phoneLinkHandler} from './services/PhoneLink'
 

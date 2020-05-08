@@ -3,15 +3,12 @@ import {View, StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
 
 import Styles from './Styles'
 //@ts-ignore
-import {withNavigation} from 'react-navigation'
-import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import Config from './Config'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 
 type Props = {
-  navigation: Navigation<{}>
   leftIcon?: ReactElement
   rightIcon?: ReactElement
   inputValue: string
@@ -72,7 +69,7 @@ const HomeNavHeader = (props: Props) => {
   )
 }
 
-export default withNavigation(HomeNavHeader)
+export default HomeNavHeader
 const styles = StyleSheet.create({
   container: {
     width: '100%',

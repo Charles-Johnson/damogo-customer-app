@@ -24,7 +24,6 @@ import ApiConn from './services/ApiConn'
 import PasswordShown from '../assets/svgs/eye-line.svg'
 import PasswordHidden from '../assets/svgs/eye-off-line.svg'
 
-import {StackActions, NavigationActions} from 'react-navigation'
 import Back from './common/Back'
 
 export default class EmailLogin extends React.Component {
@@ -233,7 +232,7 @@ export default class EmailLogin extends React.Component {
             contentContainerStyle={{flexGrow: 1}}
             style={{width: '100%'}}
             keyboardShouldPersistTaps="handled">
-            <Back />
+            <Back navigation={this.props.navigation} />
             <DGLanguageToggle
               textStyle={{
                 color: Styles.colors.textBlue,

@@ -8,7 +8,6 @@ import {
   Platform,
   TouchableOpacity
 } from 'react-native'
-import {StackActions, NavigationActions} from 'react-navigation'
 import {toArray} from './utils/index'
 import Config from './common/Config'
 import Styles from './common/Styles'

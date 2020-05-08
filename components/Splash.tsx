@@ -4,7 +4,6 @@ import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
-import {StackActions, NavigationActions} from 'react-navigation'
 import SplashScreenSvg from '../assets/svgs/splashScreen.svg'
 import {Navigation} from './StoreOffers'
 
