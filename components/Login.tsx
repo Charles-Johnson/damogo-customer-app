@@ -22,15 +22,16 @@ import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
 import DGPhoneVerification from './common/DGPhoneVerification'
 import {scaledSize} from './damogo-ui/sizeUtils'
-import {Navigation} from './StoreOffers'
 import Disclaimer from './damogo-ui/Disclaimer'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../App'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: StackNavigationProp<MainStackParamList, 'Login'>
 }
 
 type State = {

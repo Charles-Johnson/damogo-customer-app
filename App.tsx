@@ -4,7 +4,10 @@ import {NavigationContainer} from '@react-navigation/native'
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context'
 import {createStackNavigator} from '@react-navigation/stack'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
-import {createDrawerNavigator} from '@react-navigation/drawer'
+import {
+  createDrawerNavigator,
+  DrawerNavigationProp
+} from '@react-navigation/drawer'
 
 import Config from './components/common/Config'
 import Styles from './components/common/Styles'
@@ -16,7 +19,7 @@ import Login from './components/Login'
 import EmailLogin from './components/EmailLogin'
 import Signup from './components/Signup'
 import {SideDrawer} from './components/SideDrawer' // MainDrawer
-import StoreOffers, {Navigation} from './components/StoreOffers'
+import StoreOffers from './components/StoreOffers'
 import OfferDetail from './components/OfferDetail'
 import DGFirstData from './components/common/DGFirstData'
 
@@ -59,25 +62,6 @@ export default class App extends Component {
   componentWillUnmount() {
     Notifications.stopListeners()
   }
-  // codePushStatusDidChange(status: CodePush.SyncStatus) {
-  //   switch (status) {
-  //     case codePush.SyncStatus.CHECKING_FOR_UPDATE:
-  //       console.log('Checking for updates.')
-  //       break
-  //     case codePush.SyncStatus.DOWNLOADING_PACKAGE:
-  //       console.log('Downloading package.')
-  //       break
-  //     case codePush.SyncStatus.INSTALLING_UPDATE:
-  //       console.log('Installing update.')
-  //       break
-  //     case codePush.SyncStatus.UP_TO_DATE:
-  //       console.log('Up-to-date.')
-  //       break
-  //     case codePush.SyncStatus.UPDATE_INSTALLED:
-  //       console.log('Update installed.')
-  //       break
-  //   }
-  // }
 
   render() {
     Config.log(5, 'App: render.')
@@ -114,16 +98,93 @@ export default class App extends Component {
   }
 }
 
+export type MainStackParamList = {
+  Splash: {}
+  Carousel: {}
+  Login: {}
+  EmailLogin: {}
+  Signup: {}
+  HomeNav: {}
+  MainDrawer: {}
+  StoreOffers: {}
+  OfferDetail: {}
+  DGFirstData: {}
+}
+
+const MainStack = createStackNavigator<MainStackParamList>()
+
 export const safeAreaify = (screen: JSX.Element): JSX.Element => (
   <SafeAreaView style={{flex: 1, backgroundColor: Styles.colors.medBlue1}}>
     {screen}
   </SafeAreaView>
 )
 
-const TabNav = createBottomTabNavigator()
+export type TabNavParamList = {
+  AllStoresList: {}
+  StoresMap: {}
+  AllFavorites: {}
+  AllReceipts: {}
+  More: {}
+}
+const TabNav = createBottomTabNavigator<TabNavParamList>()
 
 const HomeNav = () => (
-  <TabNav.Navigator>
+  <TabNav.Navigator
+    tabBarOptions={{
+      activeTintColor: Styles.colors.medBlue1,
+      inactiveTintColor: Styles.colors.midGrey4,
+      showLabel: false,
+      tabStyle: {
+        justifyContent: 'center',
+        alignItems: 'center'
+      }
+    }}
+    screenOptions={({route}) => ({
+      tabBarIcon: ({focused, color}): JSX.Element => {
+        switch (route.name) {
+          case 'AllStoresList':
+            return (
+              <>
+                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <Text style={getStyle(color)}>{Config.i18n('listTab')}</Text>
+              </>
+            )
+          case 'StoresMap':
+            return (
+              <>
+                {focused ? <MapActive /> : <MapInactive />}
+                <Text style={getStyle(color)}>{Config.i18n('mapTab')}</Text>
+              </>
+            )
+          case 'AllFavorites':
+            return (
+              <>
+                {focused ? <FavouriteActive /> : <FavouriteInactive />}
+                <Text style={getStyle(color)}>{Config.i18n('likeTab')}</Text>
+              </>
+            )
+          case 'AllReceipts':
+            return (
+              <>
+                {focused ? <StoreActive /> : <StoreInactive />}
+                <Text style={getStyle(color)}>
+                  {Config.i18n('purchaseTab')}
+                </Text>
+              </>
+            )
+          case 'More':
+            return (
+              <>
+                <MoreIcon />
+                <Text style={getStyle(color)}>{Config.i18n('moreTitle')}</Text>
+              </>
+            )
+        }
+      },
+      tabBarOnPress:
+        route.name === 'More' &&
+        ((props: DrawerNavigationProp<{}>) => props.openDrawer())
+    })}>
     <TabNav.Screen name="AllStoresList" component={AllStoresList} />
     <TabNav.Screen name="StoresMap" component={StoresMap} />
     <TabNav.Screen name="AllFavorites" component={AllFavorites} />
@@ -131,104 +192,17 @@ const HomeNav = () => (
     <TabNav.Screen name="More" component={() => null} />
   </TabNav.Navigator>
 )
-const config = [
-  {
-    AllStoresList: {
-      screen: AllStoresList,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <StoreListActive /> : <StoreListInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('listTab')}
-              </Text>
-            </>
-          )
-        }
-      }
-    },
-    StoresMap: {
-      screen: StoresMap,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <MapActive /> : <MapInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('mapTab')}
-              </Text>
-            </>
-          )
-        }
-      }
-    },
-    AllFavorites: {
-      screen: AllFavorites,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <FavouriteActive /> : <FavouriteInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('likeTab')}
-              </Text>
-            </>
-          )
-        }
-      }
-    },
-    AllReceipts: {
-      screen: AllReceipts,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <StoreActive /> : <StoreInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('purchaseTab')}
-              </Text>
-            </>
-          )
-        }
-      }
-    },
-    More: {
-      screen: () => null,
-      navigationOptions: {
-        tabBarLabel: (props: {tintColor: string}) => {
-          return (
-            <>
-              <MoreIcon />
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('moreTitle')}
-              </Text>
-            </>
-          )
-        },
-        tabBarOnPress: (props: {navigation: Navigation<{}>}) =>
-          props.navigation.openDrawer()
-      }
-    }
-  },
-  {
-    tabBarOptions: {
-      activeTintColor: Styles.colors.medBlue1,
-      inactiveTintColor: Styles.colors.midGrey4,
-      // showLabel: false,
-      showIcon: false,
-      labelStyle: {
-        // fontFamily: Styles.fonts.awesomeSolid
-      },
-      tabStyle: {
-        justifyContent: 'center',
-        alignItems: 'center'
-      }
-    }
-  }
-]
 
-const DrawerNav = createDrawerNavigator()
+export type DrawerNavParamList = {
+  Profile: {}
+  Settings: {}
+  CustomerSupport: {}
+  HowToUse: {}
+  Faq: {}
+  AboutDamogo: {}
+  Signout: {}
+}
+const DrawerNav = createDrawerNavigator<DrawerNavParamList>()
 const MainDrawer = () => (
   <DrawerNav.Navigator drawerContent={SideDrawer}>
     <DrawerNav.Screen name="Profile" component={Profile} />
@@ -240,8 +214,6 @@ const MainDrawer = () => (
     <DrawerNav.Screen name="Signout" component={SignOut} />
   </DrawerNav.Navigator>
 )
-
-const MainStack = createStackNavigator()
 
 const getStyle = (color: string): TextStyle => ({
   fontWeight: 'bold',

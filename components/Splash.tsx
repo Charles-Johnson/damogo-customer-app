@@ -5,10 +5,11 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import SplashScreenSvg from '../assets/svgs/splashScreen.svg'
-import {Navigation} from './StoreOffers'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../App'
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: StackNavigationProp<MainStackParamList, 'Splash'>
 }
 
 export default class Splash extends React.Component<Props> {

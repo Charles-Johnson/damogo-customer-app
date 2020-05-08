@@ -14,7 +14,14 @@ import Analytics from 'appcenter-analytics'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
-import {Navigation} from './StoreOffers'
+import {
+  DrawerContentComponentProps,
+  DrawerContentOptions
+} from '@react-navigation/drawer'
+import {NavigationHelpers} from '@react-navigation/native'
+import {DrawerNavigationEventMap} from '@react-navigation/drawer/lib/typescript/src/types'
+
+type NavigationProp = DrawerContentComponentProps<DrawerContentOptions>
 
 type NavigationIconNames =
   | 'Settings'
@@ -53,7 +60,10 @@ const drawerLabels = {
 function gotoDrawerRoute(
   inRoute: string,
   inName: string,
-  navigation: Navigation<{}>
+  navigation: NavigationHelpers<
+    Record<string, object | undefined>,
+    DrawerNavigationEventMap
+  >
 ) {
   Analytics.trackEvent('Drawer Go To', {To: inName})
 
@@ -74,7 +84,10 @@ function gotoLink(inLink: string) {
 
 const DrawerItem = (
   inName: NavigationIconNames,
-  navigation: Navigation<{}>
+  navigation: NavigationHelpers<
+    Record<string, object | undefined>,
+    DrawerNavigationEventMap
+  >
 ) => {
   const thisName = drawerLabels[inName]
 
@@ -165,7 +178,7 @@ const shareApp = async () => {
   }
 }
 
-export const SideDrawer = ({navigation}: {navigation: Navigation<{}>}) => {
+export const SideDrawer = (props: NavigationProp) => {
   // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
   const [profilePic, profileName, profileEmail, editLink] = Config.profile
@@ -179,7 +192,7 @@ export const SideDrawer = ({navigation}: {navigation: Navigation<{}>}) => {
           gotoDrawerRoute(
             'Profile',
             Config.i18n('drawerItemProfile'),
-            navigation
+            props.navigation
           )
       ]
     : [
@@ -188,7 +201,7 @@ export const SideDrawer = ({navigation}: {navigation: Navigation<{}>}) => {
         Config.i18n('drawerGuestEmail'),
         () => {
           Config.log(5, 'SideDrawer: render: editLink: blank!')
-          navigation.navigate('Login')
+          props.navigation.navigate('Login')
         }
       ]
 
@@ -223,11 +236,11 @@ export const SideDrawer = ({navigation}: {navigation: Navigation<{}>}) => {
         <ScrollView contentContainerStyle={{flexGrow: 1}}>
           <View style={styles.upperDrawers}>
             {/* {this.renderDrawerItem('OffersTabs')} */}
-            {DrawerItem('Settings', navigation)}
-            {DrawerItem('CustomerSupport', navigation)}
-            {DrawerItem('HowToUse', navigation)}
-            {DrawerItem('Faq', navigation)}
-            {DrawerItem('AboutDamogo', navigation)}
+            {DrawerItem('Settings', props.navigation)}
+            {DrawerItem('CustomerSupport', props.navigation)}
+            {DrawerItem('HowToUse', props.navigation)}
+            {DrawerItem('Faq', props.navigation)}
+            {DrawerItem('AboutDamogo', props.navigation)}
             {DrawerLink('TermsConditions', 'TC')}
             {DrawerLink('PrivacyPolicy', 'PP')}
 
@@ -269,9 +282,9 @@ export const SideDrawer = ({navigation}: {navigation: Navigation<{}>}) => {
                   ? gotoDrawerRoute(
                       'SignOut',
                       Config.i18n('drawerItemSignOut'),
-                      navigation
+                      props.navigation
                     )
-                  : navigation.navigate('Login')
+                  : props.navigation.navigate('Login')
               }>
               <View style={styles.drawerItemIconWrapper}>
                 <DGText style={styles.drawerItemIcon}>
