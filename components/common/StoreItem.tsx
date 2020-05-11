@@ -19,7 +19,9 @@ import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import ShareIcon from '../../assets/svgs/ShareIcon.svg'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList} from '../../App'
+import {TabNavParamList, MainStackParamList} from '../../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 type TabNavRoute =
   | 'AllStoresList'
@@ -34,7 +36,10 @@ type Props<T extends TabNavRoute> = {
   onLongPress?: () => void
   rightIcon?: ReactNode
   favorites?: boolean
-  navigation: BottomTabNavigationProp<TabNavParamList, T>
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList, T>,
+    StackNavigationProp<MainStackParamList>
+  >
 }
 const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
   const {item, leftIcon, rightIcon, onLongPress, favorites} = props

@@ -22,10 +22,15 @@ import HomeNavHeader from './common/HomeNavHeader'
 import FilterIcon from '../assets/svgs/equalizer-line.svg'
 import SearchIcon from '../assets/svgs/search.svg'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 export default class AllStoresList extends React.Component<{
-  navigation: BottomTabNavigationProp<TabNavParamList, 'AllStoresList'>
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList, 'AllStoresList'>,
+    StackNavigationProp<MainStackParamList>
+  >
 }> {
   state = {
     refreshing: false,

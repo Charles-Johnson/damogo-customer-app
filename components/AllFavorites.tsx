@@ -21,7 +21,9 @@ import DraggableFlatList from './common/DraggableList'
 import {useEffectDeep} from './hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 type listItemProps = {
   item: Store
@@ -35,7 +37,10 @@ const tabs: Tab[] = [
 ]
 // Display component for choosing a number.
 const AllFavorites = (props: {
-  navigation: BottomTabNavigationProp<TabNavParamList, 'AllFavorites'>
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList, 'AllFavorites'>,
+    StackNavigationProp<MainStackParamList>
+  >
 }) => {
   const [refreshing, setRefreshing] = useState(false)
   const [editMode, setEditMode] = useState(false)
