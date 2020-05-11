@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Image, TouchableOpacity, ViewStyle} from 'react-native'
+import {View, Image, TouchableOpacity, ViewStyle, StyleProp} from 'react-native'
 
 import Styles from './Styles'
 import DGText from './DGText'
@@ -56,16 +56,19 @@ const NavIcon = (
 
 type CustomHeader = {icon: string; onPress: () => void}
 
-const Header = <T extends 'back' | 'drawer' | CustomHeader>(props: {
+const Header = <
+  T extends 'back' | 'drawer' | CustomHeader,
+  U extends never
+>(props: {
   left: T
   right?: {icon: string; onPress: () => void}
   title?: string
-  titleStyle: ViewStyle
-  addUnderHeader: JSX.Element
+  titleStyle?: StyleProp<ViewStyle>
+  addUnderHeader?: JSX.Element
   navigation: T extends 'drawer'
-    ? DrawerNavigationProp<{}>
+    ? DrawerNavigationProp<{[k in U]: object}, U>
     : T extends 'back'
-    ? StackNavigationProp<{}>
+    ? StackNavigationProp<{[k in U]: object}, U>
     : undefined
 }) => {
   const {left, right, title, titleStyle, addUnderHeader, navigation} = props

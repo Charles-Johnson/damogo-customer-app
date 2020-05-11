@@ -16,14 +16,12 @@ import ApiConn from './services/ApiConn'
 
 import {Store} from './models'
 
-import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
 import DraggableFlatList from './common/DraggableList'
 import {useEffectDeep} from './hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
-type Props = {
-  navigation: Navigation<{}>
-}
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {TabNavParamList} from '../App'
 
 type listItemProps = {
   item: Store
@@ -36,7 +34,9 @@ const tabs: Tab[] = [
   {label: Config.i18n('nearestStoreTabLabel'), value: 'label'}
 ]
 // Display component for choosing a number.
-const AllFavorites = (props: Props) => {
+const AllFavorites = (props: {
+  navigation: BottomTabNavigationProp<TabNavParamList, 'AllFavorites'>
+}) => {
   const [refreshing, setRefreshing] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const [screenFocused, setScreenFocused] = useState(true)
@@ -74,11 +74,11 @@ const AllFavorites = (props: Props) => {
   useEffect(() => {
     Config.log(3, 'AllFavorites: componentDidMount.')
 
-    const focusListener = navigation.addListener('willFocus', () => {
+    const removeFocusListener = navigation.addListener('focus', () => {
       setScreenFocused(true)
       favoritesFocused()
     })
-    const didBlurListener = navigation.addListener('didBlur', () => {
+    const removeBlurListener = navigation.addListener('blur', () => {
       setScreenFocused(false)
     })
 
@@ -88,8 +88,8 @@ const AllFavorites = (props: Props) => {
     }
     return () => {
       Config.log(3, 'AllFavorites: componentWillUnmount.')
-      focusListener && focusListener.remove()
-      didBlurListener && didBlurListener.remove()
+      removeFocusListener && removeFocusListener()
+      removeBlurListener && removeBlurListener()
     }
   }, [])
   useEffect(() => {
@@ -129,11 +129,7 @@ const AllFavorites = (props: Props) => {
                 'AllFavorites: componentDidMount: Not logged in, pressed Login!'
               )
 
-              Config.mainNavigation &&
-                Config.mainNavigation.reset(
-                  [NavigationActions.navigate({routeName: 'Login'})],
-                  0
-                )
+              props.navigation.navigate('Login')
             }
           }
         ]
@@ -182,7 +178,7 @@ const AllFavorites = (props: Props) => {
               drag()
             }
           }}
-          {...{item, navigation}}
+          {...{item, ...props}}
           rightIcon={renderRightTopIcon()}
           leftIcon={<Favourites style={styles.favoritesWrapper} store={item} />}
           favorites={true}

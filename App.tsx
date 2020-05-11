@@ -49,6 +49,7 @@ import MapInactive from './assets/svgs/map-pin-line.svg'
 import StoreActive from './assets/svgs/store-fill.svg'
 import StoreInactive from './assets/svgs/store-line.svg'
 import MoreIcon from './assets/svgs/more-fill.svg'
+import {WeeklySchedule} from './components/models/Store'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab' // This one is just annoying.
@@ -72,7 +73,9 @@ export default class App extends Component {
           barStyle={'light-content'}
         />
         <NavigationContainer>
-          <MainStack.Navigator initialRouteName="Splash">
+          <MainStack.Navigator
+            initialRouteName="Splash"
+            screenOptions={{headerShown: false}}>
             <MainStack.Screen name="Splash" component={Splash} />
             {Config.sessionToken || (
               <MainStack.Screen name="Carousel" component={Carousel} />
@@ -106,18 +109,42 @@ export type MainStackParamList = {
   Signup: {}
   HomeNav: {}
   MainDrawer: {}
-  StoreOffers: {}
-  OfferDetail: {}
-  DGFirstData: {}
+  StoreOffers: {store_id: number}
+  OfferDetail:
+    | {
+        type: 'RECEIPT'
+        receipt_code: string
+        action?: 'REVIEW'
+      }
+    | {
+        type: 'BROWSE'
+        store_id: number
+        product_id: number
+        sell_by_date: string
+        refreshStoreOffers: () => void
+        pickupSchedule: WeeklySchedule
+      }
+  DGFirstData: {
+    failure: () => void
+    success: () => void
+    order: {
+      offer_qty: number
+      product_name: string
+      total_price: number
+      receipt_code: string
+      cust_name: string | null | undefined
+      cust_phone: string | null | undefined
+      cust_email: string | null | undefined
+      store_name: string
+      store_id: number
+      product_id: number
+    }
+    goBack: () => void
+    type: 1 | 0
+  }
 }
 
 const MainStack = createStackNavigator<MainStackParamList>()
-
-export const safeAreaify = (screen: JSX.Element): JSX.Element => (
-  <SafeAreaView style={{flex: 1, backgroundColor: Styles.colors.medBlue1}}>
-    {screen}
-  </SafeAreaView>
-)
 
 export type TabNavParamList = {
   AllStoresList: {}
@@ -194,7 +221,7 @@ const HomeNav = () => (
 )
 
 export type DrawerNavParamList = {
-  Profile: {}
+  Profile: {name: string}
   Settings: {}
   CustomerSupport: {}
   HowToUse: {}

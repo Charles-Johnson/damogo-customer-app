@@ -29,38 +29,15 @@ import {UnitOptions} from './common/Lang'
 import Store, {displayScheduledTime, WeeklySchedule} from './models/Store'
 import {StoreSummary} from './models/StoreSummary'
 import {phoneLinkHandler} from './services/PhoneLink'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../App'
+import {RouteProp} from '@react-navigation/native'
 
 export type Listener = {remove: () => void}
-export type Navigation<T> = {
-  state: {
-    params: T
-  }
-  navigate: (route: Route, params?: object) => void
-  replace: (route: Route, params?: object) => void
-  addListener: (
-    event: 'willFocus' | 'didFocus' | 'willBlur' | 'didBlur',
-    callBack: () => void
-  ) => Listener
-  goBack: () => void
-  openDrawer: () => void
-  reset<U>(
-    actions: {type: 'Navigation/NAVIGATE'; routeName: string; params?: U}[],
-    key: number
-  ): void
-  dispatch<U>(action: Action<U>): void
-}
-
-type Route =
-  | 'OfferDetail'
-  | 'StoresMap'
-  | 'StoreOffers'
-  | 'DGFirstData'
-  | 'EmailLogin'
-  | 'TermsConditions'
-  | 'PrivacyPolicy'
 
 type Props = {
-  navigation: Navigation<{store_id: number}>
+  navigation: StackNavigationProp<MainStackParamList, 'StoreOffers'>
+  route: RouteProp<MainStackParamList, 'StoreOffers'>
 }
 
 type State = {
@@ -82,7 +59,7 @@ export default class StoreOffers extends React.Component<Props, State> {
     directionAndroidModal: false
   }
 
-  store_id = this.props.navigation.state.params.store_id
+  store_id = this.props.route.params.store_id
 
   storeAndOffers?: StoreOffersType
   total_offers = 0
@@ -614,7 +591,11 @@ export default class StoreOffers extends React.Component<Props, State> {
           {this.state.toastVisible ? (
             <DGToastMessage message={this.state.toastMessage} />
           ) : null}
-          <Header left="back" title={Config.i18nName(store.store_name)} />
+          <Header
+            left="back"
+            title={Config.i18nName(store.store_name)}
+            navigation={this.props.navigation}
+          />
           {store.cca2 !== 'ID' && (
             <Modal
               animationType="fade"

@@ -16,17 +16,17 @@ import DGToastMessage from './common/DGToastMessage'
 import {Store} from './models'
 
 import ApiConn from './services/ApiConn'
-import {Navigation, Listener} from './StoreOffers'
+import {Listener} from './StoreOffers'
 import StoreItem from './common/StoreItem'
 import HomeNavHeader from './common/HomeNavHeader'
 import FilterIcon from '../assets/svgs/equalizer-line.svg'
 import SearchIcon from '../assets/svgs/search.svg'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {TabNavParamList} from '../App'
 
-type Props = {
-  navigation: Navigation<{}>
-}
-
-export default class AllStoresList extends React.Component<Props> {
+export default class AllStoresList extends React.Component<{
+  navigation: BottomTabNavigationProp<TabNavParamList, 'AllStoresList'>
+}> {
   state = {
     refreshing: false,
     refreshToggle: false,
@@ -36,11 +36,14 @@ export default class AllStoresList extends React.Component<Props> {
     toastVisible: false,
     toastMessage: ''
   }
-  blurListener: Listener = this.props.navigation.addListener('willBlur', () => {
-    this.backHandler && this.backHandler.remove()
-  })
-  focusListener: Listener = this.props.navigation.addListener(
-    'didFocus',
+  removeBlurListener: () => void = this.props.navigation.addListener(
+    'blur',
+    () => {
+      this.backHandler && this.backHandler.remove()
+    }
+  )
+  removeFocusListener: () => void = this.props.navigation.addListener(
+    'focus',
     () => {
       this.backHandler = BackHandler.addEventListener(
         'hardwareBackPress',
@@ -86,8 +89,8 @@ export default class AllStoresList extends React.Component<Props> {
   componentWillUnmount() {
     Config.log(3, 'AllStoresList: componentWillUnmount.')
     this.backHandler && this.backHandler.remove()
-    this.blurListener && this.blurListener.remove()
-    this.focusListener && this.focusListener.remove()
+    this.removeBlurListener && this.removeBlurListener()
+    this.removeFocusListener && this.removeFocusListener()
     Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
   }
 
@@ -146,7 +149,6 @@ export default class AllStoresList extends React.Component<Props> {
   }
 
   render() {
-    const {navigation} = this.props
     Config.log(5, 'AllStoresList: render,')
 
     return (
@@ -185,7 +187,7 @@ export default class AllStoresList extends React.Component<Props> {
             <FlatList
               style={styles.flatList}
               data={Config.allOffers}
-              renderItem={({item}) => <StoreItem {...{item, navigation}} />}
+              renderItem={({item}) => <StoreItem {...{item, ...this.props}} />}
               keyExtractor={(store: Store) => store.store_id.toString()}
               extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={this.refreshList} // For pull-down refreshing.

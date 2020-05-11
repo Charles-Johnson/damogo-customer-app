@@ -8,27 +8,13 @@ import DGWebView from './DGWebView'
 import Header from './Header'
 
 import sha256 from '../services/SHA256'
-import {Navigation} from '../StoreOffers'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../../App'
+import {RouteProp} from '@react-navigation/native'
 
 type Props = {
-  navigation: Navigation<{
-    failure: () => void
-    success: () => void
-    order: {
-      offer_qty: number
-      product_name: string
-      total_price: number
-      receipt_code: string
-      cust_name: string | null | undefined
-      cust_phone: string | null | undefined
-      cust_email: string | null | undefined
-      store_name: string
-      store_id: number
-      product_id: number
-    }
-    goBack: () => void
-    type: 1 | 0
-  }>
+  navigation: StackNavigationProp<MainStackParamList, 'DGFirstData'>
+  route: RouteProp<MainStackParamList, 'DGFirstData'>
 }
 
 type FirstDataParams =
@@ -56,9 +42,7 @@ export default class DGFirstData extends React.Component<Props> {
   failure = () => {
     Config.log(1, 'DGFirstData: failure.')
 
-    if (this.props.navigation.state.params.failure) {
-      this.props.navigation.state.params.failure()
-    }
+    this.props.route.params.failure()
     this.props.navigation.goBack()
 
     return true // Need this for the BackHandler to not propagate.
@@ -105,12 +89,9 @@ export default class DGFirstData extends React.Component<Props> {
       if (urlArr[0].indexOf('paySuccess.php') > -1) {
         Config.log(3, 'DGFirstData: onNavigationStateChange: Payment received!')
 
-        if (
-          !this.paymentResultHandled &&
-          this.props.navigation.state.params.success
-        ) {
+        if (!this.paymentResultHandled && this.props.route.params.success) {
           this.paymentResultHandled = true
-          this.props.navigation.state.params.success()
+          this.props.route.params.success()
           this.props.navigation.goBack()
         }
       } else if (urlArr[0].indexOf('payFailure.php') > -1) {
@@ -119,12 +100,9 @@ export default class DGFirstData extends React.Component<Props> {
           'DGFirstData: onNavigationStateChange: Bad payment received.'
         )
 
-        if (
-          !this.paymentResultHandled &&
-          this.props.navigation.state.params.failure
-        ) {
+        if (!this.paymentResultHandled && this.props.route.params.failure) {
           this.paymentResultHandled = true
-          this.props.navigation.state.params.failure()
+          this.props.route.params.failure()
           this.props.navigation.goBack()
         }
       }
@@ -150,7 +128,7 @@ export default class DGFirstData extends React.Component<Props> {
       Config.log(5, 'DGFirstData: render: Using test keys.')
     }
 
-    const inOrder = this.props.navigation.state.params.order || null
+    const inOrder = this.props.route.params.order || null
 
     let newItem = ''
     const nameSplit = inOrder.store_name.split('/')
@@ -190,7 +168,7 @@ export default class DGFirstData extends React.Component<Props> {
     let newCardSelect = '00'
     // let newCardSelect = '09:01:02:03:04:05:07:12';  // Cards are colon-delimited.
     // let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
-    if (this.props.navigation.state.params.type === 1) {
+    if (this.props.route.params.type === 1) {
       newCardSelect = '09'
     }
 
@@ -250,8 +228,9 @@ export default class DGFirstData extends React.Component<Props> {
           title={Config.i18n('buttonBuy')}
           left={{
             icon: '\uf053',
-            onPress: this.props.navigation.state.params.goBack
+            onPress: this.props.route.params.goBack
           }}
+          navigation={undefined}
         />
         <DGWebView
           // source={{ uri: 'https://www.google.com/' }}

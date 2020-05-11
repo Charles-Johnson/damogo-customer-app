@@ -1,7 +1,7 @@
 import React from 'react'
 import {View, Alert} from 'react-native'
 
-import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
+import {GoogleSignin} from '@react-native-community/google-signin'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -11,10 +11,20 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import Notifications from './services/Notifications'
 import firebase from 'react-native-firebase'
+import {DrawerNavigationProp} from '@react-navigation/drawer'
+import {DrawerNavParamList} from '../App'
 
-export default class SignOut extends React.Component {
-  constructor() {
-    super()
+type Props = {
+  navigation: DrawerNavigationProp<DrawerNavParamList, 'Signout'>
+}
+
+type State = {
+  refreshing: boolean
+}
+
+export default class SignOut extends React.Component<Props, State> {
+  constructor(props: Props) {
+    super(props)
 
     this.state = {
       refreshing: false // For spinner while logging out.
@@ -75,10 +85,7 @@ export default class SignOut extends React.Component {
               // Config.mainNavigation.dispatch(resetAction);
 
               // This one works.
-              Config.mainNavigation.reset(
-                [NavigationActions.navigate({routeName: 'Splash'})],
-                0
-              )
+              this.props.navigation.navigate('Splash')
             }
           }
         ],

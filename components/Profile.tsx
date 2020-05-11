@@ -1,13 +1,8 @@
 import React from 'react'
 import {
   StyleSheet,
-  // KeyboardAvoidingView,
   View,
   ScrollView,
-  // Text,
-  // TextInput,
-  // Image,
-  // TouchableOpacity,
   Dimensions,
   Alert,
   BackHandler
@@ -21,21 +16,35 @@ import Header from './common/Header'
 import LoadingPopup from './common/LoadingPopup'
 import DGTextInput from './common/DGTextInput'
 import DGButton from './common/DGButton'
-import DGUploadedImage from './common/DGUploadedImage'
 
 import ApiConn from './services/ApiConn'
+import {DrawerNavigationProp} from '@react-navigation/drawer'
+import {DrawerNavParamList} from '../App'
+import {RouteProp} from '@react-navigation/native'
 
-export default class Profile extends React.Component {
+type Props = {
+  navigation: DrawerNavigationProp<DrawerNavParamList, 'Profile'>
+  route: RouteProp<DrawerNavParamList, 'Profile'>
+}
+
+type State = {
+  refreshing: boolean
+  name?: string
+  phone?: string
+  image_path?: string
+}
+
+export default class Profile extends React.Component<Props, State> {
   static navigationOptions = {header: null}
-
-  constructor(props) {
+  changesMade: boolean
+  constructor(props: Props) {
     super(props)
 
     this.state = {
       // Fill with values from Config.
-      name: Config.profile.name,
-      phone: Config.profile.phone,
-      image_path: Config.profile.image_path,
+      name: (Config.profile && Config.profile.name) || undefined,
+      phone: (Config.profile && Config.profile.phone) || undefined,
+      image_path: (Config.profile && Config.profile.image_path) || undefined,
 
       refreshing: false // For spinner while saving template.
     }
@@ -85,7 +94,7 @@ export default class Profile extends React.Component {
     return true // Need this for the BackHandler to not propagate.
   }
 
-  handleNewPic(inPic) {
+  handleNewPic(inPic: {uri: string; fileName: string}) {
     Config.log(5, 'Profile: handleNewPic: inPic:', inPic)
 
     this.changesMade = true
@@ -95,12 +104,12 @@ export default class Profile extends React.Component {
         Config.log(
           5,
           'Profile: changeImage: SUCCESS. New image URL: ',
-          results[0]
+          (results as string[])[0]
         )
 
         this.setState({
           refreshing: false,
-          image_path: results[0]
+          image_path: (results as string[])[0]
         })
 
         // this.props.navigation.goBack();  // Go back to the template list!
@@ -127,10 +136,7 @@ export default class Profile extends React.Component {
             Config.i18n('alertProfileSavedText')
           )
           // this.props.navigation.navigate("Splash");
-          Config.mainNavigation.reset(
-            [NavigationActions.navigate({routeName: 'Splash'})],
-            0
-          )
+          this.props.navigation.navigate('Splash')
         })
         .catch(error => {
           Analytics.trackEvent('ERROR', {
@@ -169,13 +175,13 @@ export default class Profile extends React.Component {
       loadingIcon = <LoadingPopup />
     }
 
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
     Config.log(5, 'Profile: render: thisName:', thisName)
 
     let thisPic = Config.images.logoGreyBlue
     if (this.state.image_path !== '' && this.state.image_path !== null) {
       thisPic = {uri: Config.apiUrl + this.state.image_path}
-    } else if (Config.profile.image_path) {
+    } else if (Config.profile && Config.profile.image_path) {
       thisPic = {uri: Config.apiUrl + Config.profile.image_path}
     }
     Config.log(5, 'Profile: render: thisPic:', thisPic)
@@ -184,20 +190,19 @@ export default class Profile extends React.Component {
     const fullWidth = Dimensions.get('window').width //full width
 
     return (
-      // <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Styles.colors.backgroundWhite, }} behavior="position">
-      <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+      <View style={Styles.common.mainContainer}>
         <Header
-          style={styles.headerText}
           title={thisName}
           left={{icon: '\uf053', onPress: this.handleBackPress}}
+          navigation={undefined}
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
-          <View style={[Styles.common.mainBody, styles.mainBody]}>
+          <View style={Styles.common.mainBody}>
             <View style={styles.inputsWrapper}>
               <DGTextInput
                 style={styles.inputText}
                 placeholder={Config.i18n('placeholderName')}
-                onChangeText={inStr => {
+                onChangeText={(inStr: string) => {
                   this.changesMade = true
                   this.setState({name: inStr})
                 }}
@@ -217,13 +222,6 @@ export default class Profile extends React.Component {
                                 textContentType='telephoneNumber'
                                 maxLength={20}
                             /> */}
-              {/* {this.renderStandardInput("Store", "user_name", false)}
-                            {this.renderStandardInput("Owner", "owner_name")}
-                            {this.renderStandardInput("Address", "postal_address")}
-                            {this.renderStandardInput("Phone", "phone_num")}
-                            {this.renderStandardInput("Web", "homepage")}
-                            {this.renderStandardInput("Days", "open_days")}
-                            {this.renderStandardInput("Hours", "open_hours")} */}
               <DGButton
                 style={styles.buttonWrapper}
                 text={Config.i18n('buttonSaveProfile')}
