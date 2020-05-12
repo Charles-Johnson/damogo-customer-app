@@ -11,7 +11,7 @@ export const phoneLinkHandler = (phone_num: string, store: StoreSummary) => {
       ? 'https://wa.me/'
       : Platform.OS === 'android'
       ? 'tel:'
-      : 'telprompt:') + phone_num.replace(/\D+/g, '')
+      : 'telprompt:') + phone_num
   Linking.openURL(handledUrl).catch(err => {
     trackEvent('ERROR', {'Call clicked': JSON.stringify(err)})
     Config.log(3, 'Catched openURL url: ', err)
@@ -20,7 +20,7 @@ export const phoneLinkHandler = (phone_num: string, store: StoreSummary) => {
 
 export const smsLinkHandler = (phone_num: string) => {
   trackEvent('SMS clicked', {'Phone Number': phone_num})
-  const handledUrl = 'sms:' + phone_num.replace(/\D+/g, '')
+  const handledUrl = 'sms:' + phone_num
   Linking.openURL(handledUrl).catch(err => {
     trackEvent('ERROR', {'Call clicked': JSON.stringify(err)})
     Config.log(3, 'Catched openURL url: ', err)

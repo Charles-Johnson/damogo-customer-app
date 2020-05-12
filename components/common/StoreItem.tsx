@@ -90,7 +90,7 @@ const StoreItem = (props: Props) => {
               <>
                 <MapIcon width={12} height={12} style={styles.mapIcon} />
                 <View style={{flexDirection: 'column'}}>
-                  {arrayNeighborhood.map(idString => {
+                  {arrayNeighborhood.map((idString:string) => {
                     return (
                       <DGText
                         key={idString + item.store_id}

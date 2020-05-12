@@ -726,7 +726,7 @@ const OrderButton = (props: {
         </View>
       )}
       <View style={styles.productBuyButtonView}>
-        {offer.store.pilot ? (
+        {offer.store.pilot || offer.store.store_type === 'SHAR' ? (
           <DGButton
             style={[
               styles.productBuyButton,
