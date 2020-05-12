@@ -60,7 +60,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
     // sign in => allow notification => receive user and go on
   }
 
-  resetToDrawer = () => {
+  navigateToHomeNav = () => {
     this.props.navigation.navigate('HomeNav')
   }
 
@@ -83,10 +83,9 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
 
           await ApiConn.loadFavorites() // Load the user favorites.
 
-          // await ApiConn.loadNews();
-          // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
+          this.setState({requestLoading: false, modal: true}) // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-          this.resetToDrawer()
+          this.navigateToHomeNav()
 
           // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
         } else {

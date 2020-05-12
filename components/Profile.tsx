@@ -142,8 +142,7 @@ export default class Profile extends React.Component<Props, State> {
             Config.i18n('alertProfileSavedTitle'),
             Config.i18n('alertProfileSavedText')
           )
-          // this.props.navigation.navigate("Splash");
-          this.props.navigation.navigate('Splash')
+          this.props.navigation.goBack()
         })
         .catch(error => {
           Analytics.trackEvent('ERROR', {

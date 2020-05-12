@@ -84,7 +84,7 @@ export default class SignOut extends React.Component<Props, State> {
               this.setState({refreshing: false})
 
               // This one works.
-              this.props.navigation.navigate('Splash')
+              this.props.navigation.navigate('Login')
             }
           }
         ],
