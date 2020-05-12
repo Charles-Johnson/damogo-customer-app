@@ -239,7 +239,7 @@ const lang: {
     filterModalShowNeighborhood: 'By neighborhood',
     filterOption: {
       REST: 'RESTAURANT',
-      GROC: 'COFFEE',
+      GROC: 'GROCERY',
       COFF: 'COFFEE',
       BAKE: 'BAKERY',
       SHAR: 'SHARER'

@@ -144,7 +144,9 @@ class Config {
       // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
 
       try {
-        this.geolocationRequest()
+        this.androidCheckOrRequest().then(async () => {
+          await this.geolocationRequest()
+        })
         this.initialCC = getCountryCC()
         let allNeigborhoods = await ApiConn.getNeighborhoods()
         this.neighborhoodById = allNeigborhoods.reduce(

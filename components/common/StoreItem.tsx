@@ -51,7 +51,9 @@ const StoreItem = (props: Props) => {
           height={scaledSize(14, {maxDiff: 1})}
         />
         <DGText style={styles.tileStoreHoursText}>
-          {store.displayOpeningTime(Config)}
+          {store.store_type === 'SHAR'
+            ? Config.i18n('whatsappSharer')
+            : store.displayOpeningTime(Config)}
         </DGText>
       </>
     ) : null
@@ -90,7 +92,10 @@ const StoreItem = (props: Props) => {
                 <View style={{flexDirection: 'column'}}>
                   {arrayNeighborhood.map(idString => {
                     return (
-                      <DGText style={styles.locationName} numberOfLines={1}>
+                      <DGText
+                        key={idString + item.store_id}
+                        style={styles.locationName}
+                        numberOfLines={1}>
                         {(Config.neighborhoodById &&
                           Config.neighborhoodById[parseInt(idString)][
                             Config.lang === 'ko' ? 'name_ko' : 'name_en'
