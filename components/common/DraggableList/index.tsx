@@ -7,8 +7,7 @@ import {
   findNodeHandle,
   ViewStyle,
   FlatList as RNFlatList,
-  NativeScrollEvent,
-  StyleProp
+  NativeScrollEvent
 } from 'react-native'
 import {
   PanGestureHandler,
