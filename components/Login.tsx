@@ -10,7 +10,8 @@ import {
   ScrollView,
   Dimensions,
   TextStyle,
-  Linking
+  Linking,
+  ViewStyle
 } from 'react-native'
 
 import Analytics from 'appcenter-analytics'
@@ -25,6 +26,7 @@ import {scaledSize} from './damogo-ui/sizeUtils'
 import Disclaimer from './damogo-ui/Disclaimer'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from '../App'
+import {useSafeArea} from 'react-native-safe-area-context'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
@@ -41,8 +43,8 @@ type State = {
   email: string
 }
 
-class Login extends React.Component<Props, State> {
-  constructor(props: Props) {
+class Login extends React.Component<Props & {style: ViewStyle}, State> {
+  constructor(props: Props & {style: ViewStyle}) {
     super(props)
 
     this.state = {
@@ -168,7 +170,12 @@ class Login extends React.Component<Props, State> {
       const keyboardAvoid = Platform.OS === 'ios'
 
       return (
-        <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+        <View
+          style={[
+            Styles.common.mainContainer,
+            styles.mainContainer,
+            this.props.style
+          ]}>
           <ScrollView
             contentContainerStyle={{flexGrow: 1}}
             style={{width: '100%'}}
@@ -239,7 +246,8 @@ class Login extends React.Component<Props, State> {
 }
 
 export default (props: Props) => {
-  return <Login {...props} />
+  const {top: paddingTop} = useSafeArea()
+  return <Login style={{paddingTop}} {...props} />
 }
 
 const styles = StyleSheet.create({
