@@ -23,7 +23,7 @@ import {TabNavParamList, MainStackParamList} from '../../App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-type TabNavRoute =
+export type TabNavRoute =
   | 'AllStoresList'
   | 'StoresMap'
   | 'AllFavorites'

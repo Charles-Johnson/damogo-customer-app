@@ -1,13 +1,12 @@
-import React, {Component} from 'react'
+import React, {useEffect} from 'react'
 import {YellowBox, StatusBar, Text, TextStyle} from 'react-native'
-import {NavigationContainer} from '@react-navigation/native'
+import {NavigationContainer, RouteProp} from '@react-navigation/native'
 import {SafeAreaProvider} from 'react-native-safe-area-context'
-import {createStackNavigator} from '@react-navigation/stack'
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 import {
-  createDrawerNavigator,
-  DrawerNavigationProp
-} from '@react-navigation/drawer'
+  createStackNavigator,
+  StackNavigationProp
+} from '@react-navigation/stack'
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import Config from './components/common/Config'
 import Styles from './components/common/Styles'
@@ -50,55 +49,91 @@ import StoreActive from './assets/svgs/store-fill.svg'
 import StoreInactive from './assets/svgs/store-line.svg'
 import MoreIcon from './assets/svgs/more-fill.svg'
 import {WeeklySchedule} from './components/models/Store'
+import {TabNavRoute} from './components/common/StoreItem'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab' // This one is just annoying.
 ])
 
-export default class App extends Component {
-  componentDidMount() {
-    Notifications.startListeners()
-  }
+type MainStackRoute =
+  | 'Splash'
+  | 'Carousel'
+  | 'Login'
+  | 'Signup'
+  | 'HomeNav'
+  | 'StoreOffers'
+  | 'OfferDetail'
+  | 'DGFirstData'
 
-  componentWillUnmount() {
-    Notifications.stopListeners()
-  }
+interface StackScreenProps<R extends MainStackRoute> {
+  navigation: StackNavigationProp<MainStackParamList, R>
+  route: RouteProp<MainStackParamList, R>
+}
 
-  render() {
-    Config.log(5, 'App: render.')
-    return (
-      <SafeAreaProvider>
-        <StatusBar
-          backgroundColor={Styles.colors.medBlue1}
-          barStyle={'light-content'}
+const withNotifications = <R extends MainStackRoute>(
+  component: (props: StackScreenProps<R>) => JSX.Element
+) => (props: StackScreenProps<R>) => {
+  useEffect(() => {
+    Notifications.startListeners(props.navigation)
+    return Notifications.stopListeners
+  }, []) // replaces componentDidMount and componentWillUnmount
+  return component(props)
+}
+
+const Root = () => {
+  return (
+    <MainStack.Navigator
+      initialRouteName="Splash"
+      screenOptions={{headerShown: false}}>
+      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
+      {Config.sessionToken || (
+        <MainStack.Screen
+          name="Carousel"
+          component={withNotifications(Carousel)}
         />
-        <NavigationContainer>
-          <MainStack.Navigator
-            initialRouteName="Splash"
-            screenOptions={{headerShown: false}}>
-            <MainStack.Screen name="Splash" component={Splash} />
-            {Config.sessionToken || (
-              <MainStack.Screen name="Carousel" component={Carousel} />
-            )}
-            {Config.sessionToken || (
-              <MainStack.Screen name="Login" component={Login} />
-            )}
-            {Config.sessionToken || (
-              <MainStack.Screen name="EmailLogin" component={EmailLogin} />
-            )}
-            {Config.sessionToken || (
-              <MainStack.Screen name="Signup" component={Signup} />
-            )}
-            <MainStack.Screen name="HomeNav" component={HomeNav} />
-            <MainStack.Screen name="MainDrawer" component={MainDrawer} />
-            <MainStack.Screen name="StoreOffers" component={StoreOffers} />
-            <MainStack.Screen name="OfferDetail" component={OfferDetail} />
-            <MainStack.Screen name="DGFirstData" component={DGFirstData} />
-          </MainStack.Navigator>
-        </NavigationContainer>
-      </SafeAreaProvider>
-    )
-  }
+      )}
+      {Config.sessionToken || (
+        <MainStack.Screen name="Login" component={withNotifications(Login)} />
+      )}
+      {Config.sessionToken || (
+        <MainStack.Screen
+          name="EmailLogin"
+          component={withNotifications(EmailLogin)}
+        />
+      )}
+      {Config.sessionToken || (
+        <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      )}
+      <MainStack.Screen name="HomeNav" component={withNotifications(HomeNav)} />
+      <MainStack.Screen
+        name="StoreOffers"
+        component={withNotifications(StoreOffers)}
+      />
+      <MainStack.Screen
+        name="OfferDetail"
+        component={withNotifications(OfferDetail)}
+      />
+      <MainStack.Screen
+        name="DGFirstData"
+        component={withNotifications(DGFirstData)}
+      />
+    </MainStack.Navigator>
+  )
+}
+
+export default () => {
+  Config.log(5, 'App: render.')
+  return (
+    <SafeAreaProvider>
+      <StatusBar
+        backgroundColor={Styles.colors.medBlue1}
+        barStyle={'light-content'}
+      />
+      <NavigationContainer>
+        <Root />
+      </NavigationContainer>
+    </SafeAreaProvider>
+  )
 }
 
 export type MainStackParamList = {
@@ -107,8 +142,7 @@ export type MainStackParamList = {
   Login: {}
   EmailLogin: {}
   Signup: {}
-  HomeNav: {}
-  MainDrawer: {}
+  HomeNav: {screen: TabNavRoute}
   StoreOffers: {store_id: number}
   OfferDetail:
     | {
@@ -207,39 +241,38 @@ const HomeNav = () => (
               </>
             )
         }
-      },
-      tabBarOnPress:
-        route.name === 'More' &&
-        ((props: DrawerNavigationProp<{}>) => props.openDrawer())
+      }
     })}>
     <TabNav.Screen name="AllStoresList" component={AllStoresList} />
     <TabNav.Screen name="StoresMap" component={StoresMap} />
     <TabNav.Screen name="AllFavorites" component={AllFavorites} />
     <TabNav.Screen name="AllReceipts" component={AllReceipts} />
-    <TabNav.Screen name="More" component={() => null} />
+    <TabNav.Screen name="More" component={More} />
   </TabNav.Navigator>
 )
 
-export type DrawerNavParamList = {
+export type MoreParamList = {
   Profile: {name: string}
   Settings: {}
-  CustomerSupport: {}
-  HowToUse: {}
-  Faq: {}
-  AboutDamogo: {}
-  Signout: {}
+  CustomerSupport: {name: string}
+  HowToUse: {name: string}
+  Faq: {name: string}
+  AboutDamogo: {name: string}
+  SignOut: {}
+  SideDrawer: {}
 }
-const DrawerNav = createDrawerNavigator<DrawerNavParamList>()
-const MainDrawer = () => (
-  <DrawerNav.Navigator drawerContent={SideDrawer}>
-    <DrawerNav.Screen name="Profile" component={Profile} />
-    <DrawerNav.Screen name="Settings" component={Settings} />
-    <DrawerNav.Screen name="CustomerSupport" component={CustomerSupport} />
-    <DrawerNav.Screen name="HowToUse" component={HowToUse} />
-    <DrawerNav.Screen name="Faq" component={Faq} />
-    <DrawerNav.Screen name="AboutDamogo" component={AboutDamogo} />
-    <DrawerNav.Screen name="Signout" component={SignOut} />
-  </DrawerNav.Navigator>
+const MoreStack = createStackNavigator<MoreParamList>()
+const More = () => (
+  <MoreStack.Navigator initialRouteName="SideDrawer" headerMode={'none'}>
+    <MoreStack.Screen name="SideDrawer" component={SideDrawer} />
+    <MoreStack.Screen name="Profile" component={Profile} />
+    <MoreStack.Screen name="Settings" component={Settings} />
+    <MoreStack.Screen name="CustomerSupport" component={CustomerSupport} />
+    <MoreStack.Screen name="HowToUse" component={HowToUse} />
+    <MoreStack.Screen name="Faq" component={Faq} />
+    <MoreStack.Screen name="AboutDamogo" component={AboutDamogo} />
+    <MoreStack.Screen name="SignOut" component={SignOut} />
+  </MoreStack.Navigator>
 )
 
 const getStyle = (color: string): TextStyle => ({

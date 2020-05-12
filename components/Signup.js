@@ -23,7 +23,9 @@ import Back from './common/Back'
 
 const emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
 
-export default class Login extends React.Component {
+export default props => <Login {...props} />
+
+class Login extends React.Component {
   state = {
     requestLoading: false, // Loading spinner.
     fullName: '',

@@ -1,19 +1,24 @@
 import {Alert, Platform} from 'react-native'
 
-import firebase from 'react-native-firebase'
+import firebase, {RNFirebase} from 'react-native-firebase'
 import Analytics from 'appcenter-analytics'
 
 import Config from '../common/Config'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../../App'
 
 // import apiConn from '../services/ApiConn';
 
 class Notifications {
-  subscribeToFavorites(store_id) {
+  removeNotificationDisplayedListener?: () => void
+  removeNotificationListener?: () => void
+  notificationOpenedListener?: () => void
+  subscribeToFavorites(store_id: number) {
     Config.log(5, 'Notifications: subscribeToFavorites: store_id:', store_id)
     firebase.messaging().subscribeToTopic('fav_' + store_id)
   }
 
-  unsubscribeFromFavorites(store_id) {
+  unsubscribeFromFavorites(store_id?: number | null | '') {
     Config.log(
       5,
       'Notifications: unsubscribeFromFavorites: store_id:',
@@ -132,11 +137,11 @@ class Notifications {
     firebase.notifications().android.createChannel(damogoChannel)
   }
 
-  startListeners() {
+  startListeners(navigation: StackNavigationProp<MainStackParamList>) {
     Config.log(3, 'Notifications: getDeviceToken.')
 
     // When app produces its own nofication that is shown in the status bar.
-    this.notificationDisplayedListener = firebase
+    this.removeNotificationDisplayedListener = firebase
       .notifications()
       .onNotificationDisplayed(inNotification => {
         // Process your notification as required
@@ -147,11 +152,11 @@ class Notifications {
           'Notifications: componentDidMount: onNotificationDisplayed:',
           inNotification
         )
-        this.unpackNotification(inNotification, true)
+        this.unpackNotification(inNotification, true, navigation)
       })
 
     // When app is already open.
-    this.notificationListener = firebase
+    this.removeNotificationListener = firebase
       .notifications()
       .onNotification(inNotification => {
         // Process your notification as required
@@ -163,7 +168,7 @@ class Notifications {
 
         inNotification.setSound('default') // Force to play sound or vibrate.
 
-        this.unpackNotification(inNotification, true)
+        this.unpackNotification(inNotification, true, navigation)
 
         // Normally, if the app is already open and active,
         // notifications do not appear in the status bar.
@@ -183,7 +188,7 @@ class Notifications {
         )
 
         const innerNotification = inNotification.notification
-        this.unpackNotification(innerNotification, true)
+        this.unpackNotification(innerNotification, true, navigation)
       })
 
     // When app is not running, but was opened by a notification.
@@ -205,7 +210,7 @@ class Notifications {
           const innerNotification = inNotification.notification
 
           // Config.log(5, 'Notifications: componentDidMount: getInitialNotification: Opened with notification!', action, innerNotification);
-          this.unpackNotification(innerNotification, false)
+          this.unpackNotification(innerNotification, false, navigation)
         }
       })
       .catch(error => {
@@ -227,12 +232,13 @@ class Notifications {
     Config.log(3, 'Notifications: getDeviceToken.')
 
     // Clean up -- removing listeners.
-    this.notificationDisplayedListener()
-    this.notificationListener()
-    this.notificationOpenedListener()
+    this.removeNotificationDisplayedListener &&
+      this.removeNotificationDisplayedListener()
+    this.removeNotificationListener && this.removeNotificationListener()
+    this.notificationOpenedListener && this.notificationOpenedListener()
   }
 
-  onTokenChanged(newToken) {
+  onTokenChanged(newToken: string) {
     Config.deviceToken = newToken
     // apiConn.sendToken(newToken)
     //     .then((successCode) => {
@@ -250,7 +256,7 @@ class Notifications {
   }
 
   // If you want to manually add a notification into the status bar.
-  showNotification(inNotification) {
+  showNotification(inNotification: RNFirebase.notifications.Notification) {
     Config.log(3, 'Notifications: showNotification:', inNotification)
 
     if (Platform.OS === 'android') {
@@ -262,7 +268,11 @@ class Notifications {
     firebase.notifications().displayNotification(inNotification)
   }
 
-  unpackNotification(inNotification, alreadyRunning) {
+  unpackNotification(
+    inNotification: null | undefined | RNFirebase.notifications.Notification,
+    alreadyRunning: boolean,
+    navigation: StackNavigationProp<MainStackParamList>
+  ) {
     Config.log(
       3,
       'Notifications: unpackNotification: inNotification:',
@@ -272,8 +282,8 @@ class Notifications {
       // Config.log(5, 'unpackNotification: Notification Received!');
       /* eslint no-underscore-dangle: 0 */
 
-      if (inNotification._data) {
-        if (inNotification._data.type === 'PICKEDUP') {
+      if (inNotification.data) {
+        if (inNotification.data.type === 'PICKEDUP') {
           if (alreadyRunning) {
             Alert.alert(
               Config.i18n('notificationsPickedupTitle'),
@@ -287,14 +297,14 @@ class Notifications {
                   // text: Config.i18n("notificationsPickedupButton"),
                   text: Config.i18n('alertOk'),
                   onPress: () => {
-                    Config.notifyNotificationsListeners(inNotification._data) // If OfferDetails is already open, refresh.
+                    Config.notifyNotificationsListeners(inNotification.data) // If OfferDetails is already open, refresh.
 
-                    Config.mainNavigation.navigate(
+                    navigation.navigate(
                       // Then open OfferDetails.
                       'OfferDetail',
                       {
                         type: 'RECEIPT',
-                        receipt_code: inNotification._data.receipt_code,
+                        receipt_code: inNotification.data.receipt_code,
                         action: 'REVIEW'
                       }
                     )
@@ -308,19 +318,19 @@ class Notifications {
             Config.log(
               5,
               'Notifications: unpackNotification: ' +
-                inNotification._data.type +
+                inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
             Config.notificationNavigation = () => {
-              Config.mainNavigation.navigate('OfferDetail', {
+              navigation.navigate('OfferDetail', {
                 type: 'RECEIPT',
-                receipt_code: inNotification._data.receipt_code,
+                receipt_code: inNotification.data.receipt_code,
                 action: 'REVIEW'
               })
             }
           }
         } // type === "PICKEDUP"
-        else if (inNotification._data.type === 'CANCELLED') {
+        else if (inNotification.data.type === 'CANCELLED') {
           if (alreadyRunning) {
             Alert.alert(
               Config.i18n('notificationsCancelledTitle'),
@@ -337,11 +347,11 @@ class Notifications {
                 {
                   text: Config.i18n('notificationsCancelledButton'),
                   onPress: () => {
-                    Config.notifyNotificationsListeners(inNotification._data) // If OfferDetails is already open, refresh.
+                    Config.notifyNotificationsListeners(inNotification.data) // If OfferDetails is already open, refresh.
 
-                    Config.mainNavigation.navigate('OfferDetail', {
+                    navigation.navigate('OfferDetail', {
                       type: 'RECEIPT',
-                      receipt_code: inNotification._data.receipt_code
+                      receipt_code: inNotification.data.receipt_code
                     })
                   }
                 }
@@ -353,23 +363,23 @@ class Notifications {
             Config.log(
               5,
               'Notifications: unpackNotification: ' +
-                inNotification._data.type +
+                inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
             Config.notificationNavigation = () => {
-              Config.mainNavigation.navigate('OfferDetail', {
+              navigation.navigate('OfferDetail', {
                 type: 'RECEIPT',
-                receipt_code: inNotification._data.receipt_code
+                receipt_code: inNotification.data.receipt_code
               })
             }
           }
         } // type === "CANCELLED"
-        else if (inNotification._data.type === 'NEWOFFER') {
+        else if (inNotification.data.type === 'NEWOFFER') {
           if (alreadyRunning) {
             Alert.alert(
               Config.i18n('notificationsNewOfferTitle'),
               Config.i18n('notificationsNewOfferText', [
-                Config.i18nName(inNotification._data.store_name)
+                Config.i18nName(inNotification.data.store_name)
               ]),
               [
                 {
@@ -383,10 +393,10 @@ class Notifications {
                 {
                   text: Config.i18n('notificationsNewOfferButton'),
                   onPress: () => {
-                    Config.notifyNotificationsListeners(inNotification._data) // If OfferDetails is already open, refresh.
+                    Config.notifyNotificationsListeners(inNotification.data) // If OfferDetails is already open, refresh.
 
-                    Config.mainNavigation.navigate('StoreOffers', {
-                      store_id: inNotification._data.store_id
+                    navigation.navigate('StoreOffers', {
+                      store_id: Number(inNotification.data.store_id)
                     })
                   }
                 }
@@ -398,17 +408,17 @@ class Notifications {
             Config.log(
               5,
               'Notifications: unpackNotification: ' +
-                inNotification._data.type +
+                inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
             Config.notificationNavigation = () => {
-              Config.mainNavigation.navigate('StoreOffers', {
-                store_id: inNotification._data.store_id
+              navigation.navigate('StoreOffers', {
+                store_id: Number(inNotification.data.store_id)
               })
             }
           }
         } // type === "NEWOFFER"
-        else if (inNotification._data.type === 'REMINDER') {
+        else if (inNotification.data.type === 'REMINDER') {
           if (alreadyRunning) {
             Alert.alert(
               Config.i18n('reminderAlertTitle'),
@@ -427,9 +437,9 @@ class Notifications {
                   onPress: () => {
                     // Config.notifyNotificationsListeners(inNotification._data);  // If OfferDetails is already open, refresh.
 
-                    Config.mainNavigation.navigate('OfferDetail', {
+                    navigation.navigate('OfferDetail', {
                       type: 'RECEIPT',
-                      receipt_code: inNotification._data.receipt_code
+                      receipt_code: inNotification.data.receipt_code
                     })
                   }
                 }
@@ -441,13 +451,13 @@ class Notifications {
             Config.log(
               5,
               'Notifications: unpackNotification: ' +
-                inNotification._data.type +
+                inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
             Config.notificationNavigation = () => {
-              Config.mainNavigation.navigate('OfferDetail', {
+              navigation.navigate('OfferDetail', {
                 type: 'RECEIPT',
-                receipt_code: inNotification._data.receipt_code
+                receipt_code: inNotification.data.receipt_code
               })
             }
           }
@@ -456,7 +466,12 @@ class Notifications {
     }
   }
 
-  scheduleNotification(inDateMillis, inTitle, inBody, inData) {
+  scheduleNotification(
+    inDateMillis: number,
+    inTitle: string,
+    inBody: string,
+    inData: any
+  ) {
     Config.log(
       3,
       'Notifications: scheduleNotification: inDateMillis:',

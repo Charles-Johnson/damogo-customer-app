@@ -1,7 +1,5 @@
 import React from 'react'
-import {View, Switch, Alert, StyleSheet, Platform} from 'react-native'
-
-import firebase from 'react-native-firebase'
+import {View, Switch, StyleSheet, Platform} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 import Header from './common/Header'
@@ -12,8 +10,19 @@ import LoadingPopup from './common/LoadingPopup'
 
 import ApiConn from './services/ApiConn'
 import DGLanguageToggle from './common/DGLanguageToggle'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MoreParamList} from '../App'
 
-export default class Settings extends React.Component {
+type Props = {
+  navigation: StackNavigationProp<MoreParamList, 'Settings'>
+}
+type State = {
+  enableNotifications?: boolean
+  toggleRefresh: boolean
+  refreshing: boolean
+}
+
+export default class Settings extends React.Component<Props, State> {
   static navigationOptions = {header: null}
 
   state = {
@@ -25,88 +34,7 @@ export default class Settings extends React.Component {
     toggleRefresh: false
   }
 
-  changePasswordPressed = () => {
-    Config.log(3, 'Settings: changePasswordPressed.')
-
-    if (
-      this.state.oldPassword.length < 8 ||
-      this.state.newPassword.length < 8 ||
-      this.state.confirmPassword.length < 8
-    ) {
-      Alert.alert(
-        Config.i18n('signupCheckPasswordTitle'),
-        Config.i18n('signupPasswordLength')
-      )
-    } else if (this.state.newPassword !== this.state.confirmPassword) {
-      Alert.alert(
-        Config.i18n('signupCheckPasswordTitle'),
-        Config.i18n('signupPasswordMismatch')
-      )
-    } else {
-      this.changePassword(this.state.oldPassword, this.state.newPassword)
-    }
-  }
-
-  // Per reac-native-firebase docs for updatePassword:
-  // Important: this is a security sensitive operation that requires the user to have recently signed in.
-  // If this requirement isn't met, ask the user to authenticate again and then call User#reauthenticateWithCredential.
-  reauthenticate = currentPassword => {
-    var user = firebase.auth().currentUser
-    // console.log('       user:', user)
-    // user.providerData.forEach(function(profile) {
-    //   console.log('  providerId:', profile.providerId)
-    // })
-    // var cred = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
-    // return user.reauthenticateWithCredential(cred);
-  }
-
-  changePassword = (currentPassword, newPassword) => {
-    Config.log(3, 'Settings: changePassword.')
-
-    this.reauthenticate(currentPassword)
-      .then(() => {
-        Config.log(5, 'Settings: changePassword: reauthenticate: then.')
-
-        var user = firebase.auth().currentUser
-        user
-          .updatePassword(newPassword)
-          .then(() => {
-            Config.log(
-              5,
-              'Settings: changePassword: reauthenticate: updatePassword: SUCCESS.'
-            )
-            // console.log("Password updated!");
-          })
-          .catch(error => {
-            // if (error.code)
-            Config.log(
-              1,
-              'Settings: changePassword: reauthenticate: updatePassword: CATCH: error:',
-              error
-            )
-            Alert.alert(
-              Config.i18n('settingsBadPasswordTitle'),
-              Config.i18n('settingsBadPasswordText')
-            )
-          })
-      })
-      .catch(error => {
-        Analytics.trackEvent('ERROR', {
-          'changePassword: reauthenticate': JSON.stringify(error)
-        })
-        Config.log(
-          1,
-          'Settings: changePassword: reauthenticate: CATCH: error:',
-          error
-        )
-        Alert.alert(
-          Config.i18n('settingsBadPasswordTitle'),
-          Config.i18n('settingsBadPasswordText')
-        )
-      })
-  }
-
-  changeNotification = enabled => {
+  changeNotification = (enabled: boolean) => {
     // For this one, seems better UX if the UI is updated before the backend.
     this.setState({enableNotifications: enabled}) // Update the UI
 
@@ -115,35 +43,17 @@ export default class Settings extends React.Component {
     if (!enabled) {
       newVal = 0
     }
-    Config.setToStorage('notification_enable', '' + newVal)
-      .then(() => {
-        ApiConn.changeNotification(newVal).catch(error => {
-          // this.setState({ refreshing: false, });
-          Analytics.trackEvent('ERROR', {
-            'changeNotification: changeNotification': JSON.stringify(error)
-          })
-          Config.log(
-            5,
-            'Settings: changeNotification: changeNotification: ERROR:',
-            error
-          )
-        }) // Not gonna wait for this one.
+    ApiConn.changeNotification(newVal).catch(error => {
+      // this.setState({ refreshing: false, });
+      Analytics.trackEvent('ERROR', {
+        'changeNotification: changeNotification': JSON.stringify(error)
       })
-      .catch(error => {
-        // this.setState({ refreshing: false, });
-        Analytics.trackEvent('ERROR', {
-          'changeNotification: setToStorage': JSON.stringify(error)
-        })
-        Config.log(
-          5,
-          'Settings: changeNotification: setToStorage: error:',
-          error
-        )
-      })
-  }
-  deleteAccount = () => {
-    // TODO request reauth modal
-    firebase.auth().currentUser.delete()
+      Config.log(
+        5,
+        'Settings: changeNotification: changeNotification: ERROR:',
+        error
+      )
+    }) // Not gonna wait for this one.
   }
 
   // changeMute(enabled) {
@@ -187,9 +97,9 @@ export default class Settings extends React.Component {
           {backgroundColor: Styles.colors.lightGrey}
         ]}>
         <Header
-          style={styles.headerText}
           title={Config.i18n('drawerItemSettings')}
           left="back"
+          navigation={this.props.navigation}
         />
         <View style={styles.body}>
           <DGLanguageToggle

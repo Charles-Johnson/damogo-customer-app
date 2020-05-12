@@ -41,7 +41,7 @@ type State = {
   email: string
 }
 
-export default class Login extends React.Component<Props, State> {
+class Login extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props)
 
@@ -236,6 +236,10 @@ export default class Login extends React.Component<Props, State> {
       )
     }
   }
+}
+
+export default (props: Props) => {
+  return <Login {...props} />
 }
 
 const styles = StyleSheet.create({

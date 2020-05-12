@@ -885,7 +885,7 @@ class ApiConn {
   }
 
   // Change Notification Permissions
-  changeNotification = (notification_enable: boolean) => {
+  changeNotification = (notification_enable: number) => {
     Config.log(
       3,
       'ApiConn: changeNotification: notification_enable:',
@@ -903,6 +903,8 @@ class ApiConn {
         }
       }
       return fetchJson('damogo_cust/profile', 'POST', jsonObj, Config)
+    } else {
+      throw new Error('No sessionToken! Is the user logged in?')
     }
   }
 

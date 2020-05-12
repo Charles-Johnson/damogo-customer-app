@@ -18,7 +18,9 @@ import DGText from './common/DGText'
 import ApiConn from './services/ApiConn'
 import {Receipt} from './models'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 type State = {
   refreshing: boolean
@@ -26,7 +28,10 @@ type State = {
 }
 
 type Props = {
-  navigation: BottomTabNavigationProp<TabNavParamList, 'AllReceipts'>
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList, 'AllReceipts'>,
+    StackNavigationProp<MainStackParamList>
+  >
 }
 
 // Display component for choosing a number.
@@ -223,7 +228,11 @@ export default class AllReceipts extends React.Component<Props, State> {
 
     return (
       <View style={Styles.common.mainContainer}>
-        <Header left="drawer" title={Config.i18n('allReceiptsHeader')} />
+        <Header
+          left="drawer"
+          title={Config.i18n('allReceiptsHeader')}
+          navigation={this.props.navigation}
+        />
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {mainBody}
         </View>

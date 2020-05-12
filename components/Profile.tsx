@@ -18,13 +18,20 @@ import DGTextInput from './common/DGTextInput'
 import DGButton from './common/DGButton'
 
 import ApiConn from './services/ApiConn'
-import {DrawerNavigationProp} from '@react-navigation/drawer'
-import {DrawerNavParamList} from '../App'
-import {RouteProp} from '@react-navigation/native'
+import {RouteProp, CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MoreParamList, TabNavParamList, MainStackParamList} from '../App'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type Props = {
-  navigation: DrawerNavigationProp<DrawerNavParamList, 'Profile'>
-  route: RouteProp<DrawerNavParamList, 'Profile'>
+  navigation: CompositeNavigationProp<
+    StackNavigationProp<MoreParamList, 'Profile'>,
+    CompositeNavigationProp<
+      BottomTabNavigationProp<TabNavParamList>,
+      StackNavigationProp<MainStackParamList>
+    >
+  >
+  route: RouteProp<MoreParamList, 'Profile'>
 }
 
 type State = {

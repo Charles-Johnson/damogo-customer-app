@@ -26,7 +26,9 @@ import PasswordHidden from '../assets/svgs/eye-off-line.svg'
 
 import Back from './common/Back'
 
-export default class EmailLogin extends React.Component {
+export default props => <EmailLogin {...props} />
+
+class EmailLogin extends React.Component {
   constructor(props) {
     super(props)
 

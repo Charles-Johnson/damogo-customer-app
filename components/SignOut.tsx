@@ -11,11 +11,19 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import Notifications from './services/Notifications'
 import firebase from 'react-native-firebase'
-import {DrawerNavigationProp} from '@react-navigation/drawer'
-import {DrawerNavParamList} from '../App'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MoreParamList, TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type Props = {
-  navigation: DrawerNavigationProp<DrawerNavParamList, 'Signout'>
+  navigation: CompositeNavigationProp<
+    StackNavigationProp<MoreParamList, 'SignOut'>,
+    CompositeNavigationProp<
+      BottomTabNavigationProp<TabNavParamList>,
+      StackNavigationProp<MainStackParamList>
+    >
+  >
 }
 
 type State = {
@@ -74,15 +82,6 @@ export default class SignOut extends React.Component<Props, State> {
               }
 
               this.setState({refreshing: false})
-
-              // Config.log(5, "SignOut: componentDidMount: Config.mainNavigation:", Config.mainNavigation)
-
-              // This redirects okay, but does not reset the stack. Boo.
-              // const resetAction = Config.mainNavigation.reset({
-              //     index: 0,
-              //     actions: [Config.mainNavigation.navigate({ routeName: 'Login' })],
-              // });
-              // Config.mainNavigation.dispatch(resetAction);
 
               // This one works.
               this.props.navigation.navigate('Splash')

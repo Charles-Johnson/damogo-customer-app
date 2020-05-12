@@ -4,8 +4,16 @@ import {View, ScrollView, Text, StyleSheet} from 'react-native'
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
+import {RouteProp} from '@react-navigation/native'
+import {MoreParamList} from '../App'
+import {StackNavigationProp} from '@react-navigation/stack'
 
-export default class Faq extends React.Component {
+type Props = {
+  route: RouteProp<MoreParamList, 'Faq'>
+  navigation: StackNavigationProp<MoreParamList, 'Faq'>
+}
+
+export default class Faq extends React.Component<Props> {
   static navigationOptions = {header: null}
 
   render() {
@@ -13,24 +21,25 @@ export default class Faq extends React.Component {
     // Config.log(5, "Faq: render: this.props:", this.props);
 
     // const thisName = "FAQ";
-    const thisName = this.props.navigation.state.params.name
-    const renderList = [1, 2, 3, 4, 5, 6, 7, 8]
+    const thisName = this.props.route.params.name
     let List = []
-    for (let i = 0; i < renderList.length; i++) {
+    const questions = Config.i18nArray('faqQuestion')
+    const answers = Config.i18nArray('faqAnswer')
+    for (let i = 0; i < 8; i++) {
       List.push(
         <View style={styles.qanda} key={i}>
-          <Text style={styles.question}>
-            {Config.i18n('faqQuestion' + renderList[i])}
-          </Text>
-          <Text style={styles.answer}>
-            {Config.i18n('faqAnswer' + renderList[i])}
-          </Text>
+          <Text style={styles.question}>{questions[i]}</Text>
+          <Text style={styles.answer}>{answers[i]}</Text>
         </View>
       )
     }
     return (
       <View style={Styles.common.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
+        <Header
+          title={thisName}
+          left="back"
+          navigation={this.props.navigation}
+        />
         <ScrollView>
           <View style={styles.body}>{List}</View>
         </ScrollView>

@@ -57,8 +57,10 @@ type State = {
   refreshing: boolean
 }
 
+export default (props: Props) => <OfferDetail {...props} />
+
 // Display component for choosing a number.
-export default class OfferDetail extends React.Component<Props, State> {
+class OfferDetail extends React.Component<Props, State> {
   navigationParams = this.props.route.params
   receipt_code =
     this.navigationParams.type === 'RECEIPT'
@@ -516,7 +518,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               Config.newLat = offer.store.lat
               Config.newLon = offer.store.lon
               Config.newStoreId = offer.store.store_id
-              this.props.navigation.navigate('StoresMap')
+              this.props.navigation.navigate('HomeNav', {screen: 'StoresMap'})
             }}>
             <View style={{width: '50%'}}>
               <DGText style={styles.storeNameText}>
@@ -968,7 +970,7 @@ const buyButtonPressed = (
     //     ]
     // );
   } else {
-    Config.promptForLogin()
+    Config.promptForLogin(() => navigation.navigate('Login'))
   }
 }
 
@@ -1057,7 +1059,7 @@ const reserveButtonPressed = (
                 }
               })
           } else {
-            Config.promptForLogin()
+            Config.promptForLogin(() => navigation.navigate('Login'))
             setRefreshing(false)
           }
         }

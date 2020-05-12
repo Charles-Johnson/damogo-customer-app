@@ -3,8 +3,8 @@ import {View, Image, TouchableOpacity, ViewStyle, StyleProp} from 'react-native'
 
 import Styles from './Styles'
 import DGText from './DGText'
-import {DrawerNavigationProp} from '@react-navigation/drawer'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {NavigationProp} from '@react-navigation/native'
+import {useSafeArea} from 'react-native-safe-area-context'
 
 const NavIcon = (
   inIcon: string,
@@ -57,18 +57,16 @@ const NavIcon = (
 type CustomHeader = {icon: string; onPress: () => void}
 
 const Header = <
-  T extends 'back' | 'drawer' | CustomHeader,
-  U extends never
+  T extends string | CustomHeader,
+  U extends string | number | symbol
 >(props: {
   left: T
   right?: {icon: string; onPress: () => void}
   title?: string
   titleStyle?: StyleProp<ViewStyle>
   addUnderHeader?: JSX.Element
-  navigation: T extends 'drawer'
-    ? DrawerNavigationProp<{[k in U]: object}, U>
-    : T extends 'back'
-    ? StackNavigationProp<{[k in U]: object}, U>
+  navigation: T extends string
+    ? NavigationProp<{[k in U]: object}, U>
     : undefined
 }) => {
   const {left, right, title, titleStyle, addUnderHeader, navigation} = props
@@ -77,17 +75,10 @@ const Header = <
   if (left) {
     // Then see if one was requested.
     if (typeof left === 'string') {
-      if (left === 'back') {
-        leftIcon = NavIcon('\uf053', () =>
-          (navigation as StackNavigationProp<{}>).goBack()
-        )
-      } // For some reason, the goBack needs to be called explicitly.
-      else if (left === 'drawer') {
-        leftIcon = NavIcon(
-          '\uf0c9',
-          (navigation as DrawerNavigationProp<{}>).openDrawer
-        )
-      }
+      leftIcon = NavIcon('\uf053', () =>
+        (navigation as NavigationProp<{}>).goBack()
+      )
+      // For some reason, the goBack needs to be called explicitly.
     } else {
       const {icon, onPress} = left as CustomHeader
       leftIcon = NavIcon(icon, onPress)
@@ -126,7 +117,7 @@ const Header = <
       centerTitle = title
     }
   }
-
+  const {top: paddingTop} = useSafeArea()
   return (
     <View
       style={{
@@ -134,7 +125,8 @@ const Header = <
         backgroundColor: Styles.colors.medBlue1,
         justifyContent: 'center',
         alignItems: 'center',
-        ...Styles.common.dropShadow
+        ...Styles.common.dropShadow,
+        paddingTop
       }}>
       <View
         style={{

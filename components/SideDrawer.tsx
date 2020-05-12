@@ -14,14 +14,10 @@ import Analytics from 'appcenter-analytics'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
-import {
-  DrawerContentComponentProps,
-  DrawerContentOptions
-} from '@react-navigation/drawer'
-import {NavigationHelpers} from '@react-navigation/native'
-import {DrawerNavigationEventMap} from '@react-navigation/drawer/lib/typescript/src/types'
-
-type NavigationProp = DrawerContentComponentProps<DrawerContentOptions>
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MoreParamList, TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type NavigationIconNames =
   | 'Settings'
@@ -57,15 +53,28 @@ const drawerLabels = {
   PrivacyPolicy: 'drawerItemPrivacy'
 } as const
 
-function gotoDrawerRoute(
-  inRoute: string,
-  inName: string,
-  navigation: NavigationHelpers<
-    Record<string, object | undefined>,
-    DrawerNavigationEventMap
+type Navigation = CompositeNavigationProp<
+  StackNavigationProp<MoreParamList, 'SideDrawer'>,
+  CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList>,
+    StackNavigationProp<MainStackParamList>
   >
+>
+
+function gotoMoreRoute(
+  inRoute:
+    | 'Profile'
+    | 'Settings'
+    | 'CustomerSupport'
+    | 'HowToUse'
+    | 'Faq'
+    | 'AboutDamogo'
+    | 'SignOut'
+    | 'SideDrawer',
+  inName: string,
+  navigation: Navigation
 ) {
-  Analytics.trackEvent('Drawer Go To', {To: inName})
+  Analytics.trackEvent('More Go To', {To: inName})
 
   navigation.navigate(inRoute, {name: inName})
 }
@@ -82,13 +91,7 @@ function gotoLink(inLink: string) {
   })
 }
 
-const DrawerItem = (
-  inName: NavigationIconNames,
-  navigation: NavigationHelpers<
-    Record<string, object | undefined>,
-    DrawerNavigationEventMap
-  >
-) => {
+const MoreItem = (inName: NavigationIconNames, navigation: Navigation) => {
   const thisName = drawerLabels[inName]
 
   let thisIcon = ''
@@ -99,9 +102,7 @@ const DrawerItem = (
   return (
     <TouchableOpacity
       style={styles.drawerItemWrapper}
-      onPress={() =>
-        gotoDrawerRoute(inName, Config.i18n(thisName), navigation)
-      }>
+      onPress={() => gotoMoreRoute(inName, Config.i18n(thisName), navigation)}>
       <View style={styles.drawerItemIconWrapper}>
         <DGText style={styles.drawerItemIcon}>{thisIcon}</DGText>
       </View>
@@ -178,7 +179,7 @@ const shareApp = async () => {
   }
 }
 
-export const SideDrawer = (props: NavigationProp) => {
+export const SideDrawer = (props: {navigation: Navigation}) => {
   // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
   const [profilePic, profileName, profileEmail, editLink] = Config.profile
@@ -189,7 +190,7 @@ export const SideDrawer = (props: NavigationProp) => {
         Config.profile.name,
         Config.profile.email,
         () =>
-          gotoDrawerRoute(
+          gotoMoreRoute(
             'Profile',
             Config.i18n('drawerItemProfile'),
             props.navigation
@@ -236,11 +237,11 @@ export const SideDrawer = (props: NavigationProp) => {
         <ScrollView contentContainerStyle={{flexGrow: 1}}>
           <View style={styles.upperDrawers}>
             {/* {this.renderDrawerItem('OffersTabs')} */}
-            {DrawerItem('Settings', props.navigation)}
-            {DrawerItem('CustomerSupport', props.navigation)}
-            {DrawerItem('HowToUse', props.navigation)}
-            {DrawerItem('Faq', props.navigation)}
-            {DrawerItem('AboutDamogo', props.navigation)}
+            {MoreItem('Settings', props.navigation)}
+            {MoreItem('CustomerSupport', props.navigation)}
+            {MoreItem('HowToUse', props.navigation)}
+            {MoreItem('Faq', props.navigation)}
+            {MoreItem('AboutDamogo', props.navigation)}
             {DrawerLink('TermsConditions', 'TC')}
             {DrawerLink('PrivacyPolicy', 'PP')}
 
@@ -279,7 +280,7 @@ export const SideDrawer = (props: NavigationProp) => {
               style={styles.drawerItemWrapper}
               onPress={() =>
                 Config.profile
-                  ? gotoDrawerRoute(
+                  ? gotoMoreRoute(
                       'SignOut',
                       Config.i18n('drawerItemSignOut'),
                       props.navigation

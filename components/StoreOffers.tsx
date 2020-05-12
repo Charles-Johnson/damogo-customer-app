@@ -49,7 +49,9 @@ type State = {
   directionAndroidModal: boolean
 }
 
-export default class StoreOffers extends React.Component<Props, State> {
+export default (props: Props) => <StoreOffers {...props} />
+
+class StoreOffers extends React.Component<Props, State> {
   state = {
     refreshing: false,
     refreshToggle: false,
@@ -504,7 +506,7 @@ export default class StoreOffers extends React.Component<Props, State> {
               Config.newLat = parseFloat(String(store.lat))
               Config.newLon = parseFloat(String(store.lon))
               Config.newStoreId = store.store_id
-              this.props.navigation.navigate('StoresMap')
+              this.props.navigation.navigate('HomeNav', {screen: 'StoresMap'})
             }}>
             <View style={styles.distanceWrapper}>
               <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>

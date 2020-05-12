@@ -36,7 +36,9 @@ type FirstDataParams =
   | 'Email'
   | 'EncodeType'
 
-export default class DGFirstData extends React.Component<Props> {
+export default (props: Props) => <DGFirstData {...props} />
+
+class DGFirstData extends React.Component<Props> {
   paymentResultHandled = false
 
   failure = () => {
