@@ -749,24 +749,22 @@ const OrderButton = (props: {
           />
         ) : (
           <>
-            <View style={styles.productBuyButtonTitleWrapper}>
-              <View style={styles.productBuyButtonTitleLines} />
-              <DGText style={styles.productBuyButtonTitle}>
-                {Config.i18n('buttonBuyTitle')}
-              </DGText>
-            </View>
+            {offer.sale_price === 0 ? null : (
+              <View style={styles.productBuyButtonTitleWrapper}>
+                <View style={styles.productBuyButtonTitleLines} />
+                <DGText style={styles.productBuyButtonTitle}>
+                  {Config.i18n('buttonBuyTitle')}
+                </DGText>
+              </View>
+            )}
+
             <View style={styles.productBuyButtonWrapper}>
-              {[
-                Config.i18n('buttonBuyDomestic'),
-                Config.i18n('buttonBuyForeign')
-              ].map((text, i) => (
+              {offer.sale_price === 0 ? (
                 <DGButton
-                  key={i}
                   style={styles.productBuyButton}
-                  text={text}
+                  text={Config.i18n('buttonBuy')}
                   onPress={() =>
-                    buyButtonPressed(
-                      i as 0 | 1,
+                    reserveButtonPressed(
                       offer,
                       setRefreshing,
                       offer_qty,
@@ -776,7 +774,29 @@ const OrderButton = (props: {
                     )
                   }
                 />
-              ))}
+              ) : (
+                [
+                  Config.i18n('buttonBuyDomestic'),
+                  Config.i18n('buttonBuyForeign')
+                ].map((text, i) => (
+                  <DGButton
+                    key={i}
+                    style={styles.productBuyButton}
+                    text={text}
+                    onPress={() =>
+                      buyButtonPressed(
+                        i as 0 | 1,
+                        offer,
+                        setRefreshing,
+                        offer_qty,
+                        setReceiptCode,
+                        navigation,
+                        getOfferDetail
+                      )
+                    }
+                  />
+                ))
+              )}
             </View>
           </>
         )}
@@ -1029,16 +1049,19 @@ const reserveButtonPressed = (
             )
               .then(result => {
                 setReceiptCode(result)
-                setRefreshing(false)
-                getOfferDetail() // Get the info again, and refresh display!
-
-                if (navigation.state.params.type === 'BROWSE') {
-                  navigation.state.params.refreshStoreOffers() // Refresh the parent's component, as well.
-                  navigation.replace('OfferDetail', {
-                    // for displaying receipt after purchase, later on receipt will be different screen anyway
-                    type: 'RECEIPT',
-                    receipt_code: result
-                  })
+                if (!offer.store.pilot) {
+                  buySuccess(result, setRefreshing, navigation, getOfferDetail)
+                } else {
+                  setRefreshing(false)
+                  getOfferDetail() // Get the info again, and refresh display!
+                  if (navigation.state.params.type === 'BROWSE') {
+                    navigation.state.params.refreshStoreOffers() // Refresh the parent's component, as well.
+                    navigation.replace('OfferDetail', {
+                      // for displaying receipt after purchase, later on receipt will be different screen anyway
+                      type: 'RECEIPT',
+                      receipt_code: result
+                    })
+                  }
                 }
               })
               .catch(error => {
