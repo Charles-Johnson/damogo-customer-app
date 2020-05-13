@@ -25,7 +25,7 @@
 		81856A88D67E4DDEB0EE45F9 /* FontAwesome5FreeSolid.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0011ACF09CE24A908FFC8473 /* FontAwesome5FreeSolid.otf */; };
 		89A71606D17946AB7E55434E /* libPods-damogoCust-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B4312BFD0129D9F7957FE799 /* libPods-damogoCust-tvOS.a */; };
 		9348E9C25F4C4C2F929FC299 /* FontAwesome5BrandsRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A856B87BB5624A84BAAF8CEC /* FontAwesome5BrandsRegular.otf */; };
-		BD3279A92456DF1B00323426 /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = BD3279A82456DF1B00323426 /* main.jsbundle */; };
+		BD1E30D8246B946800A7A216 /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = BD1E30D7246B946800A7A216 /* main.jsbundle */; };
 		BD3279B22457214500323426 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = BD3279B12457214500323426 /* assets */; };
 		BE7751466B45E2D1179DEC5E /* libPods-damogoCust-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E743378168634427C94DF245 /* libPods-damogoCust-tvOSTests.a */; };
 		C6E1A6AFFDCE4F4CBE512947 /* GibsonRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A92FE813779E434EB425306B /* GibsonRegular.otf */; };
@@ -86,7 +86,7 @@
 		A92FE813779E434EB425306B /* GibsonRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = GibsonRegular.otf; path = ../assets/fonts/GibsonRegular.otf; sourceTree = "<group>"; };
 		AD2A4AD3C1915EFECAC0C4BD /* libPods-damogoCustTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCustTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B4312BFD0129D9F7957FE799 /* libPods-damogoCust-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-damogoCust-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		BD3279A82456DF1B00323426 /* main.jsbundle */ = {isa = PBXFileReference; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
+		BD1E30D7246B946800A7A216 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
 		BD3279B12457214500323426 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = "<group>"; };
 		C27B1A3BBEE54371B0BE0C5C /* AppCenter-Config.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "AppCenter-Config.plist"; path = "damogoCust/AppCenter-Config.plist"; sourceTree = "<group>"; };
 		D6453E17F4354366909247A8 /* FontAwesome5FreeRegular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome5FreeRegular.otf; path = ../assets/fonts/FontAwesome5FreeRegular.otf; sourceTree = "<group>"; };
@@ -160,8 +160,8 @@
 		13B07FAE1A68108700A75B9A /* damogoCust */ = {
 			isa = PBXGroup;
 			children = (
-				BD3279A82456DF1B00323426 /* main.jsbundle */,
 				F43C62B1222440C500CE7FD5 /* damogoCust.entitlements */,
+				BD1E30D7246B946800A7A216 /* main.jsbundle */,
 				F4FC36D921F5E8A100B60E63 /* GoogleService-Info.plist */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
@@ -404,7 +404,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD3279B22457214500323426 /* assets in Resources */,
-				BD3279A92456DF1B00323426 /* main.jsbundle in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
 				F4FC36DA21F5E8A200B60E63 /* GoogleService-Info.plist in Resources */,
@@ -415,6 +414,7 @@
 				1222EDA3543F43B28F6A39C7 /* GibsonSemibold.otf in Resources */,
 				9348E9C25F4C4C2F929FC299 /* FontAwesome5BrandsRegular.otf in Resources */,
 				7170DC95122142B58C2AB30F /* FontAwesome5FreeRegular.otf in Resources */,
+				BD1E30D8246B946800A7A216 /* main.jsbundle in Resources */,
 				81856A88D67E4DDEB0EE45F9 /* FontAwesome5FreeSolid.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
