@@ -252,7 +252,7 @@ export default class DGPhoneVerification extends React.Component {
           />
           {timerActive && (
             <Timer
-              time={300}
+              time={120}
               onStop={() => this.setState({timerActive: false})}
             />
           )}
