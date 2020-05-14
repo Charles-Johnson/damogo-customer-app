@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
-import Geolocation from '@react-native-community/geolocation'
+import Geolocation from 'react-native-geolocation-service'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'

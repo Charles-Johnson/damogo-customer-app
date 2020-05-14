@@ -99,28 +99,13 @@ export default class SideDrawer extends React.Component {
       <TouchableOpacity
         style={styles.drawerItemWrapper}
         onPress={() => {
-          Alert.alert(Config.i18n('regionPickerTitle'), '', [
-            {
-              text: Config.i18n('alertCancel'),
-              onPress: () => {},
-              style: 'cancel'
-            },
-            {
-              text: Config.i18n('indonesiaRegion'),
-              onPress: () => {
-                Linking.openURL(
-                  `${Config.apiUrl}pdf/Indonesia_cust_${inLink}.pdf`
-                )
-              }
-            },
-            {
-              text: Config.i18n('koreaRegion'),
-              onPress: () => {
-                Linking.openURL(`${Config.apiUrl}pdf/Korea_cust_${inLink}.pdf`)
-              }
-            }
-          ])
-          // Linking.openURL()
+          inName === 'TermsConditions' || 'PrivacyPolicy'
+            ? Linking.openURL(
+                `${Config.apiUrl}html/PP_TC.html?reg=${
+                  Config.lang === 'ko' ? 'Korea' : 'Indonesia'
+                }&type=cust&doc=${inLink}`
+              )
+            : Linking.openURL(`${Config.apiUrl}html/`)
         }}>
         <View style={styles.drawerItemIconWrapper}>
           <DGText style={styles.drawerItemIcon}>{thisIcon}</DGText>

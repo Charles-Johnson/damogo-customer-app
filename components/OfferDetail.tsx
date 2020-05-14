@@ -30,7 +30,7 @@ import {UnitOptions} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
 import QRModal from './common/QRModal'
 import WhatsAppWhite from './svg/WhatsAppWhite'
-import {phoneLinkHandler} from './services/PhoneLink'
+import {phoneLinkHandler, smsLinkHandler} from './services/PhoneLink'
 import OfferDetails from './models/OfferDetails'
 
 type Props = {
@@ -192,9 +192,9 @@ export default class OfferDetail extends React.Component<Props, State> {
 
           this.setState({
             gotOfferDetail: true,
-            refreshing: false,
+            refreshing: false
             // offer_qty: newNum,
-            displayRating: this.showReviewDialog
+            // displayRating: this.showReviewDialog
           })
 
           this.showReviewDialog = false // Reset the flag.
@@ -704,8 +704,13 @@ const OrderButton = (props: {
   return (
     <View style={styles.lowerBodyNotBoughtWrapper}>
       {offer.store.store_type === 'SHAR' ? (
-        <View style={styles.productBuyButtonView}>
+        <View
+          style={[styles.productBuyButtonView, styles.productBuyButtonWrapper]}>
           <WhatsAppButton
+            offer={offer}
+            afterPress={() => setHasWhatsApped(true)}
+          />
+          <MessageButton
             offer={offer}
             afterPress={() => setHasWhatsApped(true)}
           />
@@ -721,7 +726,7 @@ const OrderButton = (props: {
         </View>
       )}
       <View style={styles.productBuyButtonView}>
-        {offer.store.pilot ? (
+        {offer.store.pilot || offer.store.store_type === 'SHAR' ? (
           <DGButton
             style={[
               styles.productBuyButton,
@@ -744,23 +749,22 @@ const OrderButton = (props: {
           />
         ) : (
           <>
-            <View style={styles.productBuyButtonTitleWrapper}>
-              <View style={styles.productBuyButtonTitleLines} />
-              <DGText style={styles.productBuyButtonTitle}>
-                {Config.i18n('buttonBuyTitle')}
-              </DGText>
-            </View>
+            {offer.sale_price === 0 ? null : (
+              <View style={styles.productBuyButtonTitleWrapper}>
+                <View style={styles.productBuyButtonTitleLines} />
+                <DGText style={styles.productBuyButtonTitle}>
+                  {Config.i18n('buttonBuyTitle')}
+                </DGText>
+              </View>
+            )}
+
             <View style={styles.productBuyButtonWrapper}>
-              {[
-                Config.i18n('buttonBuyDomestic'),
-                Config.i18n('buttonBuyForeign')
-              ].map((text, i) => (
+              {offer.sale_price === 0 ? (
                 <DGButton
                   style={styles.productBuyButton}
-                  text={text}
+                  text={Config.i18n('buttonBuy')}
                   onPress={() =>
-                    buyButtonPressed(
-                      i as 0 | 1,
+                    reserveButtonPressed(
                       offer,
                       setRefreshing,
                       offer_qty,
@@ -770,7 +774,29 @@ const OrderButton = (props: {
                     )
                   }
                 />
-              ))}
+              ) : (
+                [
+                  Config.i18n('buttonBuyDomestic'),
+                  Config.i18n('buttonBuyForeign')
+                ].map((text, i) => (
+                  <DGButton
+                    key={i}
+                    style={styles.productBuyButton}
+                    text={text}
+                    onPress={() =>
+                      buyButtonPressed(
+                        i as 0 | 1,
+                        offer,
+                        setRefreshing,
+                        offer_qty,
+                        setReceiptCode,
+                        navigation,
+                        getOfferDetail
+                      )
+                    }
+                  />
+                ))
+              )}
             </View>
           </>
         )}
@@ -794,6 +820,30 @@ const WhatsAppButton = (props: {offer: Offer; afterPress?: () => void}) => {
       }}
       style={styles.productBuyButton}>
       {WhatsAppWhite}
+    </DGButton>
+  )
+}
+const MessageButton = (props: {offer: Offer; afterPress?: () => void}) => {
+  const {afterPress, offer} = props
+  return (
+    <DGButton
+      onPress={() => {
+        const store = Config.allOffers.find(
+          ({store_id}) => store_id === offer.store.store_id
+        )
+        store && store.phone_num && smsLinkHandler(store.phone_num)
+        afterPress && afterPress()
+      }}
+      style={styles.productBuyButton}>
+      <DGText
+        // Companining about maxFontSizeMultiplier
+        // @ts-ignore
+        style={{
+          color: Styles.colors.textWhite,
+          fontWeight: '600'
+        }}>
+        SMS
+      </DGText>
     </DGButton>
   )
 }
@@ -999,16 +1049,19 @@ const reserveButtonPressed = (
             )
               .then(result => {
                 setReceiptCode(result)
-                setRefreshing(false)
-                getOfferDetail() // Get the info again, and refresh display!
-
-                if (navigation.state.params.type === 'BROWSE') {
-                  navigation.state.params.refreshStoreOffers() // Refresh the parent's component, as well.
-                  navigation.replace('OfferDetail', {
-                    // for displaying receipt after purchase, later on receipt will be different screen anyway
-                    type: 'RECEIPT',
-                    receipt_code: result
-                  })
+                if (!offer.store.pilot) {
+                  buySuccess(result, setRefreshing, navigation, getOfferDetail)
+                } else {
+                  setRefreshing(false)
+                  getOfferDetail() // Get the info again, and refresh display!
+                  if (navigation.state.params.type === 'BROWSE') {
+                    navigation.state.params.refreshStoreOffers() // Refresh the parent's component, as well.
+                    navigation.replace('OfferDetail', {
+                      // for displaying receipt after purchase, later on receipt will be different screen anyway
+                      type: 'RECEIPT',
+                      receipt_code: result
+                    })
+                  }
                 }
               })
               .catch(error => {

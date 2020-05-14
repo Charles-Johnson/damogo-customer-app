@@ -239,7 +239,7 @@ const lang: {
     filterModalShowNeighborhood: 'By neighborhood',
     filterOption: {
       REST: 'RESTAURANT',
-      GROC: 'COFFEE',
+      GROC: 'GROCERY',
       COFF: 'COFFEE',
       BAKE: 'BAKERY',
       SHAR: 'SHARER'
@@ -425,7 +425,7 @@ const lang: {
     timeFormat: '{{2}} {{0}}:{{1}}',
     currencyFormat: '{{1}}{{0}}',
     koreanWon: '원',
-    indonesianRupiah: '루피아',
+    indonesianRupiah: 'Rp ',
     backToQuit: '한 번 더 누르면 앱이 종료됩니다',
     // currencySymbolPrefix: "",
     // currencySymbolPostfix: "₩",
