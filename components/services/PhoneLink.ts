@@ -22,7 +22,7 @@ export const smsLinkHandler = (phone_num: string) => {
   trackEvent('SMS clicked', {'Phone Number': phone_num})
   const handledUrl = 'sms:' + phone_num
   Linking.openURL(handledUrl).catch(err => {
-    trackEvent('ERROR', {'Call clicked': JSON.stringify(err)})
+    trackEvent('ERROR', {'SMS clicked': JSON.stringify(err)})
     Config.log(3, 'Catched openURL url: ', err)
   })
 }
