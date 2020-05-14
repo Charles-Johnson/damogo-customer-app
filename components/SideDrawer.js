@@ -29,9 +29,7 @@ export default class SideDrawer extends React.Component {
     AboutDamogo: '\uf05a',
     TermsConditions: '\uf058',
     PrivacyPolicy: '\uf3ed',
-    SignOut: '\uf2f5',
-    HealthAndSafety: '',
-    GuideLines: ''
+    SignOut: '\uf2f5'
   }
 
   // For doing any navigation from sub-menus, this will make sure the Drawer is reset back to the outer items.
