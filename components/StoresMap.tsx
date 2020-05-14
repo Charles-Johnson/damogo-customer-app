@@ -248,7 +248,6 @@ export default class StoreMap extends React.Component<Props, State> {
       this.locationWatcher = Geolocation.watchPosition(
         position => {
           // Update the app's copies of the lat/lon.
-          console.log(123)
           Config.lat = position.coords.latitude
           Config.lon = position.coords.longitude
           Config.log(

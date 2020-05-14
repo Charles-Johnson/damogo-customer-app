@@ -251,10 +251,8 @@ class Config {
           PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
         )
           .then(granted => {
-            console.log(granted)
             this.granted = granted === PermissionsAndroid.RESULTS.GRANTED
             if (this.granted) {
-              console.log('GRANTEEED')
               resolve()
             } else if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
               Alert.alert('User denied access to location services')
