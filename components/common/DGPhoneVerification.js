@@ -312,7 +312,10 @@ export default class DGPhoneVerification extends React.Component {
                   extraData={this.state.refreshToggle}
                   renderItem={({item}) => (
                     <View>
-                      {this.renderLetter(item[0])}
+                      {item === 'Korea, Republic of South Korea' ||
+                      item === 'Indonesia'
+                        ? null
+                        : this.renderLetter(item[0])}
                       <TouchableOpacity
                         style={styles.countryRowButton}
                         onPress={() => {
@@ -450,7 +453,7 @@ const styles = StyleSheet.create({
     borderRadius: 10
   },
   renderLetterStyle: letter => ({
-    paddingTop: letter === 'A' ? 0 : 30,
+    paddingTop: letter === 'A' ? 30 : 30,
     marginHorizontal: 20,
     color: Styles.colors.medBlue1,
     fontWeight: 'bold'

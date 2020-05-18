@@ -1,4 +1,6 @@
 export const countryCode = {
+  'Korea, Republic of South Korea': {flag: '🇰🇷', code: 'KR', dial_code: '+82'},
+  Indonesia: {flag: '🇮🇩', code: 'ID', dial_code: '+62'},
   Afghanistan: {flag: '🇦🇫', code: 'AF', dial_code: '+93'},
   'Åland Islands': {flag: '🇦🇽', code: 'AX', dial_code: '+358'},
   Albania: {flag: '🇦🇱', code: 'AL', dial_code: '+355'},
@@ -112,7 +114,6 @@ export const countryCode = {
   Hungary: {flag: '🇭🇺', code: 'HU', dial_code: '+36'},
   Iceland: {flag: '🇮🇸', code: 'IS', dial_code: '+354'},
   India: {flag: '🇮🇳', code: 'IN', dial_code: '+91'},
-  Indonesia: {flag: '🇮🇩', code: 'ID', dial_code: '+62'},
   'Iran, Islamic Republic of Persian Gulf': {
     flag: '🇮🇷',
     code: 'IR',
@@ -135,7 +136,6 @@ export const countryCode = {
     code: 'KP',
     dial_code: '+850'
   },
-  'Korea, Republic of South Korea': {flag: '🇰🇷', code: 'KR', dial_code: '+82'},
   Kosovo: {flag: '🇽🇰', code: 'XK', dial_code: '+383'},
   Kuwait: {flag: '🇰🇼', code: 'KW', dial_code: '+965'},
   Kyrgyzstan: {flag: '🇰🇬', code: 'KG', dial_code: '+996'},
