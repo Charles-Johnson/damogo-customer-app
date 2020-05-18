@@ -53,6 +53,7 @@ export default class AllStoresList extends React.Component<Props> {
   allFilters = null
   backHandler: Listener | null = null
   timeOut?: NodeJS.Timeout
+  flatListRef: FlatList<Store> | null = null
 
   handleBackPress = () => {
     if (Config.filterSearch) {
@@ -147,9 +148,9 @@ export default class AllStoresList extends React.Component<Props> {
 
   scrollToTop = () => {
     Config.log(3, 'AllStoresList: scrollToTop.')
-    this.flatListRef.scrollToOffset({
+    this.flatListRef!.scrollToOffset({
       animated: true,
-      y: 0
+      offset: 0
     })
   }
 
