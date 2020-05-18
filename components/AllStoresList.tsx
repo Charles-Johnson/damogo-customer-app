@@ -21,7 +21,7 @@ import StoreItem from './common/StoreItem'
 import HomeNavHeader from './common/HomeNavHeader'
 import FilterIcon from '../assets/svgs/equalizer-line.svg'
 import SearchIcon from '../assets/svgs/search.svg'
-
+import Covid19SafetyLink from './damogo-ui/Covid19SafetyLink'
 type Props = {
   navigation: Navigation<{}>
 }
@@ -164,6 +164,7 @@ export default class AllStoresList extends React.Component<Props> {
           onEndEditing={this.refreshList}
           inputValue={Config.filterSearch}
         />
+        <Covid19SafetyLink currentLocale={Config.lang} />
         {this.state.toastVisible ? (
           <DGToastMessage message={this.state.toastMessage} />
         ) : null}
