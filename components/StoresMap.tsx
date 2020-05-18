@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
-import Geolocation from '@react-native-community/geolocation'
+import Geolocation from 'react-native-geolocation-service'
 import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
@@ -112,6 +112,65 @@ const offerNumberLabel = (numberOffers: number) => (
         height="49.702"
         transform="translate(-1.506 -2.259)"
         fill="#032e4a"
+      />
+    </G>
+    <SVGText
+      textAnchor="middle"
+      x="18"
+      y="24"
+      fill={Styles.colors.textWhite}
+      fontSize="18"
+      fontFamily={Styles.fonts.mainFontRegular}>
+      {numberOffers}
+    </SVGText>
+  </Svg>
+)
+const sharerNumberLaber = (numberOffers: number) => (
+  <Svg width="35" height="35" viewBox="0 0 47 43.678">
+    <ClipPath id="clip-path">
+      <Path
+        id="Path_6"
+        data-name="Path 6"
+        d="M26.482-26H14.433c-3.327,0-7.2,1.72-8.645,3.841L.547-14.478c-1.447,2.121.077,3.841,3.4,3.841H16L19.4-6.8,29.886-22.159C31.333-24.28,29.809-26,26.482-26Z"
+        transform="translate(0 26)"
+        fill="#ff3434"
+        clip-rule="evenodd"
+      />
+    </ClipPath>
+    <ClipPath id="clip-path-2">
+      <Path
+        id="Path_3"
+        data-name="Path 3"
+        d="M191.11,286H173.037A9.063,9.063,0,0,0,164,295.037h0V313.11a9.063,9.063,0,0,0,9.037,9.037H191.11l9.037,7.531V295.037A9.063,9.063,0,0,0,191.11,286Z"
+        transform="translate(-164 -286)"
+        fill="#ff3434"
+      />
+    </ClipPath>
+    <G
+      id="shadow"
+      transform="translate(16.567 24.098)"
+      opacity="0.23"
+      clipPath="url(#clip-path)">
+      <Rect
+        id="Rectangle_5"
+        data-name="Rectangle 5"
+        width="33.135"
+        height="21.086"
+        transform="translate(-2.259 1.506)"
+      />
+    </G>
+    <G
+      id="mark-2"
+      data-name="mark"
+      transform="translate(0 0)"
+      clipPath="url(#clip-path-2)">
+      <Rect
+        id="Rectangle_4"
+        data-name="Rectangle 4"
+        width="39.912"
+        height="49.702"
+        transform="translate(-1.506 -2.259)"
+        fill="#ff3434"
       />
     </G>
     <SVGText
@@ -317,6 +376,7 @@ export default class StoreMap extends React.Component<Props, State> {
       type: thisItem.store_type,
       numOffers: thisItem.offerInfo.offer_qty,
       postalAddress: thisItem.postal_address,
+      store_type: thisItem.store_type,
       location: {
         latitude: thisItem.lat,
         longitude: thisItem.lon
@@ -407,7 +467,11 @@ export default class StoreMap extends React.Component<Props, State> {
     if (pin.numOffers === 0) {
       thisIcon = emptyRiceBowl
     } else {
-      thisIcon = offerNumberLabel(pin.numOffers)
+      if (pin.store_type === 'SHAR') {
+        thisIcon = sharerNumberLaber(pin.numOffers)
+      } else {
+        thisIcon = offerNumberLabel(pin.numOffers)
+      }
     }
     let iosCallOut = null
     if (Platform.OS === 'ios') {

@@ -45,9 +45,10 @@ export default class DGPhoneVerification extends React.Component {
       phoneNumVerification: '', // verification code
       verificationId: '', // verification id for verification
       verifiedNumber: false, // display that phone was verified
-      cc: countryCode['Korea, Republic of South Korea'].dial_code,
+      cc: countryCode[Config.initialCC].dial_code,
       pickerVisible: false,
-      loading: false
+      loading: false,
+      spamDisabled: false
     }
   }
 
@@ -139,8 +140,13 @@ export default class DGPhoneVerification extends React.Component {
               this.setState({
                 verificationEditable: true,
                 timerActive: true,
-                verificationId: verificationId
+                verificationId: verificationId,
+                spamDisabled: true
               })
+              setTimeout(() => {
+                // console.log('SPAM TIMER EXPIRED')
+                this.setState({spamDisabled: false})
+              }, 10000)
               break
             case firebase.auth.PhoneAuthState.ERROR: // or 'error'
               Alert.alert(Config.i18n('wrongPhoneNumber'))
@@ -177,7 +183,7 @@ export default class DGPhoneVerification extends React.Component {
 
   render() {
     const {timerActive, phoneNumVerification} = this.state
-    const sendOtpDisabled = timerActive || !isMinSixDigits(this.state.phoneNum)
+    const sendOtpDisabled = !isMinSixDigits(this.state.phoneNum)
     const isOtpValid = isMinSixDigits(phoneNumVerification)
 
     return (
@@ -211,9 +217,14 @@ export default class DGPhoneVerification extends React.Component {
             maxLength={20}
           />
           <View>
-            <TouchableOpacity onPress={this.sendOTP} disabled={sendOtpDisabled}>
+            <TouchableOpacity
+              onPress={this.sendOTP}
+              disabled={sendOtpDisabled || this.state.spamDisabled}>
               <DGText
-                style={[styles.sendCodeText, sendOtpDisabled && disabledStyle]}>
+                style={[
+                  styles.sendCodeText,
+                  (sendOtpDisabled || this.state.spamDisabled) && disabledStyle
+                ]}>
                 {timerActive === null
                   ? Config.i18n('phoneLoginSendOTP')
                   : Config.i18n('phoneLoginResendOTP')}
@@ -241,7 +252,7 @@ export default class DGPhoneVerification extends React.Component {
           />
           {timerActive && (
             <Timer
-              time={300}
+              time={120}
               onStop={() => this.setState({timerActive: false})}
             />
           )}

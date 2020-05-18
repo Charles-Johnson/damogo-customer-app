@@ -7,7 +7,7 @@ export default (
     children: ReactChild | ReactChild[]
   } & TextProps
 ) => (
-  <Text {...props} style={[styles.text, props.style]}>
+  <Text {...props} style={[styles.text, props.style]} allowFontScaling={false}>
     {props.children}
   </Text>
 )
