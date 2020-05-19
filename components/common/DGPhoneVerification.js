@@ -453,7 +453,7 @@ const styles = StyleSheet.create({
     borderRadius: 10
   },
   renderLetterStyle: letter => ({
-    paddingTop: letter === 'A' ? 30 : 30,
+    paddingTop: 30,
     marginHorizontal: 20,
     color: Styles.colors.medBlue1,
     fontWeight: 'bold'
