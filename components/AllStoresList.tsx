@@ -53,7 +53,6 @@ export default class AllStoresList extends React.Component<Props> {
   allFilters = null
   backHandler: Listener | null = null
   timeOut?: NodeJS.Timeout
-  flatListRef: FlatList<Store> | null = null
 
   handleBackPress = () => {
     if (Config.filterSearch) {
@@ -146,14 +145,6 @@ export default class AllStoresList extends React.Component<Props> {
     this.refreshList()
   }
 
-  scrollToTop = () => {
-    Config.log(3, 'AllStoresList: scrollToTop.')
-    this.flatListRef!.scrollToOffset({
-      animated: true,
-      offset: 0
-    })
-  }
-
   render() {
     const {navigation} = this.props
     Config.log(5, 'AllStoresList: render,')
@@ -173,13 +164,17 @@ export default class AllStoresList extends React.Component<Props> {
           onEndEditing={this.refreshList}
           inputValue={Config.filterSearch}
         />
-        <Covid19SafetyLink currentLocale={Config.lang} />
+        <Covid19SafetyLink
+          currentLocale={Config.lang}
+          label={Config.i18n('donateGoods')}
+          textStyle={{lineHeight: 20, fontSize: 12}}
+        />
         {this.state.toastVisible ? (
           <DGToastMessage message={this.state.toastMessage} />
         ) : null}
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {this.state.filterVisible ? (
-            <FilterModal onClose={this.closeFilter} />
+            <FilterModal filters={this.allFilters} onClose={this.closeFilter} />
           ) : null}
           {this.state.showEmpty ? (
             <TouchableOpacity
@@ -192,25 +187,15 @@ export default class AllStoresList extends React.Component<Props> {
               </View>
             </TouchableOpacity>
           ) : (
-            <>
-              <FlatList
-                ref={ref => {
-                  this.flatListRef = ref
-                }}
-                style={styles.flatList}
-                data={Config.allOffers}
-                renderItem={({item}) => <StoreItem {...{item, navigation}} />}
-                keyExtractor={(store: Store) => store.store_id.toString()}
-                extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
-                onRefresh={this.refreshList} // For pull-down refreshing.
-                refreshing={this.state.refreshing}
-              />
-              <TouchableOpacity
-                style={styles.floatButton}
-                onPress={this.scrollToTop}>
-                <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
-              </TouchableOpacity>
-            </>
+            <FlatList
+              style={styles.flatList}
+              data={Config.allOffers}
+              renderItem={({item}) => <StoreItem {...{item, navigation}} />}
+              keyExtractor={(store: Store) => store.store_id.toString()}
+              extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
+              onRefresh={this.refreshList} // For pull-down refreshing.
+              refreshing={this.state.refreshing}
+            />
           )}
         </View>
       </View>
@@ -232,21 +217,5 @@ const styles = StyleSheet.create({
   reminderText: {
     width: 250,
     textAlign: 'center'
-  },
-  floatButton: {
-    position: 'absolute',
-    backgroundColor: Styles.colors.backgroundWhite,
-    width: 45,
-    height: 45,
-    borderRadius: 22.5,
-    bottom: 15,
-    right: 15,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  floatButtonIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 20,
-    color: Styles.colors.medBlue2
   }
 })

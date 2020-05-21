@@ -45,10 +45,9 @@ export default class DGPhoneVerification extends React.Component {
       phoneNumVerification: '', // verification code
       verificationId: '', // verification id for verification
       verifiedNumber: false, // display that phone was verified
-      cc: countryCode[Config.initialCC].dial_code,
+      cc: countryCode['Korea, Republic of South Korea'].dial_code,
       pickerVisible: false,
-      loading: false,
-      spamDisabled: false
+      loading: false
     }
   }
 
@@ -140,13 +139,8 @@ export default class DGPhoneVerification extends React.Component {
               this.setState({
                 verificationEditable: true,
                 timerActive: true,
-                verificationId: verificationId,
-                spamDisabled: true
+                verificationId: verificationId
               })
-              setTimeout(() => {
-                // console.log('SPAM TIMER EXPIRED')
-                this.setState({spamDisabled: false})
-              }, 10000)
               break
             case firebase.auth.PhoneAuthState.ERROR: // or 'error'
               Alert.alert(Config.i18n('wrongPhoneNumber'))
@@ -183,7 +177,7 @@ export default class DGPhoneVerification extends React.Component {
 
   render() {
     const {timerActive, phoneNumVerification} = this.state
-    const sendOtpDisabled = !isMinSixDigits(this.state.phoneNum)
+    const sendOtpDisabled = timerActive || !isMinSixDigits(this.state.phoneNum)
     const isOtpValid = isMinSixDigits(phoneNumVerification)
 
     return (
@@ -217,14 +211,9 @@ export default class DGPhoneVerification extends React.Component {
             maxLength={20}
           />
           <View>
-            <TouchableOpacity
-              onPress={this.sendOTP}
-              disabled={sendOtpDisabled || this.state.spamDisabled}>
+            <TouchableOpacity onPress={this.sendOTP} disabled={sendOtpDisabled}>
               <DGText
-                style={[
-                  styles.sendCodeText,
-                  (sendOtpDisabled || this.state.spamDisabled) && disabledStyle
-                ]}>
+                style={[styles.sendCodeText, sendOtpDisabled && disabledStyle]}>
                 {timerActive === null
                   ? Config.i18n('phoneLoginSendOTP')
                   : Config.i18n('phoneLoginResendOTP')}
@@ -252,7 +241,7 @@ export default class DGPhoneVerification extends React.Component {
           />
           {timerActive && (
             <Timer
-              time={120}
+              time={300}
               onStop={() => this.setState({timerActive: false})}
             />
           )}
@@ -312,10 +301,7 @@ export default class DGPhoneVerification extends React.Component {
                   extraData={this.state.refreshToggle}
                   renderItem={({item}) => (
                     <View>
-                      {item === 'Korea, Republic of South Korea' ||
-                      item === 'Indonesia'
-                        ? null
-                        : this.renderLetter(item[0])}
+                      {this.renderLetter(item[0])}
                       <TouchableOpacity
                         style={styles.countryRowButton}
                         onPress={() => {
@@ -453,7 +439,7 @@ const styles = StyleSheet.create({
     borderRadius: 10
   },
   renderLetterStyle: letter => ({
-    paddingTop: 30,
+    paddingTop: letter === 'A' ? 0 : 30,
     marginHorizontal: 20,
     color: Styles.colors.medBlue1,
     fontWeight: 'bold'

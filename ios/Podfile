@@ -7,7 +7,6 @@ pod 'Firebase/Auth', '~> 6.13.0'
 pod 'Firebase/Messaging', '~> 6.13.0'
 
 target 'damogoCust' do
-  pod 'react-native-geolocation', path: '../node_modules/@react-native-community/geolocation'
   pod 'FBLazyVector', :path => "../node_modules/react-native/Libraries/FBLazyVector"
   pod 'FBReactNativeSpec', :path => "../node_modules/react-native/Libraries/FBReactNativeSpec"
   pod 'RCTRequired', :path => "../node_modules/react-native/Libraries/RCTRequired"

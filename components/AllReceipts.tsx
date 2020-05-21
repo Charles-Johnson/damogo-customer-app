@@ -169,22 +169,17 @@ export default class AllReceipts extends React.Component<Props, State> {
           <View style={styles.itemRightLowerWrapper}>
             <View style={styles.itemDetailsWrapper}>
               <DGText style={styles.itemSoldTimeText}>
-                {thisItem.store.pilot
-                  ? Config.i18n('reservedDate')
-                  : Config.i18n('purchasedDate')}{' '}
-                {thisItem.sold_datetime}
+                {Config.i18n('purchasedDate')} {thisItem.sold_datetime}
               </DGText>
               <DGText>{Config.i18nName(thisItem.store.store_name)}</DGText>
             </View>
             <View style={styles.itemPricesWrapper}>
               <View style={styles.itemPriceLeftWrapper}>
                 <DGText style={styles.itemPriceSale}>
-                  {thisItem.store.store_type === 'SHAR'
-                    ? Config.i18n('free')
-                    : thisItem.store.displayPrice(
-                        Config,
-                        thisItem.sale_price * thisItem.offer_qty
-                      )}
+                  {thisItem.store.displayPrice(
+                    Config,
+                    thisItem.sale_price * thisItem.offer_qty
+                  )}
                 </DGText>
               </View>
               <View style={styles.itemPriceRightWrapper} />
