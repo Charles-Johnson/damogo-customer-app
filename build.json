@@ -2,8 +2,8 @@
     "version": {
         "status": "v",
         "major": "2",
-        "minor": "0",
-        "maintenance": "1"
+        "minor": "1",
+        "maintenance": "0"
     },
     "debug": 0,
     "apiUrl": "https://damogoapi.damogo.co.kr/",
