@@ -2,16 +2,15 @@ import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
-import Geolocation from 'react-native-geolocation-service'
+import Geolocation from '@react-native-community/geolocation'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
-import {checkLangOrDefault, getCountryCC} from './langUtils'
+import {checkLangOrDefault} from './langUtils'
 import {Navigation} from '../StoreOffers'
 import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
-import {storeTypesArray, StoreType} from '../models/utils'
 import ApiConn from '../services/ApiConn'
 
 export type Notification = {
@@ -61,6 +60,7 @@ class Config {
 
   // Default images.
   images = {
+    damogoLogoWhite: require('../../assets/images/logo2.png'),
     noFoodPic: require('../../assets/images/noFoodPic.png'),
     logoGreyBlue: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png')
@@ -92,12 +92,12 @@ class Config {
   // default filters for "reset" buttonandfor initializing config
   // First luanch
   defaultFilters = {
-    storesEnabled: [...storeTypesArray],
+    storesEnabled: ['REST', 'GROC', 'COFF', 'BAKE'],
     showFavoritesOnly: false,
     showAvailableOnly: false,
     filterLocationByMe: true,
     showOnlyHood: ''
-  } as const
+  }
 
   // Set by Login and Splash, after reading from Profile API.
   // We're not writing these into Async so that we don't have to keep this data in sync with the API.
@@ -115,7 +115,6 @@ class Config {
   filterSearch = ''
   notifyTime = ''
   neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
-  initialCC: string = 'Indonesia'
 
   notificationNavigation: (() => void) | null = null
 
@@ -144,10 +143,7 @@ class Config {
       // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
 
       try {
-        this.androidCheckOrRequest().then(async () => {
-          await this.geolocationRequest()
-        })
-        this.initialCC = getCountryCC()
+        this.geolocationRequest()
         let allNeigborhoods = await ApiConn.getNeighborhoods()
         this.neighborhoodById = allNeigborhoods.reduce(
           (accumulator, item) =>
@@ -156,6 +152,7 @@ class Config {
             }),
           {}
         )
+
         if (this.LOG_LEVEL >= 5) {
           const allKeys = await AsyncStorage.getAllKeys()
           this.log(5, 'Config: initializeConfig: allKeys:', allKeys)
@@ -393,9 +390,6 @@ class Config {
       return `${inKey} MISS`
     }
   }
-
-  i18nFilterOption = (type: StoreType): string =>
-    Lang[this.lang].filterOption[type]
 
   i18nArray = (inKey: ArrayKey): string[] => {
     return Lang[this.lang][inKey]
