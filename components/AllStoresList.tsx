@@ -164,11 +164,7 @@ export default class AllStoresList extends React.Component<Props> {
           onEndEditing={this.refreshList}
           inputValue={Config.filterSearch}
         />
-        <Covid19SafetyLink
-          currentLocale={Config.lang}
-          label={Config.i18n('donateGoods')}
-          textStyle={{lineHeight: 20, fontSize: 12}}
-        />
+        <Covid19SafetyLink currentLocale={Config.lang} />
         {this.state.toastVisible ? (
           <DGToastMessage message={this.state.toastMessage} />
         ) : null}
