@@ -1,28 +1,19 @@
-import React, {ErrorInfo} from 'react'
+import React from 'react'
 import {
   BackHandler,
   StyleSheet,
   Dimensions,
   requireNativeComponent,
-  Platform,
-  NativeEventSubscription,
-  StyleProp,
-  ViewStyle
+  Platform
 } from 'react-native'
 
 import Config from './Config'
 
-import {WebView, WebViewProps} from 'react-native-webview'
-import {WebViewNativeConfig} from 'react-native-webview/lib/WebViewTypes'
+import {WebView} from 'react-native-webview'
 
-type Props = {
-  failure: () => void
-  style?: StyleProp<ViewStyle>
-} & Partial<WebViewProps>
+export default class DGWebView extends React.Component {
+  webview = null
 
-export default class DGWebView extends React.Component<Props> {
-  webview: null | WebView = null
-  backHandler?: NativeEventSubscription
   componentDidMount() {
     this.backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
@@ -31,10 +22,10 @@ export default class DGWebView extends React.Component<Props> {
   }
 
   componentWillUnmount() {
-    this.backHandler && this.backHandler.remove()
+    this.backHandler.remove()
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo) {
+  componentDidCatch(error, info) {
     Config.log(5, 'DGWebView: componentDidCatch: error:', error, 'info:', info)
   }
 
@@ -79,15 +70,13 @@ export default class DGWebView extends React.Component<Props> {
   }
 }
 
-let nativeWebView: WebViewNativeConfig | undefined
+let nativeWebView
 if (Platform.OS !== 'ios') {
   // Android requires a custom WebView handler for errant Intent URI's.
   nativeWebView = {
     component: requireNativeComponent(
       'RCTCustomWebView',
-      // @ts-ignore
       DGWebView,
-      // @ts-ignore
       WebView.extraNativeComponentConfig
     )
   }
@@ -97,8 +86,10 @@ const styles = StyleSheet.create({
   webview: {
     flex: 1,
     // width: '100%',
-    width: Dimensions.get('window').width
+    width: Dimensions.get('window').width,
     // flexGrow: 1,
     // alignSelf: 'stretch',
+    borderWidth: 5,
+    borderColor: 'red'
   }
 })

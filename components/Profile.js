@@ -201,6 +201,7 @@ export default class Profile extends React.Component {
                 onChangeText={inStr => {
                   this.changesMade = true
                   this.setState({name: inStr})
+                  console.log('CHANGING VALUES')
                 }}
                 value={this.state.name}
                 icon={'\uf2bb'}

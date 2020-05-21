@@ -1,13 +1,9 @@
-import {StoreType} from '../models/utils'
-
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
     unitOptions: {[u in UnitOptions]: string}
-  } & {[k in ArrayKey]: string[]} & {filterOption: {[t in StoreType]: string}}
+  } & {[k in ArrayKey]: string[]}
 } = {
   en: {
-    whatsappSharer: 'WhatsApp Sharer to arrange pick up',
-    free: 'FREE',
     regionPickerTitle: 'Please, choose your region',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'South Korea',
@@ -167,8 +163,6 @@ const lang: {
     offerBoughtTitle: 'BOUGHT!',
     offerBoughtText:
       'Make sure to pick up your item within the store’s pick up time. Click on the blue button on the right and show the QR code to the store.',
-    offerReservedText:
-      'Make sure to message the Sharer to arrange pickup via the WhatsApp button above.',
     offerPickedUpTitle: 'REDEEMED',
     offerPickedUpText: 'This item was redeemed {{0}}.',
     offerSoldOutTitle: 'SOLD OUT!',
@@ -218,7 +212,6 @@ const lang: {
     allReceiptsHeader: 'All Receipts',
     itemsSold: 'Sold',
     purchasedDate: 'Purchase date',
-    reservedDate: 'Reserved date',
     allReceiptsNoItemsText:
       'You have no purchases. Once you make a purchase, your receipts will show here.',
     notLoggedInReceiptsTitle: 'Login',
@@ -238,13 +231,10 @@ const lang: {
     filterModalShowOnlyAvailable: 'Only show stores with available items',
     filterModalShowClosestToMe: 'Closest to me',
     filterModalShowNeighborhood: 'By neighborhood',
-    filterOption: {
-      REST: 'RESTAURANT',
-      GROC: 'GROCERY',
-      COFF: 'COFFEE',
-      BAKE: 'BAKERY',
-      SHAR: 'SHARER'
-    },
+    filterOptionREST: 'RESTAURANT',
+    filterOptionGROC: 'GROCERY',
+    filterOptionCOFF: 'COFFEE',
+    filterOptionBAKE: 'BAKERY',
     buttonReset: 'RESET',
     buttonConfirm: 'CONFIRM',
     // Notification Modal
@@ -403,8 +393,6 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
-    whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
-    free: '무료',
     regionPickerTitle: '지역을 선택해주세요',
     indonesiaRegion: '인도네시아',
     koreaRegion: '대한민국',
@@ -426,7 +414,7 @@ const lang: {
     timeFormat: '{{2}} {{0}}:{{1}}',
     currencyFormat: '{{1}}{{0}}',
     koreanWon: '원',
-    indonesianRupiah: 'Rp ',
+    indonesianRupiah: '루피아',
     backToQuit: '한 번 더 누르면 앱이 종료됩니다',
     // currencySymbolPrefix: "",
     // currencySymbolPostfix: "₩",
@@ -567,8 +555,6 @@ const lang: {
     offerBoughtTitle: '구매 완료!',
     offerBoughtText:
       '구매 완료! 반드시, 정해진 시간 내에 제품을 픽업해주세요. 매장 방문 시 우측 파란색 버튼을 클릭하여 QR 코드를 보여주세요.',
-    offerReservedText:
-      'Make sure to message the Sharer to arrange pickup via the WhatsApp button above.',
     offerPickedUpTitle: '픽업 완료',
     offerPickedUpText: '이 제품을 픽업했습니다 {{0}}.',
     offerSoldOutTitle: '재고 없음!',
@@ -621,7 +607,6 @@ const lang: {
     allReceiptsHeader: '모든 영수증 표시하기',
     itemsSold: '재고 없음',
     purchasedDate: '구매 일자',
-    reservedDate: '주문 일자',
     allReceiptsNoItemsText:
       '현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.',
     notLoggedInReceiptsTitle: '로그인이',
@@ -640,13 +625,10 @@ const lang: {
     filterModalShowOnlyAvailable: '구매 가능한 매장만 표시하기',
     filterModalShowClosestToMe: '현 위치에서 가까운 매장',
     filterModalShowNeighborhood: '주변에 있는 모든 매장',
-    filterOption: {
-      REST: '레스토랑',
-      GROC: '식료품점',
-      COFF: '카페',
-      BAKE: '베이커리',
-      SHAR: '쉐어인'
-    },
+    filterOptionREST: '레스토랑',
+    filterOptionGROC: '식료품점',
+    filterOptionCOFF: '카페',
+    filterOptionBAKE: '베이커리',
     buttonReset: '재설정',
     buttonConfirm: '확인',
     // Notification Modal
@@ -791,8 +773,6 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
-    whatsappSharer: 'Chat WhatsApp untuk mengambil item',
-    free: 'GRATIS',
     regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'Korea Selatan',
@@ -956,8 +936,6 @@ const lang: {
     offerBoughtTitle: 'TERBELI!',
     offerBoughtText:
       'Pastikan kamu mengambil item di restoran sesuai jam pickup yaa. Klik ikon biru di samping dan tunjukkan untuk scan QR yak!.',
-    offerReservedText:
-      'Untuk pengambilan item, chat langsung ya melalui WhatsApp dengan klik tombol di atas.',
     offerPickedUpTitle: 'REDEEMED',
     offerPickedUpText: 'Item ini sudah di redeemed {{0}}.',
     offerSoldOutTitle: 'SOLD OUT!',
@@ -1008,7 +986,6 @@ const lang: {
     allReceiptsHeader: 'Semua histori pembayaran',
     itemsSold: 'Terjual',
     purchasedDate: 'Tanggal Penjualan',
-    reservedDate: 'Tanggal pemesanan',
     allReceiptsNoItemsText:
       'Tidak ada penjualan tercatat . Saat melakukan pembelian, nota pembayaran kamu akan muncul disini.',
     notLoggedInReceiptsTitle: 'Masuk',
@@ -1029,13 +1006,10 @@ const lang: {
     filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
     filterModalShowClosestToMe: 'Lihat gerai terdekat',
     filterModalShowNeighborhood: 'Cari berdasar alamat',
-    filterOption: {
-      REST: 'RESTORAN',
-      GROC: 'SWALAYAN',
-      COFF: 'KAFE',
-      BAKE: 'TOKO ROTI',
-      SHAR: 'SHARER'
-    },
+    filterOptionREST: 'RESTORAN',
+    filterOptionGROC: 'SWALAYAN',
+    filterOptionCOFF: 'KAFE',
+    filterOptionBAKE: 'TOKO ROTI',
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
     // Notification Modal
@@ -1351,7 +1325,6 @@ export type SimpleKey =
   | 'offerTotalTitle'
   | 'offerBoughtTitle'
   | 'offerBoughtText'
-  | 'offerReservedText'
   | 'offerPickedUpTitle'
   | 'offerPickedUpText'
   | 'offerSoldOutTitle'
@@ -1398,7 +1371,6 @@ export type SimpleKey =
   | 'allReceiptsHeader'
   | 'itemsSold'
   | 'purchasedDate'
-  | 'reservedDate'
   | 'allReceiptsNoItemsText'
   | 'notLoggedInReceiptsTitle'
   | 'notLoggedInReceiptsText'
@@ -1413,6 +1385,10 @@ export type SimpleKey =
   | 'filterModalShowOnlyAvailable'
   | 'filterModalShowClosestToMe'
   | 'filterModalShowNeighborhood'
+  | 'filterOptionREST'
+  | 'filterOptionGROC'
+  | 'filterOptionCOFF'
+  | 'filterOptionBAKE'
   | 'buttonReset'
   | 'buttonConfirm'
   | 'notificationModalTitle'
@@ -1491,8 +1467,6 @@ export type SimpleKey =
   | 'actionSheetNaverMap'
   | 'actionSheetTMap'
   | 'actionSheetGoogleMap'
-  | 'free'
-  | 'whatsappSharer'
 export type ArrayKey = 'dayOfTheWeek'
 export type UnitOptions =
   | 'grams'

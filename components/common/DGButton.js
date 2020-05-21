@@ -1,28 +1,15 @@
-import React, {ReactChild} from 'react'
+import React from 'react'
 import {
   TouchableOpacity,
   Text,
   StyleSheet,
-  ActivityIndicator,
-  ViewStyle,
-  StyleProp,
-  TextStyle,
-  TouchableOpacityProps
+  ActivityIndicator
 } from 'react-native'
 
 // import Config from './Config';
 import Styles from './Styles'
 
-type Props = {
-  onPress: () => void
-  style: StyleProp<ViewStyle>
-  textStyle?: StyleProp<TextStyle>
-  text?: string
-  loading?: boolean
-  children?: ReactChild
-} & TouchableOpacityProps
-
-export default class DGButton extends React.Component<Props> {
+export default class DGButton extends React.Component {
   render() {
     return (
       <TouchableOpacity
@@ -32,11 +19,9 @@ export default class DGButton extends React.Component<Props> {
         {this.props.loading ? (
           <ActivityIndicator size="small" />
         ) : (
-          this.props.children || (
-            <Text style={[styles.text, this.props.textStyle]}>
-              {this.props.text}
-            </Text>
-          )
+          <Text style={[styles.text, this.props.textStyle]}>
+            {this.props.text}
+          </Text>
         )}
       </TouchableOpacity>
     )
