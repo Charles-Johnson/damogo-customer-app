@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, StyleSheet} from 'react-native'
+import {View} from 'react-native'
 
 // import Config from './Config';
 import Styles from './Styles'
@@ -8,8 +8,49 @@ import DGWebView from './DGWebView'
 import Header from './Header'
 
 import sha256 from '../services/SHA256'
+import {Navigation} from '../StoreOffers'
 
-export default class DGFirstData extends React.Component {
+type Props = {
+  navigation: Navigation<{
+    failure: () => void
+    success: () => void
+    order: {
+      offer_qty: number
+      product_name: string
+      total_price: number
+      receipt_code: string
+      cust_name: string | null | undefined
+      cust_phone: string | null | undefined
+      cust_email: string | null | undefined
+      store_name: string
+      store_id: number
+      product_id: number
+    }
+    goBack: () => void
+    type: 1 | 0
+  }>
+}
+
+type FirstDataParams =
+  | 'MxID'
+  | 'MxIssueNO'
+  | 'MxIssueDate'
+  | 'CcProdDesc'
+  | 'Amount'
+  | 'rtnUrl'
+  | 'CallHash'
+  | 'Currency'
+  | 'SelectPayment'
+  | 'TMode'
+  | 'LangType'
+  | 'BillType'
+  | 'CardSelect'
+  | 'CcNameOnCard'
+  | 'PhoneNO'
+  | 'Email'
+  | 'EncodeType'
+
+export default class DGFirstData extends React.Component<Props> {
   paymentResultHandled = false
 
   failure = () => {
@@ -32,26 +73,15 @@ export default class DGFirstData extends React.Component {
     var min = time.getMinutes()
     var sec = time.getSeconds()
 
-    if (month < 10) {
-      month = '0' + month
-    }
-    if (date < 10) {
-      date = '0' + date
-    }
-    if (hour < 10) {
-      hour = '0' + hour
-    }
-    if (min < 10) {
-      min = '0' + min
-    }
-    if (sec < 10) {
-      sec = '0' + sec
-    }
-
-    return year + month + date + hour + min + sec
+    return (
+      year +
+      [month, date, hour, min, sec]
+        .map(n => n.toString().padStart(2, '0'))
+        .join('')
+    )
   }
 
-  onNavigationStateChange = data => {
+  onNavigationStateChange = (data: {loading: boolean; url: string}) => {
     // Config.log(5, "DGFirstData: onNavigationStateChange: data:", data);
 
     if (!this.paymentResultHandled && data.loading === false) {
@@ -202,7 +232,11 @@ export default class DGFirstData extends React.Component {
     for (var key in paramsObj) {
       if (paramsObj.hasOwnProperty(key)) {
         // paramsStr += (key + "=" + paramsObj[key] + "|");
-        paramsStr += key + '=' + encodeURIComponent(paramsObj[key]) + '|'
+        paramsStr +=
+          key +
+          '=' +
+          encodeURIComponent(paramsObj[key as FirstDataParams]) +
+          '|'
         // paramsStr += (key + "=" + paramsObj[key] + "|");  // Seems we don't have to do any URL-encoding for this one. Risky.
       }
     }
@@ -213,11 +247,10 @@ export default class DGFirstData extends React.Component {
     return (
       <View style={Styles.common.mainContainer}>
         <Header
-          style={styles.headerText}
           title={Config.i18n('buttonBuy')}
           left={{
             icon: '\uf053',
-            onPress: this.failure
+            onPress: this.props.navigation.state.params.goBack
           }}
         />
         <DGWebView
@@ -235,10 +268,3 @@ export default class DGFirstData extends React.Component {
     )
   }
 }
-
-const styles = StyleSheet.create({
-  wrapper: {
-    justifyContent: 'center',
-    alignItems: 'center'
-  }
-})

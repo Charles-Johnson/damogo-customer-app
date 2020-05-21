@@ -1,12 +1,11 @@
 import React from 'react'
-import {StyleSheet, View, Image, Alert} from 'react-native'
+import {StyleSheet, View, Alert} from 'react-native'
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
 import {StackActions, NavigationActions} from 'react-navigation'
-
-import DGText from './common/DGText'
+import SplashScreenSvg from '../assets/svgs/splashScreen.svg'
 import {Navigation} from './StoreOffers'
 
 type Props = {
@@ -100,16 +99,7 @@ export default class Splash extends React.Component<Props> {
 
     return (
       <View style={styles.mainContainer}>
-        <View style={styles.centerSection}>
-          <Image
-            style={styles.centerImage}
-            resizeMode="contain"
-            source={Config.images.damogoLogoWhite}
-          />
-          <DGText style={styles.centerText}>
-            {Config.i18n('logoTagLine')}
-          </DGText>
-        </View>
+        <SplashScreenSvg />
       </View>
     )
   }

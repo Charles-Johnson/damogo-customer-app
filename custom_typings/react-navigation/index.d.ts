@@ -36,6 +36,7 @@ declare module 'react-native-maps-super-cluster' {
     id: number
     name: string
     location: LatLng
+    store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR'
   }
   const ClusteredMapView: (props: {
     ref: (ref: Map) => void
