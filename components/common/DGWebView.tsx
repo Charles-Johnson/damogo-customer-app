@@ -1,19 +1,28 @@
-import React from 'react'
+import React, {ErrorInfo} from 'react'
 import {
   BackHandler,
   StyleSheet,
   Dimensions,
   requireNativeComponent,
-  Platform
+  Platform,
+  NativeEventSubscription,
+  StyleProp,
+  ViewStyle
 } from 'react-native'
 
 import Config from './Config'
 
-import {WebView} from 'react-native-webview'
+import {WebView, WebViewProps} from 'react-native-webview'
+import {WebViewNativeConfig} from 'react-native-webview/lib/WebViewTypes'
 
-export default class DGWebView extends React.Component {
-  webview = null
+type Props = {
+  failure: () => void
+  style?: StyleProp<ViewStyle>
+} & Partial<WebViewProps>
 
+export default class DGWebView extends React.Component<Props> {
+  webview: null | WebView = null
+  backHandler?: NativeEventSubscription
   componentDidMount() {
     this.backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
@@ -22,10 +31,10 @@ export default class DGWebView extends React.Component {
   }
 
   componentWillUnmount() {
-    this.backHandler.remove()
+    this.backHandler && this.backHandler.remove()
   }
 
-  componentDidCatch(error, info) {
+  componentDidCatch(error: Error, info: ErrorInfo) {
     Config.log(5, 'DGWebView: componentDidCatch: error:', error, 'info:', info)
   }
 
@@ -70,13 +79,15 @@ export default class DGWebView extends React.Component {
   }
 }
 
-let nativeWebView
+let nativeWebView: WebViewNativeConfig | undefined
 if (Platform.OS !== 'ios') {
   // Android requires a custom WebView handler for errant Intent URI's.
   nativeWebView = {
     component: requireNativeComponent(
       'RCTCustomWebView',
+      // @ts-ignore
       DGWebView,
+      // @ts-ignore
       WebView.extraNativeComponentConfig
     )
   }
@@ -86,10 +97,8 @@ const styles = StyleSheet.create({
   webview: {
     flex: 1,
     // width: '100%',
-    width: Dimensions.get('window').width,
+    width: Dimensions.get('window').width
     // flexGrow: 1,
     // alignSelf: 'stretch',
-    borderWidth: 5,
-    borderColor: 'red'
   }
 })
