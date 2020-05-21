@@ -16,6 +16,7 @@ import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
 import DGTextInput from './DGTextInput'
+import DGTextInputRef from './DGTextInputRef'
 import DGText from './DGText'
 import firebase from 'react-native-firebase'
 import {countryCode} from './CountryCode'
@@ -50,6 +51,7 @@ export default class DGPhoneVerification extends React.Component {
       loading: false,
       spamDisabled: false
     }
+    this.inputRef = React.createRef()
   }
 
   componentDidMount = () => {
@@ -147,6 +149,7 @@ export default class DGPhoneVerification extends React.Component {
                 // console.log('SPAM TIMER EXPIRED')
                 this.setState({spamDisabled: false})
               }, 10000)
+              this.inputRef.current.focus()
               break
             case firebase.auth.PhoneAuthState.ERROR: // or 'error'
               Alert.alert(Config.i18n('wrongPhoneNumber'))
@@ -233,7 +236,8 @@ export default class DGPhoneVerification extends React.Component {
           </View>
         </View>
         <View style={styles.otpWrapper}>
-          <DGTextInput
+          <DGTextInputRef
+            ref={this.inputRef}
             style={{width: '80%'}}
             value={phoneNumVerification}
             onChangeText={val => this.setState({phoneNumVerification: val})}

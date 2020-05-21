@@ -6,7 +6,7 @@ import {scaledSize} from '../damogo-ui/sizeUtils'
 
 export default class DGTextInput extends React.Component {
   render() {
-    const {iconClick, iconStyle} = this.props
+    const {iconClick, iconStyle, innerRef} = this.props
     let iconWrapper = null
     if (this.props.icon) {
       iconWrapper =
@@ -52,6 +52,7 @@ export default class DGTextInput extends React.Component {
       <View style={[styles.inputWrapper, this.props.styleWrapper]}>
         {iconWrapper}
         <TextInput
+          ref={innerRef}
           placeholderTextColor={Styles.colors.textInputPlaceholder}
           underlineColorAndroid="transparent"
           maxLength={50}
