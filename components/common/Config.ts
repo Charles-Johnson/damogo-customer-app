@@ -1,7 +1,7 @@
 import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import Analytics from 'appcenter-analytics'
-import Geolocation from '@react-native-community/geolocation'
+import Geolocation from 'react-native-geolocation-service'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
 import {checkLangOrDefault, getCountryCC} from './langUtils'
@@ -139,7 +139,9 @@ class Config {
       // NOTE: LOGLEVEL hasn't been properly intialized when first starting up, so compare against hardcoded inital value.
 
       try {
-        this.geolocationRequest()
+        this.androidCheckOrRequest().then(async () => {
+          await this.geolocationRequest()
+        })
         this.initialCC = getCountryCC()
         let allNeigborhoods = await ApiConn.getNeighborhoods()
         this.neighborhoodById = allNeigborhoods.reduce(
