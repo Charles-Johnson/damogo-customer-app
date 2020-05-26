@@ -246,6 +246,9 @@ export default class DGPhoneVerification extends React.Component {
                 phoneNumVerification: phoneNumVerification.trim()
               })
             }
+            returnKeyType="done"
+            keyboardType="numeric"
+            onSubmitEditing={() => this.confirmCode()}
             placeholder={Config.i18n('placeholderPhoneVerification')}
             editable={this.state.verificationEditable}
             maxLength={20}
