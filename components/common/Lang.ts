@@ -213,6 +213,7 @@ const lang: {
       'No current offers - follow this store to receive immediate notifications on new items!',
     follow: 'Follow',
     following: 'Following',
+    donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
     // AllReceipts
     allReceiptsHeader: 'All Receipts',
     itemsSold: 'Sold',
@@ -608,6 +609,7 @@ const lang: {
       '모든 메뉴 품절 - 이 매장을 팔로우하면 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!',
     follow: '알림 신청',
     following: '알림 끄기',
+    donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
     discoverTab: '둘러보기',
     listTab: '매장목록',
     mapTab: '지도',
@@ -1001,6 +1003,7 @@ const lang: {
       'Tidak ada offer tersedia – yu follow restoran ini aja, jaga-jaga pas mereka upload item baru!',
     follow: 'Follow',
     following: 'Following',
+    donateGoods: 'Berbagi Bersama Untuk Pejuang Kesehatan',
     // AllReceipts
     allReceiptsHeader: 'Semua histori pembayaran',
     itemsSold: 'Terjual',
@@ -1384,6 +1387,7 @@ export type SimpleKey =
   | 'storeNoOffersList'
   | 'follow'
   | 'following'
+  | 'donateGoods'
   | 'discoverTab'
   | 'listTab'
   | 'mapTab'
