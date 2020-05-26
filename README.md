@@ -30,14 +30,9 @@ To switch between production, staging or localhost environment:
 - To run on a localhost you will need to setup the damogo-back project and start XAMPP. Run `adb reverse tcp:8080 tcp:8080` to allow the Android emulator to make HTTP requests to localhost.
 
 - If you didn't run the application from `node build.js` you can run it separately 
-
-To run the iOS simulator:
-
-- react-native run-ios
-
-To run Android emulator:
-
-- react-native run-android
+Run the application:
+- `npm run cleaning`
+- `npm run damogo`
 
 Before commiting please read [this](https://gist.github.com/digitaljhelms/4287848)
 
