@@ -4,6 +4,7 @@ const lang: {
   } & {[k in ArrayKey]: string[]}
 } = {
   en: {
+    whatsappSharer: 'Only to be picked up by a dedicated volunteer',
     regionPickerTitle: 'Please, choose your region',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'South Korea',
@@ -393,6 +394,7 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name'
   },
   ko: {
+    whatsappSharer: '전담 자원 봉사자 만 수령',
     regionPickerTitle: '지역을 선택해주세요',
     indonesiaRegion: '인도네시아',
     koreaRegion: '대한민국',
@@ -773,6 +775,7 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
   },
   id: {
+    whatsappSharer: 'Hanya untuk dijemput oleh sukarelawan yang berdedikasi',
     regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
     koreaRegion: 'Korea Selatan',
@@ -1467,6 +1470,7 @@ export type SimpleKey =
   | 'actionSheetNaverMap'
   | 'actionSheetTMap'
   | 'actionSheetGoogleMap'
+  | 'whatsappSharer'
 export type ArrayKey = 'dayOfTheWeek'
 export type UnitOptions =
   | 'grams'
