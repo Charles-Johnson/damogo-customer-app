@@ -79,69 +79,13 @@ const withNotifications = <R extends MainStackRoute>(
   }, []) // replaces componentDidMount and componentWillUnmount
   return component(props)
 }
-
-const Root = () => {
-  return (
-    <MainStack.Navigator
-      initialRouteName="Splash"
-      screenOptions={{headerShown: false}}>
-      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
-      {Config.sessionToken || (
-        <MainStack.Screen
-          name="Carousel"
-          component={withNotifications(Carousel)}
-        />
-      )}
-      {Config.sessionToken || (
-        <MainStack.Screen name="Login" component={withNotifications(Login)} />
-      )}
-      {Config.sessionToken || (
-        <MainStack.Screen
-          name="EmailLogin"
-          component={withNotifications(EmailLogin)}
-        />
-      )}
-      {Config.sessionToken || (
-        <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
-      )}
-      <MainStack.Screen name="HomeNav" component={withNotifications(HomeNav)} />
-      <MainStack.Screen
-        name="StoreOffers"
-        component={withNotifications(StoreOffers)}
-      />
-      <MainStack.Screen
-        name="OfferDetail"
-        component={withNotifications(OfferDetail)}
-      />
-      <MainStack.Screen
-        name="DGFirstData"
-        component={withNotifications(DGFirstData)}
-      />
-    </MainStack.Navigator>
-  )
-}
-
-export default () => {
-  Config.log(5, 'App: render.')
-  return (
-    <SafeAreaProvider>
-      <StatusBar
-        backgroundColor={Styles.colors.medBlue1}
-        barStyle={'light-content'}
-      />
-      <NavigationContainer>
-        <Root />
-      </NavigationContainer>
-    </SafeAreaProvider>
-  )
-}
-
 export type MainStackParamList = {
   Splash: {}
   Carousel: {}
   Login: {}
   EmailLogin: {}
   Signup: {}
+  HomeScreen: {}
   HomeNav: {screen: TabNavRoute}
   StoreOffers: {store_id: number}
   OfferDetail:
@@ -176,9 +120,83 @@ export type MainStackParamList = {
     goBack: () => void
     type: 1 | 0
   }
+  SideDrawer: {}
+  Profile: {}
+  Settings: {}
+  CustomerSupport: {}
+  HowToUse: {}
+  Faq: {}
+  AboutDamogo: {}
+  SignOut: {}
+}
+const MainStack = createStackNavigator<MainStackParamList>()
+
+const Root = () => {
+  return (
+    <MainStack.Navigator
+      initialRouteName="Splash"
+      screenOptions={{headerShown: false}}>
+      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
+      {Config.sessionToken || (
+        <>
+          <MainStack.Screen
+            name="Carousel"
+            component={withNotifications(Carousel)}
+          />
+          <MainStack.Screen name="Login" component={withNotifications(Login)} />
+          <MainStack.Screen
+            name="EmailLogin"
+            component={withNotifications(EmailLogin)}
+          />
+          <MainStack.Screen
+            name="Signup"
+            component={withNotifications(Signup)}
+          />
+        </>
+      )}
+      {/* <MainStack.Screen
+        name="HomeScreen"
+        component={withNotifications(HomeScreen)}
+      /> */}
+      <MainStack.Screen name="HomeNav" component={withNotifications(HomeNav)} />
+      <MainStack.Screen
+        name="StoreOffers"
+        component={withNotifications(StoreOffers)}
+      />
+      <MainStack.Screen
+        name="OfferDetail"
+        component={withNotifications(OfferDetail)}
+      />
+      <MainStack.Screen
+        name="DGFirstData"
+        component={withNotifications(DGFirstData)}
+      />
+      <MainStack.Screen name="SideDrawer" component={SideDrawer} />
+      <MainStack.Screen name="Profile" component={Profile} />
+      <MainStack.Screen name="Settings" component={Settings} />
+      <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />
+      <MainStack.Screen name="HowToUse" component={HowToUse} />
+      <MainStack.Screen name="Faq" component={Faq} />
+      <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="SignOut" component={SignOut} />
+    </MainStack.Navigator>
+  )
 }
 
-const MainStack = createStackNavigator<MainStackParamList>()
+export default () => {
+  Config.log(5, 'App: render.')
+  return (
+    <SafeAreaProvider>
+      <StatusBar
+        backgroundColor={Styles.colors.medBlue1}
+        barStyle={'light-content'}
+      />
+      <NavigationContainer>
+        <Root />
+      </NavigationContainer>
+    </SafeAreaProvider>
+  )
+}
 
 export type TabNavParamList = {
   AllStoresList: {}
@@ -247,32 +265,8 @@ const HomeNav = () => (
     <TabNav.Screen name="StoresMap" component={StoresMap} />
     <TabNav.Screen name="AllFavorites" component={AllFavorites} />
     <TabNav.Screen name="AllReceipts" component={AllReceipts} />
-    <TabNav.Screen name="More" component={More} />
+    <TabNav.Screen name="More" component={SideDrawer} />
   </TabNav.Navigator>
-)
-
-export type MoreParamList = {
-  Profile: {name: string}
-  Settings: {}
-  CustomerSupport: {name: string}
-  HowToUse: {name: string}
-  Faq: {name: string}
-  AboutDamogo: {name: string}
-  SignOut: {}
-  SideDrawer: {}
-}
-const MoreStack = createStackNavigator<MoreParamList>()
-const More = () => (
-  <MoreStack.Navigator initialRouteName="SideDrawer" headerMode={'none'}>
-    <MoreStack.Screen name="SideDrawer" component={SideDrawer} />
-    <MoreStack.Screen name="Profile" component={Profile} />
-    <MoreStack.Screen name="Settings" component={Settings} />
-    <MoreStack.Screen name="CustomerSupport" component={CustomerSupport} />
-    <MoreStack.Screen name="HowToUse" component={HowToUse} />
-    <MoreStack.Screen name="Faq" component={Faq} />
-    <MoreStack.Screen name="AboutDamogo" component={AboutDamogo} />
-    <MoreStack.Screen name="SignOut" component={SignOut} />
-  </MoreStack.Navigator>
 )
 
 const getStyle = (color: string): TextStyle => ({
