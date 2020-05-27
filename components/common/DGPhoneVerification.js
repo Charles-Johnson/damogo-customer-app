@@ -16,7 +16,6 @@ import Analytics from 'appcenter-analytics'
 import Styles from './Styles'
 import Config from './Config'
 import DGTextInput from './DGTextInput'
-import DGTextInputRef from './DGTextInputRef'
 import DGText from './DGText'
 import firebase from 'react-native-firebase'
 import {countryCode} from './CountryCode'
@@ -236,7 +235,7 @@ export default class DGPhoneVerification extends React.Component {
           </View>
         </View>
         <View style={styles.otpWrapper}>
-          <DGTextInputRef
+          <DGTextInput
             ref={this.inputRef}
             style={{width: '80%'}}
             value={phoneNumVerification}

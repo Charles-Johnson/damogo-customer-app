@@ -4,7 +4,11 @@ import {View, TouchableOpacity, Text, TextInput, StyleSheet} from 'react-native'
 import Styles from './Styles'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 
-export default class DGTextInput extends React.Component {
+const DGTextInput = React.forwardRef((props, ref) => (
+  <DGTextEnter {...props} innerRef={ref} />
+))
+
+class DGTextEnter extends React.Component {
   render() {
     const {iconClick, iconStyle, innerRef} = this.props
     let iconWrapper = null
@@ -98,3 +102,5 @@ const styles = StyleSheet.create({
     color: Styles.colors.textDark
   }
 })
+
+export default DGTextInput
