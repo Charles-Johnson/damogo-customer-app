@@ -213,7 +213,9 @@ export default class AllStoresList extends React.Component<{
                 }}
                 style={styles.flatList}
                 data={Config.allOffers}
-                renderItem={({item}) => <StoreItem {...{item, navigation}} />}
+                renderItem={({item}) => (
+                  <StoreItem {...{item, ...this.props}} />
+                )}
                 keyExtractor={(store: Store) => store.store_id.toString()}
                 extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
                 onRefresh={this.refreshList} // For pull-down refreshing.
