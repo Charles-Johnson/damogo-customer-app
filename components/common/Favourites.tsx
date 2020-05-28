@@ -13,14 +13,12 @@ import FollowFill from '../../assets/svgs/follow-fill.svg'
 import Styles from './Styles'
 import Config from './Config'
 import Analytics from 'appcenter-analytics'
-
+import Store from '../models/Store'
 import ApiConn from '../services/ApiConn'
 import DGText from './DGText'
 
 type Props = {
-  store: {
-    store_id: number
-  }
+  store: Store
   style: ViewStyle
   textStyle?: TextStyle
   iconStyle?: TextStyle
@@ -101,6 +99,11 @@ export default class Favorites extends React.Component<Props, State> {
         }}
         {...this.props}>
         <View style={styles.wrapper}>
+          {this.props.simpleWord ? null : (
+            <DGText style={styles.text}>
+              {this.props.store.num_favorites}
+            </DGText>
+          )}
           {this.isFavorite() ? <FollowFill /> : <Follow />}
           {this.props.simpleWord ? (
             <DGText style={[styles.text, this.props.textStyle]}>
@@ -120,7 +123,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     textAlign: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderRadius: 5,
+    paddingHorizontal: 6,
+    paddingVertical: 3
   },
   icon: {
     fontFamily: Styles.fonts.awesomeRegular,

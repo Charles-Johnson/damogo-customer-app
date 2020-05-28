@@ -5,12 +5,13 @@
   "scripts": {
     "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
-    "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle"
+    "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
+    "damogo": "npm install && cd ios && pod install && cd .. && node build.js"
   },
   "dependencies": {
     "@react-native-community/async-storage": "^1.7.1",
     "@react-native-community/datetimepicker": "^2.2.1",
-    "@react-native-community/geolocation": "^2.0.2",
     "@react-native-community/google-signin": "^3.0.4",
     "@react-native-community/masked-view": "^0.1.10",
     "@react-navigation/bottom-tabs": "^5.3.4",
@@ -26,6 +27,7 @@
     "react-native-code-push": "^6.1.0",
     "react-native-fbsdk": "^1.1.2",
     "react-native-firebase": "^5.6.0",
+    "react-native-geolocation-service": "^4.0.1",
     "react-native-gesture-handler": "^1.6.1",
     "react-native-image-picker": "^2.3.0",
     "react-native-linear-gradient": "^2.5.6",
