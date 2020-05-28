@@ -11,10 +11,10 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MoreParamList} from '../App'
+import {MainStackParamList} from '../App'
 
 type Props = {
-  navigation: StackNavigationProp<MoreParamList, 'Settings'>
+  navigation: StackNavigationProp<MainStackParamList, 'Settings'>
 }
 type State = {
   enableNotifications?: boolean

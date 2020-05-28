@@ -12,13 +12,14 @@ import ApiConn from './services/ApiConn'
 import Notifications from './services/Notifications'
 import firebase from 'react-native-firebase'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MoreParamList, TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from '../App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {CommonActions} from '@react-navigation/native'
 
 type Props = {
   navigation: CompositeNavigationProp<
-    StackNavigationProp<MoreParamList, 'SignOut'>,
+    StackNavigationProp<MainStackParamList, 'SignOut'>,
     CompositeNavigationProp<
       BottomTabNavigationProp<TabNavParamList>,
       StackNavigationProp<MainStackParamList>
@@ -84,7 +85,10 @@ export default class SignOut extends React.Component<Props, State> {
               this.setState({refreshing: false})
 
               // This one works.
-              this.props.navigation.navigate('Login')
+              // this.props.navigation.navigate('Login')
+              this.props.navigation.dispatch(
+                CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
+              )
             }
           }
         ],

@@ -15,7 +15,7 @@ import Styles from './common/Styles'
 import Config from './common/Config'
 import DGText from './common/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MoreParamList, TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from '../App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 

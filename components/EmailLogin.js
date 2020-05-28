@@ -48,7 +48,7 @@ class EmailLogin extends React.Component {
   }
 
   resetToDrawer = () => {
-    this.props.navigation.navigate('HomeNav')
+    this.props.navigation.navigate('DamogoNav')
   }
 
   onLogin = async () => {

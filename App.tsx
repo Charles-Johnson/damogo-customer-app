@@ -31,12 +31,12 @@ import Faq from './components/Faq'
 import AboutDamogo from './components/About'
 import SignOut from './components/SignOut'
 
-// For HomeNav
+// For DamogoNav
 import AllStoresList from './components/AllStoresList'
 import StoresMap from './components/StoresMap'
 import AllFavorites from './components/AllFavorites'
 import AllReceipts from './components/AllReceipts'
-
+import HomeScreen from './components/HomeScreen'
 import Notifications from './components/services/Notifications'
 // import codePush from 'react-native-code-push'
 import StoreListActive from './assets/svgs/stores-list-fill.svg'
@@ -60,7 +60,8 @@ type MainStackRoute =
   | 'Carousel'
   | 'Login'
   | 'Signup'
-  | 'HomeNav'
+  | 'DamogoNav'
+  | 'HomeScreen'
   | 'StoreOffers'
   | 'OfferDetail'
   | 'DGFirstData'
@@ -79,70 +80,15 @@ const withNotifications = <R extends MainStackRoute>(
   }, []) // replaces componentDidMount and componentWillUnmount
   return component(props)
 }
-
-const Root = () => {
-  return (
-    <MainStack.Navigator
-      initialRouteName="Splash"
-      screenOptions={{headerShown: false}}>
-      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
-      {Config.sessionToken || (
-        <MainStack.Screen
-          name="Carousel"
-          component={withNotifications(Carousel)}
-        />
-      )}
-      {Config.sessionToken || (
-        <MainStack.Screen name="Login" component={withNotifications(Login)} />
-      )}
-      {Config.sessionToken || (
-        <MainStack.Screen
-          name="EmailLogin"
-          component={withNotifications(EmailLogin)}
-        />
-      )}
-      {Config.sessionToken || (
-        <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
-      )}
-      <MainStack.Screen name="HomeNav" component={withNotifications(HomeNav)} />
-      <MainStack.Screen
-        name="StoreOffers"
-        component={withNotifications(StoreOffers)}
-      />
-      <MainStack.Screen
-        name="OfferDetail"
-        component={withNotifications(OfferDetail)}
-      />
-      <MainStack.Screen
-        name="DGFirstData"
-        component={withNotifications(DGFirstData)}
-      />
-    </MainStack.Navigator>
-  )
-}
-
-export default () => {
-  Config.log(5, 'App: render.')
-  return (
-    <SafeAreaProvider>
-      <StatusBar
-        backgroundColor={Styles.colors.medBlue1}
-        barStyle={'light-content'}
-      />
-      <NavigationContainer>
-        <Root />
-      </NavigationContainer>
-    </SafeAreaProvider>
-  )
-}
-
 export type MainStackParamList = {
   Splash: {}
   Carousel: {}
   Login: {}
   EmailLogin: {}
   Signup: {}
-  HomeNav: {screen: TabNavRoute}
+  HomeScreen: {}
+  DamogoNav: {screen: TabNavRoute}
+  DamogoPlusNav: {}
   StoreOffers: {store_id: number}
   OfferDetail:
     | {
@@ -176,9 +122,83 @@ export type MainStackParamList = {
     goBack: () => void
     type: 1 | 0
   }
+  SideDrawer: {}
+  Profile: {}
+  Settings: {}
+  CustomerSupport: {}
+  HowToUse: {}
+  Faq: {}
+  AboutDamogo: {}
+  SignOut: {}
+}
+const MainStack = createStackNavigator<MainStackParamList>()
+
+const Root = () => {
+  return (
+    <MainStack.Navigator
+      initialRouteName="Splash"
+      screenOptions={{headerShown: false}}>
+      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
+      <MainStack.Screen
+        name="Carousel"
+        component={withNotifications(Carousel)}
+      />
+      <MainStack.Screen name="Login" component={withNotifications(Login)} />
+      <MainStack.Screen
+        name="EmailLogin"
+        component={withNotifications(EmailLogin)}
+      />
+      <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      <MainStack.Screen
+        name="HomeScreen"
+        component={withNotifications(HomeScreen)}
+      />
+      <MainStack.Screen
+        name="DamogoNav"
+        component={withNotifications(DamogoNav)}
+      />
+      <MainStack.Screen
+        name="DamogoPlusNav"
+        component={withNotifications(DamogoPlusNav)}
+      />
+      <MainStack.Screen
+        name="StoreOffers"
+        component={withNotifications(StoreOffers)}
+      />
+      <MainStack.Screen
+        name="OfferDetail"
+        component={withNotifications(OfferDetail)}
+      />
+      <MainStack.Screen
+        name="DGFirstData"
+        component={withNotifications(DGFirstData)}
+      />
+      <MainStack.Screen name="SideDrawer" component={SideDrawer} />
+      <MainStack.Screen name="Profile" component={Profile} />
+      <MainStack.Screen name="Settings" component={Settings} />
+      <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />
+      <MainStack.Screen name="HowToUse" component={HowToUse} />
+      <MainStack.Screen name="Faq" component={Faq} />
+      <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="SignOut" component={SignOut} />
+    </MainStack.Navigator>
+  )
 }
 
-const MainStack = createStackNavigator<MainStackParamList>()
+export default () => {
+  Config.log(5, 'App: render.')
+  return (
+    <SafeAreaProvider>
+      <StatusBar
+        backgroundColor={Styles.colors.medBlue1}
+        barStyle={'light-content'}
+      />
+      <NavigationContainer>
+        <Root />
+      </NavigationContainer>
+    </SafeAreaProvider>
+  )
+}
 
 export type TabNavParamList = {
   AllStoresList: {}
@@ -189,7 +209,7 @@ export type TabNavParamList = {
 }
 const TabNav = createBottomTabNavigator<TabNavParamList>()
 
-const HomeNav = () => (
+const DamogoNav = () => (
   <TabNav.Navigator
     tabBarOptions={{
       activeTintColor: Styles.colors.medBlue1,
@@ -247,32 +267,67 @@ const HomeNav = () => (
     <TabNav.Screen name="StoresMap" component={StoresMap} />
     <TabNav.Screen name="AllFavorites" component={AllFavorites} />
     <TabNav.Screen name="AllReceipts" component={AllReceipts} />
-    <TabNav.Screen name="More" component={More} />
+    <TabNav.Screen name="More" component={SideDrawer} />
   </TabNav.Navigator>
 )
-
-export type MoreParamList = {
-  Profile: {name: string}
-  Settings: {}
-  CustomerSupport: {name: string}
-  HowToUse: {name: string}
-  Faq: {name: string}
-  AboutDamogo: {name: string}
-  SignOut: {}
-  SideDrawer: {}
-}
-const MoreStack = createStackNavigator<MoreParamList>()
-const More = () => (
-  <MoreStack.Navigator initialRouteName="SideDrawer" headerMode={'none'}>
-    <MoreStack.Screen name="SideDrawer" component={SideDrawer} />
-    <MoreStack.Screen name="Profile" component={Profile} />
-    <MoreStack.Screen name="Settings" component={Settings} />
-    <MoreStack.Screen name="CustomerSupport" component={CustomerSupport} />
-    <MoreStack.Screen name="HowToUse" component={HowToUse} />
-    <MoreStack.Screen name="Faq" component={Faq} />
-    <MoreStack.Screen name="AboutDamogo" component={AboutDamogo} />
-    <MoreStack.Screen name="SignOut" component={SignOut} />
-  </MoreStack.Navigator>
+const DamogoPlusNav = () => (
+  <TabNav.Navigator
+    tabBarOptions={{
+      activeTintColor: Styles.colors.medBlue1,
+      inactiveTintColor: Styles.colors.midGrey4,
+      showLabel: false,
+      tabStyle: {
+        justifyContent: 'center',
+        alignItems: 'center'
+      }
+    }}
+    screenOptions={({route}) => ({
+      tabBarIcon: ({focused, color}): JSX.Element => {
+        switch (route.name) {
+          case 'AllStoresList':
+            return (
+              <>
+                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <Text style={getStyle(color)}>Gratis</Text>
+              </>
+            )
+          case 'StoresMap':
+            return (
+              <>
+                {focused ? <MapActive /> : <MapInactive />}
+                <Text style={getStyle(color)}>Berbayar</Text>
+              </>
+            )
+          case 'AllFavorites':
+            return (
+              <>
+                {focused ? <FavouriteActive /> : <FavouriteInactive />}
+                <Text style={getStyle(color)}>Bagikan</Text>
+              </>
+            )
+          case 'AllReceipts':
+            return (
+              <>
+                {focused ? <StoreActive /> : <StoreInactive />}
+                <Text style={getStyle(color)}>Obrolan</Text>
+              </>
+            )
+          case 'More':
+            return (
+              <>
+                <MoreIcon />
+                <Text style={getStyle(color)}>Daftar</Text>
+              </>
+            )
+        }
+      }
+    })}>
+    <TabNav.Screen name="AllStoresList" component={AllStoresList} />
+    <TabNav.Screen name="StoresMap" component={StoresMap} />
+    <TabNav.Screen name="AllFavorites" component={AllFavorites} />
+    <TabNav.Screen name="AllReceipts" component={AllReceipts} />
+    <TabNav.Screen name="More" component={SideDrawer} />
+  </TabNav.Navigator>
 )
 
 const getStyle = (color: string): TextStyle => ({
