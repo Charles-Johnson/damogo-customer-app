@@ -31,6 +31,7 @@ import {useSafeArea} from 'react-native-safe-area-context'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
 const {height} = Dimensions.get('window')
+import {CommonActions} from '@react-navigation/native'
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'Login'>
@@ -61,7 +62,10 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
   }
 
   navigateToHomeNav = () => {
-    this.props.navigation.navigate('HomeNav')
+    // this.props.navigation.navigate('DamogoNav')
+    this.props.navigation.dispatch(
+      CommonActions.reset({index: 1, routes: [{name: 'HomeScreen'}]})
+    )
   }
 
   onLoginWithPhone = async (sessionReceived: {
@@ -117,7 +121,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
     Config.log(3, 'Login: continueWithoutLogin.')
 
     ApiConn.getStores()
-    this.props.navigation.navigate('HomeNav')
+    this.props.navigation.navigate('HomeScreen')
   }
 
   renderSnsCircle = (

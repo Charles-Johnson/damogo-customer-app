@@ -47,7 +47,7 @@ class Login extends React.Component {
   //     // TODO: phone verification docs not clear
   // }
   resetToDrawer = () => {
-    this.props.navigation.navigate('HomeNav')
+    this.props.navigation.navigate('DamogoNav')
   }
 
   onSubmit = async () => {

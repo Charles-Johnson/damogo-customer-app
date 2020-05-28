@@ -7,6 +7,7 @@ import ApiConn from './services/ApiConn'
 import SplashScreenSvg from '../assets/svgs/splashScreen.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from '../App'
+import {CommonActions} from '@react-navigation/native'
 
 type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
 
@@ -15,19 +16,21 @@ type Props = {
 }
 
 const moveTo = (
-  nextScreen: 'Carousel' | 'HomeNav' | 'Login',
+  nextScreen: 'Carousel' | 'Login' | 'HomeScreen',
   navigation: SplashNavigation
 ) => {
   Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
 
   // Go to the next page. However, don't make it possible to come back to the splash screen.
-  navigation.navigate(nextScreen)
-  // }, 500);
+  navigation.dispatch(
+    CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
+  )
 }
 
 export default (props: Props) => {
   useEffect(() => {
-    ;(async () => {
+    // eslint-disable-next-line prettier/prettier
+    (async () => {
       Config.log(3, 'Splash: componentDidMount.')
 
       let sessionToken: string | undefined
@@ -62,11 +65,8 @@ export default (props: Props) => {
           ApiConn.getStores()
 
           await ApiConn.loadFavorites() // Load the user favorites.
-          // if (await ApiConn.checkLatestNews()) {
-          // await ApiConn.loadNews();
-          // }
-          // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
-          moveTo('HomeNav', props.navigation)
+
+          moveTo('HomeScreen', props.navigation)
           return // Short-circuit return.
         }
       } catch (err) {

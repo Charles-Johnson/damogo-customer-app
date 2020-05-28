@@ -518,7 +518,7 @@ class OfferDetail extends React.Component<Props, State> {
               Config.newLat = offer.store.lat
               Config.newLon = offer.store.lon
               Config.newStoreId = offer.store.store_id
-              this.props.navigation.navigate('HomeNav', {screen: 'StoresMap'})
+              this.props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
             }}>
             <View style={{width: '50%'}}>
               <DGText style={styles.storeNameText}>

@@ -31,12 +31,12 @@ import Faq from './components/Faq'
 import AboutDamogo from './components/About'
 import SignOut from './components/SignOut'
 
-// For HomeNav
+// For DamogoNav
 import AllStoresList from './components/AllStoresList'
 import StoresMap from './components/StoresMap'
 import AllFavorites from './components/AllFavorites'
 import AllReceipts from './components/AllReceipts'
-
+import HomeScreen from './components/HomeScreen'
 import Notifications from './components/services/Notifications'
 // import codePush from 'react-native-code-push'
 import StoreListActive from './assets/svgs/stores-list-fill.svg'
@@ -60,7 +60,8 @@ type MainStackRoute =
   | 'Carousel'
   | 'Login'
   | 'Signup'
-  | 'HomeNav'
+  | 'DamogoNav'
+  | 'HomeScreen'
   | 'StoreOffers'
   | 'OfferDetail'
   | 'DGFirstData'
@@ -86,7 +87,8 @@ export type MainStackParamList = {
   EmailLogin: {}
   Signup: {}
   HomeScreen: {}
-  HomeNav: {screen: TabNavRoute}
+  DamogoNav: {screen: TabNavRoute}
+  DamogoPlusNav: {}
   StoreOffers: {store_id: number}
   OfferDetail:
     | {
@@ -137,28 +139,28 @@ const Root = () => {
       initialRouteName="Splash"
       screenOptions={{headerShown: false}}>
       <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
-      {Config.sessionToken || (
-        <>
-          <MainStack.Screen
-            name="Carousel"
-            component={withNotifications(Carousel)}
-          />
-          <MainStack.Screen name="Login" component={withNotifications(Login)} />
-          <MainStack.Screen
-            name="EmailLogin"
-            component={withNotifications(EmailLogin)}
-          />
-          <MainStack.Screen
-            name="Signup"
-            component={withNotifications(Signup)}
-          />
-        </>
-      )}
-      {/* <MainStack.Screen
+      <MainStack.Screen
+        name="Carousel"
+        component={withNotifications(Carousel)}
+      />
+      <MainStack.Screen name="Login" component={withNotifications(Login)} />
+      <MainStack.Screen
+        name="EmailLogin"
+        component={withNotifications(EmailLogin)}
+      />
+      <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      <MainStack.Screen
         name="HomeScreen"
         component={withNotifications(HomeScreen)}
-      /> */}
-      <MainStack.Screen name="HomeNav" component={withNotifications(HomeNav)} />
+      />
+      <MainStack.Screen
+        name="DamogoNav"
+        component={withNotifications(DamogoNav)}
+      />
+      <MainStack.Screen
+        name="DamogoPlusNav"
+        component={withNotifications(DamogoPlusNav)}
+      />
       <MainStack.Screen
         name="StoreOffers"
         component={withNotifications(StoreOffers)}
@@ -207,7 +209,7 @@ export type TabNavParamList = {
 }
 const TabNav = createBottomTabNavigator<TabNavParamList>()
 
-const HomeNav = () => (
+const DamogoNav = () => (
   <TabNav.Navigator
     tabBarOptions={{
       activeTintColor: Styles.colors.medBlue1,
@@ -256,6 +258,65 @@ const HomeNav = () => (
               <>
                 <MoreIcon />
                 <Text style={getStyle(color)}>{Config.i18n('moreTitle')}</Text>
+              </>
+            )
+        }
+      }
+    })}>
+    <TabNav.Screen name="AllStoresList" component={AllStoresList} />
+    <TabNav.Screen name="StoresMap" component={StoresMap} />
+    <TabNav.Screen name="AllFavorites" component={AllFavorites} />
+    <TabNav.Screen name="AllReceipts" component={AllReceipts} />
+    <TabNav.Screen name="More" component={SideDrawer} />
+  </TabNav.Navigator>
+)
+const DamogoPlusNav = () => (
+  <TabNav.Navigator
+    tabBarOptions={{
+      activeTintColor: Styles.colors.medBlue1,
+      inactiveTintColor: Styles.colors.midGrey4,
+      showLabel: false,
+      tabStyle: {
+        justifyContent: 'center',
+        alignItems: 'center'
+      }
+    }}
+    screenOptions={({route}) => ({
+      tabBarIcon: ({focused, color}): JSX.Element => {
+        switch (route.name) {
+          case 'AllStoresList':
+            return (
+              <>
+                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <Text style={getStyle(color)}>Gratis</Text>
+              </>
+            )
+          case 'StoresMap':
+            return (
+              <>
+                {focused ? <MapActive /> : <MapInactive />}
+                <Text style={getStyle(color)}>Berbayar</Text>
+              </>
+            )
+          case 'AllFavorites':
+            return (
+              <>
+                {focused ? <FavouriteActive /> : <FavouriteInactive />}
+                <Text style={getStyle(color)}>Bagikan</Text>
+              </>
+            )
+          case 'AllReceipts':
+            return (
+              <>
+                {focused ? <StoreActive /> : <StoreInactive />}
+                <Text style={getStyle(color)}>Obrolan</Text>
+              </>
+            )
+          case 'More':
+            return (
+              <>
+                <MoreIcon />
+                <Text style={getStyle(color)}>Daftar</Text>
               </>
             )
         }
