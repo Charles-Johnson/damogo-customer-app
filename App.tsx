@@ -123,12 +123,12 @@ export type MainStackParamList = {
     type: 1 | 0
   }
   SideDrawer: {}
-  Profile: {}
+  Profile: {name: string}
   Settings: {}
-  CustomerSupport: {}
-  HowToUse: {}
-  Faq: {}
-  AboutDamogo: {}
+  CustomerSupport: {name: string}
+  HowToUse: {name: string}
+  Faq: {name: string}
+  AboutDamogo: {name: string}
   SignOut: {}
 }
 const MainStack = createStackNavigator<MainStackParamList>()

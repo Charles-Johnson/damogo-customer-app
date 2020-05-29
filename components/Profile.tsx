@@ -20,18 +20,18 @@ import DGButton from './common/DGButton'
 import ApiConn from './services/ApiConn'
 import {RouteProp, CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MoreParamList, TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from '../App'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type Props = {
   navigation: CompositeNavigationProp<
-    StackNavigationProp<MoreParamList, 'Profile'>,
+    StackNavigationProp<MainStackParamList, 'Profile'>,
     CompositeNavigationProp<
       BottomTabNavigationProp<TabNavParamList>,
       StackNavigationProp<MainStackParamList>
     >
   >
-  route: RouteProp<MoreParamList, 'Profile'>
+  route: RouteProp<MainStackParamList, 'Profile'>
 }
 
 type State = {

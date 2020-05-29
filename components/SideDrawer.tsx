@@ -54,7 +54,7 @@ const drawerLabels = {
 } as const
 
 type Navigation = CompositeNavigationProp<
-  StackNavigationProp<MoreParamList, 'SideDrawer'>,
+  StackNavigationProp<MainStackParamList, 'SideDrawer'>,
   CompositeNavigationProp<
     BottomTabNavigationProp<TabNavParamList>,
     StackNavigationProp<MainStackParamList>

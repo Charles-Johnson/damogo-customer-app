@@ -6,12 +6,12 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MoreParamList} from '../App'
+import {MainStackParamList} from '../App'
 import {RouteProp} from '@react-navigation/native'
 
 export default (props: {
-  navigation: StackNavigationProp<MoreParamList, 'AboutDamogo'>
-  route: RouteProp<MoreParamList, 'AboutDamogo'>
+  navigation: StackNavigationProp<MainStackParamList, 'AboutDamogo'>
+  route: RouteProp<MainStackParamList, 'AboutDamogo'>
 }) => {
   Config.log(3, 'Faq: render.')
   // Config.log(5, "Faq: render: this.props:", this.props);

@@ -14,12 +14,12 @@ import Styles from './common/Styles'
 import DGText from './common/DGText'
 import WhatsApp from '../assets/svgs/WhatsApp.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MoreParamList} from '../App'
+import {MainStackParamList} from '../App'
 import {RouteProp} from '@react-navigation/native'
 
 type Props = {
-  navigation: StackNavigationProp<MoreParamList, 'CustomerSupport'>
-  route: RouteProp<MoreParamList, 'CustomerSupport'>
+  navigation: StackNavigationProp<MainStackParamList, 'CustomerSupport'>
+  route: RouteProp<MainStackParamList, 'CustomerSupport'>
 }
 
 export default class CustomerSupport extends React.Component<Props> {

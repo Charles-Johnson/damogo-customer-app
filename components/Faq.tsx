@@ -5,12 +5,12 @@ import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import {RouteProp} from '@react-navigation/native'
-import {MoreParamList} from '../App'
+import {MainStackParamList} from '../App'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 type Props = {
-  route: RouteProp<MoreParamList, 'Faq'>
-  navigation: StackNavigationProp<MoreParamList, 'Faq'>
+  route: RouteProp<MainStackParamList, 'Faq'>
+  navigation: StackNavigationProp<MainStackParamList, 'Faq'>
 }
 
 export default class Faq extends React.Component<Props> {
