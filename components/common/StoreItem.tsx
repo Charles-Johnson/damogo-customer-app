@@ -10,7 +10,6 @@ import {
 import DGText from './DGText'
 import {Store} from '../models'
 import Styles from './Styles'
-import {Navigation} from '../StoreOffers'
 import Analytics from 'appcenter-analytics'
 import Restaurant from '../../assets/svgs/restaurant.svg'
 import Clock from '../../assets/svgs/clock.svg'
@@ -19,16 +18,30 @@ import Favourites from './Favourites'
 import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import ShareIcon from '../../assets/svgs/ShareIcon.svg'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {TabNavParamList, MainStackParamList} from '../../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
-type Props = {
+export type TabNavRoute =
+  | 'AllStoresList'
+  | 'StoresMap'
+  | 'AllFavorites'
+  | 'AllReceipts'
+  | 'More'
+
+type Props<T extends TabNavRoute> = {
   item: Store
   leftIcon?: ReactNode
   onLongPress?: () => void
   rightIcon?: ReactNode
-  navigation: Navigation<{}>
   favorites?: boolean
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList, T>,
+    StackNavigationProp<MainStackParamList>
+  >
 }
-const StoreItem = (props: Props) => {
+const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
   const {item, leftIcon, rightIcon, onLongPress, favorites} = props
 
   const tilePic = item.image_path

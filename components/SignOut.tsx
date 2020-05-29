@@ -1,8 +1,7 @@
 import React from 'react'
 import {View, Alert} from 'react-native'
 
-import {NavigationActions, StackActions} from 'react-navigation'
-import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
+import {GoogleSignin} from '@react-native-community/google-signin'
 
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -12,10 +11,29 @@ import LoadingPopup from './common/LoadingPopup'
 import ApiConn from './services/ApiConn'
 import Notifications from './services/Notifications'
 import firebase from 'react-native-firebase'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {CommonActions} from '@react-navigation/native'
 
-export default class SignOut extends React.Component {
-  constructor() {
-    super()
+type Props = {
+  navigation: CompositeNavigationProp<
+    StackNavigationProp<MainStackParamList, 'SignOut'>,
+    CompositeNavigationProp<
+      BottomTabNavigationProp<TabNavParamList>,
+      StackNavigationProp<MainStackParamList>
+    >
+  >
+}
+
+type State = {
+  refreshing: boolean
+}
+
+export default class SignOut extends React.Component<Props, State> {
+  constructor(props: Props) {
+    super(props)
 
     this.state = {
       refreshing: false // For spinner while logging out.
@@ -66,19 +84,10 @@ export default class SignOut extends React.Component {
 
               this.setState({refreshing: false})
 
-              // Config.log(5, "SignOut: componentDidMount: Config.mainNavigation:", Config.mainNavigation)
-
-              // This redirects okay, but does not reset the stack. Boo.
-              // const resetAction = Config.mainNavigation.reset({
-              //     index: 0,
-              //     actions: [Config.mainNavigation.navigate({ routeName: 'Login' })],
-              // });
-              // Config.mainNavigation.dispatch(resetAction);
-
               // This one works.
-              Config.mainNavigation.reset(
-                [NavigationActions.navigate({routeName: 'Splash'})],
-                0
+              // this.props.navigation.navigate('Login')
+              this.props.navigation.dispatch(
+                CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
               )
             }
           }

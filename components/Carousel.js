@@ -8,7 +8,6 @@ import {
   Platform,
   TouchableOpacity
 } from 'react-native'
-import {StackActions, NavigationActions} from 'react-navigation'
 import {toArray} from './utils/index'
 import Config from './common/Config'
 import Styles from './common/Styles'
@@ -60,12 +59,7 @@ const Carousel = props => {
     setIndex(selectedIndex)
   }
   const onDone = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'Login'})]
-    })
-    props.navigation.dispatch(resetAction)
+    props.navigation.navigate('Login')
   }
   return (
     <View style={{height: '100%', width: '100%'}}>

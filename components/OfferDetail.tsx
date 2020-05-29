@@ -6,7 +6,8 @@ import {
   ScrollView,
   Dimensions,
   Image,
-  Alert
+  Alert,
+  TextStyle
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
@@ -25,32 +26,26 @@ import Offer from './models/OfferDetails'
 
 import ApiConn from './services/ApiConn'
 // import DGSlider from './common/DGSlider'
-import {Navigation} from './StoreOffers'
 import {UnitOptions} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
 import QRModal from './common/QRModal'
 import WhatsAppWhite from './svg/WhatsAppWhite'
 import {phoneLinkHandler, smsLinkHandler} from './services/PhoneLink'
 import OfferDetails from './models/OfferDetails'
+import {MainStackParamList} from '../App'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {RouteProp} from '@react-navigation/native'
 
 type Props = {
   navigation: OfferDetailNavigation
+  route: OfferDetailRoute
 }
 
-type OfferDetailNavigation = Navigation<
-  | {
-      type: 'RECEIPT'
-      receipt_code: string
-      action?: 'REVIEW'
-    }
-  | {
-      type: 'BROWSE'
-      store_id: number
-      product_id: number
-      sell_by_date: string
-      refreshStoreOffers: () => void
-      pickupSchedule: WeeklySchedule
-    }
+type OfferDetailRoute = RouteProp<MainStackParamList, 'OfferDetail'>
+
+type OfferDetailNavigation = StackNavigationProp<
+  MainStackParamList,
+  'OfferDetail'
 >
 
 type State = {
@@ -62,9 +57,11 @@ type State = {
   refreshing: boolean
 }
 
+export default (props: Props) => <OfferDetail {...props} />
+
 // Display component for choosing a number.
-export default class OfferDetail extends React.Component<Props, State> {
-  navigationParams = this.props.navigation.state.params
+class OfferDetail extends React.Component<Props, State> {
+  navigationParams = this.props.route.params
   receipt_code =
     this.navigationParams.type === 'RECEIPT'
       ? this.navigationParams.receipt_code
@@ -462,6 +459,7 @@ export default class OfferDetail extends React.Component<Props, State> {
           offer_qty={this.state.offer_qty}
           setRefreshing={refreshing => this.setState({refreshing})}
           setReceiptCode={receipt_code => (this.receipt_code = receipt_code)}
+          route={this.props.route}
           navigation={this.props.navigation}
           getOfferDetail={this.getOfferDetail}
         />
@@ -520,7 +518,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               Config.newLat = offer.store.lat
               Config.newLon = offer.store.lon
               Config.newStoreId = offer.store.store_id
-              this.props.navigation.navigate('StoresMap')
+              this.props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
             }}>
             <View style={{width: '50%'}}>
               <DGText style={styles.storeNameText}>
@@ -664,13 +662,10 @@ export default class OfferDetail extends React.Component<Props, State> {
         {ratingModal}
         {qrModal}
         <Header
-          titleStyle={styles.headerText}
+          titleStyle={styles.headerText as TextStyle}
           left="back"
           title={headerName}
-          // right={{
-          //     icon: '\uf1e0',
-          //     onPress: () => { Config.log(3, "OfferDetail: render: Header: right icon pressed."); },
-          // }}
+          navigation={this.props.navigation}
         />
         <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
           {bodyView}
@@ -687,6 +682,7 @@ const OrderButton = (props: {
   offer_qty: number
   setRefreshing: Setter<boolean>
   setReceiptCode: Setter<string>
+  route: OfferDetailRoute
   navigation: OfferDetailNavigation
   getOfferDetail: () => void
 }) => {
@@ -696,7 +692,8 @@ const OrderButton = (props: {
     setRefreshing,
     setReceiptCode,
     navigation,
-    getOfferDetail
+    getOfferDetail,
+    route
   } = props
   const [hasWhatsApped, setHasWhatsApped] = useState(false)
   const reserveButtonDisabled =
@@ -742,6 +739,7 @@ const OrderButton = (props: {
                 setRefreshing,
                 offer_qty,
                 setReceiptCode,
+                route,
                 navigation,
                 getOfferDetail
               )
@@ -769,6 +767,7 @@ const OrderButton = (props: {
                       setRefreshing,
                       offer_qty,
                       setReceiptCode,
+                      route,
                       navigation,
                       getOfferDetail
                     )
@@ -791,6 +790,7 @@ const OrderButton = (props: {
                         offer_qty,
                         setReceiptCode,
                         navigation,
+                        route,
                         getOfferDetail
                       )
                     }
@@ -855,6 +855,7 @@ const buyButtonPressed = (
   offer_qty: number,
   setReceiptCode: (receipt_code: string) => void,
   navigation: OfferDetailNavigation,
+  route: OfferDetailRoute,
   getOfferDetail: () => void
 ) => {
   Analytics.trackEvent('Buy button', {
@@ -929,7 +930,13 @@ const buyButtonPressed = (
                 'OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:',
                 paymentResult
               )
-              buySuccess(result, setRefreshing, navigation, getOfferDetail)
+              buySuccess(
+                result,
+                setRefreshing,
+                navigation,
+                getOfferDetail,
+                route
+              )
             })
             .catch(error => {
               Analytics.trackEvent('ERROR', {
@@ -960,7 +967,13 @@ const buyButtonPressed = (
             order: newOrder,
             type: inType,
             success: () =>
-              buySuccess(result, setRefreshing, navigation, getOfferDetail),
+              buySuccess(
+                result,
+                setRefreshing,
+                navigation,
+                getOfferDetail,
+                route
+              ),
             failure: () => buyFailure(result, setRefreshing),
             goBack: () => {
               navigation.goBack()
@@ -1008,7 +1021,7 @@ const buyButtonPressed = (
     //     ]
     // );
   } else {
-    Config.promptForLogin()
+    Config.promptForLogin(() => navigation.navigate('Login'))
   }
 }
 
@@ -1020,6 +1033,7 @@ const reserveButtonPressed = (
   setRefreshing: (refreshing: boolean) => void,
   offer_qty: number,
   setReceiptCode: (receipt_code: string) => void,
+  route: OfferDetailRoute,
   navigation: OfferDetailNavigation,
   getOfferDetail: () => void
 ) => {
@@ -1049,19 +1063,16 @@ const reserveButtonPressed = (
             )
               .then(result => {
                 setReceiptCode(result)
-                if (!offer.store.pilot) {
-                  buySuccess(result, setRefreshing, navigation, getOfferDetail)
-                } else {
-                  setRefreshing(false)
-                  getOfferDetail() // Get the info again, and refresh display!
-                  if (navigation.state.params.type === 'BROWSE') {
-                    navigation.state.params.refreshStoreOffers() // Refresh the parent's component, as well.
-                    navigation.replace('OfferDetail', {
-                      // for displaying receipt after purchase, later on receipt will be different screen anyway
-                      type: 'RECEIPT',
-                      receipt_code: result
-                    })
-                  }
+                setRefreshing(false)
+                getOfferDetail() // Get the info again, and refresh display!
+
+                if (route.params.type === 'BROWSE') {
+                  route.params.refreshStoreOffers() // Refresh the parent's component, as well.
+                  navigation.replace('OfferDetail', {
+                    // for displaying receipt after purchase, later on receipt will be different screen anyway
+                    type: 'RECEIPT',
+                    receipt_code: result
+                  })
                 }
               })
               .catch(error => {
@@ -1099,7 +1110,7 @@ const reserveButtonPressed = (
                 }
               })
           } else {
-            Config.promptForLogin()
+            Config.promptForLogin(() => navigation.navigate('Login'))
             setRefreshing(false)
           }
         }
@@ -1112,7 +1123,8 @@ const buySuccess = (
   receipt_code: string,
   setRefreshing: Setter<boolean>,
   navigation: OfferDetailNavigation,
-  getOfferDetail: () => void
+  getOfferDetail: () => void,
+  route: OfferDetailRoute
 ) => {
   Config.log(3, 'OfferDetail: buySuccess.')
   // this.setState({ refreshing: true, });
@@ -1142,8 +1154,8 @@ const buySuccess = (
 
       getOfferDetail() // Get the info again, and refresh display!
 
-      if (navigation.state.params.type === 'BROWSE') {
-        navigation.state.params.refreshStoreOffers() // Refresh the parent's component, as well.
+      if (route.params.type === 'BROWSE') {
+        route.params.refreshStoreOffers() // Refresh the parent's component, as well.
         navigation.replace('OfferDetail', {
           // for displaying receipt after purchase, later on receipt will be different screen anyway
           type: 'RECEIPT',

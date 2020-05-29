@@ -1,7 +1,6 @@
 import React from 'react'
 import {TouchableOpacity, StyleSheet, View, ViewStyle} from 'react-native'
 ///@ts-ignore
-import {withNavigation} from 'react-navigation'
 import BackIcon from '../../assets/svgs/arrow-left.svg'
 
 import Styles from './Styles'
@@ -22,7 +21,7 @@ const Back = (props: Props) => {
     </View>
   )
 }
-export default withNavigation(Back)
+export default Back
 
 const styles = StyleSheet.create({
   container: {

@@ -8,7 +8,6 @@ import {
   Alert
 } from 'react-native'
 
-import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 
 import Styles from './common/Styles'
@@ -17,16 +16,22 @@ import Header from './common/Header'
 import DGText from './common/DGText'
 
 import ApiConn from './services/ApiConn'
-import {Navigation, Listener} from './StoreOffers'
 import {Receipt} from './models'
-
-type Props = {
-  navigation: Navigation<{}>
-}
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 type State = {
   refreshing: boolean
   refreshToggle: boolean
+}
+
+type Props = {
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<TabNavParamList, 'AllReceipts'>,
+    StackNavigationProp<MainStackParamList>
+  >
 }
 
 // Display component for choosing a number.
@@ -39,14 +44,17 @@ export default class AllReceipts extends React.Component<Props, State> {
   // allReceipts = [];
   allReceipts: Receipt[] | null = null
 
-  focusListener: Listener | null = null
+  removeFocusListener: (() => void) | null = null
 
   componentDidMount() {
     Config.log(3, 'AllReceipts: componentDidMount.')
 
-    this.focusListener = this.props.navigation.addListener('willFocus', () => {
-      this.receiptsFocused()
-    })
+    this.removeFocusListener = this.props.navigation.addListener(
+      'focus',
+      () => {
+        this.receiptsFocused()
+      }
+    )
 
     if (Config.sessionToken !== '') {
       // Config.addFavoritesListener(this.receiptsUpdatedHandler);  // Listen for changes in the receipts list.
@@ -58,7 +66,7 @@ export default class AllReceipts extends React.Component<Props, State> {
   componentWillUnmount() {
     Config.log(3, 'AllReceipts: componentWillUnmount.')
 
-    this.focusListener && this.focusListener.remove()
+    this.removeFocusListener && this.removeFocusListener()
 
     // if (Config.sessionToken !== "") {
     //     Config.removeFavoritesListener(this.receiptsUpdatedHandler);
@@ -97,11 +105,7 @@ export default class AllReceipts extends React.Component<Props, State> {
                 'AllReceipts: componentDidMount: Not logged in, pressed Login!'
               )
 
-              Config.mainNavigation &&
-                Config.mainNavigation.reset(
-                  [NavigationActions.navigate({routeName: 'Login'})],
-                  0
-                )
+              this.props.navigation.navigate('Login')
             }
           }
         ]
@@ -224,7 +228,11 @@ export default class AllReceipts extends React.Component<Props, State> {
 
     return (
       <View style={Styles.common.mainContainer}>
-        <Header left="drawer" title={Config.i18n('allReceiptsHeader')} />
+        <Header
+          left="drawer"
+          title={Config.i18n('allReceiptsHeader')}
+          navigation={this.props.navigation}
+        />
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {mainBody}
         </View>

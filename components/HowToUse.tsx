@@ -1,11 +1,19 @@
 import React from 'react'
-import {View, ScrollView, Text, StyleSheet, Image} from 'react-native'
+import {View, ScrollView, Text, StyleSheet} from 'react-native'
 
 import Header from './common/Header'
 import Config from './common/Config'
 import Styles from './common/Styles'
-import DGText from './common/DGText'
-export default class HowToUse extends React.Component {
+import {RouteProp} from '@react-navigation/native'
+import {MainStackParamList} from '../App'
+import {StackNavigationProp} from '@react-navigation/stack'
+
+type Props = {
+  route: RouteProp<MainStackParamList, 'HowToUse'>
+  navigation: StackNavigationProp<MainStackParamList, 'HowToUse'>
+}
+
+export default class HowToUse extends React.Component<Props> {
   static navigationOptions = {header: null}
 
   render() {
@@ -13,11 +21,15 @@ export default class HowToUse extends React.Component {
     // Config.log(5, "HowToUse: render: this.props:", this.props);
 
     // const thisName = "How to Use";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
 
     return (
       <View style={Styles.common.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
+        <Header
+          title={thisName}
+          left="back"
+          navigation={this.props.navigation}
+        />
         <ScrollView contentContainerStyle={{flexGrow: 1, maxWidth: '100%'}}>
           <View style={styles.body}>
             <View style={styles.qanda}>

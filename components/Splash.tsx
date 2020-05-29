@@ -1,108 +1,109 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import {StyleSheet, View, Alert} from 'react-native'
 import Analytics from 'appcenter-analytics'
 import Config from './common/Config'
 import Styles from './common/Styles'
 import ApiConn from './services/ApiConn'
-import {StackActions, NavigationActions} from 'react-navigation'
 import SplashScreenSvg from '../assets/svgs/splashScreen.svg'
-import {Navigation} from './StoreOffers'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../App'
+import {CommonActions} from '@react-navigation/native'
+
+type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: SplashNavigation
 }
 
-export default class Splash extends React.Component<Props> {
-  async componentDidMount() {
-    Config.log(3, 'Splash: componentDidMount.')
+const moveTo = (
+  nextScreen: 'Carousel' | 'Login' | 'HomeScreen',
+  navigation: SplashNavigation
+) => {
+  Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
 
-    let sessionToken: string | undefined
+  // Go to the next page. However, don't make it possible to come back to the splash screen.
+  navigation.dispatch(
+    CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
+  )
+}
 
-    // Just catching Config errors -- go to Carousel on errors.
-    try {
-      sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
-    } catch (err) {
-      Analytics.trackEvent('ERROR', {
-        'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
-      })
-      Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
-      this.moveTo('Carousel')
-    }
+export default (props: Props) => {
+  useEffect(() => {
+    // eslint-disable-next-line prettier/prettier
+    (async () => {
+      Config.log(3, 'Splash: componentDidMount.')
 
-    // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
-    try {
-      if (sessionToken !== null && sessionToken !== '') {
-        // See if there's already a sessionToken.
-        Config.log(5, 'Splash: componentDidMount: sessionToken:', sessionToken)
+      let sessionToken: string | undefined
 
-        const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
-        Config.log(5, 'Splash: componentDidMount: custData:', custData)
-
-        // See if profile cust names match up. Shallow test for session.
-        Config.profile = custData // Set the cust data into Config.
-
-        ApiConn.getStores()
-
-        await ApiConn.loadFavorites() // Load the user favorites.
-        // if (await ApiConn.checkLatestNews()) {
-        // await ApiConn.loadNews();
-        // }
-        // this.props.navigation.navigate("MainDrawer");  // If all is good, lets just jump to the main screen!
-        this.moveTo('MainDrawer')
-        return // Short-circuit return.
-      }
-    } catch (err) {
-      Analytics.trackEvent('ERROR', {
-        'Splash componentDidMount: checkinAndGetProfile': JSON.stringify(err)
-      })
-      Config.log(1, 'Splash: componentDidMount: CATCH: err:', err)
+      // Just catching Config errors -- go to Carousel on errors.
       try {
-        const jsonObj = JSON.parse(err)
-        if (jsonObj !== null && jsonObj.status === 'ERR_06') {
-          Alert.alert(
-            Config.i18n('alertSessionErrorTitle'),
-            Config.i18n('alertSessionErrorText')
+        sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
+      } catch (err) {
+        Analytics.trackEvent('ERROR', {
+          'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
+        })
+        Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
+        moveTo('Carousel', props.navigation)
+      }
+
+      // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
+      try {
+        if (sessionToken !== null && sessionToken !== '') {
+          // See if there's already a sessionToken.
+          Config.log(
+            5,
+            'Splash: componentDidMount: sessionToken:',
+            sessionToken
           )
-          this.moveTo('Login')
+
+          const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
+          Config.log(5, 'Splash: componentDidMount: custData:', custData)
+
+          // See if profile cust names match up. Shallow test for session.
+          Config.profile = custData // Set the cust data into Config.
+
+          ApiConn.getStores()
+
+          await ApiConn.loadFavorites() // Load the user favorites.
+
+          moveTo('HomeScreen', props.navigation)
           return // Short-circuit return.
         }
-      } catch (e) {
-        Config.log(
-          1,
-          'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
-          e
-        )
+      } catch (err) {
+        Analytics.trackEvent('ERROR', {
+          'Splash componentDidMount: checkinAndGetProfile': JSON.stringify(err)
+        })
+        Config.log(1, 'Splash: componentDidMount: CATCH: err:', err)
+        try {
+          const jsonObj = JSON.parse(err)
+          if (jsonObj !== null && jsonObj.status === 'ERR_06') {
+            Alert.alert(
+              Config.i18n('alertSessionErrorTitle'),
+              Config.i18n('alertSessionErrorText')
+            )
+            moveTo('Login', props.navigation)
+            return // Short-circuit return.
+          }
+        } catch (e) {
+          Config.log(
+            1,
+            'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
+            e
+          )
+        }
       }
-    }
 
-    this.moveTo('Carousel') // All is good -- probably first launch.
-    // this.moveTo("Login") // For testing
-  }
+      moveTo('Carousel', props.navigation) // All is good -- probably first launch.
+      // this.moveTo("Login") // For testing
+    })()
+  }, [])
+  Config.log(5, 'Splash: render.')
 
-  moveTo(nextScreen: 'Carousel' | 'MainDrawer' | 'Login') {
-    Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
-    // setTimeout(() => {
-    // Config.log(5, "Splash: componentDidMount: this.props.navigation:", this.props.navigation);
-    // Config.log(5, "Splash: componentDidMount: Config.mainNavigation:", Config.mainNavigation);
-
-    // Go to the next page. However, don't make it possible to come back to the splash screen.
-    const resetAction = StackActions.reset({
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: nextScreen})]
-    })
-    this.props.navigation.dispatch(resetAction)
-    // }, 500);
-  }
-
-  render() {
-    Config.log(5, 'Splash: render.')
-
-    return (
-      <View style={styles.mainContainer}>
-        <SplashScreenSvg />
-      </View>
-    )
-  }
+  return (
+    <View style={styles.mainContainer}>
+      <SplashScreenSvg />
+    </View>
+  )
 }
 
 const styles = StyleSheet.create({
