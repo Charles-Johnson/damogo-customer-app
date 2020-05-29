@@ -5,7 +5,9 @@
   "scripts": {
     "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
-    "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle"
+    "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
+    "damogo": "npm install && cd ios && pod install && cd .. && node build.js"
   },
   "dependencies": {
     "@react-native-community/async-storage": "^1.7.1",

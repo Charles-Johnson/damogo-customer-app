@@ -26,6 +26,7 @@ import Timer from './Timer'
 import BackIcon from '../../assets/svgs/arrow-left.svg'
 import SearchIcon from '../../assets/svgs/search.svg'
 import {scaledSize} from '../damogo-ui/sizeUtils'
+import DGTextInputRef from './DGTextInputRef'
 
 const disabledStyle = {
   borderColor: Styles.colors.midGrey4,
@@ -50,6 +51,7 @@ export default class DGPhoneVerification extends React.Component {
       loading: false,
       spamDisabled: false
     }
+    this.inputRef = React.createRef()
   }
 
   componentDidMount = () => {
@@ -115,6 +117,7 @@ export default class DGPhoneVerification extends React.Component {
               Config.i18n('alertLoginErrorTitle'),
               Config.i18n('alertLoginErrorText')
             )
+            this.props.setLoading(false)
             // console.error(error);
           })
       } else {
@@ -147,6 +150,7 @@ export default class DGPhoneVerification extends React.Component {
                 // console.log('SPAM TIMER EXPIRED')
                 this.setState({spamDisabled: false})
               }, 10000)
+              this.inputRef.current.focus()
               break
             case firebase.auth.PhoneAuthState.ERROR: // or 'error'
               Alert.alert(Config.i18n('wrongPhoneNumber'))
@@ -233,7 +237,8 @@ export default class DGPhoneVerification extends React.Component {
           </View>
         </View>
         <View style={styles.otpWrapper}>
-          <DGTextInput
+          <DGTextInputRef
+            ref={this.inputRef}
             style={{width: '80%'}}
             value={phoneNumVerification}
             onChangeText={val => this.setState({phoneNumVerification: val})}
@@ -242,6 +247,9 @@ export default class DGPhoneVerification extends React.Component {
                 phoneNumVerification: phoneNumVerification.trim()
               })
             }
+            returnKeyType="done"
+            keyboardType="numeric"
+            onSubmitEditing={() => this.confirmCode()}
             placeholder={Config.i18n('placeholderPhoneVerification')}
             editable={this.state.verificationEditable}
             maxLength={20}
