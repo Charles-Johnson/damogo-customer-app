@@ -767,8 +767,8 @@ const OrderButton = (props: {
                       setRefreshing,
                       offer_qty,
                       setReceiptCode,
-                      navigation,
                       route,
+                      navigation,
                       getOfferDetail
                     )
                   }
@@ -790,6 +790,7 @@ const OrderButton = (props: {
                         offer_qty,
                         setReceiptCode,
                         navigation,
+                        route,
                         getOfferDetail
                       )
                     }
