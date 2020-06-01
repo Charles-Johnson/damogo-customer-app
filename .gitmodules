@@ -1,6 +1,6 @@
-[submodule "app/models"]
-	path = app/models
+[submodule "src/models"]
+	path = src/models
 	url = ../damogo-models.git
-[submodule "app/damogo-ui"]
-	path = app/damogo-ui
+[submodule "src/damogo-ui"]
+	path = src/damogo-ui
 	url = ../damogo-ui
