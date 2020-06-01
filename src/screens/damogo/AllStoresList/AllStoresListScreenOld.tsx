@@ -28,7 +28,7 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-export default class AllStoresList extends React.Component<{
+export default class AllStoresListOld extends React.Component<{
   navigation: CompositeNavigationProp<
     BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
     StackNavigationProp<MainStackParamList>
