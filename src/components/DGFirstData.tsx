@@ -9,8 +9,9 @@ import Header from './Header'
 
 import sha256 from 'src/services/SHA256'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../../App'
+
 import {RouteProp} from '@react-navigation/native'
+import {MainStackParamList} from 'src/navigation'
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'DGFirstData'>

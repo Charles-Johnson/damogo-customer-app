@@ -6,7 +6,7 @@ import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 
 export default (props: {

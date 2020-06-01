@@ -18,7 +18,7 @@ import DGText from 'src/components/DGText'
 import ApiConn from 'src/services/ApiConn'
 import {Receipt} from 'src/models'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
@@ -29,7 +29,7 @@ type State = {
 
 type Props = {
   navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<TabNavParamList, 'AllReceipts'>,
+    BottomTabNavigationProp<DamogoTabNavParamList, 'AllReceipts'>,
     StackNavigationProp<MainStackParamList>
   >
 }

@@ -30,7 +30,7 @@ import Store, {displayScheduledTime, WeeklySchedule} from '../../models/Store'
 import {StoreSummary} from '../../models/StoreSummary'
 import {phoneLinkHandler} from 'src/services/PhoneLink'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 
 export type Listener = {remove: () => void}

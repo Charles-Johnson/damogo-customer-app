@@ -3,8 +3,10 @@ import {View, StyleSheet} from 'react-native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
 import DGText from 'src/components/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'App'
+
 import {useSafeArea} from 'react-native-safe-area-context'
+import {MainStackParamList} from 'src/navigation'
+
 type HomeScreenNavProp = StackNavigationProp<MainStackParamList, 'HomeScreen'>
 
 type Props = {

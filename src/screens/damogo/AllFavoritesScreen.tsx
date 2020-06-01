@@ -19,7 +19,7 @@ import DraggableFlatList from 'src/components/DraggableList'
 import {useEffectDeep} from 'src/hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
@@ -38,7 +38,7 @@ const tabs: Tab[] = [
 // Display component for choosing a number.
 const AllFavorites = (props: {
   navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<TabNavParamList, 'AllFavorites'>,
+    BottomTabNavigationProp<DamogoTabNavParamList, 'AllFavorites'>,
     StackNavigationProp<MainStackParamList>
   >
 }) => {

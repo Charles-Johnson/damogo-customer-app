@@ -24,13 +24,13 @@ import SearchIcon from 'assets/svgs/search.svg'
 import Covid19SafetyLink from 'src/damogo-ui/Covid19SafetyLink'
 
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 export default class AllStoresList extends React.Component<{
   navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<TabNavParamList, 'AllStoresList'>,
+    BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
     StackNavigationProp<MainStackParamList>
   >
 }> {

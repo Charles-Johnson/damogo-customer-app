@@ -12,7 +12,7 @@ import ApiConn from 'src/services/ApiConn'
 import Notifications from 'src/services/Notifications'
 import firebase from 'react-native-firebase'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {CommonActions} from '@react-navigation/native'
@@ -21,7 +21,7 @@ type Props = {
   navigation: CompositeNavigationProp<
     StackNavigationProp<MainStackParamList, 'SignOut'>,
     CompositeNavigationProp<
-      BottomTabNavigationProp<TabNavParamList>,
+      BottomTabNavigationProp<DamogoTabNavParamList>,
       StackNavigationProp<MainStackParamList>
     >
   >

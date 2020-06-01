@@ -32,7 +32,7 @@ import QRModal from 'src/components/QRModal'
 import WhatsAppWhite from 'src/components/svg/WhatsAppWhite'
 import {phoneLinkHandler, smsLinkHandler} from 'src/services/PhoneLink'
 import OfferDetails from 'src/models/OfferDetails'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {RouteProp} from '@react-navigation/native'
 

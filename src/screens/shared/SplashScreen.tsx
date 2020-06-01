@@ -7,7 +7,7 @@ import ApiConn from 'src/services/ApiConn'
 import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {CommonActions} from '@react-navigation/native'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 
 type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
 

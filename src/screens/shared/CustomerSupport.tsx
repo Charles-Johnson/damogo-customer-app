@@ -14,7 +14,7 @@ import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
 import WhatsApp from 'assets/svgs/WhatsApp.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 
 type Props = {

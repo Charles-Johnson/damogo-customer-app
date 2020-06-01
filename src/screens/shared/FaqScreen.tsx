@@ -5,7 +5,7 @@ import Header from 'src/components/Header'
 import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
 import {RouteProp} from '@react-navigation/native'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 type Props = {

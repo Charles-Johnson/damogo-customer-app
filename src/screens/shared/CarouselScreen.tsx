@@ -16,7 +16,7 @@ import Carousel1 from 'assets/svgs/carousel1.svg'
 import Carousel2 from 'assets/svgs/carousel2.svg'
 import Carousel3 from 'assets/svgs/carousel3.svg'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 const {height} = Dimensions.get('window')

@@ -26,7 +26,7 @@ import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
@@ -207,7 +207,7 @@ type State = {
 export default class StoreMap extends React.Component<
   {
     navigation: CompositeNavigationProp<
-      BottomTabNavigationProp<TabNavParamList, 'StoresMap'>,
+      BottomTabNavigationProp<DamogoTabNavParamList, 'StoresMap'>,
       StackNavigationProp<MainStackParamList>
     >
   },

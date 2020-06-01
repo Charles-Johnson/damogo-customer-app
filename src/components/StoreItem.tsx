@@ -19,7 +19,7 @@ import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import ShareIcon from '../../assets/svgs/ShareIcon.svg'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
@@ -37,7 +37,7 @@ type Props<T extends TabNavRoute> = {
   rightIcon?: ReactNode
   favorites?: boolean
   navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<TabNavParamList, T>,
+    BottomTabNavigationProp<DamogoTabNavParamList, T>,
     StackNavigationProp<MainStackParamList>
   >
 }

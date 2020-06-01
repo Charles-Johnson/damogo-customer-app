@@ -15,7 +15,7 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {TabNavParamList, MainStackParamList} from 'App'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
@@ -56,7 +56,7 @@ const drawerLabels = {
 type Navigation = CompositeNavigationProp<
   StackNavigationProp<MainStackParamList, 'SideDrawer'>,
   CompositeNavigationProp<
-    BottomTabNavigationProp<TabNavParamList>,
+    BottomTabNavigationProp<DamogoTabNavParamList>,
     StackNavigationProp<MainStackParamList>
   >
 >

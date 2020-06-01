@@ -5,7 +5,7 @@ import Analytics from 'appcenter-analytics'
 
 import Config from 'src/config/Config'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../../App'
+import {MainStackParamList} from 'src/navigation'
 
 // import apiConn from 'src/services/ApiConn';
 

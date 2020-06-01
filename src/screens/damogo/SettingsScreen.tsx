@@ -11,7 +11,7 @@ import LoadingPopup from 'src/components/LoadingPopup'
 import ApiConn from 'src/services/ApiConn'
 import DGLanguageToggle from 'src/components/DGLanguageToggle'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'App'
+import {MainStackParamList} from 'src/navigation'
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'Settings'>
