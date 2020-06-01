@@ -1,5 +1,5 @@
 //source: https://github.com/computerjazz/react-native-draggable-flatlist
-import React from 'react'
+import React, {RefObject} from 'react'
 import {
   Platform,
   StyleSheet,
@@ -106,7 +106,7 @@ type Props<T> = Modify<
     debug?: boolean
     layoutInvalidationKey?: string
     onScrollOffsetChange?: (scrollOffset: number) => void
-    wrapperStyle?: ViewStyle
+    wrapperStyle: Animated.AnimateStyle<ViewStyle>
   } & Partial<DefaultProps>
 >
 
@@ -796,6 +796,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           horizontal
             ? styles.hoverComponentHorizontal
             : styles.hoverComponentVertical,
+          // @ts-ignore
           {
             opacity: this.hoverComponentOpacity,
             transform: [
@@ -917,6 +918,7 @@ class DraggableFlatList<T> extends React.Component<Props<T>, State> {
           <AnimatedFlatList
             {...this.props}
             CellRendererComponent={this.CellRendererComponent}
+            // @ts-ignore
             ref={this.flatlistRef}
             onContentSizeChange={this.onListContentSizeChange}
             scrollEnabled={!hoverComponent && scrollEnabled}

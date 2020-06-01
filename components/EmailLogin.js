@@ -24,10 +24,11 @@ import ApiConn from './services/ApiConn'
 import PasswordShown from '../assets/svgs/eye-line.svg'
 import PasswordHidden from '../assets/svgs/eye-off-line.svg'
 
-import {StackActions, NavigationActions} from 'react-navigation'
 import Back from './common/Back'
 
-export default class EmailLogin extends React.Component {
+export default props => <EmailLogin {...props} />
+
+class EmailLogin extends React.Component {
   constructor(props) {
     super(props)
 
@@ -47,12 +48,7 @@ export default class EmailLogin extends React.Component {
   }
 
   resetToDrawer = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('DamogoNav')
   }
 
   onLogin = async () => {
@@ -209,10 +205,6 @@ export default class EmailLogin extends React.Component {
 
   createAccount = () => {
     Config.log(3, 'Login: createAccount.')
-    // const resetAction = StackActions.push({
-    //     routeName: 'Signup'
-    // });
-    // this.props.navigation.dispatch(resetAction);
     this.props.navigation.navigate('Signup')
     // TODO: Go to sign up screens.
   }
@@ -233,7 +225,7 @@ export default class EmailLogin extends React.Component {
             contentContainerStyle={{flexGrow: 1}}
             style={{width: '100%'}}
             keyboardShouldPersistTaps="handled">
-            <Back />
+            <Back navigation={this.props.navigation} />
             <DGLanguageToggle
               textStyle={{
                 color: Styles.colors.textBlue,

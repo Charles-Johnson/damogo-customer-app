@@ -23,10 +23,12 @@ import ApiConn from './services/ApiConn'
 
 import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
-import {Navigation} from './StoreOffers'
 import HomeNavHeader from './common/HomeNavHeader'
 import SearchIcon from '../assets/svgs/search.svg'
-// import withNavigationFocus from 'react-navigation/src/views/withNavigationFocus';
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {TabNavParamList, MainStackParamList} from '../App'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -185,13 +187,32 @@ const sharerNumberLaber = (numberOffers: number) => (
   </Svg>
 )
 
-type Props = {
-  navigation: Navigation<{}>
+type State = {
+  region: {
+    latitude: number
+    longitude: number
+    latitudeDelta: number
+    longitudeDelta: number
+  }
+  toastMessage: string
+  toastVisible: boolean
+  geolocationProcessing: boolean
+  refreshing: boolean
+  refreshToggle: boolean
+  pins: Pin[]
+  filterVisible: boolean
+  focusedItem: number
 }
 
-type State = {}
-
-export default class StoreMap extends React.Component<Props, State> {
+export default class StoreMap extends React.Component<
+  {
+    navigation: CompositeNavigationProp<
+      BottomTabNavigationProp<TabNavParamList, 'StoresMap'>,
+      StackNavigationProp<MainStackParamList>
+    >
+  },
+  State
+> {
   state = {
     region:
       Config.lat && Config.lon
@@ -224,7 +245,7 @@ export default class StoreMap extends React.Component<Props, State> {
   granted = false
   backHandler?: {remove: () => void}
   timeOut?: NodeJS.Timeout
-  blurListener = this.props.navigation.addListener('willBlur', () => {
+  removeBlurListener = this.props.navigation.addListener('blur', () => {
     Config.log(3, 'StoreMap: willBlur.')
     if (this.locationWatcher !== null) {
       Geolocation.clearWatch(this.locationWatcher)
@@ -234,7 +255,7 @@ export default class StoreMap extends React.Component<Props, State> {
     this.backHandler && this.backHandler.remove()
   })
 
-  focusListener = this.props.navigation.addListener('didFocus', () => {
+  removeFocusListener = this.props.navigation.addListener('focus', () => {
     Config.log(
       3,
       'StoreMap: didFocus. Config.newLat: ',
@@ -343,8 +364,8 @@ export default class StoreMap extends React.Component<Props, State> {
     }
 
     this.backHandler && this.backHandler.remove()
-    this.blurListener.remove()
-    this.focusListener.remove()
+    this.removeBlurListener()
+    this.removeFocusListener()
 
     Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
   }

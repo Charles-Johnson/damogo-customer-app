@@ -3,18 +3,16 @@ import {View, StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
 
 import Styles from './Styles'
 //@ts-ignore
-import {withNavigation} from 'react-navigation'
-import {Navigation} from '../StoreOffers'
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import Config from './Config'
 import {scaledSize} from '../damogo-ui/sizeUtils'
+import {useSafeArea} from 'react-native-safe-area-context'
 
 type Props = {
-  navigation: Navigation<{}>
   leftIcon?: ReactElement
   rightIcon?: ReactElement
-  inputValue: string
+  inputValue?: string
   title?: string
   placeholder?: string
   containerStyle?: ViewStyle
@@ -23,8 +21,8 @@ type Props = {
   isWhiteBg?: boolean
   left?: 'search' | 'filter'
   right?: 'search' | 'filter'
-  onChangeText: (str: string) => void
-  onEndEditing: () => void
+  onChangeText?: (str: string) => void
+  onEndEditing?: () => void
 }
 
 const HomeNavHeader = (props: Props) => {
@@ -37,12 +35,14 @@ const HomeNavHeader = (props: Props) => {
     title,
     isWhiteBg
   } = props
+  const {top: paddingTop} = useSafeArea()
   return (
     <View
       style={[
         styles.container,
         isWhiteBg && styles.whiteContainer,
-        props.containerStyle
+        props.containerStyle,
+        {paddingTop}
       ]}>
       <View style={styles.content}>
         {leftIcon ? (
@@ -72,7 +72,7 @@ const HomeNavHeader = (props: Props) => {
   )
 }
 
-export default withNavigation(HomeNavHeader)
+export default HomeNavHeader
 const styles = StyleSheet.create({
   container: {
     width: '100%',
@@ -82,14 +82,14 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 5
     // ...Styles.common.dropShadow
-  },
+  } as const,
   content: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
     position: 'relative'
-  },
+  } as const,
   whiteContainer: {
     paddingHorizontal: 0,
     paddingVertical: 3,
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 50,
     height: 40,
     fontSize: scaledSize(15, {maxDiff: 3})
-  },
+  } as const,
   inIconStyle: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,

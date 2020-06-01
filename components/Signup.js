@@ -18,13 +18,14 @@ import DGTextInputNew from './common/DGTextInputNew'
 import DGButton from './common/DGButton'
 import ApiConn from './services/ApiConn'
 
-import {StackActions, NavigationActions} from 'react-navigation'
 import DGCheckbox from './common/DGCheckbox'
 import Back from './common/Back'
 
 const emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
 
-export default class Login extends React.Component {
+export default props => <Login {...props} />
+
+class Login extends React.Component {
   state = {
     requestLoading: false, // Loading spinner.
     fullName: '',
@@ -46,12 +47,7 @@ export default class Login extends React.Component {
   //     // TODO: phone verification docs not clear
   // }
   resetToDrawer = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('DamogoNav')
   }
 
   onSubmit = async () => {
@@ -202,7 +198,7 @@ export default class Login extends React.Component {
           style={styles.container}
           behavior="padding"
           enabled={keyboardAvoid}>
-          <Back />
+          <Back navigation={this.props.navigation} />
           <View style={styles.formWrapper}>
             <DGText style={Styles.common.mainTitle}>
               {Config.i18n('signUpHeader')}

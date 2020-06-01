@@ -1,7 +1,6 @@
 import React from 'react'
 import {
   View,
-  ScrollView,
   Text,
   TouchableOpacity,
   Linking,
@@ -14,8 +13,16 @@ import Config from './common/Config'
 import Styles from './common/Styles'
 import DGText from './common/DGText'
 import WhatsApp from '../assets/svgs/WhatsApp.svg'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../App'
+import {RouteProp} from '@react-navigation/native'
 
-export default class CustomerSupport extends React.Component {
+type Props = {
+  navigation: StackNavigationProp<MainStackParamList, 'CustomerSupport'>
+  route: RouteProp<MainStackParamList, 'CustomerSupport'>
+}
+
+export default class CustomerSupport extends React.Component<Props> {
   static navigationOptions = {header: null}
 
   mailPressed = () => {
@@ -35,12 +42,16 @@ export default class CustomerSupport extends React.Component {
     // Config.log(5, "CustomerSupport: render: this.props:", this.props);
 
     // const thisName = "Customer Support";
-    const thisName = this.props.navigation.state.params.name
+    const thisName = this.props.route.params.name
     const {width} = Dimensions.get('window')
     const linkSize = width * 0.5
     return (
       <View style={Styles.common.mainContainer}>
-        <Header style={styles.headerText} title={thisName} left="back" />
+        <Header
+          title={thisName}
+          left="back"
+          navigation={this.props.navigation}
+        />
         <View style={styles.body}>
           <DGText style={styles.text}>
             {Config.i18n('customerSupportText')}

@@ -1,12 +1,10 @@
 import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
-import {NavigationActions} from 'react-navigation'
 import Analytics from 'appcenter-analytics'
 import Geolocation from 'react-native-geolocation-service'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
 import {checkLangOrDefault, getCountryCC} from './langUtils'
-import {Navigation} from '../StoreOffers'
 import {Store, Profile} from '../models'
 
 import BuildConfig from '../../build.json'
@@ -14,9 +12,9 @@ import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../models/utils'
 import ApiConn from '../services/ApiConn'
 
-export type Notification = {
+export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
-  receipt_code: string
+  receipt_code?: string
 }
 
 type AllAsyncKeys =
@@ -55,9 +53,6 @@ class Config {
   allowedChars = /^[0-9a-zA-Z -\(\)\*\&\/\,\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]+$/g
   allowedNums = /^[0-9]+$/g
   pageSize = 10
-
-  // Navigator object for easy opening of the drawer. Not pretty as a global, but does the business.
-  mainNavigation: Navigation<{}> | null = null
 
   // Default images.
   images = {
@@ -299,7 +294,7 @@ class Config {
     )
   }
 
-  promptForLogin() {
+  promptForLogin(navigateToLogin: () => void) {
     this.log(3, 'Config: promptForLogin.')
 
     Alert.alert(
@@ -318,11 +313,7 @@ class Config {
           onPress: () => {
             this.log(5, 'Config: promptForLogin: Logging in!')
 
-            this.mainNavigation &&
-              this.mainNavigation.reset(
-                [NavigationActions.navigate({routeName: 'Login'})],
-                0
-              )
+            navigateToLogin()
           }
         }
       ]

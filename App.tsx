@@ -1,16 +1,12 @@
-import React, {Component} from 'react'
+import React, {useEffect} from 'react'
 import {YellowBox, StatusBar, Text, TextStyle} from 'react-native'
-
+import {NavigationContainer, RouteProp} from '@react-navigation/native'
+import {SafeAreaProvider} from 'react-native-safe-area-context'
 import {
-  // @ts-ignore
-  createDrawerNavigator,
-  // @ts-ignore
   createStackNavigator,
-  // @ts-ignore
-  createBottomTabNavigator,
-  // @ts-ignore
-  SafeAreaView
-} from 'react-navigation'
+  StackNavigationProp
+} from '@react-navigation/stack'
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import Config from './components/common/Config'
 import Styles from './components/common/Styles'
@@ -21,11 +17,9 @@ import Carousel from './components/Carousel'
 import Login from './components/Login'
 import EmailLogin from './components/EmailLogin'
 import Signup from './components/Signup'
-import SideDrawer from './components/SideDrawer' // MainDrawer
-import StoreOffers, {Navigation} from './components/StoreOffers'
+import {SideDrawer} from './components/SideDrawer' // MainDrawer
+import StoreOffers from './components/StoreOffers'
 import OfferDetail from './components/OfferDetail'
-import TermsConditions from './components/TermsConditions'
-import PrivacyPolicy from './components/PrivacyPolicy'
 import DGFirstData from './components/common/DGFirstData'
 
 // For MainDrawer
@@ -37,12 +31,12 @@ import Faq from './components/Faq'
 import AboutDamogo from './components/About'
 import SignOut from './components/SignOut'
 
-// For HomeNav
+// For DamogoNav
 import AllStoresList from './components/AllStoresList'
 import StoresMap from './components/StoresMap'
 import AllFavorites from './components/AllFavorites'
 import AllReceipts from './components/AllReceipts'
-
+import HomeScreen from './components/HomeScreen'
 import Notifications from './components/services/Notifications'
 // import codePush from 'react-native-code-push'
 import StoreListActive from './assets/svgs/stores-list-fill.svg'
@@ -54,244 +48,288 @@ import MapInactive from './assets/svgs/map-pin-line.svg'
 import StoreActive from './assets/svgs/store-fill.svg'
 import StoreInactive from './assets/svgs/store-line.svg'
 import MoreIcon from './assets/svgs/more-fill.svg'
+import {WeeklySchedule} from './components/models/Store'
+import {TabNavRoute} from './components/common/StoreItem'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab' // This one is just annoying.
 ])
 
-export default class App extends Component {
-  componentDidMount() {
-    Notifications.startListeners()
-  }
+type MainStackRoute =
+  | 'Splash'
+  | 'Carousel'
+  | 'Login'
+  | 'Signup'
+  | 'DamogoNav'
+  | 'HomeScreen'
+  | 'StoreOffers'
+  | 'OfferDetail'
+  | 'DGFirstData'
 
-  componentWillUnmount() {
-    Notifications.stopListeners()
-  }
-  // codePushStatusDidChange(status: CodePush.SyncStatus) {
-  //   switch (status) {
-  //     case codePush.SyncStatus.CHECKING_FOR_UPDATE:
-  //       console.log('Checking for updates.')
-  //       break
-  //     case codePush.SyncStatus.DOWNLOADING_PACKAGE:
-  //       console.log('Downloading package.')
-  //       break
-  //     case codePush.SyncStatus.INSTALLING_UPDATE:
-  //       console.log('Installing update.')
-  //       break
-  //     case codePush.SyncStatus.UP_TO_DATE:
-  //       console.log('Up-to-date.')
-  //       break
-  //     case codePush.SyncStatus.UPDATE_INSTALLED:
-  //       console.log('Update installed.')
-  //       break
-  //   }
-  // }
-
-  render() {
-    Config.log(5, 'App: render.')
-    return (
-      <SafeAreaView
-        style={{flex: 1, backgroundColor: Styles.colors.medBlue1}}
-        forceInset={{bottom: 'never'}}>
-        <StatusBar
-          backgroundColor={Styles.colors.medBlue1}
-          barStyle={'light-content'}
-        />
-        <MainStack
-          ref={(navigatorRef: null | {_navigation: Navigation<{}>}) => {
-            Config.mainNavigation = navigatorRef && navigatorRef._navigation //So we can get the top level navigator from deeply nested Stacks.
-          }}
-        />
-      </SafeAreaView>
-    )
-  }
+interface StackScreenProps<R extends MainStackRoute> {
+  navigation: StackNavigationProp<MainStackParamList, R>
+  route: RouteProp<MainStackParamList, R>
 }
 
-const HomeNav = createBottomTabNavigator(
-  {
-    AllStoresList: {
-      screen: AllStoresList,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <StoreListActive /> : <StoreListInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('listTab')}
-              </Text>
-            </>
-          )
-        }
+const withNotifications = <R extends MainStackRoute>(
+  component: (props: StackScreenProps<R>) => JSX.Element
+) => (props: StackScreenProps<R>) => {
+  useEffect(() => {
+    Notifications.startListeners(props.navigation)
+    return Notifications.stopListeners
+  }, []) // replaces componentDidMount and componentWillUnmount
+  return component(props)
+}
+export type MainStackParamList = {
+  Splash: {}
+  Carousel: {}
+  Login: {}
+  EmailLogin: {}
+  Signup: {}
+  HomeScreen: {}
+  DamogoNav: {screen: TabNavRoute}
+  DamogoPlusNav: {}
+  StoreOffers: {store_id: number}
+  OfferDetail:
+    | {
+        type: 'RECEIPT'
+        receipt_code: string
+        action?: 'REVIEW'
       }
-    },
-    StoresMap: {
-      screen: StoresMap,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <MapActive /> : <MapInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('mapTab')}
-              </Text>
-            </>
-          )
-        }
+    | {
+        type: 'BROWSE'
+        store_id: number
+        product_id: number
+        sell_by_date: string
+        refreshStoreOffers: () => void
+        pickupSchedule: WeeklySchedule
       }
-    },
-    AllFavorites: {
-      screen: AllFavorites,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <FavouriteActive /> : <FavouriteInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('likeTab')}
-              </Text>
-            </>
-          )
-        }
-      }
-    },
-    AllReceipts: {
-      screen: AllReceipts,
-      navigationOptions: {
-        tabBarLabel: (props: {focused: boolean; tintColor: string}) => {
-          return (
-            <>
-              {props.focused ? <StoreActive /> : <StoreInactive />}
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('purchaseTab')}
-              </Text>
-            </>
-          )
-        }
-      }
-    },
-    More: {
-      screen: () => null,
-      navigationOptions: {
-        tabBarLabel: (props: {tintColor: string}) => {
-          return (
-            <>
-              <MoreIcon />
-              <Text style={getStyle(props.tintColor)}>
-                {Config.i18n('moreTitle')}
-              </Text>
-            </>
-          )
-        },
-        tabBarOnPress: (props: {navigation: Navigation<{}>}) =>
-          props.navigation.openDrawer()
-      }
+  DGFirstData: {
+    failure: () => void
+    success: () => void
+    order: {
+      offer_qty: number
+      product_name: string
+      total_price: number
+      receipt_code: string
+      cust_name: string | null | undefined
+      cust_phone: string | null | undefined
+      cust_email: string | null | undefined
+      store_name: string
+      store_id: number
+      product_id: number
     }
-  },
-  {
-    tabBarOptions: {
+    goBack: () => void
+    type: 1 | 0
+  }
+  SideDrawer: {}
+  Profile: {name: string}
+  Settings: {}
+  CustomerSupport: {name: string}
+  HowToUse: {name: string}
+  Faq: {name: string}
+  AboutDamogo: {name: string}
+  SignOut: {}
+}
+const MainStack = createStackNavigator<MainStackParamList>()
+
+const Root = () => {
+  return (
+    <MainStack.Navigator
+      initialRouteName="Splash"
+      screenOptions={{headerShown: false}}>
+      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
+      <MainStack.Screen
+        name="Carousel"
+        component={withNotifications(Carousel)}
+      />
+      <MainStack.Screen name="Login" component={withNotifications(Login)} />
+      <MainStack.Screen
+        name="EmailLogin"
+        component={withNotifications(EmailLogin)}
+      />
+      <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      <MainStack.Screen
+        name="HomeScreen"
+        component={withNotifications(HomeScreen)}
+      />
+      <MainStack.Screen
+        name="DamogoNav"
+        component={withNotifications(DamogoNav)}
+      />
+      <MainStack.Screen
+        name="DamogoPlusNav"
+        component={withNotifications(DamogoPlusNav)}
+      />
+      <MainStack.Screen
+        name="StoreOffers"
+        component={withNotifications(StoreOffers)}
+      />
+      <MainStack.Screen
+        name="OfferDetail"
+        component={withNotifications(OfferDetail)}
+      />
+      <MainStack.Screen
+        name="DGFirstData"
+        component={withNotifications(DGFirstData)}
+      />
+      <MainStack.Screen name="SideDrawer" component={SideDrawer} />
+      <MainStack.Screen name="Profile" component={Profile} />
+      <MainStack.Screen name="Settings" component={Settings} />
+      <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />
+      <MainStack.Screen name="HowToUse" component={HowToUse} />
+      <MainStack.Screen name="Faq" component={Faq} />
+      <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="SignOut" component={SignOut} />
+    </MainStack.Navigator>
+  )
+}
+
+export default () => {
+  Config.log(5, 'App: render.')
+  return (
+    <SafeAreaProvider>
+      <StatusBar
+        backgroundColor={Styles.colors.medBlue1}
+        barStyle={'light-content'}
+      />
+      <NavigationContainer>
+        <Root />
+      </NavigationContainer>
+    </SafeAreaProvider>
+  )
+}
+
+export type TabNavParamList = {
+  AllStoresList: {}
+  StoresMap: {}
+  AllFavorites: {}
+  AllReceipts: {}
+  More: {}
+}
+const TabNav = createBottomTabNavigator<TabNavParamList>()
+
+const DamogoNav = () => (
+  <TabNav.Navigator
+    tabBarOptions={{
       activeTintColor: Styles.colors.medBlue1,
       inactiveTintColor: Styles.colors.midGrey4,
-      // showLabel: false,
-      showIcon: false,
-      labelStyle: {
-        // fontFamily: Styles.fonts.awesomeSolid
-      },
-      tabBar: (props: any) => console.log('taba ', props),
+      showLabel: false,
       tabStyle: {
         justifyContent: 'center',
         alignItems: 'center'
       }
-    }
-  }
+    }}
+    screenOptions={({route}) => ({
+      tabBarIcon: ({focused, color}): JSX.Element => {
+        switch (route.name) {
+          case 'AllStoresList':
+            return (
+              <>
+                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <Text style={getStyle(color)}>{Config.i18n('listTab')}</Text>
+              </>
+            )
+          case 'StoresMap':
+            return (
+              <>
+                {focused ? <MapActive /> : <MapInactive />}
+                <Text style={getStyle(color)}>{Config.i18n('mapTab')}</Text>
+              </>
+            )
+          case 'AllFavorites':
+            return (
+              <>
+                {focused ? <FavouriteActive /> : <FavouriteInactive />}
+                <Text style={getStyle(color)}>{Config.i18n('likeTab')}</Text>
+              </>
+            )
+          case 'AllReceipts':
+            return (
+              <>
+                {focused ? <StoreActive /> : <StoreInactive />}
+                <Text style={getStyle(color)}>
+                  {Config.i18n('purchaseTab')}
+                </Text>
+              </>
+            )
+          case 'More':
+            return (
+              <>
+                <MoreIcon />
+                <Text style={getStyle(color)}>{Config.i18n('moreTitle')}</Text>
+              </>
+            )
+        }
+      }
+    })}>
+    <TabNav.Screen name="AllStoresList" component={AllStoresList} />
+    <TabNav.Screen name="StoresMap" component={StoresMap} />
+    <TabNav.Screen name="AllFavorites" component={AllFavorites} />
+    <TabNav.Screen name="AllReceipts" component={AllReceipts} />
+    <TabNav.Screen name="More" component={SideDrawer} />
+  </TabNav.Navigator>
+)
+const DamogoPlusNav = () => (
+  <TabNav.Navigator
+    tabBarOptions={{
+      activeTintColor: Styles.colors.medBlue1,
+      inactiveTintColor: Styles.colors.midGrey4,
+      showLabel: false,
+      tabStyle: {
+        justifyContent: 'center',
+        alignItems: 'center'
+      }
+    }}
+    screenOptions={({route}) => ({
+      tabBarIcon: ({focused, color}): JSX.Element => {
+        switch (route.name) {
+          case 'AllStoresList':
+            return (
+              <>
+                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <Text style={getStyle(color)}>Gratis</Text>
+              </>
+            )
+          case 'StoresMap':
+            return (
+              <>
+                {focused ? <MapActive /> : <MapInactive />}
+                <Text style={getStyle(color)}>Berbayar</Text>
+              </>
+            )
+          case 'AllFavorites':
+            return (
+              <>
+                {focused ? <FavouriteActive /> : <FavouriteInactive />}
+                <Text style={getStyle(color)}>Bagikan</Text>
+              </>
+            )
+          case 'AllReceipts':
+            return (
+              <>
+                {focused ? <StoreActive /> : <StoreInactive />}
+                <Text style={getStyle(color)}>Obrolan</Text>
+              </>
+            )
+          case 'More':
+            return (
+              <>
+                <MoreIcon />
+                <Text style={getStyle(color)}>Daftar</Text>
+              </>
+            )
+        }
+      }
+    })}>
+    <TabNav.Screen name="AllStoresList" component={AllStoresList} />
+    <TabNav.Screen name="StoresMap" component={StoresMap} />
+    <TabNav.Screen name="AllFavorites" component={AllFavorites} />
+    <TabNav.Screen name="AllReceipts" component={AllReceipts} />
+    <TabNav.Screen name="More" component={SideDrawer} />
+  </TabNav.Navigator>
 )
 
-const MainDrawer = createDrawerNavigator(
-  {
-    OffersTabs: {
-      screen: HomeNav,
-      navigationOptions: {
-        drawerLabel: 'drawerItemOffersTabs'
-      }
-    },
-    Profile: {
-      screen: Profile,
-      navigationOptions: {
-        drawerLabel: 'drawerItemProfile'
-      }
-    },
-    Settings: {
-      screen: Settings,
-      navigationOptions: {
-        drawerLabel: 'drawerItemSettings'
-      }
-    },
-    CustomerSupport: {
-      screen: CustomerSupport,
-      navigationOptions: {
-        drawerLabel: 'drawerItemCustomerSupport'
-      }
-    },
-    HowToUse: {
-      screen: HowToUse,
-      navigationOptions: {
-        drawerLabel: 'drawerItemHowToUse'
-      }
-    },
-    Faq: {
-      screen: Faq,
-      navigationOptions: {
-        drawerLabel: 'drawerItemFaq'
-      }
-    },
-    TermsConditions: {
-      screen: TermsConditions,
-      navigationOptions: {
-        drawerLabel: 'drawerItemTermsConditions'
-      }
-    },
-    AboutDamogo: {
-      screen: AboutDamogo,
-      navigationOptions: {
-        drawerLabel: 'drawerItemAbout'
-      }
-    },
-    PrivacyPolicy: {
-      screen: PrivacyPolicy,
-      navigationOptions: {
-        drawerLabel: 'drawerItemPrivacy'
-      }
-    },
-    SignOut: {
-      screen: SignOut,
-      navigationOptions: {
-        drawerLabel: 'drawerItemSignOut'
-      }
-    }
-  },
-  {
-    contentComponent: SideDrawer
-  }
-)
-
-const MainStack = createStackNavigator(
-  {
-    Splash,
-    Carousel,
-    MainDrawer,
-    Login,
-    EmailLogin,
-    Signup,
-    StoreOffers,
-    OfferDetail,
-    TermsConditions,
-    PrivacyPolicy,
-    DGFirstData
-  },
-  {
-    initialRouteName: 'Splash',
-    headerMode: 'none'
-  }
-)
 const getStyle = (color: string): TextStyle => ({
   fontWeight: 'bold',
   fontSize: 10,

@@ -10,7 +10,8 @@ import {
   ScrollView,
   Dimensions,
   TextStyle,
-  Linking
+  Linking,
+  ViewStyle
 } from 'react-native'
 
 import Analytics from 'appcenter-analytics'
@@ -20,18 +21,20 @@ import LoadingPopup from './common/LoadingPopup'
 import DGText from './common/DGText'
 import DGLanguageToggle from './common/DGLanguageToggle'
 import ApiConn from './services/ApiConn'
-import {StackActions, NavigationActions} from 'react-navigation'
 import DGPhoneVerification from './common/DGPhoneVerification'
 import {scaledSize} from './damogo-ui/sizeUtils'
-import {Navigation} from './StoreOffers'
 import Disclaimer from './damogo-ui/Disclaimer'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from '../App'
+import {useSafeArea} from 'react-native-safe-area-context'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
 const {height} = Dimensions.get('window')
+import {CommonActions} from '@react-navigation/native'
 
 type Props = {
-  navigation: Navigation<{}>
+  navigation: StackNavigationProp<MainStackParamList, 'Login'>
 }
 
 type State = {
@@ -41,8 +44,8 @@ type State = {
   email: string
 }
 
-export default class Login extends React.Component<Props, State> {
-  constructor(props: Props) {
+class Login extends React.Component<Props & {style: ViewStyle}, State> {
+  constructor(props: Props & {style: ViewStyle}) {
     super(props)
 
     this.state = {
@@ -58,13 +61,11 @@ export default class Login extends React.Component<Props, State> {
     // sign in => allow notification => receive user and go on
   }
 
-  resetToDrawer = () => {
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+  navigateToHomeNav = () => {
+    // this.props.navigation.navigate('DamogoNav')
+    this.props.navigation.dispatch(
+      CommonActions.reset({index: 1, routes: [{name: 'HomeScreen'}]})
+    )
   }
 
   onLoginWithPhone = async (sessionReceived: {
@@ -86,10 +87,9 @@ export default class Login extends React.Component<Props, State> {
 
           await ApiConn.loadFavorites() // Load the user favorites.
 
-          // await ApiConn.loadNews();
-          // this.setState({ requestLoading: false, modal: true });  // resets/goes to mainDrawer thru the modal after clicking save on modal
+          this.setState({requestLoading: false, modal: true}) // resets/goes to mainDrawer thru the modal after clicking save on modal
 
-          this.resetToDrawer()
+          this.navigateToHomeNav()
 
           // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
         } else {
@@ -121,13 +121,7 @@ export default class Login extends React.Component<Props, State> {
     Config.log(3, 'Login: continueWithoutLogin.')
 
     ApiConn.getStores()
-
-    const resetAction = StackActions.reset({
-      // Redirect to MainDrawer.
-      index: 0,
-      actions: [NavigationActions.navigate({routeName: 'MainDrawer'})]
-    })
-    this.props.navigation.dispatch(resetAction)
+    this.props.navigation.navigate('HomeScreen')
   }
 
   renderSnsCircle = (
@@ -179,7 +173,12 @@ export default class Login extends React.Component<Props, State> {
       const keyboardAvoid = Platform.OS === 'ios'
 
       return (
-        <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+        <View
+          style={[
+            Styles.common.mainContainer,
+            styles.mainContainer,
+            this.props.style
+          ]}>
           <ScrollView
             contentContainerStyle={{flexGrow: 1}}
             style={{width: '100%'}}
@@ -247,6 +246,11 @@ export default class Login extends React.Component<Props, State> {
       )
     }
   }
+}
+
+export default (props: Props) => {
+  const {top: paddingTop} = useSafeArea()
+  return <Login style={{paddingTop}} {...props} />
 }
 
 const styles = StyleSheet.create({

@@ -1,8 +1,8 @@
+import 'react-native-gesture-handler' // documentation says that it must be imported in index file otherwise ONLY released version might crash even if debug works
 // Do not change this file to ts or tsx because bridge is looking specifically for index.js
 import {AppRegistry} from 'react-native'
 import App from './App'
 import {name as appName} from './app.json'
-import 'react-native-gesture-handler' // documentation says that it must be imported in index file otherwise ONLY released version might crash even if debug works
 import codePush from 'react-native-code-push'
 
 import Config from './components/common/Config'
