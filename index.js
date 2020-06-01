@@ -5,7 +5,7 @@ import App from './App'
 import {name as appName} from './app.json'
 import codePush from 'react-native-code-push'
 
-import Config from './components/common/Config'
+import Config from './app/components/Config'
 const codePushOptions = {
   updateDialog: {
     appendReleaseDescription: true,

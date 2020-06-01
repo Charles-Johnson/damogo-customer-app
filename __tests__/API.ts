@@ -5,8 +5,8 @@ import {
   testableGetStoreOffers,
   testableGetOfferDetails,
   testableGetStoreById
-} from '../components/services/TestableApiConn'
-import {Store, StoreOffersType} from '../components/models'
+} from '../app/services/TestableApiConn'
+import {Store, StoreOffersType} from '../app/models'
 import BuildConfig from '../build.json'
 
 const apiConfig: APIConfig = {

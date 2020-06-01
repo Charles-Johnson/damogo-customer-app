@@ -1,5 +1,5 @@
-import {Store} from '../components/models'
-import lang, {SimpleKey, ArrayKey} from '../components/common/Lang'
+import {Store} from '../app/models'
+import lang, {SimpleKey, ArrayKey} from '../app/components/Lang'
 
 const i18nConfig = {
   i18n: (key: SimpleKey) => lang.en[key],
