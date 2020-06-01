@@ -1,10 +1,15 @@
 import React from 'react'
-import {Text, Animated} from 'react-native'
+import {Text, Animated, StyleSheet} from 'react-native'
 
 import Styles from '../config/Styles'
 import Config from '../config/Config'
-export default class DGToastMessage extends React.Component {
-  constructor(props) {
+type Props = {
+  message: string
+}
+export default class DGToastMessage extends React.Component<Props> {
+  moveAnimation: Animated.Value
+  fadeAnim: Animated.Value
+  constructor(props: Props) {
     super(props)
 
     this.moveAnimation = new Animated.Value(0)
@@ -15,7 +20,7 @@ export default class DGToastMessage extends React.Component {
     // TODO refactor me:D
     Animated.spring(this.moveAnimation, {
       toValue: -100,
-      duration: 500,
+      // duration: 500,
       useNativeDriver: true
     }).start()
     Animated.timing(
@@ -39,36 +44,39 @@ export default class DGToastMessage extends React.Component {
       ).start() // Don't forget start!
       Animated.spring(this.moveAnimation, {
         toValue: 0,
-        duration: 500,
+        // duration: 500,
         useNativeDriver: true
       }).start()
     }, 2000)
   }
 
   render() {
+    const dynamicStyle = {
+      transform: [{translateY: this.moveAnimation}],
+      opacity: this.fadeAnim
+    }
     return (
-      <Animated.View
-        style={{
-          backgroundColor: 'rgba(52, 52, 52, 0.8)',
-          position: 'absolute',
-          bottom: 0,
-          transform: [{translateY: this.moveAnimation}],
-          zIndex: 1,
-          opacity: this.fadeAnim,
-          width: '50%',
-          paddingVertical: 10,
-          borderRadius: 13,
-          alignItems: 'center'
-        }}>
-        <Text
-          style={{
-            color: Styles.colors.textWhite,
-            paddingHorizontal: 15,
-            textAlign: 'center'
-          }}>
-          {this.props.message}
-        </Text>
+      <Animated.View style={[styles.mainWrapper, dynamicStyle]}>
+        <Text style={styles.textStyle}>{this.props.message}</Text>
       </Animated.View>
     )
   }
 }
+
+const styles = StyleSheet.create({
+  mainWrapper: {
+    backgroundColor: 'rgba(52, 52, 52, 0.8)',
+    position: 'absolute',
+    bottom: 0,
+    zIndex: 1,
+    width: '50%',
+    paddingVertical: 10,
+    borderRadius: 13,
+    alignItems: 'center'
+  },
+  textStyle: {
+    color: Styles.colors.textWhite,
+    paddingHorizontal: 15,
+    textAlign: 'center'
+  }
+})
