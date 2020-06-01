@@ -20,7 +20,6 @@ import Signup from './src/Signup'
 import {SideDrawer} from './src/SideDrawer' // MainDrawer
 import StoreOffers from './src/StoreOffers'
 import OfferDetail from './src/OfferDetail'
-import DGFirstData from './src/components/DGFirstData'
 
 // For MainDrawer
 import Profile from './src/Profile'
@@ -50,6 +49,7 @@ import StoreInactive from './assets/svgs/store-line.svg'
 import MoreIcon from './assets/svgs/more-fill.svg'
 import {WeeklySchedule} from './src/models/Store'
 import {TabNavRoute} from './src/components/StoreItem'
+import DGFirstData from 'src/components/DGFirstData'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab' // This one is just annoying.
