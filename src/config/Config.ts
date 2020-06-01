@@ -10,7 +10,7 @@ import {Store, Profile} from '../models'
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../models/utils'
-import ApiConn from '../services/ApiConn'
+import ApiConn from 'src/services/ApiConn'
 
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'

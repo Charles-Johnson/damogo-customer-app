@@ -11,11 +11,11 @@ import {
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
-import Styles from './components/Styles'
-import Config from './components/Config'
-import DGText from './components/DGText'
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import DGText from 'src/components/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from 'App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 

@@ -8,12 +8,12 @@ import {
   Alert
 } from 'react-native'
 
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 
-// import ApiConn from '../services/ApiConn';
+// import ApiConn from 'src/services/ApiConn';
 
 export default class RatingModal extends React.Component {
   state = {

@@ -3,11 +3,11 @@ import {Alert, Platform} from 'react-native'
 import firebase, {RNFirebase} from 'react-native-firebase'
 import Analytics from 'appcenter-analytics'
 
-import Config from '../components/Config'
+import Config from 'src/config/Config'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from '../../App'
 
-// import apiConn from '../services/ApiConn';
+// import apiConn from 'src/services/ApiConn';
 
 class Notifications {
   removeNotificationDisplayedListener?: () => void

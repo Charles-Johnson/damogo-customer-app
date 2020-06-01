@@ -1,7 +1,7 @@
 import React from 'react'
 import {View, Text, StyleSheet} from 'react-native'
 
-import Styles from './Styles'
+import Styles from '../config/Styles'
 
 export default class DGTable extends React.Component {
   constructor(props) {

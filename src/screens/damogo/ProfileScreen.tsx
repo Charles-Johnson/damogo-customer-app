@@ -10,17 +10,17 @@ import {
 
 import Analytics from 'appcenter-analytics'
 
-import Config from './components/Config'
-import Styles from './components/Styles'
-import Header from './components/Header'
-import LoadingPopup from './components/LoadingPopup'
-import DGTextInput from './components/DGTextInput'
-import DGButton from './components/DGButton'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import Header from 'src/components/Header'
+import LoadingPopup from 'src/components/LoadingPopup'
+import DGTextInput from 'src/components/DGTextInput'
+import DGButton from 'src/components/DGButton'
 
-import ApiConn from './services/ApiConn'
+import ApiConn from 'src/services/ApiConn'
 import {RouteProp, CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from 'App'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type Props = {

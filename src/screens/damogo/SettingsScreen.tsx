@@ -2,16 +2,16 @@ import React from 'react'
 import {View, Switch, StyleSheet, Platform} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
-import Header from './components/Header'
-import Config from './components/Config'
-import Styles from './components/Styles'
-import DGText from './components/DGText'
-import LoadingPopup from './components/LoadingPopup'
+import Header from 'src/components/Header'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import DGText from 'src/components/DGText'
+import LoadingPopup from 'src/components/LoadingPopup'
 
-import ApiConn from './services/ApiConn'
-import DGLanguageToggle from './components/DGLanguageToggle'
+import ApiConn from 'src/services/ApiConn'
+import DGLanguageToggle from 'src/components/DGLanguageToggle'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../App'
+import {MainStackParamList} from 'App'
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'Settings'>

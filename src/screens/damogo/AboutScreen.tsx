@@ -1,12 +1,12 @@
 import React from 'react'
 import {View, ScrollView, StyleSheet} from 'react-native'
 
-import Header from './components/Header'
-import Config from './components/Config'
-import Styles from './components/Styles'
-import DGText from './components/DGText'
+import Header from 'src/components/Header'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import DGText from 'src/components/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../App'
+import {MainStackParamList} from 'App'
 import {RouteProp} from '@react-navigation/native'
 
 export default (props: {

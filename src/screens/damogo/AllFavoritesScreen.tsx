@@ -3,27 +3,27 @@ import {StyleSheet, View, Alert} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 
-import Styles from './components/Styles'
-import Config from './components/Config'
-import DGText from './components/DGText'
-import Favourites from './components/Favourites'
-import StoreItem from './components/StoreItem'
-import BurgerIcon from '../assets/svgs/burger-menu.svg'
-import PencilIcon from '../assets/svgs/pencil-fill.svg'
-import CheckIcon from '../assets/svgs/check-fill.svg'
-import DGTabs, {Tab} from './components/DGTabs'
-import ApiConn from './services/ApiConn'
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import DGText from 'src/components/DGText'
+import Favourites from 'src/components/Favourites'
+import StoreItem from 'src/components/StoreItem'
+import BurgerIcon from 'assets/svgs/burger-menu.svg'
+import PencilIcon from 'assets/svgs/pencil-fill.svg'
+import CheckIcon from 'assets/svgs/check-fill.svg'
+import DGTabs, {Tab} from 'src/components/DGTabs'
+import ApiConn from 'src/services/ApiConn'
 
-import {Store} from './models'
-
-import HomeNavHeader from './components/HomeNavHeader'
-import DraggableFlatList from './components/DraggableList'
-import {useEffectDeep} from './hooks/useEffectDeep'
+import HomeNavHeader from 'src/components/HomeNavHeader'
+import DraggableFlatList from 'src/components/DraggableList'
+import {useEffectDeep} from 'src/hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from 'App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
+
+import {Store} from 'src/models'
 
 type listItemProps = {
   item: Store

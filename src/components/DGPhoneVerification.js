@@ -13,14 +13,14 @@ import {
 import {includesStr, removeSpaces} from '../utils'
 // import Config from './Config';
 import Analytics from 'appcenter-analytics'
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import firebase from 'react-native-firebase'
-import {countryCode} from './CountryCode'
+import countryCode from 'assets/json/country-codes.json'
 import DGButton from './DGButton'
-import ApiConn from '../services/ApiConn'
+import ApiConn from 'src/services/ApiConn'
 import Timer from './Timer'
 
 import BackIcon from '../../assets/svgs/arrow-left.svg'

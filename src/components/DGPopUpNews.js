@@ -10,13 +10,7 @@ export default class DGPopUpNews extends React.Component {
           <View style={{flex: 2}} />
           <View style={{height: 75, flexDirection: 'row'}}>
             <TouchableOpacity
-              style={{
-                flex: 1,
-                backgroundColor: 'white',
-                borderRightWidth: 1,
-                borderRightColor: 'grey',
-                zIndex: 20
-              }}
+              style={styles.button}
               onPress={() => {
                 this.props.closeNews()
               }}>
@@ -51,5 +45,12 @@ const styles = StyleSheet.create({
     width: '80%'
 
     // position: 'absolute'
+  },
+  button: {
+    flex: 1,
+    backgroundColor: 'white',
+    borderRightWidth: 1,
+    borderRightColor: 'grey',
+    zIndex: 20
   }
 })

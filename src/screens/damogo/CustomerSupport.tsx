@@ -8,13 +8,13 @@ import {
   Dimensions
 } from 'react-native'
 
-import Header from './components/Header'
-import Config from './components/Config'
-import Styles from './components/Styles'
-import DGText from './components/DGText'
-import WhatsApp from '../assets/svgs/WhatsApp.svg'
+import Header from 'src/components/Header'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import DGText from 'src/components/DGText'
+import WhatsApp from 'assets/svgs/WhatsApp.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../App'
+import {MainStackParamList} from 'App'
 import {RouteProp} from '@react-navigation/native'
 
 type Props = {

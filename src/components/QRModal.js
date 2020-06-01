@@ -1,13 +1,13 @@
 import React from 'react'
 import {StyleSheet, TouchableOpacity, Image, View, Modal} from 'react-native'
 
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 
 import Analytics from 'appcenter-analytics'
-import QRGenerator from '../services/QRGenerator'
+import QRGenerator from 'src/services/QRGenerator'
 
 export default class QRModal extends React.Component {
   generateQR(text, options) {

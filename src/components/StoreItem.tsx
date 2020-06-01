@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react'
-import Config from './Config'
+import Config from '../config/Config'
 import {
   View,
   TouchableOpacity,
@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import DGText from './DGText'
 import {Store} from '../models'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import Analytics from 'appcenter-analytics'
 import Restaurant from '../../assets/svgs/restaurant.svg'
 import Clock from '../../assets/svgs/clock.svg'
@@ -19,7 +19,7 @@ import LinearGradient from 'react-native-linear-gradient'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import ShareIcon from '../../assets/svgs/ShareIcon.svg'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from '../../App'
+import {TabNavParamList, MainStackParamList} from 'App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 

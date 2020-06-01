@@ -1,6 +1,6 @@
 import React from 'react'
 import {StyleSheet, View, ViewStyle} from 'react-native'
-import Styles from '../components/Styles'
+import Styles from 'src/config/Styles'
 
 interface Props {
   type: string

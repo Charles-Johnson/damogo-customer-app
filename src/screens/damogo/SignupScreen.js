@@ -10,16 +10,16 @@ import {
 import firebase from 'react-native-firebase'
 import Analytics from 'appcenter-analytics'
 
-import Config from './components/Config'
-import Styles from './components/Styles'
-import LoadingPopup from './components/LoadingPopup'
-import DGText from './components/DGText'
-import DGTextInputNew from './components/DGTextInputNew'
-import DGButton from './components/DGButton'
-import ApiConn from './services/ApiConn'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import LoadingPopup from 'src/components/LoadingPopup'
+import DGText from 'src/components/DGText'
+import DGTextInputNew from 'src/components/DGTextInputNew'
+import DGButton from 'src/components/DGButton'
+import ApiConn from 'src/services/ApiConn'
 
-import DGCheckbox from './components/DGCheckbox'
-import Back from './components/Back'
+import DGCheckbox from 'src/components/DGCheckbox'
+import Back from 'src/components/Back'
 
 const emailRegex = /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i
 

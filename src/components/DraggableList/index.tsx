@@ -18,7 +18,7 @@ import {
 } from 'react-native-gesture-handler'
 import Animated from 'react-native-reanimated'
 import {springFill, setupCell} from './procs'
-import Config from '../Config'
+import Config from 'src/config/Config'
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 

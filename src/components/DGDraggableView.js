@@ -12,8 +12,8 @@ import {
   TouchableOpacity,
   Easing
 } from 'react-native'
-import Config from './Config'
-import Styles from './Styles'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
 
 // var TENSION = 800;
 // var FRICTION = 90;

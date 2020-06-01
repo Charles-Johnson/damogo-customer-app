@@ -1,6 +1,6 @@
 import React, {Component} from 'react'
 import {StyleSheet, TouchableOpacity, View, Animated} from 'react-native'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 
 export default class DGPopupView extends Component {
   constructor(props) {

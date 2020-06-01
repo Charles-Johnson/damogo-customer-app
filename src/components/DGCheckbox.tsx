@@ -7,7 +7,7 @@ import {
   ViewStyle,
   TextStyle
 } from 'react-native'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 
 type Props = {
   checked: boolean

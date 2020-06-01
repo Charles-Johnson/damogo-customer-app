@@ -2,12 +2,12 @@ import React from 'react'
 import {View} from 'react-native'
 
 // import Config from './Config';
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGWebView from './DGWebView'
 import Header from './Header'
 
-import sha256 from '../services/SHA256'
+import sha256 from 'src/services/SHA256'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from '../../App'
 import {RouteProp} from '@react-navigation/native'

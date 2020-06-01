@@ -10,7 +10,7 @@ import {
   ViewStyle
 } from 'react-native'
 
-import Config from './Config'
+import Config from '../config/Config'
 
 import {WebView, WebViewProps} from 'react-native-webview'
 import {WebViewNativeConfig} from 'react-native-webview/lib/WebViewTypes'

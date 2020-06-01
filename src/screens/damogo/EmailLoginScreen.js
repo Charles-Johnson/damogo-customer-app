@@ -13,18 +13,17 @@ import {
 
 import firebase from 'react-native-firebase'
 import Analytics from 'appcenter-analytics'
-import Config from './components/Config'
-import Styles from './components/Styles'
-import LoadingPopup from './components/LoadingPopup'
-import DGText from './components/DGText'
-import DGTextInput from './components/DGTextInput'
-import DGButton from './components/DGButton'
-import DGLanguageToggle from './components/DGLanguageToggle'
-import ApiConn from './services/ApiConn'
-import PasswordShown from '../assets/svgs/eye-line.svg'
-import PasswordHidden from '../assets/svgs/eye-off-line.svg'
-
-import Back from './components/Back'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import LoadingPopup from 'src/components/LoadingPopup'
+import DGText from 'src/components/DGText'
+import DGTextInput from 'src/components/DGTextInput'
+import Back from 'src/components/Back'
+import DGButton from 'src/components/DGButton'
+import DGLanguageToggle from 'src/components/DGLanguageToggle'
+import ApiConn from 'src/services/ApiConn'
+import PasswordShown from 'assets/svgs/eye-line.svg'
+import PasswordHidden from 'assets/svgs/eye-off-line.svg'
 
 export default props => <EmailLogin {...props} />
 

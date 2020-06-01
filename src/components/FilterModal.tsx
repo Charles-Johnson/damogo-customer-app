@@ -14,13 +14,13 @@ import {
 } from 'react-native'
 
 import Analytics from 'appcenter-analytics'
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/equalizer-line.svg'
 
-import ApiConn from '../services/ApiConn'
+import ApiConn from 'src/services/ApiConn'
 import {StoreType} from '../models/utils'
 
 type Props = {

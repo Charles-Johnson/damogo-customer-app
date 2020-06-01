@@ -1,13 +1,13 @@
 import React, {useEffect} from 'react'
 import {StyleSheet, View, Alert} from 'react-native'
 import Analytics from 'appcenter-analytics'
-import Config from './components/Config'
-import Styles from './components/Styles'
-import ApiConn from './services/ApiConn'
-import SplashScreenSvg from '../assets/svgs/splashScreen.svg'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import ApiConn from 'src/services/ApiConn'
+import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../App'
 import {CommonActions} from '@react-navigation/native'
+import {MainStackParamList} from 'App'
 
 type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
 

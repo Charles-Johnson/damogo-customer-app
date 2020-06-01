@@ -1,18 +1,18 @@
 import React from 'react'
-import {View, Alert} from 'react-native'
+import {View, Alert, StyleSheet} from 'react-native'
 
 import {GoogleSignin} from '@react-native-community/google-signin'
 
-import Config from './components/Config'
-import Styles from './components/Styles'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
 
 import Analytics from 'appcenter-analytics'
-import LoadingPopup from './components/LoadingPopup'
-import ApiConn from './services/ApiConn'
-import Notifications from './services/Notifications'
+import LoadingPopup from 'src/components/LoadingPopup'
+import ApiConn from 'src/services/ApiConn'
+import Notifications from 'src/services/Notifications'
 import firebase from 'react-native-firebase'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from 'App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {CommonActions} from '@react-navigation/native'
@@ -108,16 +108,14 @@ export default class SignOut extends React.Component<Props, State> {
       loadingIcon = <LoadingPopup />
     }
 
-    return (
-      <View
-        style={{
-          flex: 1,
-          paddingTop: 100,
-          alignItems: 'center',
-          backgroundColor: Styles.colors.backgroundWhite
-        }}>
-        {loadingIcon}
-      </View>
-    )
+    return <View style={styles.mainContainer}>{loadingIcon}</View>
   }
 }
+const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    paddingTop: 100,
+    alignItems: 'center',
+    backgroundColor: Styles.colors.backgroundWhite
+  }
+})

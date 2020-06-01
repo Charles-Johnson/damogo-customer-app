@@ -1,8 +1,8 @@
 import React from 'react'
 import {Text, Animated} from 'react-native'
 
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 export default class DGToastMessage extends React.Component {
   constructor(props) {
     super(props)

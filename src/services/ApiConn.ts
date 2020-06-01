@@ -1,6 +1,6 @@
 import {Alert} from 'react-native'
 
-import Config from '../components/Config'
+import Config from 'src/config/Config'
 import {Store, StoreOffersType, typeCheckAPIData} from '../models'
 import Notifications from './Notifications'
 import {

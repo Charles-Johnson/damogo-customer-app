@@ -1,11 +1,11 @@
 import React from 'react'
 import {View, ScrollView, Text, StyleSheet} from 'react-native'
 
-import Header from './components/Header'
-import Config from './components/Config'
-import Styles from './components/Styles'
+import Header from 'src/components/Header'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
 import {RouteProp} from '@react-navigation/native'
-import {MainStackParamList} from '../App'
+import {MainStackParamList} from 'App'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 type Props = {

@@ -8,22 +8,26 @@ import {
   Platform,
   TouchableOpacity
 } from 'react-native'
-import {toArray} from './utils/index'
-import Config from './components/Config'
-import Styles from './components/Styles'
-import {scaledSize} from './damogo-ui/sizeUtils'
-import Carousel1 from '../assets/svgs/carousel1.svg'
-import Carousel2 from '../assets/svgs/carousel2.svg'
-import Carousel3 from '../assets/svgs/carousel3.svg'
-import DGText from './components/DGText'
+import {toArray} from 'src/utils'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
+import DGText from 'src/components/DGText'
+import Carousel1 from 'assets/svgs/carousel1.svg'
+import Carousel2 from 'assets/svgs/carousel2.svg'
+import Carousel3 from 'assets/svgs/carousel3.svg'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
+import {MainStackParamList} from 'App'
+import {StackNavigationProp} from '@react-navigation/stack'
 
-const {height, width} = Dimensions.get('window')
-const ratio = height > width ? height / width : width / height
-const maxLength = height > width ? height : width
+const {height} = Dimensions.get('window')
 
-const Carousel = props => {
+type Props = {
+  navigation: StackNavigationProp<MainStackParamList, 'Carousel'>
+}
+
+const Carousel = (props: Props) => {
   const scrollRef = React.useRef()
-  const [currentIndex, setIndex] = React.useState(0)
+  const [currentIndex, setIndex] = React.useState<number>(0)
 
   const slides = [
     {
@@ -50,7 +54,7 @@ const Carousel = props => {
   ]
   const {length} = slides
 
-  const setSelectedIndex = event => {
+  const setSelectedIndex = (event: any) => {
     const {contentOffset} = event.nativeEvent
     const viewSize = event.nativeEvent.layoutMeasurement
 
@@ -101,7 +105,7 @@ const Carousel = props => {
             <View
               key={item.key}
               style={i === currentIndex ? styles.activeCircle : styles.circle}
-              active={i === currentIndex}
+              // active={i === currentIndex}
             />
           ))}
         </View>

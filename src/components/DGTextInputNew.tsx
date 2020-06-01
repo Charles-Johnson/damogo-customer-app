@@ -1,7 +1,7 @@
 import React from 'react'
 import {View, Text, TextInput, StyleSheet, ViewStyle} from 'react-native'
 
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import Correct from '../../assets/svgs/correct.svg'
 import Wrong from '../../assets/svgs/wrong.svg'
 

@@ -1,8 +1,8 @@
 import React from 'react'
 import {StyleSheet, View, Animated, Easing} from 'react-native'
 
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 
 export default class LoadingPopup extends React.Component {
   rotationAngle = new Animated.Value(0)

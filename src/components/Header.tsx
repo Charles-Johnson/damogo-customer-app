@@ -1,7 +1,7 @@
 import React from 'react'
 import {View, Image, TouchableOpacity, ViewStyle, StyleProp} from 'react-native'
 
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import DGText from './DGText'
 import {NavigationProp} from '@react-navigation/native'
 import {useSafeArea} from 'react-native-safe-area-context'

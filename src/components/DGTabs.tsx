@@ -7,7 +7,7 @@ import {
   TextStyle
 } from 'react-native'
 import React from 'react'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 
 export type Tab = {value: string; label: string}
 type Prop = {

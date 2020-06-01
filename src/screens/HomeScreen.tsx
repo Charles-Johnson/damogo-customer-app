@@ -1,14 +1,9 @@
 import React from 'react'
-import {View} from 'react-native'
-// import Analytics from 'appcenter-analytics'
-// import Config from './common/Config'
-// import Styles from './common/Styles'
-// import ApiConn from './services/ApiConn'
+import {View, StyleSheet} from 'react-native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
-import DGText from './components/DGText'
+import DGText from 'src/components/DGText'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from '../App'
-// import Header from '../components/common/Header'
+import {MainStackParamList} from 'App'
 import {useSafeArea} from 'react-native-safe-area-context'
 type HomeScreenNavProp = StackNavigationProp<MainStackParamList, 'HomeScreen'>
 
@@ -20,13 +15,7 @@ export default (props: Props) => {
   const {top: paddingTop} = useSafeArea()
 
   return (
-    <View
-      style={{
-        flex: 1,
-        paddingTop,
-        justifyContent: 'center',
-        alignItems: 'center'
-      }}>
+    <View style={[styles.wrapper, {paddingTop}]}>
       <TouchableOpacity
         onPress={() => {
           props.navigation.navigate('DamogoPlusNav')
@@ -42,3 +31,10 @@ export default (props: Props) => {
     </View>
   )
 }
+const styles = StyleSheet.create({
+  wrapper: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
+})

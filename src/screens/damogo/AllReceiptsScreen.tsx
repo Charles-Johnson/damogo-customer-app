@@ -10,15 +10,15 @@ import {
 
 import Analytics from 'appcenter-analytics'
 
-import Styles from './components/Styles'
-import Config from './components/Config'
-import Header from './components/Header'
-import DGText from './components/DGText'
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import Header from 'src/components/Header'
+import DGText from 'src/components/DGText'
 
-import ApiConn from './services/ApiConn'
-import {Receipt} from './models'
+import ApiConn from 'src/services/ApiConn'
+import {Receipt} from 'src/models'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {TabNavParamList, MainStackParamList} from '../App'
+import {TabNavParamList, MainStackParamList} from 'App'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 

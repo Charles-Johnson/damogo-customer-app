@@ -10,11 +10,11 @@ import {
 
 import Follow from '../../assets/svgs/follow.svg'
 import FollowFill from '../../assets/svgs/follow-fill.svg'
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import Analytics from 'appcenter-analytics'
 import Store from '../models/Store'
-import ApiConn from '../services/ApiConn'
+import ApiConn from 'src/services/ApiConn'
 import DGText from './DGText'
 
 type Props = {

@@ -10,7 +10,7 @@ import {
   Dimensions,
   StyleSheet
 } from 'react-native'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 import DGText from './DGText'
 
 interface Props {

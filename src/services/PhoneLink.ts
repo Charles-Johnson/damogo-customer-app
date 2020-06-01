@@ -1,6 +1,6 @@
 import {StoreSummary} from '../models/StoreSummary'
 import {Linking, Platform} from 'react-native'
-import Config from '../components/Config'
+import Config from 'src/config/Config'
 import {trackEvent} from 'appcenter-analytics'
 
 export const phoneLinkHandler = (phone_num: string, store: StoreSummary) => {

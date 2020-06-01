@@ -1,14 +1,14 @@
 import React from 'react'
 import {StyleSheet, TouchableOpacity, View, Modal} from 'react-native'
 
-import Styles from './Styles'
-import Config from './Config'
+import Styles from '../config/Styles'
+import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 
-// import ApiConn from '../services/ApiConn';
-// import NotifService from '../services/NotifService';
-import Notification from '../services/Notifications'
+// import ApiConn from 'src/services/ApiConn';
+// import NotifService from 'src/services/NotifService';
+import Notification from 'src/services/Notifications'
 
 import DateTimePicker from 'react-native-modal-datetime-picker'
 

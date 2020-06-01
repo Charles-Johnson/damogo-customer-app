@@ -1,8 +1,8 @@
 import React from 'react'
 import {TouchableOpacity, Image, View, Text, StyleSheet} from 'react-native'
 
-import Config from './Config'
-import Styles from './Styles'
+import Config from '../config/Config'
+import Styles from '../config/Styles'
 
 import ImagePicker from 'react-native-image-picker'
 

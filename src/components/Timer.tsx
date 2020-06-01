@@ -1,6 +1,6 @@
 import {Text, View, StyleSheet} from 'react-native'
 import React, {useEffect, useState} from 'react'
-import Styles from './Styles'
+import Styles from '../config/Styles'
 
 type Props = {
   time: number
