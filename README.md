@@ -91,7 +91,7 @@ To be short:
 
 Often it is beneficial to include all related files like `apollo` and local `components` in each screen itself, so that if project becomes large, it will be easy to keep all files organized.
 
-If the screen is the 
+If the screen does not contain data fetching/API calls, and it consists of only one component, then there is no need to create a seperate folder for that single component. Just add `Screen` postfix to component and place it directly in the `screens` directory. 
 
 > **_NOTE:_**
 > Reusable `apollo` operations and `components` are kept in `src/apollo` and `src/components` respectively to reduce repetition (DRY)
