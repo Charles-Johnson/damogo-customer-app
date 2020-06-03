@@ -70,10 +70,9 @@ export default (props: Props) => {
         </View>
 
         <TouchableOpacity
-        // onPress={() => {
-        //   props.navigation.navigate('DamogoPlusNav')
-        // }}
-        >
+          onPress={() => {
+            props.navigation.navigate('DamogoPlusNav')
+          }}>
           <DGHomeScreenMessage
             image={c2cPic}
             damogoPlus={true}
@@ -83,10 +82,9 @@ export default (props: Props) => {
         </TouchableOpacity>
 
         <TouchableOpacity
-        // onPress={() => {
-        //   props.navigation.navigate('DamogoNav')
-        // }}
-        >
+          onPress={() => {
+            props.navigation.navigate('DamogoNav')
+          }}>
           <DGHomeScreenMessage
             image={b2cPic}
             damogoPlus={false}
