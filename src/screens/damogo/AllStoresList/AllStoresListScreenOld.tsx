@@ -13,7 +13,7 @@ import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
 import DGToastMessage from 'src/components/DGToastMessage'
-import {Store} from 'src/models'
+import {Store} from 'src/damogo-models'
 
 import ApiConn from 'src/services/ApiConn'
 import {Listener} from 'src/screens/damogo/StoreOffersScreen'

@@ -27,7 +27,7 @@ import SignOut from 'src/screens/shared/SignOutScreen'
 import HomeScreen from 'src/screens/shared/HomeScreen'
 
 import Notifications from 'src/services/Notifications'
-import {WeeklySchedule} from 'src/models/Store'
+import {WeeklySchedule} from 'src/damogo-models/Store'
 import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'

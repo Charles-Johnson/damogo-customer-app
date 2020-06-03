@@ -1,6 +1,6 @@
-import {typeCheckAPIData} from '../models'
-import OfferDetails from '../models/OfferDetails'
-import {TrackEvent} from '../models/utils'
+import {typeCheckAPIData} from '../damogo-models'
+import OfferDetails from '../damogo-models/OfferDetails'
+import {TrackEvent} from '../damogo-models/utils'
 
 /**
  * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.

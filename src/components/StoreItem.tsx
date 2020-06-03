@@ -8,7 +8,7 @@ import {
   Dimensions
 } from 'react-native'
 import DGText from './DGText'
-import {Store} from '../models'
+import {Store} from '../damogo-models'
 import Styles from '../config/Styles'
 import Analytics from 'appcenter-analytics'
 import Restaurant from '../../assets/svgs/restaurant.svg'
