@@ -14,6 +14,7 @@ const colors = {
   // Color palette from designer.
   lightBlue1: 'rgb(123, 202, 239)',
   lightBlue2: 'rgb(68, 178, 232)',
+  pantone299c: 'rgb(0,163,244)',
   medBlue1: 'rgb(0, 147, 215)',
   medBlue2: 'rgb(0, 117, 191)',
   darkBlue1: 'rgb(0, 109, 182)',
@@ -32,6 +33,7 @@ const colors = {
   darkGrey: 'rgb(129, 125, 125)',
 
   // Basic common colors.
+  backgroundOrange: 'rgb(255, 174, 56)',
   backgroundBlue: 'rgb(0, 147, 215)',
   backgroundWhite: 'rgb(250, 250, 250)',
   textBlue: 'rgb(0, 147, 215)',
