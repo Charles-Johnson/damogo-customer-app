@@ -6,6 +6,13 @@
         "esModuleInterop": true,
         "isolatedModules": true,
         "jsx": "react-native",
+        "baseUrl": ".",
+        "paths": {
+            "src": ["./src"],
+            "assets": ["./assets"],
+            // "screens": ["./src/screens"],
+            // "components": ["./src/components"],
+        },
         "lib": [
             "dom",
             "es2019"
@@ -20,6 +27,7 @@
             "./custom_typings"
         ]
     },
+    "include": ["src"],
     "exclude": [
         "node_modules",
         "babel.config.js",

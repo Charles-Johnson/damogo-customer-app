@@ -1,0 +1,171 @@
+import React, {useEffect} from 'react'
+import {RouteProp, NavigationContainer} from '@react-navigation/native'
+import {
+  createStackNavigator,
+  StackNavigationProp
+} from '@react-navigation/stack'
+
+// For MainStack
+import Splash from 'src/screens/shared/SplashScreen'
+import Carousel from 'src/screens/shared/CarouselScreen'
+import Login from 'src/screens/shared/LoginScreen'
+import EmailLogin from 'src/screens/shared/EmailLoginScreen'
+import Signup from 'src/screens/shared/SignupScreen'
+import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
+import StoreOffers from 'src/screens/damogo/StoreOffersScreen'
+import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
+
+// For MainDrawer
+import Profile from 'src/screens/damogo/ProfileScreen'
+import Settings from 'src/screens/damogo/SettingsScreen'
+import CustomerSupport from 'src/screens/shared/CustomerSupport'
+import HowToUse from 'src/screens/shared/HowToUseScreen'
+import Faq from 'src/screens/shared/FaqScreen'
+import AboutDamogo from 'src/screens/shared/AboutScreen'
+import SignOut from 'src/screens/shared/SignOutScreen'
+
+import HomeScreen from 'src/screens/shared/HomeScreen'
+
+import Notifications from 'src/services/Notifications'
+import {WeeklySchedule} from 'src/models/Store'
+import {TabNavRoute} from 'src/components/StoreItem'
+import DGFirstData from 'src/components/DGFirstData'
+import DamogoNav from './DamogoNav'
+import DamogoPlusNav from './DamogoPlusNav'
+
+type MainStackRoute =
+  | 'Splash'
+  | 'Carousel'
+  | 'Login'
+  | 'Signup'
+  | 'DamogoNav'
+  | 'HomeScreen'
+  | 'StoreOffers'
+  | 'OfferDetail'
+  | 'DGFirstData'
+
+interface StackScreenProps<R extends MainStackRoute> {
+  navigation: StackNavigationProp<MainStackParamList, R>
+  route: RouteProp<MainStackParamList, R>
+}
+
+const withNotifications = <R extends MainStackRoute>(
+  component: (props: StackScreenProps<R>) => JSX.Element
+) => (props: StackScreenProps<R>) => {
+  useEffect(() => {
+    Notifications.startListeners(props.navigation)
+    return Notifications.stopListeners
+  }, []) // replaces componentDidMount and componentWillUnmount
+  return component(props)
+}
+export type MainStackParamList = {
+  Splash: {}
+  Carousel: {}
+  Login: {}
+  EmailLogin: {}
+  Signup: {}
+  HomeScreen: {}
+  DamogoNav: {screen: TabNavRoute}
+  DamogoPlusNav: {}
+  StoreOffers: {store_id: number}
+  OfferDetail:
+    | {
+        type: 'RECEIPT'
+        receipt_code: string
+        action?: 'REVIEW'
+      }
+    | {
+        type: 'BROWSE'
+        store_id: number
+        product_id: number
+        sell_by_date: string
+        refreshStoreOffers: () => void
+        pickupSchedule: WeeklySchedule
+      }
+  DGFirstData: {
+    failure: () => void
+    success: () => void
+    order: {
+      offer_qty: number
+      product_name: string
+      total_price: number
+      receipt_code: string
+      cust_name: string | null | undefined
+      cust_phone: string | null | undefined
+      cust_email: string | null | undefined
+      store_name: string
+      store_id: number
+      product_id: number
+    }
+    goBack: () => void
+    type: 1 | 0
+  }
+  SideDrawer: {}
+  Profile: {name: string}
+  Settings: {}
+  CustomerSupport: {name: string}
+  HowToUse: {name: string}
+  Faq: {name: string}
+  AboutDamogo: {name: string}
+  SignOut: {}
+}
+const MainStack = createStackNavigator<MainStackParamList>()
+
+const RootNavgation = () => {
+  return (
+    <MainStack.Navigator
+      initialRouteName="Splash"
+      screenOptions={{headerShown: false}}>
+      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
+      <MainStack.Screen
+        name="Carousel"
+        component={withNotifications(Carousel)}
+      />
+      <MainStack.Screen name="Login" component={withNotifications(Login)} />
+      <MainStack.Screen
+        name="EmailLogin"
+        component={withNotifications(EmailLogin)}
+      />
+      <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      <MainStack.Screen
+        name="HomeScreen"
+        component={withNotifications(HomeScreen)}
+      />
+      <MainStack.Screen
+        name="DamogoNav"
+        component={withNotifications(DamogoNav)}
+      />
+      <MainStack.Screen
+        name="DamogoPlusNav"
+        component={withNotifications(DamogoPlusNav)}
+      />
+      <MainStack.Screen
+        name="StoreOffers"
+        component={withNotifications(StoreOffers)}
+      />
+      <MainStack.Screen
+        name="OfferDetail"
+        component={withNotifications(OfferDetail)}
+      />
+      <MainStack.Screen
+        name="DGFirstData"
+        component={withNotifications(DGFirstData)}
+      />
+      <MainStack.Screen name="SideDrawer" component={SideDrawer} />
+      <MainStack.Screen name="Profile" component={Profile} />
+      <MainStack.Screen name="Settings" component={Settings} />
+      <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />
+      <MainStack.Screen name="HowToUse" component={HowToUse} />
+      <MainStack.Screen name="Faq" component={Faq} />
+      <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="SignOut" component={SignOut} />
+    </MainStack.Navigator>
+  )
+}
+export default () => {
+  return (
+    <NavigationContainer>
+      <RootNavgation />
+    </NavigationContainer>
+  )
+}
