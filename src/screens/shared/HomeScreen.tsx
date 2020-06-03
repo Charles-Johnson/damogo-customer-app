@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, StyleSheet, FlatList} from 'react-native'
+import {View, StyleSheet, FlatList, Image} from 'react-native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
 import {StackNavigationProp} from '@react-navigation/stack'
 
