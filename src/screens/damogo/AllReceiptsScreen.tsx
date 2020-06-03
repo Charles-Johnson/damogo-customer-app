@@ -93,7 +93,6 @@ export default class AllReceipts extends React.Component<Props, State> {
                 5,
                 'AllReceipts: componentDidMount: Not logged in, pressed Cancel!'
               )
-
               this.props.navigation.goBack()
             }
           },
