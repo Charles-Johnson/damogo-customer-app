@@ -1,0 +1,252 @@
+import React from 'react'
+import {View} from 'react-native'
+
+// import Config from './Config';
+import Styles from '../config/Styles'
+import Config from '../config/Config'
+import DGWebView from './DGWebView'
+import Header from './Header'
+
+import sha256 from 'src/services/SHA256'
+import {StackNavigationProp} from '@react-navigation/stack'
+
+import {RouteProp} from '@react-navigation/native'
+import {MainStackParamList} from 'src/navigation'
+
+type Props = {
+  navigation: StackNavigationProp<MainStackParamList, 'DGFirstData'>
+  route: RouteProp<MainStackParamList, 'DGFirstData'>
+}
+
+type FirstDataParams =
+  | 'MxID'
+  | 'MxIssueNO'
+  | 'MxIssueDate'
+  | 'CcProdDesc'
+  | 'Amount'
+  | 'rtnUrl'
+  | 'CallHash'
+  | 'Currency'
+  | 'SelectPayment'
+  | 'TMode'
+  | 'LangType'
+  | 'BillType'
+  | 'CardSelect'
+  | 'CcNameOnCard'
+  | 'PhoneNO'
+  | 'Email'
+  | 'EncodeType'
+
+export default (props: Props) => <DGFirstData {...props} />
+
+class DGFirstData extends React.Component<Props> {
+  paymentResultHandled = false
+
+  failure = () => {
+    Config.log(1, 'DGFirstData: failure.')
+
+    this.props.route.params.failure()
+    this.props.navigation.goBack()
+
+    return true // Need this for the BackHandler to not propagate.
+  }
+
+  getEdiDate() {
+    var time = new Date()
+    var year = time.getFullYear() + ''
+    var month = time.getMonth() + 1
+    var date = time.getDate()
+    var hour = time.getHours()
+    var min = time.getMinutes()
+    var sec = time.getSeconds()
+
+    return (
+      year +
+      [month, date, hour, min, sec]
+        .map(n => n.toString().padStart(2, '0'))
+        .join('')
+    )
+  }
+
+  onNavigationStateChange = (data: {loading: boolean; url: string}) => {
+    // Config.log(5, "DGFirstData: onNavigationStateChange: data:", data);
+
+    if (!this.paymentResultHandled && data.loading === false) {
+      Config.log(
+        5,
+        'DGFirstData: onNavigationStateChange: Data loaded: data:',
+        data
+      )
+      // this.setState({ currentUrl: url })
+      const urlArr = data.url.split('?')
+
+      // if (urlArr[0].indexOf("payTrans.jsp") > -1) {  // We don't control this -- url name is controlled by the payment gateway!
+      //     this.handleBackPress = () => {  // Disable back button while payment is processing.
+      //         Config.log(1, "DGFirstData: onNavigationStateChange: Back button ignored!");
+      //     }
+      // }
+
+      // Tried branching with a boolean after reaching payResults.php, but it seems the header redirect in payResults.php
+      // causes the browser to not even consider payResults in onNavigationStateChange(). So, make sure the two files
+      // paySuccess.php and payFailure.php are handled and for random weird pages, the user is expected to just hit the back button.
+      if (urlArr[0].indexOf('paySuccess.php') > -1) {
+        Config.log(3, 'DGFirstData: onNavigationStateChange: Payment received!')
+
+        if (!this.paymentResultHandled && this.props.route.params.success) {
+          this.paymentResultHandled = true
+          this.props.route.params.success()
+          this.props.navigation.goBack()
+        }
+      } else if (urlArr[0].indexOf('payFailure.php') > -1) {
+        Config.log(
+          1,
+          'DGFirstData: onNavigationStateChange: Bad payment received.'
+        )
+
+        if (!this.paymentResultHandled && this.props.route.params.failure) {
+          this.paymentResultHandled = true
+          this.props.route.params.failure()
+          this.props.navigation.goBack()
+        }
+      }
+    }
+
+    return true
+  }
+
+  render() {
+    const newEdiDate = this.getEdiDate()
+
+    let newMID = 'testcorp'
+    let newMKey = '6aMoJujE34XnL9gvUqdKGMqs9GzYaNo6'
+    let apiPage = 'https://testpg.firstpay.co.kr/jsp/mobile.jsp'
+
+    if (Config.PAYMENT_MODE === 'PROD') {
+      Config.log(5, 'DGFirstData: render: Using PROD keys for payments.')
+      newMID = 'damogo01'
+      newMKey = 'alFHqRfgZpXoPbiYT5wPq6xsNfTwXavo'
+      apiPage = 'https://pg.firstpay.co.kr/jsp/mobile.jsp'
+      // apiPage = "https://damogoapi.wcoding.com:8844/html/what.php";
+    } else {
+      Config.log(5, 'DGFirstData: render: Using test keys.')
+    }
+
+    const inOrder = this.props.route.params.order || null
+
+    let newItem = ''
+    const nameSplit = inOrder.store_name.split('/')
+    if (nameSplit.length > 1) {
+      newItem = nameSplit[1].trim()
+    } else {
+      newItem = nameSplit[0].trim()
+    }
+    newItem += ':' + inOrder.store_id + ':' + inOrder.product_id
+
+    const newAmt = '' + (inOrder.total_price || '10')
+    const newOrderID = '' + (inOrder.receipt_code || 'abcd1234')
+    const newCustName = '' + (inOrder.cust_name || 'John')
+    const newCustPhone = '' + inOrder.cust_phone || '0123456789'
+    const newCustEmail = '' + inOrder.cust_email || 'john@doe.com'
+
+    const newLang = Config.lang === 'en' ? 'ENG' : 'HAN'
+
+    // Cards:
+    // 01 BC
+    // 02 Shinhan
+    // 07 KB
+    // 03 Samsung
+    // 04 Hyundai
+    // 08 Hana
+    // 12 Nonghyup
+    // 05 Lotte
+    // 14 Woori
+    // 13 Citi
+    // 15 Citi
+    // 22 Jeju
+    // 11 Suhyup
+    // 24 Jeonbok
+    // 23 Kwangju
+    // 17 Shinhyup
+
+    let newCardSelect = '00'
+    // let newCardSelect = '09:01:02:03:04:05:07:12';  // Cards are colon-delimited.
+    // let newCardSelect = '01:02:07:03:04:08:12:05:14:13:15:22:11:24:23:17';
+    if (this.props.route.params.type === 1) {
+      newCardSelect = '09'
+    }
+
+    // const connID = sha256(newOrderID + Config.paymentSecretUuid + newAmt);
+    const connID = sha256('' + newMID + newOrderID + newAmt + newMKey)
+
+    let paramsObj = {
+      // REQUIRED
+      MxID: newMID,
+      MxIssueNO: newOrderID,
+      MxIssueDate: newEdiDate,
+      CcProdDesc: newItem,
+      // CcProdDesc: "팟카파오무쌈 Thai basil pork rice 2",
+      Amount: newAmt,
+      rtnUrl: Config.apiUrl + 'html/payResults.php',
+      CallHash: connID,
+
+      // OPTIONAL
+      // ItemInfo: '1',  // '1': Goods, '2': Online content
+      // connectionType: 'https',  // 'http' or 'https'
+      Currency: 'KRW',
+      SelectPayment: 'CRDT', // 'ALL': All (Default), 'CRDT': Card, 'HP': Mobile carrier billing, 'ACCT': Bank account transfer, 'VACT': Virtual bank account transfer, 'SPAY': e-Wallet (e.g. Samsug Pay, 11Pay, Payco)
+      TMode: 'MOB', // 'WEB': PC or Server (Default), 'MOB': Mobile
+      LangType: newLang, // 'HAN': Korean (Default), 'ENG': English
+      BillType: '00', // '00': Taxable (Default), '01': Duty free
+      // CardSelect: '09',  // International
+      // CardSelect: '09:01:02:03:04:05:07:12',
+      // CardSelect: '00',
+      CardSelect: newCardSelect,
+      CcNameOnCard: newCustName,
+      PhoneNO: newCustPhone,
+      Email: newCustEmail,
+      // SupportDate:
+      EncodeType: 'U' // 'E': euc-kr (Default), 'U': utf-8
+    }
+
+    // Turn the object into a url-encoded string. First Data uses a pipe-delimited string. WHY?!?!
+    let paramsStr = ''
+    for (var key in paramsObj) {
+      if (paramsObj.hasOwnProperty(key)) {
+        // paramsStr += (key + "=" + paramsObj[key] + "|");
+        paramsStr +=
+          key +
+          '=' +
+          encodeURIComponent(paramsObj[key as FirstDataParams]) +
+          '|'
+        // paramsStr += (key + "=" + paramsObj[key] + "|");  // Seems we don't have to do any URL-encoding for this one. Risky.
+      }
+    }
+    // paramsStr = "PAYDATA=" + encodeURIComponent(paramsStr);
+    paramsStr = 'PAYDATA=' + paramsStr
+    Config.log(5, 'DGFirstData: render: Sending paramsStr:', paramsStr)
+
+    return (
+      <View style={Styles.common.mainContainer}>
+        <Header
+          title={Config.i18n('buttonBuy')}
+          left={{
+            icon: '\uf053',
+            onPress: this.props.route.params.goBack
+          }}
+          navigation={undefined}
+        />
+        <DGWebView
+          // source={{ uri: 'https://www.google.com/' }}
+          // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
+          // source={{ uri: '', method: 'POST', body: paramsStr }}
+          source={{uri: apiPage, method: 'POST', body: paramsStr}}
+          useWebKit={false} // Stupid Korean cookies loving finance websites.
+          // onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
+          onNavigationStateChange={this.onNavigationStateChange}
+          failure={this.failure}
+          sharedCookiesEnabled={true}
+        />
+      </View>
+    )
+  }
+}
