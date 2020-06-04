@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   buttonRightText: {
     color: Styles.colors.backgroundWhite
   },
-  // News
+  /// News
   newsContainer: {
     margin: 10
   },
