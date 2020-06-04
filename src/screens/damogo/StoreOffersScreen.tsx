@@ -26,7 +26,10 @@ import {Offer, StoreOffersType} from 'src/damogo-models'
 import ApiConn from 'src/services/ApiConn'
 import Favourites from 'src/components/Favourites'
 import {UnitOptions} from 'src/config/Lang'
-import Store, {displayScheduledTime, WeeklySchedule} from 'src/damogo-models/Store'
+import Store, {
+  displayScheduledTime,
+  WeeklySchedule
+} from 'src/damogo-models/Store'
 import {StoreSummary} from 'src/damogo-models/StoreSummary'
 import {phoneLinkHandler} from 'src/services/PhoneLink'
 import {StackNavigationProp} from '@react-navigation/stack'
@@ -66,7 +69,7 @@ class StoreOffers extends React.Component<Props, State> {
   storeAndOffers?: StoreOffersType
   total_offers = 0
   offers: Offer[] = []
-  timeOut?: NodeJS.Timeout
+  timeOut?: number | undefined
   androidList: Array<string> = [
     Config.i18n('actionSheetCancel'),
     Config.i18n('actionSheetKakaoMap'),

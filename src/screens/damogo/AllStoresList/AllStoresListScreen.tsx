@@ -43,7 +43,7 @@ export default class AllStoresListScreen extends React.Component<{
   exitAllow = false
   allFilters = null
   backHandler: Listener | null = null
-  timeOut?: NodeJS.Timeout
+  timeOut?: number | undefined
 
   handleBackPress = () => {
     if (Config.filterSearch) {
