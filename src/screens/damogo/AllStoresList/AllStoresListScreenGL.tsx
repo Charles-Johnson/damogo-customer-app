@@ -2,7 +2,7 @@ import React, {useState, useRef, useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
 import {useQuery} from '@apollo/react-hooks'
-import {Listener} from 'src/screens/damogo/StoreOffersScreen'
+import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresListGL'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
@@ -29,7 +29,7 @@ const AllStoresListScreen = (props: Props) => {
   const [toastMessage, setToastMessage] = useState('')
   const backHandler = useRef<Listener | null>(null)
   const exitAllow = useRef<boolean>(false)
-  const timeOut = useRef<NodeJS.Timeout>()
+  const timeOut = useRef<number | undefined>()
 
   const {data, loading, refetch} = useQuery<Data, Variables>(STORE_QUERY, {
     variables: {
@@ -57,9 +57,8 @@ const AllStoresListScreen = (props: Props) => {
   }, [refreshToggle])
 
   const componentDidMount = () => {
+    console.log('I am mounted')
     Config.log(3, 'AllStoresList: componentDidMount.')
-    // Listen for any changes in the templates list.
-    // Config.addOffersUpdatedListener(offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
 
     // TODO
     if (typeof Config.notificationNavigation === 'function') {
@@ -73,7 +72,6 @@ const AllStoresListScreen = (props: Props) => {
     backHandler.current && backHandler.current.remove()
     removeBlurListener()
     removeFocusListener()
-    // Config.removeOffersUpdatedListener(offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
   }
 
   const removeBlurListener: () => void = props.navigation.addListener(

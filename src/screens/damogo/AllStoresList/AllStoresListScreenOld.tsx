@@ -16,7 +16,7 @@ import DGToastMessage from 'src/components/DGToastMessage'
 import {Store} from 'src/damogo-models'
 
 import ApiConn from 'src/services/ApiConn'
-import {Listener} from 'src/screens/damogo/StoreOffersScreen'
+import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import StoreItem from 'src/components/StoreItem'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/equalizer-line.svg'

@@ -12,7 +12,7 @@ import Login from 'src/screens/shared/LoginScreen'
 import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
-import StoreOffers from 'src/screens/damogo/StoreOffersScreen'
+import StoreOffers from 'src/screens/damogo/StoreOffers'
 import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
