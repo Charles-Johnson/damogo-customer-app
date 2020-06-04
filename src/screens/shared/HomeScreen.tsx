@@ -47,8 +47,6 @@ const dummyData = [
 ]
 
 export default (props: Props) => {
-  // const {height, width} = Dimensions.get('window')
-
   const profilePic = Config.images.profilePic
   const b2cPic = Config.images.b2cPic
   const c2cPic = Config.images.c2cPic
