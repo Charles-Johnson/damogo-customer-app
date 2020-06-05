@@ -16,11 +16,12 @@ import Header from 'src/components/Header'
 import LoadingPopup from 'src/components/LoadingPopup'
 import DGText from 'src/components/DGText'
 
-import Store from 'src/damogo-models/Store'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 import StoreDetails from './StoreDetails'
+import {Store} from 'src/apollo/generated'
+import {toStr} from 'src/damogo-models/utils'
 
 export type Listener = {remove: () => void}
 
@@ -28,6 +29,7 @@ type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'StoreOffers'>
   route: RouteProp<MainStackParamList, 'StoreOffers'>
   refreshToggle: boolean
+  store: Store | undefined
 }
 
 const StoreOffers = (props: Props) => {
@@ -67,8 +69,11 @@ const StoreOffers = (props: Props) => {
     }, 2500)
   }
   const getDirectionAndroid = (index: number, store: Store) => {
-    const {store_name, lat, lon} = store
-    let encodedName = encodeURIComponent(Config.i18nName(store_name))
+    const {
+      name,
+      location: {latitude: lat, longitude: lon}
+    } = store
+    let encodedName = encodeURIComponent(Config.i18nName(toStr(name)))
     setVisibleDirectionAndroid(false)
     Analytics.trackEvent('Get direction Android', {
       type: androidList[index]

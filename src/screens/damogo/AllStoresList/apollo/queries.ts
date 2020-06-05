@@ -1,4 +1,5 @@
 import {gql} from 'apollo-boost'
+import {STORE_FRAGMENT} from 'src/apollo/fragments'
 
 export const NEIGHBORHOODS_QUERY = gql`
   query neighborhoodsQuery {
@@ -11,48 +12,10 @@ export const NEIGHBORHOODS_QUERY = gql`
     }
   }
 `
-export const STORE_QUERY = gql`
-  query storeQuery($parameters: StoresParameters!) {
+export const STORES_QUERY = gql`
+  query storesQuery($parameters: StoresParameters!) {
     stores(parameters: $parameters) {
-      id
-      category
-      openDays
-      neighborhoodIds
-      favoriteCount
-      name {
-        latin
-        korean
-      }
-      location {
-        latitude
-        longitude
-      }
-      images {
-        logo
-        background
-      }
-      country {
-        id
-        cca2
-        pilot
-      }
-      unsoldOfferStats {
-        cheapestPrice {
-          sale
-          original
-        }
-        count
-        pickupTimeRange {
-          start {
-            minute
-            hour
-          }
-          end {
-            minute
-            hour
-          }
-        }
-      }
-    }
+     ...StoreFields
   }
+  ${STORE_FRAGMENT}
 `

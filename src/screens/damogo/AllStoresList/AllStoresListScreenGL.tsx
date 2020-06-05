@@ -8,7 +8,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {STORE_QUERY} from './apollo'
+import {STORES_QUERY} from './apollo'
 import {Store, StoresParameters} from 'src/apollo/generated'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
@@ -32,7 +32,7 @@ const AllStoresListScreen = (props: Props) => {
   const exitAllow = useRef<boolean>(false)
   const timeOut = useRef<number | undefined>()
 
-  const {data, loading, refetch} = useQuery<Data, Variables>(STORE_QUERY, {
+  const {data, loading, refetch} = useQuery<Data, Variables>(STORES_QUERY, {
     variables: {
       parameters: {
         appVersion: {

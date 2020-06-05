@@ -8,10 +8,8 @@ import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 import StoreOffers from './components/StoreOffers'
 import {useQuery} from '@apollo/react-hooks'
-import {STORE_QUERY} from '../AllStoresList/apollo'
-import {Store, StoresParameters} from 'src/apollo/generated'
-import {toNumber} from 'src/utils/numberUtils'
-import {version} from 'src/../build.json'
+import {Store} from 'src/apollo/generated'
+import {STORE_QUERY} from './apollo/queries'
 
 export type Listener = {remove: () => void}
 
@@ -20,28 +18,19 @@ type Props = {
   route: RouteProp<MainStackParamList, 'StoreOffers'>
 }
 
-type Data = {stores: Store[]}
-type Variables = {parameters: StoresParameters}
+type Data = {store: Store}
+type Variables = {id: number}
 
 const StoreOffersScreen = (props: Props) => {
   const [refreshToggleFavs, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
   const [refreshToggle, setRefreshToggle] = useState(false)
-  
-  
-  const {data, loading, error} = useQuery<Data, Variables>(STORE_QUERY, {
+  const store_id = props.route.params.store_id
+
+  const {data} = useQuery<Data, Variables>(STORE_QUERY, {
     variables: {
-      parameters: {
-        appVersion: {
-          major: toNumber(version.major),
-          minor: toNumber(version.minor),
-          patch: toNumber(version.maintenance)
-        }
-      }
+      id: store_id
     }
   })
-  const store_id = props.route.params.store_id
-  const store = data?.stores.find(_store => _store.id === store_id)
-  console.log('store ',store)
 
   useEffect(() => {
     componentDidMount()
@@ -51,8 +40,6 @@ const StoreOffersScreen = (props: Props) => {
   }, [])
 
   function componentDidMount() {
-    Config.log(3, 'StoreOffers: componentDidMount. store_id:', store_id)
-
     Config.addFavoritesListener(favoritesUpdatedHandler) // Listen for changes in the favorites list.
 
     Config.addNotificationsListener(notificationsUpdatedHandler) // Listen for notifications.
@@ -105,6 +92,7 @@ const StoreOffersScreen = (props: Props) => {
         navigation={props.navigation}
         route={props.route}
         refreshToggle={refreshToggle}
+        store={data?.store}
       />
       <TouchableOpacity onPress={props.navigation.goBack}>
         <DGText>{refreshToggleFavs ? 'Back' : ''}</DGText>
