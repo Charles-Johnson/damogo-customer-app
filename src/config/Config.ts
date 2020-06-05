@@ -661,18 +661,26 @@ class Config {
       if (!filterOut) {
         thisStore.store_name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
 
-        if (thisStore.cca2 === 'KR' && thisStore.offerInfo.offer_qty) {
-          listHasOffersKR.push(thisStore)
-        } else if (
-          thisStore.cca2 === 'KR' &&
-          thisStore.offerInfo.offer_qty === 0
-        ) {
-          listNoOffersKR.push(thisStore)
-        } else if (thisStore.cca2 === 'ID' && thisStore.offerInfo.offer_qty) {
-          listHasOffersID.push(thisStore)
-        } else {
-          listNoOffersID.push(thisStore)
-        }
+        // if (thisStore.cca2 === 'KR' && thisStore.offerInfo.offer_qty) {
+        //   listHasOffersKR.push(thisStore)
+        // } else if (
+        //   thisStore.cca2 === 'KR' &&
+        //   thisStore.offerInfo.offer_qty === 0
+        // ) {
+        //   listNoOffersKR.push(thisStore)
+        // } else if (thisStore.cca2 === 'ID' && thisStore.offerInfo.offer_qty) {
+        //   listHasOffersID.push(thisStore)
+        // } else {
+        //   listNoOffersID.push(thisStore)
+        // }
+
+        thisStore.cca2 === 'KR' && thisStore.offerInfo.offer_qty
+          ? listHasOffersKR.push(thisStore)
+          : thisStore.cca2 === 'KR' && thisStore.offerInfo.offer_qty === 0
+          ? listNoOffersKR.push(thisStore)
+          : thisStore.cca2 === 'ID' && thisStore.offerInfo.offer_qty
+          ? listHasOffersID.push(thisStore)
+          : listNoOffersID.push(thisStore)
       }
     }
 
@@ -681,20 +689,24 @@ class Config {
 
     // Only include stores that have offers.
     if (filtersParsed.showAvailableOnly) {
-      this.allOffers = [...listHasOffersID, ...listHasOffersKR]
+      const filteredAvailable = [...listHasOffersID, ...listHasOffersKR].filter(
+        store => store.distance < 12000
+      )
+      this.allOffers = filteredAvailable
       this.allOffers.sort(this.storeDistanceSort)
     } else {
       listNoOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
       listNoOffersID.sort(this.storeDistanceSort)
 
-      this.allOffers = [
-        ...listHasOffersKR,
-        ...listNoOffersKR,
+      const filtered = [
         ...listHasOffersID,
-        ...listNoOffersID
-      ]
+        ...listNoOffersID,
+        ...listHasOffersKR,
+        ...listNoOffersKR
+      ].filter(store => store.distance < 12000)
+
+      this.allOffers = filtered
     }
-    console.log(this.allOffers)
   }
 
   storeDistanceSort(a: Store, b: Store) {
