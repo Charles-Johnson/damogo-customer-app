@@ -1,13 +1,17 @@
-import React, {useState, useRef, useEffect} from 'react'
+import React, {useState, useEffect} from 'react'
 import {View, TouchableOpacity, SafeAreaView} from 'react-native'
 import Config, {Notification} from 'src/config/Config'
 import DGText from 'src/components/DGText'
 
-import {Offer, StoreOffersType} from 'src/damogo-models'
-
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
+import StoreOffers from './components/StoreOffers'
+import {useQuery} from '@apollo/react-hooks'
+import {STORE_QUERY} from '../AllStoresList/apollo'
+import {Store, StoresParameters} from 'src/apollo/generated'
+import {toNumber} from 'src/utils/numberUtils'
+import {version} from 'src/../build.json'
 
 export type Listener = {remove: () => void}
 
@@ -16,28 +20,29 @@ type Props = {
   route: RouteProp<MainStackParamList, 'StoreOffers'>
 }
 
-type State = {
-  refreshing: boolean
-  refreshToggle: boolean
-  refreshToggleFavs: boolean
-  toastVisible: boolean
-  toastMessage: string
-  directionAndroidModal: boolean
-}
+type Data = {stores: Store[]}
+type Variables = {parameters: StoresParameters}
 
-export default (props: Props) => <StoreOffers {...props} />
-
-const StoreOffers = (props: Props) => {
-  const [refreshing, setRefreshing] = useState(false)
-  const [refreshToggle, setRefreshToggle] = useState(false)
+const StoreOffersScreen = (props: Props) => {
   const [refreshToggleFavs, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
-  const [toastVisible, setToastVisible] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
-  const [directionAndroidModal, setDirectionAndroidModal] = useState(false)
-
+  const [refreshToggle, setRefreshToggle] = useState(false)
+  
+  
+  const {data, loading, error} = useQuery<Data, Variables>(STORE_QUERY, {
+    variables: {
+      parameters: {
+        appVersion: {
+          major: toNumber(version.major),
+          minor: toNumber(version.minor),
+          patch: toNumber(version.maintenance)
+        }
+      }
+    }
+  })
   const store_id = props.route.params.store_id
-  const storeAndOffers = useRef<StoreOffersType>()
-  const timeOut = useRef<number | undefined>()
+  const store = data?.stores.find(_store => _store.id === store_id)
+  console.log('store ',store)
+
   useEffect(() => {
     componentDidMount()
     return () => {
@@ -88,6 +93,7 @@ const StoreOffers = (props: Props) => {
 
   function refreshList() {
     Config.log(3, 'StoreOffers: refreshList.')
+    setRefreshToggle(bool => !bool)
   }
 
   return (
@@ -95,9 +101,15 @@ const StoreOffers = (props: Props) => {
       <View>
         <DGText>I am offer details screen</DGText>
       </View>
+      <StoreOffers
+        navigation={props.navigation}
+        route={props.route}
+        refreshToggle={refreshToggle}
+      />
       <TouchableOpacity onPress={props.navigation.goBack}>
-        <DGText>Back</DGText>
+        <DGText>{refreshToggleFavs ? 'Back' : ''}</DGText>
       </TouchableOpacity>
     </SafeAreaView>
   )
 }
+export default StoreOffersScreen

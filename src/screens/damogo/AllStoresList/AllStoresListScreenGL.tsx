@@ -22,6 +22,7 @@ type Props = {
 }
 type Data = {stores: Store[]}
 type Variables = {parameters: StoresParameters}
+
 const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)

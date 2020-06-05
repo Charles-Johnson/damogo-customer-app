@@ -1,17 +1,103 @@
 import React from 'react'
-import {View, Image, TouchableOpacity, StyleSheet} from 'react-native'
+import {
+  View,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  Linking,
+  Platform,
+  TextStyle
+} from 'react-native'
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'
+import Analytics from 'appcenter-analytics'
+import {Store} from 'src/damogo-models'
+import Favourites from 'src/components/Favourites'
+import Styles from 'src/config/Styles'
 
-const FlatListHeader = ({store, detectSNS}: any) => {
+type Props = {
+  store: Store
+  navigation: any
+  getDirectionAndroid: any
+  openGoogleMapIOS: any
+  setVisibleDirectionAndroid: any
+  getDirectionIOS: any
+  phoneLinkHandler: any
+}
+const FlatListHeader = ({
+  store,
+  navigation,
+  getDirectionAndroid,
+  openGoogleMapIOS,
+  setVisibleDirectionAndroid,
+  getDirectionIOS,
+  phoneLinkHandler
+}: Props) => {
+  // Ratings
+  let rating = 5 // For alpha, all reviews are 5 stars!
+  // Stars. Convert number to nearest number of stars or half stars.
+  const percentStars = Math.round((rating / 5) * 10) * 10 + '%' // Rounded to the nearest 10's %
   let descriptionWrapper: JSX.Element | null = null
+  const store_id = store.store_id
   if (store.description) {
     descriptionWrapper = (
       <DGText style={styles.descriptionText}>{store.description}</DGText>
     )
   }
+  const isIndonesianStore = store.cca2 === 'ID'
+  // Store pic or default pic.
+  const storePic = store.image_path
+    ? {uri: Config.apiUrl + store.image_path}
+    : Config.images.logoGreyBlue
+
   const total_offers = 0
-  const storePic = 'das'
+
+  const detectSNS = (link?: string) => {
+    if (link) {
+      if (link.includes('instagram')) {
+        return <DGText style={styles.homepageBrand}>{'\uf16d'}</DGText>
+      } else if (link.includes('facebook')) {
+        return <DGText style={styles.homepageBrand}>{'\uf09a'}</DGText>
+      }
+    } else {
+      return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
+    }
+  }
+  const linkingHandlerApps = (url?: string) => {
+    Analytics.trackEvent('SNS clicked', {
+      URL: url ? url : `No address. Store id: ${store_id}`
+    })
+    if (!url) {
+      return
+    }
+    let appLink = url
+    if (url.includes('instagram') || url.includes('facebook')) {
+      if (url.includes('https://')) {
+      } else {
+        appLink = `https://${url}`
+      }
+    } else {
+      if (url.includes('http://') || url.includes('https://')) {
+      } else {
+        appLink = `https://${appLink}`
+      }
+    }
+    Linking.canOpenURL(appLink)
+      .then(supported => {
+        if (!supported) {
+          Config.log(3, 'Not supported url: ', appLink)
+        } else {
+          Linking.openURL(appLink).catch(err => {
+            Config.log(3, 'Catched openURL url: ', err)
+          })
+        }
+      })
+      .catch(error => {
+        Analytics.trackEvent('ERROR', {'SNS clicked': JSON.stringify(error)})
+        Config.log(3, 'Catched canopen error: ', error)
+      })
+  }
+
   return (
     <View style={styles.listHeader}>
       <View style={styles.upper}>
@@ -81,7 +167,7 @@ const FlatListHeader = ({store, detectSNS}: any) => {
             Config.newLat = parseFloat(String(store.lat))
             Config.newLon = parseFloat(String(store.lon))
             Config.newStoreId = store.store_id
-            props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
+            navigation.navigate('DamogoNav', {screen: 'StoresMap'})
           }}>
           <View style={styles.distanceWrapper}>
             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
@@ -123,6 +209,20 @@ const FlatListHeader = ({store, detectSNS}: any) => {
   )
 }
 export default FlatListHeader
+
+const ratingStars: TextStyle = {
+  fontFamily: Styles.fonts.awesomeSolid,
+  minHeight: 20,
+  width: '100%',
+  color: Styles.colors.disabledGrey,
+  fontSize: 20
+}
+
+const filledStars: TextStyle = {
+  position: 'absolute',
+  top: 0,
+  color: Styles.colors.textBlue
+}
 
 const styles = StyleSheet.create({
   mainBody: {
