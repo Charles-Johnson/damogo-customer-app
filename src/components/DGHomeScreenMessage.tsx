@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     width: '95%',
-    height: 154,
+    height: 164,
     margin: 10,
     borderRadius: 10,
     justifyContent: 'space-evenly',

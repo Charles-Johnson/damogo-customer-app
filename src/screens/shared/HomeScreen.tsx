@@ -1,10 +1,10 @@
 import React from 'react'
 import {View, StyleSheet, FlatList, Image} from 'react-native'
-import {TouchableOpacity} from 'react-native-gesture-handler'
+import {TouchableOpacity, ScrollView} from 'react-native-gesture-handler'
 import {StackNavigationProp} from '@react-navigation/stack'
 
 import {MainStackParamList} from 'src/navigation'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import {useSafeArea} from 'react-native-safe-area-context'
 
 import Config from '../../config/Config'
 import Styles from '../../config/Styles'
@@ -26,105 +26,125 @@ const dummyData = [
   {
     id: 1,
     title: 'DamoGo, Startup Korea Karya Indonesia',
-    image: require('../../../assets/images/dummyNews.png'),
+    image: require('../../../assets/images/noFoodPic.png'),
     description:
       'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
   },
   {
     id: 2,
     title: 'DamoGo, Indonesia Startup Korea Karya',
-    image: require('../../../assets/images/dummyNews.png'),
+    image: require('../../../assets/images/noFoodPic.png'),
     description:
       'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
   },
   {
     id: 3,
     title: 'DamoGo, Startup Indonesia Korea Karya',
-    image: require('../../../assets/images/dummyNews.png'),
+    image: require('../../../assets/images/noFoodPic.png'),
     description:
       'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
   }
 ]
 
 export default (props: Props) => {
-  const profilePic = Config.images.profilePic
+  const bowlIcon = Config.images.bowlIcon
   const b2cPic = Config.images.b2cPic
   const c2cPic = Config.images.c2cPic
 
+  const {top: paddingTop, bottom: paddingBottom} = useSafeArea()
+
   return (
-    <SafeAreaView style={styles.container}>
-      <DGCard>
-        <View style={styles.topPart}>
-          <View style={styles.textContainer}>
-            <DGText style={styles.textTitle}>Mulai rescue!</DGText>
-            <DGText style={styles.textContent}>
-              Pilihlah salah satu layanan yang terdapat di DamoGO
-            </DGText>
-          </View>
-          <View style={styles.rightTop}>
-            <Bell style={styles.bell} />
-            <Image style={styles.profilePic} source={profilePic} />
-          </View>
-        </View>
-
-        <TouchableOpacity
-          onPress={() => {
-            props.navigation.navigate('DamogoPlusNav')
-          }}>
-          <DGHomeScreenMessage
-            image={c2cPic}
-            damogoPlus={true}
-            style={styles.damogoPlus}
-            description={Config.i18n('damogoPlusDescription')}
-          />
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          onPress={() => {
-            props.navigation.navigate('DamogoNav')
-          }}>
-          <DGHomeScreenMessage
-            image={b2cPic}
-            damogoPlus={false}
-            style={styles.damogo}
-            description={Config.i18n('damogoDescription')}
-          />
-        </TouchableOpacity>
-      </DGCard>
-
-      <DGCard>
-        <TouchableOpacity>
-          <View style={styles.buttonContainer}>
-            <View style={styles.buttonLeft}>
-              <Forum style={styles.forum} />
-              <DGText style={styles.buttonLeftText}>DamoGO Forum</DGText>
+    <>
+      <View
+        style={{
+          paddingTop,
+          backgroundColor: Styles.colors.backgroundWhite
+        }}
+      />
+      <ScrollView style={styles.container}>
+        <DGCard style={styles.card}>
+          <View style={styles.topPart}>
+            <View style={styles.textContainer}>
+              <DGText style={styles.textTitle}>Mulai rescue!</DGText>
+              <DGText style={styles.textContent}>
+                Pilihlah salah satu layanan yang terdapat di DamoGO
+              </DGText>
             </View>
-            <View style={styles.buttonRight}>
-              <DGText style={styles.buttonRightText}>Masuk</DGText>
+            <View style={styles.rightTop}>
+              <TouchableOpacity>
+                <Bell style={styles.bell} />
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <Image style={styles.bowlIcon} source={bowlIcon} />
+              </TouchableOpacity>
             </View>
           </View>
-        </TouchableOpacity>
-      </DGCard>
 
-      <DGCard>
-        <View style={styles.newsContainer}>
-          <DGText style={styles.title}>DamoGO News</DGText>
-          <FlatList
-            horizontal
-            data={dummyData}
-            renderItem={({item}) => (
-              <View style={styles.news}>
-                <DGNews
-                  title={item.title}
-                  description={item.description}
-                  image={item.image}
-                />
+          <TouchableOpacity
+            onPress={() => {
+              props.navigation.navigate('DamogoPlusNav')
+            }}>
+            <DGHomeScreenMessage
+              image={c2cPic}
+              damogoPlus={true}
+              style={styles.damogoPlus}
+              description={Config.i18n('damogoPlusDescription')}
+            />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => {
+              props.navigation.navigate('DamogoNav')
+            }}>
+            <DGHomeScreenMessage
+              image={b2cPic}
+              damogoPlus={false}
+              style={styles.damogo}
+              description={Config.i18n('damogoDescription')}
+            />
+          </TouchableOpacity>
+        </DGCard>
+
+        <DGCard>
+          <TouchableOpacity>
+            <View style={styles.buttonContainer}>
+              <View style={styles.buttonLeft}>
+                <Forum style={styles.forum} />
+                <DGText style={styles.buttonLeftText}>DamoGO Forum</DGText>
               </View>
-            )}
-          />
-        </View>
-      </DGCard>
-    </SafeAreaView>
+              <View style={styles.buttonRight}>
+                <DGText style={styles.buttonRightText}>Masuk</DGText>
+              </View>
+            </View>
+          </TouchableOpacity>
+        </DGCard>
+
+        <DGCard>
+          <View style={styles.newsContainer}>
+            <DGText style={styles.title}>DamoGO News</DGText>
+            <FlatList
+              horizontal
+              data={dummyData}
+              renderItem={({item}) => (
+                <TouchableOpacity style={styles.news}>
+                  <DGNews
+                    title={item.title}
+                    description={item.description}
+                    image={item.image}
+                  />
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        </DGCard>
+      </ScrollView>
+      <View
+        style={{
+          paddingBottom,
+          backgroundColor: Styles.colors.backgroundWhite
+        }}
+      />
+    </>
   )
 }
 
@@ -133,25 +153,29 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Styles.colors.lightGrey
   },
+  card: {
+    paddingBottom: 32
+  },
   topPart: {
     flexDirection: 'row',
     alignSelf: 'center',
-    justifyContent: 'space-between',
-    width: '95%'
+    marginLeft: 10,
+    paddingBottom: 26
   },
   rightTop: {
     flex: 1,
     flexDirection: 'row',
-    alignSelf: 'center',
-    justifyContent: 'space-around'
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingBottom: 30
   },
   bell: {
-    alignSelf: 'center'
+    // alignSelf: 'center'
   },
-  profilePic: {
-    width: 50,
-    height: 50,
-    borderRadius: 50 / 2
+  bowlIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20
   },
   textContainer: {
     width: '70%',
@@ -159,12 +183,14 @@ const styles = StyleSheet.create({
   },
   textTitle: {
     fontSize: 28,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
+    lineHeight: 33
   },
   textContent: {
     fontSize: 18,
     fontWeight: '300',
-    color: Styles.colors.textGrey
+    color: Styles.colors.textGrey,
+    lineHeight: 24
   },
   // Damogo
   damogoPlus: {

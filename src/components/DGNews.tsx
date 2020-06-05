@@ -48,8 +48,7 @@ const styles = StyleSheet.create({
     flex: 2
   },
   image: {
-    flex: 1,
-    height: '100%'
+    width: '100%'
   },
   logo: {
     flex: 1,
