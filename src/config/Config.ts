@@ -604,8 +604,10 @@ class Config {
     const filtersParsed = JSON.parse(this.filters)
     this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
 
-    let listHasOffers: Store[] = []
-    let listNoOffers = []
+    let listHasOffersKR: Store[] = []
+    let listHasOffersID: Store[] = []
+    let listNoOffersKR = []
+    let listNoOffersID = []
     for (let i = 0; i < this.allOffers.length; i++) {
       let thisStore = this.allOffers[i]
       let filterOut = false
@@ -659,24 +661,40 @@ class Config {
       if (!filterOut) {
         thisStore.store_name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
 
-        if (thisStore.offerInfo.offer_qty) {
-          listHasOffers.push(thisStore)
+        if (thisStore.cca2 === 'KR' && thisStore.offerInfo.offer_qty) {
+          listHasOffersKR.push(thisStore)
+        } else if (
+          thisStore.cca2 === 'KR' &&
+          thisStore.offerInfo.offer_qty === 0
+        ) {
+          listNoOffersKR.push(thisStore)
+        } else if (thisStore.cca2 === 'ID' && thisStore.offerInfo.offer_qty) {
+          listHasOffersID.push(thisStore)
         } else {
-          listNoOffers.push(thisStore)
+          listNoOffersID.push(thisStore)
         }
       }
     }
 
-    listHasOffers.sort(this.storeDistanceSort) // Sorting by distance.
+    listHasOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
+    listHasOffersID.sort(this.storeDistanceSort) // Sorting by distance.
 
     // Only include stores that have offers.
     if (filtersParsed.showAvailableOnly) {
-      this.allOffers = listHasOffers
+      this.allOffers = [...listHasOffersID, ...listHasOffersKR]
+      this.allOffers.sort(this.storeDistanceSort)
     } else {
-      listNoOffers.sort(this.storeDistanceSort) // Sorting by distance.
+      listNoOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
+      listNoOffersID.sort(this.storeDistanceSort)
 
-      this.allOffers = [...listHasOffers, ...listNoOffers]
+      this.allOffers = [
+        ...listHasOffersKR,
+        ...listNoOffersKR,
+        ...listHasOffersID,
+        ...listNoOffersID
+      ]
     }
+    console.log(this.allOffers)
   }
 
   storeDistanceSort(a: Store, b: Store) {
