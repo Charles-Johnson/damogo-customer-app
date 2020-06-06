@@ -26,7 +26,7 @@ const StoreOffersScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState(false)
   const store_id = props.route.params.store_id
 
-  const {data} = useQuery<Data, Variables>(STORE_QUERY, {
+  const {data,refetch} = useQuery<Data, Variables>(STORE_QUERY, {
     variables: {
       id: store_id
     }
@@ -78,26 +78,18 @@ const StoreOffersScreen = (props: Props) => {
     }
   }
 
-  function refreshList() {
+  
+  const refreshList = () => {
     Config.log(3, 'StoreOffers: refreshList.')
-    setRefreshToggle(bool => !bool)
+    refetch()
   }
-
   return (
-    <SafeAreaView>
-      <View>
-        <DGText>I am offer details screen</DGText>
-      </View>
       <StoreOffers
         navigation={props.navigation}
         route={props.route}
         refreshToggle={refreshToggle}
         store={data?.store}
       />
-      <TouchableOpacity onPress={props.navigation.goBack}>
-        <DGText>{refreshToggleFavs ? 'Back' : ''}</DGText>
-      </TouchableOpacity>
-    </SafeAreaView>
   )
 }
 export default StoreOffersScreen
