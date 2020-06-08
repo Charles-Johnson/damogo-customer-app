@@ -33,8 +33,10 @@ export type ListedImages = {
 
 export type Price = {
   __typename?: 'Price';
+  /** The full price that the item was sold at before being uploaded to DamoGO */
   original?: Maybe<Scalars['Int']>;
-  sale?: Maybe<Scalars['Int']>;
+  /** The price that a DamoGO user can pay for the offer */
+  sale: Scalars['Int'];
 };
 
 export type SharerItemsParameters = {
@@ -53,11 +55,23 @@ export type Mutations = {
   __typename?: 'Mutations';
   /** This will list an item that a user wants to share */
   shareItemAsUser: ListedItemBySharer;
+  removeSharersItem: Scalars['Boolean'];
+  updateSharersItem: ListedItemBySharer;
 };
 
 
 export type MutationsShareItemAsUserArgs = {
   input: ShareItemInput;
+};
+
+
+export type MutationsRemoveSharersItemArgs = {
+  input: RemoveSharersItemInput;
+};
+
+
+export type MutationsUpdateSharersItemArgs = {
+  input: UpdateSharersItemInput;
 };
 
 export enum StoreCategory {
@@ -85,6 +99,13 @@ export type StoreImages = {
 export enum OrderByChoices {
   Latest = 'LATEST'
 }
+
+export type ItemToUpdate = {
+  title?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+  pickupInfo?: Maybe<Scalars['String']>;
+  images?: Maybe<ImagesToUpdate>;
+};
 
 export type Time = {
   __typename?: 'Time';
@@ -114,6 +135,7 @@ export type Store = {
   /**
    * Refers to the country that the store is located in.
    * Details of the country can be found from the countries root query
+   * or a Store's country field
    */
   countryId: Scalars['Int'];
   country: Country;
@@ -133,15 +155,31 @@ export type Store = {
 
 export type Country = {
   __typename?: 'Country';
+  /** Uniquely identifies the country */
   id: Scalars['Int'];
+  /** 2-letter abbreviation for the country (ISO 3166-1 alpha-2) */
   cca2: Cca2;
+  /**
+   * If true, the stores located in this country use our reservation system
+   * and handle payment when customers pickup.
+   * If false, the stores located in this country get paid through our
+   * payment system and only have to mark when items get picked up.
+   */
   pilot: Scalars['Boolean'];
 };
 
 export type Transliteration = {
   __typename?: 'Transliteration';
+  /** Spelt using latin characters */
   latin?: Maybe<Scalars['String']>;
+  /** Spelt using korean characters */
   korean?: Maybe<Scalars['String']>;
+};
+
+export type UpdateSharersItemInput = {
+  user: User;
+  item: ItemToUpdate;
+  itemId: Scalars['Int'];
 };
 
 export type AppVersion = {
@@ -154,6 +192,7 @@ export type Root = {
   __typename?: 'Root';
   /** Fetch all available stores based on the parameters */
   stores: Array<Store>;
+  store: Store;
   /** Fetch information for all neighborhoods */
   neighborhoods: Array<Neighborhood>;
   countries: Array<Country>;
@@ -163,6 +202,11 @@ export type Root = {
 
 export type RootStoresArgs = {
   parameters: StoresParameters;
+};
+
+
+export type RootStoreArgs = {
+  id: Scalars['Int'];
 };
 
 
@@ -193,6 +237,10 @@ export type ImagesInput = {
   main: Scalars['String'];
 };
 
+export type ImagesToUpdate = {
+  main?: Maybe<Scalars['String']>;
+};
+
 export type User = {
   /** This should be a valid session token of a logged in user */
   sessionToken: Scalars['String'];
@@ -220,6 +268,8 @@ export enum Cca2 {
 
 export type ListedItemBySharer = {
   __typename?: 'ListedItemBySharer';
+  /** Uniquely identifies the item */
+  id: Scalars['Int'];
   /** A short phrase to tell what the item is. */
   title: Scalars['String'];
   /** A detailed description of the item */
@@ -232,10 +282,13 @@ export type ListedItemBySharer = {
   pickupInfo: Scalars['String'];
   /** Images used to display the item */
   images: ListedImages;
-  /** Uniquely identifies the item */
-  itemId: Scalars['Int'];
   /** The sharer's user id */
   sharerId: Scalars['Int'];
   /** The timestamp of when the item was first listed */
   createdTimestamp: Scalars['DateTimeUtc'];
+};
+
+export type RemoveSharersItemInput = {
+  user: User;
+  itemId: Scalars['Int'];
 };
