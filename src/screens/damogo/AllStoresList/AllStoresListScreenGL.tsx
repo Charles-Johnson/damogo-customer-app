@@ -32,7 +32,7 @@ const AllStoresListScreen = (props: Props) => {
   const exitAllow = useRef<boolean>(false)
   const timeOut = useRef<number | undefined>()
 
-  const {data, loading,error, refetch} = useQuery<Data, Variables>(STORES_QUERY, {
+  const {data, loading, refetch} = useQuery<Data, Variables>(STORES_QUERY, {
     variables: {
       parameters: {
         appVersion: {

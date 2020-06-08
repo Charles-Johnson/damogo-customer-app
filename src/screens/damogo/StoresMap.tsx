@@ -244,7 +244,7 @@ export default class StoreMap extends React.Component<
   map: Map | null = null
   granted = false
   backHandler?: {remove: () => void}
-  timeOut?: NodeJS.Timeout
+  timeOut?: number | undefined
   removeBlurListener = this.props.navigation.addListener('blur', () => {
     Config.log(3, 'StoreMap: willBlur.')
     if (this.locationWatcher !== null) {

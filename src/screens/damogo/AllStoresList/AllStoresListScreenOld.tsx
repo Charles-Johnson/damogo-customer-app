@@ -62,7 +62,7 @@ export default class AllStoresListOld extends React.Component<{
   exitAllow = false
   allFilters = null
   backHandler: Listener | null = null
-  timeOut?: NodeJS.Timeout
+  timeOut?: number | undefined
   flatListRef: FlatList<Store> | null = null
 
   handleBackPress = () => {
