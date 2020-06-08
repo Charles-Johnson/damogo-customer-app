@@ -16,7 +16,7 @@ import Header from 'src/components/Header'
 import DGText from 'src/components/DGText'
 
 import ApiConn from 'src/services/ApiConn'
-import {Receipt} from 'src/models'
+import {Receipt} from 'src/damogo-models'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
@@ -93,7 +93,6 @@ export default class AllReceipts extends React.Component<Props, State> {
                 5,
                 'AllReceipts: componentDidMount: Not logged in, pressed Cancel!'
               )
-
               this.props.navigation.goBack()
             }
           },

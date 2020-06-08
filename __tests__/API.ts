@@ -6,7 +6,7 @@ import {
   testableGetOfferDetails,
   testableGetStoreById
 } from '../src/services/TestableApiConn'
-import {Store, StoreOffersType} from '../src/models'
+import {Store, StoreOffersType} from '../src/damogo-models'
 import BuildConfig from '../build.json'
 
 const apiConfig: APIConfig = {

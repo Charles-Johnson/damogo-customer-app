@@ -13,10 +13,10 @@ import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
 import DGToastMessage from 'src/components/DGToastMessage'
-import {Store} from 'src/models'
+import {Store} from 'src/damogo-models'
 
 import ApiConn from 'src/services/ApiConn'
-import {Listener} from 'src/screens/damogo/StoreOffersScreen'
+import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import StoreItem from 'src/components/StoreItem'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/equalizer-line.svg'
@@ -62,7 +62,7 @@ export default class AllStoresListOld extends React.Component<{
   exitAllow = false
   allFilters = null
   backHandler: Listener | null = null
-  timeOut?: NodeJS.Timeout
+  timeOut?: number | undefined
   flatListRef: FlatList<Store> | null = null
 
   handleBackPress = () => {

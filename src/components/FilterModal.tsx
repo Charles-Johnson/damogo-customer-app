@@ -21,7 +21,7 @@ import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/equalizer-line.svg'
 
 import ApiConn from 'src/services/ApiConn'
-import {StoreType} from '../models/utils'
+import {StoreType} from '../damogo-models/utils'
 
 type Props = {
   onClose: () => void

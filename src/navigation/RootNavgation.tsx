@@ -12,7 +12,7 @@ import Login from 'src/screens/shared/LoginScreen'
 import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
-import StoreOffers from 'src/screens/damogo/StoreOffersScreen'
+import StoreOffers from 'src/screens/damogo/StoreOffers'
 import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
@@ -27,7 +27,7 @@ import SignOut from 'src/screens/shared/SignOutScreen'
 import HomeScreen from 'src/screens/shared/HomeScreen'
 
 import Notifications from 'src/services/Notifications'
-import {WeeklySchedule} from 'src/models/Store'
+import {WeeklySchedule} from 'src/damogo-models/Store'
 import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
