@@ -14,6 +14,7 @@ export const filterStores = (stores: Store[]): Store[] | [] => {
       storesWithoutOffers.push(element)
     }
   }
+
   const storesFiltered = [...storesWithOffers, ...storesWithoutOffers]
 
   return storesFiltered
