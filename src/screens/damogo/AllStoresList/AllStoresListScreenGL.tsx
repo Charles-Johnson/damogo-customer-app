@@ -153,7 +153,7 @@ const AllStoresListScreen = (props: Props) => {
         toastVisible,
         toastMessage
       }}
-      stores={data?.stores || []}
+      stores={(data && data.stores) || []}
       onRefresh={refreshList}
       onTextChange={onTextChange}
     />

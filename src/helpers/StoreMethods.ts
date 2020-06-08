@@ -2,35 +2,50 @@ import {Store} from 'src/apollo/generated'
 import Config from 'src/config/Config'
 import {distance} from '../damogo-models/utils'
 import {toStr} from 'src/utils/stringUtils'
-import { get2D, toNumber } from 'src/utils/numberUtils'
+import {get2D, toNumber} from 'src/utils/numberUtils'
 
 class StoreMethods {
   store: Store
   constructor(store: Store) {
     this.store = store
   }
-  displayOpeningTime (){
-    const start = this.store.unsoldOfferStats?.pickupTimeRange?.start
-    const end = this.store.unsoldOfferStats?.pickupTimeRange?.end
-  
-    const pickUpTimeStart = getPickTime(toNumber(start?.hour),toNumber(start?.minute))
-    const pickUpTimeEnd = getPickTime(toNumber(end?.hour), toNumber(end?.minute))
+  displayOpeningTime() {
+    const {unsoldOfferStats} = this.store
+
+    const start =
+      unsoldOfferStats &&
+      unsoldOfferStats.pickupTimeRange &&
+      unsoldOfferStats.pickupTimeRange.start
+    const end =
+      unsoldOfferStats &&
+      unsoldOfferStats.pickupTimeRange &&
+      unsoldOfferStats.pickupTimeRange.end
+
+    const pickUpTimeStart = getPickTime(
+      toNumber(start && start.hour),
+      toNumber(start && start.minute)
+    )
+    const pickUpTimeEnd = getPickTime(
+      toNumber(end && end.hour),
+      toNumber(end && end.minute)
+    )
     const timeRange = `${pickUpTimeStart} - ${pickUpTimeEnd}`
-  
-    return this.store.category === 'SHARER' ? Config.i18n('whatsappSharer'): timeRange
+
+    return this.store.category === 'SHARER'
+      ? Config.i18n('whatsappSharer')
+      : timeRange
   }
   getDistance = () => {
+    const {location} = this.store
     const calculated = distance(
-      this.store?.location?.latitude ?? 0,
-      this.store?.location?.longitude ?? 0,
+      (location && location.latitude) || 0,
+      (location && location.longitude) || 0,
       Config.lat,
       Config.lon
     )
     return calculated
   }
-  displayPrice(
-    price: number | null | undefined,
-  ): string {
+  displayPrice(price: number | null | undefined): string {
     const currencySymbol = Config.i18n(
       (() => {
         switch (this.store.country.cca2) {
@@ -48,7 +63,7 @@ class StoreMethods {
 }
 export default StoreMethods
 
-function getPickTime(minutes: number,seconds: number): string {
+function getPickTime(minutes: number, seconds: number): string {
   const mins = get2D(minutes)
   const secs = get2D(seconds)
 

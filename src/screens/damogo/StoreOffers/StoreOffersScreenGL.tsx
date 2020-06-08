@@ -1,7 +1,5 @@
 import React, {useState, useEffect} from 'react'
-import {View, TouchableOpacity, SafeAreaView} from 'react-native'
 import Config, {Notification} from 'src/config/Config'
-import DGText from 'src/components/DGText'
 
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
@@ -22,11 +20,11 @@ type Data = {store: Store}
 type Variables = {id: number}
 
 const StoreOffersScreen = (props: Props) => {
-  const [refreshToggleFavs, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
-  const [refreshToggle, setRefreshToggle] = useState(false)
+  const [, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
+  const [refreshToggle] = useState(false)
   const store_id = props.route.params.store_id
 
-  const {data,refetch} = useQuery<Data, Variables>(STORE_QUERY, {
+  const {data, refetch} = useQuery<Data, Variables>(STORE_QUERY, {
     variables: {
       id: store_id
     }
@@ -78,18 +76,17 @@ const StoreOffersScreen = (props: Props) => {
     }
   }
 
-  
   const refreshList = () => {
     Config.log(3, 'StoreOffers: refreshList.')
     refetch()
   }
   return (
-      <StoreOffers
-        navigation={props.navigation}
-        route={props.route}
-        refreshToggle={refreshToggle}
-        store={data?.store}
-      />
+    <StoreOffers
+      navigation={props.navigation}
+      route={props.route}
+      refreshToggle={refreshToggle}
+      store={data && data.store}
+    />
   )
 }
 export default StoreOffersScreen
