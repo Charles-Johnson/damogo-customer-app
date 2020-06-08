@@ -15,7 +15,8 @@ export const NEIGHBORHOODS_QUERY = gql`
 export const STORES_QUERY = gql`
   query storesQuery($parameters: StoresParameters!) {
     stores(parameters: $parameters) {
-     ...StoreFields
+      ...StoreFields
+    }
   }
   ${STORE_FRAGMENT}
 `
