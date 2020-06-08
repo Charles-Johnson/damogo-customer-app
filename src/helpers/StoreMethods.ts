@@ -2,7 +2,7 @@ import {Store} from 'src/apollo/generated'
 import Config from 'src/config/Config'
 import {distance} from '../damogo-models/utils'
 import {toStr} from 'src/utils/stringUtils'
-import { get2D } from 'src/utils/numberUtils'
+import { get2D, toNumber } from 'src/utils/numberUtils'
 
 class StoreMethods {
   store: Store
@@ -13,10 +13,8 @@ class StoreMethods {
     const start = this.store.unsoldOfferStats?.pickupTimeRange?.start
     const end = this.store.unsoldOfferStats?.pickupTimeRange?.end
   
-    //@ts-ignore
-    const pickUpTimeStart = getPickTime(start?.hour,start?.minute)
-    //@ts-ignore
-    const pickUpTimeEnd = getPickTime(end?.hour,end?.minute)
+    const pickUpTimeStart = getPickTime(toNumber(start?.hour),toNumber(start?.minute))
+    const pickUpTimeEnd = getPickTime(toNumber(end?.hour), toNumber(end?.minute))
     const timeRange = `${pickUpTimeStart} - ${pickUpTimeEnd}`
   
     return this.store.category === 'SHARER' ? Config.i18n('whatsappSharer'): timeRange
