@@ -1,7 +1,7 @@
 import {Alert} from 'react-native'
 
 import Config from 'src/config/Config'
-import {Store, StoreOffersType, typeCheckAPIData} from '../models'
+import {Store, StoreOffersType, typeCheckAPIData} from '../damogo-models'
 import Notifications from './Notifications'
 import {
   fetchJson,
@@ -11,7 +11,7 @@ import {
   testableGetOfferDetails,
   testableGetStoreById
 } from './TestableApiConn'
-import OfferDetails from '../models/OfferDetails'
+import OfferDetails from '../damogo-models/OfferDetails'
 import {trackEvent} from 'appcenter-analytics'
 import firebase from 'react-native-firebase'
 

@@ -1,4 +1,4 @@
-import {StoreSummary} from '../models/StoreSummary'
+import {StoreSummary} from '../damogo-models/StoreSummary'
 import {Linking, Platform} from 'react-native'
 import Config from 'src/config/Config'
 import {trackEvent} from 'appcenter-analytics'

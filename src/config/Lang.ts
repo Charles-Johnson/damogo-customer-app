@@ -1,4 +1,4 @@
-import {StoreType} from '../models/utils'
+import {StoreType} from '../damogo-models/utils'
 
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {

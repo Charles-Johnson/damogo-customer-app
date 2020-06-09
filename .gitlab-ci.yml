@@ -12,7 +12,7 @@ variables:
 
 upstream:
   script:
-    - cd src/models && git checkout origin/$MODELS_BRANCH && cd ../..
+    - cd src/damogo-models && git checkout origin/$MODELS_BRANCH && cd ../..
     - npm install
     - npx tsc --skipLibCheck
     - npm test

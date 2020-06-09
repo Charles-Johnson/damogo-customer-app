@@ -3,7 +3,7 @@ import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
 
 import ApiConn from 'src/services/ApiConn'
-import {Listener} from 'src/screens/damogo/StoreOffersScreen'
+import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresList'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
@@ -43,7 +43,7 @@ export default class AllStoresListScreen extends React.Component<{
   exitAllow = false
   allFilters = null
   backHandler: Listener | null = null
-  timeOut?: NodeJS.Timeout
+  timeOut?: number | undefined
 
   handleBackPress = () => {
     if (Config.filterSearch) {

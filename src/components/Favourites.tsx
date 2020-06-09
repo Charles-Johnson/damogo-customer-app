@@ -13,7 +13,7 @@ import FollowFill from '../../assets/svgs/follow-fill.svg'
 import Styles from '../config/Styles'
 import Config from '../config/Config'
 import Analytics from 'appcenter-analytics'
-import Store from '../models/Store'
+import Store from '../damogo-models/Store'
 import ApiConn from 'src/services/ApiConn'
 import DGText from './DGText'
 
