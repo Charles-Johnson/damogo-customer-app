@@ -117,6 +117,11 @@ const lang: {
     alertSentEmail: 'Email sent!',
     alertSentEmailText: 'Please check your mail inbox!',
     alertErrorEmail: 'Oh snap! There was an error:( Try again!',
+    // Homescreen
+    damogoPlusDescription:
+      'Bagikan makanan gratis dan barang bukan makanan dengan tetanggamu. Jadilah penerima, atau tangan kedua!',
+    damogoDescription:
+      'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
     slideOneTitle: 'Follow',
     slideOneText:
@@ -512,6 +517,11 @@ const lang: {
     alertSentEmail: '이메일이 발송되었습니다!',
     alertSentEmailText: '메일 받은 편지함을 확인하세요!',
     alertErrorEmail: '앗 죄송합니다 :( 다시 한 번 시도해주세요!',
+    // Homescreen
+    damogoPlusDescription:
+      'Bagikan makanan gratis danbarang bukan makanan dengantetanggamu. Jadilah penerima,atau tangan kedua!',
+    damogoDescription:
+      'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
     slideOneTitle: '알림신청',
     slideOneText:
@@ -897,6 +907,11 @@ const lang: {
     alertSentEmail: 'Email berhasil terkirim!',
     alertSentEmailText: 'Cek inbox email kamu ya!',
     alertErrorEmail: 'Yaaah,, error  :( Coba lagi yuk!',
+    // Homescreen
+    damogoPlusDescription:
+      'Bagikan makanan gratis danbarang bukan makanan dengantetanggamu. Jadilah penerima,atau tangan kedua!',
+    damogoDescription:
+      'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
     slideOneTitle: 'Follow gerai yang kamu suka',
     slideOneText:
@@ -1322,6 +1337,8 @@ export type SimpleKey =
   | 'drawerGuestEmail'
   | 'drawerSNSTitle'
   | 'drawerBetaMessage'
+  | 'damogoPlusDescription'
+  | 'damogoDescription'
   | 'offerDetailsHeader'
   | 'offerQty'
   | 'selectQty'
