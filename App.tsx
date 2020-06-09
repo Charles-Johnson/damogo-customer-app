@@ -15,10 +15,10 @@ export default () => {
   Config.log(5, 'App: render.')
   return (
     <SafeAreaProvider>
-      <StatusBar
+      {/* <StatusBar
         backgroundColor={Styles.colors.medBlue1}
-        barStyle={'light-content'}
-      />
+        barStyle={'dark-content'}
+      /> */}
       <RootNavigation />
     </SafeAreaProvider>
   )
