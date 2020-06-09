@@ -25,9 +25,12 @@ import {toStr} from 'src/damogo-models/utils'
 import StoreMethods from 'src/helpers/StoreMethods'
 
 export type Listener = {remove: () => void}
-
+export type offersNavigation = StackNavigationProp<
+  MainStackParamList,
+  'StoreOffers'
+>
 type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'StoreOffers'>
+  navigation: offersNavigation
   route: RouteProp<MainStackParamList, 'StoreOffers'>
   refreshToggle: boolean
   store: Store | undefined
@@ -64,6 +67,9 @@ const StoreOffers = (props: Props) => {
     }, 2500)
   }
   const getDirectionAndroid = (index: number, storePassed: Store) => {
+    if (!store) {
+      return
+    }
     const {
       name,
       location: {latitude: lat, longitude: lon}
@@ -150,7 +156,13 @@ const StoreOffers = (props: Props) => {
             </TouchableOpacity>
           </Modal>
         )}
-        <StoreDetails store={store} />
+        <StoreDetails
+          store={store}
+          refreshList={() => {}}
+          refreshToggle={props.refreshToggle}
+          navigation={props.navigation}
+          refreshing={false}
+        />
       </View>
     )
   } else {

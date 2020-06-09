@@ -5,15 +5,24 @@ import StoreListItem from './StoreListItem'
 import FlatListHeader from './FlatListHeader'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
+import {Store} from 'src/apollo/generated'
+import {offersNavigation} from './StoreOffers'
 
-const StoreDetails = ({
-  offers,
-  storeAndOffers,
-  refreshToggle,
-  refreshList,
-  navigation,
-  refreshing
-}: any) => {
+type Props = {
+  store: Store
+  refreshToggle: boolean
+  refreshList: () => void
+  navigation: offersNavigation
+  refreshing: boolean
+}
+const StoreDetails = (props: Props) => {
+  const {store, refreshToggle, refreshList, navigation, refreshing} = props
+  const offers = [
+    ...store.unsoldOffers,
+    ...store.reservedOffers,
+    ...store.soldoutOffers
+  ]
+
   let noOffersText: JSX.Element | null = null
   if (offers.length === 0) {
     noOffersText = (
@@ -32,12 +41,11 @@ const StoreDetails = ({
         showsVerticalScrollIndicator={false}
         data={offers}
         renderItem={item =>
-          storeAndOffers ? (
+          offers ? (
             <StoreListItem
-              store_id={''}
-              inItem={item}
-              pickupSchedule={storeAndOffers.offers_pickup_schedule[item.index]}
-              store={storeAndOffers.store}
+              offer_state="U"
+              store={store}
+              offer={item.item}
               navigation={navigation}
               refreshList={() => {}}
             />

@@ -14,7 +14,7 @@ export const NEIGHBORHOODS_QUERY = gql`
 `
 export const STORE_QUERY = gql`
   query storeQuery($id: Int!) {
-    stores(id: $id) {
+    store(id: $id) {
       ...StoreAllFields
     }
   }

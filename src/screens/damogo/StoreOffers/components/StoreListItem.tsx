@@ -1,45 +1,39 @@
 import React from 'react'
-import {
-  ListRenderItemInfo,
-  View,
-  Image,
-  TouchableOpacity,
-  StyleSheet
-} from 'react-native'
-import {Offer} from 'src/damogo-models'
-import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
-import {StoreSummary} from 'src/damogo-models/StoreSummary'
+import {View, Image, TouchableOpacity, StyleSheet} from 'react-native'
 import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
 import Analytics from 'appcenter-analytics'
 import Price from './Price'
 import {UnitOptions} from 'src/config/Lang'
+import {offersNavigation} from './StoreOffers'
+import {Store, Offer} from 'src/apollo/generated'
 
 type Props = {
-  inItem: ListRenderItemInfo<Offer>
-  pickupSchedule: WeeklySchedule
-  store: StoreSummary
-  refreshList: any
-  navigation: any
-  store_id: any
+  store: Store
+  offer: Offer
+  refreshList: () => void
+  navigation: offersNavigation
+  offer_state: 'U' | 'S' | 'R'
 }
 const StoreListItem = (props: Props) => {
-  const {inItem, pickupSchedule, store, refreshList, store_id} = props
-  const thisItem = inItem.item
-  Config.log(5, 'StoreOffers: renderListItem: thisItem:', thisItem)
+  const {store, refreshList, offer, offer_state} = props
 
-  const itemPic = thisItem.image_path
-    ? {uri: Config.apiUrl + thisItem.image_path}
+  Config.log(5, 'StoreOffers: renderListItem: thisItem:', offer)
+
+  const itemPic = offer.image
+    ? {
+        uri: Config.apiUrl + offer.image
+      }
     : Config.images.logoGreyBlue
 
   let unitText = ''
-  if (thisItem.unit) {
-    const localizedUnit = Config.i18nUnitOptions()[thisItem.unit as UnitOptions]
+  if (offer.unit) {
+    const localizedUnit = Config.i18nUnitOptions()[offer.unit as UnitOptions]
     if (localizedUnit) {
       unitText = ' - ' + localizedUnit
     } else {
-      unitText = ' - ' + thisItem.unit
+      unitText = ' - ' + offer.unit
     }
   }
 
@@ -54,45 +48,45 @@ const StoreListItem = (props: Props) => {
       <View style={styles.itemRightWrapper}>
         <View style={styles.itemRightUpperWrapper}>
           <DGText style={styles.itemNameText}>
-            {thisItem.product_name}
+            {offer.name || ''}
             {unitText}
           </DGText>
         </View>
         <View style={styles.itemRightLowerWrapper}>
           <View>
-            <DGText style={styles.itemPickupText}>
-              {store.store_type === 'SHAR'
+            {/* <DGText style={styles.itemPickupText}>
+              {store.category === 'SHARER'
                 ? Config.i18n('whatsappSharer')
                 : Config.i18n('storePickup') +
                   ' ' +
                   displayScheduledTime(pickupSchedule, Config)}
-            </DGText>
+            </DGText> */}
             <DGText>
-              {thisItem.offer_qty} {Config.i18n('itemsAvailable')}
+              {offer.count} {Config.i18n('itemsAvailable')}
             </DGText>
           </View>
-          <Price offer={thisItem} store={store} />
+          <Price offer={offer} store={store} />
         </View>
       </View>
     </View>
   )
 
-  if (thisItem.offer_state === 'U') {
+  if (offer_state === 'U') {
     return (
       <TouchableOpacity
         style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
         onPress={() => {
           Analytics.trackEvent('Item pressed', {
-            Item: `${store_id} ${thisItem.product_name}`
+            Item: `${store.id} ${offer.name}`
           })
-          props.navigation.navigate('OfferDetail', {
-            type: 'BROWSE',
-            store_id: store_id,
-            product_id: thisItem.product_id,
-            sell_by_date: thisItem.sell_by_date,
-            refreshStoreOffers: () => refreshList(),
-            pickupSchedule
-          })
+          // props.navigation.navigate('OfferDetail', {
+          //   type: 'BROWSE',
+          //   store_id: offer.storeId,
+          //   product_id: offer.productId,
+          //   sell_by_date: '',
+          //   refreshStoreOffers: () => refreshList()
+          //   // pickupSchedule
+          // })
         }}>
         {itemBody}
       </TouchableOpacity>

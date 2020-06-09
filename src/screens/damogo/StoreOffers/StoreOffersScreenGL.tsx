@@ -21,15 +21,17 @@ type Variables = {id: number}
 
 const StoreOffersScreen = (props: Props) => {
   const [, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
-  const [refreshToggle] = useState(false)
+  // const [refreshToggle] = useState(false)
+  console.log('props ', props)
   const store_id = props.route.params.store_id
+  console.log('store_id ', store_id)
 
-  const {data, refetch} = useQuery<Data, Variables>(STORE_QUERY, {
+  const {data, refetch, loading} = useQuery<Data, Variables>(STORE_QUERY, {
     variables: {
       id: store_id
     }
   })
-
+  console.log('data ', data)
   useEffect(() => {
     componentDidMount()
     return () => {
@@ -64,13 +66,17 @@ const StoreOffersScreen = (props: Props) => {
     // refreshList();  // So that the numbers update, as well.
   }
 
-  const notificationsUpdatedHandler = (data: Notification) => {
+  const notificationsUpdatedHandler = (notificationData: Notification) => {
     Config.log(
       3,
       'StoreOffers: notificationsUpdatedHandler: handler: List updated.'
     )
 
-    if (data.type && (data.type === 'CANCELLED' || data.type === 'NEWOFFER')) {
+    if (
+      notificationData.type &&
+      (notificationData.type === 'CANCELLED' ||
+        notificationData.type === 'NEWOFFER')
+    ) {
       // First, close other dialog/modals.
       refreshList()
     }
@@ -84,7 +90,7 @@ const StoreOffersScreen = (props: Props) => {
     <StoreOffers
       navigation={props.navigation}
       route={props.route}
-      refreshToggle={refreshToggle}
+      refreshToggle={loading || false}
       store={data && data.store}
     />
   )
