@@ -58,7 +58,6 @@ const AllStoresListScreen = (props: Props) => {
   }, [refreshToggle])
 
   const componentDidMount = () => {
-    console.log('I am mounted')
     Config.log(3, 'AllStoresList: componentDidMount.')
 
     // TODO

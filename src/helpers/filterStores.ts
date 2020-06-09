@@ -1,7 +1,7 @@
 import {toArray} from 'src/utils'
 import {Store} from 'src/apollo/generated'
 
-export const filterStores = (stores: Store[]): Store[] | [] => {
+export const filterStores = (stores: Store[] | []): Store[] | [] => {
   const storeArr = toArray(stores)
   const storesWithOffers = []
   const storesWithoutOffers = []
