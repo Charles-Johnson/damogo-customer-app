@@ -22,6 +22,7 @@ import {RouteProp} from '@react-navigation/native'
 import StoreDetails from './StoreDetails'
 import {Store} from 'src/apollo/generated'
 import {toStr} from 'src/damogo-models/utils'
+import StoreMethods from 'src/helpers/StoreMethods'
 
 export type Listener = {remove: () => void}
 
@@ -36,8 +37,8 @@ const StoreOffers = (props: Props) => {
   const [toastVisible, setToastVisible] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
   const [directionAndroidModal, setDirectionAndroidModal] = useState(false)
+  const {store} = props
 
-  let storeAndOffers: any = {}
   let timeOut: number | undefined
 
   const androidList: Array<string> = [
@@ -46,13 +47,7 @@ const StoreOffers = (props: Props) => {
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetGoogleMap')
   ]
-  // const iosMapsList: Array<string> = [
-  //   Config.i18n('actionSheetCancel'),
-  //   Config.i18n('actionSheetKakaoMap'),
-  //   Config.i18n('actionSheetNaverMap'),
-  //   Config.i18n('actionSheetTMap'),
-  //   Config.i18n('actionSheetGoogleMap')
-  // ]
+
   const androidListCancel: string = androidList.shift()!
 
   const toast2Seconds = (message = Config.i18n('alertErrorEmail')) => {
@@ -68,11 +63,11 @@ const StoreOffers = (props: Props) => {
       setToastMessage('')
     }, 2500)
   }
-  const getDirectionAndroid = (index: number, store: Store) => {
+  const getDirectionAndroid = (index: number, storePassed: Store) => {
     const {
       name,
       location: {latitude: lat, longitude: lon}
-    } = store
+    } = storePassed
     let encodedName = encodeURIComponent(Config.i18nName(toStr(name)))
     setVisibleDirectionAndroid(false)
     Analytics.trackEvent('Get direction Android', {
@@ -102,17 +97,17 @@ const StoreOffers = (props: Props) => {
   }
 
   Config.log(3, 'StoreOffers: render.')
-  if (storeAndOffers) {
-    const {store} = storeAndOffers
+  if (store) {
+    const storeWithMethods = new StoreMethods(store)
     return (
       <View style={Styles.common.mainContainer}>
         {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
         <Header
           left="back"
-          title={Config.i18nName(store.store_name)}
+          title={storeWithMethods.displayOpeningTime()}
           navigation={props.navigation}
         />
-        {store.cca2 !== 'ID' && (
+        {store.country.cca2 !== 'ID' && (
           <Modal
             animationType="fade"
             transparent={true}

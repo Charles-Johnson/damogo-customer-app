@@ -3,8 +3,8 @@ import {PRICE_FRAGMENT} from './price'
 import {PICK_UP_TIME_FRAGMENT} from './pickUpTime'
 import {OFFER_FRAGMENT} from './offer'
 
-export const STORE_FRAGMENT = gql`
-  fragment StoreFields on Store {
+export const STORE_MAIN_FRAGMENT = gql`
+  fragment StoreMainFields on Store {
     id
     category
     openDays
@@ -36,6 +36,13 @@ export const STORE_FRAGMENT = gql`
         ...PickupTimeFields
       }
     }
+  }
+  ${PRICE_FRAGMENT}
+  ${PICK_UP_TIME_FRAGMENT}
+`
+export const STORE_ALL_FRAGMENT = gql`
+  fragment StoreAllFields on Store {
+    ...StoreMainFields
     unsoldOffers {
       ...OfferFields
     }
@@ -46,7 +53,6 @@ export const STORE_FRAGMENT = gql`
       ...OfferFields
     }
   }
-  ${PRICE_FRAGMENT}
-  ${PICK_UP_TIME_FRAGMENT}
+  ${STORE_MAIN_FRAGMENT}
   ${OFFER_FRAGMENT}
 `

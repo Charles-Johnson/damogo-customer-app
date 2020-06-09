@@ -60,6 +60,13 @@ class StoreMethods {
     )
     return Config.i18n('currencyFormat', [currencySymbol, toStr(price)])
   }
+  displayName(): string {
+    if (this.store.country.cca2 === 'ID') {
+      return this.store.name.latin || this.store.name.korean || ''
+    } else {
+      return this.store.name.korean || this.store.name.latin || ''
+    }
+  }
 }
 export default StoreMethods
 

@@ -24,6 +24,19 @@ export type Neighborhood = {
   name: Transliteration;
 };
 
+export type Offer = {
+  __typename?: 'Offer';
+  storeId: Scalars['Int'];
+  productId: Scalars['Int'];
+  price: Price;
+  count: Scalars['Int'];
+  image?: Maybe<Scalars['String']>;
+  pickupTime: PickupTime;
+  name?: Maybe<Scalars['String']>;
+  unit?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+};
+
 export type ListedImages = {
   __typename?: 'ListedImages';
   /** URL of main JPEG image used */
@@ -151,6 +164,18 @@ export type Store = {
    * If no offers are available from this store, then this field is null
    */
   unsoldOfferStats?: Maybe<OfferStats>;
+  /** Lists the individual offers available to order */
+  unsoldOffers: Array<Offer>;
+  /**
+   * Lists the individual offers that would have been available to order if someone
+   * hadn't already purchased or picked them up
+   */
+  soldoutOffers: Array<Offer>;
+  /**
+   * Lists the individual offers that are currently reserved but may become available
+   * again
+   */
+  reservedOffers: Array<Offer>;
 };
 
 export type Country = {

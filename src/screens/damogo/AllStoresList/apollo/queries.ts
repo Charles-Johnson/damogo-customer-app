@@ -1,5 +1,5 @@
 import {gql} from 'apollo-boost'
-import {STORE_FRAGMENT} from 'src/apollo/fragments'
+import {STORE_MAIN_FRAGMENT} from 'src/apollo/fragments'
 
 export const NEIGHBORHOODS_QUERY = gql`
   query neighborhoodsQuery {
@@ -15,8 +15,8 @@ export const NEIGHBORHOODS_QUERY = gql`
 export const STORES_QUERY = gql`
   query storesQuery($parameters: StoresParameters!) {
     stores(parameters: $parameters) {
-      ...StoreFields
+      ...StoreMainFields
     }
   }
-  ${STORE_FRAGMENT}
+  ${STORE_MAIN_FRAGMENT}
 `
