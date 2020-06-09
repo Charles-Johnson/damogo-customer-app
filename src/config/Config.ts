@@ -606,8 +606,10 @@ class Config {
     const filtersParsed = JSON.parse(this.filters)
     this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
 
-    let listHasOffers: Store[] = []
-    let listNoOffers = []
+    let listHasOffersKR: Store[] = []
+    let listHasOffersID: Store[] = []
+    let listNoOffersKR: Store[] = []
+    let listNoOffersID: Store[] = []
     for (let i = 0; i < this.allOffers.length; i++) {
       let thisStore = this.allOffers[i]
       let filterOut = false
@@ -661,23 +663,50 @@ class Config {
       if (!filterOut) {
         thisStore.store_name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
 
-        if (thisStore.offerInfo.offer_qty) {
-          listHasOffers.push(thisStore)
-        } else {
-          listNoOffers.push(thisStore)
+        if (thisStore.cca2 === 'KR') {
+          thisStore.offerInfo.offer_qty > 0
+            ? listHasOffersKR.push(thisStore)
+            : listNoOffersKR.push(thisStore)
+        }
+        if (thisStore.cca2 === 'ID') {
+          thisStore.offerInfo.offer_qty > 0
+            ? listHasOffersID.push(thisStore)
+            : listNoOffersID.push(thisStore)
         }
       }
     }
 
-    listHasOffers.sort(this.storeDistanceSort) // Sorting by distance.
+    listHasOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
+    listHasOffersID.sort(this.storeDistanceSort) // Sorting by distance.
+    listNoOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
+    listNoOffersID.sort(this.storeDistanceSort)
 
-    // Only include stores that have offers.
     if (filtersParsed.showAvailableOnly) {
-      this.allOffers = listHasOffers
+      if (listNoOffersID[0].distance < listNoOffersKR[0].distance) {
+        this.allOffers = [...listHasOffersID, ...listHasOffersKR]
+      } else {
+        this.allOffers = [...listHasOffersKR, ...listHasOffersID]
+      }
+      // this.allOffers.sort(this.storeDistanceSort) // this overrides the sort we made earlier
     } else {
-      listNoOffers.sort(this.storeDistanceSort) // Sorting by distance.
+      if (listNoOffersID[0].distance < listNoOffersKR[0].distance) {
+        this.allOffers = [
+          ...listHasOffersID,
+          ...listNoOffersID,
+          ...listHasOffersKR,
+          ...listNoOffersKR
+        ]
+      } else {
+        this.allOffers = [
+          ...listHasOffersKR,
+          ...listNoOffersKR,
+          ...listHasOffersID,
+          ...listNoOffersID
+        ]
+      }
 
-      this.allOffers = [...listHasOffers, ...listNoOffers]
+      // .sort((a, b) => a.distance - b.distance)
+      // this.allOffers.sort((a: Store[], b: Store[]) => a[0].distance - b[0].distance)
     }
   }
 
