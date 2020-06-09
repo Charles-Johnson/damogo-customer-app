@@ -673,6 +673,8 @@ class Config {
 
     listHasOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
     listHasOffersID.sort(this.storeDistanceSort) // Sorting by distance.
+    listNoOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
+    listNoOffersID.sort(this.storeDistanceSort)
 
     if (filtersParsed.showAvailableOnly) {
       if (listNoOffersID[0].distance < listNoOffersKR[0].distance) {
@@ -682,9 +684,6 @@ class Config {
       }
       this.allOffers.sort(this.storeDistanceSort)
     } else {
-      listNoOffersKR.sort(this.storeDistanceSort) // Sorting by distance.
-      listNoOffersID.sort(this.storeDistanceSort)
-
       if (listNoOffersID[0].distance < listNoOffersKR[0].distance) {
         this.allOffers = [
           ...listHasOffersID,
