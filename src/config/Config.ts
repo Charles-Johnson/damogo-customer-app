@@ -5,11 +5,11 @@ import Geolocation from 'react-native-geolocation-service'
 
 import Lang, {SimpleKey, SupportedLanguage, ArrayKey} from './Lang'
 import {checkLangOrDefault, getCountryCC} from './langUtils'
-import {Store, Profile} from '../models'
+import {Store, Profile} from '../damogo-models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
-import {storeTypesArray, StoreType} from '../models/utils'
+import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from 'src/services/ApiConn'
 
 export interface Notification {

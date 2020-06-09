@@ -23,7 +23,7 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-import {Store} from 'src/models'
+import {Store} from 'src/damogo-models'
 
 type listItemProps = {
   item: Store

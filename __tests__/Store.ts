@@ -1,4 +1,4 @@
-import {Store} from '../src/models'
+import {Store} from '../src/damogo-models'
 import lang, {SimpleKey, ArrayKey} from '../src/config/Lang'
 
 const i18nConfig = {
