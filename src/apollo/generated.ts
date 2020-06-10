@@ -151,6 +151,10 @@ export type Store = {
    * or a Store's country field
    */
   countryId: Scalars['Int'];
+  postalAddress?: Maybe<Scalars['String']>;
+  phoneNumber?: Maybe<Scalars['String']>;
+  websiteOrSnsUrl?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
   country: Country;
   /** The unique identifiers of the neighborhoods that the store is located in */
   neighborhoodIds: Array<Scalars['Int']>;

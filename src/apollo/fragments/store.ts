@@ -43,6 +43,10 @@ export const STORE_MAIN_FRAGMENT = gql`
 export const STORE_ALL_FRAGMENT = gql`
   fragment StoreAllFields on Store {
     ...StoreMainFields
+    postalAddress
+    phoneNumber
+    websiteOrSnsUrl
+    description
     unsoldOffers {
       ...OfferFields
     }
