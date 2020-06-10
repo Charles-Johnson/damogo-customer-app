@@ -78,3 +78,7 @@
 # react-native-svg
 
 -keep public class com.horcrux.svg.** {*;}
+
+# for using hermes engine
+-keep class com.facebook.hermes.unicode.** { *; }
+-keep class com.facebook.jni.** { *; }
