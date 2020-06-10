@@ -25,15 +25,17 @@ type Props = {
   getDirectionIOS: any
   phoneLinkHandler: any
 }
-const FlatListHeader = ({
-  store,
-  navigation,
-  getDirectionAndroid,
-  openGoogleMapIOS,
-  setVisibleDirectionAndroid,
-  getDirectionIOS,
-  phoneLinkHandler
-}: Props) => {
+const FlatListHeader = (props: Props) => {
+  const {
+    store,
+    navigation,
+    getDirectionAndroid,
+    openGoogleMapIOS,
+    setVisibleDirectionAndroid,
+    getDirectionIOS,
+    phoneLinkHandler
+  } = props
+  console.log('prop ', props)
   // Ratings
   let rating = 5 // For alpha, all reviews are 5 stars!
   // Stars. Convert number to nearest number of stars or half stars.
@@ -52,7 +54,7 @@ const FlatListHeader = ({
       ? {uri: Config.apiUrl + store.images.background}
       : Config.images.logoGreyBlue
 
-  const total_offers = 0
+  const total_offers = (store && store.unsoldOffers.length) || 0
 
   const detectSNS = (link?: string) => {
     if (link) {

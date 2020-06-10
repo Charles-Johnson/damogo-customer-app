@@ -34,13 +34,14 @@ type Props = {
   route: RouteProp<MainStackParamList, 'StoreOffers'>
   refreshToggle: boolean
   store: Store | undefined
+  refreshList: () => void
 }
 
 const StoreOffers = (props: Props) => {
   const [toastVisible, setToastVisible] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
   const [directionAndroidModal, setDirectionAndroidModal] = useState(false)
-  const {store} = props
+  const {store, refreshList} = props
 
   let timeOut: number | undefined
 
@@ -158,7 +159,7 @@ const StoreOffers = (props: Props) => {
         )}
         <StoreDetails
           store={store}
-          refreshList={() => {}}
+          refreshList={refreshList}
           refreshToggle={props.refreshToggle}
           navigation={props.navigation}
           refreshing={false}

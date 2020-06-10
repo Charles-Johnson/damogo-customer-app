@@ -31,7 +31,6 @@ const StoreOffersScreen = (props: Props) => {
       id: store_id
     }
   })
-  console.log('data ', data)
   useEffect(() => {
     componentDidMount()
     return () => {
@@ -92,6 +91,7 @@ const StoreOffersScreen = (props: Props) => {
       route={props.route}
       refreshToggle={loading || false}
       store={data && data.store}
+      refreshList={refreshList}
     />
   )
 }

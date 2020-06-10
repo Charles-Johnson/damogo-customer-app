@@ -22,6 +22,8 @@ const StoreDetails = (props: Props) => {
     ...store.reservedOffers,
     ...store.soldoutOffers
   ]
+  const unsoldLastIndex = store.unsoldOffers.length
+  console.log('store ', store)
 
   let noOffersText: JSX.Element | null = null
   if (offers.length === 0) {
@@ -40,22 +42,22 @@ const StoreDetails = (props: Props) => {
         style={styles.flatList}
         showsVerticalScrollIndicator={false}
         data={offers}
-        renderItem={item =>
-          offers ? (
+        renderItem={({item, index}) => {
+          return (
             <StoreListItem
-              offer_state="U"
+              offer_state={unsoldLastIndex - 1 >= index ? 'U' : 'S'}
               store={store}
-              offer={item.item}
+              offer={item}
               navigation={navigation}
-              refreshList={() => {}}
+              refreshList={refreshList}
             />
-          ) : null
-        }
+          )
+        }}
         keyExtractor={(_item, index) => index.toString()}
         extraData={refreshToggle} // Have the FlatList watch this for refresh.
-        onRefresh={() => refreshList()} // For pull-down refreshing.
+        onRefresh={refreshList} // For pull-down refreshing.
         refreshing={refreshing}
-        ListHeaderComponent={prop => <FlatListHeader {...prop} />} // To have the store details scroll up, along with the list.
+        ListHeaderComponent={prop => <FlatListHeader {...prop} store={store} />} // To have the store details scroll up, along with the list.
         ListFooterComponent={noOffersText}
       />
     </View>
