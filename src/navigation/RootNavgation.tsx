@@ -13,7 +13,7 @@ import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
 import StoreOffers from 'src/screens/damogo/StoreOffers'
-import OfferDetail from 'src/screens/damogo/OfferDetails'
+import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
 import Profile from 'src/screens/damogo/ProfileScreen'

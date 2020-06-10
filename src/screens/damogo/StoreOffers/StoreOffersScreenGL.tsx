@@ -22,9 +22,7 @@ type Variables = {id: number}
 const StoreOffersScreen = (props: Props) => {
   const [, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
   // const [refreshToggle] = useState(false)
-  console.log('props ', props)
   const store_id = props.route.params.store_id
-  console.log('store_id ', store_id)
 
   const {data, refetch, loading} = useQuery<Data, Variables>(STORE_QUERY, {
     variables: {
