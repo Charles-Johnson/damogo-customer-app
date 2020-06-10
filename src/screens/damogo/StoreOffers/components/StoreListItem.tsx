@@ -8,6 +8,7 @@ import Price from './Price'
 import {UnitOptions} from 'src/config/Lang'
 import {offersNavigation} from './StoreOffers'
 import {Store, Offer} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
 
 type Props = {
   store: Store
@@ -18,6 +19,7 @@ type Props = {
 }
 const StoreListItem = (props: Props) => {
   const {store, refreshList, offer, offer_state} = props
+  const storeWithMethods = new StoreMethods(store)
 
   Config.log(5, 'StoreOffers: renderListItem: thisItem:', offer)
 
@@ -54,13 +56,13 @@ const StoreListItem = (props: Props) => {
         </View>
         <View style={styles.itemRightLowerWrapper}>
           <View>
-            {/* <DGText style={styles.itemPickupText}>
+            <DGText style={styles.itemPickupText}>
               {store.category === 'SHARER'
                 ? Config.i18n('whatsappSharer')
                 : Config.i18n('storePickup') +
                   ' ' +
-                  displayScheduledTime(pickupSchedule, Config)}
-            </DGText> */}
+                  storeWithMethods.displayOpeningTime()}
+            </DGText>
             <DGText>
               {offer.count} {Config.i18n('itemsAvailable')}
             </DGText>
@@ -79,14 +81,14 @@ const StoreListItem = (props: Props) => {
           Analytics.trackEvent('Item pressed', {
             Item: `${store.id} ${offer.name}`
           })
-          // props.navigation.navigate('OfferDetail', {
-          //   type: 'BROWSE',
-          //   store_id: offer.storeId,
-          //   product_id: offer.productId,
-          //   sell_by_date: '',
-          //   refreshStoreOffers: () => refreshList()
-          //   // pickupSchedule
-          // })
+          //@ts-ignore
+          props.navigation.navigate('OfferDetail', {
+            type: 'BROWSE',
+            store_id: offer.storeId,
+            product_id: offer.productId,
+            sell_by_date: '',
+            refreshStoreOffers: () => refreshList()
+          })
         }}>
         {itemBody}
       </TouchableOpacity>

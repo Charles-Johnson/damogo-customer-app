@@ -157,13 +157,15 @@ const StoreOffers = (props: Props) => {
             </TouchableOpacity>
           </Modal>
         )}
-        <StoreDetails
-          store={store}
-          refreshList={refreshList}
-          refreshToggle={props.refreshToggle}
-          navigation={props.navigation}
-          refreshing={false}
-        />
+        {store && (
+          <StoreDetails
+            store={store}
+            refreshList={refreshList}
+            refreshToggle={props.refreshToggle}
+            navigation={props.navigation}
+            refreshing={false}
+          />
+        )}
       </View>
     )
   } else {

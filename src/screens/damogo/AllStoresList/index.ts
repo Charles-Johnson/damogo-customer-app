@@ -1,2 +1,2 @@
-import AllStoresListScreen from './AllStoresListScreenGL'
+import AllStoresListScreen from './AllStoresListScreen'
 export default AllStoresListScreen
