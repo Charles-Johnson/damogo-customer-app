@@ -6,7 +6,8 @@ import {
   Linking,
   Modal,
   TouchableWithoutFeedback,
-  TextStyle
+  TextStyle,
+  ActionSheetIOS
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import DGToastMessage from 'src/components/DGToastMessage'
@@ -21,7 +22,6 @@ import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 import StoreDetails from './StoreDetails'
 import {Store} from 'src/apollo/generated'
-import {toStr} from 'src/damogo-models/utils'
 import StoreMethods from 'src/helpers/StoreMethods'
 
 export type Listener = {remove: () => void}
@@ -51,8 +51,15 @@ const StoreOffers = (props: Props) => {
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetGoogleMap')
   ]
-
+  const iosMapsList: Array<string> = [
+    Config.i18n('actionSheetCancel'),
+    Config.i18n('actionSheetKakaoMap'),
+    Config.i18n('actionSheetNaverMap'),
+    Config.i18n('actionSheetTMap'),
+    Config.i18n('actionSheetGoogleMap')
+  ]
   const androidListCancel: string = androidList.shift()!
+  const storeWithMethods = new StoreMethods(store)
 
   const toast2Seconds = (message = Config.i18n('alertErrorEmail')) => {
     if (timeOut) {
@@ -67,15 +74,18 @@ const StoreOffers = (props: Props) => {
       setToastMessage('')
     }, 2500)
   }
-  const getDirectionAndroid = (index: number, storePassed: Store) => {
+  const getEncodeName = () => {
+    return encodeURIComponent(storeWithMethods.displayName())
+  }
+
+  const getDirectionAndroid = (index: number) => {
     if (!store) {
       return
     }
     const {
-      name,
       location: {latitude: lat, longitude: lon}
-    } = storePassed
-    let encodedName = encodeURIComponent(Config.i18nName(toStr(name)))
+    } = store
+    let encodedName = getEncodeName()
     setVisibleDirectionAndroid(false)
     Analytics.trackEvent('Get direction Android', {
       type: androidList[index]
@@ -99,13 +109,75 @@ const StoreOffers = (props: Props) => {
     }
   }
 
+  const getDirectionIOS = () => {
+    if (!store) {
+      return
+    }
+    const {
+      location: {latitude: lat, longitude: lon}
+    } = store
+
+    const encodedName = getEncodeName()
+    ActionSheetIOS.showActionSheetWithOptions(
+      {
+        options: iosMapsList,
+        // destructiveButtonIndex: 1,
+        cancelButtonIndex: 0
+      },
+      buttonIndex => {
+        Analytics.trackEvent('Get direction iOS', {
+          type: iosMapsList[buttonIndex]
+        })
+        if (buttonIndex === 1) {
+          Linking.openURL(`kakaomap://look?p=${lat},${lon}`).catch(_e =>
+            toast2Seconds(
+              Config.i18n('toastMessageInstall', [iosMapsList[buttonIndex]])
+            )
+          )
+        } else if (buttonIndex === 2) {
+          Linking.openURL(
+            `nmap://place?lat=${lat}&lng=${lon}&name=${encodedName}`
+          ).catch(_e =>
+            toast2Seconds(
+              Config.i18n('toastMessageInstall', [iosMapsList[buttonIndex]])
+            )
+          )
+        } else if (buttonIndex === 3) {
+          Linking.openURL(
+            `tmap://?rGoName=${encodedName}&rGoX=${lon}&rGoY=${lat}`
+          ).catch(_e =>
+            toast2Seconds(
+              Config.i18n('toastMessageInstall', [iosMapsList[buttonIndex]])
+            )
+          )
+        } else if (buttonIndex === 4) {
+          openGoogleMapIOS(4)
+        }
+      }
+    )
+  }
+
+  const openGoogleMapIOS = (btnIndex: number) => {
+    if (!store) {
+      return
+    }
+    const {
+      location: {latitude: lat, longitude: lon}
+    } = store
+
+    Linking.openURL(
+      `https://maps.google.com/?q=loc:${lat},+${lon}+(${getEncodeName()}))&api=1`
+    ).catch(_e =>
+      toast2Seconds(Config.i18n('toastMessageInstall', [iosMapsList[btnIndex]]))
+    )
+  }
+
   const setVisibleDirectionAndroid = (val: boolean) => {
     setDirectionAndroidModal(val)
   }
 
   Config.log(3, 'StoreOffers: render.')
   if (store) {
-    const storeWithMethods = new StoreMethods(store)
     return (
       <View style={Styles.common.mainContainer}>
         {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
@@ -132,7 +204,7 @@ const StoreOffers = (props: Props) => {
                       <TouchableOpacity
                         style={styles.optionBtn}
                         onPress={() => {
-                          getDirectionAndroid(index, store)
+                          getDirectionAndroid(index)
                         }}
                         key={index}>
                         <DGText style={{color: Styles.colors.textBlue}}>
@@ -164,6 +236,10 @@ const StoreOffers = (props: Props) => {
             refreshToggle={props.refreshToggle}
             navigation={props.navigation}
             refreshing={false}
+            getDirectionAndroid={getDirectionAndroid}
+            getDirectionIOS={getDirectionIOS}
+            openGoogleMapIOS={openGoogleMapIOS}
+            setVisibleDirectionAndroid={setVisibleDirectionAndroid}
           />
         )}
       </View>

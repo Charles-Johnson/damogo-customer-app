@@ -14,9 +14,23 @@ type Props = {
   refreshList: () => void
   navigation: offersNavigation
   refreshing: boolean
+  getDirectionAndroid: (index: number) => void
+  openGoogleMapIOS: (index: number) => void
+  getDirectionIOS: () => void
+  setVisibleDirectionAndroid: (bool: boolean) => void
 }
 const StoreDetails = (props: Props) => {
-  const {store, refreshToggle, refreshList, navigation, refreshing} = props
+  const {
+    store,
+    refreshToggle,
+    refreshList,
+    navigation,
+    refreshing,
+    getDirectionAndroid,
+    getDirectionIOS,
+    openGoogleMapIOS,
+    setVisibleDirectionAndroid
+  } = props
   const offers = [
     ...store.unsoldOffers,
     ...store.reservedOffers,
@@ -57,7 +71,18 @@ const StoreDetails = (props: Props) => {
         extraData={refreshToggle} // Have the FlatList watch this for refresh.
         onRefresh={refreshList} // For pull-down refreshing.
         refreshing={refreshing}
-        ListHeaderComponent={prop => <FlatListHeader {...prop} store={store} />} // To have the store details scroll up, along with the list.
+        ListHeaderComponent={() => {
+          return (
+            <FlatListHeader
+              store={store}
+              navigation={navigation}
+              getDirectionIOS={getDirectionIOS}
+              getDirectionAndroid={getDirectionAndroid}
+              openGoogleMapIOS={openGoogleMapIOS}
+              setVisibleDirectionAndroid={setVisibleDirectionAndroid}
+            />
+          )
+        }} // To have the store details scroll up, along with the list.
         ListFooterComponent={noOffersText}
       />
     </View>

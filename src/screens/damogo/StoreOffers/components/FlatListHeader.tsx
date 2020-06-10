@@ -11,19 +11,20 @@ import {
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'
 import Analytics from 'appcenter-analytics'
-import Favourites from 'src/components/Favourites'
+import FavouritesGL from 'src/components/FavouritesGL'
 import Styles from 'src/config/Styles'
 import {Store} from 'src/apollo/generated'
 import {offersNavigation} from './StoreOffers'
+import StoreMethods from 'src/helpers/StoreMethods'
+import {phoneLinkHandlerGL} from 'src/services/PhoneLink'
 
 type Props = {
-  store: Store | undefined
+  store: Store
   navigation: offersNavigation
-  getDirectionAndroid: any
-  openGoogleMapIOS: any
-  setVisibleDirectionAndroid: any
-  getDirectionIOS: any
-  phoneLinkHandler: any
+  getDirectionAndroid: (index: number) => void
+  openGoogleMapIOS: (index: number) => void
+  setVisibleDirectionAndroid: (bool: boolean) => void
+  getDirectionIOS: () => void
 }
 const FlatListHeader = (props: Props) => {
   const {
@@ -32,8 +33,7 @@ const FlatListHeader = (props: Props) => {
     getDirectionAndroid,
     openGoogleMapIOS,
     setVisibleDirectionAndroid,
-    getDirectionIOS,
-    phoneLinkHandler
+    getDirectionIOS
   } = props
   console.log('prop ', props)
   // Ratings
@@ -42,11 +42,11 @@ const FlatListHeader = (props: Props) => {
   const percentStars = Math.round((rating / 5) * 10) * 10 + '%' // Rounded to the nearest 10's %
   let descriptionWrapper: JSX.Element | null = null
   const store_id = (store && store.id) || ''
-  // if (store && store.description) {
-  //   descriptionWrapper = (
-  //     <DGText style={styles.descriptionText}>{store.description}</DGText>
-  //   )
-  // }
+  if (store && store.description) {
+    descriptionWrapper = (
+      <DGText style={styles.descriptionText}>{store.description}</DGText>
+    )
+  }
   const isIndonesianStore = store && store.country.cca2 === 'ID'
   // Store pic or default pic.
   const storePic =
@@ -114,10 +114,7 @@ const FlatListHeader = (props: Props) => {
             </DGText>
           </View>
         </View>
-        <View style={styles.timesWrapper}>
-          {/* <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
-                          <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText> */}
-        </View>
+
         <View style={styles.ratingAndFavsWrapper}>
           <View style={styles.ratingWrapper}>
             <DGText style={styles.ratingStars}>
@@ -135,11 +132,11 @@ const FlatListHeader = (props: Props) => {
             </DGText>
           </View>
           <View style={styles.favoritesWrapper}>
-            {/* <Favourites
+            <FavouritesGL
               style={styles.favorites}
               store={store}
               simpleWord={true}
-            /> */}
+            />
           </View>
         </View>
       </View>
@@ -149,12 +146,12 @@ const FlatListHeader = (props: Props) => {
           onPress={() => {
             if (isIndonesianStore) {
               Platform.OS === 'android'
-                ? getDirectionAndroid(2, store)
-                : openGoogleMapIOS(store, 4)
+                ? getDirectionAndroid(2)
+                : openGoogleMapIOS(4)
             } else {
               Platform.OS === 'android'
                 ? setVisibleDirectionAndroid(true)
-                : getDirectionIOS(store)
+                : getDirectionIOS()
             }
           }}>
           <DGText style={{fontFamily: Styles.fonts.awesomeSolid, fontSize: 20}}>
@@ -175,39 +172,36 @@ const FlatListHeader = (props: Props) => {
             Config.newStoreId = (store && store.id) || -1
             navigation.navigate('DamogoNav', {screen: 'StoresMap'})
           }}>
-          {/* <View style={styles.distanceWrapper}>
+          <View style={styles.distanceWrapper}>
             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
             <DGText>
-              {store.distance.toFixed(1)}
+              {new StoreMethods(store).getDistance().toFixed(1)}
               {Config.i18n('storeDistance')}
             </DGText>
-          </View> */}
-          {/* <DGText style={styles.postalAddressText}>
-            {store.postal_address}
-          </DGText> */}
+          </View>
+          <DGText style={styles.postalAddressText}>
+            {store.postalAddress || ''}
+          </DGText>
         </TouchableOpacity>
         <View style={styles.midRight}>
-          {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
-          {/* {(() => {
-            const {phone_num} = store
+          {(() => {
+            const {phoneNumber} = store
             return (
-              phone_num && (
+              phoneNumber && (
                 <TouchableOpacity
                   style={{flex: 1, justifyContent: 'center'}}
-                  onPress={() => phoneLinkHandler(phone_num, store)}>
+                  onPress={() => phoneLinkHandlerGL(phoneNumber, store)}>
                   <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
                 </TouchableOpacity>
               )
             )
-          })()} */}
+          })()}
 
-          {/* <DGText style={styles.homepage}>{this.store.homepage}</DGText> */}
-
-          {/* <TouchableOpacity
+          <TouchableOpacity
             style={{flex: 1, justifyContent: 'center'}}
-            onPress={() => linkingHandlerApps(store.homepage)}>
-            {detectSNS(store.homepage)}
-          </TouchableOpacity> */}
+            onPress={() => linkingHandlerApps(store.websiteOrSnsUrl || '')}>
+            {detectSNS(store.websiteOrSnsUrl || '')}
+          </TouchableOpacity>
         </View>
       </View>
       {descriptionWrapper}

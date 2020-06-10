@@ -5,12 +5,12 @@ import {toStr} from 'src/utils/stringUtils'
 import {get2D, toNumber} from 'src/utils/numberUtils'
 
 class StoreMethods {
-  store: Store
-  constructor(store: Store) {
+  store: Store | undefined
+  constructor(store: Store | undefined) {
     this.store = store
   }
   displayOpeningTime() {
-    const {unsoldOfferStats} = this.store
+    const unsoldOfferStats = this.store && this.store.unsoldOfferStats
 
     const start =
       unsoldOfferStats &&
@@ -31,12 +31,12 @@ class StoreMethods {
     )
     const timeRange = `${pickUpTimeStart} - ${pickUpTimeEnd}`
 
-    return this.store.category === 'SHARER'
+    return this.store && this.store.category === 'SHARER'
       ? Config.i18n('whatsappSharer')
       : timeRange
   }
   getDistance = () => {
-    const {location} = this.store
+    const location = this.store && this.store.location
     const calculated = distance(
       (location && location.latitude) || 0,
       (location && location.longitude) || 0,
@@ -48,7 +48,7 @@ class StoreMethods {
   displayPrice(price: number | null | undefined): string {
     const currencySymbol = Config.i18n(
       (() => {
-        switch (this.store.country.cca2) {
+        switch (this.store && this.store.country.cca2) {
           case 'KR':
             return 'koreanWon'
           case 'ID':
@@ -61,10 +61,12 @@ class StoreMethods {
     return Config.i18n('currencyFormat', [currencySymbol, toStr(price)])
   }
   displayName(): string {
-    if (this.store.country.cca2 === 'ID') {
+    if (this.store && this.store.country.cca2 === 'ID') {
       return this.store.name.latin || this.store.name.korean || ''
     } else {
-      return this.store.name.korean || this.store.name.latin || ''
+      return this.store
+        ? this.store.name.korean || this.store.name.latin || ''
+        : ''
     }
   }
 }
