@@ -4,13 +4,13 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import Styles from 'src/config/Styles'
 
-import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
+// For DamogoPlusNav
+import FreeItemsScreen from 'src/screens/damogoplus/FreeItems'
+import PaidItemsScreen from 'src/screens/damogoplus/PaidItems'
+import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
+import MessagesScreen from 'src/screens/damogoplus/Messages'
+import ItemsListScreen from 'src/screens/damogoplus/ItemsList'
 
-// For DamogoNav
-import AllStoresList from 'src/screens/damogo/AllStoresList'
-import StoresMap from 'src/screens/damogo/StoresMap'
-import AllFavorites from 'src/screens/damogo/AllFavoritesScreen'
-import AllReceipts from 'src/screens/damogo/AllReceiptsScreen'
 // import codePush from 'react-native-code-push'
 import StoreListActive from 'assets/svgs/stores-list-fill.svg'
 import StoreListInactive from 'assets/svgs/stores-list-line.svg'
@@ -23,11 +23,11 @@ import StoreInactive from 'assets/svgs/store-line.svg'
 import MoreIcon from 'assets/svgs/more-fill.svg'
 
 export type DamogoPlusTabNavParamList = {
-  AllStoresList: {}
-  StoresMap: {}
-  AllFavorites: {}
-  AllReceipts: {}
-  More: {}
+  FreeItemsScreen: {}
+  PaidItemsScreen: {}
+  ShareItemsScreen: {}
+  MessagesScreen: {}
+  ItemsListScreen: {}
 }
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 
@@ -45,35 +45,35 @@ const DamogoPlusNav = () => (
     screenOptions={({route}) => ({
       tabBarIcon: ({focused, color}): JSX.Element => {
         switch (route.name) {
-          case 'AllStoresList':
+          case 'FreeItemsScreen':
             return (
               <>
                 {focused ? <StoreListActive /> : <StoreListInactive />}
                 <Text style={getStyle(color)}>Gratis</Text>
               </>
             )
-          case 'StoresMap':
+          case 'PaidItemsScreen':
             return (
               <>
                 {focused ? <MapActive /> : <MapInactive />}
                 <Text style={getStyle(color)}>Berbayar</Text>
               </>
             )
-          case 'AllFavorites':
+          case 'ShareItemsScreen':
             return (
               <>
                 {focused ? <FavouriteActive /> : <FavouriteInactive />}
                 <Text style={getStyle(color)}>Bagikan</Text>
               </>
             )
-          case 'AllReceipts':
+          case 'MessagesScreen':
             return (
               <>
                 {focused ? <StoreActive /> : <StoreInactive />}
                 <Text style={getStyle(color)}>Obrolan</Text>
               </>
             )
-          case 'More':
+          case 'ItemsListScreen':
             return (
               <>
                 <MoreIcon />
@@ -83,11 +83,11 @@ const DamogoPlusNav = () => (
         }
       }
     })}>
-    <TabNav.Screen name="AllStoresList" component={AllStoresList} />
-    <TabNav.Screen name="StoresMap" component={StoresMap} />
-    <TabNav.Screen name="AllFavorites" component={AllFavorites} />
-    <TabNav.Screen name="AllReceipts" component={AllReceipts} />
-    <TabNav.Screen name="More" component={SideDrawer} />
+    <TabNav.Screen name="FreeItemsScreen" component={FreeItemsScreen} />
+    <TabNav.Screen name="PaidItemsScreen" component={PaidItemsScreen} />
+    <TabNav.Screen name="ShareItemsScreen" component={ShareItemsScreen} />
+    <TabNav.Screen name="MessagesScreen" component={MessagesScreen} />
+    <TabNav.Screen name="ItemsListScreen" component={ItemsListScreen} />
   </TabNav.Navigator>
 )
 export default DamogoPlusNav
