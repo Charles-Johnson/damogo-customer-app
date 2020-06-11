@@ -2,8 +2,8 @@ import React from 'react'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 
-import HomeNavHeader from 'src/components/HomeNavHeader'
-import FilterIcon from 'assets/svgs/equalizer-line.svg'
+import MainHeader from 'src/components/MainHeader'
+import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
 import {View, StyleSheet} from 'react-native'
 import DGText from 'src/components/DGText'
@@ -11,7 +11,7 @@ import DGText from 'src/components/DGText'
 const FreeItems = () => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-      <HomeNavHeader
+      <MainHeader
         leftIcon={<SearchIcon />}
         rightIcon={<FilterIcon onPress={() => {}} />}
         onChangeText={() => {}}

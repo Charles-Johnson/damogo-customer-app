@@ -8,7 +8,7 @@ import {Store} from 'src/damogo-models'
 
 import StoreItem from 'src/components/StoreItem'
 import HomeNavHeader from 'src/components/HomeNavHeader'
-import FilterIcon from 'assets/svgs/equalizer-line.svg'
+import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
 import Covid19SafetyLink from 'src/damogo-ui/Covid19SafetyLink'
 import {View, FlatList, StyleSheet} from 'react-native'
