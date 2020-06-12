@@ -4,14 +4,15 @@ import Config from 'src/config/Config'
 
 import MainHeader from 'src/components/MainHeader'
 import SearchIcon from 'assets/svgs/search.svg'
-import {View, StyleSheet} from 'react-native'
-import DGText from 'src/components/DGText'
+import {View, StyleSheet, ScrollView} from 'react-native'
 import ItemsCategory, {CategoryObject} from 'src/components/ItemsCategory'
 
 import Cosmetic from 'assets/svgs/cat-cosmetic.svg'
 import Education from 'assets/svgs/cat-education.svg'
 import Electronic from 'assets/svgs/cat-electronic.svg'
 import Forniture from 'assets/svgs/cat-forniture.svg'
+import ItemsFlatlist from 'src/components/ItemsFlatlist'
+import {FakeDataObject} from '../FreeItemsScreen'
 
 const categories: CategoryObject[] = [
   {
@@ -31,7 +32,10 @@ const categories: CategoryObject[] = [
     icon: Education
   }
 ]
-const FreeItems = () => {
+type Props = {
+  data: FakeDataObject[]
+}
+const FreeItems = ({data}: Props) => {
   const [activeCategory, setActiveCategory] = useState<string>(
     () => categories[0].name
   )
@@ -43,12 +47,14 @@ const FreeItems = () => {
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
       />
-      <ItemsCategory
-        categories={categories}
-        activeCategory={activeCategory}
-        setActiveCategory={setActiveCategory}
-      />
-      <DGText>FreeItems Screen With Header</DGText>
+      <ScrollView style={{width: '100%'}}>
+        <ItemsCategory
+          categories={categories}
+          activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
+        />
+        <ItemsFlatlist data={data} />
+      </ScrollView>
     </View>
   )
 }
@@ -57,5 +63,11 @@ export default FreeItems
 const styles = StyleSheet.create({
   mainContainer: {
     // backgroundColor: 'rgb(240, 255, 255)'
+  },
+  selectedTitle: {
+    width: '92%',
+    fontWeight: 'bold',
+    fontSize: 18,
+    lineHeight: 24
   }
 })

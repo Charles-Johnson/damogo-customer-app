@@ -9,9 +9,9 @@ import Config from '../config/Config'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {useSafeArea} from 'react-native-safe-area-context'
 import Home from 'assets/svgs/home-white.svg'
-import Location from 'assets/svgs/location-icon-white.svg'
 import Arrow from 'assets/svgs/arrow-white.svg'
 import FilterIcon from 'src/components/svg/FilterIcon'
+import LocationIcon from 'src/components/svg/Location'
 
 type Props = {
   leftIcon?: ReactElement
@@ -46,7 +46,7 @@ const MainHeader = (props: Props) => {
         </TouchableOpacity>
         <View style={styles.navSection}>
           <TouchableOpacity style={styles.navSectionRow}>
-            <Location />
+            <LocationIcon fill="#FFF" />
             <DGText style={[styles.navText]}> Location</DGText>
           </TouchableOpacity>
           <TouchableOpacity style={styles.navSectionRow}>
