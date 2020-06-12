@@ -1,12 +1,6 @@
 import React from 'react'
 import DGText from './DGText'
-import {
-  View,
-  StyleSheet,
-  FlatList,
-  ListRenderItemInfo,
-  TouchableOpacity
-} from 'react-native'
+import {View, StyleSheet, FlatList, TouchableOpacity} from 'react-native'
 import Styles from 'src/config/Styles'
 import {SvgProps} from 'react-native-svg'
 export type CategoryObject = {
@@ -20,9 +14,10 @@ type Props = {
 }
 const ItemsCategory = (props: Props) => {
   const {activeCategory, setActiveCategory} = props
-  const renderListItem = (obj: ListRenderItemInfo<CategoryObject>) => {
-    const {name, icon: Icon} = obj.item
+  const renderListItem = (item: CategoryObject) => {
+    const {name, icon: Icon} = item
     const isActive = activeCategory === name
+
     return (
       <TouchableOpacity
         style={[styles.itemStyle, isActive && {borderColor: '#15B9FE'}]}
@@ -34,6 +29,7 @@ const ItemsCategory = (props: Props) => {
       </TouchableOpacity>
     )
   }
+
   return (
     <View style={styles.container}>
       <View style={styles.topBg} />
@@ -43,13 +39,10 @@ const ItemsCategory = (props: Props) => {
         <FlatList
           style={styles.flatList}
           data={props.categories}
-          renderItem={obj => renderListItem(obj)}
+          renderItem={({item}) => renderListItem(item)}
           keyExtractor={item => item.name}
           horizontal={true}
           showsHorizontalScrollIndicator={false}
-          // extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
-          // onRefresh={() => this.refreshList()} // For pull-down refreshing.
-          // refreshing={this.state.refreshing}
         />
       </View>
     </View>
