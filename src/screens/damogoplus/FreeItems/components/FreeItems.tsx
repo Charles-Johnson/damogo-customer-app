@@ -3,7 +3,6 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 
 import MainHeader from 'src/components/MainHeader'
-import SearchIcon from 'assets/svgs/search.svg'
 import {View, StyleSheet, ScrollView} from 'react-native'
 import ItemsCategory, {CategoryObject} from 'src/components/ItemsCategory'
 
@@ -13,6 +12,7 @@ import Electronic from 'assets/svgs/cat-electronic.svg'
 import Forniture from 'assets/svgs/cat-forniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
 import {FakeDataObject} from '../FreeItemsScreen'
+import SearchIcon from 'src/components/svg/SearchIcon'
 
 const categories: CategoryObject[] = [
   {
@@ -42,7 +42,7 @@ const FreeItems = ({data}: Props) => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
-        leftIcon={<SearchIcon />}
+        leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
         onChangeText={() => {}}
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
