@@ -18,7 +18,7 @@ import Styles from '../config/Styles'
 import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
-import FilterIcon from '../../assets/svgs/equalizer-line.svg'
+import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
 import {StoreType} from '../damogo-models/utils'
