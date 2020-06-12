@@ -6,6 +6,7 @@ import MainHeader from 'src/components/MainHeader'
 import SearchIcon from 'assets/svgs/search.svg'
 import {View, StyleSheet} from 'react-native'
 import DGText from 'src/components/DGText'
+import ItemsCategory from 'src/components/ItemsCategory'
 
 const FreeItems = () => {
   return (
@@ -16,6 +17,7 @@ const FreeItems = () => {
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
       />
+      <ItemsCategory />
       <DGText>FreeItems Screen With Header</DGText>
     </View>
   )
