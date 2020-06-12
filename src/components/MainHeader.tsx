@@ -49,10 +49,9 @@ const MainHeader = (props: Props) => {
             <Location />
             <DGText style={[styles.navText]}> Location</DGText>
           </TouchableOpacity>
-          <TouchableOpacity>
-            <DGText style={styles.navText}>
-              Kec. Mertoyudan, Magelang <Arrow />
-            </DGText>
+          <TouchableOpacity style={styles.navSectionRow}>
+            <DGText style={styles.navText}>Kec. Mertoyudan, Magelang</DGText>
+            <Arrow style={styles.arrowIconStyle} />
           </TouchableOpacity>
         </View>
         <TouchableOpacity>
@@ -171,5 +170,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'row',
     alignItems: 'center'
-  }
+  },
+  arrowIconStyle: {marginLeft: 5, marginTop: 5}
 })
