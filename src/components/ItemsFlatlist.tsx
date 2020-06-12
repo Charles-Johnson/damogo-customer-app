@@ -6,6 +6,7 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import LocationIcon from './svg/Location'
 import Star from 'assets/svgs/star-yellow.svg'
+import Bookmark from 'assets/svgs/bookmark.svg'
 
 type Props = {
   data: FakeDataObject[]
@@ -40,6 +41,13 @@ const ItemsCategory = (props: Props) => {
             <DGText style={[styles.itemText]}>{item.distance}</DGText>
           </View>
         </View>
+        <View style={styles.freeLabelStyle}>
+          <DGText style={styles.freeLabelText}>Gratis</DGText>
+        </View>
+        <TouchableOpacity style={styles.bookmarkWrapper}>
+          <Bookmark />
+          <DGText style={styles.bookmarkCount}>2</DGText>
+        </TouchableOpacity>
       </TouchableOpacity>
     )
   }
@@ -113,5 +121,34 @@ const styles = StyleSheet.create({
   itemFlex: {flexDirection: 'row', alignItems: 'center'},
   miniIconStyle: {
     marginRight: 4
+  },
+  freeLabelStyle: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    backgroundColor: Styles.colors.medBlue1,
+    height: 25,
+    width: 80,
+    borderTopEndRadius: 10,
+    borderBottomLeftRadius: 10
+  },
+  freeLabelText: {
+    textAlign: 'center',
+    lineHeight: 22,
+    fontWeight: '600',
+    fontSize: 15,
+    color: '#FFF'
+  },
+  bookmarkWrapper: {
+    right: 10,
+    position: 'absolute',
+    top: '45%',
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  bookmarkCount: {
+    fontSize: 15,
+    color: '#AAAAAA',
+    marginLeft: 5
   }
 })
