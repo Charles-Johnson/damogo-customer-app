@@ -9,7 +9,7 @@ import Config from '../config/Config'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {useSafeArea} from 'react-native-safe-area-context'
 
-type Props = {
+export type HomeNavHeaderProps = {
   leftIcon?: ReactElement
   rightIcon?: ReactElement
   inputValue?: string
@@ -25,7 +25,7 @@ type Props = {
   onEndEditing?: () => void
 }
 
-const HomeNavHeader = (props: Props) => {
+const HomeNavHeader = (props: HomeNavHeaderProps) => {
   const {
     onChangeText,
     onEndEditing,
