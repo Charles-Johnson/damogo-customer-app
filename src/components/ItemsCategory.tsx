@@ -41,7 +41,10 @@ const ItemsCategory = (props: Props) => {
           styles.boxWithShadow,
           {width: props.innerContentWidth || Styles.common.innerContentWidth}
         ]}>
-        <DGText style={styles.boxTitle}>Pilih kategori</DGText>
+        <View style={styles.boxTextsWrapper}>
+          <DGText style={styles.boxTitle}>Pilih kategori</DGText>
+          <DGText style={styles.boxText}>Kembali</DGText>
+        </View>
         <FlatList
           style={styles.flatList}
           data={props.categories}
@@ -110,10 +113,21 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginBottom: -10
   },
+  boxTextsWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
   boxTitle: {
     fontWeight: '600',
     fontSize: 18,
     lineHeight: 24,
     marginLeft: 10
+  },
+  boxText: {
+    color: '#AAAAAA',
+    fontWeight: 'bold',
+    fontSize: 15,
+    marginRight: 5
   }
 })
