@@ -30,6 +30,7 @@ import {Navigation} from './StoreOffers'
 import {UnitOptions} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
 import QRModal from './common/QRModal'
+import {updateLink} from './common/updateLink'
 
 type Props = {
   navigation: Navigation<
@@ -907,17 +908,21 @@ export default class OfferDetail extends React.Component<Props, State> {
   }
   indonesianBuyButton() {
     return (
-      <DGText>
-        {Config.i18n('updateForIndonesianPayment', [
+      <DGButton
+        style={{width: '80%', height: '50%'}}
+        textStyle={{textAlign: 'center'}}
+        text={Config.i18n('updateForIndonesianPayment', [
           Platform.OS === 'android' ? 'Google Play' : 'App Store'
         ])}
-      </DGText>
+        onPress={updateLink}
+      />
     )
   }
   getFreeOfferButton(offer: Offer) {
     return (
       <DGButton
         style={styles.productBuyButton}
+        textStyle={{textAlign: 'center'}}
         text={Config.i18n('getForFree')}
         onPress={() => {
           this.setState({refreshing: true})
