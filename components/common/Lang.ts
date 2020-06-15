@@ -391,7 +391,10 @@ const lang: {
     likeTab: 'Favorites',
     purchaseTab: 'Receipts',
     moreTitle: 'More',
-    searchPlaceholder: 'Search by restaurant or food name'
+    searchPlaceholder: 'Search by restaurant or food name',
+    updateForIndonesianPayment:
+      'You can now pay through the app. Please update to the latest version through {{0}}.',
+    getForFree: 'GET FOR FREE'
   },
   ko: {
     whatsappSharer: '전담 자원 봉사자 만 수령',
@@ -1471,6 +1474,8 @@ export type SimpleKey =
   | 'actionSheetTMap'
   | 'actionSheetGoogleMap'
   | 'whatsappSharer'
+  | 'updateForIndonesianPayment'
+  | 'getForFree'
 export type ArrayKey = 'dayOfTheWeek'
 export type UnitOptions =
   | 'grams'

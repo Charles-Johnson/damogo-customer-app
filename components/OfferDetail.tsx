@@ -6,7 +6,8 @@ import {
   ScrollView,
   Dimensions,
   Image,
-  Alert
+  Alert,
+  Platform
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
@@ -257,21 +258,7 @@ export default class OfferDetail extends React.Component<Props, State> {
 
   buySuccess = () => {
     Config.log(3, 'OfferDetail: buySuccess.')
-    // this.setState({ refreshing: true, });
     Analytics.trackEvent('Buy Success')
-
-    // Order payment will be called directly from the payment gateway.
-    // We just need to make sure the order is fully paid.
-    // ApiConn.createPayment(
-    //     payObj.MOID,
-    //     payObj.PayMethod,
-    //     payObj.Amt,
-    //     payObj.TID,
-    //     payObj.AuthDate,
-    //     payObj.AuthCode,
-    //     payObj.ResultCode + ": " + payObj.ResultMsg,
-    //     JSON.stringify(payObj)
-    // )
     ApiConn.checkFullPayment(this.receipt_code)
       .then(result => {
         Config.log(
@@ -365,98 +352,70 @@ export default class OfferDetail extends React.Component<Props, State> {
             Analytics.trackEvent('Reserve item', {
               store: offer.store.store_name
             })
-            if (Config.sessionToken !== '') {
-              ApiConn.createOrder(
-                offer.store.store_id,
-                offer.product_id,
-                this.state.offer_qty,
-                offer.sale_price,
-                offer.store.distance.toFixed(1),
-                Config.convertISO8601ToSQLDate(offer.sell_by_date)
-              )
-                .then(result => {
-                  this.receipt_code = result
-                  this.setState({refreshing: false})
-                  this.getOfferDetail() // Get the info again, and refresh display!
+            this.createOrder(
+              offer,
+              result => {
+                this.receipt_code = result
+                this.setState({refreshing: false})
+                this.getOfferDetail() // Get the info again, and refresh display!
 
-                  if (this.navigationParams.type === 'BROWSE') {
-                    this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
-                    this.props.navigation.replace('OfferDetail', {
-                      // for displaying receipt after purchase, later on receipt will be different screen anyway
-                      type: 'RECEIPT',
-                      receipt_code: this.receipt_code
-                    })
-                  }
-                })
-                .catch(error => {
-                  Config.log(
-                    1,
-                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
-                    error,
-                    typeof error
-                  )
-                  Analytics.trackEvent('ERROR', {
-                    'reserveButtonPressed: createOrder': JSON.stringify(error)
+                if (this.navigationParams.type === 'BROWSE') {
+                  this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+                  this.props.navigation.replace('OfferDetail', {
+                    // for displaying receipt after purchase, later on receipt will be different screen anyway
+                    type: 'RECEIPT',
+                    receipt_code: this.receipt_code
                   })
+                }
+              },
+              error => {
+                Config.log(
+                  1,
+                  'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
+                  error,
+                  typeof error
+                )
+                Analytics.trackEvent('ERROR', {
+                  'reserveButtonPressed: createOrder': JSON.stringify(error)
+                })
 
-                  this.setState({refreshing: false})
+                this.setState({refreshing: false})
 
-                  try {
-                    const errObj = JSON.parse(error)
+                try {
+                  const errObj = JSON.parse(error as string)
 
-                    if (errObj.message === 'INSUFFICENT_ITEMS') {
-                      Alert.alert(
-                        Config.i18n('alertOrderErrorTitle'),
-                        Config.i18n('alertInsufficientItemsText')
-                      )
-                    } else {
-                      Config.log(
-                        5,
-                        'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
-                      )
-                    }
-                  } catch (err) {
+                  if (errObj.message === 'INSUFFICENT_ITEMS') {
+                    Alert.alert(
+                      Config.i18n('alertOrderErrorTitle'),
+                      Config.i18n('alertInsufficientItemsText')
+                    )
+                  } else {
                     Config.log(
                       5,
-                      'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+                      'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
                     )
                   }
-                })
-            } else {
-              Config.promptForLogin()
-              this.setState({refreshing: false})
-            }
+                } catch (err) {
+                  Config.log(
+                    5,
+                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+                  )
+                }
+              }
+            )
           }
         }
       ]
     )
   }
 
-  buyButtonPressed(inType: 0 | 1, offer: Offer) {
-    Analytics.trackEvent('Buy button', {
-      type:
-        inType === 0
-          ? 'Korean FirstData'
-          : inType === 1
-          ? 'Foreign FirstData'
-          : 'TBD'
-    })
-    if (Config.sessionToken !== '') {
-      Config.log(
-        3,
-        'OfferDetail: buyButtonPressed: this.offer.sell_by_date:',
-        offer.sell_by_date
-      )
-
-      // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
-      //     [
-      //         { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
-      //         {
-      //             text: Config.i18n("alertOk"), onPress: () => {
-      this.setState({refreshing: true})
-
+  createOrder(
+    offer: Offer,
+    thenHandler: (receipt_code: string) => void,
+    catchHandler: (e: Error | string) => void
+  ) {
+    if (Config.sessionToken) {
       const total_price = this.state.offer_qty * offer.sale_price
-
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
       ApiConn.createOrder(
@@ -467,120 +426,138 @@ export default class OfferDetail extends React.Component<Props, State> {
         offer.store.distance.toFixed(1),
         Config.convertISO8601ToSQLDate(offer.sell_by_date)
       )
-        .then(result => {
-          Config.log(
-            3,
-            'OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:',
-            result
-          )
-
-          this.receipt_code = result
-
-          // For debug purposes, we're incuding the ability to enter a fake payment and continue.
-          if (Config.PAYMENT_MODE === 'SKIP') {
-            const payObj = {
-              MOID: this.receipt_code,
-              PayMethod: 'SKIP',
-              Amt: total_price,
-              TID: '12345abcde',
-              AuthDate: Config.formatISODate(),
-              AuthCode: '12345abcde',
-              ResultCode: '200',
-              ResultMsg: 'SUCCESS'
-            }
-
-            ApiConn.createPayment(
-              payObj.MOID,
-              payObj.PayMethod as 'SKIP',
-              payObj.Amt,
-              payObj.TID as '12345abcde',
-              payObj.AuthDate,
-              payObj.AuthCode as '12345abcde',
-              payObj.ResultCode + ': ' + payObj.ResultMsg,
-              JSON.stringify(payObj)
-            )
-              .then(result => {
-                Config.log(
-                  5,
-                  'OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:',
-                  result
-                )
-                this.buySuccess()
-              })
-              .catch(error => {
-                Analytics.trackEvent('ERROR', {
-                  'buyButtonPressed: createPayment': JSON.stringify(error)
-                })
-                Config.log(
-                  1,
-                  'OfferDetail: buyButtonPressed: createPayment: CATCH: error:',
-                  error,
-                  typeof error
-                )
-              })
-          } else {
-            const newOrder = {
-              offer_qty: this.state.offer_qty,
-              product_name: offer.product_name,
-              total_price: total_price,
-              receipt_code: this.receipt_code,
-              cust_name: Config.profile && Config.profile.name,
-              cust_phone: Config.profile && Config.profile.phone,
-              cust_email: Config.profile && Config.profile.email,
-              store_name: offer.store.store_name,
-              store_id: offer.store.store_id,
-              product_id: offer.product_id
-            }
-
-            this.props.navigation.navigate('DGFirstData', {
-              order: newOrder,
-              type: inType,
-              success: this.buySuccess,
-              failure: this.buyFailure
-            })
-          }
-        })
-        .catch(error => {
-          Config.log(
-            1,
-            'OfferDetail: buyButtonPressed: createOrder: CATCH: error:',
-            error,
-            typeof error
-          )
-          Analytics.trackEvent('ERROR', {
-            'buyButtonPressed: createOrder': JSON.stringify(error)
-          })
-
-          this.setState({refreshing: false})
-
-          try {
-            const errObj = JSON.parse(error)
-
-            if (errObj.message === 'INSUFFICENT_ITEMS') {
-              Alert.alert(
-                Config.i18n('alertOrderErrorTitle'),
-                Config.i18n('alertInsufficientItemsText')
-              )
-            } else {
-              Config.log(
-                5,
-                'OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.'
-              )
-            }
-          } catch (err) {
-            Config.log(
-              5,
-              'OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
-            )
-          }
-        })
-      //             }
-      //         },
-      //     ]
-      // );
+        .then(thenHandler)
+        .catch(catchHandler)
     } else {
       Config.promptForLogin()
     }
+  }
+
+  buyButtonPressed(inType: 0 | 1, offer: Offer) {
+    this.setState({refreshing: true})
+    Analytics.trackEvent('Buy button', {
+      type:
+        inType === 0
+          ? 'Korean FirstData'
+          : inType === 1
+          ? 'Foreign FirstData'
+          : 'TBD'
+    })
+    Config.log(
+      3,
+      'OfferDetail: buyButtonPressed: this.offer.sell_by_date:',
+      offer.sell_by_date
+    )
+    this.createOrder(
+      offer,
+      receipt_code => {
+        Config.log(
+          3,
+          'OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:',
+          receipt_code
+        )
+
+        this.receipt_code = receipt_code
+        const total_price = this.state.offer_qty * offer.sale_price
+        // For debug purposes, we're incuding the ability to enter a fake payment and continue.
+        if (Config.PAYMENT_MODE === 'SKIP') {
+          const payObj = {
+            MOID: this.receipt_code,
+            PayMethod: 'SKIP',
+            Amt: total_price,
+            TID: '12345abcde',
+            AuthDate: Config.formatISODate(),
+            AuthCode: '12345abcde',
+            ResultCode: '200',
+            ResultMsg: 'SUCCESS'
+          }
+
+          ApiConn.createPayment(
+            payObj.MOID,
+            payObj.PayMethod as 'SKIP',
+            payObj.Amt,
+            payObj.TID as '12345abcde',
+            payObj.AuthDate,
+            payObj.AuthCode as '12345abcde',
+            payObj.ResultCode + ': ' + payObj.ResultMsg,
+            JSON.stringify(payObj)
+          )
+            .then(result => {
+              Config.log(
+                5,
+                'OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:',
+                result
+              )
+              this.buySuccess()
+            })
+            .catch(error => {
+              Analytics.trackEvent('ERROR', {
+                'buyButtonPressed: createPayment': JSON.stringify(error)
+              })
+              Config.log(
+                1,
+                'OfferDetail: buyButtonPressed: createPayment: CATCH: error:',
+                error,
+                typeof error
+              )
+            })
+        } else {
+          const newOrder = {
+            offer_qty: this.state.offer_qty,
+            product_name: offer.product_name,
+            total_price,
+            receipt_code: this.receipt_code,
+            cust_name: Config.profile && Config.profile.name,
+            cust_phone: Config.profile && Config.profile.phone,
+            cust_email: Config.profile && Config.profile.email,
+            store_name: offer.store.store_name,
+            store_id: offer.store.store_id,
+            product_id: offer.product_id
+          }
+
+          this.props.navigation.navigate('DGFirstData', {
+            order: newOrder,
+            type: inType,
+            success: this.buySuccess,
+            failure: this.buyFailure
+          })
+        }
+      },
+      error => {
+        Config.log(
+          1,
+          'OfferDetail: buyButtonPressed: createOrder: CATCH: error:',
+          error,
+          typeof error
+        )
+        Analytics.trackEvent('ERROR', {
+          'buyButtonPressed: createOrder': JSON.stringify(error)
+        })
+
+        this.setState({refreshing: false})
+
+        try {
+          const errObj = JSON.parse(error as string)
+
+          if (errObj.message === 'INSUFFICENT_ITEMS') {
+            Alert.alert(
+              Config.i18n('alertOrderErrorTitle'),
+              Config.i18n('alertInsufficientItemsText')
+            )
+          } else {
+            Config.log(
+              5,
+              'OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.'
+            )
+          }
+        } catch (err) {
+          Config.log(
+            5,
+            'OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+          )
+        }
+      }
+    )
   }
   notifyShowModal = () => {
     Config.log(
@@ -797,27 +774,14 @@ export default class OfferDetail extends React.Component<Props, State> {
                   onPress={() => this.reserveButtonPressed(offer)}
                 />
               </View>
+            ) : offer.sale_price ? (
+              offer.store.cca2 === 'KR' ? (
+                this.koreanBuyButtons(offer)
+              ) : (
+                this.indonesianBuyButton()
+              )
             ) : (
-              <>
-                <View style={styles.productBuyButtonTitleWrapper}>
-                  <View style={styles.productBuyButtonTitleLines} />
-                  <DGText style={styles.productBuyButtonTitle}>
-                    {Config.i18n('buttonBuyTitle')}
-                  </DGText>
-                </View>
-                <View style={styles.productBuyButtonWrapper}>
-                  <DGButton
-                    style={styles.productBuyButton}
-                    text={Config.i18n('buttonBuyDomestic')}
-                    onPress={() => this.buyButtonPressed(0, offer)}
-                  />
-                  <DGButton
-                    style={styles.productBuyButton}
-                    text={Config.i18n('buttonBuyForeign')}
-                    onPress={() => this.buyButtonPressed(1, offer)}
-                  />
-                </View>
-              </>
+              this.getFreeOfferButton(offer)
             )}
           </View>
         </View>
@@ -915,6 +879,58 @@ export default class OfferDetail extends React.Component<Props, State> {
           </View>
         </View>
       </View>
+    )
+  }
+  koreanBuyButtons(offer: Offer) {
+    return (
+      <>
+        <View style={styles.productBuyButtonTitleWrapper}>
+          <View style={styles.productBuyButtonTitleLines} />
+          <DGText style={styles.productBuyButtonTitle}>
+            {Config.i18n('buttonBuyTitle')}
+          </DGText>
+        </View>
+        <View style={styles.productBuyButtonWrapper}>
+          <DGButton
+            style={styles.productBuyButton}
+            text={Config.i18n('buttonBuyDomestic')}
+            onPress={() => this.buyButtonPressed(0, offer)}
+          />
+          <DGButton
+            style={styles.productBuyButton}
+            text={Config.i18n('buttonBuyForeign')}
+            onPress={() => this.buyButtonPressed(1, offer)}
+          />
+        </View>
+      </>
+    )
+  }
+  indonesianBuyButton() {
+    return (
+      <DGText>
+        {Config.i18n('updateForIndonesianPayment', [
+          Platform.OS === 'android' ? 'Google Play' : 'App Store'
+        ])}
+      </DGText>
+    )
+  }
+  getFreeOfferButton(offer: Offer) {
+    return (
+      <DGButton
+        style={styles.productBuyButton}
+        text={Config.i18n('getForFree')}
+        onPress={() => {
+          this.setState({refreshing: true})
+          this.createOrder(
+            offer,
+            receipt_code => {
+              this.receipt_code = receipt_code
+              this.buySuccess()
+            },
+            () => this.buyFailure()
+          )
+        }}
+      />
     )
   }
   compareTime(timeOld: string, timeNew: string) {
