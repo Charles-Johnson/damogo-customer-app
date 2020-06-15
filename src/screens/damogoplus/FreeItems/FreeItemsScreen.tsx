@@ -1,5 +1,9 @@
 import React from 'react'
 import FreeItems from './components/FreeItems'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {DamogoPlusTabNavParamList, MainStackParamList} from 'src/navigation'
+import {StackNavigationProp} from '@react-navigation/stack'
 
 export type FakeDataObject = {
   uploader: string
@@ -93,10 +97,17 @@ const data: FakeDataObject[] = [
     favCount: 2
   }
 ]
-const FreeItemsScreen = () => {
+export type FreeItemsScreenNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<DamogoPlusTabNavParamList, 'FreeItemsScreen'>,
+  StackNavigationProp<MainStackParamList>
+>
+type Props = {
+  navigation: FreeItemsScreenNavigation
+}
+const FreeItemsScreen = ({navigation}: Props) => {
   // API fetching is done in this component and result data is passed to presentation component
 
-  return <FreeItems data={data} />
+  return <FreeItems data={data} navigation={navigation} />
 }
 
 export default FreeItemsScreen

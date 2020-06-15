@@ -11,7 +11,7 @@ import Education from 'assets/svgs/cat-education.svg'
 import Electronic from 'assets/svgs/cat-electronic.svg'
 import Forniture from 'assets/svgs/cat-forniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
-import {FakeDataObject} from '../FreeItemsScreen'
+import {FakeDataObject, FreeItemsScreenNavigation} from '../FreeItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
 
 const categories: CategoryObject[] = [
@@ -34,14 +34,16 @@ const categories: CategoryObject[] = [
 ]
 type Props = {
   data: FakeDataObject[]
+  navigation: FreeItemsScreenNavigation
 }
-const FreeItems = ({data}: Props) => {
+const FreeItems = ({data, navigation}: Props) => {
   const [activeCategory, setActiveCategory] = useState<string>(
     () => categories[0].name
   )
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
+        goBack={navigation.goBack}
         leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
         innerContentWidth={'92%'}
         onChangeText={() => {}}

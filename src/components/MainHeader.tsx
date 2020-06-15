@@ -26,6 +26,7 @@ type Props = {
   isWhiteBg?: boolean
   left?: 'search' | 'filter'
   right?: 'search' | 'filter'
+  goBack: () => void
   onChangeText?: (str: string) => void
   onEndEditing?: () => void
 }
@@ -36,7 +37,8 @@ const MainHeader = (props: Props) => {
     onEndEditing,
     inputValue = '',
     leftIcon,
-    rightIcon
+    rightIcon,
+    goBack
   } = props
   const {top: paddingTop} = useSafeArea()
   return (
@@ -46,7 +48,7 @@ const MainHeader = (props: Props) => {
           width: props.innerContentWidth || Styles.common.innerContentWidth
         }}>
         <View style={styles.upperRow}>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={goBack}>
             <Home />
           </TouchableOpacity>
           <View style={styles.navSection}>
