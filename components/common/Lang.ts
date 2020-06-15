@@ -393,7 +393,7 @@ const lang: {
     moreTitle: 'More',
     searchPlaceholder: 'Search by restaurant or food name',
     updateForIndonesianPayment:
-      'You can now pay through the app. Please update to the latest version through {{0}}.',
+      'Payments can now be made directly in the app. Please update to the latest version in {{0}} to continue.',
     getForFree: 'GET FOR FREE'
   },
   ko: {
@@ -1178,7 +1178,10 @@ const lang: {
     likeTab: 'Favorit',
     purchaseTab: 'Histori',
     moreTitle: 'Lainnya',
-    searchPlaceholder: 'Cari berdasar nama restoran atau item'
+    searchPlaceholder: 'Cari berdasar nama restoran atau item',
+    getForFree: 'Dapatkan Secara Gratis',
+    updateForIndonesianPayment:
+      'Sistem pembayaran saat ini sudah tersedia dalam app! Mohon untuk update versi terbaru di {{0}}.'
   }
 }
 
