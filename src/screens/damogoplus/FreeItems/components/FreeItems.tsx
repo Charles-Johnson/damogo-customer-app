@@ -43,6 +43,7 @@ const FreeItems = ({data}: Props) => {
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
         leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
+        innerContentWidth={'92%'}
         onChangeText={() => {}}
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
@@ -50,10 +51,11 @@ const FreeItems = ({data}: Props) => {
       <ScrollView style={{width: '100%'}}>
         <ItemsCategory
           categories={categories}
+          innerContentWidth="92%"
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
         />
-        <ItemsFlatlist data={data} />
+        <ItemsFlatlist data={data} innerContentWidth={'92%'} />
       </ScrollView>
     </View>
   )
@@ -63,11 +65,5 @@ export default FreeItems
 const styles = StyleSheet.create({
   mainContainer: {
     // backgroundColor: 'rgb(240, 255, 255)'
-  },
-  selectedTitle: {
-    width: '92%',
-    fontWeight: 'bold',
-    fontSize: 18,
-    lineHeight: 24
   }
 })

@@ -9,6 +9,7 @@ export type CategoryObject = {
 }
 type Props = {
   categories: CategoryObject[]
+  innerContentWidth?: string | number
   activeCategory: string
   setActiveCategory: (category: string) => void
 }
@@ -34,7 +35,12 @@ const ItemsCategory = (props: Props) => {
     <View style={styles.container}>
       <View style={styles.topBg} />
       <View style={styles.bottomBg} />
-      <View style={[styles.categoryBox, styles.boxWithShadow]}>
+      <View
+        style={[
+          styles.categoryBox,
+          styles.boxWithShadow,
+          {width: props.innerContentWidth || Styles.common.innerContentWidth}
+        ]}>
         <DGText style={styles.boxTitle}>Pilih kategori</DGText>
         <FlatList
           style={styles.flatList}
@@ -74,7 +80,6 @@ const styles = StyleSheet.create({
     right: 0
   },
   categoryBox: {
-    width: '92%',
     padding: 10,
     backgroundColor: '#FFFFFF',
     borderRadius: 10

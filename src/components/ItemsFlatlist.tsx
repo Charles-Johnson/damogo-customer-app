@@ -10,6 +10,7 @@ import Bookmark from 'assets/svgs/bookmark.svg'
 
 type Props = {
   data: FakeDataObject[]
+  innerContentWidth?: string | number
 }
 const ItemsCategory = (props: Props) => {
   const renderListItem = (item: FakeDataObject) => {
@@ -54,14 +55,19 @@ const ItemsCategory = (props: Props) => {
 
   return (
     <View style={styles.container}>
-      <DGText style={styles.mainTitle}>Pilih kategori</DGText>
-      <FlatList
-        style={styles.flatList}
-        data={props.data}
-        renderItem={({item}) => renderListItem(item)}
-        keyExtractor={item => item.uploader}
-        showsHorizontalScrollIndicator={false}
-      />
+      <View
+        style={{
+          width: props.innerContentWidth || Styles.common.innerContentWidth
+        }}>
+        <DGText style={styles.mainTitle}>Pilih kategori</DGText>
+        <FlatList
+          style={styles.flatList}
+          data={props.data}
+          renderItem={({item}) => renderListItem(item)}
+          keyExtractor={item => item.uploader}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
     </View>
   )
 }
@@ -74,7 +80,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5
   },
   flatList: {
-    width: '92%'
+    // width: '92%'
   },
   itemBoxStyle: {
     borderColor: '#D8D8D8',
@@ -92,10 +98,9 @@ const styles = StyleSheet.create({
   },
   mainTitle: {
     fontWeight: '600',
-    width: '92%',
+    // width: '92%',
     fontSize: 18,
-    lineHeight: 24,
-    marginLeft: 10
+    lineHeight: 24
   },
   pictureStyle: {
     height: 90,

@@ -114,6 +114,7 @@ class Styles {
   common = {
     mainContainer,
     mainBody,
+    innerContentWidth: '90%',
     filterWrapper: {
       width: '100%'
     },
