@@ -1,19 +1,71 @@
-import React from 'react'
-import {View, StyleSheet} from 'react-native'
-import DGText from 'src/components/DGText'
+import React, {useState} from 'react'
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
 
-const PaidItems = () => {
+import MainHeader from 'src/components/MainHeader'
+import {View, StyleSheet, ScrollView} from 'react-native'
+import ItemsCategory, {CategoryObject} from 'src/components/ItemsCategory'
+
+import Cosmetic from 'assets/svgs/cat-cosmetic.svg'
+import Education from 'assets/svgs/cat-education.svg'
+import Electronic from 'assets/svgs/cat-electronic.svg'
+import Forniture from 'assets/svgs/cat-forniture.svg'
+import ItemsFlatlist from 'src/components/ItemsFlatlist'
+import {FakeDataObject, FreeItemsScreenNavigation} from '../PaidItemsScreen'
+import SearchIcon from 'src/components/svg/SearchIcon'
+
+const categories: CategoryObject[] = [
+  {
+    name: 'Kosmetic',
+    icon: Cosmetic
+  },
+  {
+    name: 'Electronic',
+    icon: Electronic
+  },
+  {
+    name: 'Forniture',
+    icon: Forniture
+  },
+  {
+    name: 'Education',
+    icon: Education
+  }
+]
+type Props = {
+  data: FakeDataObject[]
+  navigation: FreeItemsScreenNavigation
+}
+const PaidItems = ({data, navigation}: Props) => {
+  const [activeCategory, setActiveCategory] = useState<string>(
+    () => categories[0].name
+  )
   return (
-    <View>
-      <DGText style={styles.text}>Paid Items Screen</DGText>
+    <View style={[Styles.common.mainContainer, styles.mainContainer]}>
+      <MainHeader
+        goBack={navigation.goBack}
+        leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
+        innerContentWidth={'92%'}
+        onChangeText={() => {}}
+        onEndEditing={() => {}}
+        inputValue={Config.filterSearch}
+      />
+      <ScrollView style={{width: '100%'}}>
+        <ItemsCategory
+          categories={categories}
+          innerContentWidth="92%"
+          activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
+        />
+        <ItemsFlatlist data={data} innerContentWidth={'92%'} />
+      </ScrollView>
     </View>
   )
 }
-
 export default PaidItems
+
 const styles = StyleSheet.create({
-  text: {
-    textAlign: 'center',
-    marginTop: 70
+  mainContainer: {
+    // backgroundColor: 'rgb(240, 255, 255)'
   }
 })

@@ -61,10 +61,10 @@ const ItemsCategory = (props: Props) => {
 export default ItemsCategory
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Styles.colors.medBlue1,
+    // backgroundColor: Styles.colors.medBlue1,
     width: '100%',
-    alignItems: 'center',
-    paddingVertical: 5
+    alignItems: 'center'
+    // paddingVertical: 5
   },
   topBg: {
     backgroundColor: Styles.colors.medBlue1,
