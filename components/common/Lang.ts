@@ -775,7 +775,10 @@ const lang: {
     signUpNamePlaceholder: '홍길동',
     signupButtonText: '회원 가입 및 로그인',
     signUpCheckFullName: '성명이 비면 안 됩니다',
-    signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
+    signUpCheckEmail: '유효한 이메일 주소를 입력하십시오',
+    getForFree: '무료로 받기',
+    updateForIndonesianPayment:
+      '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.'
   },
   id: {
     whatsappSharer: 'Hanya untuk dijemput oleh sukarelawan yang berdedikasi',
