@@ -13,6 +13,7 @@ import Forniture from 'assets/svgs/cat-forniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
 import {FakeDataObject, FreeItemsScreenNavigation} from '../FreeItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
+import SplitBackground from 'src/components/SplitBackground'
 
 const categories: CategoryObject[] = [
   {
@@ -51,12 +52,17 @@ const FreeItems = ({data, navigation}: Props) => {
         inputValue={Config.filterSearch}
       />
       <ScrollView style={{width: '100%'}}>
-        <ItemsCategory
-          categories={categories}
-          innerContentWidth="92%"
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
-        />
+        <SplitBackground
+          topBgColor={Styles.colors.medBlue1}
+          bottomBgColor={Styles.colors.lightGreyBackground}
+          innerContentWidth="92%">
+          <ItemsCategory
+            categories={categories}
+            innerContentWidth="92%"
+            activeCategory={activeCategory}
+            setActiveCategory={setActiveCategory}
+          />
+        </SplitBackground>
         <ItemsFlatlist data={data} innerContentWidth={'92%'} />
       </ScrollView>
     </View>

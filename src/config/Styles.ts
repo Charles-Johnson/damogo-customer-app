@@ -1,5 +1,4 @@
 import {ViewStyle, Dimensions} from 'react-native'
-import {color} from 'react-native-reanimated'
 const {height} = Dimensions.get('window')
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {

@@ -32,28 +32,19 @@ const ItemsCategory = (props: Props) => {
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topBg} />
-      <View style={styles.bottomBg} />
-      <View
-        style={[
-          styles.categoryBox,
-          styles.boxWithShadow,
-          {width: props.innerContentWidth || Styles.common.innerContentWidth}
-        ]}>
-        <View style={styles.boxTextsWrapper}>
-          <DGText style={styles.boxTitle}>Pilih kategori</DGText>
-          <DGText style={styles.boxText}>Kembali</DGText>
-        </View>
-        <FlatList
-          style={styles.flatList}
-          data={props.categories}
-          renderItem={({item}) => renderListItem(item)}
-          keyExtractor={item => item.name}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-        />
+    <View style={[styles.categoryBox, styles.boxWithShadow]}>
+      <View style={styles.boxTextsWrapper}>
+        <DGText style={styles.boxTitle}>Pilih kategori</DGText>
+        <DGText style={styles.boxText}>Kembali</DGText>
       </View>
+      <FlatList
+        style={styles.flatList}
+        data={props.categories}
+        renderItem={({item}) => renderListItem(item)}
+        keyExtractor={item => item.name}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      />
     </View>
   )
 }
@@ -84,7 +75,7 @@ const styles = StyleSheet.create({
   },
   categoryBox: {
     padding: 10,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFF',
     borderRadius: 10
   },
   boxWithShadow: {
