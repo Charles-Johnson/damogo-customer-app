@@ -1,11 +1,23 @@
 import React from 'react'
 import {View} from 'react-native'
-import DGText from 'src/components/DGText'
+import Header from 'src/components/Header'
+import {LocationDistanceNavigation} from '../LocationDistanceScreen'
+import Styles from 'src/config/Styles'
 
-const LocationDistance = () => {
+type Props = {
+  navigation: LocationDistanceNavigation
+}
+const LocationDistance = (props: Props) => {
   return (
     <View>
-      <DGText>Filter Screen</DGText>
+      <Header
+        left="drawer"
+        bgColor="#FFF"
+        // left="filter"
+        title={'Max Location Distance'}
+        navigation={props.navigation}
+        iconColor={Styles.colors.midGreyText}
+      />
     </View>
   )
 }
