@@ -13,6 +13,8 @@ import Forniture from 'assets/svgs/cat-forniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
 import {FakeDataObject, FreeItemsScreenNavigation} from '../PaidItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
+import SplitBackground from 'src/components/SplitBackground'
+import FoodNonfoodSelect from 'src/components/FoodNonfoodSelect'
 
 const categories: CategoryObject[] = [
   {
@@ -40,6 +42,7 @@ const PaidItems = ({data, navigation}: Props) => {
   const [activeCategory, setActiveCategory] = useState<string>(
     () => categories[0].name
   )
+  const [isFoodCategory, setFoodCategory] = useState(() => true)
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
@@ -51,12 +54,28 @@ const PaidItems = ({data, navigation}: Props) => {
         inputValue={Config.filterSearch}
       />
       <ScrollView style={{width: '100%'}}>
-        <ItemsCategory
-          categories={categories}
+        {/* <View style={{backgroundColor: Styles.colors.medBlue1, height: 10}} /> */}
+        <SplitBackground
+          topBgColor={Styles.colors.medBlue1}
+          bottomBgColor={Styles.colors.lightGreyBackground}
           innerContentWidth="92%"
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
-        />
+          paddingTop={5}>
+          <FoodNonfoodSelect
+            isFoodCategory={isFoodCategory}
+            setFoodCategory={setFoodCategory}
+          />
+        </SplitBackground>
+        <SplitBackground
+          topBgColor={Styles.colors.lightGreyBackground}
+          bottomBgColor={Styles.colors.lightGreyBackground}
+          innerContentWidth="92%"
+          containerStyle={{marginBottom: 10, marginTop: 10}}>
+          <ItemsCategory
+            categories={categories}
+            activeCategory={activeCategory}
+            setActiveCategory={setActiveCategory}
+          />
+        </SplitBackground>
         <ItemsFlatlist data={data} innerContentWidth={'92%'} />
       </ScrollView>
     </View>

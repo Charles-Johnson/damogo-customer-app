@@ -9,7 +9,6 @@ export type CategoryObject = {
 }
 type Props = {
   categories: CategoryObject[]
-  innerContentWidth?: string | number
   activeCategory: string
   setActiveCategory: (category: string) => void
 }

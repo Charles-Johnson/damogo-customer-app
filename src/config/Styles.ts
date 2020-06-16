@@ -32,6 +32,7 @@ const colors = {
   midGrey4: 'rgb(187, 187, 187)',
   midGrey5: 'rgb(170, 170, 170)',
   darkGrey: 'rgb(129, 125, 125)',
+  midOrange: 'rgb(255,174,56)',
 
   // Basic common colors.
   backgroundOrange: 'rgb(255, 174, 56)',

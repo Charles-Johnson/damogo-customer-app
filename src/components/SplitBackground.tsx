@@ -1,24 +1,39 @@
 import React, {ReactElement} from 'react'
-import {View, StyleSheet} from 'react-native'
+import {View, StyleSheet, ViewStyle} from 'react-native'
 import Styles from 'src/config/Styles'
 type Props = {
   children: ReactElement | ReactElement[]
   innerContentWidth?: string | number
   topBgColor: string
   bottomBgColor: string
+  paddingTop?: number
+  paddingBottom?: number
+  containerStyle?: ViewStyle
 }
 const SplitBackground = (props: Props) => {
-  const {children, innerContentWidth, topBgColor, bottomBgColor} = props
+  const {
+    children,
+    innerContentWidth,
+    topBgColor,
+    bottomBgColor,
+    containerStyle,
+    paddingTop,
+    paddingBottom
+  } = props
   return (
-    <View style={styles.container}>
-      <View style={[styles.topBg, {backgroundColor: topBgColor}]} />
-      <View style={[styles.bottomBg, {backgroundColor: bottomBgColor}]} />
-      <View
-        style={{
-          width: innerContentWidth || Styles.common.innerContentWidth
-        }}>
-        {children}
+    <View>
+      <View style={{height: paddingTop, backgroundColor: topBgColor}} />
+      <View style={[styles.container, containerStyle]}>
+        <View style={[styles.topBg, {backgroundColor: topBgColor}]} />
+        <View style={[styles.bottomBg, {backgroundColor: bottomBgColor}]} />
+        <View
+          style={{
+            width: innerContentWidth || Styles.common.innerContentWidth
+          }}>
+          {children}
+        </View>
       </View>
+      <View style={{height: paddingBottom, backgroundColor: bottomBgColor}} />
     </View>
   )
 }

@@ -60,7 +60,9 @@ class Config {
     logoGreyBlue: require('../../assets/images/logogreyblue.png'),
     bowlIcon: require('../../assets/images/damogo_bowl_icon.png'),
     b2cPic: require('../../assets/images/B2C.png'),
-    c2cPic: require('../../assets/images/C2C.png')
+    c2cPic: require('../../assets/images/C2C.png'),
+    foodCategory: require('../../assets/images/food_category.png'),
+    nonfoodCategory: require('../../assets/images/nonfood_category.png')
   }
 
   // Used by AllStoresList and StoreMaps.

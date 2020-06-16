@@ -4,43 +4,19 @@ import Config from 'src/config/Config'
 
 import MainHeader from 'src/components/MainHeader'
 import {View, StyleSheet, ScrollView} from 'react-native'
-import ItemsCategory, {CategoryObject} from 'src/components/ItemsCategory'
 
-import Cosmetic from 'assets/svgs/cat-cosmetic.svg'
-import Education from 'assets/svgs/cat-education.svg'
-import Electronic from 'assets/svgs/cat-electronic.svg'
-import Forniture from 'assets/svgs/cat-forniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
 import {FakeDataObject, FreeItemsScreenNavigation} from '../FreeItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
 import SplitBackground from 'src/components/SplitBackground'
+import FoodNonfoodSelect from 'src/components/FoodNonfoodSelect'
 
-const categories: CategoryObject[] = [
-  {
-    name: 'Kosmetic',
-    icon: Cosmetic
-  },
-  {
-    name: 'Electronic',
-    icon: Electronic
-  },
-  {
-    name: 'Forniture',
-    icon: Forniture
-  },
-  {
-    name: 'Education',
-    icon: Education
-  }
-]
 type Props = {
   data: FakeDataObject[]
   navigation: FreeItemsScreenNavigation
 }
 const FreeItems = ({data, navigation}: Props) => {
-  const [activeCategory, setActiveCategory] = useState<string>(
-    () => categories[0].name
-  )
+  const [isFoodCategory, setFoodCategory] = useState(() => true)
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
@@ -55,12 +31,11 @@ const FreeItems = ({data, navigation}: Props) => {
         <SplitBackground
           topBgColor={Styles.colors.medBlue1}
           bottomBgColor={Styles.colors.lightGreyBackground}
-          innerContentWidth="92%">
-          <ItemsCategory
-            categories={categories}
-            innerContentWidth="92%"
-            activeCategory={activeCategory}
-            setActiveCategory={setActiveCategory}
+          innerContentWidth="92%"
+          paddingTop={5}>
+          <FoodNonfoodSelect
+            isFoodCategory={isFoodCategory}
+            setFoodCategory={setFoodCategory}
           />
         </SplitBackground>
         <ItemsFlatlist data={data} innerContentWidth={'92%'} />
