@@ -79,33 +79,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 5
   },
-  flatList: {
-    // width: '92%'
-  },
+  flatList: {},
   itemBoxStyle: {
     borderColor: '#D8D8D8',
-    borderWidth: 1,
     borderRadius: 10,
     marginVertical: 10,
-    // alignItems: 'center',
+    backgroundColor: '#FFF',
     flexDirection: 'row'
   },
   itemName: {
-    color: '#AAAAAA',
+    color: Styles.colors.midGreyText,
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 3
   },
   mainTitle: {
     fontWeight: '600',
-    // width: '92%',
     fontSize: 18,
     lineHeight: 24
   },
   pictureStyle: {
     height: 90,
     width: 90,
-    backgroundColor: Styles.colors.lightGrey
+    borderTopLeftRadius: 10,
+    borderBottomLeftRadius: 10
   },
   detailsBox: {
     marginLeft: 15,
@@ -114,14 +111,13 @@ const styles = StyleSheet.create({
   itemText: {
     fontSize: 14,
     lineHeight: 18,
-    color: '#AAAAAA'
+    color: Styles.colors.midGreyText
   },
   avatarPic: {
     width: 14,
     height: 14,
     borderRadius: 7,
     marginRight: 4
-    // borderWidth: 2, borderColor: Styles.colors.darkGrey,
   },
   itemFlex: {flexDirection: 'row', alignItems: 'center'},
   miniIconStyle: {
@@ -153,7 +149,7 @@ const styles = StyleSheet.create({
   },
   bookmarkCount: {
     fontSize: 15,
-    color: '#AAAAAA',
+    color: Styles.colors.midGreyText,
     marginLeft: 5
   }
 })

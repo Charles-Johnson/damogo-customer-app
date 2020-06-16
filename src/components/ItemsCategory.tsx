@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   bottomBg: {
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.lightGreyBackground,
     position: 'absolute',
     top: '50%',
     bottom: 0,
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   itemLabel: {
-    color: '#AAAAAA',
+    color: Styles.colors.midGreyText,
     fontSize: 12,
     marginTop: 10,
     marginBottom: -10
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     marginLeft: 10
   },
   boxText: {
-    color: '#AAAAAA',
+    color: Styles.colors.midGreyText,
     fontWeight: 'bold',
     fontSize: 15,
     marginRight: 5

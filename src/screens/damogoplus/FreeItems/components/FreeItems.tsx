@@ -66,6 +66,7 @@ export default FreeItems
 
 const styles = StyleSheet.create({
   mainContainer: {
-    // backgroundColor: 'rgb(240, 255, 255)'
+    // backgroundColor: '#4B4B4B'
+    backgroundColor: Styles.colors.lightGreyBackground
   }
 })
