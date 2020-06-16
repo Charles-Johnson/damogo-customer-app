@@ -49,3 +49,34 @@ To be short:
 - bugfixes should be merged to master
 - Only hotfixes should be merged to stable and master
 ![687474703a2f2f662e636c2e6c792f6974656d732f3369315a336e3154316b3339327231413351306d2f676974666c6f772d6d6f64656c2e3030312e706e67](/uploads/b0f69a58534cffd811d045848ae7a844/687474703a2f2f662e636c2e6c792f6974656d732f3369315a336e3154316b3339327231413351306d2f676974666c6f772d6d6f64656c2e3030312e706e67.png)
+
+## CodePush
+
+Upload maintenance versions via CodePush:
+
+Install appcenter-cli
+
+```
+npm install -g appcenter-cli
+```
+
+Login to appcenter through your browser
+
+```
+appcenter login
+```
+
+Make sure `build.json` includes the intended version number (X.Y.Z) and `android/app/build.gradle` 
+has `versionName "X.Y"` and `MARKETING_VERSION = X.Y` in `ios/damogoStore.xcodeproj/project.pbxproj`
+
+Release a new Android version X.Y
+
+```
+appcenter codepush release-react -a wcoding.damogo/damogo-cust -t "X.Y" -d Production
+```
+
+Release a new iOS version X.Y
+
+```
+appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t "X.Y" -d Production
+```
