@@ -431,6 +431,7 @@ export default class OfferDetail extends React.Component<Props, State> {
         .catch(catchHandler)
     } else {
       Config.promptForLogin()
+      this.setState({refreshing: false})
     }
   }
 
