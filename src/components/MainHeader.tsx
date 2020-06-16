@@ -29,6 +29,7 @@ type Props = {
   goBack: () => void
   onChangeText?: (str: string) => void
   onEndEditing?: () => void
+  onFilterPress: () => void
 }
 
 const MainHeader = (props: Props) => {
@@ -38,6 +39,7 @@ const MainHeader = (props: Props) => {
     inputValue = '',
     leftIcon,
     rightIcon,
+    onFilterPress,
     goBack
   } = props
   const {top: paddingTop} = useSafeArea()
@@ -61,7 +63,7 @@ const MainHeader = (props: Props) => {
               <Arrow style={styles.arrowIconStyle} />
             </TouchableOpacity>
           </View>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={onFilterPress}>
             <FilterIcon fill="#FFF" />
           </TouchableOpacity>
         </View>

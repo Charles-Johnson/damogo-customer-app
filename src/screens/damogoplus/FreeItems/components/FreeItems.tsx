@@ -22,6 +22,9 @@ const FreeItems = ({data, navigation}: Props) => {
       <MainHeader
         goBack={navigation.goBack}
         leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
+        onFilterPress={() => {
+          navigation.navigate('LocationDistance')
+        }}
         innerContentWidth={'92%'}
         onChangeText={() => {}}
         onEndEditing={() => {}}

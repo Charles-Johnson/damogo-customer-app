@@ -32,6 +32,7 @@ import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
+import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 
 type MainStackRoute =
   | 'Splash'
@@ -43,6 +44,7 @@ type MainStackRoute =
   | 'StoreOffers'
   | 'OfferDetail'
   | 'DGFirstData'
+  | 'LocationDistance'
 
 interface StackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
@@ -100,6 +102,7 @@ export type MainStackParamList = {
     goBack: () => void
     type: 1 | 0
   }
+  LocationDistance: {}
   SideDrawer: {}
   Profile: {name: string}
   Settings: {}
@@ -158,6 +161,10 @@ const RootNavgation = () => {
       <MainStack.Screen name="HowToUse" component={HowToUse} />
       <MainStack.Screen name="Faq" component={Faq} />
       <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen
+        name="LocationDistance"
+        component={LocationDistanceScreen}
+      />
       <MainStack.Screen name="SignOut" component={SignOut} />
     </MainStack.Navigator>
   )
