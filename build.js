@@ -153,6 +153,7 @@ function editBuildJson(
           : localhostUrl
       jsonObj.errorAlerts = environment === 'production' ? false : true
       jsonObj.paymentMode = environment === 'production' ? 'PROD' : 'SKIP'
+      jsonObj.midtransMerchantBackendUrl = jsonObj.apiUrl + 'midtrans/'
       await writeFilePromise(
         'build.json',
         JSON.stringify(jsonObj, undefined, 4)
@@ -202,6 +203,16 @@ function editNativeSide(majorVersion, minorVersion) {
       let newandroidString = androidString.replace(
         /versionName \'\d+\.\d+\'/g,
         `versionName '${majorVersion}.${minorVersion}'`
+      )
+
+      let dependency =
+        cliEnvironment === 'production'
+          ? "implementation 'com.midtrans:uikit:1.23.1'"
+          : "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
+
+      newandroidString = newandroidString.replace(
+        /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
+        dependency
       )
       await writeFilePromise('android/app/build.gradle', newandroidString)
     })

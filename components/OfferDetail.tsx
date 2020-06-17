@@ -6,8 +6,7 @@ import {
   ScrollView,
   Dimensions,
   Image,
-  Alert,
-  Platform
+  Alert
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
@@ -30,7 +29,10 @@ import {Navigation} from './StoreOffers'
 import {UnitOptions} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
 import QRModal from './common/QRModal'
-import {updateLink} from './common/updateLink'
+import {
+  MidtransPaymentBuilder,
+  TransactionResult
+} from './services/MidtransPayment'
 
 type Props = {
   navigation: Navigation<
@@ -296,6 +298,30 @@ export default class OfferDetail extends React.Component<Props, State> {
       })
   }
 
+  buyCancel = () => {
+    Config.log(3, 'OfferDetail: buyCancel.')
+    Analytics.trackEvent('Buy Cancel')
+
+    ApiConn.orderCancel(this.receipt_code)
+      .then(() => {
+        Config.log(5, 'OfferDetail: buyCancel: orderCancel.')
+
+        this.setState({refreshing: false})
+      })
+      .catch(error => {
+        Config.log(
+          1,
+          'OfferDetail: buyCancel: orderCancel: CATCH: error:',
+          error
+        )
+        Analytics.trackEvent('ERROR', {
+          'buyCancel: orderCancel': JSON.stringify(error)
+        })
+
+        this.setState({refreshing: false})
+      })
+  }
+
   buyFailure = () => {
     Config.log(3, 'OfferDetail: buyFailure.')
     Analytics.trackEvent('Buy Failure')
@@ -355,8 +381,7 @@ export default class OfferDetail extends React.Component<Props, State> {
             })
             this.createOrder(
               offer,
-              result => {
-                this.receipt_code = result
+              receipt_code => {
                 this.setState({refreshing: false})
                 this.getOfferDetail() // Get the info again, and refresh display!
 
@@ -365,7 +390,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   this.props.navigation.replace('OfferDetail', {
                     // for displaying receipt after purchase, later on receipt will be different screen anyway
                     type: 'RECEIPT',
-                    receipt_code: this.receipt_code
+                    receipt_code
                   })
                 }
               },
@@ -427,7 +452,10 @@ export default class OfferDetail extends React.Component<Props, State> {
         offer.store.distance.toFixed(1),
         Config.convertISO8601ToSQLDate(offer.sell_by_date)
       )
-        .then(thenHandler)
+        .then(receipt_code => {
+          this.receipt_code = receipt_code
+          thenHandler(receipt_code)
+        })
         .catch(catchHandler)
     } else {
       Config.promptForLogin()
@@ -459,12 +487,11 @@ export default class OfferDetail extends React.Component<Props, State> {
           receipt_code
         )
 
-        this.receipt_code = receipt_code
         const total_price = this.state.offer_qty * offer.sale_price
         // For debug purposes, we're incuding the ability to enter a fake payment and continue.
         if (Config.PAYMENT_MODE === 'SKIP') {
           const payObj = {
-            MOID: this.receipt_code,
+            MOID: receipt_code,
             PayMethod: 'SKIP',
             Amt: total_price,
             TID: '12345abcde',
@@ -508,7 +535,7 @@ export default class OfferDetail extends React.Component<Props, State> {
             offer_qty: this.state.offer_qty,
             product_name: offer.product_name,
             total_price,
-            receipt_code: this.receipt_code,
+            receipt_code,
             cust_name: Config.profile && Config.profile.name,
             cust_phone: Config.profile && Config.profile.phone,
             cust_email: Config.profile && Config.profile.email,
@@ -780,7 +807,7 @@ export default class OfferDetail extends React.Component<Props, State> {
               offer.store.cca2 === 'KR' ? (
                 this.koreanBuyButtons(offer)
               ) : (
-                this.indonesianBuyButton()
+                this.indonesianBuyButton(offer)
               )
             ) : (
               this.getFreeOfferButton(offer)
@@ -907,15 +934,45 @@ export default class OfferDetail extends React.Component<Props, State> {
       </>
     )
   }
-  indonesianBuyButton() {
+  indonesianBuyButton(offer: Offer) {
     return (
       <DGButton
-        style={{width: '80%', height: '50%'}}
+        style={styles.productBuyButton}
         textStyle={{textAlign: 'center'}}
-        text={Config.i18n('updateForIndonesianPayment', [
-          Platform.OS === 'android' ? 'Google Play' : 'App Store'
-        ])}
-        onPress={updateLink}
+        text={Config.i18n('buttonBuy')}
+        onPress={() => {
+          this.setState({refreshing: true})
+          this.createOrder(
+            offer,
+            async receipt_code => {
+              const result: TransactionResult = await new MidtransPaymentBuilder()
+                .addItem({
+                  id: String(offer.product_id),
+                  name: offer.product_name,
+                  price: offer.sale_price,
+                  quantity: this.state.offer_qty
+                })
+                .checkout(receipt_code)
+                .catch(_ => 'failed')
+              switch (result) {
+                case 'success':
+                  this.buySuccess()
+                  break
+                case 'canceled':
+                  this.buyCancel()
+                  break
+                case 'failed':
+                case 'invalid':
+                  this.buyFailure()
+                  break
+                case 'pending':
+                  this.setState({refreshing: false})
+                  break
+              }
+            },
+            _ => this.buyFailure()
+          )
+        }}
       />
     )
   }
@@ -929,8 +986,7 @@ export default class OfferDetail extends React.Component<Props, State> {
           this.setState({refreshing: true})
           this.createOrder(
             offer,
-            receipt_code => {
-              this.receipt_code = receipt_code
+            _ => {
               this.buySuccess()
             },
             () => this.buyFailure()

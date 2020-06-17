@@ -9,5 +9,7 @@
     "apiUrl": "https://damogoapi.damogo.co.kr/",
     "stub": false,
     "errorAlerts": false,
-    "paymentMode": "PROD"
+    "paymentMode": "PROD",
+    "midtransClientToken": "SB-Mid-client-1l7GAh5pVO9IjwrO",
+    "midtransMerchantBackendUrl": "https://damogoapi.damogo.co.kr/midtrans/"
 }
