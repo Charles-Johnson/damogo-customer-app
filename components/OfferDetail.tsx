@@ -26,13 +26,14 @@ import Offer from './models/OfferDetails'
 import ApiConn from './services/ApiConn'
 // import DGSlider from './common/DGSlider'
 import {Navigation} from './StoreOffers'
-import {UnitOptions} from './common/Lang'
+import {UnitOptions, SimpleKey} from './common/Lang'
 import {WeeklySchedule, displayScheduledTime} from './models/Store'
 import QRModal from './common/QRModal'
 import {
   MidtransPaymentBuilder,
   TransactionResult
 } from './services/MidtransPayment'
+import {Receipt} from './models'
 
 type Props = {
   navigation: Navigation<
@@ -61,6 +62,10 @@ type State = {
   refreshing: boolean
 }
 
+const isReceipt = (obj: Offer | Receipt): obj is Receipt => {
+  return !!(obj as Receipt).receipt_code
+}
+
 // Display component for choosing a number.
 export default class OfferDetail extends React.Component<Props, State> {
   navigationParams = this.props.navigation.state.params
@@ -73,7 +78,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       ? this.navigationParams.pickupSchedule
       : undefined
 
-  offer: Offer | null = null
+  offer: Offer | null | Receipt = null
   showReviewDialog = false
   state = {
     gotOfferDetail: false,
@@ -231,7 +236,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     this.setState({displayRating: false})
   }
 
-  newRating(inNew: number, offer: Offer) {
+  newRating(inNew: number, offer: Receipt) {
     Config.log(3, 'OfferDetail: newRating: inNew:', inNew)
 
     this.closeModalRating()
@@ -258,44 +263,46 @@ export default class OfferDetail extends React.Component<Props, State> {
     Config.log(3, 'OfferDetail: closeModalRating.')
     this.setState({displayQR: false})
   }
+  checkFullPaymentAndReload() {
+    return ApiConn.checkFullPayment(this.receipt_code).then(result => {
+      Config.log(
+        3,
+        'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
+        result
+      )
 
+      this.setState({refreshing: false})
+      this.reload()
+    })
+  }
+  reload() {
+    this.getOfferDetail() // Get the info again, and refresh display!
+
+    if (this.navigationParams.type === 'BROWSE') {
+      this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+      this.props.navigation.replace('OfferDetail', {
+        // for displaying receipt after purchase, later on receipt will be different screen anyway
+        type: 'RECEIPT',
+        receipt_code: this.receipt_code
+      })
+    }
+  }
   buySuccess = () => {
     Config.log(3, 'OfferDetail: buySuccess.')
     Analytics.trackEvent('Buy Success')
-    ApiConn.checkFullPayment(this.receipt_code)
-      .then(result => {
-        Config.log(
-          3,
-          'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
-          result
-        )
-
-        this.setState({refreshing: false})
-
-        this.getOfferDetail() // Get the info again, and refresh display!
-
-        if (this.navigationParams.type === 'BROWSE') {
-          this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
-          this.props.navigation.replace('OfferDetail', {
-            // for displaying receipt after purchase, later on receipt will be different screen anyway
-            type: 'RECEIPT',
-            receipt_code: this.receipt_code
-          })
-        }
+    this.checkFullPaymentAndReload().catch(error => {
+      Analytics.trackEvent('ERROR', {
+        'buySuccess: orderPaid': JSON.stringify(error)
       })
-      .catch(error => {
-        Analytics.trackEvent('ERROR', {
-          'buySuccess: orderPaid': JSON.stringify(error)
-        })
-        Config.log(
-          1,
-          'OfferDetail: buySuccess: orderPaid: CATCH: error:',
-          error,
-          typeof error
-        )
+      Config.log(
+        1,
+        'OfferDetail: buySuccess: orderPaid: CATCH: error:',
+        error,
+        typeof error
+      )
 
-        this.buyFailure() // If not fully paid on the one payment transaction, cancel the whole order.
-      })
+      this.buyFailure() // If not fully paid on the one payment transaction, cancel the whole order.
+    })
   }
 
   buyCancel = () => {
@@ -617,7 +624,7 @@ export default class OfferDetail extends React.Component<Props, State> {
   //   ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId)
   // }
 
-  renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
+  renderOfferDetail(offer: Offer | Receipt, pickupSchedule: WeeklySchedule) {
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -632,7 +639,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
     let offerQty = null
-    if (offer.receipt_code === '' && offer.offer_state === 'U') {
+    if (!isReceipt(offer) && offer.offer_state === 'U') {
       let allQtys = []
       if (offer.offer_qty) {
         for (let i = 1; i <= offer.offer_qty; i++) {
@@ -677,12 +684,25 @@ export default class OfferDetail extends React.Component<Props, State> {
       )
     }
 
-    let lowerBody = null
+    let lowerBody: JSX.Element | null = null
     let orderQtyAndPrice = null
     let notifyBell = null
 
-    if (offer.receipt_code !== '' && offer.receipt_code !== undefined) {
-      // If there's a receipt_code, it's S or P or R.
+    if (isReceipt(offer)) {
+      lowerBody = (() => {
+        switch (offer.order_status_code) {
+          case 'S':
+            return this.displayQRButton('offerBoughtTitle')
+          case 'R':
+            return this.displayQRButton('offerReservedTitle')
+          case 'P':
+            return this.showPickedUp(offer)
+          case 'C':
+            return this.showCancelled()
+          case 'W':
+            return this.showWaitingForPaymentConfirmation()
+        }
+      })()
       if (offer.order_status_code !== 'C') {
         orderQtyAndPrice = (
           <DGText style={styles.lowerBodyQtyAndPrice}>
@@ -703,81 +723,6 @@ export default class OfferDetail extends React.Component<Props, State> {
             onPress={() => this.notifyShowModal()}>
             <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
           </TouchableOpacity>
-        )
-
-        if (offer.order_status_code === 'S') {
-          lowerBody = (
-            <View style={styles.lowerBodyBoughtWrapper}>
-              <View style={styles.lowerBodyBoughtTextWrapper}>
-                <DGText style={styles.lowerBodyBoughtTextTitle}>
-                  {Config.i18n('offerBoughtTitle')}
-                </DGText>
-                <DGText style={styles.lowerBodyBoughtText}>
-                  {Config.i18n('offerBoughtText')}
-                </DGText>
-              </View>
-              <DGButton
-                style={styles.lowerBodyQRButton}
-                text={'\uf029'}
-                textStyle={styles.lowerBodyQRButtonText}
-                onPress={() => this.setState({displayQR: true})}
-              />
-            </View>
-          )
-        } else if (offer.order_status_code === 'R') {
-          lowerBody = (
-            <View style={styles.lowerBodyBoughtWrapper}>
-              <View style={styles.lowerBodyBoughtTextWrapper}>
-                <DGText style={styles.lowerBodyBoughtTextTitle}>
-                  {Config.i18n('offerReservedTitle')}
-                </DGText>
-                <DGText style={styles.lowerBodyBoughtText}>
-                  {Config.i18n('offerBoughtText')}
-                </DGText>
-              </View>
-              <DGButton
-                style={styles.lowerBodyQRButton}
-                text={'\uf029'}
-                textStyle={styles.lowerBodyQRButtonText}
-                onPress={() => this.setState({displayQR: true})}
-              />
-            </View>
-          )
-        } else {
-          // should be P
-          let newDate = ''
-          let newTime = ''
-          if (
-            offer.pickedup_datetime !== '' &&
-            offer.pickedup_datetime !== undefined
-          ) {
-            const dateTimeArr = offer.pickedup_datetime.split(' ')
-            newDate = dateTimeArr[0]
-            newTime = Config.i18nTime(dateTimeArr[1])
-          }
-
-          lowerBody = (
-            <View style={styles.lowerBodyBoughtWrapper}>
-              <View style={styles.lowerBodyPickedUpTextWrapper}>
-                <DGText style={styles.lowerBodyPickedUpTitle}>
-                  {Config.i18n('offerPickedUpTitle')}
-                </DGText>
-                <DGText style={styles.lowerBodyPickedUpText}>
-                  {Config.i18n('offerPickedUpText', [newDate + ' ' + newTime])}
-                </DGText>
-              </View>
-            </View>
-          )
-        }
-      } else {
-        lowerBody = (
-          <View style={styles.lowerBodyBoughtWrapper}>
-            <View style={styles.lowerBodyBoughtTextWrapper}>
-              <DGText style={styles.lowerBodyBoughtTextTitle}>
-                {Config.i18n('offerSoldOutTitle')}
-              </DGText>
-            </View>
-          </View>
         )
       }
     } else {
@@ -818,7 +763,7 @@ export default class OfferDetail extends React.Component<Props, State> {
     }
 
     let unitText = ''
-    if (offer.unit !== '' && offer.unit !== undefined) {
+    if (!isReceipt(offer)) {
       const localizedUnitOption = Config.i18nUnitOptions()[
         offer.unit as UnitOptions
       ]
@@ -886,7 +831,7 @@ export default class OfferDetail extends React.Component<Props, State> {
             {unitText}
           </DGText>
         </View>
-        {offer.description ? (
+        {!isReceipt(offer) && offer.description ? (
           <DGText style={styles.productDesc}>{offer.description}</DGText>
         ) : null}
         <View style={[styles.mid, Styles.common.dropShadowShallow]}>
@@ -907,6 +852,81 @@ export default class OfferDetail extends React.Component<Props, State> {
             {lowerBody}
           </View>
         </View>
+      </View>
+    )
+  }
+  showWaitingForPaymentConfirmation() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText
+            style={styles.lowerBodyBoughtTextTitle}
+            onPress={() => {
+              this.setState({refreshing: true})
+              this.checkFullPaymentAndReload().catch(_ => {
+                Config.log(5, 'Payment not yet confirmed')
+                this.setState({refreshing: false})
+              })
+            }}>
+            {Config.i18n('waitingForPaymentConfirmation')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  showCancelled() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n('offerSoldOutTitle')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  showPickedUp(receipt: Receipt) {
+    let newDate = ''
+    let newTime = ''
+    if (
+      receipt.pickedup_datetime !== '' &&
+      receipt.pickedup_datetime !== undefined
+    ) {
+      const dateTimeArr = receipt.pickedup_datetime.split(' ')
+      newDate = dateTimeArr[0]
+      newTime = Config.i18nTime(dateTimeArr[1])
+    }
+
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyPickedUpTextWrapper}>
+          <DGText style={styles.lowerBodyPickedUpTitle}>
+            {Config.i18n('offerPickedUpTitle')}
+          </DGText>
+          <DGText style={styles.lowerBodyPickedUpText}>
+            {Config.i18n('offerPickedUpText', [newDate + ' ' + newTime])}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  displayQRButton(i18nKey: SimpleKey) {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n(i18nKey)}
+          </DGText>
+          <DGText style={styles.lowerBodyBoughtText}>
+            {Config.i18n('offerBoughtText')}
+          </DGText>
+        </View>
+        <DGButton
+          style={styles.lowerBodyQRButton}
+          text={'\uf029'}
+          textStyle={styles.lowerBodyQRButtonText}
+          onPress={() => this.setState({displayQR: true})}
+        />
       </View>
     )
   }
@@ -953,7 +973,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   quantity: this.state.offer_qty
                 })
                 .checkout(receipt_code)
-                .catch(_ => 'failed')
+                .catch(_ => 'failed' as const)
               switch (result) {
                 case 'success':
                   this.buySuccess()
@@ -967,6 +987,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   break
                 case 'pending':
                   this.setState({refreshing: false})
+                  this.reload()
                   break
               }
             },
@@ -1032,7 +1053,7 @@ export default class OfferDetail extends React.Component<Props, State> {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
       headerName = offer.product_name
       bodyView = this.renderOfferDetail(offer, this.pickupSchedule)
-      receipt_code = offer.receipt_code
+      receipt_code = (offer as Receipt).receipt_code
       // ratingScore = this.offer.rating;
     }
 
@@ -1055,13 +1076,15 @@ export default class OfferDetail extends React.Component<Props, State> {
     }
 
     let ratingModal = null
-    if (this.state.displayRating && offer) {
+    if (this.state.displayRating && offer && (offer as Receipt).order_id) {
       ratingModal = (
         <RatingModal
           visible={this.state.displayRating}
           onRequestClose={() => this.closeModalRating()}
           ratingScore={ratingScore}
-          onNewRating={(inRating: number) => this.newRating(inRating, offer)}
+          onNewRating={(inRating: number) =>
+            this.newRating(inRating, offer as Receipt)
+          }
         />
       )
     }
