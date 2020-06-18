@@ -82,7 +82,7 @@ export class MidtransPaymentBuilder {
     }, this.fee)
   }
 
-  checkout = async (transactionId: string): Promise<TransactionResult> => {
+  checkout = async (receipt_code: string): Promise<TransactionResult> => {
     if (this.items.length === 0) {
       throw new Error('No item was added')
     }
@@ -103,7 +103,7 @@ export class MidtransPaymentBuilder {
             : midtransMerchantBackendUrl
       },
       this.items,
-      transactionId,
+      receipt_code,
       totalAmount,
       allPaymentTypes.filter(pt => {
         const {flat, commission} = midtransFee[pt]
