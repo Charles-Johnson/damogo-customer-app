@@ -1,6 +1,6 @@
-import {NativeModules, Platform} from 'react-native'
+import {Platform} from 'react-native'
 import {midtransClientToken, midtransMerchantBackendUrl} from '../../build.json'
-const {MidtransModule} = NativeModules
+import Midtrans from 'react-native-midtrans'
 
 export type TransactionResult =
   | 'success'
@@ -94,7 +94,7 @@ export class MidtransPaymentBuilder {
 
     const totalAmount = this.getTotalAmount()
 
-    return await MidtransModule.startFlow(
+    return await Midtrans.startFlow(
       {
         clientKey: midtransClientToken,
         merchantBaseUrl:

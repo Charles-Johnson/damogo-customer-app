@@ -1,4 +1,4 @@
-package com.damogocust;
+package com.reactlibrary;
 
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
@@ -33,7 +33,7 @@ public class MidtransModule extends ReactContextBaseJavaModule {
   
   @Override
   public String getName() {
-    return "MidtransModule";
+    return "Midtrans";
   }
 
   @Override
@@ -62,7 +62,7 @@ public class MidtransModule extends ReactContextBaseJavaModule {
     sdk.startPaymentUiFlow(getCurrentActivity());
   }
 
-  public void setTransactionFinishedCallback(Promise promise) {
+  public void setTransactionFinishedCallback(final Promise promise) {
     this.transactionFinishedCallback = new TransactionFinishedCallback() {
       @Override
       public void onTransactionFinished(TransactionResult result) {

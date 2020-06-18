@@ -199,22 +199,30 @@ function editNativeSide(majorVersion, minorVersion) {
   )
   readFilePromise('android/app/build.gradle', 'utf8')
     .then(async content => {
-      let androidString = content
-      let newandroidString = androidString.replace(
+      content = content.replace(
         /versionName \'\d+\.\d+\'/g,
         `versionName '${majorVersion}.${minorVersion}'`
       )
-
+      await writeFilePromise('android/app/build.gradle', content)
+    })
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
+  readFilePromise('react-native-midtrans/android/build.gradle', 'utf8')
+    .then(async content => {
       let dependency =
         cliEnvironment === 'production'
           ? "implementation 'com.midtrans:uikit:1.23.1'"
           : "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
 
-      newandroidString = newandroidString.replace(
+      content = content.replace(
         /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
         dependency
       )
-      await writeFilePromise('android/app/build.gradle', newandroidString)
+      await writeFilePromise(
+        'react-native-midtrans/android/build.gradle',
+        content
+      )
     })
     .catch(error => {
       console.log('\x1b[31m%s\x1b[0m', error)
