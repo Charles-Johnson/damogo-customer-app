@@ -1,4 +1,4 @@
-import {NativeModules} from 'react-native'
+import {NativeModules, Platform} from 'react-native'
 import {midtransClientToken, midtransMerchantBackendUrl} from '../../build.json'
 const {MidtransModule} = NativeModules
 
@@ -97,7 +97,10 @@ export class MidtransPaymentBuilder {
     return await MidtransModule.startFlow(
       {
         clientKey: midtransClientToken,
-        merchantBaseUrl: midtransMerchantBackendUrl
+        merchantBaseUrl:
+          Platform.OS === 'android'
+            ? midtransMerchantBackendUrl.replace('localhost', '10.0.2.2')
+            : midtransMerchantBackendUrl
       },
       this.items,
       transactionId,

@@ -131,6 +131,11 @@ class Config {
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
     this.LOG_LEVEL = BuildConfig.debug
     this.apiUrl = BuildConfig.apiUrl
+    this.apiUrl =
+      Platform.OS === 'android'
+        ? BuildConfig.apiUrl.replace('localhost', '10.0.2.2')
+        : BuildConfig.apiUrl
+
     this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts
     this.PAYMENT_MODE = BuildConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
