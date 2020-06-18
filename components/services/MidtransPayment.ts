@@ -16,6 +16,49 @@ interface ItemDetail {
   quantity: number
 }
 
+type PaymentType =
+  | 'gopay'
+  | 'alfamart'
+  | 'akulaku'
+  | 'danamon_online'
+  | 'credit_card'
+  | 'permata_va'
+  | 'bni_va'
+  | 'other_va'
+  | 'echannel' // Mandiri Bill
+  | 'cimb_clicks'
+// | 'indomaret'
+// | 'bca_va'
+// | 'bca_klikpay'
+
+const allPaymentTypes: PaymentType[] = [
+  'gopay',
+  'alfamart',
+  'akulaku',
+  'danamon_online',
+  'credit_card',
+  'permata_va',
+  'bni_va',
+  'other_va',
+  'echannel',
+  'cimb_clicks'
+]
+
+const midtransFee: {[p in PaymentType]: {flat: number; commission: number}} = {
+  gopay: {flat: 0, commission: 0.02},
+  alfamart: {flat: 5000, commission: 0},
+  credit_card: {flat: 2000, commission: 0.029},
+  permata_va: {flat: 4000, commission: 0},
+  bni_va: {flat: 4000, commission: 0},
+  other_va: {flat: 4000, commission: 0},
+  akulaku: {flat: 0, commission: 0.017},
+  echannel: {flat: 4000, commission: 0},
+  danamon_online: {flat: 5000, commission: 0},
+  cimb_clicks: {flat: 5000, commission: 0}
+}
+
+const damogoCommission = 0.2
+
 export class MidtransPaymentBuilder {
   private items: ItemDetail[] = []
   private fee: number = 0.0
@@ -58,7 +101,14 @@ export class MidtransPaymentBuilder {
       },
       this.items,
       transactionId,
-      totalAmount
+      totalAmount,
+      allPaymentTypes.filter(pt => {
+        const {flat, commission} = midtransFee[pt]
+        return (
+          damogoCommission > commission &&
+          flat / (damogoCommission - commission) < totalAmount
+        )
+      })
     )
   }
 }

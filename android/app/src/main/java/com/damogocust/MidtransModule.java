@@ -50,17 +50,16 @@ public class MidtransModule extends ReactContextBaseJavaModule {
   }
   
   @ReactMethod
-  public void startFlow(ReadableMap connectionMap, ReadableArray itemsArray, String transactionId, Double totalAmount, Promise promise) {
+  public void startFlow(ReadableMap connectionMap, ReadableArray itemsArray, String transactionId, Double totalAmount, ReadableArray enabledPayments, Promise promise) {
     this.clientKey = connectionMap.getString("clientKey");
     this.merchantBaseUrl = connectionMap.getString("merchantBaseUrl");
     this.setTransactionFinishedCallback(promise);
 
-    TransactionRequest request = this.createTransactionRequest(totalAmount, transactionId, itemsArray);
+    TransactionRequest request = this.createTransactionRequest(totalAmount, transactionId, itemsArray, enabledPayments);
 
-    this.initializeMidtransSdk();
-
-    MidtransSDK.getInstance().setTransactionRequest(request);
-    MidtransSDK.getInstance().startPaymentUiFlow(getCurrentActivity());
+    MidtransSDK sdk = this.initializeMidtransSdk();
+    sdk.setTransactionRequest(request);
+    sdk.startPaymentUiFlow(getCurrentActivity());
   }
 
   public void setTransactionFinishedCallback(Promise promise) {
@@ -80,8 +79,8 @@ public class MidtransModule extends ReactContextBaseJavaModule {
     };
   }
 
-  private void initializeMidtransSdk() {
-    SdkUIFlowBuilder.init()
+  private MidtransSDK initializeMidtransSdk() {
+    return SdkUIFlowBuilder.init()
       .setClientKey(this.clientKey)
       .setContext(getReactApplicationContext())
       .setTransactionFinishedCallback(this.transactionFinishedCallback)
@@ -91,7 +90,7 @@ public class MidtransModule extends ReactContextBaseJavaModule {
       .buildSDK();
   }
 
-  private TransactionRequest createTransactionRequest(Double totalAmount, String transactionId, ReadableArray array) {
+  private TransactionRequest createTransactionRequest(Double totalAmount, String transactionId, ReadableArray array, ReadableArray enabledPayments) {
     TransactionRequest request = new TransactionRequest(transactionId, totalAmount);
 
     ArrayList<ItemDetails> itemDetails = new ArrayList<>();
@@ -101,6 +100,14 @@ public class MidtransModule extends ReactContextBaseJavaModule {
     }
 
     request.setItemDetails(itemDetails);
+
+    ArrayList<String> paymentsToEnable = new ArrayList<>();
+
+    for (int i = 0; i < enabledPayments.size(); i++) {
+      paymentsToEnable.add(enabledPayments.getString(i));
+    }
+
+    request.setEnabledPayments(paymentsToEnable);
 
     return request;
   }
