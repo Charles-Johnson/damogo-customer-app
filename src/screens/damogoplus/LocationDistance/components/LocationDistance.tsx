@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {View, StyleSheet} from 'react-native'
 import Header from 'src/components/Header'
 import {LocationDistanceNavigation} from '../LocationDistanceScreen'
@@ -6,11 +6,18 @@ import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
 import Map from './Map'
 import DistanceSlider from './Slider'
+import Buttons from './Buttons'
 
+export type FilterButtonType =
+  | 'Terbaru'
+  | 'Terdekat'
+  | 'Termurah'
+  | 'Terfavorit'
 type Props = {
   navigation: LocationDistanceNavigation
 }
 const LocationDistance = (props: Props) => {
+  const [activeBtn, setActiveBtn] = useState<FilterButtonType>('Terbaru')
   return (
     <View>
       <Header
@@ -24,6 +31,7 @@ const LocationDistance = (props: Props) => {
         <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
         <Map />
         <DistanceSlider />
+        <Buttons {...{activeBtn, setActiveBtn}} />
       </View>
     </View>
   )
