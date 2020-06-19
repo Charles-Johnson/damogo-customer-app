@@ -8,6 +8,11 @@
     return dispatch_get_main_queue();
 }
 
++ (BOOL)requiresMainQueueSetup
+{
+    return YES;
+}
+
 RCT_EXPORT_MODULE()
 
 RCT_REMAP_METHOD(startFlow,
@@ -29,6 +34,7 @@ RCT_REMAP_METHOD(startFlow,
                                           quantity:[ele valueForKey:@"quantity"]];
         [itemitems addObject:tmp];
     }
+    CONFIG.customPaymentChannels = enabledPayments;
     [CONFIG setClientKey:[config valueForKey:@"clientKey"]
           environment:MidtransServerEnvironmentSandbox
     merchantServerURL:[config valueForKey:@"merchantBaseUrl"]];
