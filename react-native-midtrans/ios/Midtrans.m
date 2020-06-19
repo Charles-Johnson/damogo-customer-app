@@ -13,7 +13,18 @@ RCT_REMAP_METHOD(startFlow,
                  startFlowWithResolver:(RCTPromiseResolveBlock)resolve
                  rejecter:(RCTPromiseRejectBlock)reject)
 {
-    // TODO: Implement some actually useful functionality
+    NSMutableArray *itemitems = [[NSMutableArray alloc] init];
+    for (NSDictionary *ele in items) {
+        MidtransItemDetail *tmp =
+        [[MidtransItemDetail alloc] initWithItemID:[ele valueForKey:@"id"]
+                                              name:[ele valueForKey:@"name"]
+                                             price:[ele valueForKey:@"price"]
+                                          quantity:[ele valueForKey:@"quantity"]];
+        [itemitems addObject:tmp];
+    }
+    [CONFIG setClientKey:[config valueForKey:@"clientKey"]
+          environment:MidtransServerEnvironmentSandbox
+    merchantServerURL:[config valueForKey:@"merchantBaseUrl"]];
     resolve(@"invalid");
 }
 

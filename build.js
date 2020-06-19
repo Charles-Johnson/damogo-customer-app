@@ -165,7 +165,7 @@ function editBuildJson(
 }
 
 /**
- * Semantic Versioning. Also bumos up the build version if environment is production
+ * Semantic Versioning. Also bumps up the build version if environment is production
  * @param {number} majorVersion
  * @param {number} minorVersion
  */
@@ -174,61 +174,51 @@ function editNativeSide(majorVersion, minorVersion) {
     '\x1b[36m%s\x1b[0m',
     `Editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
   )
-  readFilePromise('ios/damogoCust.xcodeproj/project.pbxproj', 'utf8')
-    .then(async content => {
-      let iosString = content
-      let newIosString = iosString.replace(
-        /MARKETING_VERSION = (\d+\.\d+);/g,
-        `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
-      )
-      await writeFilePromise(
-        'ios/damogoCust.xcodeproj/project.pbxproj',
-        newIosString
-      )
-    })
-    .catch(error => {
-      console.log('\x1b[31m%s\x1b[0m', error)
-    })
+  replaceStringInFile(
+    'ios/damogoCust.xcodeproj/project.pbxproj',
+    /MARKETING_VERSION = (\d+\.\d+);/g,
+    `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
+  )
   console.log(
     '\x1b[32m%s\x1b[0m',
     `Finished editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+  )
+  replaceStringInFile(
+    'react-native-midtrans/ios/Midtrans.m',
+    /MidtransServerEnvironment(Sandbox|Production)/g,
+    cliEnvironment === 'production'
+      ? 'MidtransServerEnvironmentProduction'
+      : 'MidtransServerEnvironmentSandbox'
   )
   console.log(
     '\x1b[36m%s\x1b[0m',
     `Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
   )
-  readFilePromise('android/app/build.gradle', 'utf8')
-    .then(async content => {
-      content = content.replace(
-        /versionName \'\d+\.\d+\'/g,
-        `versionName '${majorVersion}.${minorVersion}'`
-      )
-      await writeFilePromise('android/app/build.gradle', content)
-    })
-    .catch(error => {
-      console.log('\x1b[31m%s\x1b[0m', error)
-    })
-  readFilePromise('react-native-midtrans/android/build.gradle', 'utf8')
-    .then(async content => {
-      let dependency =
-        cliEnvironment === 'production'
-          ? "implementation 'com.midtrans:uikit:1.23.1'"
-          : "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
-
-      content = content.replace(
-        /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
-        dependency
-      )
-      await writeFilePromise(
-        'react-native-midtrans/android/build.gradle',
-        content
-      )
-    })
-    .catch(error => {
-      console.log('\x1b[31m%s\x1b[0m', error)
-    })
+  replaceStringInFile(
+    'android/app/build.gradle',
+    /versionName \'\d+\.\d+\'/g,
+    `versionName '${majorVersion}.${minorVersion}'`
+  )
+  replaceStringInFile(
+    'react-native-midtrans/android/build.gradle',
+    /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
+    cliEnvironment === 'production'
+      ? "implementation 'com.midtrans:uikit:1.23.1'"
+      : "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
+  )
   console.log(
     '\x1b[32m%s\x1b[0m',
     `Finished editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}`
   )
+}
+
+function replaceStringInFile(fileName, searchValue, replaceValue) {
+  return readFilePromise(fileName, 'utf8')
+    .then(async content => {
+      content = content.replace(searchValue, replaceValue)
+      await writeFilePromise(fileName, content)
+    })
+    .catch(error => {
+      console.log('\x1b[31m%s\x1b[0m', error)
+    })
 }
