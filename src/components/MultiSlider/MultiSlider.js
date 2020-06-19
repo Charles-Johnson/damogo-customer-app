@@ -577,17 +577,17 @@ const styles = StyleSheet.create({
   track: {
     ...Platform.select({
       ios: {
-        height: 2,
-        borderRadius: 2,
+        height: 4,
+        borderRadius: 4,
         backgroundColor: '#A7A7A7'
       },
       android: {
-        height: 2,
+        height: 4,
         backgroundColor: '#CECECE'
       },
       web: {
-        height: 2,
-        borderRadius: 2,
+        height: 4,
+        borderRadius: 4,
         backgroundColor: '#A7A7A7'
       }
     })

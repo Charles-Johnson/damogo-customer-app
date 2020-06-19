@@ -5,7 +5,7 @@ import {LocationDistanceNavigation} from '../LocationDistanceScreen'
 import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
 import Map from './Map'
-import Example from './Example'
+import DistanceSlider from './Slider'
 
 type Props = {
   navigation: LocationDistanceNavigation
@@ -23,8 +23,7 @@ const LocationDistance = (props: Props) => {
       <View style={styles.content}>
         <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
         <Map />
-        {/* <DistanceSlider /> */}
-        <Example />
+        <DistanceSlider />
       </View>
     </View>
   )
@@ -33,9 +32,9 @@ export default LocationDistance
 const styles = StyleSheet.create({
   content: {
     backgroundColor: Styles.colors.lightGreyBackground,
-    paddingTop: 20
+    paddingTop: 10
   },
-  mainTitle: {paddingLeft: 10, paddingBottom: 10},
+  mainTitle: {paddingLeft: 10, paddingBottom: 10, backgroundColor: 'white'},
   mapWrapper: {
     height: 300
   }

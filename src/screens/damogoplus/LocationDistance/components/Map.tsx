@@ -10,7 +10,7 @@ const Map = () => {
   }
   return (
     <MapView
-      style={{height: '40%'}}
+      style={{height: '50%'}}
       provider={PROVIDER_GOOGLE}
       //   showsUserLocation={true}
       region={region}>

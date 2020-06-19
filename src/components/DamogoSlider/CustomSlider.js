@@ -17,20 +17,10 @@ export class CustomSlider extends Component {
   render() {
     return (
       <View>
-        <View
-          style={[
-            styles.column,
-            {
-              marginLeft: this.props.LRpadding,
-              marginRight: this.props.LRpadding
-            }
-          ]}>
-          {this.renderScale()}
-        </View>
         <View style={styles.container}>
           <MultiSlider
-            trackStyle={{backgroundColor: '#bdc3c7'}}
-            selectedStyle={{backgroundColor: '#5e5e5e'}}
+            trackStyle={{backgroundColor: '#E4F7FF'}}
+            selectedStyle={{backgroundColor: '#71D4FF'}}
             values={
               this.props.single
                 ? [this.state.multiSliderValue[1]]
@@ -49,7 +39,18 @@ export class CustomSlider extends Component {
             allowOverlap={false}
             customMarker={CustomMarker}
             snapped={true}
+            // enableLabel={true}
           />
+        </View>
+        <View
+          style={[
+            styles.column,
+            {
+              marginLeft: this.props.LRpadding - 10,
+              marginRight: this.props.LRpadding - 20
+            }
+          ]}>
+          {this.renderScale()}
         </View>
       </View>
     )
@@ -71,10 +72,15 @@ export class CustomSlider extends Component {
   }
 
   renderScale = () => {
+    const {labels = []} = this.props
     const items = []
     for (let i = this.props.min; i <= this.props.max; i++) {
       items.push(
-        <Item value={i} first={this.state.first} second={this.state.second} />
+        <Item
+          value={labels[i - this.props.min] || i}
+          first={this.state.first}
+          second={this.state.second}
+        />
       )
     }
     return items
@@ -89,8 +95,8 @@ const styles = StyleSheet.create({
   column: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    bottom: -20
+    justifyContent: 'space-between'
+    // bottom: -20
   },
   active: {
     textAlign: 'center',

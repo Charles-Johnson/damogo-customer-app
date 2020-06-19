@@ -5,13 +5,7 @@ export class Item extends Component {
   render() {
     return (
       <View>
-        <Text style={[this.checkActive() ? styles.active : styles.inactive]}>
-          {this.props.value}
-        </Text>
-        <Text style={[this.checkActive() ? styles.line : {}]}>
-          {' '}
-          {this.checkActive() ? '|' : ''}
-        </Text>
+        <Text style={[styles.active]}>{this.props.value}</Text>
       </View>
     )
   }
@@ -31,7 +25,7 @@ export class Item extends Component {
 const styles = StyleSheet.create({
   active: {
     textAlign: 'center',
-    fontSize: 20,
+    fontSize: 12,
     bottom: 10,
     color: '#5e5e5e'
   },
