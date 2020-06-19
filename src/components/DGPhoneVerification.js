@@ -29,8 +29,8 @@ import {scaledSize} from '../damogo-ui/sizeUtils'
 import DGTextInputRef from './DGTextInputRef'
 
 const disabledStyle = {
-  borderColor: Styles.colors.midGrey4,
-  color: Styles.colors.midGrey4
+  borderColor: Styles.colors.midGrey5,
+  color: Styles.colors.midGrey5
 }
 const {height} = Dimensions.get('window')
 const isMinSixDigits = num => {
@@ -202,7 +202,7 @@ export default class DGPhoneVerification extends React.Component {
             <Text
               style={{
                 fontFamily: Styles.fonts.awesomeSolid,
-                color: Styles.colors.medBlue1
+                color: Styles.colors.carouselBackground
               }}>
               {' \uf0dd'}
             </Text>
@@ -272,8 +272,11 @@ export default class DGPhoneVerification extends React.Component {
             !isOtpValid && styles.loginButtonDisabled
           ]}
           disabled={!isOtpValid}
-          textStyle={styles.loginButtonText}
-          text={Config.i18n('buttonConfirm')}
+          textStyle={[
+            styles.loginButtonText,
+            !isOtpValid && {color: Styles.colors.midGrey5}
+          ]}
+          text={Config.i18n('loginTitle')}
           onPress={this.confirmCode}
           loading={this.state.loading}
         />
@@ -358,16 +361,16 @@ const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: Styles.colors.medBlue1,
+    borderBottomColor: Styles.colors.carouselBackground,
     paddingHorizontal: 3
   },
   selectedCountryCode: {
     marginRight: 7,
     paddingTop: scaledSize(4),
-    fontSize: scaledSize(14)
+    fontSize: scaledSize(18)
   },
   mainContainer: {
-    width: '80%',
+    width: '90%',
     alignItems: 'center'
   },
   phoneInnputWrapper: {
@@ -383,7 +386,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomColor: Styles.colors.medBlue1
+    borderBottomColor: Styles.colors.lightGrey3
   },
   otpInput: {
     borderWidth: 0,
@@ -399,7 +402,7 @@ const styles = StyleSheet.create({
     margin: 0,
     marginHorizontal: 10,
     borderBottomWidth: 1,
-    borderColor: Styles.colors.medBlue1
+    borderColor: Styles.colors.carouselBackground
   },
 
   // iconRightWrapperDisabled: {
@@ -432,20 +435,23 @@ const styles = StyleSheet.create({
     color: Styles.colors.midGrey1
   },
   loginButton: {
-    marginTop: height / 20,
-    backgroundColor: Styles.colors.medBlue1,
-    marginBottom: height / 40,
-    height: scaledSize(40, {maxDiff: 5}),
-    borderRadius: 8,
+    // marginTop: height / 20,
+    backgroundColor: Styles.colors.carouselBackground,
+    // marginBottom: height / 40,
+    height: scaledSize(36, {maxDiff: 5}),
+    borderRadius: 3,
     width: '100%'
   },
   loginButtonText: {
-    fontSize: scaledSize(13, {maxDiff: 2}),
-    fontWeight: 'normal'
+    fontSize: scaledSize(15, {maxDiff: 2}),
+    fontWeight: 'normal',
+    color: Styles.colors.textWhite
   },
   loginButtonDisabled: {
-    backgroundColor: 'transparent',
-    opacity: 0
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderColor: Styles.colors.midGrey5,
+    borderWidth: 1,
+    color: Styles.colors.midGrey5
   },
   sendCodeText: {
     fontSize: scaledSize(12, {maxDiff: 1}),
@@ -453,17 +459,17 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textAlign: 'center',
     paddingVertical: scaledSize(10),
-    borderColor: Styles.colors.medBlue1,
+    borderColor: Styles.colors.carouselBackground,
     paddingHorizontal: 10,
-    color: Styles.colors.medBlue1,
+    color: Styles.colors.carouselBackground,
     minWidth: 80,
     borderWidth: 1,
-    borderRadius: 10
+    borderRadius: 3
   },
   renderLetterStyle: letter => ({
     paddingTop: 30,
     marginHorizontal: 20,
-    color: Styles.colors.medBlue1,
+    color: Styles.colors.carouselBackground,
     fontWeight: 'bold'
   }),
   modalMainContainer: {

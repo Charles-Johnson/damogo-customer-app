@@ -108,9 +108,14 @@ const lang: {
     emailLoginHeader: 'Email Login',
     emailLoginDescription: 'Please enter your credentials',
     phoneLoginHeader: 'Shall we rescue\nsome food?',
+    phoneLoginOption: 'Nomor handphone',
     phoneLoginDescription: 'Then you should sign up.',
     phoneLoginCountryPlaceholder: 'Search country by name or dial code',
-    // Fogot Password
+    loginTitle: 'Masuk',
+    loginWithFacebookTitle: 'Masuk dengan Facebook',
+    loginWithGoogleTitle: 'Masuk dengan Google',
+    or: 'Atau',
+    // Forgot Password
     alertEmptyEmail: 'Please fill in your email address!',
     alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
     contactUs: 'Contact Us',
@@ -507,8 +512,13 @@ const lang: {
     emailLoginHeader: '이메일로 로그인',
     emailLoginDescription: '로그인이 필요합니다.',
     phoneLoginHeader: '음식을 구하러\n가볼까요?',
+    phoneLoginOption: 'Nomor handphone',
     phoneLoginDescription: '회원가입이 필요합니다.',
     phoneLoginCountryPlaceholder: '국가명 또는 국가코드로 검색하기',
+    loginTitle: 'Masuk',
+    loginWithFacebookTitle: 'Masuk dengan Facebook',
+    loginWithGoogleTitle: 'Masuk dengan Google',
+    or: 'Atau',
     // Fogot Password
     alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
     alertContactUs:
@@ -876,7 +886,7 @@ const lang: {
     disclaimer2c: '',
     privacyPolicy: 'Kebijakan Privasi kami',
     phoneLoginAgreement:
-      'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
+      'Dengan membuat akun baru di DamoGO,\n kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
     signupWith: 'Daftar dengan',
     phoneLoginSendOTP: 'Konfirmasi',
     phoneLoginResendOTP: 'Kirim ulang',
@@ -895,10 +905,16 @@ const lang: {
     alertLoginErrorText: 'Cek koneksi internet dan coba lagi.',
     emailLoginHeader: 'Masuk dengan email',
     emailLoginDescription: 'Masukkan detail email kamu',
-    phoneLoginHeader: 'Mau rescue\napa kamu hari ini?',
-    phoneLoginDescription: 'Daftar dulu yuk sebagai #rekandamogo.',
+    phoneLoginHeader: 'Mau rescue apa kamu \nhari ini?',
+    phoneLoginOption: 'Nomor handphone',
+    phoneLoginDescription:
+      '_Daftar=bold_ dulu yuk sebagai _#rekandamogo=bold=color_',
     phoneLoginCountryPlaceholder:
       'Cari negara berdasarkan nama atau kode nomor',
+    loginTitle: 'Masuk',
+    loginWithFacebookTitle: 'Masuk dengan Facebook',
+    loginWithGoogleTitle: 'Masuk dengan Google',
+    or: 'Atau',
     // Fogot Password
     alertEmptyEmail: 'Masukkan alamat email kamu ya!',
     alertContactUs:
@@ -1217,8 +1233,13 @@ export type SimpleKey =
   | 'emailLoginEmail'
   | 'emailLoginPassword'
   | 'phoneLoginHeader'
+  | 'phoneLoginOption'
   | 'phoneLoginDescription'
   | 'phoneLoginCountryPlaceholder'
+  | 'loginTitle'
+  | 'loginWithFacebookTitle'
+  | 'loginWithGoogleTitle'
+  | 'or'
   | 'signUpHeader'
   | 'signUpDescription'
   | 'signUpNamePlaceholder'
