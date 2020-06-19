@@ -1,5 +1,6 @@
 import React from 'react'
 import MapView, {Circle, PROVIDER_GOOGLE, Marker} from 'react-native-maps'
+import {Dimensions} from 'react-native'
 
 const Map = () => {
   const region = {
@@ -10,7 +11,7 @@ const Map = () => {
   }
   return (
     <MapView
-      style={{height: '50%'}}
+      style={{height: Dimensions.get('window').height / 4}}
       provider={PROVIDER_GOOGLE}
       //   showsUserLocation={true}
       region={region}>
