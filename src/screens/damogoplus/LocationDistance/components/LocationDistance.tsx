@@ -4,7 +4,8 @@ import Header from 'src/components/Header'
 import {LocationDistanceNavigation} from '../LocationDistanceScreen'
 import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
-import MapView from 'react-native-maps'
+import Map from './Map'
+import Example from './Example'
 
 type Props = {
   navigation: LocationDistanceNavigation
@@ -21,7 +22,9 @@ const LocationDistance = (props: Props) => {
       />
       <View style={styles.content}>
         <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
-        <MapView style={{height: 200}} />
+        <Map />
+        {/* <DistanceSlider /> */}
+        <Example />
       </View>
     </View>
   )
@@ -32,5 +35,8 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.lightGreyBackground,
     paddingTop: 20
   },
-  mainTitle: {paddingLeft: 10, paddingBottom: 10}
+  mainTitle: {paddingLeft: 10, paddingBottom: 10},
+  mapWrapper: {
+    height: 300
+  }
 })

@@ -8,10 +8,10 @@ import DGText from './DGText'
 import Config from '../config/Config'
 import {scaledSize} from '../damogo-ui/sizeUtils'
 import {useSafeArea} from 'react-native-safe-area-context'
-import Home from 'assets/svgs/home-white.svg'
 import Arrow from 'assets/svgs/arrow-white.svg'
 import FilterIcon from 'src/components/svg/FilterIcon'
 import LocationIcon from 'src/components/svg/Location'
+import Home from './svg/Home'
 
 type Props = {
   leftIcon?: ReactElement
