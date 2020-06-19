@@ -19,6 +19,7 @@ RCT_REMAP_METHOD(startFlow,
                  startFlowWithResolver:(RCTPromiseResolveBlock)resolve
                  rejecter:(RCTPromiseRejectBlock)reject)
 {
+    self->resolve = resolve;
     NSMutableArray *itemitems = [[NSMutableArray alloc] init];
     for (NSDictionary *ele in items) {
         MidtransItemDetail *tmp =
@@ -72,8 +73,6 @@ RCT_REMAP_METHOD(startFlow,
                 [ctrl presentViewController:vc animated:NO completion:nil];
                 //set the delegate
                 vc.paymentDelegate = self;
-
-                resolve(@"success");
             }
             else {
                 reject(error.domain, error.localizedDescription, error);
@@ -84,19 +83,19 @@ RCT_REMAP_METHOD(startFlow,
 #pragma mark - MidtransUIPaymentViewControllerDelegate
 
 - (void)paymentViewController:(MidtransUIPaymentViewController *)viewController paymentSuccess:(MidtransTransactionResult *)result{
-    RCTLogInfo(@"%@", result);
+    self->resolve(@"success");
 }
 
 - (void)paymentViewController:(MidtransUIPaymentViewController *)viewController paymentFailed:(NSError *)error {
-    RCTLogInfo(@"%@", error);
+    self->resolve(@"failed");
 }
 
 - (void)paymentViewController:(MidtransUIPaymentViewController *)viewController paymentPending:(MidtransTransactionResult *)result {
-    RCTLogInfo(@"%@", result);
+    self->resolve(@"pending");
 }
 
 - (void)paymentViewController_paymentCanceled:(MidtransUIPaymentViewController *)viewController {
-    RCTLogInfo(@"Cancel Transaction");
+    self->resolve(@"canceled");
 }
 
 @end
