@@ -18,6 +18,7 @@ type Props = {
 }
 const LocationDistance = (props: Props) => {
   const [activeBtn, setActiveBtn] = useState<FilterButtonType>('Terbaru')
+  const [searchOption, setSearchOption] = useState<1 | 2>(1)
   return (
     <View>
       <Header
@@ -31,7 +32,12 @@ const LocationDistance = (props: Props) => {
         <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
         <Map />
         <DistanceSlider />
-        <Buttons {...{activeBtn, setActiveBtn}} />
+        <Buttons
+          activeBtn={activeBtn}
+          setActiveBtn={setActiveBtn}
+          searchOption={searchOption}
+          setSearchOption={setSearchOption}
+        />
       </View>
     </View>
   )
