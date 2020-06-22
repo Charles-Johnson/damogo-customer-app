@@ -1,33 +1,16 @@
 import React from 'react'
-import {StyleSheet} from 'react-native'
-import Ladder from 'assets/svgs/ladder.svg'
-import Home from 'src/components/svg/Home'
 import CustomSlider from 'src/components/DamogoSlider/CustomSlider'
 const labels = ['500m', '1km', '3km', '5km', '10km']
 
 const DistanceSlider = () => {
   return (
     <CustomSlider
-      min={1}
-      max={5}
+      min={0}
+      max={4}
       LRpadding={70}
-      callback={() => {}}
       single={true}
       labels={labels}
     />
   )
 }
 export default DistanceSlider
-const styles = StyleSheet.create({
-  container: {marginTop: 20, backgroundColor: 'white'},
-  homeIcon: {
-    position: 'absolute',
-    marginTop: 32,
-    left: 20
-  },
-  ladderIcon: {
-    position: 'absolute',
-    marginTop: 32,
-    right: 20
-  }
-})

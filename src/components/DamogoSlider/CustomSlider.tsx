@@ -3,28 +3,43 @@ import {StyleSheet, View, Dimensions} from 'react-native'
 import MultiSlider from '../MultiSlider/MultiSlider'
 import DGText from '../DGText'
 
-const CustomSlider = props => {
-  const [multiSliderValue, setMultiSliderValue] = useState([
-    props.min,
-    props.max
-  ])
-  const [first, setFirst] = useState(props.min)
-  const [second, setSecond] = useState(props.max)
-  console.log('first ', first)
-  console.log('second ', second)
-  const multiSliderValuesChange = values => {
-    if (props.single) {
+type Props = {
+  min: number
+  max: number
+  single?: boolean
+  LRpadding?: number
+  labels?: string[]
+  title?: string
+}
+const CustomSlider = (props: Props) => {
+  const {min, max, single, LRpadding = 60, labels} = props
+  const [multiSliderValue, setMultiSliderValue] = useState<number[]>([min, max])
+  const [first, setFirst] = useState<number>(min)
+  const [second, setSecond] = useState<number>(max)
+
+  const multiSliderValuesChange = (values: number[]) => {
+    if (single) {
       setSecond(values[0])
     } else {
       setMultiSliderValue(values)
       setFirst(values[0])
       setSecond(values[1])
     }
-    //props.callback(values)
+    // callback(values)
   }
   return (
     <View style={styles.container}>
-      <DGText style={styles.title}>Harga</DGText>
+      {props.title && <DGText style={styles.title}>{props.title}</DGText>}
+      <View style={{flexDirection: 'row', marginLeft: 20, marginTop: 15}}>
+        {props.single ? (
+          <DGText>{labels ? labels[second] || second : second}</DGText>
+        ) : (
+          <>
+            <DGText>{labels ? labels[first] || first : first}</DGText>
+            <DGText> ~ {labels ? labels[second] || second : second}</DGText>
+          </>
+        )}
+      </View>
       <View style={styles.sliderContainer}>
         <DGText style={styles.homeIcon}>Min</DGText>
         <View style={styles.content}>
@@ -32,19 +47,16 @@ const CustomSlider = props => {
             trackStyle={{backgroundColor: '#E4F7FF'}}
             selectedStyle={{backgroundColor: '#71D4FF'}}
             values={
-              props.single
+              single
                 ? [multiSliderValue[1]]
                 : [multiSliderValue[0], multiSliderValue[1]]
             }
-            sliderLength={Dimensions.get('window').width - props.LRpadding * 2}
+            sliderLength={Dimensions.get('window').width - LRpadding * 2}
             onValuesChange={multiSliderValuesChange}
-            min={props.min}
-            max={props.max}
+            min={min}
+            max={max}
             step={1}
             allowOverlap={false}
-            // customMarker={CustomMarker}
-            // snapped={true}
-            // enableLabel={true}
           />
         </View>
         <DGText style={styles.ladderIcon}>Max</DGText>
@@ -64,7 +76,7 @@ const styles = StyleSheet.create({
     left: 20,
     fontSize: 18
   },
-  sliderContainer: {marginTop: 10},
+  sliderContainer: {},
   homeIcon: {
     position: 'absolute',
     marginTop: 15,
