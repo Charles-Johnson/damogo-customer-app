@@ -1,7 +1,6 @@
 import React, {Component} from 'react'
-import {StyleSheet, Text, View, Dimensions} from 'react-native'
+import {StyleSheet, View, Dimensions} from 'react-native'
 import MultiSlider from '../MultiSlider/MultiSlider'
-import {CustomMarker} from './CustomMarker'
 import {Item} from './Item'
 
 export class CustomSlider extends Component {
@@ -36,21 +35,11 @@ export class CustomSlider extends Component {
             min={this.props.min}
             max={this.props.max}
             step={1}
-            allowOverlap={false}
-            customMarker={CustomMarker}
-            snapped={true}
+            allowOverlap={true}
+            // customMarker={CustomMarker}
+            // snapped={true}
             // enableLabel={true}
           />
-        </View>
-        <View
-          style={[
-            styles.column,
-            {
-              marginLeft: this.props.LRpadding - 10,
-              marginRight: this.props.LRpadding - 20
-            }
-          ]}>
-          {this.renderScale()}
         </View>
       </View>
     )

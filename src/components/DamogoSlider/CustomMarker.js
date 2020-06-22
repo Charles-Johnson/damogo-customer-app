@@ -1,5 +1,5 @@
 import React, {Component} from 'react'
-import {StyleSheet, View, Image} from 'react-native'
+import {StyleSheet, Image} from 'react-native'
 
 export class CustomMarker extends Component {
   render() {
