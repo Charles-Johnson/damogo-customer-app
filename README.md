@@ -80,3 +80,9 @@ Release a new iOS version X.Y
 ```
 appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t "X.Y" -d Production
 ```
+
+If you have made changes to native dependencies, you won't be able to use CodePush, you'll have to distribute through Google Play and the App Store. You can use fastlane to automate uploading internal builds.
+
+`cd ios && bundle exec fastlane beta`
+
+`cd android && bundle exec fastlane internal`
