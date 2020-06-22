@@ -394,7 +394,8 @@ const lang: {
     searchPlaceholder: 'Search by restaurant or food name',
     updateForIndonesianPayment:
       'Payments can now be made directly in the app. Please update to the latest version in {{0}} to continue.',
-    getForFree: 'GET FOR FREE'
+    getForFree: 'GET FOR FREE',
+    waitingForPaymentConfirmation: 'Waiting for payment confirmation'
   },
   ko: {
     whatsappSharer: '전담 자원 봉사자 만 수령',
@@ -778,7 +779,8 @@ const lang: {
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오',
     getForFree: '무료로 받기',
     updateForIndonesianPayment:
-      '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.'
+      '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.',
+    waitingForPaymentConfirmation: '구매 확인 대기 중'
   },
   id: {
     whatsappSharer: 'Hanya untuk dijemput oleh sukarelawan yang berdedikasi',
@@ -1184,7 +1186,8 @@ const lang: {
     searchPlaceholder: 'Cari berdasar nama restoran atau item',
     getForFree: 'Dapatkan Secara Gratis',
     updateForIndonesianPayment:
-      'Sistem pembayaran saat ini sudah tersedia dalam app! Mohon untuk update versi terbaru di {{0}}.'
+      'Sistem pembayaran saat ini sudah tersedia dalam app! Mohon untuk update versi terbaru di {{0}}.',
+    waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran'
   }
 }
 
@@ -1482,6 +1485,7 @@ export type SimpleKey =
   | 'whatsappSharer'
   | 'updateForIndonesianPayment'
   | 'getForFree'
+  | 'waitingForPaymentConfirmation'
 export type ArrayKey = 'dayOfTheWeek'
 export type UnitOptions =
   | 'grams'
