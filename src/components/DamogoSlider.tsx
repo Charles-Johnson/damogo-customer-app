@@ -15,8 +15,8 @@ type Props = {
   rightText?: string
   leftIcon?: React.FC<SvgProps> | ReactChild
   rightIcon?: React.FC<SvgProps> | ReactChild
-  onLeftIconPress: () => void
-  onRightIconPress: () => void
+  onLeftIconPress?: () => void
+  onRightIconPress?: () => void
 }
 const DamogoSlider = (props: Props) => {
   const {
