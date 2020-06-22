@@ -38,14 +38,14 @@ const styles = StyleSheet.create({
   sliderContainer: {marginTop: 10},
   homeIcon: {
     position: 'absolute',
-    marginTop: 15,
+    marginTop: 35,
     left: 20,
     color: '#AAA',
     fontSize: 15
   },
   ladderIcon: {
     position: 'absolute',
-    marginTop: 15,
+    marginTop: 35,
     right: 20,
     color: '#AAA',
     fontSize: 15

@@ -2,6 +2,7 @@ import React, {Component} from 'react'
 import {StyleSheet, View, Dimensions} from 'react-native'
 import MultiSlider from '../MultiSlider/MultiSlider'
 import {Item} from './Item'
+import DGText from '../DGText'
 
 export class CustomSlider extends Component {
   constructor(props) {
@@ -17,6 +18,9 @@ export class CustomSlider extends Component {
     return (
       <View>
         <View style={styles.container}>
+          <View>
+            <DGText>0 m</DGText>
+          </View>
           <MultiSlider
             trackStyle={{backgroundColor: '#E4F7FF'}}
             selectedStyle={{backgroundColor: '#71D4FF'}}
@@ -35,7 +39,7 @@ export class CustomSlider extends Component {
             min={this.props.min}
             max={this.props.max}
             step={1}
-            allowOverlap={true}
+            allowOverlap={false}
             // customMarker={CustomMarker}
             // snapped={true}
             // enableLabel={true}

@@ -30,12 +30,12 @@ const styles = StyleSheet.create({
   container: {marginTop: 20, backgroundColor: 'white'},
   homeIcon: {
     position: 'absolute',
-    marginTop: 15,
+    marginTop: 32,
     left: 20
   },
   ladderIcon: {
     position: 'absolute',
-    marginTop: 15,
+    marginTop: 32,
     right: 20
   }
 })
