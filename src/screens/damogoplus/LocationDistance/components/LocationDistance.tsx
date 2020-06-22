@@ -7,6 +7,7 @@ import DGText from 'src/components/DGText'
 import Map from './Map'
 import DistanceSlider from './Slider'
 import Buttons from './Buttons'
+import PriceSlider from './PriceSlider'
 
 export type FilterButtonType =
   | 'Terbaru'
@@ -38,6 +39,7 @@ const LocationDistance = (props: Props) => {
           searchOption={searchOption}
           setSearchOption={setSearchOption}
         />
+        <PriceSlider />
       </View>
     </View>
   )
@@ -48,7 +50,7 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.lightGreyBackground,
     paddingTop: 10
   },
-  mainTitle: {paddingLeft: 10, paddingBottom: 10, backgroundColor: 'white'},
+  mainTitle: {paddingLeft: 20, paddingBottom: 10, backgroundColor: 'white'},
   mapWrapper: {
     height: 300
   }
