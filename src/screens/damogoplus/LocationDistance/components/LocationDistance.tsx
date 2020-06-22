@@ -8,6 +8,7 @@ import Map from './Map'
 import DistanceSlider from './Slider'
 import Buttons from './Buttons'
 import PriceSlider from './PriceSlider'
+import {useSafeArea} from 'react-native-safe-area-context'
 
 export type FilterButtonType =
   | 'Terbaru'
@@ -20,13 +21,16 @@ type Props = {
 const LocationDistance = (props: Props) => {
   const [activeBtn, setActiveBtn] = useState<FilterButtonType>('Terbaru')
   const [searchOption, setSearchOption] = useState<1 | 2>(1)
+  const {bottom: paddingBottom} = useSafeArea()
+
   return (
-    <View>
+    <View style={styles.container}>
       <View>
         <Header
           left="drawer"
           bgColor="#FFF"
           title={'Max Location Distance'}
+          titleStyle={styles.headerTitle}
           navigation={props.navigation}
           iconColor={Styles.colors.midGreyText}
         />
@@ -43,7 +47,7 @@ const LocationDistance = (props: Props) => {
           <PriceSlider />
         </View>
       </View>
-      <View style={styles.actioBtnWrapper}>
+      <View style={[styles.actioBtnWrapper, {paddingBottom}]}>
         <TouchableOpacity style={[styles.actioBtn, styles.actioBtnReset]}>
           <DGText style={[styles.actioBtnText, {color: '#15B9FF'}]}>
             Reset
@@ -62,24 +66,25 @@ const LocationDistance = (props: Props) => {
 }
 export default LocationDistance
 const styles = StyleSheet.create({
+  container: {justifyContent: 'space-between', flex: 1},
   content: {
     backgroundColor: Styles.colors.lightGreyBackground,
     paddingTop: 10
   },
   mainTitle: {paddingLeft: 20, paddingBottom: 10, backgroundColor: 'white'},
+  headerTitle: {color: '#000', fontWeight: 'bold', fontSize: 20},
   mapWrapper: {
     height: 300
   },
   actioBtnWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 20,
     paddingTop: 15,
     backgroundColor: '#FFF',
     paddingHorizontal: 10
   },
   actioBtn: {
-    paddingVertical: 20,
+    paddingVertical: 15,
     flex: 1,
     borderRadius: 3
   },

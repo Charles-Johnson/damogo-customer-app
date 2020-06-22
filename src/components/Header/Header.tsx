@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, ViewStyle, StyleProp, StyleSheet} from 'react-native'
+import {View, StyleProp, StyleSheet, TextStyle} from 'react-native'
 
 import Styles from 'src/config/Styles'
 import DGText from '../DGText'
@@ -16,7 +16,7 @@ const Header = <
   left: T
   right?: {icon: string; onPress: () => void}
   title?: string
-  titleStyle?: StyleProp<ViewStyle>
+  titleStyle?: StyleProp<TextStyle>
   addUnderHeader?: JSX.Element
   navigation: T extends string
     ? NavigationProp<{[k in U]: object}, U>

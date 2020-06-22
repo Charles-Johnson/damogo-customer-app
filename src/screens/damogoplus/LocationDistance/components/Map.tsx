@@ -11,7 +11,7 @@ const Map = () => {
   }
   return (
     <MapView
-      style={{height: Dimensions.get('window').height / 4}}
+      style={{height: Dimensions.get('window').height / 5}}
       provider={PROVIDER_GOOGLE}
       //   showsUserLocation={true}
       region={region}>
@@ -28,9 +28,8 @@ const Map = () => {
           latitude: 37.002975, // Between Indonesia and Korea
           longitude: 123.392826
         }}
-        title="My Location">
-        {/* <Callout /> */}
-      </Marker>
+        title="My Location"
+      />
     </MapView>
   )
 }
