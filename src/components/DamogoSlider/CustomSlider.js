@@ -1,70 +1,58 @@
-import React, {Component} from 'react'
+import React, {useState} from 'react'
 import {StyleSheet, View, Dimensions} from 'react-native'
 import MultiSlider from '../MultiSlider/MultiSlider'
 import DGText from '../DGText'
 
-export class CustomSlider extends Component {
-  constructor(props) {
-    super(props)
-    this.state = {
-      multiSliderValue: [this.props.min, this.props.max],
-      first: this.props.min,
-      second: this.props.max
-    }
-  }
-
-  render() {
-    return (
-      <View style={styles.container}>
-        <DGText style={styles.title}>Harga</DGText>
-        <View style={styles.sliderContainer}>
-          <DGText style={styles.homeIcon}>Min</DGText>
-          <View style={styles.content}>
-            <MultiSlider
-              trackStyle={{backgroundColor: '#E4F7FF'}}
-              selectedStyle={{backgroundColor: '#71D4FF'}}
-              values={
-                this.props.single
-                  ? [this.state.multiSliderValue[1]]
-                  : [
-                      this.state.multiSliderValue[0],
-                      this.state.multiSliderValue[1]
-                    ]
-              }
-              sliderLength={
-                Dimensions.get('window').width - this.props.LRpadding * 2
-              }
-              onValuesChange={this.multiSliderValuesChange}
-              min={this.props.min}
-              max={this.props.max}
-              step={1}
-              allowOverlap={false}
-              // customMarker={CustomMarker}
-              // snapped={true}
-              // enableLabel={true}
-            />
-          </View>
-          <DGText style={styles.ladderIcon}>Max</DGText>
-        </View>
-      </View>
-    )
-  }
-
-  multiSliderValuesChange = values => {
-    if (this.props.single) {
-      this.setState({
-        second: values[0]
-      })
+const CustomSlider = props => {
+  const [multiSliderValue, setMultiSliderValue] = useState([
+    props.min,
+    props.max
+  ])
+  const [first, setFirst] = useState(props.min)
+  const [second, setSecond] = useState(props.max)
+  console.log('first ', first)
+  console.log('second ', second)
+  const multiSliderValuesChange = values => {
+    if (props.single) {
+      setSecond(values[0])
     } else {
-      this.setState({
-        multiSliderValue: values,
-        first: values[0],
-        second: values[1]
-      })
+      setMultiSliderValue(values)
+      setFirst(values[0])
+      setSecond(values[1])
     }
-    //this.props.callback(values)
+    //props.callback(values)
   }
+  return (
+    <View style={styles.container}>
+      <DGText style={styles.title}>Harga</DGText>
+      <View style={styles.sliderContainer}>
+        <DGText style={styles.homeIcon}>Min</DGText>
+        <View style={styles.content}>
+          <MultiSlider
+            trackStyle={{backgroundColor: '#E4F7FF'}}
+            selectedStyle={{backgroundColor: '#71D4FF'}}
+            values={
+              props.single
+                ? [multiSliderValue[1]]
+                : [multiSliderValue[0], multiSliderValue[1]]
+            }
+            sliderLength={Dimensions.get('window').width - props.LRpadding * 2}
+            onValuesChange={multiSliderValuesChange}
+            min={props.min}
+            max={props.max}
+            step={1}
+            allowOverlap={false}
+            // customMarker={CustomMarker}
+            // snapped={true}
+            // enableLabel={true}
+          />
+        </View>
+        <DGText style={styles.ladderIcon}>Max</DGText>
+      </View>
+    </View>
+  )
 }
+export default CustomSlider
 
 const styles = StyleSheet.create({
   container: {

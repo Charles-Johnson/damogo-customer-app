@@ -1,7 +1,7 @@
 import React from 'react'
 import {View, StyleSheet} from 'react-native'
 import DGText from 'src/components/DGText'
-import {CustomSlider} from 'src/components/DamogoSlider/CustomSlider'
+import CustomSlider from 'src/components/DamogoSlider/CustomSlider'
 const labels = ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']
 
 const PriceSlider = () => {

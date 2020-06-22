@@ -2,7 +2,7 @@ import React from 'react'
 import {StyleSheet} from 'react-native'
 import Ladder from 'assets/svgs/ladder.svg'
 import Home from 'src/components/svg/Home'
-import {CustomSlider} from 'src/components/DamogoSlider/CustomSlider'
+import CustomSlider from 'src/components/DamogoSlider/CustomSlider'
 const labels = ['500m', '1km', '3km', '5km', '10km']
 
 const DistanceSlider = () => {
