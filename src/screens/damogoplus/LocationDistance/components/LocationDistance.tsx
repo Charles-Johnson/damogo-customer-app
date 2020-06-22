@@ -1,5 +1,5 @@
 import React, {useState} from 'react'
-import {View, StyleSheet} from 'react-native'
+import {View, StyleSheet, TouchableOpacity} from 'react-native'
 import Header from 'src/components/Header'
 import {LocationDistanceNavigation} from '../LocationDistanceScreen'
 import Styles from 'src/config/Styles'
@@ -22,24 +22,40 @@ const LocationDistance = (props: Props) => {
   const [searchOption, setSearchOption] = useState<1 | 2>(1)
   return (
     <View>
-      <Header
-        left="drawer"
-        bgColor="#FFF"
-        title={'Max Location Distance'}
-        navigation={props.navigation}
-        iconColor={Styles.colors.midGreyText}
-      />
-      <View style={styles.content}>
-        <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
-        <Map />
-        <DistanceSlider />
-        <Buttons
-          activeBtn={activeBtn}
-          setActiveBtn={setActiveBtn}
-          searchOption={searchOption}
-          setSearchOption={setSearchOption}
+      <View>
+        <Header
+          left="drawer"
+          bgColor="#FFF"
+          title={'Max Location Distance'}
+          navigation={props.navigation}
+          iconColor={Styles.colors.midGreyText}
         />
-        <PriceSlider />
+        <View style={styles.content}>
+          <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
+          <Map />
+          <DistanceSlider />
+          <Buttons
+            activeBtn={activeBtn}
+            setActiveBtn={setActiveBtn}
+            searchOption={searchOption}
+            setSearchOption={setSearchOption}
+          />
+          <PriceSlider />
+        </View>
+      </View>
+      <View style={styles.actioBtnWrapper}>
+        <TouchableOpacity style={[styles.actioBtn, styles.actioBtnReset]}>
+          <DGText style={[styles.actioBtnText, {color: '#15B9FF'}]}>
+            Reset
+          </DGText>
+        </TouchableOpacity>
+        <View style={{width: 10}} />
+        <TouchableOpacity
+          style={[styles.actioBtn, styles.actioBtnWrapperSubmit]}>
+          <DGText style={[styles.actioBtnText, {color: '#FFF'}]}>
+            Terapkan
+          </DGText>
+        </TouchableOpacity>
       </View>
     </View>
   )
@@ -53,5 +69,28 @@ const styles = StyleSheet.create({
   mainTitle: {paddingLeft: 20, paddingBottom: 10, backgroundColor: 'white'},
   mapWrapper: {
     height: 300
+  },
+  actioBtnWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 20,
+    paddingTop: 15,
+    backgroundColor: '#FFF',
+    paddingHorizontal: 10
+  },
+  actioBtn: {
+    paddingVertical: 20,
+    flex: 1,
+    borderRadius: 3
+  },
+  actioBtnReset: {
+    borderColor: '#15B9FF',
+    borderWidth: 1
+  },
+  actioBtnWrapperSubmit: {backgroundColor: '#15B9FF'},
+  actioBtnText: {
+    textAlign: 'center',
+    fontWeight: 'bold',
+    fontSize: 18
   }
 })
