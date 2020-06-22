@@ -8,6 +8,8 @@ import Map from './Map'
 import Buttons from './Buttons'
 import {useSafeArea} from 'react-native-safe-area-context'
 import DamogoSlider from 'src/components/DamogoSlider'
+import Home from 'src/components/svg/Home'
+import Ladder from 'assets/svgs/ladder.svg'
 
 const priceLabels = ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']
 const distanceLabel = ['500m', '1km', '3km', '5km', '10km']
@@ -40,6 +42,10 @@ const LocationDistance = (props: Props) => {
           <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
           <Map />
           <DamogoSlider
+            onLeftIconPress={() => {}}
+            onRightIconPress={() => {}}
+            leftIcon={<Home fill="#AAA" />}
+            rightIcon={<Ladder />}
             min={0}
             max={4}
             LRpadding={70}

@@ -1,7 +1,8 @@
-import React, {useState} from 'react'
-import {StyleSheet, View, Dimensions} from 'react-native'
+import React, {useState, ReactChild} from 'react'
+import {StyleSheet, View, Dimensions, TouchableOpacity} from 'react-native'
 import MultiSlider from './MultiSlider/MultiSlider'
 import DGText from './DGText'
+import {SvgProps} from 'react-native-svg'
 
 type Props = {
   min: number
@@ -12,6 +13,10 @@ type Props = {
   title?: string
   leftText?: string
   rightText?: string
+  leftIcon?: React.FC<SvgProps> | ReactChild
+  rightIcon?: React.FC<SvgProps> | ReactChild
+  onLeftIconPress: () => void
+  onRightIconPress: () => void
 }
 const DamogoSlider = (props: Props) => {
   const {
@@ -22,7 +27,11 @@ const DamogoSlider = (props: Props) => {
     labels,
     title,
     leftText,
-    rightText
+    rightText,
+    leftIcon,
+    onLeftIconPress,
+    onRightIconPress,
+    rightIcon
   } = props
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([min, max])
   const [first, setFirst] = useState<number>(min)
@@ -52,7 +61,21 @@ const DamogoSlider = (props: Props) => {
         )}
       </View>
       <View style={styles.sliderContainer}>
-        {leftText && <DGText style={styles.homeIcon}>{leftText}</DGText>}
+        {leftText && <DGText style={styles.leftSide}>{leftText}</DGText>}
+        {leftIcon && onLeftIconPress && (
+          <TouchableOpacity
+            onPress={onLeftIconPress}
+            style={styles.leftSide}
+            // style={{marginTop: 20, marginBottom: -20}}
+          >
+            {leftIcon}
+          </TouchableOpacity>
+        )}
+        {rightIcon && onRightIconPress && (
+          <TouchableOpacity onPress={onRightIconPress} style={styles.rightSide}>
+            {rightIcon}
+          </TouchableOpacity>
+        )}
         <View style={styles.content}>
           <MultiSlider
             trackStyle={{backgroundColor: '#E4F7FF'}}
@@ -70,7 +93,7 @@ const DamogoSlider = (props: Props) => {
             allowOverlap={false}
           />
         </View>
-        {rightText && <DGText style={styles.ladderIcon}>{rightText}</DGText>}
+        {rightText && <DGText style={styles.rightSide}>{rightText}</DGText>}
       </View>
     </View>
   )
@@ -88,19 +111,21 @@ const styles = StyleSheet.create({
     fontSize: 18
   },
   sliderContainer: {},
-  homeIcon: {
+  leftSide: {
     position: 'absolute',
     marginTop: 15,
     left: 20,
     color: '#AAA',
-    fontSize: 15
+    fontSize: 15,
+    zIndex: 9
   },
-  ladderIcon: {
+  rightSide: {
     position: 'absolute',
     marginTop: 15,
     right: 20,
     color: '#AAA',
-    fontSize: 15
+    fontSize: 15,
+    zIndex: 9
   },
   content: {
     justifyContent: 'center',
