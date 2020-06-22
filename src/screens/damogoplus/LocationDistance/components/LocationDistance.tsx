@@ -54,6 +54,8 @@ const LocationDistance = (props: Props) => {
           />
           <DamogoSlider
             title="Harga"
+            leftText="Min"
+            rightText="Max"
             min={0}
             max={4}
             LRpadding={70}

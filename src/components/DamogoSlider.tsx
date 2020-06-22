@@ -10,9 +10,20 @@ type Props = {
   LRpadding?: number
   labels?: string[]
   title?: string
+  leftText?: string
+  rightText?: string
 }
 const DamogoSlider = (props: Props) => {
-  const {min, max, single, LRpadding = 60, labels} = props
+  const {
+    min,
+    max,
+    single,
+    LRpadding = 60,
+    labels,
+    title,
+    leftText,
+    rightText
+  } = props
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([min, max])
   const [first, setFirst] = useState<number>(min)
   const [second, setSecond] = useState<number>(max)
@@ -29,9 +40,9 @@ const DamogoSlider = (props: Props) => {
   }
   return (
     <View style={styles.container}>
-      {props.title && <DGText style={styles.title}>{props.title}</DGText>}
+      {title && <DGText style={styles.title}>{title}</DGText>}
       <View style={{flexDirection: 'row', marginLeft: 20, marginTop: 15}}>
-        {props.single ? (
+        {single ? (
           <DGText>{labels ? labels[second] || second : second}</DGText>
         ) : (
           <>
@@ -41,7 +52,7 @@ const DamogoSlider = (props: Props) => {
         )}
       </View>
       <View style={styles.sliderContainer}>
-        <DGText style={styles.homeIcon}>Min</DGText>
+        {leftText && <DGText style={styles.homeIcon}>{leftText}</DGText>}
         <View style={styles.content}>
           <MultiSlider
             trackStyle={{backgroundColor: '#E4F7FF'}}
@@ -59,7 +70,7 @@ const DamogoSlider = (props: Props) => {
             allowOverlap={false}
           />
         </View>
-        <DGText style={styles.ladderIcon}>Max</DGText>
+        {rightText && <DGText style={styles.ladderIcon}>{rightText}</DGText>}
       </View>
     </View>
   )
