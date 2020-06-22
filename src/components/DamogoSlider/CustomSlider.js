@@ -1,7 +1,6 @@
 import React, {Component} from 'react'
 import {StyleSheet, View, Dimensions} from 'react-native'
 import MultiSlider from '../MultiSlider/MultiSlider'
-import {Item} from './Item'
 import DGText from '../DGText'
 
 export class CustomSlider extends Component {
@@ -16,34 +15,36 @@ export class CustomSlider extends Component {
 
   render() {
     return (
-      <View>
-        <View style={styles.container}>
-          <View>
-            <DGText>0 m</DGText>
+      <View style={styles.container}>
+        <DGText style={styles.title}>Harga</DGText>
+        <View style={styles.sliderContainer}>
+          <DGText style={styles.homeIcon}>Min</DGText>
+          <View style={styles.content}>
+            <MultiSlider
+              trackStyle={{backgroundColor: '#E4F7FF'}}
+              selectedStyle={{backgroundColor: '#71D4FF'}}
+              values={
+                this.props.single
+                  ? [this.state.multiSliderValue[1]]
+                  : [
+                      this.state.multiSliderValue[0],
+                      this.state.multiSliderValue[1]
+                    ]
+              }
+              sliderLength={
+                Dimensions.get('window').width - this.props.LRpadding * 2
+              }
+              onValuesChange={this.multiSliderValuesChange}
+              min={this.props.min}
+              max={this.props.max}
+              step={1}
+              allowOverlap={false}
+              // customMarker={CustomMarker}
+              // snapped={true}
+              // enableLabel={true}
+            />
           </View>
-          <MultiSlider
-            trackStyle={{backgroundColor: '#E4F7FF'}}
-            selectedStyle={{backgroundColor: '#71D4FF'}}
-            values={
-              this.props.single
-                ? [this.state.multiSliderValue[1]]
-                : [
-                    this.state.multiSliderValue[0],
-                    this.state.multiSliderValue[1]
-                  ]
-            }
-            sliderLength={
-              Dimensions.get('window').width - this.props.LRpadding * 2
-            }
-            onValuesChange={this.multiSliderValuesChange}
-            min={this.props.min}
-            max={this.props.max}
-            step={1}
-            allowOverlap={false}
-            // customMarker={CustomMarker}
-            // snapped={true}
-            // enableLabel={true}
-          />
+          <DGText style={styles.ladderIcon}>Max</DGText>
         </View>
       </View>
     )
@@ -63,25 +64,34 @@ export class CustomSlider extends Component {
     }
     //this.props.callback(values)
   }
-
-  renderScale = () => {
-    const {labels = []} = this.props
-    const items = []
-    for (let i = this.props.min; i <= this.props.max; i++) {
-      items.push(
-        <Item
-          value={labels[i - this.props.min] || i}
-          first={this.state.first}
-          second={this.state.second}
-        />
-      )
-    }
-    return items
-  }
 }
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: '#FFF',
+    marginTop: 10,
+    paddingVertical: 10
+  },
+  title: {
+    left: 20,
+    fontSize: 18
+  },
+  sliderContainer: {marginTop: 10},
+  homeIcon: {
+    position: 'absolute',
+    marginTop: 15,
+    left: 20,
+    color: '#AAA',
+    fontSize: 15
+  },
+  ladderIcon: {
+    position: 'absolute',
+    marginTop: 15,
+    right: 20,
+    color: '#AAA',
+    fontSize: 15
+  },
+  content: {
     justifyContent: 'center',
     alignItems: 'center'
   },

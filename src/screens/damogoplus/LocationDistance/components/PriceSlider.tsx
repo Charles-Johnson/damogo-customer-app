@@ -6,21 +6,14 @@ const labels = ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']
 
 const PriceSlider = () => {
   return (
-    <View style={styles.container}>
-      <DGText style={styles.title}>Harga</DGText>
-      <View style={styles.sliderContainer}>
-        <CustomSlider
-          min={1}
-          max={5}
-          LRpadding={70}
-          callback={() => {}}
-          single={false}
-          labels={labels}
-        />
-        <DGText style={styles.homeIcon}>Min</DGText>
-        <DGText style={styles.ladderIcon}>Max</DGText>
-      </View>
-    </View>
+    <CustomSlider
+      min={1}
+      max={5}
+      LRpadding={70}
+      callback={() => {}}
+      single={false}
+      labels={labels}
+    />
   )
 }
 export default PriceSlider
