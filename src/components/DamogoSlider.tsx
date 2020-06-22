@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import {StyleSheet, View, Dimensions} from 'react-native'
-import MultiSlider from '../MultiSlider/MultiSlider'
-import DGText from '../DGText'
+import MultiSlider from './MultiSlider/MultiSlider'
+import DGText from './DGText'
 
 type Props = {
   min: number
@@ -11,7 +11,7 @@ type Props = {
   labels?: string[]
   title?: string
 }
-const CustomSlider = (props: Props) => {
+const DamogoSlider = (props: Props) => {
   const {min, max, single, LRpadding = 60, labels} = props
   const [multiSliderValue, setMultiSliderValue] = useState<number[]>([min, max])
   const [first, setFirst] = useState<number>(min)
@@ -64,7 +64,7 @@ const CustomSlider = (props: Props) => {
     </View>
   )
 }
-export default CustomSlider
+export default DamogoSlider
 
 const styles = StyleSheet.create({
   container: {

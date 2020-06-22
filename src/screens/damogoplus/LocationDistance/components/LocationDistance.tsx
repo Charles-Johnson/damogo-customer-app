@@ -5,10 +5,12 @@ import {LocationDistanceNavigation} from '../LocationDistanceScreen'
 import Styles from 'src/config/Styles'
 import DGText from 'src/components/DGText'
 import Map from './Map'
-import DistanceSlider from './Slider'
 import Buttons from './Buttons'
-import PriceSlider from './PriceSlider'
 import {useSafeArea} from 'react-native-safe-area-context'
+import DamogoSlider from 'src/components/DamogoSlider'
+
+const priceLabels = ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']
+const distanceLabel = ['500m', '1km', '3km', '5km', '10km']
 
 export type FilterButtonType =
   | 'Terbaru'
@@ -37,14 +39,27 @@ const LocationDistance = (props: Props) => {
         <View style={styles.content}>
           <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
           <Map />
-          <DistanceSlider />
+          <DamogoSlider
+            min={0}
+            max={4}
+            LRpadding={70}
+            single={true}
+            labels={distanceLabel}
+          />
           <Buttons
             activeBtn={activeBtn}
             setActiveBtn={setActiveBtn}
             searchOption={searchOption}
             setSearchOption={setSearchOption}
           />
-          <PriceSlider />
+          <DamogoSlider
+            title="Harga"
+            min={0}
+            max={4}
+            LRpadding={70}
+            single={false}
+            labels={priceLabels}
+          />
         </View>
       </View>
       <View style={[styles.actioBtnWrapper, {paddingBottom}]}>
