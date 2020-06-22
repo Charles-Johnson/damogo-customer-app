@@ -29,7 +29,7 @@ type Props = {
   goBack: () => void
   onChangeText?: (str: string) => void
   onEndEditing?: () => void
-  onFilterPress: () => void
+  onFilterPress?: () => void
 }
 
 const MainHeader = (props: Props) => {
@@ -63,9 +63,11 @@ const MainHeader = (props: Props) => {
               <Arrow style={styles.arrowIconStyle} />
             </TouchableOpacity>
           </View>
-          <TouchableOpacity onPress={onFilterPress}>
-            <FilterIcon fill="#FFF" />
-          </TouchableOpacity>
+          {onFilterPress && (
+            <TouchableOpacity onPress={onFilterPress}>
+              <FilterIcon fill="#FFF" />
+            </TouchableOpacity>
+          )}
         </View>
         <View style={styles.content}>
           {leftIcon ? (
