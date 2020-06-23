@@ -25,7 +25,7 @@ dependencies:
   stage: dependencies
   script:
     - npm install
-    - node build.js ${[[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
+    - node build.js $([[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
   artifacts:
     paths:
       - node_modules
