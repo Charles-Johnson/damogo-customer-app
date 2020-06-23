@@ -2,14 +2,7 @@
     "version": {
         "status": "v",
         "major": "2",
-        "minor": "0",
-        "maintenance": "3"
-    },
-    "debug": 0,
-    "apiUrl": "https://damogoapi.damogo.co.kr/",
-    "stub": false,
-    "errorAlerts": false,
-    "paymentMode": "PROD",
-    "midtransClientToken": "SB-Mid-client-1l7GAh5pVO9IjwrO",
-    "midtransMerchantBackendUrl": "https://damogoapi.damogo.co.kr/midtrans/"
+        "minor": "2",
+        "maintenance": "0"
+    }
 }

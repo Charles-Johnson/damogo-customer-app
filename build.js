@@ -2,11 +2,6 @@ const fs = require('fs')
 const util = require('util')
 const readFilePromise = util.promisify(fs.readFile)
 const writeFilePromise = util.promisify(fs.writeFile)
-const {exec} = require('child_process')
-const readline = require('readline').createInterface({
-  input: process.stdin,
-  output: process.stdout
-})
 console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
 
 // process.argv [0] is location of node, [1] is location of build.js,
@@ -14,85 +9,18 @@ console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
 const cliEnvironment =
   process.argv.length > 2 ? process.argv[2].toLowerCase() : 'staging'
 const cliVersion = process.argv.length > 3 && process.argv[3]
+const [majorVersion, minorVersion, maintenanceVersion] = splitVersion()
 
-if (cliEnvironment === 'production') {
-  if (!cliVersion) {
-    console.log(
-      '\x1b[31m%s\x1b[0m',
-      'For production please specify the version you want to use.(Semantic Versioning)'
-    )
-    process.exit()
-  } else {
-    exec('git update-index --no-assume-unchanged build.json')
-    let majorVersion
-    let minorVersion
-    let maintenanceVersion
-    ;[majorVersion, minorVersion, maintenanceVersion] = splitVersion()
-    if (majorVersion && minorVersion && maintenanceVersion) {
-      editBuildJson(
-        cliEnvironment,
-        majorVersion,
-        minorVersion,
-        maintenanceVersion
-      )
-      editNativeSide(majorVersion, minorVersion)
-      // exits before editing mb chagne to promises. For now just a timeout
-      setTimeout(() => {
-        process.exit()
-      }, 1000)
-    }
-  }
-} else {
-  exec('git update-index --assume-unchanged build.json')
-  // staging or localhost:
-  // Do not touch the build version
-  // default to specific version to separate from production for analytics
-  if (cliEnvironment !== 'staging' && cliEnvironment !== 'localhost') {
-    // throw new Error('Argument must be in [production|staging|localhost] range')
-    console.log(
-      '\x1b[31m%s\x1b[0m',
-      'Argument must be in [production|staging|localhost] range'
-    )
-    process.exit()
-  }
-  editBuildJson(cliEnvironment, 0, 777, 0)
-  editNativeSide(0, 777)
+if (!['production', 'staging', 'localhost'].includes(cliEnvironment)) {
   console.log(
-    '\x1b[32m%s\x1b[0m',
-    `Finished configuring ${cliEnvironment} environment`
+    '\x1b[31m%s\x1b[0m',
+    `Argument ${cliEnvironment} must be in [production|staging|localhost] range`
   )
+  process.exit()
+}
 
-  exec(
-    'case "$OSTYPE" in solaris*) echo "SOLARIS" ;; darwin*)  echo "OSX" ;; linux*)   echo "LINUX" ;; bsd*)     echo "BSD" ;; msys*)    echo "WINDOWS" ;;*)        echo "unknown: $OSTYPE" ;;esac',
-    (error, stdout, stderr) => {
-      readline.question(
-        'Do you want to build the app in: \n(1) ios simulator?\n(2) Android emulator?\n(3) Exit\n',
-        number => {
-          if (number === '1') {
-            console.log('\x1b[33m%s\x1b[0m', 'Running react-native run-ios...')
-            exec('react-native run-ios', (error, stdout, stderr) => {
-              console.log(stdout)
-            })
-            process.exit()
-          } else if (number === '2') {
-            console.log(
-              '\x1b[33m%s\x1b[0m',
-              'Running react-native run-android...'
-            )
-            exec('react-native run-android', (error, stdout, stderr) => {
-              console.log(stdout)
-            })
-            process.exit()
-          } else if (number === '3') {
-            console.log('\x1b[33m%s\x1b[0m', 'Exiting, bye~')
-            process.exit()
-          }
-          console.log('\x1b[33m%s\x1b[0m', 'Unknown command, bye~')
-          process.exit()
-        }
-      )
-    }
-  )
+if (majorVersion && minorVersion && maintenanceVersion) {
+  editFiles()
 }
 
 /**
@@ -101,11 +29,12 @@ if (cliEnvironment === 'production') {
  * @return {[number, number, number]} Array of numbers
  */
 function splitVersion() {
-  if (/^\d+\.\d+(\.\d+){0,1}(?!.+)/.test(cliVersion)) {
+  if (!cliVersion) {
+    const {version} = JSON.parse(fs.readFileSync('build.json', 'utf8'))
+    return [version.major, version.minor, version.maintenance]
+  } else if (/^\d+\.\d+(\.\d+){0,1}(?!.+)/.test(cliVersion)) {
     let versionArray = cliVersion.split('.')
-    var majorVersion = versionArray[0]
-    var minorVersion = versionArray[1]
-    var maintenanceVersion = versionArray[2] ? versionArray[2] : '0'
+    return [versionArray[0], versionArray[1], versionArray[2] || '0']
   } else {
     console.log(
       '\x1b[31m%s\x1b[0m',
@@ -113,112 +42,95 @@ function splitVersion() {
     )
     process.exit()
   }
-  return [majorVersion, minorVersion, maintenanceVersion]
-}
-
-/**
- * Edits build.json depending on environment
- * @param {string} environment
- * @param {number} majorVersion
- * @param {number} minorVersion
- * @param {number} maintenanceVersion
- */
-function editBuildJson(
-  environment,
-  majorVersion,
-  minorVersion,
-  maintenanceVersion
-) {
-  console.log(
-    '\x1b[36m%s\x1b[0m',
-    `Editing build.json for ${environment} v${majorVersion}.${minorVersion}.${maintenanceVersion}`
-  )
-  readFilePromise('build.json')
-    .then(async content => {
-      const jsonObj = JSON.parse(content)
-
-      let productionUrl = 'https://damogoapi.damogo.co.kr/'
-      let stagingUrl = 'https://stagingapi.damogo.co.kr/'
-      let localhostUrl = 'http://localhost/'
-
-      jsonObj.version.major = majorVersion
-      jsonObj.version.minor = minorVersion
-      jsonObj.version.maintenance = maintenanceVersion
-      jsonObj.debug = environment === 'production' ? 0 : 5
-      jsonObj.apiUrl =
-        environment === 'production'
-          ? productionUrl
-          : environment === 'staging'
-          ? stagingUrl
-          : localhostUrl
-      jsonObj.errorAlerts = environment === 'production' ? false : true
-      jsonObj.paymentMode = environment === 'production' ? 'PROD' : 'SKIP'
-      jsonObj.midtransMerchantBackendUrl = jsonObj.apiUrl + 'midtrans/'
-      await writeFilePromise(
-        'build.json',
-        JSON.stringify(jsonObj, undefined, 4)
-      )
-    })
-    .catch(error => {
-      console.log('\x1b[31m%s\x1b[0m', error)
-    })
 }
 
 /**
  * Semantic Versioning. Also bumps up the build version if environment is production
- * @param {number} majorVersion
- * @param {number} minorVersion
  */
-function editNativeSide(majorVersion, minorVersion) {
-  console.log(
-    '\x1b[36m%s\x1b[0m',
-    `Editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
-  )
-  replaceStringInFile(
-    'ios/damogoCust.xcodeproj/project.pbxproj',
-    /MARKETING_VERSION = (\d+\.\d+);/g,
-    `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
-  )
-  console.log(
-    '\x1b[32m%s\x1b[0m',
-    `Finished editing project.pbxproj for ${cliEnvironment} v${majorVersion}.${minorVersion}`
-  )
-  replaceStringInFile(
-    'react-native-midtrans/ios/Midtrans.m',
-    /MidtransServerEnvironment(Sandbox|Production)/g,
-    cliEnvironment === 'production'
-      ? 'MidtransServerEnvironmentProduction'
-      : 'MidtransServerEnvironmentSandbox'
-  )
-  console.log(
-    '\x1b[36m%s\x1b[0m',
-    `Editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
-  )
-  replaceStringInFile(
-    'android/app/build.gradle',
-    /versionName \'\d+\.\d+\'/g,
-    `versionName '${majorVersion}.${minorVersion}'`
-  )
-  replaceStringInFile(
-    'react-native-midtrans/android/build.gradle',
-    /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
-    cliEnvironment === 'production'
-      ? "implementation 'com.midtrans:uikit:1.23.1'"
-      : "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
-  )
-  console.log(
-    '\x1b[32m%s\x1b[0m',
-    `Finished editing build.gradle for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+async function editFiles() {
+  const {midtransSandbox} = editBuildJson()
+  await Promise.all([
+    replaceStringInFile(
+      'ios/damogoCust.xcodeproj/project.pbxproj',
+      /MARKETING_VERSION = (\d+\.\d+);/g,
+      `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
+    ),
+    replaceStringInFile(
+      'react-native-midtrans/ios/Midtrans.m',
+      /MidtransServerEnvironment(Sandbox|Production)/g,
+      midtransSandbox
+        ? 'MidtransServerEnvironmentSandbox'
+        : 'MidtransServerEnvironmentProduction'
+    ),
+    replaceStringInFile(
+      'android/app/build.gradle',
+      /versionName \'\d+\.\d+\'/g,
+      `versionName '${majorVersion}.${minorVersion}'`
+    ),
+    replaceStringInFile(
+      'react-native-midtrans/android/build.gradle',
+      /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
+      midtransSandbox
+        ? "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
+        : "implementation 'com.midtrans:uikit:1.23.1'"
+    ),
+    createOrUpdateEnvJson()
+  ]).then(() =>
+    console.log(
+      "You may now run 'react-native run-ios' or 'react-native run-android'"
+    )
   )
 }
 
-function replaceStringInFile(fileName, searchValue, replaceValue) {
-  return readFilePromise(fileName, 'utf8')
-    .then(async content => {
-      content = content.replace(searchValue, replaceValue)
-      await writeFilePromise(fileName, content)
-    })
-    .catch(error => {
-      console.log('\x1b[31m%s\x1b[0m', error)
-    })
+async function replaceStringInFile(fileName, searchValue, replaceValue) {
+  console.log(
+    '\x1b[36m%s\x1b[0m',
+    `Editing ${fileName} for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
+  )
+  try {
+    const content = await readFilePromise(fileName, 'utf8')
+    await writeFilePromise(fileName, content.replace(searchValue, replaceValue))
+    console.log(
+      '\x1b[32m%s\x1b[0m',
+      `Finished editing ${fileName} for ${cliEnvironment} v${majorVersion}.${minorVersion}`
+    )
+  } catch (error) {
+    console.log('\x1b[31m%s\x1b[0m', error)
+  }
+}
+
+async function createOrUpdateEnvJson() {
+  try {
+    const content = await readFilePromise('env.json', 'utf8')
+    const contentObj = JSON.parse(content)
+    contentObj.server = cliEnvironment
+    await writeFilePromise('env.json', JSON.stringify(contentObj))
+  } catch (_) {
+    await writeFilePromise('env.json', JSON.stringify({server: cliEnvironment}))
+  }
+}
+
+/**
+ * Edits build.json depending on environment
+ * returns the object that the JSON file for the corresponding environment represents
+ */
+async function editBuildJson() {
+  console.log(
+    '\x1b[36m%s\x1b[0m',
+    `Editing build.json for v${majorVersion}.${minorVersion}.${maintenanceVersion}`
+  )
+  try {
+    const content = await readFilePromise('build.json')
+    const jsonObj = JSON.parse(content)
+
+    jsonObj.version.major = majorVersion
+    jsonObj.version.minor = minorVersion
+    jsonObj.version.maintenance = maintenanceVersion
+    return await Promise.all([
+      readFilePromise(`${cliEnvironment}_build.json`, 'utf8'),
+      writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4))
+    ]).then(([environmentBuild]) => JSON.parse(environmentBuild))
+  } catch (error) {
+    console.log('\x1b[31m%s\x1b[0m', error)
+  }
 }

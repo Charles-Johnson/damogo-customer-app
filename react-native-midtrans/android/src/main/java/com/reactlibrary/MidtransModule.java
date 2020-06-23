@@ -50,7 +50,7 @@ public class MidtransModule extends ReactContextBaseJavaModule {
   }
   
   @ReactMethod
-  public void startFlow(ReadableMap connectionMap, ReadableArray itemsArray, String transactionId, Double totalAmount, ReadableArray enabledPayments, Promise promise) {
+  public void startFlow(ReadableMap connectionMap, ReadableArray itemsArray, String transactionId, Double totalAmount, ReadableArray enabledPayments, ReadableMap profile, Promise promise) {
     this.clientKey = connectionMap.getString("clientKey");
     this.merchantBaseUrl = connectionMap.getString("merchantBaseUrl");
     this.setTransactionFinishedCallback(promise);

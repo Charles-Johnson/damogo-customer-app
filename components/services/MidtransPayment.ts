@@ -1,6 +1,10 @@
-import {Platform} from 'react-native'
-import {midtransClientToken, midtransMerchantBackendUrl} from '../../build.json'
+import {
+  midtransClientTokenProduction,
+  midtransClientTokenSandbox
+} from '../../env.json'
 import Midtrans from 'react-native-midtrans'
+import Config from '../common/Config'
+import {envConfig} from '../common/envConfig'
 
 export type TransactionResult =
   | 'success'
@@ -86,21 +90,19 @@ export class MidtransPaymentBuilder {
     if (this.items.length === 0) {
       throw new Error('No item was added')
     }
-    if (midtransClientToken === '' || midtransMerchantBackendUrl === '') {
-      throw new Error(
-        'Please setup your client key and merchant backend base URL first'
-      )
+    const clientKey = envConfig.midtransSandbox
+      ? midtransClientTokenSandbox
+      : midtransClientTokenProduction
+    if (!clientKey) {
+      throw new Error('Please setup your client key first')
     }
 
     const totalAmount = this.getTotalAmount()
 
     return await Midtrans.startFlow(
       {
-        clientKey: midtransClientToken,
-        merchantBaseUrl:
-          Platform.OS === 'android'
-            ? midtransMerchantBackendUrl.replace('localhost', '10.0.2.2')
-            : midtransMerchantBackendUrl
+        clientKey,
+        merchantBaseUrl: Config.apiUrl + 'midtrans/'
       },
       this.items,
       receipt_code,
@@ -111,7 +113,8 @@ export class MidtransPaymentBuilder {
           damogoCommission > commission &&
           flat / (damogoCommission - commission) < totalAmount
         )
-      })
+      }),
+      Config.profile
     )
   }
 }

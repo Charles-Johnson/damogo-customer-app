@@ -12,6 +12,7 @@ import {Store, Profile} from '../models'
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import ApiConn from '../services/ApiConn'
+import {envConfig} from './envConfig'
 
 export type Notification = {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -129,15 +130,15 @@ class Config {
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
-    this.LOG_LEVEL = BuildConfig.debug
-    this.apiUrl = BuildConfig.apiUrl
+    this.LOG_LEVEL = envConfig.debug
+    this.apiUrl = envConfig.apiUrl
     this.apiUrl =
       Platform.OS === 'android'
-        ? BuildConfig.apiUrl.replace('localhost', '10.0.2.2')
-        : BuildConfig.apiUrl
+        ? envConfig.apiUrl.replace('localhost', '10.0.2.2')
+        : envConfig.apiUrl
 
-    this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts
-    this.PAYMENT_MODE = BuildConfig.paymentMode
+    this.SHOW_ERROR_ALERTS = envConfig.errorAlerts
+    this.PAYMENT_MODE = envConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
 
     // Geolocation.requestAuthorization()

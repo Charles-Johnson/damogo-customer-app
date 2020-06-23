@@ -21,6 +21,7 @@ RCT_REMAP_METHOD(startFlow,
                   : (nonnull NSString *) receiptCode
                   : (nonnull NSNumber *) totalAmount
                   : (nonnull NSArray *) enabledPayments
+                  : (NSDictionary *) profile
                  startFlowWithResolver:(RCTPromiseResolveBlock)resolve
                  rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -36,20 +37,24 @@ RCT_REMAP_METHOD(startFlow,
     }
     CONFIG.customPaymentChannels = enabledPayments;
     [CONFIG setClientKey:[config valueForKey:@"clientKey"]
-          environment:MidtransServerEnvironmentSandbox
+          environment:MidtransServerEnvironmentProduction
     merchantServerURL:[config valueForKey:@"merchantBaseUrl"]];
     
-    MidtransAddress *shippingAddress = [MidtransAddress addressWithFirstName:@""
-                                                                    lastName:@""
-                                                                       phone:@""
+    NSString * name = [NSNull null] == [profile objectForKey:@"name"] ? @"" : [profile objectForKey:@"name"];
+    NSString * phone = [NSNull null] == [profile objectForKey:@"phone"] ? @"" : [profile objectForKey:@"phone"];
+    NSString * email = [NSNull null] == [profile objectForKey:@"email"] ? @"" : [profile objectForKey:@"email"];
+    
+    MidtransAddress *shippingAddress = [MidtransAddress addressWithFirstName:name
+                                                                    lastName:name
+                                                                       phone:phone
                                                                      address:@""
                                                                         city:@""
                                                                   postalCode:@""
                                                                  countryCode:@""];
     
-    MidtransAddress *billingAddress = [MidtransAddress addressWithFirstName:@""
-                                                                    lastName:@""
-                                                                       phone:@""
+    MidtransAddress *billingAddress = [MidtransAddress addressWithFirstName:name
+                                                                    lastName:name
+                                                                       phone:phone
                                                                      address:@""
                                                                         city:@""
                                                                   postalCode:@""
@@ -58,10 +63,10 @@ RCT_REMAP_METHOD(startFlow,
     [[MidtransTransactionDetails alloc] initWithOrderID:receiptCode
                                         andGrossAmount:totalAmount];
     MidtransCustomerDetails *customerDetail =
-    [[MidtransCustomerDetails alloc] initWithFirstName:@""
-                                              lastName:@""
-                                                 email:@""
-                                                 phone:@""
+    [[MidtransCustomerDetails alloc] initWithFirstName:name
+                                              lastName:name
+                                                 email:email
+                                                 phone:phone
                                        shippingAddress:shippingAddress
                                         billingAddress:billingAddress];
     RCTLogInfo(@"about to request transaction");
