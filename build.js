@@ -104,9 +104,20 @@ async function createOrUpdateEnvJson() {
     const content = await readFilePromise('env.json', 'utf8')
     const contentObj = JSON.parse(content)
     contentObj.server = cliEnvironment
-    await writeFilePromise('env.json', JSON.stringify(contentObj))
+    await writeFilePromise('env.json', JSON.stringify(contentObj, undefined, 4))
   } catch (_) {
-    await writeFilePromise('env.json', JSON.stringify({server: cliEnvironment}))
+    await writeFilePromise(
+      'env.json',
+      JSON.stringify(
+        {
+          server: cliEnvironment,
+          midtransClientTokenSandbox: '',
+          midtransClientTokenProduction: ''
+        },
+        undefined,
+        4
+      )
+    )
   }
 }
 
