@@ -13,11 +13,12 @@ export default (props: {localizedSubtitle: string; textStyle?: TextStyle}) => {
       <Text>
         {subtitleArray.map(section => {
           const [text, bold, color] = section.split('=')
+          const boldStyle = bold ? 'bold' : undefined
           return (
             <DGText
               style={[
                 styles.subtitleText,
-                {fontWeight: bold && 'bold'},
+                {fontWeight: boldStyle && 'bold'},
                 {color: color && Styles.colors.carouselBackground},
                 props.textStyle
               ]}>
