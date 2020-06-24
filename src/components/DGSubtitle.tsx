@@ -30,7 +30,6 @@ export default (props: {localizedSubtitle: string; textStyle?: TextStyle}) => {
     </View>
   )
 }
-// ignore me
 const styles = StyleSheet.create({
   subtitleWrapper: {
     width: '90%',
