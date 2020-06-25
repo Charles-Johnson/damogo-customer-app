@@ -1,0 +1,29 @@
+{
+  "name": "react-native-midtrans",
+  "title": "React Native Midtrans",
+  "version": "1.0.0",
+  "description": "Allows payments to be enabled depending on the transaction",
+  "main": "index.js",
+  "files": [
+    "README.md",
+    "android",
+    "index.js",
+    "ios",
+    "react-native-midtrans.podspec"
+  ],
+  "keywords": [
+    "react-native"
+  ],
+  "author": {
+    "name": "Charles Johnson",
+    "email": "charles@damogo.co.kr"
+  },
+  "peerDependencies": {
+    "react": "^16.8.1",
+    "react-native": ">=0.60.0-rc.0 <1.0.x"
+  },
+  "devDependencies": {
+    "react": "^16.9.0",
+    "react-native": "^0.61.5"
+  }
+}
