@@ -21,7 +21,8 @@ const testData = {
   cca2: 'KR',
   pilot: 'false',
   logo_path: 'https://example.com/logo.jpg',
-  store_type: 'BAKE'
+  store_type: 'BAKE',
+  damogo_commission: 0.15
 }
 
 const storeByHour = new Store(testData, {lat: 0, lon: 0})
