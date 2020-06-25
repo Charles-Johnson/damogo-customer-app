@@ -965,6 +965,11 @@ export default class OfferDetail extends React.Component<Props, State> {
           this.createOrder(
             offer,
             async receipt_code => {
+              // Would be more efficient if we stored stores as an object mapping store_id to Store
+              const store = Config.allOffers.find(
+                s => s.store_id === offer.store.store_id
+              )
+              const damogo_commission = store ? store.damogo_commission : 0.2
               const result: TransactionResult = await new MidtransPaymentBuilder()
                 .addItem({
                   id: String(offer.product_id),
@@ -972,7 +977,7 @@ export default class OfferDetail extends React.Component<Props, State> {
                   price: offer.sale_price,
                   quantity: this.state.offer_qty
                 })
-                .checkout(receipt_code)
+                .checkout(receipt_code, damogo_commission)
                 .catch(_ => 'failed' as const)
               switch (result) {
                 case 'success':

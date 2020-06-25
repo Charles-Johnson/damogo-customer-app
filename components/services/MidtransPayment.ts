@@ -61,11 +61,8 @@ const midtransFee: {[p in PaymentType]: {flat: number; commission: number}} = {
   cimb_clicks: {flat: 5000, commission: 0}
 }
 
-const damogoCommission = 0.2
-
 export class MidtransPaymentBuilder {
   private items: ItemDetail[] = []
-  private fee: number = 0.0
   constructor() {}
 
   addItem = (item: ItemDetail): this => {
@@ -74,19 +71,16 @@ export class MidtransPaymentBuilder {
     return this
   }
 
-  setFee = (fee: number): this => {
-    this.fee = fee
-
-    return this
-  }
-
   getTotalAmount = (): number => {
     return this.items.reduce<number>((total, item) => {
       return total + item.price * item.quantity
-    }, this.fee)
+    }, 0)
   }
 
-  checkout = async (receipt_code: string): Promise<TransactionResult> => {
+  checkout = async (
+    receipt_code: string,
+    damogoCommission: number
+  ): Promise<TransactionResult> => {
     if (this.items.length === 0) {
       throw new Error('No item was added')
     }
