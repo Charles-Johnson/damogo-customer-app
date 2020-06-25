@@ -93,7 +93,7 @@ class Config {
   // default filters for "reset" buttonandfor initializing config
   // First luanch
   defaultFilters = {
-    storesEnabled: [...storeTypesArray],
+    storesEnabled: storeTypesArray.filter(st => st !== 'SHAR'),
     showFavoritesOnly: false,
     showAvailableOnly: false,
     filterLocationByMe: true,
