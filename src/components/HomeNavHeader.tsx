@@ -85,10 +85,8 @@ const styles = StyleSheet.create({
   } as const,
   content: {
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
-    width: '100%',
-    position: 'relative'
+    width: '100%'
   } as const,
   whiteContainer: {
     paddingHorizontal: 0,
@@ -127,7 +125,9 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   leftIconStyle: {
-    left: 40,
+    left: 20,
+    aspectRatio: 1,
+    position: 'absolute',
     zIndex: 9999
   },
   rightIconStyle: {

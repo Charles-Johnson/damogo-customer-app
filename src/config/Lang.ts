@@ -132,6 +132,8 @@ const lang: {
     slideThreeTitle: 'Scan QR code to confirm the order',
     slideThreeText: 'Show your screen in the store\nand pickup your order!',
     slideDone: 'Done',
+    HomeScreenTitle: '',
+    HomeScreenSubTitle: '',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profile',
@@ -532,6 +534,8 @@ const lang: {
     slideThreeTitle: '주문 완료하기 위해 QR 코드를 스캔하세요',
     slideThreeText: '매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!',
     slideDone: '완료',
+    HomeScreenTitle: '',
+    HomeScreenSubTitle: '',
     // SlideDrawer
     drawerItemOffersTabs: '구매 가능',
     drawerItemProfile: '프로필',
@@ -923,6 +927,8 @@ const lang: {
     slideThreeText:
       'Tunjukkan screen QR pembayaran kamu di restoran\npada saat pickup pesanan kamu. Simpel!',
     slideDone: 'Selesai',
+    HomeScreenTitle: 'Mulai rescue!',
+    HomeScreenSubTitle: 'Pilihlah salah satu layanan yang terdapat di DamoGO',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profil',
@@ -1320,6 +1326,8 @@ export type SimpleKey =
   | 'slideThreeTitle'
   | 'slideThreeText'
   | 'slideDone'
+  | 'HomeScreenTitle'
+  | 'HomeScreenSubTitle'
   | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
   | 'drawerItemSettings'

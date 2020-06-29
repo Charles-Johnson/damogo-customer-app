@@ -17,7 +17,7 @@ export default () => {
     <SafeAreaProvider>
       <StatusBar
         backgroundColor={Styles.colors.medBlue1}
-        barStyle={'light-content'}
+        barStyle={'dark-content'}
       />
       <RootNavigation />
     </SafeAreaProvider>

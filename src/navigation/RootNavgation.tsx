@@ -116,41 +116,20 @@ const RootNavgation = () => {
     <MainStack.Navigator
       initialRouteName="Splash"
       screenOptions={{headerShown: false}}>
-      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
-      <MainStack.Screen
-        name="Carousel"
-        component={withNotifications(Carousel)}
-      />
-      <MainStack.Screen name="Login" component={withNotifications(Login)} />
-      <MainStack.Screen
-        name="EmailLogin"
-        component={withNotifications(EmailLogin)}
-      />
-      <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      <MainStack.Screen name="Splash" component={Splash} />
+      <MainStack.Screen name="Carousel" component={Carousel} />
+      <MainStack.Screen name="Login" component={Login} />
+      <MainStack.Screen name="EmailLogin" component={EmailLogin} />
+      <MainStack.Screen name="Signup" component={Signup} />
       <MainStack.Screen
         name="HomeScreen"
         component={withNotifications(HomeScreen)}
       />
-      <MainStack.Screen
-        name="DamogoNav"
-        component={withNotifications(DamogoNav)}
-      />
-      <MainStack.Screen
-        name="DamogoPlusNav"
-        component={withNotifications(DamogoPlusNav)}
-      />
-      <MainStack.Screen
-        name="StoreOffers"
-        component={withNotifications(StoreOffers)}
-      />
-      <MainStack.Screen
-        name="OfferDetail"
-        component={withNotifications(OfferDetail)}
-      />
-      <MainStack.Screen
-        name="DGFirstData"
-        component={withNotifications(DGFirstData)}
-      />
+      <MainStack.Screen name="DamogoNav" component={DamogoNav} />
+      <MainStack.Screen name="DamogoPlusNav" component={DamogoPlusNav} />
+      <MainStack.Screen name="StoreOffers" component={StoreOffers} />
+      <MainStack.Screen name="OfferDetail" component={OfferDetail} />
+      <MainStack.Screen name="DGFirstData" component={DGFirstData} />
       <MainStack.Screen name="SideDrawer" component={SideDrawer} />
       <MainStack.Screen name="Profile" component={Profile} />
       <MainStack.Screen name="Settings" component={Settings} />

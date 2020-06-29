@@ -131,6 +131,7 @@ export default class Settings extends React.Component<Props, State> {
                 ios_backgroundColor={Styles.colors.disabledGrey}
                 style={scaleUpSwitch}
                 value={this.state.enableNotifications}
+                disabled={Config.sessionToken ? false : true}
               />
             </View>
           </View>

@@ -541,7 +541,7 @@ export default class StoreMap extends React.Component<
       <View style={Styles.common.mainContainer}>
         <HomeNavHeader
           leftIcon={<SearchIcon onPress={this.refreshList} />}
-          isWhiteBg={true}
+          // isWhiteBg={true}
           //   onRightIconPress={this.filterPressed}
           onChangeText={(inStr: string) => {
             Config.filterSearch = inStr

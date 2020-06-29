@@ -289,7 +289,7 @@ const AllFavorites = (props: {
       <HomeNavHeader
         containerStyle={{paddingVertical: 10}}
         rightIcon={renderNavRightIcon()}
-        isWhiteBg={true}
+        // isWhiteBg={true}
         title={Config.i18n('allFavoritesHeader')}
       />
       <View style={[Styles.common.mainBody, styles.mainBody]}>{mainBody}</View>
