@@ -13,6 +13,7 @@ import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
 import StoreOffers from 'src/screens/damogo/StoreOffers'
+import StoreCartScreen from 'src/screens/damogo/StoreCart'
 import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
@@ -41,6 +42,7 @@ type MainStackRoute =
   | 'DamogoNav'
   | 'HomeScreen'
   | 'StoreOffers'
+  | 'StoreCartScreen'
   | 'OfferDetail'
   | 'DGFirstData'
 
@@ -68,6 +70,7 @@ export type MainStackParamList = {
   DamogoNav: {screen: TabNavRoute}
   DamogoPlusNav: {}
   StoreOffers: {store_id: number}
+  StoreCartScreen: {store_id: number}
   OfferDetail:
     | {
         type: 'RECEIPT'
@@ -142,6 +145,10 @@ const RootNavgation = () => {
       <MainStack.Screen
         name="StoreOffers"
         component={withNotifications(StoreOffers)}
+      />
+      <MainStack.Screen
+        name="StoreCartScreen"
+        component={withNotifications(StoreCartScreen)}
       />
       <MainStack.Screen
         name="OfferDetail"

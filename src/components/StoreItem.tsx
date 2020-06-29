@@ -150,7 +150,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
   }
 
   const onPress = () => {
-    props.navigation.navigate('StoreOffers', {
+    props.navigation.navigate('StoreCartScreen', {
       store_id: item.store_id
     })
     Analytics.trackEvent('Store clicked', {
