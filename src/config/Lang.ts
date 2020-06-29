@@ -913,15 +913,15 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: 'Follow gerai yang kamu suka',
+    slideOneTitle: 'There is so much love \ninside our community!',
     slideOneText:
-      'Kamu bisa klik tombol hati untuk follow gerai yang kamu suka, terus dapetin pemberitahuan kalau mereka upload item baru!',
-    slideTwoTitle: 'Pickup kapanpun, sesukamu!',
+      'Kami percaya banyak orang baik di sekitar kita. \nYuk, tularkan _#semangatberbagi=color_ \nbersama DamoGO.',
+    slideTwoTitle: 'Temukan restoran \nfavoritmu!',
     slideTwoText:
-      'Pesan makanan langsung melalui app,\ndan kamu tinggal pickup deh di jam yang udah kamu atur!',
-    slideThreeTitle: 'Cukup scan kode QR saat mengambil pesanan',
+      'Pilih makanan di restoran yang kamu suka, \ndan pick up di jam yang telah ditentukan.',
+    slideThreeTitle: 'Terhubung langsung dengan orang-orang di sekitarmu!',
     slideThreeText:
-      'Tunjukkan screen QR pembayaran kamu di restoran\npada saat pickup pesanan kamu. Simpel!',
+      'Punya barang bekas? makanan yang berlebih? \nBagi atau jual deh melalui aplikasi kami.',
     slideDone: 'Selesai',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
