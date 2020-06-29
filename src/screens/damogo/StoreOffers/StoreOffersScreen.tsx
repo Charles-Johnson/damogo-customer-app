@@ -598,6 +598,13 @@ class StoreOffers extends React.Component<Props, State> {
           ) : null}
           <Header
             left="back"
+            right={{
+              icon: '\uf07a',
+              onPress: () =>
+                this.props.navigation.navigate('StoreCartScreen', {
+                  store_id: store.store_id
+                })
+            }}
             title={Config.i18nName(store.store_name)}
             navigation={this.props.navigation}
           />
