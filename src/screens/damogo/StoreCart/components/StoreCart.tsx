@@ -1,6 +1,5 @@
 import React from 'react'
 import {View} from 'react-native'
-import DGText from 'src/components/DGText'
 import Header from 'src/components/Header'
 import {StoreCartNavigation} from '../StoreCartScreen'
 import Banner from './Banner'
