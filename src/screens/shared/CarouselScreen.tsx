@@ -29,7 +29,7 @@ type Props = {
 }
 
 const Carousel = (props: Props) => {
-  const scrollRef = React.useRef()
+  const scrollRef = React.useRef() as React.MutableRefObject<ScrollView>
   const [currentIndex, setIndex] = React.useState<number>(0)
 
   const slides = [
