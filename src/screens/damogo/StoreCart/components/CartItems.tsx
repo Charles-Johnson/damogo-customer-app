@@ -5,6 +5,7 @@ import Plus from 'assets/svgs/plus-solid.svg'
 import Minus from 'assets/svgs/minus-solid.svg'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config from 'src/config/Config'
+import BuyButton from './BuyButton'
 
 type Props = {
   storeAndOffers: StoreOffersType | undefined
@@ -20,6 +21,12 @@ const CartItems = ({storeAndOffers}: Props) => {
     (Array.isArray(offers) &&
       offers.filter(offer => storeCart && storeCart[offer.product_id])) ||
     []
+
+  const supTotal = storeCartProducts.reduce(
+    (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
+    0
+  )
+
   useEffect(() => {
     const cartObjectSaved = Config.getCartObject() || {}
     if (store && store.store_id) {
@@ -56,30 +63,47 @@ const CartItems = ({storeAndOffers}: Props) => {
               <Plus />
             </TouchableOpacity>
           </View>
-          <Text>Rp10.000 </Text>
+          <Text>
+            {store &&
+              store.displayPrice(
+                Config,
+                offer.sale_price * storeCart[offer.product_id]
+              )}
+          </Text>
         </View>
       </View>
     )
   }
+
   return (
-    <View style={styles.container}>
-      <View style={styles.textContainer}>
-        <Text style={styles.boldText}>Rangkuman pesanan</Text>
-        <Text style={[styles.boldText, styles.addBtnText]}>
-          Tambah persanan
-        </Text>
+    <View style={styles.flexContainer}>
+      <View style={styles.container}>
+        <View style={styles.textContainer}>
+          <Text style={styles.boldText}>Rangkuman pesanan</Text>
+          <Text style={[styles.boldText, styles.addBtnText]}>
+            Tambah persanan
+          </Text>
+        </View>
+        {Array.isArray(storeCartProducts) && storeCartProducts.map(renderItems)}
+        <View style={styles.subTotal}>
+          <Text>Subtotal</Text>
+          <Text>{store && store.displayPrice(Config, supTotal)}</Text>
+        </View>
       </View>
-      {Array.isArray(storeCartProducts) && storeCartProducts.map(renderItems)}
-      <View style={styles.subTotal}>
-        <Text>Subtotal</Text>
-        <Text>Rp20.000</Text>
-      </View>
+      <BuyButton
+        totalPrice={store && store.displayPrice(Config, supTotal)}
+        storeCart={storeCart}
+      />
     </View>
   )
 }
 export default CartItems
 
 const styles = StyleSheet.create({
+  flexContainer: {
+    flex: 1,
+    justifyContent: 'space-between'
+  },
   container: {
     backgroundColor: '#fff'
   },

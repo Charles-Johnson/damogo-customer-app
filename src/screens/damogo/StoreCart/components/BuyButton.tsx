@@ -2,14 +2,19 @@ import React from 'react'
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
 
-const BuyButton = () => {
+const BuyButton = ({
+  totalPrice
+}: {
+  totalPrice: string | undefined
+  storeCart: object
+}) => {
   const {bottom} = useSafeArea()
   return (
     <View style={[styles.container, {paddingBottom: bottom}]}>
       <View style={styles.totalAmountWrapper}>
         <Text style={styles.totalAmountText}>Total harga</Text>
         <Text style={[styles.totalAmountText, {fontWeight: 'bold'}]}>
-          Rp20.000
+          {totalPrice}
         </Text>
       </View>
       <TouchableOpacity style={styles.actionBtn}>
