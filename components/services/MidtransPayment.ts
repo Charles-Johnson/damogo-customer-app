@@ -93,6 +93,14 @@ export class MidtransPaymentBuilder {
 
     const totalAmount = this.getTotalAmount()
 
+    const viablePaymentMethods = allPaymentTypes.filter(pt => {
+      const {flat, commission} = midtransFee[pt]
+      return (
+        damogoCommission > commission &&
+        flat / (damogoCommission - commission) < totalAmount
+      )
+    })
+
     return await Midtrans.startFlow(
       {
         clientKey,
@@ -101,13 +109,7 @@ export class MidtransPaymentBuilder {
       this.items,
       receipt_code,
       totalAmount,
-      allPaymentTypes.filter(pt => {
-        const {flat, commission} = midtransFee[pt]
-        return (
-          damogoCommission > commission &&
-          flat / (damogoCommission - commission) < totalAmount
-        )
-      }),
+      viablePaymentMethods,
       Config.profile
     )
   }
