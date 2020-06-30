@@ -7,11 +7,12 @@ import {
   Dimensions,
   Image,
   Alert,
-  TextStyle
+  TextStyle,
+  Text
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
-import RNPickerSelect from 'react-native-picker-select'
+// import RNPickerSelect from 'react-native-picker-select'
 
 import Styles from 'src/config/Styles'
 import Config, {Notification} from 'src/config/Config'
@@ -55,6 +56,7 @@ type State = {
   displayRating: boolean
   displayQR: boolean
   refreshing: boolean
+  refreshToggle: boolean
 }
 
 export default (props: Props) => <OfferDetail {...props} />
@@ -79,7 +81,8 @@ class OfferDetail extends React.Component<Props, State> {
     displayNotify: false,
     displayRating: false,
     displayQR: false,
-    refreshing: true
+    refreshing: true,
+    refreshToggle: false
   }
 
   componentDidMount() {
@@ -312,32 +315,32 @@ class OfferDetail extends React.Component<Props, State> {
           })
         }
       }
-      offerQty = (
-        // <Picker
-        //     selectedValue={this.state.offer_qty}
-        //     style={styles.inputPicker}
-        //     onValueChange={(itemValue, itemIndex) => {
-        //         this.setState({ offer_qty: itemValue, });
-        //     }}>
-        //     {allQtys}
-        // </Picker>
+      // offerQty = (
+      //   // <Picker
+      //   //     selectedValue={this.state.offer_qty}
+      //   //     style={styles.inputPicker}
+      //   //     onValueChange={(itemValue, itemIndex) => {
+      //   //         this.setState({ offer_qty: itemValue, });
+      //   //     }}>
+      //   //     {allQtys}
+      //   // </Picker>
 
-        <RNPickerSelect
-          placeholder={{
-            label: Config.i18n('selectQty'),
-            value: null
-          }}
-          value={this.state.offer_qty}
-          items={allQtys}
-          style={pickerSelectStyles}
-          onValueChange={itemValue => {
-            this.setState({offer_qty: itemValue})
-          }}
-          Icon={() => {
-            return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-          }}
-        />
-      )
+      //   <RNPickerSelect
+      //     placeholder={{
+      //       label: Config.i18n('selectQty'),
+      //       value: null
+      //     }}
+      //     value={this.state.offer_qty}
+      //     items={allQtys}
+      //     style={pickerSelectStyles}
+      //     onValueChange={itemValue => {
+      //       this.setState({offer_qty: itemValue})
+      //     }}
+      //     Icon={() => {
+      //       return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
+      //     }}
+      //   />
+      // )
     } else {
       offerQty = (
         <DGText style={styles.itemQtyText}>
@@ -453,17 +456,44 @@ class OfferDetail extends React.Component<Props, State> {
         )
       }
     } else {
+      const cartObject = Config.getCartObject()
+      const {
+        store: {store_id},
+        product_id
+      } = offer
+      const currentStore = cartObject[store_id] || {}
+      const itemCount = currentStore && currentStore[product_id]
+
       lowerBody = (
-        <OrderButton
-          offer={offer}
-          offer_qty={this.state.offer_qty}
-          setRefreshing={refreshing => this.setState({refreshing})}
-          setReceiptCode={receipt_code => (this.receipt_code = receipt_code)}
-          route={this.props.route}
-          navigation={this.props.navigation}
-          getOfferDetail={this.getOfferDetail}
-        />
+        <TouchableOpacity
+          onPress={() => {
+            if (itemCount > 0) {
+              cartObject[store_id][product_id] = 0
+            } else {
+              if (!cartObject[store_id]) {
+                cartObject[store_id] = {}
+              }
+              cartObject[store_id][product_id] = 1
+            }
+
+            Config.setCartObject(cartObject, () =>
+              this.setState({refreshToggle: !this.state.refreshToggle})
+            )
+          }}>
+          <Text>{itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}</Text>
+        </TouchableOpacity>
       )
+      // lowerBody = (
+      //   <OrderButton
+      //     offer={offer}
+      //     offer_qty={this.state.offer_qty}
+      //     setRefreshing={refreshing => this.setState({refreshing})}
+      //     setReceiptCode={receipt_code => (this.receipt_code = receipt_code)}
+      //     route={this.props.route}
+      //     navigation={this.props.navigation}
+      //     getOfferDetail={this.getOfferDetail}
+      //   />
+      // )
     }
 
     let unitText = ''

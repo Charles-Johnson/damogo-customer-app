@@ -2,13 +2,16 @@ import React from 'react'
 import {View, StyleSheet, Image} from 'react-native'
 import DGText from 'src/components/DGText'
 import Styles from 'src/config/Styles'
+import {Store} from 'src/damogo-models'
 
-const Banner = () => {
+const Banner = ({store}: {store?: Store}) => {
   return (
     <View style={styles.container}>
       <Image style={styles.image} source={require('./banner-logo.png')} />
       <View>
-        <DGText style={styles.storeTitle}>Humber house</DGText>
+        <DGText style={styles.storeTitle}>
+          {(store && store.store_name) || ''}
+        </DGText>
         <View style={styles.infoContaier}>
           <DGText style={styles.imageIcon}>{'\uf3c5'}</DGText>
           <DGText style={[styles.textStyle, {fontWeight: 'bold'}]}>5Km</DGText>

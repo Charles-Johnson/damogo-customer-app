@@ -1,15 +1,17 @@
 import React from 'react'
 import {View} from 'react-native'
 import Header from 'src/components/Header'
-import {StoreCartNavigation} from '../StoreCartScreen'
+import {StoreCartNavigation, StoreCartRoute} from '../StoreCartScreen'
 import Banner from './Banner'
 import CartItems from './CartItems'
 import BuyButton from './BuyButton'
 
 type Props = {
   navigation: StoreCartNavigation
+  route: StoreCartRoute
 }
 const StoreCart = (props: Props) => {
+  const {storeAndOffers} = props.route.params
   return (
     <View style={{justifyContent: 'space-between', flex: 1}}>
       <View>
@@ -19,8 +21,8 @@ const StoreCart = (props: Props) => {
           //@ts-ignore
           navigation={props.navigation}
         />
-        <Banner />
-        <CartItems />
+        <Banner store={storeAndOffers && storeAndOffers.store} />
+        <CartItems storeAndOffers={storeAndOffers} />
       </View>
       <BuyButton />
     </View>

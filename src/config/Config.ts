@@ -25,6 +25,7 @@ type AllAsyncKeys =
   | 'filters'
   | 'news'
   | 'favoriteIds'
+  | 'cartObject'
 
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
@@ -75,7 +76,8 @@ class Config {
     'mute',
     'filters',
     'news',
-    'favoriteIds'
+    'favoriteIds',
+    'cartObject'
   ]
 
   profile?: Profile
@@ -85,6 +87,7 @@ class Config {
   mute?: string
   news?: string
   favoriteIds: string = ''
+  cartObject: string = ''
 
   // default filters for "reset" buttonandfor initializing config
   // First luanch
@@ -326,6 +329,16 @@ class Config {
   }
   getFavoriteSortIds = () => {
     return this.favoriteIds ? JSON.parse(this.favoriteIds) : []
+  }
+  setCartObject = (cart: object, onSuccess?: () => void) => {
+    this.setToStorage('cartObject', JSON.stringify(cart)).then(() => {
+      if (typeof onSuccess === 'function') {
+        onSuccess()
+      }
+    })
+  }
+  getCartObject = () => {
+    return this.cartObject ? JSON.parse(this.cartObject) : {}
   }
   logout = () => {
     this.log(3, 'Config: logout.')

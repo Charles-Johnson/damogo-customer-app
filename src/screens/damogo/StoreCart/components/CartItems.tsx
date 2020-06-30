@@ -1,27 +1,58 @@
-import React from 'react'
+import React, {useState, useEffect} from 'react'
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import Styles from 'src/config/Styles'
 import Plus from 'assets/svgs/plus-solid.svg'
 import Minus from 'assets/svgs/minus-solid.svg'
+import {StoreOffersType, Offer} from 'src/damogo-models'
+import Config from 'src/config/Config'
 
-type Item = {title: string; count: number; id: string}
-const data: Item[] = [
-  {title: 'Humberger Sapi + Kentang', count: 1, id: '1'},
-  {title: 'Berger King Sapi + Kentang', count: 2, id: '2'},
-  {title: 'Hapi Sapi + Kentang', count: 2, id: '3'}
-]
-const CartItems = () => {
-  const renderItems = (item: Item) => {
+type Props = {
+  storeAndOffers: StoreOffersType | undefined
+}
+const CartItems = ({storeAndOffers}: Props) => {
+  const {store, offers} = (storeAndOffers && storeAndOffers) || {}
+  const cartObject = Config.getCartObject()
+  const currentStoreCart = cartObject[(store && store.store_id) || '']
+
+  const [storeCart, setStoreCart] = useState(() => currentStoreCart)
+
+  const storeCartProducts =
+    (Array.isArray(offers) &&
+      offers.filter(offer => storeCart && storeCart[offer.product_id])) ||
+    []
+  useEffect(() => {
+    const cartObjectSaved = Config.getCartObject() || {}
+    if (store && store.store_id) {
+      cartObjectSaved[store.store_id] = storeCart
+    }
+    Config.setCartObject(cartObjectSaved)
+  }, [storeCart])
+
+  const renderItems = (offer: Offer) => {
     return (
-      <View style={styles.itemContainer}>
-        <Text>{item.title}</Text>
+      <View style={styles.itemContainer} key={offer.product_id}>
+        <Text>{offer.product_name}</Text>
         <View style={styles.itemContent}>
           <View style={styles.countContainer}>
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                let newStore = {...storeCart}
+                newStore[offer.product_id] = newStore[offer.product_id] - 1
+                if (newStore[offer.product_id] > 0) {
+                  setStoreCart(newStore)
+                }
+              }}>
               <Minus />
             </TouchableOpacity>
-            <Text style={{marginHorizontal: 20}}>{item.count}</Text>
-            <TouchableOpacity>
+            <Text style={{marginHorizontal: 20}}>
+              {storeCart[offer.product_id]}
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                const newStore = {...storeCart}
+                newStore[offer.product_id] = newStore[offer.product_id] + 1
+                setStoreCart(newStore)
+              }}>
               <Plus />
             </TouchableOpacity>
           </View>
@@ -38,7 +69,7 @@ const CartItems = () => {
           Tambah persanan
         </Text>
       </View>
-      {data.map(item => renderItems(item))}
+      {Array.isArray(storeCartProducts) && storeCartProducts.map(renderItems)}
       <View style={styles.subTotal}>
         <Text>Subtotal</Text>
         <Text>Rp20.000</Text>
