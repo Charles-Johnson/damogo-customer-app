@@ -3,5 +3,5 @@
     "apiUrl": "https://stagingapi.damogo.co.kr/",
     "errorAlerts": true,
     "paymentMode": "SKIP",
-    "midtransSandbox": true
+    "midtransSandbox": false
 }
