@@ -60,7 +60,15 @@ const StoreCartScreen = (props: Props) => {
         product_ids
       )
         .then(result => {
-          setRefreshing(false)
+          if (storeAndOffers) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const {[storeAndOffers.store.store_id]: thisStore, ...rest} =
+              Config.getCartObject() || {}
+            Config.setCartObject(rest, () => setRefreshing(false))
+          } else {
+            setRefreshing(false)
+          }
+
           Config.log(
             3,
             'StoreCartScreen: buyButtonPressed: createOrder: SUCCESS: result:',
