@@ -393,6 +393,7 @@ PODS:
   - react-native-midtrans (1.0.0):
     - MidtransCoreKit
     - MidtransKit
+    - React
   - react-native-safe-area-context (0.7.3):
     - React
   - react-native-webview (6.11.1):
