@@ -6,8 +6,7 @@ import {
   Dimensions,
   Text,
   Platform,
-  TouchableOpacity,
-  FlatList
+  TouchableOpacity
 } from 'react-native'
 import {toArray} from 'src/utils'
 import Config from 'src/config/Config'
