@@ -7,7 +7,6 @@ import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config from 'src/config/Config'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
-import {useLinkProps} from '@react-navigation/native'
 
 type Props = {
   storeAndOffers: StoreOffersType | undefined
