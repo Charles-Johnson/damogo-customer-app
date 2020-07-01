@@ -6,7 +6,8 @@ import {
   Dimensions,
   Text,
   Platform,
-  TouchableOpacity
+  TouchableOpacity,
+  FlatList
 } from 'react-native'
 import {toArray} from 'src/utils'
 import Config from 'src/config/Config'
@@ -78,12 +79,11 @@ const Carousel = (props: Props) => {
   }
 
   const scrollLeft = () => {
-    // if (currentIndex === 1) {
-    //   scrollRef.current.scrollTo({x: -1 * width})
-    // } else {
-    //   scrollRef.current.scrollTo({x: -1})
-    // }
-    scrollRef.current.scrollTo({x: -1})
+    if (currentIndex === 2) {
+      scrollRef.current.scrollTo({x: width})
+    } else {
+      scrollRef.current.scrollTo({x: 0})
+    }
   }
 
   return (
