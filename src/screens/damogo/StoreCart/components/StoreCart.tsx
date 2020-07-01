@@ -10,19 +10,20 @@ type Props = {
   route: StoreCartRoute
 }
 const StoreCart = (props: Props) => {
-  const {storeAndOffers} = props.route.params
+  const {route, navigation} = props
+  const {storeAndOffers} = route.params
   return (
     <View style={{flex: 1}}>
       <View>
         <Header
           title={'Store Cart'}
-          left={{icon: '\uf104', onPress: props.navigation.goBack}}
+          left={{icon: '\uf104', onPress: navigation.goBack}}
           //@ts-ignore
-          navigation={props.navigation}
+          navigation={navigation}
         />
         <Banner store={storeAndOffers && storeAndOffers.store} />
       </View>
-      <CartItems storeAndOffers={storeAndOffers} />
+      <CartItems storeAndOffers={storeAndOffers} navigation={navigation} />
     </View>
   )
 }

@@ -6,11 +6,14 @@ import Minus from 'assets/svgs/minus-solid.svg'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config from 'src/config/Config'
 import BuyButton from './BuyButton'
+import {StoreCartNavigation} from '../StoreCartScreen'
+import {useLinkProps} from '@react-navigation/native'
 
 type Props = {
   storeAndOffers: StoreOffersType | undefined
+  navigation: StoreCartNavigation
 }
-const CartItems = ({storeAndOffers}: Props) => {
+const CartItems = ({storeAndOffers, navigation}: Props) => {
   const {store, offers} = (storeAndOffers && storeAndOffers) || {}
   const cartObject = Config.getCartObject()
   const currentStoreCart = cartObject[(store && store.store_id) || '']
@@ -80,9 +83,11 @@ const CartItems = ({storeAndOffers}: Props) => {
       <View style={styles.container}>
         <View style={styles.textContainer}>
           <Text style={styles.boldText}>Rangkuman pesanan</Text>
-          <Text style={[styles.boldText, styles.addBtnText]}>
-            Tambah persanan
-          </Text>
+          <TouchableOpacity onPress={navigation.goBack}>
+            <Text style={[styles.boldText, styles.addBtnText]}>
+              Tambah persanan
+            </Text>
+          </TouchableOpacity>
         </View>
         {Array.isArray(storeCartProducts) && storeCartProducts.map(renderItems)}
         <View style={styles.subTotal}>

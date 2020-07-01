@@ -3,19 +3,30 @@ import {View, StyleSheet, Image} from 'react-native'
 import DGText from 'src/components/DGText'
 import Styles from 'src/config/Styles'
 import {Store} from 'src/damogo-models'
+import Config from 'src/config/Config'
 
 const Banner = ({store}: {store?: Store}) => {
+  const source =
+    store && store.image_path
+      ? {uri: Config.apiUrl + store.image_path}
+      : Config.images.noFoodPic
+
   return (
     <View style={styles.container}>
-      <Image style={styles.image} source={require('./banner-logo.png')} />
+      <Image style={styles.image} source={source} />
       <View>
         <DGText style={styles.storeTitle}>
           {(store && store.store_name) || ''}
         </DGText>
         <View style={styles.infoContaier}>
           <DGText style={styles.imageIcon}>{'\uf3c5'}</DGText>
-          <DGText style={[styles.textStyle, {fontWeight: 'bold'}]}>5Km</DGText>
-          <DGText style={styles.textStyle}>(Jalan Gejayan, Yogyakarta)</DGText>
+          <DGText style={[styles.textStyle, {fontWeight: 'bold'}]}>
+            {(store && store.distance.toFixed(1)) || ''}
+            {Config.i18n('storeDistance')}
+          </DGText>
+          <DGText style={styles.textStyle}>
+            ({(store && store.postal_address) || ''})
+          </DGText>
         </View>
       </View>
     </View>
