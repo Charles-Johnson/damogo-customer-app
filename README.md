@@ -1,10 +1,13 @@
-Software requirement for development:
+* [Project set up](#Setting-up-project)
+* [Project Structure Conventions](#Project-Structure-Conventions)
+
+# Setting Up Project:
 
 - MacOS
 - Node.js version 10.15.3 (recommended to install [Node Version Manager](https://www.codementor.io/@mercurial/how-to-install-node-js-on-macos-sierra-mphz41ekk))
 - [Android Studio](https://developer.android.com/studio/?gclid=EAIaIQobChMIivKTiNa55gIVx6mWCh2xkwBeEAAYASAAEgKsdvD_BwE)
 - Environment Variables:
-~/.bash_profile
+~/.bash_profile ( or `~/.zshrc` if you are using zsh)
 ```bash
 export ANDROID_HOME=/Users/$USER/Library/Android/sdk
 export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
@@ -30,14 +33,9 @@ To switch between production, staging or localhost environment:
 - To run on a localhost you will need to setup the damogo-back project and start XAMPP.
 
 - If you didn't run the application from `node build.js` you can run it separately 
-
-To run the iOS simulator:
-
-- react-native run-ios
-
-To run Android emulator:
-
-- react-native run-android
+Run the application:
+- `npm run cleaning`
+- `npm run damogo`
 
 Before commiting please read [this](https://gist.github.com/digitaljhelms/4287848)
 
@@ -86,3 +84,138 @@ If you have made changes to native dependencies, you won't be able to use CodePu
 `cd ios && bundle exec fastlane beta`
 
 `cd android && bundle exec fastlane internal`
+# Project Structure Conventions
+
+
+### A top-level folders structure
+
+    .
+    ├── src                     # Source files
+    │   ├── apollo              # reusable graphql mutaions, queries and fragments
+    │   ├── assets              # static files
+    │   ├── components          # Reusable components
+    │   ├── config              # contain config files such as Lang.ts and Config.ts
+    │   ├── damogo-ui           # damogo-ui submodule
+    │   ├── damogo-models       # damogo modules submodule
+    │   ├── hooks               # reusable hooks
+    │   ├── navigation          # Navigation stacks configurations
+    │   ├── services            # Services files
+    │   ├── screens             # navigation screens
+    │   ├── utils               # Includes reusable utility functions
+    │   ├── index.js            # Entry point
+    └── README.md
+
+> Use short lowercase names at least for the top-level files and folders except
+> `LICENSE`, `README.md`
+
+### `screens` directory inner structure
+
+    .
+    ├── screens
+    │   ├── StoresList                    # Screen Folder are written in PascalCase
+    │   │   ├── apollo                    # Local mutations, queries and fragments
+    │   │   ├── hooks                     # Local hooks that only be used in StoresList screen
+    │   │   ├── components                # View components which only receives props and renders data
+    │   │   │   ├── AllStoresList.tsx     # Entry View component for AllStoresListScreen
+    │   │   │   ├── StoreItem.tsx         # View component that will be used in AllStoresList.tsx component
+    │   │   ├── AllStoresListScreen.tsx   # Screen (Container) component includes all data fetching and business logic
+    │   │   ├── index.ts                  # to export component
+    │   ├── StoreOffers
+    │   ├── ...
+    │   └── index.ts
+    │__ ...
+
+Often it is beneficial to include all related files like `apollo` and local `components` in each screen itself, so that if project becomes large, it will be easy to keep all files organized.
+
+If the screen does not contain data fetching/API calls, and it consists of only one component, then there is no need to create a seperate folder for that single component. Just add `Screen` postfix to component and place it directly in the `screens` directory. 
+
+> **_NOTE:_**
+> Reusable `apollo` operations and `components` are kept in `src/apollo` and `src/components` respectively to reduce repetition (DRY)
+
+### Container and View folder structure example
+
+    .
+    ├── StoresList
+    │   ├── components
+    │   │   ├── AllStoresList.tsx
+    │   │   ├── StoreItem.tsx .tsx
+    │   ├── AllStoresListScreen.tsx
+    │   └── index.ts
+    │__ ...
+
+`AllStoresListScreen.tsx`
+
+```javascript
+import React from 'react'
+import {useQuery} from '@apollo/react-hooks'
+import {STORE_QUERY} from './apollo/queries'
+import AllStoresList from './components/AllStoresList'
+import {Store, AppVersion} from './generated/graphql'
+
+type Variables = {version: AppVersion}
+
+const version = {
+  major: 1,
+  minor: 4,
+  patch: 0
+}
+
+const AllStoresListScreen = () => {
+  const options = {
+    variables: {version}
+  }
+  const {data, error, loading, refetch} = useQuery<Store[], Variables>(
+    STORE_QUERY,
+    options
+  )
+
+  const refetchStores = () => {
+    // all the business logic here
+    refetch({version})
+  }
+
+  return (
+    <AllStoresList
+      stores={data}
+      loading={loading}
+      error={error}
+      refetchStores={refetchStores}
+    />
+  )
+}
+
+export default AllStoresListScreen
+```
+
+`components/AllStoresList.tsx`
+
+```javascript
+
+import React from 'react'
+import {View, Text, TouchableOpacity} from 'react-native'
+import {Store} from './generated/graphql'
+
+type Prop = {
+  stores: Store[] | undefined
+  loading: boolean
+  error: any
+  refetchStores: () => void
+}
+const AllStoresList = (props: Prop) => {
+  const {stores, refetchStores} = props
+  return (
+    <View>
+      {stores?.map(store => (
+        <Text>{store.name.latin}</Text>
+      ))}
+      <TouchableOpacity onPress={refetchStores}>Refetch</TouchableOpacity>
+    </View>
+  )
+}
+export default AllStoresList
+
+```
+
+> We fetch data and do business logic in Screen components (Containers). If presentaional component needs to trigger an action that interacts with backend, we will create a function and pass it as a prop (like refetchStores function).
+
+---

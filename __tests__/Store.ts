@@ -1,5 +1,5 @@
-import {Store} from '../components/models'
-import lang, {SimpleKey, ArrayKey} from '../components/common/Lang'
+import {Store} from '../src/damogo-models'
+import lang, {SimpleKey, ArrayKey} from '../src/config/Lang'
 
 const i18nConfig = {
   i18n: (key: SimpleKey) => lang.en[key],

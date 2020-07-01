@@ -12,7 +12,7 @@ variables:
 
 upstream:
   script:
-    - cd components/models && git checkout origin/$MODELS_BRANCH && cd ../..
+    - cd src/damogo-models && git checkout origin/$MODELS_BRANCH && cd ../..
     - npm install
     - node build.js ${[[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
     - npx tsc --skipLibCheck
@@ -44,7 +44,7 @@ typescript: # << new job
 eslint:
   stage: test
   script:
-    - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find components -regex '.*\.[jt]sx*'`)
+    - npx eslint $(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME -- `find src -regex '.*\.[jt]sx*'`)
   only:
     - merge_requests
 

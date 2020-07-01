@@ -1,0 +1,227 @@
+import {typeCheckAPIData} from '../damogo-models'
+import OfferDetails from '../damogo-models/OfferDetails'
+import {TrackEvent} from '../damogo-models/utils'
+
+/**
+ * Parameters are address (url endpoint without host), type ('GET' or 'POST'), and body (object) when type is 'POST'. Returns a Promise from the JS fetch.
+ */
+export function fetchJson(
+  address: string,
+  type: string,
+  bodyObj: object,
+  config: {log: (level: number, ...args: any[]) => void; apiUrl: string}
+): Promise<{
+  [s: string]: any
+}> {
+  config.log(
+    3,
+    'ApiConn: fetchJson: address:',
+    config.apiUrl + address,
+    'bodyObj:',
+    bodyObj
+  )
+
+  return fetch(config.apiUrl + address, {
+    method: type,
+    headers: {
+      Accept: 'application/json',
+      'Content-type': 'application/json'
+    },
+    body: JSON.stringify(bodyObj)
+  })
+    .then(response => {
+      config.log(
+        5,
+        'ApiConn: fetchJson: fetch: address:',
+        address,
+        'response:',
+        response
+      )
+      if (response.status === 200) {
+        return response.text().then(bodyText => {
+          if (bodyText !== null && bodyText !== '') {
+            let body_obj = null
+            try {
+              body_obj = JSON.parse(bodyText)
+            } catch (err) {
+              config.log(
+                1,
+                'ApiConn: fetchJson: fetch: JSON ERROR: address:',
+                address,
+                'bodyText:',
+                bodyText,
+                'err:',
+                err
+              )
+              throw 'Data Error: Bad format.'
+            } finally {
+              if (body_obj.status === 'OK') {
+                return body_obj.result
+              } else {
+                throw bodyText
+              }
+            }
+          } else {
+            throw 'Data Error: Server has problems. No body!'
+          }
+        })
+      } else {
+        config.log(
+          1,
+          'ApiConn: fetchJson: fetch: BAD RESPONSE: address:',
+          address,
+          'response:',
+          response
+        )
+        throw 'Server Error: Bad response.'
+      }
+    })
+    .catch(err => {
+      config.log(
+        1,
+        'ApiConn: fetchJson: fetch: CATCH: address:',
+        address,
+        'err:',
+        err
+      )
+      throw 'Server Error: Unable to complete request.'
+    })
+}
+
+export const testableGetStores = async (
+  filter: object,
+  search_entry: string,
+  config: APIConfig,
+  trackEvent?: TrackEvent
+) => {
+  const jsonObj = {
+    route: 'get_stores',
+    session_id: config.sessionToken,
+    params: {
+      filter,
+      search_entry
+    }
+  }
+  const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
+  config.log(5, 'ApiConn: getStores: result:', result)
+  return typeCheckAPIData(
+    'damogo_cust/store/get_stores',
+    result,
+    null,
+    trackEvent,
+    config
+  ) // Notify, regardlesss if empty, since some are waiting. (Spinners)
+}
+
+export const testableGetStoreById = async (
+  store_id: number,
+  config: APIConfig,
+  trackEvent?: TrackEvent
+) => {
+  const jsonObj = {
+    route: 'get_store_by_id',
+    params: {
+      store_id
+    }
+  }
+  const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
+  config.log(5, 'ApiConn: getStoresById: result:', result)
+  return typeCheckAPIData(
+    'damogo_cust/store/get_store_by_id',
+    result,
+    null,
+    trackEvent,
+    config
+  )
+}
+
+export const testableGetAllFavorites = async (
+  config: APIConfig,
+  trackEvent?: TrackEvent
+) => {
+  const jsonObj = {
+    route: 'get_favorites',
+    session_id: config.sessionToken,
+    params: {}
+  }
+
+  const result = await fetchJson(
+    'damogo_cust/favorite',
+    'POST',
+    jsonObj,
+    config
+  )
+  config.log(5, 'ApiConn: getAllFavorites: result:', result)
+  return typeCheckAPIData(
+    'damogo_cust/favorite/get_favorites',
+    result,
+    null,
+    trackEvent,
+    config
+  )
+}
+
+export const testableGetStoreOffers = async (
+  inStoreId: number,
+  config: APIConfig,
+  trackEvent?: TrackEvent
+) => {
+  config.log(3, 'ApiConn: getStoreoffers.')
+
+  const jsonObj = {
+    route: 'get_store_info',
+    // session_id: Config.sessionToken,
+    params: {
+      store_id: inStoreId,
+      lat: config.lat,
+      long: config.lon
+    }
+  }
+  const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
+  config.log(5, 'ApiConn: getStoreoffers: result:', result)
+  return typeCheckAPIData(
+    'damogo_cust/store/get_store_info',
+    result,
+    null,
+    trackEvent,
+    config
+  )
+}
+
+export const testableGetOfferDetails = async (
+  inStoreId: number,
+  inProductId: number,
+  inOrderId: number | undefined,
+  inSellByDate: string,
+  config: APIConfig,
+  trackEvent?: TrackEvent
+): Promise<OfferDetails> => {
+  const jsonObj = {
+    route: 'get_store_offer_by_id',
+    session_id: config.sessionToken,
+    params: {
+      store_id: inStoreId,
+      product_id: inProductId,
+      order_id: inOrderId,
+      sell_by_date: inSellByDate
+    }
+  }
+
+  const result = await fetchJson('damogo_cust/store', 'POST', jsonObj, config)
+  config.log(5, 'ApiConn: getOfferDetails: result:', result)
+  return typeCheckAPIData(
+    'damogo_cust/store/get_store_offer_by_id',
+    result,
+    null,
+    trackEvent,
+    config
+  )
+}
+
+export interface APIConfig {
+  sessionToken?: string
+  lat: number
+  lon: number
+  log: (level: number, ...args: any[]) => void
+  apiUrl: string
+}
