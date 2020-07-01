@@ -3,10 +3,13 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
 
 const BuyButton = ({
-  totalPrice
+  totalPrice,
+  onBuy,
+  storeCart
 }: {
   totalPrice: string | undefined
   storeCart: object
+  onBuy: (ids: object) => void
 }) => {
   const {bottom} = useSafeArea()
   return (
@@ -17,7 +20,12 @@ const BuyButton = ({
           {totalPrice}
         </Text>
       </View>
-      <TouchableOpacity style={styles.actionBtn}>
+      <TouchableOpacity
+        style={styles.actionBtn}
+        onPress={() => {
+          onBuy(storeCart)
+          // console.log('storeCart ', storeCart)
+        }}>
         <Text style={styles.actionBtnText}>Pesan</Text>
       </TouchableOpacity>
     </View>

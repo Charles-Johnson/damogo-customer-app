@@ -510,6 +510,46 @@ class ApiConn {
         })
     })
   }
+  createOrders = (
+    user_id: number,
+    inStoreId: number,
+    products_ids: object
+  ): Promise<string> => {
+    Config.log(3, 'ApiConn: createOrder: ', {
+      user_id,
+      inStoreId,
+      products_ids
+    })
+
+    const jsonObj = {
+      route: 'create_order',
+      session_id: Config.sessionToken,
+      params: {
+        user_id,
+        qty_of_product: products_ids,
+        lat: Config.lat,
+        lon: Config.lon,
+        store_id: inStoreId
+      }
+    }
+
+    return new Promise((resolve, reject) => {
+      fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
+        .then((result: unknown) => {
+          if (typeof result !== 'string') {
+            trackEvent('APIData type warning', {
+              instance: JSON.stringify(result),
+              className: 'string'
+            })
+          }
+          Config.log(5, 'ApiConn: createOrder: result:', result)
+          resolve(result as string)
+        })
+        .catch(error => {
+          reject(error)
+        })
+    })
+  }
 
   createPayment = (
     inReceiptCode: string,

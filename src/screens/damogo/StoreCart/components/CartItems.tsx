@@ -11,11 +11,12 @@ import {StoreCartNavigation} from '../StoreCartScreen'
 type Props = {
   storeAndOffers: StoreOffersType | undefined
   navigation: StoreCartNavigation
+  onBuy: (product_ids: object) => void
 }
-const CartItems = ({storeAndOffers, navigation}: Props) => {
+const CartItems = ({storeAndOffers, navigation, onBuy}: Props) => {
   const {store, offers} = (storeAndOffers && storeAndOffers) || {}
   const cartObject = Config.getCartObject()
-  const currentStoreCart = cartObject[(store && store.store_id) || '']
+  const currentStoreCart = cartObject[(store && store.store_id) || 0]
 
   const [storeCart, setStoreCart] = useState(() => currentStoreCart)
 
@@ -97,6 +98,7 @@ const CartItems = ({storeAndOffers, navigation}: Props) => {
       <BuyButton
         totalPrice={store && store.displayPrice(Config, supTotal)}
         storeCart={storeCart}
+        onBuy={onBuy}
       />
     </View>
   )
