@@ -7,22 +7,13 @@ import {
   testableGetStoreById
 } from '../src/services/TestableApiConn'
 import {Store, StoreOffersType} from '../src/damogo-models'
-import BuildConfig from '../build.json'
+import {envConfig} from '../src/components/envConfig'
 
 const apiConfig: APIConfig = {
   log: (_level: number, ..._args: any[]) => {},
   lat: 0,
   lon: 0,
-  apiUrl: (() => {
-    switch (process.env.CI_MERGE_REQUEST_TARGET_BRANCH_NAME) {
-      case 'master':
-        return 'https://stagingapi.damogo.co.kr/'
-      case 'stable':
-        return 'https://damogoapi.damogo.co.kr/'
-      default:
-        return BuildConfig.apiUrl
-    }
-  })()
+  apiUrl: envConfig.apiUrl
 }
 
 describe('Typechecking backend APIs', () => {
