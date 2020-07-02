@@ -1,17 +1,31 @@
 import React from 'react'
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native'
+import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
+import Config from 'src/config/Config'
+import {Store} from 'src/damogo-models'
 
 const BuyButton = ({
-  totalPrice,
-  onBuy,
-  storeCart
+  // onBuy,
+  storeCart,
+  reserveButtonPressed,
+  buyButtonPressed,
+  onIndonesianBuy,
+  store,
+  supTotal,
+  hasItems
 }: {
-  totalPrice: string | undefined
+  hasItems: boolean
+  supTotal: number
   storeCart: object
-  onBuy: (ids: object) => void
+  reserveButtonPressed: (ids: object) => void
+  buyButtonPressed: any
+  onIndonesianBuy: any
+  store: Store | undefined
 }) => {
+  const totalPrice = (store && store.displayPrice(Config, supTotal)) || ''
   const {bottom} = useSafeArea()
+  const buttonType = getButtonType(store, supTotal, hasItems)
+
   return (
     <View style={[styles.container, {paddingBottom: bottom}]}>
       <View style={styles.totalAmountWrapper}>
@@ -20,19 +34,88 @@ const BuyButton = ({
           {totalPrice}
         </Text>
       </View>
-      <TouchableOpacity
-        style={styles.actionBtn}
-        onPress={() => {
-          onBuy(storeCart)
-          // console.log('storeCart ', storeCart)
-        }}>
-        <Text style={styles.actionBtnText}>Pesan</Text>
-      </TouchableOpacity>
+      {buttonType === 'P' && (
+        <TouchableOpacity
+          style={styles.actionBtn}
+          onPress={() => {
+            reserveButtonPressed(storeCart)
+          }}>
+          <Text style={styles.actionBtnText}>
+            {Config.i18n('buttonReserve')}
+          </Text>
+        </TouchableOpacity>
+      )}
+      {buttonType === 'I' && (
+        <TouchableOpacity
+          style={styles.actionBtn}
+          onPress={() => {
+            onIndonesianBuy(storeCart)
+          }}>
+          <Text style={styles.actionBtnText}>{Config.i18n('buttonBuy')}</Text>
+        </TouchableOpacity>
+      )}
+      {buttonType === 'K' && (
+        <View style={styles.koreanButtonsWrapper}>
+          <TouchableOpacity
+            style={styles.actionBtn}
+            onPress={() => {
+              buyButtonPressed(0, storeCart)
+            }}>
+            <Text style={styles.actionBtnText}>
+              {Config.i18n('buttonBuyDomestic')}
+            </Text>
+          </TouchableOpacity>
+          <View style={{width: 20}} />
+          <TouchableOpacity
+            style={styles.actionBtn}
+            onPress={() => {
+              buyButtonPressed(1, storeCart)
+            }}>
+            <Text style={styles.actionBtnText}>
+              {Config.i18n('buttonBuyForeign')}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
+      {buttonType === 'F' && (
+        <TouchableOpacity
+          style={styles.actionBtn}
+          onPress={() => {
+            buyButtonPressed(1, storeCart)
+          }}>
+          <Text style={styles.actionBtnText}>
+            {Config.i18n('buttonBuyForeign')}
+          </Text>
+        </TouchableOpacity>
+      )}
     </View>
   )
 }
 export default BuyButton
 
+type ButtonType = 'P' | 'I' | 'K' | 'F' | undefined
+const getButtonType = (
+  store: Store | undefined,
+  subtotal: number,
+  hasItems: boolean
+): ButtonType => {
+  if (!store) {
+    return undefined
+  }
+  if (store.pilot) {
+    return 'P'
+  }
+  if (hasItems && !(subtotal > 0)) {
+    return 'F'
+  }
+  if (store.cca2 === 'KR') {
+    return 'K'
+  }
+  if (store.cca2 === 'ID') {
+    return 'I'
+  }
+  return undefined
+}
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
@@ -43,7 +126,8 @@ const styles = StyleSheet.create({
   actionBtn: {
     paddingVertical: 15,
     backgroundColor: '#15B9FF',
-    borderRadius: 3
+    borderRadius: 3,
+    flex: 1
   },
   totalAmountWrapper: {
     flexDirection: 'row',
@@ -61,5 +145,32 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 18,
     lineHeight: 21
-  }
+  },
+  lowerBodyNotBoughtWrapper: {
+    width: '100%',
+    flex: 1,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center'
+    // backgroundColor: 'pink',
+  },
+  productBuyButtonView: {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 10
+    // backgroundColor: 'lime',
+  },
+  productBuyButton: {
+    marginVertical: 5,
+    marginHorizontal: 10,
+    width: 150,
+    height: 50
+  },
+  productBuyButtonWrapper: {
+    flexDirection: 'row'
+    // backgroundColor: 'cyan',
+  },
+  koreanButtonsWrapper: {flexDirection: 'row', justifyContent: 'space-between'}
 })

@@ -7,11 +7,12 @@ import {
   Dimensions,
   Image,
   Alert,
-  TextStyle
+  TextStyle,
+  Text
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
-import RNPickerSelect from 'react-native-picker-select'
+// import RNPickerSelect from 'react-native-picker-select'
 
 // import DGSlider from './common/DGSlider'
 
@@ -60,6 +61,7 @@ type State = {
   displayRating: boolean
   displayQR: boolean
   refreshing: boolean
+  refreshToggle: boolean
 }
 
 const isReceipt = (obj: Offer | Receipt): obj is Receipt => {
@@ -87,7 +89,8 @@ class OfferDetail extends React.Component<Props, State> {
     displayNotify: false,
     displayRating: false,
     displayQR: false,
-    refreshing: true
+    refreshing: true,
+    refreshToggle: false
   }
 
   componentDidMount() {
@@ -653,32 +656,24 @@ class OfferDetail extends React.Component<Props, State> {
           })
         }
       }
-      offerQty = (
-        // <Picker
-        //     selectedValue={this.state.offer_qty}
-        //     style={styles.inputPicker}
-        //     onValueChange={(itemValue, itemIndex) => {
-        //         this.setState({ offer_qty: itemValue, });
-        //     }}>
-        //     {allQtys}
-        // </Picker>
-
-        <RNPickerSelect
-          placeholder={{
-            label: Config.i18n('selectQty'),
-            value: null
-          }}
-          value={this.state.offer_qty}
-          items={allQtys}
-          style={pickerSelectStyles}
-          onValueChange={itemValue => {
-            this.setState({offer_qty: itemValue})
-          }}
-          Icon={() => {
-            return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-          }}
-        />
-      )
+      // offerQty = (
+      //   <RNPickerSelect
+      //     placeholder={{
+      //       label: Config.i18n('selectQty'),
+      //       value: null
+      //     }}
+      //     value={this.state.offer_qty}
+      //     items={allQtys}
+      //     disabled
+      //     style={pickerSelectStyles}
+      //     onValueChange={itemValue => {
+      //       this.setState({offer_qty: itemValue})
+      //     }}
+      //     Icon={() => {
+      //       return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
+      //     }}
+      //   />
+      // )
     } else {
       offerQty = (
         <DGText style={styles.itemQtyText}>
@@ -729,40 +724,67 @@ class OfferDetail extends React.Component<Props, State> {
         )
       }
     } else {
+      const cartObject = Config.getCartObject()
+      const {
+        store: {store_id},
+        product_id
+      } = offer
+      const currentStore = cartObject[store_id] || {}
+      const itemCount = currentStore && currentStore[product_id]
+
       lowerBody = (
-        <View style={styles.lowerBodyNotBoughtWrapper}>
-          <View style={styles.productBuyPriceWrapper}>
-            <DGText style={styles.productBuyTitle}>
-              {Config.i18n('offerTotalTitle')}:{' '}
-            </DGText>
-            <DGText style={styles.productBuyPrice}>
-              {offer.store.displayPrice(
-                Config,
-                this.state.offer_qty * offer.sale_price
-              )}
-            </DGText>
-          </View>
-          <View style={styles.productBuyButtonView}>
-            {offer.store.pilot ? (
-              <View>
-                <DGButton
-                  style={styles.productBuyButton}
-                  text={Config.i18n('buttonReserve')}
-                  onPress={() => this.reserveButtonPressed(offer)}
-                />
-              </View>
-            ) : offer.sale_price ? (
-              offer.store.cca2 === 'KR' ? (
-                this.koreanBuyButtons(offer)
-              ) : (
-                this.indonesianBuyButton(offer)
-              )
-            ) : (
-              this.getFreeOfferButton(offer)
-            )}
-          </View>
-        </View>
+        <TouchableOpacity
+          onPress={() => {
+            if (itemCount > 0) {
+              cartObject[store_id][product_id] = 0
+            } else {
+              if (!cartObject[store_id]) {
+                cartObject[store_id] = {}
+              }
+              cartObject[store_id][product_id] = 1
+            }
+
+            Config.setCartObject(cartObject, () =>
+              this.setState({refreshToggle: !this.state.refreshToggle})
+            )
+          }}>
+          <Text>{itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}</Text>
+        </TouchableOpacity>
       )
+      // lowerBody = (
+      //   <View style={styles.lowerBodyNotBoughtWrapper}>
+      //     <View style={styles.productBuyPriceWrapper}>
+      //       <DGText style={styles.productBuyTitle}>
+      //         {Config.i18n('offerTotalTitle')}:{' '}
+      //       </DGText>
+      //       <DGText style={styles.productBuyPrice}>
+      //         {offer.store.displayPrice(
+      //           Config,
+      //           this.state.offer_qty * offer.sale_price
+      //         )}
+      //       </DGText>
+      //     </View>
+      //     <View style={styles.productBuyButtonView}>
+      //       {offer.store.pilot ? (
+      //         <View>
+      //           <DGButton
+      //             style={styles.productBuyButton}
+      //             text={Config.i18n('buttonReserve')}
+      //             onPress={() => this.reserveButtonPressed(offer)}
+      //           />
+      //         </View>
+      //       ) : offer.sale_price ? (
+      //         offer.store.cca2 === 'KR' ? (
+      //           this.koreanBuyButtons(offer)
+      //         ) : (
+      //           this.indonesianBuyButton(offer)
+      //         )
+      //       ) : (
+      //         this.getFreeOfferButton(offer)
+      //       )}
+      //     </View>
+      //   </View>
+      // )
     }
 
     let unitText = ''
@@ -1515,40 +1537,40 @@ const styles = StyleSheet.create({
   }
 })
 
-const pickerSelectStyles = StyleSheet.create({
-  // underline: {
-  //     borderTopWidth: 0,
-  //     // borderTopColor: '#888988',
-  //     // marginHorizontal: 4,
-  //     // backgroundColor: 'pink',
-  // },
-  inputAndroid: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  inputIOS: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    textAlign: 'center',
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  viewContainer: {
-    margin: 0
-    // backgroundColor: 'pink',
-  },
-  arrow: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25
-    // color: 'black',
-  }
-})
+// const pickerSelectStyles = StyleSheet.create({
+//   // underline: {
+//   //     borderTopWidth: 0,
+//   //     // borderTopColor: '#888988',
+//   //     // marginHorizontal: 4,
+//   //     // backgroundColor: 'pink',
+//   // },
+//   inputAndroid: {
+//     width: '100%',
+//     height: 30,
+//     margin: 0,
+//     // color: Styles.colors.textBlack,
+//     color: 'black',
+//     // textAlign: 'center',  // Doesn't work on Android. Blegh.
+//     paddingRight: 30
+//     // backgroundColor: 'pink',
+//   },
+//   inputIOS: {
+//     width: '100%',
+//     height: 30,
+//     margin: 0,
+//     // color: Styles.colors.textBlack,
+//     color: 'black',
+//     textAlign: 'center',
+//     paddingRight: 30
+//     // backgroundColor: 'pink',
+//   },
+//   viewContainer: {
+//     margin: 0
+//     // backgroundColor: 'pink',
+//   },
+//   arrow: {
+//     fontFamily: Styles.fonts.awesomeSolid,
+//     fontSize: 25
+//     // color: 'black',
+//   }
+// })

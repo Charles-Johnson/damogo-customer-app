@@ -96,9 +96,13 @@ const CartItems = ({storeAndOffers, navigation, onBuy}: Props) => {
         </View>
       </View>
       <BuyButton
-        totalPrice={store && store.displayPrice(Config, supTotal)}
+        supTotal={supTotal}
         storeCart={storeCart}
-        onBuy={onBuy}
+        store={store}
+        hasItems={
+          Array.isArray(storeCartProducts) && storeCartProducts.length > 0
+        }
+        // onBuy={onBuy}
       />
     </View>
   )

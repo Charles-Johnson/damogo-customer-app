@@ -667,12 +667,12 @@ const Price = (props: {offer: Offer; store: StoreSummary}) =>
     <View style={styles.itemPricesWrapper}>
       <View style={styles.itemPriceRightWrapper}>
         <DGText style={styles.itemPriceOriginal}>
-          {props.store.displayPrice(Config, props.offer.original_price)}
+          {props.store.displayPrice(Config, props.offer.original_price) || 0}
         </DGText>
       </View>
       <View style={styles.itemPriceLeftWrapper}>
         <DGText style={styles.itemPriceSale}>
-          {props.store.displayPrice(Config, props.offer.sale_price)}
+          {props.store.displayPrice(Config, props.offer.sale_price) || 0}
         </DGText>
       </View>
     </View>
