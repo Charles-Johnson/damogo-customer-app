@@ -707,6 +707,7 @@ class OfferDetail extends React.Component<Props, State> {
 
 type Setter<T> = (value: T) => void
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const OrderButton = (props: {
   offer: OfferDetails
   offer_qty: number
@@ -1618,40 +1619,40 @@ const styles = StyleSheet.create({
   }
 })
 
-const pickerSelectStyles = StyleSheet.create({
-  // underline: {
-  //     borderTopWidth: 0,
-  //     // borderTopColor: '#888988',
-  //     // marginHorizontal: 4,
-  //     // backgroundColor: 'pink',
-  // },
-  inputAndroid: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  inputIOS: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    // color: Styles.colors.textBlack,
-    color: 'black',
-    textAlign: 'center',
-    paddingRight: 30
-    // backgroundColor: 'pink',
-  },
-  viewContainer: {
-    margin: 0
-    // backgroundColor: 'pink',
-  },
-  arrow: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25
-    // color: 'black',
-  }
-})
+// const pickerSelectStyles = StyleSheet.create({
+//   // underline: {
+//   //     borderTopWidth: 0,
+//   //     // borderTopColor: '#888988',
+//   //     // marginHorizontal: 4,
+//   //     // backgroundColor: 'pink',
+//   // },
+//   inputAndroid: {
+//     width: '100%',
+//     height: 30,
+//     margin: 0,
+//     // color: Styles.colors.textBlack,
+//     color: 'black',
+//     // textAlign: 'center',  // Doesn't work on Android. Blegh.
+//     paddingRight: 30
+//     // backgroundColor: 'pink',
+//   },
+//   inputIOS: {
+//     width: '100%',
+//     height: 30,
+//     margin: 0,
+//     // color: Styles.colors.textBlack,
+//     color: 'black',
+//     textAlign: 'center',
+//     paddingRight: 30
+//     // backgroundColor: 'pink',
+//   },
+//   viewContainer: {
+//     margin: 0
+//     // backgroundColor: 'pink',
+//   },
+//   arrow: {
+//     fontFamily: Styles.fonts.awesomeSolid,
+//     fontSize: 25
+//     // color: 'black',
+//   }
+// })
