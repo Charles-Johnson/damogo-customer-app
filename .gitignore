@@ -71,3 +71,6 @@ android/vendor
 
 # Google Play API credentials
 google-play.json
+
+# Current backend environment and access keys
+env.json

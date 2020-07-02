@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React from 'react'
 import {
   StyleSheet,
   TouchableOpacity,
@@ -7,12 +7,22 @@ import {
   Dimensions,
   Image,
   Alert,
-  TextStyle,
-  Text
+  TextStyle
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
-// import RNPickerSelect from 'react-native-picker-select'
+import RNPickerSelect from 'react-native-picker-select'
+
+// import DGSlider from './common/DGSlider'
+
+import {UnitOptions, SimpleKey} from 'src/config/Lang'
+import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
+import QRModal from 'src/components/QRModal'
+import {
+  MidtransPaymentBuilder,
+  TransactionResult
+} from 'src/services/MidtransPayment'
+import {Receipt} from 'src/damogo-models'
 
 import Styles from 'src/config/Styles'
 import Config, {Notification} from 'src/config/Config'
@@ -27,12 +37,6 @@ import Offer from 'src/damogo-models/OfferDetails'
 
 import ApiConn from 'src/services/ApiConn'
 // import DGSlider from 'src/common/DGSlider'
-import {UnitOptions} from 'src/config/Lang'
-import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
-import QRModal from 'src/components/QRModal'
-import WhatsAppWhite from 'src/components/svg/WhatsAppWhite'
-import {phoneLinkHandler, smsLinkHandler} from 'src/services/PhoneLink'
-import OfferDetails from 'src/damogo-models/OfferDetails'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {RouteProp} from '@react-navigation/native'
@@ -56,9 +60,11 @@ type State = {
   displayRating: boolean
   displayQR: boolean
   refreshing: boolean
-  refreshToggle: boolean
 }
 
+const isReceipt = (obj: Offer | Receipt): obj is Receipt => {
+  return !!(obj as Receipt).receipt_code
+}
 export default (props: Props) => <OfferDetail {...props} />
 
 // Display component for choosing a number.
@@ -73,7 +79,7 @@ class OfferDetail extends React.Component<Props, State> {
       ? this.navigationParams.pickupSchedule
       : undefined
 
-  offer: Offer | null = null
+  offer: Offer | null | Receipt = null
   showReviewDialog = false
   state = {
     gotOfferDetail: false,
@@ -81,8 +87,7 @@ class OfferDetail extends React.Component<Props, State> {
     displayNotify: false,
     displayRating: false,
     displayQR: false,
-    refreshing: true,
-    refreshToggle: false
+    refreshing: true
   }
 
   componentDidMount() {
@@ -232,7 +237,7 @@ class OfferDetail extends React.Component<Props, State> {
     this.setState({displayRating: false})
   }
 
-  newRating(inNew: number, offer: Offer) {
+  newRating(inNew: number, offer: Receipt) {
     Config.log(3, 'OfferDetail: newRating: inNew:', inNew)
 
     this.closeModalRating()
@@ -259,7 +264,340 @@ class OfferDetail extends React.Component<Props, State> {
     Config.log(3, 'OfferDetail: closeModalRating.')
     this.setState({displayQR: false})
   }
+  checkFullPaymentAndReload() {
+    return ApiConn.checkFullPayment(this.receipt_code).then(result => {
+      Config.log(
+        3,
+        'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
+        result
+      )
 
+      this.setState({refreshing: false})
+      this.reload()
+    })
+  }
+  reload() {
+    this.getOfferDetail() // Get the info again, and refresh display!
+
+    if (this.navigationParams.type === 'BROWSE') {
+      this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+      this.props.navigation.replace('OfferDetail', {
+        // for displaying receipt after purchase, later on receipt will be different screen anyway
+        type: 'RECEIPT',
+        receipt_code: this.receipt_code!
+      })
+    }
+  }
+  buySuccess = () => {
+    Config.log(3, 'OfferDetail: buySuccess.')
+    Analytics.trackEvent('Buy Success')
+    this.checkFullPaymentAndReload().catch(error => {
+      Analytics.trackEvent('ERROR', {
+        'buySuccess: orderPaid': JSON.stringify(error)
+      })
+      Config.log(
+        1,
+        'OfferDetail: buySuccess: orderPaid: CATCH: error:',
+        error,
+        typeof error
+      )
+
+      this.buyFailure() // If not fully paid on the one payment transaction, cancel the whole order.
+    })
+  }
+
+  buyCancel = () => {
+    Config.log(3, 'OfferDetail: buyCancel.')
+    Analytics.trackEvent('Buy Cancel')
+
+    ApiConn.orderCancel(this.receipt_code)
+      .then(() => {
+        Config.log(5, 'OfferDetail: buyCancel: orderCancel.')
+
+        this.setState({refreshing: false})
+      })
+      .catch(error => {
+        Config.log(
+          1,
+          'OfferDetail: buyCancel: orderCancel: CATCH: error:',
+          error
+        )
+        Analytics.trackEvent('ERROR', {
+          'buyCancel: orderCancel': JSON.stringify(error)
+        })
+
+        this.setState({refreshing: false})
+      })
+  }
+
+  buyFailure = () => {
+    Config.log(3, 'OfferDetail: buyFailure.')
+    Analytics.trackEvent('Buy Failure')
+
+    ApiConn.orderCancel(this.receipt_code)
+      .then(() => {
+        Config.log(5, 'OfferDetail: buyFailure: orderCancel.')
+
+        this.setState({refreshing: false})
+      })
+      .catch(error => {
+        Config.log(
+          1,
+          'OfferDetail: buyFailure: orderCancel: CATCH: error:',
+          error
+        )
+        Analytics.trackEvent('ERROR', {
+          'buyFailure: orderCancel': JSON.stringify(error)
+        })
+
+        this.setState({refreshing: false})
+      })
+
+    Alert.alert(
+      Config.i18n('alertBuyProblemTitle'),
+      Config.i18n('alertBuyProblemText'),
+      [
+        {
+          text: Config.i18n('alertOk'),
+          onPress: () => {
+            Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
+          }
+        }
+      ]
+    )
+  }
+  /** This is called regardless of Dev or Prod. SKIP is for payment only, since we dont have payment,
+   * this will be for orders with price 0 or pilot stores.
+   * For determining between dev and prod we have different DB*/
+  reserveButtonPressed(offer: Offer) {
+    this.setState({refreshing: true})
+    Alert.alert(
+      Config.i18n('reserveConfirmationTitle'),
+      Config.i18n('reserveConfirmation'),
+      [
+        {
+          text: Config.i18n('alertCancel'),
+          onPress: () => {
+            this.setState({refreshing: false})
+          }
+        },
+        {
+          text: Config.i18n('alertOk'),
+          onPress: async () => {
+            Analytics.trackEvent('Reserve item', {
+              store: offer.store.store_name
+            })
+            this.createOrder(
+              offer,
+              receipt_code => {
+                this.setState({refreshing: false})
+                this.getOfferDetail() // Get the info again, and refresh display!
+
+                if (this.navigationParams.type === 'BROWSE') {
+                  this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+                  this.props.navigation.replace('OfferDetail', {
+                    // for displaying receipt after purchase, later on receipt will be different screen anyway
+                    type: 'RECEIPT',
+                    receipt_code
+                  })
+                }
+              },
+              error => {
+                Config.log(
+                  1,
+                  'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
+                  error,
+                  typeof error
+                )
+                Analytics.trackEvent('ERROR', {
+                  'reserveButtonPressed: createOrder': JSON.stringify(error)
+                })
+
+                this.setState({refreshing: false})
+
+                try {
+                  const errObj = JSON.parse(error as string)
+
+                  if (errObj.message === 'INSUFFICENT_ITEMS') {
+                    Alert.alert(
+                      Config.i18n('alertOrderErrorTitle'),
+                      Config.i18n('alertInsufficientItemsText')
+                    )
+                  } else {
+                    Config.log(
+                      5,
+                      'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
+                    )
+                  }
+                } catch (err) {
+                  Config.log(
+                    5,
+                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+                  )
+                }
+              }
+            )
+          }
+        }
+      ]
+    )
+  }
+
+  createOrder(
+    offer: Offer,
+    thenHandler: (receipt_code: string) => void,
+    catchHandler: (e: Error | string) => void
+  ) {
+    if (Config.sessionToken) {
+      const total_price = this.state.offer_qty * offer.sale_price
+      // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+      // Config.convertISO8601ToSQLDate does the work.
+      ApiConn.createOrder(
+        offer.store.store_id,
+        offer.product_id,
+        this.state.offer_qty,
+        total_price,
+        offer.store.distance.toFixed(1),
+        Config.convertISO8601ToSQLDate(offer.sell_by_date)
+      )
+        .then(receipt_code => {
+          this.receipt_code = receipt_code
+          thenHandler(receipt_code)
+        })
+        .catch(catchHandler)
+    } else {
+      Config.promptForLogin(() => {
+        this.props.navigation.navigate('Login')
+      })
+      this.setState({refreshing: false})
+    }
+  }
+
+  buyButtonPressed(inType: 0 | 1, offer: Offer) {
+    this.setState({refreshing: true})
+    Analytics.trackEvent('Buy button', {
+      type:
+        inType === 0
+          ? 'Korean FirstData'
+          : inType === 1
+          ? 'Foreign FirstData'
+          : 'TBD'
+    })
+    Config.log(
+      3,
+      'OfferDetail: buyButtonPressed: this.offer.sell_by_date:',
+      offer.sell_by_date
+    )
+    this.createOrder(
+      offer,
+      receipt_code => {
+        Config.log(
+          3,
+          'OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:',
+          receipt_code
+        )
+
+        const total_price = this.state.offer_qty * offer.sale_price
+        // For debug purposes, we're incuding the ability to enter a fake payment and continue.
+        if (Config.PAYMENT_MODE === 'SKIP') {
+          const payObj = {
+            MOID: receipt_code,
+            PayMethod: 'SKIP',
+            Amt: total_price,
+            TID: '12345abcde',
+            AuthDate: Config.formatISODate(),
+            AuthCode: '12345abcde',
+            ResultCode: '200',
+            ResultMsg: 'SUCCESS'
+          }
+
+          ApiConn.createPayment(
+            payObj.MOID,
+            payObj.PayMethod as 'SKIP',
+            payObj.Amt,
+            payObj.TID as '12345abcde',
+            payObj.AuthDate,
+            payObj.AuthCode as '12345abcde',
+            payObj.ResultCode + ': ' + payObj.ResultMsg,
+            JSON.stringify(payObj)
+          )
+            .then(result => {
+              Config.log(
+                5,
+                'OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:',
+                result
+              )
+              this.buySuccess()
+            })
+            .catch(error => {
+              Analytics.trackEvent('ERROR', {
+                'buyButtonPressed: createPayment': JSON.stringify(error)
+              })
+              Config.log(
+                1,
+                'OfferDetail: buyButtonPressed: createPayment: CATCH: error:',
+                error,
+                typeof error
+              )
+            })
+        } else {
+          const newOrder = {
+            offer_qty: this.state.offer_qty,
+            product_name: offer.product_name,
+            total_price,
+            receipt_code,
+            cust_name: Config.profile && Config.profile.name,
+            cust_phone: Config.profile && Config.profile.phone,
+            cust_email: Config.profile && Config.profile.email,
+            store_name: offer.store.store_name,
+            store_id: offer.store.store_id,
+            product_id: offer.product_id
+          }
+
+          this.props.navigation.navigate('DGFirstData', {
+            order: newOrder,
+            type: inType,
+            success: this.buySuccess,
+            failure: this.buyFailure
+          })
+        }
+      },
+      error => {
+        Config.log(
+          1,
+          'OfferDetail: buyButtonPressed: createOrder: CATCH: error:',
+          error,
+          typeof error
+        )
+        Analytics.trackEvent('ERROR', {
+          'buyButtonPressed: createOrder': JSON.stringify(error)
+        })
+
+        this.setState({refreshing: false})
+
+        try {
+          const errObj = JSON.parse(error as string)
+
+          if (errObj.message === 'INSUFFICENT_ITEMS') {
+            Alert.alert(
+              Config.i18n('alertOrderErrorTitle'),
+              Config.i18n('alertInsufficientItemsText')
+            )
+          } else {
+            Config.log(
+              5,
+              'OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.'
+            )
+          }
+        } catch (err) {
+          Config.log(
+            5,
+            'OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+          )
+        }
+      }
+    )
+  }
   notifyShowModal = () => {
     Config.log(
       5,
@@ -289,7 +627,7 @@ class OfferDetail extends React.Component<Props, State> {
   //   ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId)
   // }
 
-  renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
+  renderOfferDetail(offer: Offer | Receipt, pickupSchedule: WeeklySchedule) {
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -304,7 +642,7 @@ class OfferDetail extends React.Component<Props, State> {
     // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
     let offerQty = null
-    if (offer.receipt_code === '' && offer.offer_state === 'U') {
+    if (!isReceipt(offer) && offer.offer_state === 'U') {
       let allQtys = []
       if (offer.offer_qty) {
         for (let i = 1; i <= offer.offer_qty; i++) {
@@ -315,32 +653,32 @@ class OfferDetail extends React.Component<Props, State> {
           })
         }
       }
-      // offerQty = (
-      //   // <Picker
-      //   //     selectedValue={this.state.offer_qty}
-      //   //     style={styles.inputPicker}
-      //   //     onValueChange={(itemValue, itemIndex) => {
-      //   //         this.setState({ offer_qty: itemValue, });
-      //   //     }}>
-      //   //     {allQtys}
-      //   // </Picker>
+      offerQty = (
+        // <Picker
+        //     selectedValue={this.state.offer_qty}
+        //     style={styles.inputPicker}
+        //     onValueChange={(itemValue, itemIndex) => {
+        //         this.setState({ offer_qty: itemValue, });
+        //     }}>
+        //     {allQtys}
+        // </Picker>
 
-      //   <RNPickerSelect
-      //     placeholder={{
-      //       label: Config.i18n('selectQty'),
-      //       value: null
-      //     }}
-      //     value={this.state.offer_qty}
-      //     items={allQtys}
-      //     style={pickerSelectStyles}
-      //     onValueChange={itemValue => {
-      //       this.setState({offer_qty: itemValue})
-      //     }}
-      //     Icon={() => {
-      //       return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-      //     }}
-      //   />
-      // )
+        <RNPickerSelect
+          placeholder={{
+            label: Config.i18n('selectQty'),
+            value: null
+          }}
+          value={this.state.offer_qty}
+          items={allQtys}
+          style={pickerSelectStyles}
+          onValueChange={itemValue => {
+            this.setState({offer_qty: itemValue})
+          }}
+          Icon={() => {
+            return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
+          }}
+        />
+      )
     } else {
       offerQty = (
         <DGText style={styles.itemQtyText}>
@@ -349,28 +687,38 @@ class OfferDetail extends React.Component<Props, State> {
       )
     }
 
-    let lowerBody = null
+    let lowerBody: JSX.Element | null = null
     let orderQtyAndPrice = null
     let notifyBell = null
 
-    if (offer.receipt_code !== '' && offer.receipt_code !== undefined) {
-      // If there's a receipt_code, it's S or P or R.
+    if (isReceipt(offer)) {
+      lowerBody = (() => {
+        switch (offer.order_status_code) {
+          case 'S':
+            return this.displayQRButton('offerBoughtTitle')
+          case 'R':
+            return this.displayQRButton('offerReservedTitle')
+          case 'P':
+            return this.showPickedUp(offer)
+          case 'C':
+            return this.showCancelled()
+          case 'W':
+            return this.showWaitingForPaymentConfirmation()
+        }
+      })()
       if (offer.order_status_code !== 'C') {
-        orderQtyAndPrice =
-          offer.store.store_type === 'SHAR' ? (
-            <WhatsAppButton offer={offer} />
-          ) : (
-            <DGText style={styles.lowerBodyQtyAndPrice}>
-              {Config.i18n('offerQtyAndPrice', [
-                offer.offer_qty.toString(),
-                offer.store.displayPrice(Config, offer.sale_price),
-                offer.store.displayPrice(
-                  Config,
-                  offer.sale_price * offer.offer_qty
-                )
-              ])}
-            </DGText>
-          )
+        orderQtyAndPrice = (
+          <DGText style={styles.lowerBodyQtyAndPrice}>
+            {Config.i18n('offerQtyAndPrice', [
+              offer.offer_qty.toString(),
+              offer.store.displayPrice(Config, offer.sale_price),
+              offer.store.displayPrice(
+                Config,
+                offer.sale_price * offer.offer_qty
+              )
+            ])}
+          </DGText>
+        )
 
         notifyBell = (
           <TouchableOpacity
@@ -379,125 +727,46 @@ class OfferDetail extends React.Component<Props, State> {
             <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
           </TouchableOpacity>
         )
-
-        if (offer.order_status_code === 'S') {
-          lowerBody = (
-            <View style={styles.lowerBodyBoughtWrapper}>
-              <View style={styles.lowerBodyBoughtTextWrapper}>
-                <DGText style={styles.lowerBodyBoughtTextTitle}>
-                  {Config.i18n('offerBoughtTitle')}
-                </DGText>
-                <DGText style={styles.lowerBodyBoughtText}>
-                  {Config.i18n('offerBoughtText')}
-                </DGText>
-              </View>
-              <DGButton
-                style={styles.lowerBodyQRButton}
-                text={'\uf029'}
-                textStyle={styles.lowerBodyQRButtonText}
-                onPress={() => this.setState({displayQR: true})}
-              />
-            </View>
-          )
-        } else if (offer.order_status_code === 'R') {
-          lowerBody = (
-            <View style={styles.lowerBodyBoughtWrapper}>
-              <View style={styles.lowerBodyBoughtTextWrapper}>
-                <DGText style={styles.lowerBodyBoughtTextTitle}>
-                  {Config.i18n('offerReservedTitle')}
-                </DGText>
-                <DGText style={styles.lowerBodyBoughtText}>
-                  {Config.i18n('offerReservedText')}
-                </DGText>
-              </View>
-              <DGButton
-                style={styles.lowerBodyQRButton}
-                text={'\uf029'}
-                textStyle={styles.lowerBodyQRButtonText}
-                onPress={() => this.setState({displayQR: true})}
-              />
-            </View>
-          )
-        } else {
-          // should be P
-          let newDate = ''
-          let newTime = ''
-          if (
-            offer.pickedup_datetime !== '' &&
-            offer.pickedup_datetime !== undefined
-          ) {
-            const dateTimeArr = offer.pickedup_datetime.split(' ')
-            newDate = dateTimeArr[0]
-            newTime = Config.i18nTime(dateTimeArr[1])
-          }
-
-          lowerBody = (
-            <View style={styles.lowerBodyBoughtWrapper}>
-              <View style={styles.lowerBodyPickedUpTextWrapper}>
-                <DGText style={styles.lowerBodyPickedUpTitle}>
-                  {Config.i18n('offerPickedUpTitle')}
-                </DGText>
-                <DGText style={styles.lowerBodyPickedUpText}>
-                  {Config.i18n('offerPickedUpText', [newDate + ' ' + newTime])}
-                </DGText>
-              </View>
-            </View>
-          )
-        }
-      } else {
-        lowerBody = (
-          <View style={styles.lowerBodyBoughtWrapper}>
-            <View style={styles.lowerBodyBoughtTextWrapper}>
-              <DGText style={styles.lowerBodyBoughtTextTitle}>
-                {Config.i18n('offerSoldOutTitle')}
-              </DGText>
-            </View>
-          </View>
-        )
       }
     } else {
-      const cartObject = Config.getCartObject()
-      const {
-        store: {store_id},
-        product_id
-      } = offer
-      const currentStore = cartObject[store_id] || {}
-      const itemCount = currentStore && currentStore[product_id]
-
       lowerBody = (
-        <TouchableOpacity
-          onPress={() => {
-            if (itemCount > 0) {
-              cartObject[store_id][product_id] = 0
-            } else {
-              if (!cartObject[store_id]) {
-                cartObject[store_id] = {}
-              }
-              cartObject[store_id][product_id] = 1
-            }
-
-            Config.setCartObject(cartObject, () =>
-              this.setState({refreshToggle: !this.state.refreshToggle})
-            )
-          }}>
-          <Text>{itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}</Text>
-        </TouchableOpacity>
+        <View style={styles.lowerBodyNotBoughtWrapper}>
+          <View style={styles.productBuyPriceWrapper}>
+            <DGText style={styles.productBuyTitle}>
+              {Config.i18n('offerTotalTitle')}:{' '}
+            </DGText>
+            <DGText style={styles.productBuyPrice}>
+              {offer.store.displayPrice(
+                Config,
+                this.state.offer_qty * offer.sale_price
+              )}
+            </DGText>
+          </View>
+          <View style={styles.productBuyButtonView}>
+            {offer.store.pilot ? (
+              <View>
+                <DGButton
+                  style={styles.productBuyButton}
+                  text={Config.i18n('buttonReserve')}
+                  onPress={() => this.reserveButtonPressed(offer)}
+                />
+              </View>
+            ) : offer.sale_price ? (
+              offer.store.cca2 === 'KR' ? (
+                this.koreanBuyButtons(offer)
+              ) : (
+                this.indonesianBuyButton(offer)
+              )
+            ) : (
+              this.getFreeOfferButton(offer)
+            )}
+          </View>
+        </View>
       )
-      // lowerBody = (
-      //   <OrderButton
-      //     offer={offer}
-      //     offer_qty={this.state.offer_qty}
-      //     setRefreshing={refreshing => this.setState({refreshing})}
-      //     setReceiptCode={receipt_code => (this.receipt_code = receipt_code)}
-      //     route={this.props.route}
-      //     navigation={this.props.navigation}
-      //     getOfferDetail={this.getOfferDetail}
-      //   />
-      // )
     }
 
     let unitText = ''
-    if (offer.unit !== '' && offer.unit !== undefined) {
+    if (!isReceipt(offer)) {
       const localizedUnitOption = Config.i18nUnitOptions()[
         offer.unit as UnitOptions
       ]
@@ -573,7 +842,7 @@ class OfferDetail extends React.Component<Props, State> {
             {unitText}
           </DGText>
         </View>
-        {offer.description ? (
+        {!isReceipt(offer) && offer.description ? (
           <DGText style={styles.productDesc}>{offer.description}</DGText>
         ) : null}
         <View style={[styles.mid, Styles.common.dropShadowShallow]}>
@@ -598,6 +867,172 @@ class OfferDetail extends React.Component<Props, State> {
           </View>
         </View>
       </View>
+    )
+  }
+  showWaitingForPaymentConfirmation() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText
+            style={styles.lowerBodyBoughtTextTitle}
+            onPress={() => {
+              this.setState({refreshing: true})
+              this.checkFullPaymentAndReload().catch(_ => {
+                Config.log(5, 'Payment not yet confirmed')
+                this.setState({refreshing: false})
+              })
+            }}>
+            {Config.i18n('waitingForPaymentConfirmation')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  showCancelled() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n('offerSoldOutTitle')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  showPickedUp(receipt: Receipt) {
+    let newDate = ''
+    let newTime = ''
+    if (
+      receipt.pickedup_datetime !== '' &&
+      receipt.pickedup_datetime !== undefined
+    ) {
+      const dateTimeArr = receipt.pickedup_datetime.split(' ')
+      newDate = dateTimeArr[0]
+      newTime = Config.i18nTime(dateTimeArr[1])
+    }
+
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyPickedUpTextWrapper}>
+          <DGText style={styles.lowerBodyPickedUpTitle}>
+            {Config.i18n('offerPickedUpTitle')}
+          </DGText>
+          <DGText style={styles.lowerBodyPickedUpText}>
+            {Config.i18n('offerPickedUpText', [newDate + ' ' + newTime])}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  displayQRButton(i18nKey: SimpleKey) {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n(i18nKey)}
+          </DGText>
+          <DGText style={styles.lowerBodyBoughtText}>
+            {Config.i18n('offerBoughtText')}
+          </DGText>
+        </View>
+        <DGButton
+          style={styles.lowerBodyQRButton}
+          text={'\uf029'}
+          textStyle={styles.lowerBodyQRButtonText}
+          onPress={() => this.setState({displayQR: true})}
+        />
+      </View>
+    )
+  }
+  koreanBuyButtons(offer: Offer) {
+    return (
+      <>
+        <View style={styles.productBuyButtonTitleWrapper}>
+          <View style={styles.productBuyButtonTitleLines} />
+          <DGText style={styles.productBuyButtonTitle}>
+            {Config.i18n('buttonBuyTitle')}
+          </DGText>
+        </View>
+        <View style={styles.productBuyButtonWrapper}>
+          <DGButton
+            style={styles.productBuyButton}
+            text={Config.i18n('buttonBuyDomestic')}
+            onPress={() => this.buyButtonPressed(0, offer)}
+          />
+          <DGButton
+            style={styles.productBuyButton}
+            text={Config.i18n('buttonBuyForeign')}
+            onPress={() => this.buyButtonPressed(1, offer)}
+          />
+        </View>
+      </>
+    )
+  }
+  indonesianBuyButton(offer: Offer) {
+    return (
+      <DGButton
+        style={styles.productBuyButton}
+        textStyle={{textAlign: 'center'}}
+        text={Config.i18n('buttonBuy')}
+        onPress={() => {
+          this.setState({refreshing: true})
+          this.createOrder(
+            offer,
+            async receipt_code => {
+              // Would be more efficient if we stored stores as an object mapping store_id to Store
+              const store = Config.allOffers.find(
+                s => s.store_id === offer.store.store_id
+              )
+              const damogo_commission = store ? store.damogo_commission : 0.2
+              const result: TransactionResult = await new MidtransPaymentBuilder()
+                .addItem({
+                  id: String(offer.product_id),
+                  name: offer.product_name,
+                  price: offer.sale_price,
+                  quantity: this.state.offer_qty
+                })
+                .checkout(receipt_code, damogo_commission)
+                .catch(_ => 'failed' as const)
+              switch (result) {
+                case 'success':
+                  this.buySuccess()
+                  break
+                case 'canceled':
+                  this.buyCancel()
+                  break
+                case 'failed':
+                case 'invalid':
+                  this.buyFailure()
+                  break
+                case 'pending':
+                  this.setState({refreshing: false})
+                  this.reload()
+                  break
+              }
+            },
+            _ => this.buyFailure()
+          )
+        }}
+      />
+    )
+  }
+  getFreeOfferButton(offer: Offer) {
+    return (
+      <DGButton
+        style={styles.productBuyButton}
+        textStyle={{textAlign: 'center'}}
+        text={Config.i18n('getForFree')}
+        onPress={() => {
+          this.setState({refreshing: true})
+          this.createOrder(
+            offer,
+            _ => {
+              this.buySuccess()
+            },
+            () => this.buyFailure()
+          )
+        }}
+      />
     )
   }
   compareTime(timeOld: string, timeNew: string) {
@@ -637,7 +1072,7 @@ class OfferDetail extends React.Component<Props, State> {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
       headerName = offer.product_name
       bodyView = this.renderOfferDetail(offer, this.pickupSchedule)
-      receipt_code = offer.receipt_code
+      receipt_code = (offer as Receipt).receipt_code
       // ratingScore = this.offer.rating;
     }
 
@@ -660,13 +1095,15 @@ class OfferDetail extends React.Component<Props, State> {
     }
 
     let ratingModal = null
-    if (this.state.displayRating && offer) {
+    if (this.state.displayRating && offer && (offer as Receipt).order_id) {
       ratingModal = (
         <RatingModal
           visible={this.state.displayRating}
           onRequestClose={() => this.closeModalRating()}
           ratingScore={ratingScore}
-          onNewRating={(inRating: number) => this.newRating(inRating, offer)}
+          onNewRating={(inRating: number) =>
+            this.newRating(inRating, offer as Receipt)
+          }
         />
       )
     }
@@ -703,547 +1140,6 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-}
-
-type Setter<T> = (value: T) => void
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const OrderButton = (props: {
-  offer: OfferDetails
-  offer_qty: number
-  setRefreshing: Setter<boolean>
-  setReceiptCode: Setter<string>
-  route: OfferDetailRoute
-  navigation: OfferDetailNavigation
-  getOfferDetail: () => void
-}) => {
-  const {
-    offer,
-    offer_qty,
-    setRefreshing,
-    setReceiptCode,
-    navigation,
-    getOfferDetail,
-    route
-  } = props
-  const [hasWhatsApped, setHasWhatsApped] = useState(false)
-  const reserveButtonDisabled =
-    offer.store.store_type === 'SHAR' && hasWhatsApped === false
-  return (
-    <View style={styles.lowerBodyNotBoughtWrapper}>
-      {offer.store.store_type === 'SHAR' ? (
-        <View
-          style={[styles.productBuyButtonView, styles.productBuyButtonWrapper]}>
-          <WhatsAppButton
-            offer={offer}
-            afterPress={() => setHasWhatsApped(true)}
-          />
-          <MessageButton
-            offer={offer}
-            afterPress={() => setHasWhatsApped(true)}
-          />
-        </View>
-      ) : (
-        <View style={styles.productBuyPriceWrapper}>
-          <DGText style={styles.productBuyTitle}>
-            {Config.i18n('offerTotalTitle')}:{' '}
-          </DGText>
-          <DGText style={styles.productBuyPrice}>
-            {offer.store.displayPrice(Config, offer_qty * offer.sale_price)}
-          </DGText>
-        </View>
-      )}
-      <View style={styles.productBuyButtonView}>
-        {offer.store.pilot || offer.store.store_type === 'SHAR' ? (
-          <DGButton
-            style={[
-              styles.productBuyButton,
-              reserveButtonDisabled && {
-                backgroundColor: Styles.colors.disabledGrey
-              }
-            ]}
-            disabled={reserveButtonDisabled}
-            text={Config.i18n('buttonReserve')}
-            onPress={() =>
-              reserveButtonPressed(
-                offer,
-                setRefreshing,
-                offer_qty,
-                setReceiptCode,
-                route,
-                navigation,
-                getOfferDetail
-              )
-            }
-          />
-        ) : (
-          <>
-            {offer.sale_price === 0 ? null : (
-              <View style={styles.productBuyButtonTitleWrapper}>
-                <View style={styles.productBuyButtonTitleLines} />
-                <DGText style={styles.productBuyButtonTitle}>
-                  {Config.i18n('buttonBuyTitle')}
-                </DGText>
-              </View>
-            )}
-
-            <View style={styles.productBuyButtonWrapper}>
-              {offer.sale_price === 0 ? (
-                <DGButton
-                  style={styles.productBuyButton}
-                  text={Config.i18n('buttonBuy')}
-                  onPress={() =>
-                    reserveButtonPressed(
-                      offer,
-                      setRefreshing,
-                      offer_qty,
-                      setReceiptCode,
-                      route,
-                      navigation,
-                      getOfferDetail
-                    )
-                  }
-                />
-              ) : (
-                [
-                  Config.i18n('buttonBuyDomestic'),
-                  Config.i18n('buttonBuyForeign')
-                ].map((text, i) => (
-                  <DGButton
-                    key={i}
-                    style={styles.productBuyButton}
-                    text={text}
-                    onPress={() =>
-                      buyButtonPressed(
-                        i as 0 | 1,
-                        offer,
-                        setRefreshing,
-                        offer_qty,
-                        setReceiptCode,
-                        navigation,
-                        route,
-                        getOfferDetail
-                      )
-                    }
-                  />
-                ))
-              )}
-            </View>
-          </>
-        )}
-      </View>
-    </View>
-  )
-}
-
-const WhatsAppButton = (props: {offer: Offer; afterPress?: () => void}) => {
-  const {afterPress, offer} = props
-  return (
-    <DGButton
-      onPress={() => {
-        const store = Config.allOffers.find(
-          ({store_id}) => store_id === offer.store.store_id
-        )
-        store &&
-          store.phone_num &&
-          phoneLinkHandler(store.phone_num, offer.store)
-        afterPress && afterPress()
-      }}
-      style={styles.productBuyButton}>
-      {WhatsAppWhite}
-    </DGButton>
-  )
-}
-const MessageButton = (props: {offer: Offer; afterPress?: () => void}) => {
-  const {afterPress, offer} = props
-  return (
-    <DGButton
-      onPress={() => {
-        const store = Config.allOffers.find(
-          ({store_id}) => store_id === offer.store.store_id
-        )
-        store && store.phone_num && smsLinkHandler(store.phone_num)
-        afterPress && afterPress()
-      }}
-      style={styles.productBuyButton}>
-      <DGText
-        // Companining about maxFontSizeMultiplier
-        // @ts-ignore
-        style={{
-          color: Styles.colors.textWhite,
-          fontWeight: '600'
-        }}>
-        SMS
-      </DGText>
-    </DGButton>
-  )
-}
-
-const buyButtonPressed = (
-  inType: 0 | 1,
-  offer: Offer,
-  setRefreshing: (refreshing: boolean) => void,
-  offer_qty: number,
-  setReceiptCode: (receipt_code: string) => void,
-  navigation: OfferDetailNavigation,
-  route: OfferDetailRoute,
-  getOfferDetail: () => void
-) => {
-  Analytics.trackEvent('Buy button', {
-    type:
-      inType === 0
-        ? 'Korean FirstData'
-        : inType === 1
-        ? 'Foreign FirstData'
-        : 'TBD'
-  })
-  if (Config.sessionToken !== '') {
-    Config.log(
-      3,
-      'OfferDetail: buyButtonPressed: this.offer.sell_by_date:',
-      offer.sell_by_date
-    )
-
-    // Alert.alert(Config.i18n("alertBuyButtonTitle"), Config.i18n("alertBuyButtonText"),
-    //     [
-    //         { text: Config.i18n("alertCancel"), onPress: () => { Config.log(5, "OfferDetail: buyButtonPressed: Cancelled.") }, style: 'cancel' },
-    //         {
-    //             text: Config.i18n("alertOk"), onPress: () => {
-    setRefreshing(true)
-
-    const total_price = offer_qty * offer.sale_price
-
-    // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
-    // Config.convertISO8601ToSQLDate does the work.
-    ApiConn.createOrder(
-      offer.store.store_id,
-      offer.product_id,
-      offer_qty,
-      total_price,
-      offer.store.distance.toFixed(1),
-      Config.convertISO8601ToSQLDate(offer.sell_by_date)
-    )
-      .then(result => {
-        Config.log(
-          3,
-          'OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:',
-          result
-        )
-
-        setReceiptCode(result)
-
-        // For debug purposes, we're incuding the ability to enter a fake payment and continue.
-        if (Config.PAYMENT_MODE === 'SKIP') {
-          const payObj = {
-            MOID: result,
-            PayMethod: 'SKIP',
-            Amt: total_price,
-            TID: '12345abcde',
-            AuthDate: Config.formatISODate(),
-            AuthCode: '12345abcde',
-            ResultCode: '200',
-            ResultMsg: 'SUCCESS'
-          }
-
-          ApiConn.createPayment(
-            payObj.MOID,
-            payObj.PayMethod as 'SKIP',
-            payObj.Amt,
-            payObj.TID as '12345abcde',
-            payObj.AuthDate,
-            payObj.AuthCode as '12345abcde',
-            payObj.ResultCode + ': ' + payObj.ResultMsg,
-            JSON.stringify(payObj)
-          )
-            .then(paymentResult => {
-              Config.log(
-                5,
-                'OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:',
-                paymentResult
-              )
-              buySuccess(
-                result,
-                setRefreshing,
-                navigation,
-                getOfferDetail,
-                route
-              )
-            })
-            .catch(error => {
-              Analytics.trackEvent('ERROR', {
-                'buyButtonPressed: createPayment': JSON.stringify(error)
-              })
-              Config.log(
-                1,
-                'OfferDetail: buyButtonPressed: createPayment: CATCH: error:',
-                error,
-                typeof error
-              )
-            })
-        } else {
-          const newOrder = {
-            offer_qty: offer_qty,
-            product_name: offer.product_name,
-            total_price: total_price,
-            receipt_code: result,
-            cust_name: Config.profile && Config.profile.name,
-            cust_phone: Config.profile && Config.profile.phone,
-            cust_email: Config.profile && Config.profile.email,
-            store_name: offer.store.store_name,
-            store_id: offer.store.store_id,
-            product_id: offer.product_id
-          }
-
-          navigation.navigate('DGFirstData', {
-            order: newOrder,
-            type: inType,
-            success: () =>
-              buySuccess(
-                result,
-                setRefreshing,
-                navigation,
-                getOfferDetail,
-                route
-              ),
-            failure: () => buyFailure(result, setRefreshing),
-            goBack: () => {
-              navigation.goBack()
-              setRefreshing(false)
-            }
-          })
-        }
-      })
-      .catch(error => {
-        Config.log(
-          1,
-          'OfferDetail: buyButtonPressed: createOrder: CATCH: error:',
-          error,
-          typeof error
-        )
-        Analytics.trackEvent('ERROR', {
-          'buyButtonPressed: createOrder': JSON.stringify(error)
-        })
-
-        setRefreshing(false)
-
-        try {
-          const errObj = JSON.parse(error)
-
-          if (errObj.message === 'INSUFFICENT_ITEMS') {
-            Alert.alert(
-              Config.i18n('alertOrderErrorTitle'),
-              Config.i18n('alertInsufficientItemsText')
-            )
-          } else {
-            Config.log(
-              5,
-              'OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.'
-            )
-          }
-        } catch (err) {
-          Config.log(
-            5,
-            'OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
-          )
-        }
-      })
-    //             }
-    //         },
-    //     ]
-    // );
-  } else {
-    Config.promptForLogin(() => navigation.navigate('Login'))
-  }
-}
-
-/** This is called regardless of Dev or Prod. SKIP is for payment only, since we dont have payment,
- * this will be for orders with price 0 or pilot stores.
- * For determining between dev and prod we have different DB*/
-const reserveButtonPressed = (
-  offer: Offer,
-  setRefreshing: (refreshing: boolean) => void,
-  offer_qty: number,
-  setReceiptCode: (receipt_code: string) => void,
-  route: OfferDetailRoute,
-  navigation: OfferDetailNavigation,
-  getOfferDetail: () => void
-) => {
-  setRefreshing(true)
-  Alert.alert(
-    Config.i18n('reserveConfirmationTitle'),
-    Config.i18n('reserveConfirmation'),
-    [
-      {
-        text: Config.i18n('alertCancel'),
-        onPress: () => setRefreshing(false)
-      },
-      {
-        text: Config.i18n('alertOk'),
-        onPress: async () => {
-          Analytics.trackEvent('Reserve item', {
-            store: offer.store.store_name
-          })
-          if (Config.sessionToken !== '') {
-            ApiConn.createOrder(
-              offer.store.store_id,
-              offer.product_id,
-              offer_qty,
-              offer.sale_price,
-              offer.store.distance.toFixed(1),
-              Config.convertISO8601ToSQLDate(offer.sell_by_date)
-            )
-              .then(result => {
-                setReceiptCode(result)
-                setRefreshing(false)
-                getOfferDetail() // Get the info again, and refresh display!
-
-                if (route.params.type === 'BROWSE') {
-                  route.params.refreshStoreOffers() // Refresh the parent's component, as well.
-                  navigation.replace('OfferDetail', {
-                    // for displaying receipt after purchase, later on receipt will be different screen anyway
-                    type: 'RECEIPT',
-                    receipt_code: result
-                  })
-                }
-              })
-              .catch(error => {
-                Config.log(
-                  1,
-                  'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
-                  error,
-                  typeof error
-                )
-                Analytics.trackEvent('ERROR', {
-                  'reserveButtonPressed: createOrder': JSON.stringify(error)
-                })
-
-                setRefreshing(false)
-
-                try {
-                  const errObj = JSON.parse(error)
-
-                  if (errObj.message === 'INSUFFICENT_ITEMS') {
-                    Alert.alert(
-                      Config.i18n('alertOrderErrorTitle'),
-                      Config.i18n('alertInsufficientItemsText')
-                    )
-                  } else {
-                    Config.log(
-                      5,
-                      'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
-                    )
-                  }
-                } catch (err) {
-                  Config.log(
-                    5,
-                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
-                  )
-                }
-              })
-          } else {
-            Config.promptForLogin(() => navigation.navigate('Login'))
-            setRefreshing(false)
-          }
-        }
-      }
-    ]
-  )
-}
-
-const buySuccess = (
-  receipt_code: string,
-  setRefreshing: Setter<boolean>,
-  navigation: OfferDetailNavigation,
-  getOfferDetail: () => void,
-  route: OfferDetailRoute
-) => {
-  Config.log(3, 'OfferDetail: buySuccess.')
-  // this.setState({ refreshing: true, });
-  Analytics.trackEvent('Buy Success')
-
-  // Order payment will be called directly from the payment gateway.
-  // We just need to make sure the order is fully paid.
-  // ApiConn.createPayment(
-  //     payObj.MOID,
-  //     payObj.PayMethod,
-  //     payObj.Amt,
-  //     payObj.TID,
-  //     payObj.AuthDate,
-  //     payObj.AuthCode,
-  //     payObj.ResultCode + ": " + payObj.ResultMsg,
-  //     JSON.stringify(payObj)
-  // )
-  ApiConn.checkFullPayment(receipt_code)
-    .then(result => {
-      Config.log(
-        3,
-        'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
-        result
-      )
-
-      setRefreshing(false)
-
-      getOfferDetail() // Get the info again, and refresh display!
-
-      if (route.params.type === 'BROWSE') {
-        route.params.refreshStoreOffers() // Refresh the parent's component, as well.
-        navigation.replace('OfferDetail', {
-          // for displaying receipt after purchase, later on receipt will be different screen anyway
-          type: 'RECEIPT',
-          receipt_code
-        })
-      }
-    })
-    .catch(error => {
-      Analytics.trackEvent('ERROR', {
-        'buySuccess: orderPaid': JSON.stringify(error)
-      })
-      Config.log(
-        1,
-        'OfferDetail: buySuccess: orderPaid: CATCH: error:',
-        error,
-        typeof error
-      )
-
-      buyFailure(receipt_code, setRefreshing) // If not fully paid on the one payment transaction, cancel the whole order.
-    })
-}
-
-const buyFailure = (receipt_code: string, setRefreshing: Setter<boolean>) => {
-  Config.log(3, 'OfferDetail: buyFailure.')
-  Analytics.trackEvent('Buy Failure')
-
-  ApiConn.orderCancel(receipt_code)
-    .then(() => {
-      Config.log(5, 'OfferDetail: buyFailure: orderCancel.')
-
-      setRefreshing(false)
-    })
-    .catch(error => {
-      Config.log(
-        1,
-        'OfferDetail: buyFailure: orderCancel: CATCH: error:',
-        error
-      )
-      Analytics.trackEvent('ERROR', {
-        'buyFailure: orderCancel': JSON.stringify(error)
-      })
-
-      setRefreshing(false)
-    })
-
-  Alert.alert(
-    Config.i18n('alertBuyProblemTitle'),
-    Config.i18n('alertBuyProblemText'),
-    [
-      {
-        text: Config.i18n('alertOk'),
-        onPress: () => {
-          Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
-        }
-      }
-    ]
-  )
 }
 
 const styles = StyleSheet.create({
@@ -1619,40 +1515,40 @@ const styles = StyleSheet.create({
   }
 })
 
-// const pickerSelectStyles = StyleSheet.create({
-//   // underline: {
-//   //     borderTopWidth: 0,
-//   //     // borderTopColor: '#888988',
-//   //     // marginHorizontal: 4,
-//   //     // backgroundColor: 'pink',
-//   // },
-//   inputAndroid: {
-//     width: '100%',
-//     height: 30,
-//     margin: 0,
-//     // color: Styles.colors.textBlack,
-//     color: 'black',
-//     // textAlign: 'center',  // Doesn't work on Android. Blegh.
-//     paddingRight: 30
-//     // backgroundColor: 'pink',
-//   },
-//   inputIOS: {
-//     width: '100%',
-//     height: 30,
-//     margin: 0,
-//     // color: Styles.colors.textBlack,
-//     color: 'black',
-//     textAlign: 'center',
-//     paddingRight: 30
-//     // backgroundColor: 'pink',
-//   },
-//   viewContainer: {
-//     margin: 0
-//     // backgroundColor: 'pink',
-//   },
-//   arrow: {
-//     fontFamily: Styles.fonts.awesomeSolid,
-//     fontSize: 25
-//     // color: 'black',
-//   }
-// })
+const pickerSelectStyles = StyleSheet.create({
+  // underline: {
+  //     borderTopWidth: 0,
+  //     // borderTopColor: '#888988',
+  //     // marginHorizontal: 4,
+  //     // backgroundColor: 'pink',
+  // },
+  inputAndroid: {
+    width: '100%',
+    height: 30,
+    margin: 0,
+    // color: Styles.colors.textBlack,
+    color: 'black',
+    // textAlign: 'center',  // Doesn't work on Android. Blegh.
+    paddingRight: 30
+    // backgroundColor: 'pink',
+  },
+  inputIOS: {
+    width: '100%',
+    height: 30,
+    margin: 0,
+    // color: Styles.colors.textBlack,
+    color: 'black',
+    textAlign: 'center',
+    paddingRight: 30
+    // backgroundColor: 'pink',
+  },
+  viewContainer: {
+    margin: 0
+    // backgroundColor: 'pink',
+  },
+  arrow: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25
+    // color: 'black',
+  }
+})
