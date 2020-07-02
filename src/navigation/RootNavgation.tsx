@@ -99,7 +99,7 @@ export type MainStackParamList = {
       store_id: number
       product_id: number
     }
-    goBack: () => void
+    goBack?: () => void
     type: 1 | 0
   }
   LocationDistance: {}

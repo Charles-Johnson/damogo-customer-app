@@ -10,7 +10,8 @@ import {Store, Profile} from '../damogo-models'
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../damogo-models/utils'
-import ApiConn from 'src/services/ApiConn'
+import ApiConn from '../services/ApiConn'
+import {envConfig} from '../components/envConfig'
 
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -91,7 +92,7 @@ class Config {
   // default filters for "reset" buttonandfor initializing config
   // First luanch
   defaultFilters = {
-    storesEnabled: [...storeTypesArray],
+    storesEnabled: storeTypesArray.filter(st => st !== 'SHAR'),
     showFavoritesOnly: false,
     showAvailableOnly: false,
     filterLocationByMe: true,
@@ -129,10 +130,15 @@ class Config {
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
-    this.LOG_LEVEL = BuildConfig.debug
-    this.apiUrl = BuildConfig.apiUrl
-    this.SHOW_ERROR_ALERTS = BuildConfig.errorAlerts
-    this.PAYMENT_MODE = BuildConfig.paymentMode
+    this.LOG_LEVEL = envConfig.debug
+    this.apiUrl = envConfig.apiUrl
+    this.apiUrl =
+      Platform.OS === 'android'
+        ? envConfig.apiUrl.replace('localhost', '10.0.2.2')
+        : envConfig.apiUrl
+
+    this.SHOW_ERROR_ALERTS = envConfig.errorAlerts
+    this.PAYMENT_MODE = envConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
 
     // Geolocation.requestAuthorization()

@@ -183,6 +183,12 @@ PODS:
     - GTMSessionFetcher/Core (= 1.3.0)
   - JWT (3.0.0-beta.12):
     - Base64 (~> 1.1.2)
+  - MidtransCoreKit (1.16.3)
+  - MidtransKit (1.16.3):
+    - MidtransCoreKit (= 1.16.3)
+    - MidtransKit/UI (= 1.16.3)
+  - MidtransKit/UI (1.16.3):
+    - MidtransCoreKit (= 1.16.3)
   - nanopb (0.3.9011):
     - nanopb/decode (= 0.3.9011)
     - nanopb/encode (= 0.3.9011)
@@ -384,6 +390,10 @@ PODS:
     - React
   - react-native-maps (0.25.0):
     - React
+  - react-native-midtrans (1.0.0):
+    - MidtransCoreKit
+    - MidtransKit
+    - React
   - react-native-safe-area-context (0.7.3):
     - React
   - react-native-webview (6.11.1):
@@ -476,6 +486,8 @@ DEPENDENCIES:
   - Google-Maps-iOS-Utils
   - GoogleMaps
   - GoogleSignIn (~> 5.0.2)
+  - MidtransCoreKit
+  - MidtransKit
   - RCTRequired (from `../node_modules/react-native/Libraries/RCTRequired`)
   - RCTTypeSafety (from `../node_modules/react-native/Libraries/TypeSafety`)
   - React (from `../node_modules/react-native/`)
@@ -492,6 +504,7 @@ DEPENDENCIES:
   - react-native-google-maps (from `../node_modules/react-native-maps`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-maps (from `../node_modules/react-native-maps`)
+  - react-native-midtrans (from `../react-native-midtrans`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-webview (from `../node_modules/react-native-webview`)
   - React-RCTActionSheet (from `../node_modules/react-native/Libraries/ActionSheetIOS`)
@@ -551,6 +564,8 @@ SPEC REPOS:
     - GTMAppAuth
     - GTMSessionFetcher
     - JWT
+    - MidtransCoreKit
+    - MidtransKit
     - nanopb
     - Protobuf
     - SSZipArchive
@@ -604,6 +619,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-image-picker"
   react-native-maps:
     :path: "../node_modules/react-native-maps"
+  react-native-midtrans:
+    :path: "../react-native-midtrans"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-webview:
@@ -696,6 +713,8 @@ SPEC CHECKSUMS:
   GTMAppAuth: 4deac854479704f348309e7b66189e604cf5e01e
   GTMSessionFetcher: 43b8b64263023d4f32caa0b40f4c8bfa3c5f36d8
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
+  MidtransCoreKit: d82f1dd1b3694bc3e537fee97159d96a9959065f
+  MidtransKit: b7425222dc479aa2d98abd12c9f979aa41ee41d2
   nanopb: 18003b5e52dab79db540fe93fe9579f399bd1ccd
   Protobuf: dd1aaea7140debfe4dd0683fb8ef208e527ae153
   RCTRequired: b153add4da6e7dbc44aebf93f3cf4fcae392ddf1
@@ -712,6 +731,7 @@ SPEC CHECKSUMS:
   react-native-google-maps: 88d750ad441b19c24885f20d43a55ecac25939b5
   react-native-image-picker: 668e72d0277dc8c12ae90e835507c1eddd2e4f85
   react-native-maps: 190c02ca533fddac5bb49cf17bdece3644612107
+  react-native-midtrans: a45a89f96188715634b639425c75e2a5f76516ea
   react-native-safe-area-context: 8260e5157617df4b72865f44006797f895b2ada7
   react-native-webview: f11ac6c8bcaba5b71ddda1c12a10c8ea059b080f
   React-RCTActionSheet: 600b4d10e3aea0913b5a92256d2719c0cdd26d76
@@ -739,6 +759,6 @@ SPEC CHECKSUMS:
   SSZipArchive: fa16b8cc4cdeceb698e5e5d9f67e9558532fbf23
   Yoga: f2a7cd4280bfe2cca5a7aed98ba0eb3d1310f18b
 
-PODFILE CHECKSUM: 89278aaba1111dd91eb1d8f91a350fe24a04b438
+PODFILE CHECKSUM: 17cc1e3fb3de007477808bd5e1c859bc99fe1786
 
 COCOAPODS: 1.8.4
