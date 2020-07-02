@@ -37,9 +37,6 @@ import Offer from 'src/damogo-models/OfferDetails'
 
 import ApiConn from 'src/services/ApiConn'
 // import DGSlider from 'src/common/DGSlider'
-import WhatsAppWhite from 'src/components/svg/WhatsAppWhite'
-import {phoneLinkHandler, smsLinkHandler} from 'src/services/PhoneLink'
-import OfferDetails from 'src/damogo-models/OfferDetails'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {RouteProp} from '@react-navigation/native'
@@ -287,7 +284,7 @@ class OfferDetail extends React.Component<Props, State> {
       this.props.navigation.replace('OfferDetail', {
         // for displaying receipt after purchase, later on receipt will be different screen anyway
         type: 'RECEIPT',
-        receipt_code: this.receipt_code
+        receipt_code: this.receipt_code!
       })
     }
   }
@@ -469,7 +466,9 @@ class OfferDetail extends React.Component<Props, State> {
         })
         .catch(catchHandler)
     } else {
-      Config.promptForLogin()
+      Config.promptForLogin(() => {
+        this.props.navigation.navigate('Login')
+      })
       this.setState({refreshing: false})
     }
   }
