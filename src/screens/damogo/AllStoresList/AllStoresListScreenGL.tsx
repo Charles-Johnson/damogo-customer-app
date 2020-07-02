@@ -99,6 +99,7 @@ const AllStoresListScreen = (props: Props) => {
       return true
     } else if (exitAllow.current) {
       BackHandler.exitApp()
+      // TODO go to homescreen
     }
     toast2Seconds()
     exitAllow.current = true

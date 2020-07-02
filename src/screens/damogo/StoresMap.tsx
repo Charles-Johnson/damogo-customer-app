@@ -301,6 +301,7 @@ export default class StoreMap extends React.Component<
       return true
     } else if (this.exitAllow) {
       BackHandler.exitApp()
+      // TODO go to homescreen
     }
     this.toast2Seconds()
     this.exitAllow = true
