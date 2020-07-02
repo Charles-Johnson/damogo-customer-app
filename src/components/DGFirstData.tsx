@@ -229,11 +229,8 @@ class DGFirstData extends React.Component<Props> {
       <View style={Styles.common.mainContainer}>
         <Header
           title={Config.i18n('buttonBuy')}
-          left={{
-            icon: '\uf053',
-            onPress: this.props.route.params.goBack
-          }}
-          navigation={undefined}
+          left={'back'}
+          navigation={this.props.navigation}
         />
         <DGWebView
           // source={{ uri: 'https://www.google.com/' }}

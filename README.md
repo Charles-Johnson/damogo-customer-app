@@ -30,7 +30,7 @@ To switch between production, staging or localhost environment:
 
 - Run from the project root directory e.g. `node build.js` will change the environment to `staging` and ask if you want to build the app(and OS).
 - node build.js `[production|staging|localhost]` `[version]` version is only for production builds.
-- To run on a localhost you will need to setup the damogo-back project and start XAMPP. Run `adb reverse tcp:8080 tcp:8080` to allow the Android emulator to make HTTP requests to localhost.
+- To run on a localhost you will need to setup the damogo-back project and start XAMPP.
 
 - If you didn't run the application from `node build.js` you can run it separately 
 Run the application:
@@ -48,6 +48,42 @@ To be short:
 - Only hotfixes should be merged to stable and master
 ![687474703a2f2f662e636c2e6c792f6974656d732f3369315a336e3154316b3339327231413351306d2f676974666c6f772d6d6f64656c2e3030312e706e67](/uploads/b0f69a58534cffd811d045848ae7a844/687474703a2f2f662e636c2e6c792f6974656d732f3369315a336e3154316b3339327231413351306d2f676974666c6f772d6d6f64656c2e3030312e706e67.png)
 
+## CodePush
+
+Upload maintenance versions via CodePush:
+
+Install appcenter-cli
+
+```
+npm install -g appcenter-cli
+```
+
+Login to appcenter through your browser
+
+```
+appcenter login
+```
+
+Make sure `build.json` includes the intended version number (X.Y.Z) and `android/app/build.gradle` 
+has `versionName "X.Y"` and `MARKETING_VERSION = X.Y` in `ios/damogoStore.xcodeproj/project.pbxproj`
+
+Release a new Android version X.Y
+
+```
+appcenter codepush release-react -a wcoding.damogo/damogo-cust -t "X.Y" -d Production
+```
+
+Release a new iOS version X.Y
+
+```
+appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t "X.Y" -d Production
+```
+
+If you have made changes to native dependencies, you won't be able to use CodePush, you'll have to distribute through Google Play and the App Store. You can use fastlane to automate uploading internal builds.
+
+`cd ios && bundle exec fastlane beta`
+
+`cd android && bundle exec fastlane internal`
 # Project Structure Conventions
 
 

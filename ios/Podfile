@@ -44,6 +44,8 @@ target 'damogoCust' do
   pod 'Google-Maps-iOS-Utils'
   pod 'FBSDKLoginKit'
   pod 'GoogleSignIn', '~> 5.0.2'
+  pod 'MidtransCoreKit'
+  pod 'MidtransKit'
 
 
   target 'damogoCustTests' do
