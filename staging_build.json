@@ -1,0 +1,7 @@
+{
+    "debug": 5,
+    "apiUrl": "https://stagingapi.damogo.co.kr/",
+    "errorAlerts": true,
+    "paymentMode": "SKIP",
+    "midtransSandbox": false
+}
