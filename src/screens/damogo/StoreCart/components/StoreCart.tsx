@@ -5,15 +5,25 @@ import {StoreCartNavigation, StoreCartRoute} from '../StoreCartScreen'
 import Banner from './Banner'
 import CartItems from './CartItems'
 import LoadingPopup from 'src/components/LoadingPopup'
+import {StoreCartType} from 'src/config/Config'
 
 type Props = {
   navigation: StoreCartNavigation
   route: StoreCartRoute
-  onBuy: (product_ids: object) => void
+  onKoreanBuy: (type: 0 | 1, product_ids: StoreCartType) => void
+  onIndonesianBuy: (product_ids: StoreCartType) => void
+  reserveButtonPressed: (product_ids: StoreCartType) => void
   refreshing: boolean
 }
 const StoreCart = (props: Props) => {
-  const {route, navigation, onBuy, refreshing} = props
+  const {
+    route,
+    navigation,
+    refreshing,
+    onKoreanBuy,
+    onIndonesianBuy,
+    reserveButtonPressed
+  } = props
   const {storeAndOffers} = route.params
   if (refreshing) {
     return <LoadingPopup />
@@ -32,7 +42,9 @@ const StoreCart = (props: Props) => {
       <CartItems
         storeAndOffers={storeAndOffers}
         navigation={navigation}
-        onBuy={onBuy}
+        onKoreanBuy={onKoreanBuy}
+        onIndonesianBuy={onIndonesianBuy}
+        reserveButtonPressed={reserveButtonPressed}
       />
     </View>
   )

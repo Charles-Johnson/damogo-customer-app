@@ -1,14 +1,14 @@
 import React from 'react'
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
-import Config from 'src/config/Config'
+import Config, {StoreCartType} from 'src/config/Config'
 import {Store} from 'src/damogo-models'
 
 const BuyButton = ({
   // onBuy,
   storeCart,
   reserveButtonPressed,
-  buyButtonPressed,
+  onKoreanBuy,
   onIndonesianBuy,
   store,
   supTotal,
@@ -16,10 +16,10 @@ const BuyButton = ({
 }: {
   hasItems: boolean
   supTotal: number
-  storeCart: object
-  reserveButtonPressed: (ids: object) => void
-  buyButtonPressed: any
-  onIndonesianBuy: any
+  storeCart: StoreCartType
+  reserveButtonPressed: (ids: StoreCartType) => void
+  onIndonesianBuy: (ids: StoreCartType) => void
+  onKoreanBuy: (type: 0 | 1, ids: StoreCartType) => void
   store: Store | undefined
 }) => {
   const totalPrice = (store && store.displayPrice(Config, supTotal)) || ''
@@ -59,7 +59,7 @@ const BuyButton = ({
           <TouchableOpacity
             style={styles.actionBtn}
             onPress={() => {
-              buyButtonPressed(0, storeCart)
+              onKoreanBuy(0, storeCart)
             }}>
             <Text style={styles.actionBtnText}>
               {Config.i18n('buttonBuyDomestic')}
@@ -69,7 +69,7 @@ const BuyButton = ({
           <TouchableOpacity
             style={styles.actionBtn}
             onPress={() => {
-              buyButtonPressed(1, storeCart)
+              onKoreanBuy(1, storeCart)
             }}>
             <Text style={styles.actionBtnText}>
               {Config.i18n('buttonBuyForeign')}
@@ -81,7 +81,7 @@ const BuyButton = ({
         <TouchableOpacity
           style={styles.actionBtn}
           onPress={() => {
-            buyButtonPressed(1, storeCart)
+            onKoreanBuy(1, storeCart)
           }}>
           <Text style={styles.actionBtnText}>
             {Config.i18n('buttonBuyForeign')}
