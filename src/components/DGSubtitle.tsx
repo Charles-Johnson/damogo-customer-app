@@ -11,11 +11,12 @@ export default (props: {localizedSubtitle: string; textStyle?: TextStyle}) => {
   return (
     <View style={styles.subtitleWrapper}>
       <Text>
-        {subtitleArray.map(section => {
+        {subtitleArray.map((section, idx) => {
           const [text, bold, color] = section.split('=')
           const boldStyle = bold ? 'bold' : undefined
           return (
             <DGText
+              key={idx}
               style={[
                 styles.subtitleText,
                 {fontWeight: boldStyle && 'bold'},
