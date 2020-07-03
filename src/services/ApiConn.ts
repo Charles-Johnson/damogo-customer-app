@@ -234,7 +234,7 @@ class ApiConn {
    * @param params.order_id inOrderId
    * @param params.rating_score inScore
    */
-  addRating = (inStoreId: number, inOrderId: number | '', inScore: number) => {
+  addRating = (inStoreId: number, inOrderId: number, inScore: number) => {
     Config.log(
       3,
       'ApiConn: addRating: inStoreId:',
