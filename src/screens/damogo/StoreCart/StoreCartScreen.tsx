@@ -30,8 +30,214 @@ const StoreCartScreen = (props: Props) => {
   const {
     params: {storeAndOffers}
   } = route
-  console.log('Config.profile ', Config.profile)
+  const getOffersInCart = (product_ids: StoreCartType) =>
+    (storeAndOffers &&
+      storeAndOffers.offers.filter(offer => product_ids[offer.product_id])) ||
+    []
 
+  const onKoreanBuy = (inType: 0 | 1, product_ids: StoreCartType) => {
+    console.log('product_ids onKoreanBuy', product_ids)
+    setRefreshing(true)
+    Analytics.trackEvent('Buy button', {
+      type:
+        inType === 0
+          ? 'Korean FirstData'
+          : inType === 1
+          ? 'Foreign FirstData'
+          : 'TBD'
+    })
+
+    createOrders(
+      product_ids,
+      receipt_code => {
+        Config.log(
+          3,
+          'OfferDetail: onKoreanBuy: createOrder: SUCCESS: result:',
+          receipt_code
+        )
+        const offersInCart = getOffersInCart(product_ids)
+        const total_price = offersInCart.reduce(
+          (sum, item) => sum + product_ids[item.product_id] * item.sale_price,
+          0
+        )
+        console.log('product_ids ', product_ids)
+        console.log('total_price ', total_price)
+        // For debug purposes, we're incuding the ability to enter a fake payment and continue.
+        if (Config.PAYMENT_MODE === 'SKIP') {
+          const payObj = {
+            MOID: receipt_code,
+            PayMethod: 'SKIP',
+            Amt: total_price,
+            TID: '12345abcde',
+            AuthDate: Config.formatISODate(),
+            AuthCode: '12345abcde',
+            ResultCode: '200',
+            ResultMsg: 'SUCCESS'
+          }
+
+          ApiConn.createPayment(
+            payObj.MOID,
+            payObj.PayMethod as 'SKIP',
+            payObj.Amt,
+            payObj.TID as '12345abcde',
+            payObj.AuthDate,
+            payObj.AuthCode as '12345abcde',
+            payObj.ResultCode + ': ' + payObj.ResultMsg,
+            JSON.stringify(payObj)
+          )
+            .then(result => {
+              Config.log(
+                5,
+                'OfferDetail: onKoreanBuy: createPayment: SUCCESS: result:',
+                result
+              )
+              buySuccess()
+            })
+            .catch(error => {
+              setRefreshing(false)
+              Analytics.trackEvent('ERROR', {
+                'onKoreanBuy: createPayment': JSON.stringify(error)
+              })
+              Config.log(
+                1,
+                'OfferDetail: onKoreanBuy: createPayment: CATCH: error:',
+                error,
+                typeof error
+              )
+            })
+        } else {
+          const newOrder = {
+            offer_qty: 0,
+            product_name: '',
+            product_id: 0,
+            offersInCart: offersInCart,
+            total_price,
+            receipt_code,
+            cust_name: Config.profile && Config.profile.name,
+            cust_phone: Config.profile && Config.profile.phone,
+            cust_email: Config.profile && Config.profile.email,
+            store_name:
+              (storeAndOffers && storeAndOffers.store.store_name) || '',
+            store_id: (storeAndOffers && storeAndOffers.store.store_id) || 0
+          }
+
+          navigation.navigate('DGFirstData', {
+            order: newOrder,
+            type: inType,
+            success: buySuccess,
+            failure: buyFailure
+          })
+        }
+      },
+      error => {
+        Config.log(
+          1,
+          'OfferDetail: onKoreanBuy: createOrder: CATCH: error:',
+          error,
+          typeof error
+        )
+        Analytics.trackEvent('ERROR', {
+          'onKoreanBuy: createOrder': JSON.stringify(error)
+        })
+
+        setRefreshing(false)
+
+        try {
+          const errObj = JSON.parse(error as string)
+
+          if (errObj.message === 'INSUFFICENT_ITEMS') {
+            Alert.alert(
+              Config.i18n('alertOrderErrorTitle'),
+              Config.i18n('alertInsufficientItemsText')
+            )
+          } else {
+            Config.log(
+              5,
+              'OfferDetail: onKoreanBuy: createOrder: CATCH: Unknown error.'
+            )
+          }
+        } catch (err) {
+          Config.log(
+            5,
+            'OfferDetail: onKoreanBuy: createOrder: CATCH: error is NOT valid JSON.'
+          )
+        }
+      }
+    )
+  }
+  /** This is called regardless of Dev or Prod. SKIP is for payment only, since we dont have payment,
+   * this will be for orders with price 0 or pilot stores.
+   * For determining between dev and prod we have different DB*/
+  const onReserveSuccess = (receipt_code: string) => {
+    setRefreshing(false)
+    // getOfferDetail() // Get the info again, and refresh display!
+
+    // if (this.navigationParams.type === 'BROWSE') {
+    // this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+    navigation.replace('OfferDetail', {
+      // for displaying receipt after purchase, later on receipt will be different screen anyway
+      type: 'RECEIPT',
+      receipt_code
+    })
+    // }
+  }
+  const reserveButtonPressed = (product_ids: StoreCartType) => {
+    setRefreshing(true)
+    Alert.alert(
+      Config.i18n('reserveConfirmationTitle'),
+      Config.i18n('reserveConfirmation'),
+      [
+        {
+          text: Config.i18n('alertCancel'),
+          onPress: () => {
+            setRefreshing(false)
+          }
+        },
+        {
+          text: Config.i18n('alertOk'),
+          onPress: async () => {
+            Analytics.trackEvent('Reserve item', {
+              store: (storeAndOffers && storeAndOffers.store.store_name) || ''
+            })
+            createOrders(product_ids, onReserveSuccess, (error: any) => {
+              Config.log(
+                1,
+                'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
+                error,
+                typeof error
+              )
+              Analytics.trackEvent('ERROR', {
+                'reserveButtonPressed: createOrder': JSON.stringify(error)
+              })
+
+              setRefreshing(false)
+
+              try {
+                const errObj = JSON.parse(error as string)
+
+                if (errObj.message === 'INSUFFICENT_ITEMS') {
+                  Alert.alert(
+                    Config.i18n('alertOrderErrorTitle'),
+                    Config.i18n('alertInsufficientItemsText')
+                  )
+                } else {
+                  Config.log(
+                    5,
+                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
+                  )
+                }
+              } catch (err) {
+                Config.log(
+                  5,
+                  'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
+                )
+              }
+            })
+          }
+        }
+      ]
+    )
+  }
   const onIndoBuySuccess = async (
     receipt_code: string,
     product_ids: StoreCartType
@@ -42,19 +248,16 @@ const StoreCartScreen = (props: Props) => {
       s => storeAndOffers && s.store_id === storeAndOffers.store.store_id
     )
     const damogo_commission = store ? store.damogo_commission : 0.2
-    const addedOffers =
-      (storeAndOffers &&
-        storeAndOffers.offers
-          .filter(offer => product_ids[offer.product_id])
-          .map(offer => ({
-            id: String(offer.product_id),
-            name: offer.product_name,
-            price: offer.sale_price,
-            quantity: product_ids[offer.product_id]
-          }))) ||
-      []
+
     const result: TransactionResult = await new MidtransPaymentBuilder()
-      .addItems(addedOffers)
+      .addItems(
+        getOffersInCart(product_ids).map(offer => ({
+          id: String(offer.product_id),
+          name: offer.product_name,
+          price: offer.sale_price,
+          quantity: product_ids[offer.product_id]
+        }))
+      )
       .checkout(receipt_code, damogo_commission)
       .catch(_ => 'failed' as const)
     switch (result) {
@@ -83,6 +286,7 @@ const StoreCartScreen = (props: Props) => {
     thenHandler: (receipt_code: string, product_ids: StoreCartType) => void,
     catchHandler: (e: Error | string) => void
   ) => {
+    console.log('product_ids ', product_ids)
     if (Config.sessionToken) {
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
@@ -205,12 +409,6 @@ const StoreCartScreen = (props: Props) => {
     // }
   }
 
-  const reserveButtonPressed = (storeCart: StoreCartType) => {
-    console.log(storeCart)
-  }
-  const onKoreanBuy = (type: 0 | 1, storeCart: StoreCartType) => {
-    console.log(storeCart, type)
-  }
   return (
     <StoreCart
       onKoreanBuy={onKoreanBuy}

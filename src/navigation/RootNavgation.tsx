@@ -33,7 +33,7 @@ import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
-import {StoreOffersType} from 'src/damogo-models'
+import {StoreOffersType, Offer} from 'src/damogo-models'
 
 type MainStackRoute =
   | 'Splash'
@@ -100,6 +100,7 @@ export type MainStackParamList = {
       store_name: string
       store_id: number
       product_id: number
+      offersInCart?: Offer[]
     }
     goBack?: () => void
     type: 1 | 0

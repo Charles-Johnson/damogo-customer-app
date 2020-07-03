@@ -96,7 +96,7 @@ export default BuyButton
 type ButtonType = 'P' | 'I' | 'K' | 'F' | undefined
 const getButtonType = (
   store: Store | undefined,
-  subtotal: number,
+  subTotal: number,
   hasItems: boolean
 ): ButtonType => {
   if (!store) {
@@ -105,7 +105,7 @@ const getButtonType = (
   if (store.pilot) {
     return 'P'
   }
-  if (hasItems && !(subtotal > 0)) {
+  if (hasItems && !(subTotal > 0)) {
     return 'F'
   }
   if (store.cca2 === 'KR') {

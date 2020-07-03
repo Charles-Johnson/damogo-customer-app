@@ -32,7 +32,7 @@ import LoadingPopup from 'src/components/LoadingPopup'
 import DGText from 'src/components/DGText'
 import DGButton from 'src/components/DGButton'
 import NotificationModal from 'src/components/NotificationModal'
-import RatingModal from 'src/components/RatingModal'
+// import RatingModal from 'src/components/RatingModal'
 
 import Offer from 'src/damogo-models/OfferDetails'
 
@@ -81,7 +81,7 @@ class OfferDetail extends React.Component<Props, State> {
       ? this.navigationParams.pickupSchedule
       : undefined
 
-  offer: Offer | null | Receipt = null
+  offer: Offer | null | Receipt[] = null
   showReviewDialog = false
   state = {
     gotOfferDetail: false,
@@ -196,7 +196,7 @@ class OfferDetail extends React.Component<Props, State> {
           )
           const store = await ApiConn.getStoresById(results[0].store.store_id)
           this.pickupSchedule = store.pickupSchedule(results[0])
-          this.offer = results[0]
+          this.offer = results
 
           this.setState({
             gotOfferDetail: true,
@@ -736,7 +736,7 @@ class OfferDetail extends React.Component<Props, State> {
         <TouchableOpacity
           onPress={() => {
             if (itemCount > 0) {
-              cartObject[store_id][product_id] = 0
+              delete cartObject[store_id][product_id]
             } else {
               if (!cartObject[store_id]) {
                 cartObject[store_id] = {}
@@ -1082,7 +1082,7 @@ class OfferDetail extends React.Component<Props, State> {
     const offer = this.offer
     let headerName = ''
     let bodyView = null
-    let ratingScore = 0
+    // let ratingScore = 0
     let receipt_code = ''
     if (
       this.state.refreshing ||
@@ -1092,9 +1092,17 @@ class OfferDetail extends React.Component<Props, State> {
       return <LoadingPopup />
     } else {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
-      headerName = offer.product_name
-      bodyView = this.renderOfferDetail(offer, this.pickupSchedule)
-      receipt_code = (offer as Receipt).receipt_code
+      if (Array.isArray(offer) && offer[0]) {
+        headerName = 'Products'
+        receipt_code = (offer as Receipt[])[0].receipt_code
+        bodyView = offer.map(singleOffer => {
+          //@ts-ignore
+          return this.renderOfferDetail(singleOffer, this.pickupSchedule)
+        })
+      } else {
+        headerName = (offer as Offer).product_name
+        bodyView = this.renderOfferDetail(offer as Offer, this.pickupSchedule)
+      }
       // ratingScore = this.offer.rating;
     }
 
@@ -1117,18 +1125,18 @@ class OfferDetail extends React.Component<Props, State> {
     }
 
     let ratingModal = null
-    if (this.state.displayRating && offer && (offer as Receipt).order_id) {
-      ratingModal = (
-        <RatingModal
-          visible={this.state.displayRating}
-          onRequestClose={() => this.closeModalRating()}
-          ratingScore={ratingScore}
-          onNewRating={(inRating: number) =>
-            this.newRating(inRating, offer as Receipt)
-          }
-        />
-      )
-    }
+    // if (this.state.displayRating && offer && (offer as Receipt).order_id) {
+    //   ratingModal = (
+    //     <RatingModal
+    //       visible={this.state.displayRating}
+    //       onRequestClose={() => this.closeModalRating()}
+    //       ratingScore={ratingScore}
+    //       onNewRating={(inRating: number) =>
+    //         this.newRating(inRating, offer as Receipt)
+    //       }
+    //     />
+    //   )
+    // }
 
     let qrModal = null
     if (this.state.displayQR) {
@@ -1137,7 +1145,8 @@ class OfferDetail extends React.Component<Props, State> {
           visible={this.state.displayQR}
           onRequestClose={() => this.closeModalQR()}
           qrData={{receipt_code: receipt_code}}
-          title={this.offer!.offer_qty + 'x ' + headerName}
+          title={headerName}
+          // title={this.offer!.offer_qty + 'x ' + headerName}
         />
       )
     }
