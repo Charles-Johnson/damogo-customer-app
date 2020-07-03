@@ -92,7 +92,7 @@ const Carousel = (props: Props) => {
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         style={{backgroundColor: 'white'}}
-        onMomentumScrollEnd={setSelectedIndex}
+        onScroll={setSelectedIndex}
         ref={scrollRef}>
         {slides.map(({Icon, ...rest}) => {
           const subtitleArray = rest.text.split('_')
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     width: '100%',
     position: 'absolute',
     // bottom: height > 600 ? scaledSize(125) : scaledSize(106),
-    top: height / 1.425,
+    top: height / 1.515,
     flex: 1,
     alignItems: 'center'
   },
