@@ -41,6 +41,7 @@ import ApiConn from 'src/services/ApiConn'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {RouteProp} from '@react-navigation/native'
+import {StoreSummary} from 'src/damogo-models/StoreSummary'
 
 type Props = {
   navigation: OfferDetailNavigation
@@ -1039,7 +1040,7 @@ class OfferDetail extends React.Component<Props, State> {
             {notifyBell}
           </View>
         </View>
-        {this.renderItemsInfo(offers)}
+        {this.renderItemsInfo(store, offers)}
         <View style={styles.lower}>
           <View style={styles.lowerBodyWrapper}>
             {orderQtyAndPrice}
@@ -1049,21 +1050,40 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-  renderItemsInfo = (items: Receipt[]) => {
+  renderItemsInfo = (store: StoreSummary, items: Receipt[]) => {
     return (
-      <View>
+      <View style={styles.infoSectionWrapper}>
+        <View style={{flexDirection: 'row', marginBottom: 10}}>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              Name
+            </Text>
+          </View>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              Quantity
+            </Text>
+          </View>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              Total Price
+            </Text>
+          </View>
+        </View>
         {items.map(item => (
-          <View
-            style={{flexDirection: 'row', justifyContent: 'space-between'}}
-            key={item.order_id}>
-            <View>
-              <Text>{item.product_name}</Text>
+          <View style={{flexDirection: 'row'}} key={item.order_id}>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>{item.product_name}</Text>
             </View>
-            <View>
-              <Text>{item.offer_qty}</Text>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>
+                {Config.i18n('offerQty')} {item.offer_qty}
+              </Text>
             </View>
-            <View>
-              <Text>{item.product_name}</Text>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>
+                {store.displayPrice(Config, item.sale_price * item.offer_qty)}
+              </Text>
             </View>
           </View>
         ))}
@@ -1719,7 +1739,17 @@ const styles = StyleSheet.create({
   lowerBodyQRButtonText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 80
-  }
+  },
+  infoSectionWrapper: {
+    width: '95%',
+    borderColor: '#000',
+    borderWidth: 1,
+    borderRadius: 5,
+    padding: 10,
+    marginTop: 20
+  },
+  infoSectionText: {textAlign: 'center'},
+  infoSectionCol: {flexBasis: '33%'}
 })
 
 // const pickerSelectStyles = StyleSheet.create({
