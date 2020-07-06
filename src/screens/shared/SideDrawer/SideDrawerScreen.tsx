@@ -184,29 +184,29 @@ const shareApp = async () => {
 export const SideDrawer = (props: {navigation: Navigation}) => {
   // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
-  const [profilePic, profileName, profileEmail, editLink] = Config.profile
-    ? [
-        Config.profile.image_path
-          ? {uri: Config.apiUrl + Config.profile.image_path}
-          : Config.images.logoGreyBlue,
-        Config.profile.name,
-        Config.profile.email,
-        () =>
-          gotoMoreRoute(
-            'Profile',
-            Config.i18n('drawerItemProfile'),
-            props.navigation
-          )
-      ]
-    : [
-        Config.images.logoGreyBlue,
-        Config.i18n('drawerGuestName'),
-        Config.i18n('drawerGuestEmail'),
-        () => {
-          Config.log(5, 'SideDrawer: render: editLink: blank!')
-          props.navigation.navigate('Login')
-        }
-      ]
+  // const [profilePic, profileName, profileEmail, editLink] = Config.profile
+  //   ? [
+  //       Config.profile.image_path
+  //         ? {uri: Config.apiUrl + Config.profile.image_path}
+  //         : Config.images.logoGreyBlue,
+  //       Config.profile.name,
+  //       Config.profile.email,
+  //       () =>
+  //         gotoMoreRoute(
+  //           'Profile',
+  //           Config.i18n('drawerItemProfile'),
+  //           props.navigation
+  //         )
+  //     ]
+  //   : [
+  //       Config.images.logoGreyBlue,
+  //       Config.i18n('drawerGuestName'),
+  //       Config.i18n('drawerGuestEmail'),
+  //       () => {
+  //         Config.log(5, 'SideDrawer: render: editLink: blank!')
+  //         props.navigation.navigate('Login')
+  //       }
+  //     ]
 
   return (
     <View style={styles.mainWrapper}>
