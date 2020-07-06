@@ -50,6 +50,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
   const logoPic = item.logo_path
     ? {uri: Config.apiUrl + item.logo_path}
     : Config.images.logoGreyBlue
+  console.log('image_path ', item.image_path)
 
   const offer = item.offerInfo.cheapestOffer
 
