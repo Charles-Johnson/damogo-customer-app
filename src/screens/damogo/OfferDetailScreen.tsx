@@ -11,6 +11,7 @@ import {
   Text
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
+import FBCollage from 'react-native-fb-collage'
 
 // import RNPickerSelect from 'react-native-picker-select'
 
@@ -42,6 +43,8 @@ import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {RouteProp} from '@react-navigation/native'
 import {StoreSummary} from 'src/damogo-models/StoreSummary'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
+import {displayDiscount} from 'src/utils/displayDiscount'
 
 type Props = {
   navigation: OfferDetailNavigation
@@ -752,40 +755,6 @@ class OfferDetail extends React.Component<Props, State> {
           <Text>{itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}</Text>
         </TouchableOpacity>
       )
-      // lowerBody = (
-      //   <View style={styles.lowerBodyNotBoughtWrapper}>
-      //     <View style={styles.productBuyPriceWrapper}>
-      //       <DGText style={styles.productBuyTitle}>
-      //         {Config.i18n('offerTotalTitle')}:{' '}
-      //       </DGText>
-      //       <DGText style={styles.productBuyPrice}>
-      //         {offer.store.displayPrice(
-      //           Config,
-      //           this.state.offer_qty * offer.sale_price
-      //         )}
-      //       </DGText>
-      //     </View>
-      //     <View style={styles.productBuyButtonView}>
-      //       {offer.store.pilot ? (
-      //         <View>
-      //           <DGButton
-      //             style={styles.productBuyButton}
-      //             text={Config.i18n('buttonReserve')}
-      //             onPress={() => this.reserveButtonPressed(offer)}
-      //           />
-      //         </View>
-      //       ) : offer.sale_price ? (
-      //         offer.store.cca2 === 'KR' ? (
-      //           this.koreanBuyButtons(offer)
-      //         ) : (
-      //           this.indonesianBuyButton(offer)
-      //         )
-      //       ) : (
-      //         this.getFreeOfferButton(offer)
-      //       )}
-      //     </View>
-      //   </View>
-      // )
     }
 
     let unitText = ''
@@ -896,8 +865,15 @@ class OfferDetail extends React.Component<Props, State> {
   }
   renderMultiOffersDetail(offers: Receipt[], pickupSchedule: WeeklySchedule) {
     const store = offers[0].store
+    let original_price = 0
+    let sale_price = 0
+
+    offers.forEach(offer => {
+      original_price += offer.original_price
+      sale_price += offer.sale_price
+    })
     // Store pic or default pic.
-    Config.log(5, 'OfferDetail: renderOfferDetail: offers: ', offers)
+    Config.log(5, 'OfferDetail: renderMultiOffersDetail: offers: ', offers)
     // const offerPic = offer.image_path
     //   ? {uri: Config.apiUrl + offer.image_path}
     //   : Config.images.logoGreyBlue
@@ -991,6 +967,16 @@ class OfferDetail extends React.Component<Props, State> {
               )}
             </View>
           </View> */}
+          <View style={styles.itemImageWrapper}>
+            <FBCollage
+              height={scaledSize(150, {minSize: 140, maxSize: 160})}
+              images={offers.map(({image_path}) =>
+                image_path
+                  ? Config.apiUrl + image_path
+                  : Config.images.noFoodPic
+              )}
+            />
+          </View>
           <TouchableOpacity
             style={styles.distanceAndAddressWrapper}
             onPress={() => {
@@ -1040,6 +1026,35 @@ class OfferDetail extends React.Component<Props, State> {
             {notifyBell}
           </View>
         </View>
+        {!(store.store_type === 'SHAR') && (
+          <>
+            <Text style={styles.sectionTitle}>
+              {Config.i18n('offerTotalTitle')}:
+            </Text>
+            <View style={styles.itemPriceWrapper}>
+              <Text style={styles.itemsSmallText}>Original: </Text>
+              <Text
+                style={[
+                  styles.itemStandardText,
+                  styles.itemPriceOriginalStrike
+                ]}>
+                {store.displayPrice(Config, original_price)}
+              </Text>
+            </View>
+            <View style={styles.itemPriceWrapper}>
+              <Text style={styles.itemsSmallText}>Sale: </Text>
+              <Text style={styles.itemStandardText}>
+                {store.displayPrice(Config, sale_price)}
+              </Text>
+            </View>
+            <View style={styles.itemPriceWrapper}>
+              <Text style={styles.itemsSmallText}>Discount: </Text>
+              <Text style={styles.itemStandardText}>
+                {displayDiscount(sale_price, original_price)}
+              </Text>
+            </View>
+          </>
+        )}
         {this.renderItemsInfo(store, offers)}
         <View style={styles.lower}>
           <View style={styles.lowerBodyWrapper}>
@@ -1292,9 +1307,14 @@ class OfferDetail extends React.Component<Props, State> {
     } else {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
       if (Array.isArray(offer) && offer[0]) {
-        receipt_code = (offer as Receipt[])[0].receipt_code
-        headerName = `Receipt code : ${receipt_code}`
-        bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
+        if (offer.length > 1) {
+          receipt_code = (offer as Receipt[])[0].receipt_code
+          headerName = `Receipt code : ${receipt_code}`
+          bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
+        } else {
+          headerName = offer[0].product_name
+          bodyView = this.renderOfferDetail(offer[0], this.pickupSchedule)
+        }
       } else {
         headerName = (offer as Offer).product_name
         bodyView = this.renderOfferDetail(offer as Offer, this.pickupSchedule)
@@ -1749,7 +1769,35 @@ const styles = StyleSheet.create({
     marginTop: 20
   },
   infoSectionText: {textAlign: 'center'},
-  infoSectionCol: {flexBasis: '33%'}
+  infoSectionCol: {flexBasis: '33%'},
+  itemImageWrapper: {
+    width: '100%'
+    // marginVertical: 5,
+    // borderWidth: 1, borderColor: 'green',
+  },
+  itemPriceWrapper: {
+    flexDirection: 'row',
+    width: '93%'
+  },
+  itemPriceOriginalStrike: {
+    textDecorationLine: 'line-through',
+    textDecorationStyle: 'solid',
+    textDecorationColor: 'red'
+  },
+  itemsSmallText: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: scaledSize(16, {minSize: 12}),
+    flex: 1
+  },
+  itemStandardText: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: scaledSize(16, {minSize: 12})
+  },
+  sectionTitle: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: scaledSize(18),
+    marginTop: 20
+  }
 })
 
 // const pickerSelectStyles = StyleSheet.create({
