@@ -800,7 +800,9 @@ class OfferDetail extends React.Component<Props, State> {
     }
 
     return (
-      <View style={[Styles.common.mainBody, styles.mainBody]}>
+      <View
+        style={[Styles.common.mainBody, styles.mainBody]}
+        key={offer.product_name}>
         <View style={styles.upper}>
           <View style={styles.picAndPriceWrapper}>
             <View style={styles.picWrapper}>

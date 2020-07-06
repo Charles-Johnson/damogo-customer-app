@@ -10,6 +10,7 @@ const BuyButton = ({
   reserveButtonPressed,
   onKoreanBuy,
   onIndonesianBuy,
+  onFreeItemsBuy,
   store,
   supTotal,
   hasItems
@@ -19,6 +20,7 @@ const BuyButton = ({
   storeCart: StoreCartType
   reserveButtonPressed: (ids: StoreCartType) => void
   onIndonesianBuy: (ids: StoreCartType) => void
+  onFreeItemsBuy: (ids: StoreCartType) => void
   onKoreanBuy: (type: 0 | 1, ids: StoreCartType) => void
   store: Store | undefined
 }) => {
@@ -81,11 +83,9 @@ const BuyButton = ({
         <TouchableOpacity
           style={styles.actionBtn}
           onPress={() => {
-            onKoreanBuy(1, storeCart)
+            onFreeItemsBuy(storeCart)
           }}>
-          <Text style={styles.actionBtnText}>
-            {Config.i18n('buttonBuyForeign')}
-          </Text>
+          <Text style={styles.actionBtnText}>{Config.i18n('getForFree')}</Text>
         </TouchableOpacity>
       )}
     </View>

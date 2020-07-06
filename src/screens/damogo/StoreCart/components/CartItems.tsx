@@ -14,13 +14,15 @@ type Props = {
   onKoreanBuy: (type: 0 | 1, product_ids: StoreCartType) => void
   onIndonesianBuy: (product_ids: StoreCartType) => void
   reserveButtonPressed: (product_ids: StoreCartType) => void
+  onFreeItemsBuy: (product_ids: StoreCartType) => void
 }
 const CartItems = ({
   storeAndOffers,
   navigation,
   onKoreanBuy,
   onIndonesianBuy,
-  reserveButtonPressed
+  reserveButtonPressed,
+  onFreeItemsBuy
 }: Props) => {
   const {store, offers} = (storeAndOffers && storeAndOffers) || {}
   const cartObject = Config.getCartObject()
@@ -74,13 +76,23 @@ const CartItems = ({
               <Plus />
             </TouchableOpacity>
           </View>
-          <Text>
-            {store &&
-              store.displayPrice(
-                Config,
-                offer.sale_price * storeCart[offer.product_id]
-              )}
-          </Text>
+          <View style={{flexDirection: 'row'}}>
+            <Text>
+              {store &&
+                store.displayPrice(
+                  Config,
+                  offer.sale_price * storeCart[offer.product_id]
+                )}
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                let newStore = {...storeCart}
+                delete newStore[offer.product_id]
+                setStoreCart(newStore)
+              }}>
+              <Text style={styles.deleteIcon}>{'\uf2ed'}</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     )
@@ -113,6 +125,7 @@ const CartItems = ({
         onKoreanBuy={onKoreanBuy}
         onIndonesianBuy={onIndonesianBuy}
         reserveButtonPressed={reserveButtonPressed}
+        onFreeItemsBuy={onFreeItemsBuy}
       />
     </View>
   )
@@ -165,5 +178,11 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     flexDirection: 'row',
     justifyContent: 'space-between'
+  },
+  deleteIcon: {
+    fontFamily: Styles.fonts.awesomeRegular,
+    marginLeft: 15,
+    color: 'red'
+    // paddingTop: 3
   }
 })

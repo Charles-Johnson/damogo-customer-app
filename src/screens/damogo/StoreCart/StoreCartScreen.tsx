@@ -396,6 +396,10 @@ const StoreCartScreen = (props: Props) => {
       reload()
     })
   }
+  const onFreeItemsBuy = (product_ids: StoreCartType) => {
+    setRefreshing(true)
+    createOrders(product_ids, buySuccess, buyFailure)
+  }
   const reload = () => {
     // getOfferDetail() // Get the info again, and refresh display!
 
@@ -415,6 +419,7 @@ const StoreCartScreen = (props: Props) => {
       onIndonesianBuy={onIndonesianBuy}
       refreshing={refreshing}
       reserveButtonPressed={reserveButtonPressed}
+      onFreeItemsBuy={onFreeItemsBuy}
       {...props}
     />
   )

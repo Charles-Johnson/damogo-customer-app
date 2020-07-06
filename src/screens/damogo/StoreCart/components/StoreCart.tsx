@@ -14,6 +14,7 @@ type Props = {
   onKoreanBuy: (type: 0 | 1, product_ids: StoreCartType) => void
   onIndonesianBuy: (product_ids: StoreCartType) => void
   reserveButtonPressed: (product_ids: StoreCartType) => void
+  onFreeItemsBuy: (product_ids: StoreCartType) => void
   refreshing: boolean
 }
 const StoreCart = (props: Props) => {
@@ -23,7 +24,8 @@ const StoreCart = (props: Props) => {
     refreshing,
     onKoreanBuy,
     onIndonesianBuy,
-    reserveButtonPressed
+    reserveButtonPressed,
+    onFreeItemsBuy
   } = props
   const {storeAndOffers} = route.params
   if (refreshing) {
@@ -47,6 +49,7 @@ const StoreCart = (props: Props) => {
           onKoreanBuy={onKoreanBuy}
           onIndonesianBuy={onIndonesianBuy}
           reserveButtonPressed={reserveButtonPressed}
+          onFreeItemsBuy={onFreeItemsBuy}
         />
       </ScrollView>
     </View>
