@@ -6,6 +6,7 @@ import Banner from './Banner'
 import CartItems from './CartItems'
 import LoadingPopup from 'src/components/LoadingPopup'
 import {StoreCartType} from 'src/config/Config'
+import {ScrollView} from 'react-native-gesture-handler'
 
 type Props = {
   navigation: StoreCartNavigation
@@ -39,13 +40,15 @@ const StoreCart = (props: Props) => {
         />
         <Banner store={storeAndOffers && storeAndOffers.store} />
       </View>
-      <CartItems
-        storeAndOffers={storeAndOffers}
-        navigation={navigation}
-        onKoreanBuy={onKoreanBuy}
-        onIndonesianBuy={onIndonesianBuy}
-        reserveButtonPressed={reserveButtonPressed}
-      />
+      <ScrollView>
+        <CartItems
+          storeAndOffers={storeAndOffers}
+          navigation={navigation}
+          onKoreanBuy={onKoreanBuy}
+          onIndonesianBuy={onIndonesianBuy}
+          reserveButtonPressed={reserveButtonPressed}
+        />
+      </ScrollView>
     </View>
   )
 }
