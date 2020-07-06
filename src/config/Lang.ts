@@ -85,7 +85,7 @@ const lang: {
     disclaimer2a: 'to our',
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'and',
-    disclaimer2c: '',
+    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Privacy Policy',
     phoneLoginAgreement:
       'By creating your DamoGO account, you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
@@ -132,8 +132,8 @@ const lang: {
     slideThreeTitle: 'Scan QR code to confirm the order',
     slideThreeText: 'Show your screen in the store\nand pickup your order!',
     slideDone: 'Done',
-    HomeScreenTitle: '',
-    HomeScreenSubTitle: '',
+    HomeScreenTitle: 'TRANSLATE ME',
+    HomeScreenSubTitle: 'TRANSLATE ME',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profile',
@@ -458,7 +458,7 @@ const lang: {
     emailLoginEmail: '이메일',
     emailLoginPassword: '비밀번호',
     placeholderFullName: '이름',
-    placeholderPhone: '',
+    placeholderPhone: 'TRANSLATE ME',
     placeholderPhoneVerification: '휴대폰본인인증 발생',
     placeholderEmail: 'damogo@co.kr',
     emailLoginPasswordPlaceholder: '영문+숫자 8자리 비밀번호 입력',
@@ -539,8 +539,8 @@ const lang: {
     slideThreeTitle: '주문 완료하기 위해 QR 코드를 스캔하세요',
     slideThreeText: '매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!',
     slideDone: '완료',
-    HomeScreenTitle: '',
-    HomeScreenSubTitle: '',
+    HomeScreenTitle: 'TRANSLATE ME',
+    HomeScreenSubTitle: 'TRANSLATE ME',
     // SlideDrawer
     drawerItemOffersTabs: '구매 가능',
     drawerItemProfile: '프로필',
@@ -660,7 +660,7 @@ const lang: {
       COFF: '카페',
       BAKE: '베이커리',
       SHAR: '쉐어인',
-      FARM: ''
+      FARM: 'TRANSLATE ME'
     },
     buttonReset: '재설정',
     buttonConfirm: '확인',
@@ -887,7 +887,7 @@ const lang: {
     disclaimer2a: 'terhadap',
     termsAndConditions: 'Kebijakan Penggunaan',
     disclaimer2b: 'dan',
-    disclaimer2c: '',
+    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Kebijakan Privasi kami',
     phoneLoginAgreement:
       'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
@@ -1047,7 +1047,7 @@ const lang: {
     // Filter Modal
     filterModalTitle: 'FILTER',
     fliterModalPickupTimes: 'Waktu untuk pick up',
-    filterModalShowOnly: '',
+    filterModalShowOnly: 'TRANSLATE ME',
     filterModalShowFavoritesOnly: 'Lihat gerai favorit',
     filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
     filterModalShowClosestToMe: 'Lihat gerai terdekat',
@@ -1058,7 +1058,7 @@ const lang: {
       COFF: 'KAFE',
       BAKE: 'TOKO ROTI',
       SHAR: 'SHARER',
-      FARM: ''
+      FARM: 'TRANSLATE ME'
     },
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
