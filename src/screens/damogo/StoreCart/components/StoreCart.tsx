@@ -42,16 +42,14 @@ const StoreCart = (props: Props) => {
         />
         <Banner store={storeAndOffers && storeAndOffers.store} />
       </View>
-      <ScrollView>
-        <CartItems
-          storeAndOffers={storeAndOffers}
-          navigation={navigation}
-          onKoreanBuy={onKoreanBuy}
-          onIndonesianBuy={onIndonesianBuy}
-          reserveButtonPressed={reserveButtonPressed}
-          onFreeItemsBuy={onFreeItemsBuy}
-        />
-      </ScrollView>
+      <CartItems
+        storeAndOffers={storeAndOffers}
+        navigation={navigation}
+        onKoreanBuy={onKoreanBuy}
+        onIndonesianBuy={onIndonesianBuy}
+        reserveButtonPressed={reserveButtonPressed}
+        onFreeItemsBuy={onFreeItemsBuy}
+      />
     </View>
   )
 }

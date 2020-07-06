@@ -48,13 +48,15 @@ const BuyButton = ({
         </TouchableOpacity>
       )}
       {buttonType === 'I' && (
-        <TouchableOpacity
-          style={styles.actionBtn}
-          onPress={() => {
-            onIndonesianBuy(storeCart)
-          }}>
-          <Text style={styles.actionBtnText}>{Config.i18n('buttonBuy')}</Text>
-        </TouchableOpacity>
+        <View style={styles.koreanButtonsWrapper}>
+          <TouchableOpacity
+            style={styles.actionBtn}
+            onPress={() => {
+              onIndonesianBuy(storeCart)
+            }}>
+            <Text style={styles.actionBtnText}>{Config.i18n('buttonBuy')}</Text>
+          </TouchableOpacity>
+        </View>
       )}
       {buttonType === 'K' && (
         <View style={styles.koreanButtonsWrapper}>
@@ -80,13 +82,17 @@ const BuyButton = ({
         </View>
       )}
       {buttonType === 'F' && (
-        <TouchableOpacity
-          style={styles.actionBtn}
-          onPress={() => {
-            onFreeItemsBuy(storeCart)
-          }}>
-          <Text style={styles.actionBtnText}>{Config.i18n('getForFree')}</Text>
-        </TouchableOpacity>
+        <View style={styles.koreanButtonsWrapper}>
+          <TouchableOpacity
+            style={styles.actionBtn}
+            onPress={() => {
+              onFreeItemsBuy(storeCart)
+            }}>
+            <Text style={styles.actionBtnText}>
+              {Config.i18n('getForFree')}
+            </Text>
+          </TouchableOpacity>
+        </View>
       )}
     </View>
   )

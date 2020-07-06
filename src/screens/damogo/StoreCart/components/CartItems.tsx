@@ -1,5 +1,11 @@
 import React, {useState, useEffect} from 'react'
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView
+} from 'react-native'
 import Styles from 'src/config/Styles'
 import Plus from 'assets/svgs/plus-solid.svg'
 import Minus from 'assets/svgs/minus-solid.svg'
@@ -7,6 +13,7 @@ import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config, {StoreCartType} from 'src/config/Config'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
+import Back from 'src/components/Back'
 
 type Props = {
   storeAndOffers: StoreOffersType | undefined
@@ -99,43 +106,46 @@ const CartItems = ({
   }
 
   return (
-    <View style={styles.flexContainer}>
-      <View style={styles.container}>
-        <View style={styles.textContainer}>
-          <Text style={styles.boldText}>Rangkuman pesanan</Text>
-          <TouchableOpacity onPress={navigation.goBack}>
-            <Text style={[styles.boldText, styles.addBtnText]}>
-              Tambah persanan
-            </Text>
-          </TouchableOpacity>
+    <ScrollView>
+      <View style={styles.flexContainer}>
+        <View style={styles.container}>
+          <View style={styles.textContainer}>
+            <Text style={styles.boldText}>Rangkuman pesanan</Text>
+            <TouchableOpacity onPress={navigation.goBack}>
+              <Text style={[styles.boldText, styles.addBtnText]}>
+                Tambah persanan
+              </Text>
+            </TouchableOpacity>
+          </View>
+          {Array.isArray(storeCartProducts) &&
+            storeCartProducts.map(renderItems)}
+          <View style={styles.subTotal}>
+            <Text>Subtotal</Text>
+            <Text>{store && store.displayPrice(Config, supTotal)}</Text>
+          </View>
         </View>
-        {Array.isArray(storeCartProducts) && storeCartProducts.map(renderItems)}
-        <View style={styles.subTotal}>
-          <Text>Subtotal</Text>
-          <Text>{store && store.displayPrice(Config, supTotal)}</Text>
-        </View>
+        <BuyButton
+          supTotal={supTotal}
+          storeCart={storeCart}
+          store={store}
+          hasItems={
+            Array.isArray(storeCartProducts) && storeCartProducts.length > 0
+          }
+          onKoreanBuy={onKoreanBuy}
+          onIndonesianBuy={onIndonesianBuy}
+          reserveButtonPressed={reserveButtonPressed}
+          onFreeItemsBuy={onFreeItemsBuy}
+        />
       </View>
-      <BuyButton
-        supTotal={supTotal}
-        storeCart={storeCart}
-        store={store}
-        hasItems={
-          Array.isArray(storeCartProducts) && storeCartProducts.length > 0
-        }
-        onKoreanBuy={onKoreanBuy}
-        onIndonesianBuy={onIndonesianBuy}
-        reserveButtonPressed={reserveButtonPressed}
-        onFreeItemsBuy={onFreeItemsBuy}
-      />
-    </View>
+    </ScrollView>
   )
 }
 export default CartItems
 
 const styles = StyleSheet.create({
   flexContainer: {
-    flex: 1,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    flex: 1
   },
   container: {
     backgroundColor: '#fff'
