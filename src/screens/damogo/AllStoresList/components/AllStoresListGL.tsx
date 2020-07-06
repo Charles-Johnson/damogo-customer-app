@@ -3,7 +3,6 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
-import DGToastMessage from 'src/components/DGToastMessage'
 
 import StoreItemGL from 'src/components/StoreItemGL'
 import HomeNavHeader from 'src/components/HomeNavHeader'
@@ -19,8 +18,6 @@ import {toStr} from 'src/utils'
 import {filterStores} from 'src/helpers/filterStores'
 
 type Props = {
-  toastMessage: string
-  toastVisible: boolean
   showEmpty: boolean
   refreshToggle: boolean | null
   loading: boolean
@@ -31,8 +28,6 @@ type Props = {
 }
 const AllStoresList = (props: Props) => {
   const {
-    toastMessage,
-    toastVisible,
     showEmpty,
     refreshToggle,
     loading,
@@ -84,7 +79,6 @@ const AllStoresList = (props: Props) => {
         textStyle={{lineHeight: 20, fontSize: 12}}
       />
 
-      {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         {filterVisible ? <FilterModal onClose={closeFilter} /> : null}
         {showEmpty ? (
