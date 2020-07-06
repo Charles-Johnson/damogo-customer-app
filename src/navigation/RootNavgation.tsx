@@ -54,7 +54,9 @@ const withNotifications = <R extends MainStackRoute>(
 ) => (props: StackScreenProps<R>) => {
   useEffect(() => {
     Notifications.startListeners(props.navigation)
-    return Notifications.stopListeners
+    return () => {
+      Notifications.stopListeners()
+    }
   }, []) // replaces componentDidMount and componentWillUnmount
   return component(props)
 }
