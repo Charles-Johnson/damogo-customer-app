@@ -104,9 +104,21 @@ const CartItems = ({
       </View>
     )
   }
+  const filteredCart = {...storeCart}
+  Object.keys(storeCart).forEach((key: string) => {
+    const exists =
+      storeAndOffers &&
+      storeAndOffers.offers.some(
+        offer => String(offer.product_id) === String(key)
+      )
+    if (!exists) {
+      delete filteredCart[Number(key)]
+    }
+  })
 
   return (
     <ScrollView>
+      <View />
       <View style={styles.flexContainer}>
         <View style={styles.container}>
           <View style={styles.textContainer}>
@@ -126,7 +138,7 @@ const CartItems = ({
         </View>
         <BuyButton
           supTotal={supTotal}
-          storeCart={storeCart}
+          storeCart={filteredCart}
           store={store}
           hasItems={
             Array.isArray(storeCartProducts) && storeCartProducts.length > 0

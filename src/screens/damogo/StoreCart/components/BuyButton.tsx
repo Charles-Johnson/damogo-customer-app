@@ -27,6 +27,7 @@ const BuyButton = ({
   const totalPrice = (store && store.displayPrice(Config, supTotal)) || ''
   const {bottom} = useSafeArea()
   const buttonType = getButtonType(store, supTotal, hasItems)
+  const isDisabled = Object.keys(storeCart).length === 0
 
   return (
     <View style={[styles.container, {paddingBottom: bottom}]}>
@@ -38,6 +39,7 @@ const BuyButton = ({
       </View>
       {buttonType === 'P' && (
         <TouchableOpacity
+          disabled={isDisabled}
           style={styles.actionBtn}
           onPress={() => {
             reserveButtonPressed(storeCart)
@@ -50,6 +52,7 @@ const BuyButton = ({
       {buttonType === 'I' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
+            disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
               onIndonesianBuy(storeCart)
@@ -61,6 +64,7 @@ const BuyButton = ({
       {buttonType === 'K' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
+            disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
               onKoreanBuy(0, storeCart)
@@ -71,6 +75,7 @@ const BuyButton = ({
           </TouchableOpacity>
           <View style={{width: 20}} />
           <TouchableOpacity
+            disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
               onKoreanBuy(1, storeCart)
@@ -84,6 +89,7 @@ const BuyButton = ({
       {buttonType === 'F' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
+            disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
               onFreeItemsBuy(storeCart)

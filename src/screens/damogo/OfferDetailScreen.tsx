@@ -893,6 +893,183 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
+  renderMultiOffersDetail(offers: Receipt[], pickupSchedule: WeeklySchedule) {
+    const store = offers[0].store
+    // Store pic or default pic.
+    Config.log(5, 'OfferDetail: renderOfferDetail: offers: ', offers)
+    // const offerPic = offer.image_path
+    //   ? {uri: Config.apiUrl + offer.image_path}
+    //   : Config.images.logoGreyBlue
+
+    // Ratings
+    // let rating = this.offer.rating;
+    // if (!isNaN(rating)) {rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
+
+    // Stars. Convert number to nearest number of stars or half stars.
+    // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
+
+    let offerQty = null
+
+    // offerQty = (
+    //   <DGText style={styles.itemQtyText}>
+    //     {Config.i18n('offerQty')} {offer.offer_qty}
+    //   </DGText>
+    // )
+
+    let lowerBody: JSX.Element | null = null
+    let orderQtyAndPrice = null
+    let notifyBell = null
+
+    lowerBody = (() => {
+      switch (offers[0].order_status_code) {
+        case 'S':
+          return this.displayQRButton('offerBoughtTitle')
+        case 'R':
+          return this.displayQRButton('offerReservedTitle')
+        case 'P':
+          return this.showPickedUp(offers[0])
+        case 'C':
+          return this.showCancelled()
+        case 'W':
+          return this.showWaitingForPaymentConfirmation()
+      }
+    })()
+    if (offers[0].order_status_code !== 'C') {
+      // orderQtyAndPrice = (
+      //   <DGText style={styles.lowerBodyQtyAndPrice}>
+      //     {Config.i18n('offerQtyAndPrice', [
+      //       offer.offer_qty.toString(),
+      //       store.displayPrice(Config, offer.sale_price),
+      //       store.displayPrice(Config, offer.sale_price * offer.offer_qty)
+      //     ])}
+      //   </DGText>
+      // )
+
+      notifyBell = (
+        <TouchableOpacity
+          style={styles.pickupIconWrapper}
+          onPress={() => this.notifyShowModal()}>
+          <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
+        </TouchableOpacity>
+      )
+    }
+
+    // let unitText = ''
+
+    return (
+      <View
+        style={[Styles.common.mainBody, styles.mainBody]}
+        // key={offer.product_name}
+      >
+        <View style={styles.upper}>
+          {/* <View style={styles.picAndPriceWrapper}>
+            <View style={styles.picWrapper}>
+              <Image style={styles.pic} source={offerPic} />
+            </View>
+            <View style={styles.itemPricesWrapper}>
+              {store.store_type === 'SHAR' ? (
+                <DGText style={styles.itemPriceSale}>
+                  {Config.i18n('free')}
+                </DGText>
+              ) : (
+                <>
+                  <View style={styles.itemPriceLeftWrapper}>
+                    <DGText style={styles.itemPriceSale}>
+                      {store.displayPrice(Config, offer.sale_price)}
+                    </DGText>
+                  </View>
+                  <View style={styles.itemPriceRightWrapper}>
+                    <DGText style={styles.itemPriceDiscount}>
+                      -{offer.discount}%
+                    </DGText>
+                    <DGText style={styles.itemPriceOriginal}>
+                      {store.displayPrice(Config, offer.original_price)}
+                    </DGText>
+                  </View>
+                </>
+              )}
+            </View>
+          </View> */}
+          <TouchableOpacity
+            style={styles.distanceAndAddressWrapper}
+            onPress={() => {
+              Analytics.trackEvent('Address clicked from Receipts/Offers', {
+                Store: Config.i18nName(store.store_name)
+              })
+              Config.newLat = store.lat
+              Config.newLon = store.lon
+              Config.newStoreId = store.store_id
+              this.props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
+            }}>
+            <View style={{width: '50%'}}>
+              <DGText style={styles.storeNameText}>
+                {Config.i18nName(store.store_name)}
+              </DGText>
+              <DGText style={styles.postalAddressText}>
+                {store.postal_address}
+              </DGText>
+            </View>
+            <View style={styles.distanceWrapper}>
+              <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
+              <DGText>
+                {store.distance.toFixed(1)}
+                {Config.i18n('storeDistance')}
+              </DGText>
+            </View>
+          </TouchableOpacity>
+        </View>
+        {/* <View style={styles.productNameWrapper}>
+          <DGText style={styles.productName}>
+            {offer.product_name}
+            {unitText}
+          </DGText>
+        </View> */}
+        <View style={[styles.mid, Styles.common.dropShadowShallow]}>
+          <View style={styles.midLeft}>{offerQty}</View>
+          <View style={styles.midRight}>
+            <View style={styles.pickupTextWrapper}>
+              <DGText style={styles.pickupText}>
+                {store.store_type === 'SHAR'
+                  ? Config.i18n('whatsappSharer')
+                  : Config.i18n('offerPickupPrefix') +
+                    ' ' +
+                    displayScheduledTime(pickupSchedule, Config)}
+              </DGText>
+            </View>
+            {notifyBell}
+          </View>
+        </View>
+        {this.renderItemsInfo(offers)}
+        <View style={styles.lower}>
+          <View style={styles.lowerBodyWrapper}>
+            {orderQtyAndPrice}
+            {lowerBody}
+          </View>
+        </View>
+      </View>
+    )
+  }
+  renderItemsInfo = (items: Receipt[]) => {
+    return (
+      <View style={{borderColor: 'red'}}>
+        {items.map(item => (
+          <View
+            style={{flexDirection: 'row', justifyContent: 'space-between'}}
+            key={item.order_id}>
+            <View>
+              <Text>{item.product_name}</Text>
+            </View>
+            <View>
+              <Text>{item.offer_qty}</Text>
+            </View>
+            <View>
+              <Text>{item.product_name}</Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    )
+  }
   showWaitingForPaymentConfirmation() {
     return (
       <View style={styles.lowerBodyBoughtWrapper}>
@@ -1095,12 +1272,9 @@ class OfferDetail extends React.Component<Props, State> {
     } else {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
       if (Array.isArray(offer) && offer[0]) {
-        headerName = 'Products'
         receipt_code = (offer as Receipt[])[0].receipt_code
-        bodyView = offer.map(singleOffer => {
-          //@ts-ignore
-          return this.renderOfferDetail(singleOffer, this.pickupSchedule)
-        })
+        headerName = `Receipt code : ${receipt_code}`
+        bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
       } else {
         headerName = (offer as Offer).product_name
         bodyView = this.renderOfferDetail(offer as Offer, this.pickupSchedule)
