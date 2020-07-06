@@ -14,7 +14,7 @@ upstream:
   script:
     - cd src/damogo-models && git checkout origin/$MODELS_BRANCH && cd ../..
     - npm install
-    - node build.js ${[[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
+    - node build.js $([[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
     - npx tsc --skipLibCheck
     - npm test
   rules:

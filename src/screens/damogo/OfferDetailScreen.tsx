@@ -1051,7 +1051,7 @@ class OfferDetail extends React.Component<Props, State> {
   }
   renderItemsInfo = (items: Receipt[]) => {
     return (
-      <View style={{borderColor: 'red'}}>
+      <View>
         {items.map(item => (
           <View
             style={{flexDirection: 'row', justifyContent: 'space-between'}}
