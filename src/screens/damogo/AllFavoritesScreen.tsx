@@ -287,6 +287,10 @@ const AllFavorites = (props: {
   return (
     <View style={Styles.common.mainContainer}>
       <HomeNavHeader
+        leftBack={true}
+        leftBackPressed={() => {
+          props.navigation.navigate('HomeScreen')
+        }}
         containerStyle={{paddingVertical: 10}}
         rightIcon={renderNavRightIcon()}
         // isWhiteBg={true}

@@ -52,12 +52,6 @@ export default (props: Props) => {
   const c2cPic = Config.images.c2cPic
 
   const {top: paddingTop, bottom: paddingBottom} = useSafeArea()
-  React.useEffect(() => {
-    console.log('MOUNTED HOMESCREEN')
-    return () => {
-      console.log('UNMOUNTED HOMESCREEN')
-    }
-  }, [])
   return (
     <>
       <View
@@ -84,7 +78,10 @@ export default (props: Props) => {
               <TouchableOpacity style={{aspectRatio: 1}}>
                 <Bell />
               </TouchableOpacity>
-              <TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  props.navigation.navigate('SideDrawer')
+                }}>
                 <Image
                   style={styles.bowlIcon}
                   source={bowlIcon}

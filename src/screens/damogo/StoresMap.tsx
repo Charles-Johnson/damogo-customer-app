@@ -17,7 +17,6 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
-import DGToastMessage from 'src/components/DGToastMessage'
 
 import ApiConn from 'src/services/ApiConn'
 
@@ -29,6 +28,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
+import FilterIcon from 'assets/svgs/filter-icon.svg'
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -68,7 +68,7 @@ const emptyRiceBowl = (
   </Svg>
 )
 
-const offerNumberLabel = (numberOffers: number) => (
+const offerNumberLabel = (numberOffers: number, fillColor: string) => (
   <Svg width="35" height="35" viewBox="0 0 47 43.678">
     <ClipPath id="clip-path">
       <Path
@@ -76,7 +76,7 @@ const offerNumberLabel = (numberOffers: number) => (
         data-name="Path 6"
         d="M26.482-26H14.433c-3.327,0-7.2,1.72-8.645,3.841L.547-14.478c-1.447,2.121.077,3.841,3.4,3.841H16L19.4-6.8,29.886-22.159C31.333-24.28,29.809-26,26.482-26Z"
         transform="translate(0 26)"
-        fill="#032e4a"
+        fill={fillColor}
         clip-rule="evenodd"
       />
     </ClipPath>
@@ -86,7 +86,7 @@ const offerNumberLabel = (numberOffers: number) => (
         data-name="Path 3"
         d="M191.11,286H173.037A9.063,9.063,0,0,0,164,295.037h0V313.11a9.063,9.063,0,0,0,9.037,9.037H191.11l9.037,7.531V295.037A9.063,9.063,0,0,0,191.11,286Z"
         transform="translate(-164 -286)"
-        fill="#032e4a"
+        fill={fillColor}
       />
     </ClipPath>
     <G
@@ -113,66 +113,7 @@ const offerNumberLabel = (numberOffers: number) => (
         width="39.912"
         height="49.702"
         transform="translate(-1.506 -2.259)"
-        fill="#032e4a"
-      />
-    </G>
-    <SVGText
-      textAnchor="middle"
-      x="18"
-      y="24"
-      fill={Styles.colors.textWhite}
-      fontSize="18"
-      fontFamily={Styles.fonts.mainFontRegular}>
-      {numberOffers}
-    </SVGText>
-  </Svg>
-)
-const sharerNumberLaber = (numberOffers: number) => (
-  <Svg width="35" height="35" viewBox="0 0 47 43.678">
-    <ClipPath id="clip-path">
-      <Path
-        id="Path_6"
-        data-name="Path 6"
-        d="M26.482-26H14.433c-3.327,0-7.2,1.72-8.645,3.841L.547-14.478c-1.447,2.121.077,3.841,3.4,3.841H16L19.4-6.8,29.886-22.159C31.333-24.28,29.809-26,26.482-26Z"
-        transform="translate(0 26)"
-        fill="#ff3434"
-        clip-rule="evenodd"
-      />
-    </ClipPath>
-    <ClipPath id="clip-path-2">
-      <Path
-        id="Path_3"
-        data-name="Path 3"
-        d="M191.11,286H173.037A9.063,9.063,0,0,0,164,295.037h0V313.11a9.063,9.063,0,0,0,9.037,9.037H191.11l9.037,7.531V295.037A9.063,9.063,0,0,0,191.11,286Z"
-        transform="translate(-164 -286)"
-        fill="#ff3434"
-      />
-    </ClipPath>
-    <G
-      id="shadow"
-      transform="translate(16.567 24.098)"
-      opacity="0.23"
-      clipPath="url(#clip-path)">
-      <Rect
-        id="Rectangle_5"
-        data-name="Rectangle 5"
-        width="33.135"
-        height="21.086"
-        transform="translate(-2.259 1.506)"
-      />
-    </G>
-    <G
-      id="mark-2"
-      data-name="mark"
-      transform="translate(0 0)"
-      clipPath="url(#clip-path-2)">
-      <Rect
-        id="Rectangle_4"
-        data-name="Rectangle 4"
-        width="39.912"
-        height="49.702"
-        transform="translate(-1.506 -2.259)"
-        fill="#ff3434"
+        fill={fillColor}
       />
     </G>
     <SVGText
@@ -194,8 +135,6 @@ type State = {
     latitudeDelta: number
     longitudeDelta: number
   }
-  toastMessage: string
-  toastVisible: boolean
   geolocationProcessing: boolean
   refreshing: boolean
   refreshToggle: boolean
@@ -234,12 +173,9 @@ export default class StoreMap extends React.Component<
     searchStr: '',
     filterVisible: false,
     focusedItem: 1,
-    toastVisible: false,
-    toastMessage: '',
     geolocationProcessing: true
   }
   referenceObject: {[id: string]: Marker | null} = {}
-  exitAllow = false
   locationWatcher: number | null = null
   map: Map | null = null
   granted = false
@@ -299,27 +235,12 @@ export default class StoreMap extends React.Component<
       Config.filterSearch = ''
       this.refreshList()
       return true
-    } else if (this.exitAllow) {
-      BackHandler.exitApp()
-      // TODO go to homescreen
+    } else {
+      this.props.navigation.navigate('HomeScreen')
+      return true
     }
-    this.toast2Seconds()
-    this.exitAllow = true
-    setTimeout(() => {
-      this.exitAllow = false
-    }, 3000)
-    return true
   }
-  toast2Seconds = (message = Config.i18n('backToQuit')) => {
-    if (this.timeOut) {
-      clearTimeout(this.timeOut)
-      this.setState({toastMessage: '', toastVisible: false})
-    }
-    this.setState({toastMessage: message, toastVisible: true})
-    this.timeOut = setTimeout(() => {
-      this.setState({toastVisible: false, toastMessage: ''})
-    }, 2500)
-  }
+
   /**
    * Calls Config.androidCheckOrRequest which revokes the permission request
    * and
@@ -418,6 +339,7 @@ export default class StoreMap extends React.Component<
     Config.log(3, 'StoresMap: closeFilter.')
     this.setState({filterVisible: false, refreshing: true})
 
+    Config.filterSearch = Config.filterSearch.trim()
     ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
@@ -490,9 +412,11 @@ export default class StoreMap extends React.Component<
       thisIcon = emptyRiceBowl
     } else {
       if (pin.store_type === 'SHAR') {
-        thisIcon = sharerNumberLaber(pin.numOffers)
+        thisIcon = offerNumberLabel(pin.numOffers, '#ff3434')
+      } else if (pin.store_type === 'FARM') {
+        thisIcon = offerNumberLabel(pin.numOffers, '#4F8447')
       } else {
-        thisIcon = offerNumberLabel(pin.numOffers)
+        thisIcon = offerNumberLabel(pin.numOffers, '#032e4a')
       }
     }
     let iosCallOut = null
@@ -541,6 +465,10 @@ export default class StoreMap extends React.Component<
     return (
       <View style={Styles.common.mainContainer}>
         <HomeNavHeader
+          leftBack={true}
+          leftBackPressed={() => {
+            this.props.navigation.navigate('HomeScreen')
+          }}
           leftIcon={<SearchIcon onPress={this.refreshList} />}
           // isWhiteBg={true}
           //   onRightIconPress={this.filterPressed}
@@ -553,11 +481,21 @@ export default class StoreMap extends React.Component<
           }}
           onEndEditing={this.refreshList}
           inputValue={Config.filterSearch}
+          rightIcon={
+            <FilterIcon
+              onPress={() => {
+                this.setState({filterVisible: true})
+              }}
+            />
+          }
         />
-        {this.state.toastVisible ? (
-          <DGToastMessage message={this.state.toastMessage} />
+        {this.state.filterVisible ? (
+          <FilterModal
+            onClose={() => {
+              this.closeFilter()
+            }}
+          />
         ) : null}
-
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           <ClusteredMapView
             ref={ref => {

@@ -250,7 +250,8 @@ const lang: {
       GROC: 'GROCERY',
       COFF: 'COFFEE',
       BAKE: 'BAKERY',
-      SHAR: 'SHARER'
+      SHAR: 'SHARER',
+      FARM: 'FARM'
     },
     buttonReset: 'RESET',
     buttonConfirm: 'CONFIRM',
@@ -658,7 +659,8 @@ const lang: {
       GROC: '식료품점',
       COFF: '카페',
       BAKE: '베이커리',
-      SHAR: '쉐어인'
+      SHAR: '쉐어인',
+      FARM: ''
     },
     buttonReset: '재설정',
     buttonConfirm: '확인',
@@ -1055,7 +1057,8 @@ const lang: {
       GROC: 'SWALAYAN',
       COFF: 'KAFE',
       BAKE: 'TOKO ROTI',
-      SHAR: 'SHARER'
+      SHAR: 'SHARER',
+      FARM: ''
     },
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',

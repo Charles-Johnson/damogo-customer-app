@@ -11,11 +11,11 @@ import Carousel from 'src/screens/shared/CarouselScreen'
 import Login from 'src/screens/shared/LoginScreen'
 import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
-import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
 import StoreOffers from 'src/screens/damogo/StoreOffers'
 import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
+import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
 import Profile from 'src/screens/damogo/ProfileScreen'
 import Settings from 'src/screens/damogo/SettingsScreen'
 import CustomerSupport from 'src/screens/shared/CustomerSupport'

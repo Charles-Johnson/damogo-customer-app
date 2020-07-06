@@ -20,9 +20,7 @@ export default class AllStoresListScreen extends React.Component<{
   state = {
     refreshing: false,
     refreshToggle: false,
-    showEmpty: false,
-    toastVisible: false,
-    toastMessage: ''
+    showEmpty: false
   }
   removeBlurListener: () => void = this.props.navigation.addListener(
     'blur',
@@ -40,7 +38,6 @@ export default class AllStoresListScreen extends React.Component<{
       this.refreshList()
     }
   )
-  exitAllow = false
   allFilters = null
   backHandler: Listener | null = null
   timeOut?: number | undefined
@@ -52,16 +49,10 @@ export default class AllStoresListScreen extends React.Component<{
         this.refreshList()
       })
       return true
-    } else if (this.exitAllow) {
-      BackHandler.exitApp()
-      // TODO go to homescreen
+    } else {
+      this.props.navigation.navigate('HomeScreen')
+      return true
     }
-    this.toast2Seconds()
-    this.exitAllow = true
-    setTimeout(() => {
-      this.exitAllow = false
-    }, 3000)
-    return true
   }
   componentDidMount() {
     Config.log(3, 'AllStoresList: componentDidMount.')
@@ -102,16 +93,6 @@ export default class AllStoresListScreen extends React.Component<{
 
     Config.filterSearch = Config.filterSearch.trim()
     ApiConn.getStores() // Get new list of uploads from the API server!
-  }
-  toast2Seconds = (message = Config.i18n('backToQuit')) => {
-    if (this.timeOut) {
-      clearTimeout(this.timeOut)
-      this.setState({toastMessage: '', toastVisible: false})
-    }
-    this.setState({toastMessage: message, toastVisible: true})
-    this.timeOut = setTimeout(() => {
-      this.setState({toastVisible: false, toastMessage: ''})
-    }, 2500)
   }
 
   onTextChange = (inStr: string) => {
