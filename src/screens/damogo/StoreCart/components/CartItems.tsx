@@ -13,6 +13,7 @@ import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config, {StoreCartType} from 'src/config/Config'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
+import {toArray} from 'src/utils'
 
 type Props = {
   storeAndOffers: StoreOffersType | undefined
@@ -134,7 +135,7 @@ const CartItems = ({
           </View>
           {Array.isArray(storeCartProducts) &&
             storeCartProducts.map(offer => renderItems(offer))}
-          {Array.isArray(storeCartProductsSoldOut) && (
+          {toArray(storeCartProductsSoldOut).length > 0 && (
             <>
               <View style={{marginTop: 20, marginLeft: 10, marginBottom: 5}}>
                 <Text>Items below are sold out</Text>
