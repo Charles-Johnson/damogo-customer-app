@@ -30,7 +30,7 @@ const CartItems = ({
   reserveButtonPressed,
   onFreeItemsBuy
 }: Props) => {
-  const {store, offers} = (storeAndOffers && storeAndOffers) || {}
+  const {store, offers, sold_out} = (storeAndOffers && storeAndOffers) || {}
   const cartObject = Config.getCartObject()
   const currentStoreCart = cartObject[(store && store.store_id) || 0] || {}
 
@@ -39,6 +39,15 @@ const CartItems = ({
   const storeCartProducts =
     (Array.isArray(offers) &&
       offers.filter(offer => storeCart && storeCart[offer.product_id])) ||
+    []
+  const storeCartProductsSoldOut =
+    (Array.isArray(sold_out) &&
+      sold_out
+        .filter(offer => storeCart && storeCart[offer.product_id])
+        .filter(
+          offer =>
+            !storeCartProducts.some(p => p.product_id === offer.product_id)
+        )) ||
     []
 
   const supTotal = storeCartProducts.reduce(
@@ -54,13 +63,19 @@ const CartItems = ({
     Config.setCartObject(cartObjectSaved)
   }, [storeCart])
 
-  const renderItems = (offer: Offer) => {
+  const renderItems = (offer: Offer, soldOut?: boolean) => {
     return (
-      <View style={styles.itemContainer} key={offer.product_id}>
+      <View
+        style={[
+          styles.itemContainer,
+          soldOut && {backgroundColor: Styles.colors.lightGrey3}
+        ]}
+        key={offer.product_id}>
         <Text>{offer.product_name}</Text>
         <View style={styles.itemContent}>
           <View style={styles.countContainer}>
             <TouchableOpacity
+              disabled={soldOut}
               onPress={() => {
                 let newStore = {...storeCart}
                 newStore[offer.product_id] = newStore[offer.product_id] - 1
@@ -71,9 +86,10 @@ const CartItems = ({
               <Minus />
             </TouchableOpacity>
             <Text style={{marginHorizontal: 20}}>
-              {storeCart[offer.product_id]}
+              {!soldOut ? storeCart[offer.product_id] : 0}
             </Text>
             <TouchableOpacity
+              disabled={soldOut}
               onPress={() => {
                 const newStore = {...storeCart}
                 newStore[offer.product_id] = newStore[offer.product_id] + 1
@@ -117,7 +133,15 @@ const CartItems = ({
             </TouchableOpacity>
           </View>
           {Array.isArray(storeCartProducts) &&
-            storeCartProducts.map(renderItems)}
+            storeCartProducts.map(offer => renderItems(offer))}
+          {Array.isArray(storeCartProductsSoldOut) && (
+            <>
+              <View style={{marginTop: 20, marginLeft: 10, marginBottom: 5}}>
+                <Text>Items below are sold out</Text>
+              </View>
+              {storeCartProductsSoldOut.map(offer => renderItems(offer, true))}
+            </>
+          )}
           <View style={styles.subTotal}>
             <Text>Subtotal</Text>
             <Text>{store && store.displayPrice(Config, supTotal)}</Text>
