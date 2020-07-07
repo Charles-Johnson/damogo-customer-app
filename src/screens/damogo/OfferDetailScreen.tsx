@@ -874,24 +874,6 @@ class OfferDetail extends React.Component<Props, State> {
     })
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderMultiOffersDetail: offers: ', offers)
-    // const offerPic = offer.image_path
-    //   ? {uri: Config.apiUrl + offer.image_path}
-    //   : Config.images.logoGreyBlue
-
-    // Ratings
-    // let rating = this.offer.rating;
-    // if (!isNaN(rating)) {rating = parseFloat(rating).toFixed(1); }  // Try to make the rating only have 1 decimal place.
-
-    // Stars. Convert number to nearest number of stars or half stars.
-    // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
-
-    let offerQty = null
-
-    // offerQty = (
-    //   <DGText style={styles.itemQtyText}>
-    //     {Config.i18n('offerQty')} {offer.offer_qty}
-    //   </DGText>
-    // )
 
     let lowerBody: JSX.Element | null = null
     let orderQtyAndPrice = null
@@ -912,16 +894,6 @@ class OfferDetail extends React.Component<Props, State> {
       }
     })()
     if (offers[0].order_status_code !== 'C') {
-      // orderQtyAndPrice = (
-      //   <DGText style={styles.lowerBodyQtyAndPrice}>
-      //     {Config.i18n('offerQtyAndPrice', [
-      //       offer.offer_qty.toString(),
-      //       store.displayPrice(Config, offer.sale_price),
-      //       store.displayPrice(Config, offer.sale_price * offer.offer_qty)
-      //     ])}
-      //   </DGText>
-      // )
-
       notifyBell = (
         <TouchableOpacity
           style={styles.pickupIconWrapper}
@@ -931,42 +903,9 @@ class OfferDetail extends React.Component<Props, State> {
       )
     }
 
-    // let unitText = ''
-
     return (
-      <View
-        style={[Styles.common.mainBody, styles.mainBody]}
-        // key={offer.product_name}
-      >
+      <View style={[Styles.common.mainBody, styles.mainBody]}>
         <View style={styles.upper}>
-          {/* <View style={styles.picAndPriceWrapper}>
-            <View style={styles.picWrapper}>
-              <Image style={styles.pic} source={offerPic} />
-            </View>
-            <View style={styles.itemPricesWrapper}>
-              {store.store_type === 'SHAR' ? (
-                <DGText style={styles.itemPriceSale}>
-                  {Config.i18n('free')}
-                </DGText>
-              ) : (
-                <>
-                  <View style={styles.itemPriceLeftWrapper}>
-                    <DGText style={styles.itemPriceSale}>
-                      {store.displayPrice(Config, offer.sale_price)}
-                    </DGText>
-                  </View>
-                  <View style={styles.itemPriceRightWrapper}>
-                    <DGText style={styles.itemPriceDiscount}>
-                      -{offer.discount}%
-                    </DGText>
-                    <DGText style={styles.itemPriceOriginal}>
-                      {store.displayPrice(Config, offer.original_price)}
-                    </DGText>
-                  </View>
-                </>
-              )}
-            </View>
-          </View> */}
           <View style={styles.itemImageWrapper}>
             <FBCollage
               height={scaledSize(150, {minSize: 140, maxSize: 160})}
@@ -1005,14 +944,7 @@ class OfferDetail extends React.Component<Props, State> {
             </View>
           </TouchableOpacity>
         </View>
-        {/* <View style={styles.productNameWrapper}>
-          <DGText style={styles.productName}>
-            {offer.product_name}
-            {unitText}
-          </DGText>
-        </View> */}
         <View style={[styles.mid, Styles.common.dropShadowShallow]}>
-          <View style={styles.midLeft}>{offerQty}</View>
           <View style={styles.midRight}>
             <View style={styles.pickupTextWrapper}>
               <DGText style={styles.pickupText}>
@@ -1402,10 +1334,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%'
-    // paddingTop: 20,
-    // paddingBottom: 10,
-    // paddingHorizontal: 30,
-    // backgroundColor: 'pink'
   },
   favoritesWrapper: {
     position: 'absolute',
@@ -1413,25 +1341,18 @@ const styles = StyleSheet.create({
     right: 30,
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: 'green',
   },
   tileFavoritesText: {
     color: Styles.colors.brightRed
   },
   picAndPriceWrapper: {
     width: '100%',
-    // width: 225,
-    // height: 165,
     height: 210,
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // backgroundColor: 'green',
   },
   picWrapper: {
     width: '100%'
-    // borderRadius: 10,
-    // backgroundColor: Styles.colors.backgroundWhite,
-    // backgroundColor: 'pink',
   },
   pic: {
     height: 200,
@@ -1445,33 +1366,18 @@ const styles = StyleSheet.create({
     right: 30,
     zIndex: 100,
     flexDirection: 'row',
-    // height: 50,
-    // width: 175,
     paddingHorizontal: 20,
     paddingVertical: 5,
-    // justifyContent: 'flex-end',
-    // borderWidth: 5,
-    // borderColor: Styles.colors.backgroundWhite,
-    // borderColor: 'red',
     backgroundColor: Styles.colors.lightBlue1,
     borderRadius: 10
   },
-  itemPriceLeftWrapper: {
-    // borderWidth: 1, borderColor: 'red',
-    // justifyContent: 'flex-end',
-    // alignItems: 'flex-end',
-  },
+  itemPriceLeftWrapper: {},
   itemPriceSale: {
-    // fontFamily: Styles.fonts.mainFontBold,
     marginRight: 5,
     fontSize: 26,
-    // lineHeight: 30,
-    // color: Styles.colors.textBlue,
     color: Styles.colors.textWhite
   },
-  itemPriceRightWrapper: {
-    // borderWidth: 1, borderColor: 'green',
-  },
+  itemPriceRightWrapper: {},
   itemPriceDiscount: {
     textAlign: 'right',
     paddingRight: 5,
@@ -1479,10 +1385,10 @@ const styles = StyleSheet.create({
   },
   itemPriceOriginal: {
     // fontSize: 20,
+    // textDecorationColor: 'red',
     lineHeight: 18,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid'
-    // textDecorationColor: 'red',
   },
   timesWrapper: {
     flexDirection: 'row',
@@ -1564,15 +1470,6 @@ const styles = StyleSheet.create({
     borderRightWidth: 0.5,
     borderRightColor: Styles.colors.lightGrey
   },
-  // inputPicker: {
-  //     // flex: 1,
-  //     // width: '100%',
-  //     // height: '100%',
-  //     width: '100%',
-  //     height: 30,  // Making it smaller than default makes it disappear on some phones?
-  //     // borderWidth: 1, borderColor: 'red',
-  //     // backgroundColor: 'yellow',
-  // },
   itemQtyText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 20
@@ -1603,9 +1500,6 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
     width: 50,
-    // height: 30,
-    // lineHeight: 40,
-    // marginHorizontal: 10,
     textAlign: 'center'
   },
   lower: {
@@ -1615,8 +1509,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // backgroundColor: 'cyan',
-    // borderWidth: 1, borderColor: 'red',
   },
   productNameWrapper: {
     marginTop: 10
@@ -1653,7 +1545,6 @@ const styles = StyleSheet.create({
     marginRight: 10
   },
   productBuyPrice: {
-    // fontFamily: Styles.fonts.mainFontBold,
     fontSize: 30,
     textAlign: 'center'
   },
@@ -1663,7 +1554,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 10
-    // backgroundColor: 'lime',
   },
   productBuyButtonTitleWrapper: {
     height: 30,
@@ -1671,19 +1561,13 @@ const styles = StyleSheet.create({
     display: 'flex',
     justifyContent: 'flex-end',
     alignItems: 'center'
-    // backgroundColor: 'yellow',
-    // position: 'relative',
   },
   productBuyButtonTitleLines: {
     height: '50%',
     width: '100%',
     borderTopWidth: 0.5,
-    // borderTopColor: 'black',
     borderLeftWidth: 0.5,
-    // borderLeftColor: 'black',
     borderRightWidth: 0.5
-    // borderRightColor: 'black',
-    // backgroundColor: 'grey',
   },
   productBuyButtonTitle: {
     alignSelf: 'center',
@@ -1774,8 +1658,6 @@ const styles = StyleSheet.create({
   infoSectionCol: {flexBasis: '33%'},
   itemImageWrapper: {
     width: '100%'
-    // marginVertical: 5,
-    // borderWidth: 1, borderColor: 'green',
   },
   itemPriceWrapper: {
     flexDirection: 'row',
@@ -1801,41 +1683,3 @@ const styles = StyleSheet.create({
     marginTop: 20
   }
 })
-
-// const pickerSelectStyles = StyleSheet.create({
-//   // underline: {
-//   //     borderTopWidth: 0,
-//   //     // borderTopColor: '#888988',
-//   //     // marginHorizontal: 4,
-//   //     // backgroundColor: 'pink',
-//   // },
-//   inputAndroid: {
-//     width: '100%',
-//     height: 30,
-//     margin: 0,
-//     // color: Styles.colors.textBlack,
-//     color: 'black',
-//     // textAlign: 'center',  // Doesn't work on Android. Blegh.
-//     paddingRight: 30
-//     // backgroundColor: 'pink',
-//   },
-//   inputIOS: {
-//     width: '100%',
-//     height: 30,
-//     margin: 0,
-//     // color: Styles.colors.textBlack,
-//     color: 'black',
-//     textAlign: 'center',
-//     paddingRight: 30
-//     // backgroundColor: 'pink',
-//   },
-//   viewContainer: {
-//     margin: 0
-//     // backgroundColor: 'pink',
-//   },
-//   arrow: {
-//     fontFamily: Styles.fonts.awesomeSolid,
-//     fontSize: 25
-//     // color: 'black',
-//   }
-// })
