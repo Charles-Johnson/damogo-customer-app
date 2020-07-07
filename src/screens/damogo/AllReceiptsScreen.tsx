@@ -228,7 +228,21 @@ export default class AllReceipts extends React.Component<Props, State> {
     return (
       <View style={Styles.common.mainContainer}>
         <HomeNavHeader
-          leftBack={true}
+          leftIcon={
+            <DGText
+              style={{
+                fontFamily: Styles.fonts.awesomeSolid,
+                fontSize: 25,
+                color: Styles.colors.headerText,
+                marginHorizontal: 5
+              }}
+              onPress={() => {
+                this.props.navigation.navigate('HomeScreen')
+              }}>
+              {'\uf015'}
+            </DGText>
+          }
+          leftIconStyle={{left: 0}}
           leftBackPressed={() => {
             this.props.navigation.navigate('HomeScreen')
           }}

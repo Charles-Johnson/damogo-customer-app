@@ -25,6 +25,7 @@ export type HomeNavHeaderProps = {
   onChangeText?: (str: string) => void
   onEndEditing?: () => void
   leftBackPressed?: () => void
+  leftIconStyle?: ViewStyle
 }
 
 const HomeNavHeader = (props: HomeNavHeaderProps) => {
@@ -37,7 +38,8 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
     rightIcon,
     title,
     isWhiteBg,
-    leftBack
+    leftBack,
+    leftIconStyle
   } = props
   const {top: paddingTop} = useSafeArea()
   return (
@@ -64,7 +66,7 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
           </DGText>
         ) : null}
         {leftIcon ? (
-          <TouchableOpacity style={styles.leftIconStyle}>
+          <TouchableOpacity style={[styles.leftIconStyle, leftIconStyle]}>
             {leftIcon}
           </TouchableOpacity>
         ) : null}

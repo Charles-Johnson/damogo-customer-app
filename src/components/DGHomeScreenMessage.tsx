@@ -19,6 +19,7 @@ export default (
     image: ImageRequireSource
     damogoPlus: boolean
     description: string
+    comingSoon: boolean
   } & TextProps
 ) => {
   return (

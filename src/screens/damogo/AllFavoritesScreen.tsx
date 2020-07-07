@@ -287,7 +287,21 @@ const AllFavorites = (props: {
   return (
     <View style={Styles.common.mainContainer}>
       <HomeNavHeader
-        leftBack={true}
+        leftIcon={
+          <DGText
+            style={{
+              fontFamily: Styles.fonts.awesomeSolid,
+              fontSize: 25,
+              color: Styles.colors.headerText,
+              marginHorizontal: 5
+            }}
+            onPress={() => {
+              props.navigation.navigate('HomeScreen')
+            }}>
+            {'\uf015'}
+          </DGText>
+        }
+        leftIconStyle={{left: 0}}
         leftBackPressed={() => {
           props.navigation.navigate('HomeScreen')
         }}
