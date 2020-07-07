@@ -1,5 +1,11 @@
 import React, {ReactElement} from 'react'
-import {View, StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
+import {
+  View,
+  StyleSheet,
+  ViewStyle,
+  TouchableOpacity,
+  TextStyle
+} from 'react-native'
 
 import Styles from '../config/Styles'
 //@ts-ignore
@@ -14,6 +20,7 @@ export type HomeNavHeaderProps = {
   rightIcon?: ReactElement
   inputValue?: string
   title?: string
+  titleStyle?: TextStyle
   placeholder?: string
   containerStyle?: ViewStyle
   styleWrapper?: ViewStyle
@@ -33,7 +40,8 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
     leftIcon,
     rightIcon,
     title,
-    isWhiteBg
+    isWhiteBg,
+    titleStyle
   } = props
   const {top: paddingTop} = useSafeArea()
   return (
@@ -41,8 +49,8 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
       style={[
         styles.container,
         isWhiteBg && styles.whiteContainer,
-        props.containerStyle,
-        {paddingTop}
+        {paddingTop},
+        props.containerStyle
       ]}>
       <View style={styles.content}>
         {leftIcon ? (
@@ -50,7 +58,9 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
             {leftIcon}
           </TouchableOpacity>
         ) : null}
-        {title ? <DGText style={styles.titleStyle}>{title}</DGText> : null}
+        {title ? (
+          <DGText style={[styles.titleStyle, titleStyle]}>{title}</DGText>
+        ) : null}
         {!title && onChangeText && onEndEditing ? (
           <DGTextInput
             onChangeText={onChangeText}

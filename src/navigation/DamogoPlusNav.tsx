@@ -10,6 +10,7 @@ import PaidItemsScreen from 'src/screens/damogoplus/PaidItems'
 import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
 import MessagesScreen from 'src/screens/damogoplus/Messages'
 import ItemsListScreen from 'src/screens/damogoplus/ItemsList'
+import DGPMapScreen from 'src/screens/damogoplus/DGPMap'
 
 // import codePush from 'react-native-code-push'
 import StoreListActive from 'assets/svgs/stores-list-fill.svg'
@@ -28,6 +29,7 @@ export type DamogoPlusTabNavParamList = {
   ShareItemsScreen: {}
   MessagesScreen: {}
   ItemsListScreen: {}
+  DGPMapScreen: {}
 }
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 
@@ -80,9 +82,23 @@ const DamogoPlusNav = () => (
                 <Text style={getStyle(color)}>Daftar</Text>
               </>
             )
+          case 'DGPMapScreen':
+            return (
+              <>
+                <MoreIcon />
+                <Text style={getStyle(color)}>Map</Text>
+              </>
+            )
         }
       }
     })}>
+    <TabNav.Screen
+      name="DGPMapScreen"
+      component={DGPMapScreen}
+      options={{
+        tabBarVisible: false
+      }}
+    />
     <TabNav.Screen name="FreeItemsScreen" component={FreeItemsScreen} />
     <TabNav.Screen name="PaidItemsScreen" component={PaidItemsScreen} />
     <TabNav.Screen name="ShareItemsScreen" component={ShareItemsScreen} />

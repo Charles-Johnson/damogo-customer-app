@@ -404,7 +404,11 @@ const lang: {
     updateForIndonesianPayment:
       'Payments can now be made directly in the app. Please update to the latest version in {{0}} to continue.',
     getForFree: 'GET FOR FREE',
-    waitingForPaymentConfirmation: 'Waiting for payment confirmation'
+    waitingForPaymentConfirmation: 'Waiting for payment confirmation',
+    // DamogoPlus
+    damogoPlusMapTitle: 'Hard Coded',
+    locateMe: 'Hard coded',
+    currentLocation: 'Hard coded'
   },
   ko: {
     whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -798,7 +802,11 @@ const lang: {
     getForFree: '무료로 받기',
     updateForIndonesianPayment:
       '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.',
-    waitingForPaymentConfirmation: '구매 확인 대기 중'
+    waitingForPaymentConfirmation: '구매 확인 대기 중',
+    // DamogoPlus
+    damogoPlusMapTitle: 'Hard Coded',
+    locateMe: 'Hard coded',
+    currentLocation: 'Hard coded'
   },
   id: {
     whatsappSharer: 'Chat WhatsApp untuk mengambil item',
@@ -1212,7 +1220,11 @@ const lang: {
     getForFree: 'Dapatkan Secara Gratis',
     updateForIndonesianPayment:
       'Sistem pembayaran saat ini sudah tersedia dalam app! Mohon untuk update versi terbaru di {{0}}.',
-    waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran'
+    waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran',
+    // Damogo Plus
+    damogoPlusMapTitle: 'Atur Jarak Locasi',
+    locateMe: 'Lokasi saya saat ini',
+    currentLocation: 'Lokasi saat ini'
   }
 }
 
@@ -1496,6 +1508,9 @@ export type SimpleKey =
   | 'updateForIndonesianPayment'
   | 'getForFree'
   | 'waitingForPaymentConfirmation'
+  | 'damogoPlusMapTitle'
+  | 'locateMe'
+  | 'currentLocation'
 
 export type ArrayKey = 'dayOfTheWeek' | 'faqQuestion' | 'faqAnswer'
 export type UnitOptions =
