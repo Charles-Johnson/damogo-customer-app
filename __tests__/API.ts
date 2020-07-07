@@ -49,8 +49,6 @@ describe('Typechecking backend APIs', () => {
             return testableGetOfferDetails(
               storeOffer.store.store_id,
               offer.product_id,
-              undefined,
-              offer.sell_by_date,
               apiConfig
             )
           })

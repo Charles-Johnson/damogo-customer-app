@@ -191,8 +191,6 @@ export const testableGetStoreOffers = async (
 export const testableGetOfferDetails = async (
   inStoreId: number,
   inProductId: number,
-  inOrderId: number | undefined,
-  inSellByDate: string,
   config: APIConfig,
   trackEvent?: TrackEvent
 ): Promise<OfferDetails> => {
@@ -201,9 +199,7 @@ export const testableGetOfferDetails = async (
     session_id: config.sessionToken,
     params: {
       store_id: inStoreId,
-      product_id: inProductId,
-      order_id: inOrderId,
-      sell_by_date: inSellByDate
+      product_id: inProductId
     }
   }
 
