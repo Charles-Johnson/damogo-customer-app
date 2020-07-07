@@ -55,6 +55,9 @@ const CartItems = ({
     (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
     0
   )
+  const isMoreThanAvailable = (item: Offer) => {
+    return storeCart[item.product_id] > item.offer_qty
+  }
 
   useEffect(() => {
     const cartObjectSaved = Config.getCartObject() || {}
@@ -79,22 +82,42 @@ const CartItems = ({
               disabled={soldOut}
               onPress={() => {
                 let newStore = {...storeCart}
-                newStore[offer.product_id] = newStore[offer.product_id] - 1
-                if (newStore[offer.product_id] > 0) {
+                if (newStore[offer.product_id] > offer.offer_qty) {
+                  newStore[offer.product_id] = offer.offer_qty
+                  setStoreCart(newStore)
+                } else if (newStore[offer.product_id] > 1) {
+                  // newStore[offer.product_id] = 2 // for testing
+                  newStore[offer.product_id] = newStore[offer.product_id] - 1
                   setStoreCart(newStore)
                 }
               }}>
               <Minus />
             </TouchableOpacity>
-            <Text style={{marginHorizontal: 20}}>
-              {!soldOut ? storeCart[offer.product_id] : 0}
-            </Text>
+            {!soldOut && (
+              <>
+                <Text
+                  style={[
+                    {marginHorizontal: 20},
+                    isMoreThanAvailable(offer) && {color: 'red'}
+                  ]}>
+                  {storeCart[offer.product_id]}
+                </Text>
+              </>
+            )}
+            {soldOut && <Text style={{marginHorizontal: 20}}>{0}</Text>}
             <TouchableOpacity
               disabled={soldOut}
               onPress={() => {
                 const newStore = {...storeCart}
-                newStore[offer.product_id] = newStore[offer.product_id] + 1
-                setStoreCart(newStore)
+                if (newStore[offer.product_id] > offer.offer_qty) {
+                  newStore[offer.product_id] = offer.offer_qty
+                  setStoreCart(newStore)
+                }
+                if (newStore[offer.product_id] < offer.offer_qty) {
+                  // newStore[offer.product_id] = 1000 // for testing
+                  newStore[offer.product_id] = newStore[offer.product_id] + 1
+                  setStoreCart(newStore)
+                }
               }}>
               <Plus />
             </TouchableOpacity>
@@ -117,6 +140,12 @@ const CartItems = ({
             </TouchableOpacity>
           </View>
         </View>
+        {isMoreThanAvailable(offer) && (
+          <Text style={styles.offerQtyWarningText}>
+            Only {offer.offer_qty} {offer.unit ? `${offer.unit} ` : ''}are
+            available
+          </Text>
+        )}
       </View>
     )
   }
@@ -219,5 +248,6 @@ const styles = StyleSheet.create({
     marginLeft: 15,
     color: 'red'
     // paddingTop: 3
-  }
+  },
+  offerQtyWarningText: {marginTop: 10, fontSize: 12, color: 'red'}
 })

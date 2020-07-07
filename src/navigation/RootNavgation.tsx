@@ -75,7 +75,10 @@ export type MainStackParamList = {
   DamogoNav: {screen: TabNavRoute}
   DamogoPlusNav: {}
   StoreOffers: {store_id: number}
-  StoreCartScreen: {storeAndOffers: StoreOffersType | undefined}
+  StoreCartScreen: {
+    storeAndOffers: StoreOffersType | undefined
+    refreshStoreOffers: () => void
+  }
   OfferDetail:
     | {
         type: 'RECEIPT'

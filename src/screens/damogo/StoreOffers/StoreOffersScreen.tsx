@@ -602,7 +602,9 @@ class StoreOffers extends React.Component<Props, State> {
               icon: '\uf07a',
               onPress: () =>
                 this.props.navigation.navigate('StoreCartScreen', {
-                  storeAndOffers: this.storeAndOffers
+                  storeAndOffers: this.storeAndOffers,
+                  // () => this.refreshList() is important to get "this" binding
+                  refreshStoreOffers: () => this.refreshList()
                 })
             }}
             title={Config.i18nName(store.store_name)}

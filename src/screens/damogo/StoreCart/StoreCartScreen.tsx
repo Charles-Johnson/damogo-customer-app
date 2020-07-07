@@ -28,7 +28,7 @@ const StoreCartScreen = (props: Props) => {
 
   const {navigation, route} = props
   const {
-    params: {storeAndOffers}
+    params: {storeAndOffers, refreshStoreOffers}
   } = route
   const getOffersInCart = (product_ids: StoreCartType) =>
     (storeAndOffers &&
@@ -94,6 +94,7 @@ const StoreCartScreen = (props: Props) => {
               buySuccess()
             })
             .catch(error => {
+              refreshStoreOffers()
               setRefreshing(false)
               Analytics.trackEvent('ERROR', {
                 'onKoreanBuy: createPayment': JSON.stringify(error)
@@ -130,6 +131,7 @@ const StoreCartScreen = (props: Props) => {
         }
       },
       error => {
+        refreshStoreOffers()
         Config.log(
           1,
           'OfferDetail: onKoreanBuy: createOrder: CATCH: error:',
@@ -173,7 +175,7 @@ const StoreCartScreen = (props: Props) => {
     // getOfferDetail() // Get the info again, and refresh display!
 
     // if (this.navigationParams.type === 'BROWSE') {
-    // this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+    refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',
@@ -200,6 +202,7 @@ const StoreCartScreen = (props: Props) => {
               store: (storeAndOffers && storeAndOffers.store.store_name) || ''
             })
             createOrders(product_ids, onReserveSuccess, (error: any) => {
+              refreshStoreOffers()
               Config.log(
                 1,
                 'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
@@ -352,6 +355,7 @@ const StoreCartScreen = (props: Props) => {
   const buyFailure = () => {
     Config.log(3, 'OfferDetail: buyFailure.')
     Analytics.trackEvent('Buy Failure')
+    refreshStoreOffers()
 
     ApiConn.orderCancel(receiptCode.current)
       .then(() => {
@@ -404,7 +408,7 @@ const StoreCartScreen = (props: Props) => {
     // getOfferDetail() // Get the info again, and refresh display!
 
     // if (navigationParams.type === 'BROWSE') {
-    // navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
+    // refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',
