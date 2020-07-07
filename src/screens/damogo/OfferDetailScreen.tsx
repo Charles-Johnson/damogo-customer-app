@@ -1092,7 +1092,9 @@ class OfferDetail extends React.Component<Props, State> {
             </View>
             <View style={styles.infoSectionCol}>
               <Text style={styles.infoSectionText}>
-                {Config.i18n('offerQty')} {item.offer_qty}
+                {item.unit
+                  ? `${item.offer_qty} x ${item.unit}`
+                  : item.offer_qty}
               </Text>
             </View>
             <View style={styles.infoSectionCol}>
