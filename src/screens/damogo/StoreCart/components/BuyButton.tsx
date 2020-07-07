@@ -2,19 +2,9 @@ import React from 'react'
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
 import Config, {StoreCartType} from 'src/config/Config'
-import {Store} from 'src/damogo-models'
+import {Store, Offer} from 'src/damogo-models'
 
-const BuyButton = ({
-  // onBuy,
-  storeCart,
-  reserveButtonPressed,
-  onKoreanBuy,
-  onIndonesianBuy,
-  onFreeItemsBuy,
-  store,
-  supTotal,
-  hasItems
-}: {
+type Props = {
   hasItems: boolean
   supTotal: number
   storeCart: StoreCartType
@@ -23,7 +13,21 @@ const BuyButton = ({
   onFreeItemsBuy: (ids: StoreCartType) => void
   onKoreanBuy: (type: 0 | 1, ids: StoreCartType) => void
   store: Store | undefined
-}) => {
+  offers: Offer[]
+}
+const BuyButton = (props: Props) => {
+  const {
+    storeCart,
+    reserveButtonPressed,
+    onKoreanBuy,
+    onIndonesianBuy,
+    onFreeItemsBuy,
+    store,
+    supTotal,
+    hasItems,
+    offers
+  } = props
+
   const totalPrice = (store && store.displayPrice(Config, supTotal)) || ''
   const {bottom} = useSafeArea()
   const buttonType = getButtonType(store, supTotal, hasItems)
@@ -42,7 +46,8 @@ const BuyButton = ({
           disabled={isDisabled}
           style={styles.actionBtn}
           onPress={() => {
-            reserveButtonPressed(storeCart)
+            const filteredCart = filterCart(storeCart, offers)
+            reserveButtonPressed(filteredCart)
           }}>
           <Text style={styles.actionBtnText}>
             {Config.i18n('buttonReserve')}
@@ -55,7 +60,8 @@ const BuyButton = ({
             disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
-              onIndonesianBuy(storeCart)
+              const filteredCart = filterCart(storeCart, offers)
+              onIndonesianBuy(filteredCart)
             }}>
             <Text style={styles.actionBtnText}>{Config.i18n('buttonBuy')}</Text>
           </TouchableOpacity>
@@ -67,7 +73,8 @@ const BuyButton = ({
             disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
-              onKoreanBuy(0, storeCart)
+              const filteredCart = filterCart(storeCart, offers)
+              onKoreanBuy(0, filteredCart)
             }}>
             <Text style={styles.actionBtnText}>
               {Config.i18n('buttonBuyDomestic')}
@@ -78,7 +85,8 @@ const BuyButton = ({
             disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
-              onKoreanBuy(1, storeCart)
+              const filteredCart = filterCart(storeCart, offers)
+              onKoreanBuy(1, filteredCart)
             }}>
             <Text style={styles.actionBtnText}>
               {Config.i18n('buttonBuyForeign')}
@@ -92,7 +100,8 @@ const BuyButton = ({
             disabled={isDisabled}
             style={styles.actionBtn}
             onPress={() => {
-              onFreeItemsBuy(storeCart)
+              const filteredCart = filterCart(storeCart, offers)
+              onFreeItemsBuy(filteredCart)
             }}>
             <Text style={styles.actionBtnText}>
               {Config.i18n('getForFree')}
@@ -105,6 +114,18 @@ const BuyButton = ({
 }
 export default BuyButton
 
+const filterCart = (storeCart: StoreCartType, offers: Offer[]) => {
+  const filteredCart = {...storeCart}
+  Object.keys(storeCart).forEach((key: string) => {
+    const exists =
+      Array.isArray(offers) &&
+      offers.some(offer => String(offer.product_id) === String(key))
+    if (!exists) {
+      delete filteredCart[Number(key)]
+    }
+  })
+  return filteredCart
+}
 type ButtonType = 'P' | 'I' | 'K' | 'F' | undefined
 const getButtonType = (
   store: Store | undefined,
