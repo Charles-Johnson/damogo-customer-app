@@ -1,6 +1,6 @@
 import React from 'react'
 import {View, Switch, StyleSheet, Platform} from 'react-native'
-
+import CodePush from 'react-native-code-push'
 import Analytics from 'appcenter-analytics'
 import Header from 'src/components/Header'
 import Config from 'src/config/Config'
@@ -108,7 +108,9 @@ export default class Settings extends React.Component<Props, State> {
               borderColor: Styles.colors.textBlue
             }}
             onToggle={() => {
-              this.setState({toggleRefresh: !this.state.toggleRefresh})
+              this.setState({toggleRefresh: !this.state.toggleRefresh}, () => {
+                CodePush.restartApp()
+              })
             }}
           />
           <View style={styles.notificationWrapper}>
@@ -131,6 +133,7 @@ export default class Settings extends React.Component<Props, State> {
                 ios_backgroundColor={Styles.colors.disabledGrey}
                 style={scaleUpSwitch}
                 value={this.state.enableNotifications}
+                disabled={Config.sessionToken ? false : true}
               />
             </View>
           </View>

@@ -4,13 +4,13 @@ import {
   TouchableOpacity,
   View,
   ScrollView,
-  Image,
   Linking,
   Alert,
   Share
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 
+import Header from 'src/components/Header'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
@@ -21,6 +21,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type NavigationIconNames =
   | 'Settings'
+  | 'Profile'
   | 'CustomerSupport'
   | 'HowToUse'
   | 'Faq'
@@ -32,6 +33,7 @@ type LinkIconNames = 'TermsConditions' | 'PrivacyPolicy'
 const drawerIcons: {[s in LinkIconNames | NavigationIconNames]: string} = {
   // OffersTabs: '\uf00b',
   Settings: '\uf013',
+  Profile: '\uf007',
   CustomerSupport: '\uf590',
   HowToUse: '\uf51c',
   Faq: '\uf059',
@@ -182,61 +184,42 @@ const shareApp = async () => {
 export const SideDrawer = (props: {navigation: Navigation}) => {
   // Config.log(5, "SideDrawer: render: this.props:", this.props);
 
-  const [profilePic, profileName, profileEmail, editLink] = Config.profile
-    ? [
-        Config.profile.image_path
-          ? {uri: Config.apiUrl + Config.profile.image_path}
-          : Config.images.logoGreyBlue,
-        Config.profile.name,
-        Config.profile.email,
-        () =>
-          gotoMoreRoute(
-            'Profile',
-            Config.i18n('drawerItemProfile'),
-            props.navigation
-          )
-      ]
-    : [
-        Config.images.logoGreyBlue,
-        Config.i18n('drawerGuestName'),
-        Config.i18n('drawerGuestEmail'),
-        () => {
-          Config.log(5, 'SideDrawer: render: editLink: blank!')
-          props.navigation.navigate('Login')
-        }
-      ]
+  // const [profilePic, profileName, profileEmail, editLink] = Config.profile
+  //   ? [
+  //       Config.profile.image_path
+  //         ? {uri: Config.apiUrl + Config.profile.image_path}
+  //         : Config.images.logoGreyBlue,
+  //       Config.profile.name,
+  //       Config.profile.email,
+  //       () =>
+  //         gotoMoreRoute(
+  //           'Profile',
+  //           Config.i18n('drawerItemProfile'),
+  //           props.navigation
+  //         )
+  //     ]
+  //   : [
+  //       Config.images.logoGreyBlue,
+  //       Config.i18n('drawerGuestName'),
+  //       Config.i18n('drawerGuestEmail'),
+  //       () => {
+  //         Config.log(5, 'SideDrawer: render: editLink: blank!')
+  //         props.navigation.navigate('Login')
+  //       }
+  //     ]
 
   return (
     <View style={styles.mainWrapper}>
-      <TouchableOpacity style={styles.profileWrapper} onPress={editLink}>
-        <Image
-          style={styles.avatarPic}
-          resizeMode="cover"
-          source={profilePic}
-        />
-        <View style={styles.profileInfoWrapper}>
-          <View style={styles.profileInfo}>
-            {profileName && (
-              <DGText style={styles.profileName}>{profileName}</DGText>
-            )}
-            {profileEmail && (
-              <DGText style={styles.profileOthers}>{profileEmail}</DGText>
-            )}
-            {Config.profile && Config.profile.phone ? (
-              <DGText style={styles.profileOthers}>
-                {Config.profile.phone}
-              </DGText>
-            ) : null}
-          </View>
-          <View style={styles.profileEditWrapper}>
-            <DGText style={styles.profileEditIcon}>{'\uf303'}</DGText>
-          </View>
-        </View>
-      </TouchableOpacity>
+      <Header
+        left="back"
+        title={Config.i18n('drawerItemProfile')}
+        navigation={props.navigation}
+      />
       <View style={styles.drawerAllItemsWrapper}>
         <ScrollView contentContainerStyle={{flexGrow: 1}}>
           <View style={styles.upperDrawers}>
             {/* {this.renderDrawerItem('OffersTabs')} */}
+            {/* {MoreItem('Profile', props.navigation)} */}
             {MoreItem('Settings', props.navigation)}
             {MoreItem('CustomerSupport', props.navigation)}
             {MoreItem('HowToUse', props.navigation)}

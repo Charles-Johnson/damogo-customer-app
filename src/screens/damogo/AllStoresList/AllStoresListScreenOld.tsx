@@ -12,7 +12,6 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
-import DGToastMessage from 'src/components/DGToastMessage'
 import {Store} from 'src/damogo-models'
 
 import ApiConn from 'src/services/ApiConn'
@@ -39,9 +38,7 @@ export default class AllStoresListOld extends React.Component<{
     refreshToggle: false,
     refreshToggleFavs: false, // Using separate one, because refreshToggle is also tied to the Flatlist.
     filterVisible: false,
-    showEmpty: false,
-    toastVisible: false,
-    toastMessage: ''
+    showEmpty: false
   }
   removeBlurListener: () => void = this.props.navigation.addListener(
     'blur',
@@ -59,7 +56,6 @@ export default class AllStoresListOld extends React.Component<{
       this.refreshList()
     }
   )
-  exitAllow = false
   allFilters = null
   backHandler: Listener | null = null
   timeOut?: number | undefined
@@ -72,15 +68,10 @@ export default class AllStoresListOld extends React.Component<{
         this.refreshList()
       })
       return true
-    } else if (this.exitAllow) {
-      BackHandler.exitApp()
+    } else {
+      this.props.navigation.navigate('HomeScreen')
+      return true
     }
-    this.toast2Seconds()
-    this.exitAllow = true
-    setTimeout(() => {
-      this.exitAllow = false
-    }, 3000)
-    return true
   }
   componentDidMount() {
     Config.log(3, 'AllStoresList: componentDidMount.')
@@ -121,16 +112,6 @@ export default class AllStoresListOld extends React.Component<{
 
     Config.filterSearch = Config.filterSearch.trim()
     ApiConn.getStores() // Get new list of uploads from the API server!
-  }
-  toast2Seconds = (message = Config.i18n('backToQuit')) => {
-    if (this.timeOut) {
-      clearTimeout(this.timeOut)
-      this.setState({toastMessage: '', toastVisible: false})
-    }
-    this.setState({toastMessage: message, toastVisible: true})
-    this.timeOut = setTimeout(() => {
-      this.setState({toastVisible: false, toastMessage: ''})
-    }, 2500)
   }
 
   filterPressed = () => {
@@ -188,9 +169,6 @@ export default class AllStoresListOld extends React.Component<{
           textStyle={{lineHeight: 20, fontSize: 12}}
         />
 
-        {this.state.toastVisible ? (
-          <DGToastMessage message={this.state.toastMessage} />
-        ) : null}
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {this.state.filterVisible ? (
             <FilterModal onClose={this.closeFilter} />

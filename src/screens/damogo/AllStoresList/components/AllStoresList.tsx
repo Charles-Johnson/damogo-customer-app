@@ -3,7 +3,6 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
-import DGToastMessage from 'src/components/DGToastMessage'
 import {Store} from 'src/damogo-models'
 
 import StoreItem from 'src/components/StoreItem'
@@ -17,8 +16,6 @@ import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
 
 type Props = {
-  toastMessage: string
-  toastVisible: boolean
   showEmpty: boolean
   refreshToggle: boolean
   refreshing: boolean
@@ -28,8 +25,6 @@ type Props = {
 }
 const AllStoresList = (props: Props) => {
   const {
-    toastMessage,
-    toastVisible,
     showEmpty,
     refreshToggle,
     refreshing,
@@ -68,7 +63,17 @@ const AllStoresList = (props: Props) => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <HomeNavHeader
-        leftIcon={<SearchIcon />}
+        leftBack={true}
+        leftBackPressed={() => {
+          props.navigation.navigate('HomeScreen')
+        }}
+        leftIcon={
+          <SearchIcon
+            onPress={() => {
+              props.navigation.navigate('HomeScreen')
+            }}
+          />
+        }
         rightIcon={<FilterIcon onPress={filterPressed} />}
         onChangeText={onTextChange}
         onEndEditing={onRefresh}
@@ -80,7 +85,6 @@ const AllStoresList = (props: Props) => {
         textStyle={{lineHeight: 20, fontSize: 12}}
       />
 
-      {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         {filterVisible ? <FilterModal onClose={closeFilter} /> : null}
         {showEmpty ? (

@@ -114,14 +114,17 @@ export default class DGPhoneVerification extends React.Component {
               'PhoneVerification: confirmCode': JSON.stringify(error)
             })
             Alert.alert(
-              Config.i18n('alertLoginErrorTitle'),
-              Config.i18n('alertLoginErrorText')
+              Config.i18n('alertBadLoginTitle'),
+              Config.i18n('alertBadLoginText')
             )
             this.props.setLoading(false)
             // console.error(error);
           })
       } else {
-        // TODO: wrong phoneNumVerification
+        Alert.alert(
+          Config.i18n('alertBadLoginTitle'),
+          Config.i18n('alertBadLoginText')
+        )
       }
     }
   }

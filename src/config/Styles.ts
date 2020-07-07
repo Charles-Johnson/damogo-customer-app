@@ -32,6 +32,7 @@ const colors = {
   midGrey4: 'rgb(187, 187, 187)',
   midGrey5: 'rgb(170, 170, 170)',
   darkGrey: 'rgb(129, 125, 125)',
+  midOrange: 'rgb(255,174,56)',
 
   // Basic common colors.
   backgroundOrange: 'rgb(255, 174, 56)',
@@ -109,12 +110,15 @@ class Styles {
     dialogTextColor: colors.textWhite,
     adBackground: colors.backgroundWhite,
     splashBackground: colors.backgroundWhite,
-    splashTextColor: colors.midGrey1
+    splashTextColor: colors.midGrey1,
+    midGreyText: colors.midGrey5,
+    lightGreyBackground: colors.lightGrey3
   }
 
   common = {
     mainContainer,
     mainBody,
+    innerContentWidth: '90%',
     filterWrapper: {
       width: '100%'
     },

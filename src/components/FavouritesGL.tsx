@@ -87,13 +87,14 @@ export default class Favorites extends React.Component<Props, State> {
   isFavorite = () => this.state.favorite
 
   alertLogin() {
-    // TODO i18n
-    Alert.alert('Please Log In', 'Please log in for this feature')
+    Alert.alert(
+      Config.i18n('notLoggedInFavoritesTitle'),
+      Config.i18n('notLoggedInFavoritesText')
+    )
   }
   render() {
     return (
       <TouchableOpacity
-        style={this.props.style}
         onPress={() => {
           Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()
         }}
