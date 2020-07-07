@@ -6,7 +6,6 @@ import Banner from './Banner'
 import CartItems from './CartItems'
 import LoadingPopup from 'src/components/LoadingPopup'
 import {StoreCartType} from 'src/config/Config'
-import {ScrollView} from 'react-native-gesture-handler'
 
 type Props = {
   navigation: StoreCartNavigation

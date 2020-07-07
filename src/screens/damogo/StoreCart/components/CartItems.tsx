@@ -13,7 +13,6 @@ import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config, {StoreCartType} from 'src/config/Config'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
-import Back from 'src/components/Back'
 
 type Props = {
   storeAndOffers: StoreOffersType | undefined
