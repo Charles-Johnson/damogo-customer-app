@@ -7,7 +7,6 @@ import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
 
 // For MainStack
-import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
 
 // For DamogoNav
 import AllStoresList from 'src/screens/damogo/AllStoresList'
@@ -24,14 +23,12 @@ import MapActive from 'assets/svgs//map-pin-fill.svg'
 import MapInactive from 'assets/svgs/map-pin-line.svg'
 import StoreActive from 'assets/svgs/store-fill.svg'
 import StoreInactive from 'assets/svgs/store-line.svg'
-import MoreIcon from 'assets/svgs/more-fill.svg'
 
 export type DamogoTabNavParamList = {
   AllStoresList: {}
   StoresMap: {}
   AllFavorites: {}
   AllReceipts: {}
-  More: {}
 }
 const TabNav = createBottomTabNavigator<DamogoTabNavParamList>()
 
@@ -79,13 +76,6 @@ const DamogoNav = () => (
                 </Text>
               </>
             )
-          case 'More':
-            return (
-              <>
-                <MoreIcon />
-                <Text style={getStyle(color)}>{Config.i18n('moreTitle')}</Text>
-              </>
-            )
         }
       }
     })}>
@@ -93,7 +83,6 @@ const DamogoNav = () => (
     <TabNav.Screen name="StoresMap" component={StoresMap} />
     <TabNav.Screen name="AllFavorites" component={AllFavorites} />
     <TabNav.Screen name="AllReceipts" component={AllReceipts} />
-    <TabNav.Screen name="More" component={SideDrawer} />
   </TabNav.Navigator>
 )
 export default DamogoNav

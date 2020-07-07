@@ -2,10 +2,10 @@ import React from 'react'
 import {YellowBox, StatusBar} from 'react-native'
 import {SafeAreaProvider} from 'react-native-safe-area-context'
 
-import Config from 'src/config/Config'
-import Styles from 'src/config/Styles'
+import Config from './src/config/Config'
+import Styles from './src/config/Styles'
 
-import RootNavigation from 'src/navigation'
+import RootNavigation from './src/navigation'
 
 YellowBox.ignoreWarnings([
   'Remote debugger is in a background tab' // This one is just annoying.
@@ -17,7 +17,7 @@ export default () => {
     <SafeAreaProvider>
       <StatusBar
         backgroundColor={Styles.colors.medBlue1}
-        barStyle={'light-content'}
+        barStyle={'dark-content'}
       />
       <RootNavigation />
     </SafeAreaProvider>

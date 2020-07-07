@@ -26,22 +26,26 @@ export type HomeNavHeaderProps = {
   styleWrapper?: ViewStyle
   inputStyle?: ViewStyle
   isWhiteBg?: boolean
+  leftBack?: boolean
   left?: 'search' | 'filter'
   right?: 'search' | 'filter'
   onChangeText?: (str: string) => void
   onEndEditing?: () => void
+  leftBackPressed?: () => void
 }
 
 const HomeNavHeader = (props: HomeNavHeaderProps) => {
   const {
     onChangeText,
     onEndEditing,
+    leftBackPressed,
     inputValue = '',
     leftIcon,
     rightIcon,
     title,
     isWhiteBg,
-    titleStyle
+    titleStyle,
+    leftBack
   } = props
   const {top: paddingTop} = useSafeArea()
   return (
@@ -53,6 +57,20 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
         props.containerStyle
       ]}>
       <View style={styles.content}>
+        {leftBack ? (
+          <DGText
+            style={{
+              fontFamily: Styles.fonts.awesomeSolid,
+              fontSize: 25,
+              color: Styles.colors.headerText,
+              marginHorizontal: 5
+            }}
+            onPress={() => {
+              leftBackPressed!()
+            }}>
+            {'\uf015'}
+          </DGText>
+        ) : null}
         {leftIcon ? (
           <TouchableOpacity style={styles.leftIconStyle}>
             {leftIcon}
@@ -67,9 +85,13 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
             onEndEditing={onEndEditing}
             value={inputValue}
             style={[styles.inputStyle, props.inputStyle]}
+            styleWrapper={[
+              isWhiteBg && styles.noBorder,
+              props.styleWrapper,
+              {flex: 1}
+            ]}
             placeholder={props.placeholder || Config.i18n('searchPlaceholder')}
             maxLength={50}
-            styleWrapper={[isWhiteBg && styles.noBorder, props.styleWrapper]}
           />
         ) : null}
         {rightIcon ? (
@@ -95,10 +117,9 @@ const styles = StyleSheet.create({
   } as const,
   content: {
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    position: 'relative'
+    height: 40
   } as const,
   whiteContainer: {
     paddingHorizontal: 0,
@@ -111,12 +132,13 @@ const styles = StyleSheet.create({
   titleStyle: {
     width: '100%',
     paddingVertical: 5,
-    textAlign: 'center'
+    textAlign: 'center',
+    color: Styles.colors.textWhite
   },
   inputStyle: {
+    flex: 1,
     backgroundColor: '#FFF',
     paddingHorizontal: 50,
-    height: 40,
     fontSize: scaledSize(15, {maxDiff: 3})
   } as const,
   inIconStyle: {
@@ -137,11 +159,14 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   leftIconStyle: {
-    left: 40,
+    left: 50,
+    aspectRatio: 1,
+    position: 'absolute',
     zIndex: 9999
   },
   rightIconStyle: {
-    right: 40,
-    zIndex: 9999
+    right: 10,
+    zIndex: 9999,
+    position: 'absolute'
   }
 })

@@ -12,7 +12,7 @@ import Analytics from 'appcenter-analytics'
 
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
-import Header from 'src/components/Header'
+import HomeNavHeader from 'src/components/HomeNavHeader'
 import DGText from 'src/components/DGText'
 
 import ApiConn from 'src/services/ApiConn'
@@ -227,10 +227,14 @@ export default class AllReceipts extends React.Component<Props, State> {
 
     return (
       <View style={Styles.common.mainContainer}>
-        <Header
-          left="drawer"
+        <HomeNavHeader
+          leftBack={true}
+          leftBackPressed={() => {
+            this.props.navigation.navigate('HomeScreen')
+          }}
+          containerStyle={{paddingVertical: 10}}
+          // isWhiteBg={true}
           title={Config.i18n('allReceiptsHeader')}
-          navigation={this.props.navigation}
         />
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           {mainBody}
