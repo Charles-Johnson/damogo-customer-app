@@ -160,7 +160,7 @@ const CartItems = ({
             <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
             <TouchableOpacity onPress={navigation.goBack}>
               <Text style={[styles.boldText, styles.addBtnText]}>
-                {Config.i18n('addMoreEquity')}
+                {Config.i18n('addMoreItems')}
               </Text>
             </TouchableOpacity>
           </View>
