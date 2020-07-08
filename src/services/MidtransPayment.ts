@@ -71,7 +71,7 @@ export class MidtransPaymentBuilder {
     return this
   }
   addItems = (itemsArr: ItemDetail[]): this => {
-    this.items.concat(itemsArr)
+    this.items = this.items.concat(itemsArr)
 
     return this
   }
