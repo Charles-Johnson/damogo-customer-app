@@ -47,7 +47,7 @@ function splitVersion(): [string, string, string] {
  * Semantic Versioning. Also bumps up the build version if environment is production
  */
 async function editFiles() {
-  const {midtransSandbox} = await readEnvironmentBuildJson()
+  const {midtransSandbox} = await editBuildJson()
   await Promise.all([
     replaceStringInFile(
       'ios/damogoCust.xcodeproj/project.pbxproj',
@@ -125,17 +125,33 @@ async function createOrUpdateEnvJson() {
 }
 
 /**
+ * Edits build.json depending on environment
  * returns the object that the JSON file for the corresponding environment represents
  */
-async function readEnvironmentBuildJson() {
+async function editBuildJson() {
   console.log(
     '\x1b[36m%s\x1b[0m',
     `Editing build.json for v${majorVersion}.${minorVersion}.${maintenanceVersion}`
   )
   try {
-    return await readFilePromise(`${cliEnvironment}_build.json`, 'utf8').then(
-      environmentBuild => JSON.parse(environmentBuild)
-    )
+    return await Promise.all([
+      readFilePromise(`${cliEnvironment}_build.json`, 'utf8'),
+      writeFilePromise(
+        'build.json',
+        JSON.stringify(
+          {
+            version: {
+              ...version,
+              major: majorVersion,
+              minor: minorVersion,
+              maintenance: maintenanceVersion
+            }
+          },
+          undefined,
+          4
+        )
+      )
+    ]).then(([environmentBuild]) => JSON.parse(environmentBuild))
   } catch (error) {
     console.log('\x1b[31m%s\x1b[0m', error)
   }
