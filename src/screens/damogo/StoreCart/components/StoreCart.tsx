@@ -5,7 +5,7 @@ import {StoreCartNavigation, StoreCartRoute} from '../StoreCartScreen'
 import Banner from './Banner'
 import CartItems from './CartItems'
 import LoadingPopup from 'src/components/LoadingPopup'
-import {StoreCartType} from 'src/config/Config'
+import Config, {StoreCartType} from 'src/config/Config'
 
 type Props = {
   navigation: StoreCartNavigation
@@ -34,7 +34,7 @@ const StoreCart = (props: Props) => {
     <View style={{flex: 1}}>
       <View>
         <Header
-          title={'Store Cart'}
+          title={Config.i18n('storeCart')}
           left={{icon: '\uf104', onPress: navigation.goBack}}
           //@ts-ignore
           navigation={navigation}

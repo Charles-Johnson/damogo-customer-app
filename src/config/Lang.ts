@@ -228,6 +228,12 @@ const lang: {
     offerQtyTotalPrice: 'Total',
     offerDetailOriginal: 'Original',
     offerDetailDiscount: 'Discount',
+    storeCart: 'Store Cart',
+    orderSummary: 'Order summary',
+    addMoreItems: 'Add more items',
+    itemsBelowAreSoldOut: 'Items below are sold out',
+    subtotal: 'Subtotal',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: 'Quantity',
     // AllReceipts
     allReceiptsHeader: 'All Receipts',
@@ -639,6 +645,12 @@ const lang: {
     offerQtyTotalPrice: 'Total',
     offerDetailOriginal: '기존가격',
     offerDetailDiscount: '할인율',
+    storeCart: '',
+    orderSummary: '',
+    addMoreItems: '',
+    itemsBelowAreSoldOut: '',
+    subtotal: '',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: '수량',
     discoverTab: '둘러보기',
     listTab: '매장목록',
@@ -1050,6 +1062,12 @@ const lang: {
     offerQtyTotalPrice: 'Total Harga',
     offerDetailOriginal: 'Original',
     offerDetailDiscount: 'Diskon',
+    storeCart: '',
+    orderSummary: 'Rangkuman pesanan',
+    addMoreItems: 'Tambah persanan',
+    itemsBelowAreSoldOut: '',
+    subtotal: '',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: 'Kuantitas',
     // AllReceipts
     allReceiptsHeader: 'Semua histori pembayaran',
@@ -1446,6 +1464,12 @@ export type SimpleKey =
   | 'offerQtyTotalPrice'
   | 'offerDetailOriginal'
   | 'offerDetailDiscount'
+  | 'storeCart'
+  | 'orderSummary'
+  | 'addMoreItems'
+  | 'itemsBelowAreSoldOut'
+  | 'subtotal'
+  | 'productLimitWarning'
   | 'quantity'
   | 'discoverTab'
   | 'listTab'

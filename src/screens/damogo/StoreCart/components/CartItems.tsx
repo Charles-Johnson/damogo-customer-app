@@ -142,8 +142,10 @@ const CartItems = ({
         </View>
         {isMoreThanAvailable(offer) && (
           <Text style={styles.offerQtyWarningText}>
-            Only {offer.offer_qty} {offer.unit ? `${offer.unit} ` : ''}are
-            available
+            {Config.i18n('productLimitWarning', [
+              String(offer.offer_qty),
+              offer.unit ? `${offer.unit} ` : ''
+            ])}
           </Text>
         )}
       </View>
@@ -155,10 +157,10 @@ const CartItems = ({
       <View style={styles.flexContainer}>
         <View style={styles.container}>
           <View style={styles.textContainer}>
-            <Text style={styles.boldText}>Rangkuman pesanan</Text>
+            <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
             <TouchableOpacity onPress={navigation.goBack}>
               <Text style={[styles.boldText, styles.addBtnText]}>
-                Tambah persanan
+                {Config.i18n('addMoreEquity')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -167,13 +169,13 @@ const CartItems = ({
           {toArray(storeCartProductsSoldOut).length > 0 && (
             <>
               <View style={{marginTop: 20, marginLeft: 10, marginBottom: 5}}>
-                <Text>Items below are sold out</Text>
+                <Text>{Config.i18n('itemsBelowAreSoldOut')}</Text>
               </View>
               {storeCartProductsSoldOut.map(offer => renderItems(offer, true))}
             </>
           )}
           <View style={styles.subTotal}>
-            <Text>Subtotal</Text>
+            <Text>{Config.i18n('subtotal')}</Text>
             <Text>{store && store.displayPrice(Config, supTotal)}</Text>
           </View>
         </View>
