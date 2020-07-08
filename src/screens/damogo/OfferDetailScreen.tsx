@@ -650,16 +650,16 @@ class OfferDetail extends React.Component<Props, State> {
 
     let offerQty = null
     if (!isReceipt(offer) && offer.offer_state === 'U') {
-      let allQtys = []
-      if (offer.offer_qty) {
-        for (let i = 1; i <= offer.offer_qty; i++) {
-          allQtys.push({
-            label: '' + i,
-            value: i,
-            color: 'black'
-          })
-        }
-      }
+      // let allQtys = []
+      // if (offer.offer_qty) {
+      //   for (let i = 1; i <= offer.offer_qty; i++) {
+      //     allQtys.push({
+      //       label: '' + i,
+      //       value: i,
+      //       color: 'black'
+      //     })
+      //   }
+      // }
       // offerQty = (
       //   <RNPickerSelect
       //     placeholder={{
@@ -678,6 +678,11 @@ class OfferDetail extends React.Component<Props, State> {
       //     }}
       //   />
       // )
+      offerQty = (
+        <DGText style={styles.itemQtyText}>
+          {Config.i18n('offerQty')} {offer.offer_qty}
+        </DGText>
+      )
     } else {
       offerQty = (
         <DGText style={styles.itemQtyText}>
@@ -738,6 +743,10 @@ class OfferDetail extends React.Component<Props, State> {
 
       lowerBody = (
         <TouchableOpacity
+          style={[
+            styles.actionBtn,
+            itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
+          ]}
           onPress={() => {
             if (itemCount > 0) {
               delete cartObject[store_id][product_id]
@@ -752,7 +761,10 @@ class OfferDetail extends React.Component<Props, State> {
               this.setState({refreshToggle: !this.state.refreshToggle})
             )
           }}>
-          <Text>{itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}</Text>
+          <Text
+            style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
+            {itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}
+          </Text>
         </TouchableOpacity>
       )
     }
@@ -1681,5 +1693,14 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: scaledSize(18),
     marginTop: 20
+  },
+  actionBtn: {
+    paddingVertical: 15,
+    paddingHorizontal: 20,
+    minWidth: 200,
+    marginTop: scaledSize(20),
+    backgroundColor: '#15B9FF',
+    borderRadius: 3,
+    flex: 1
   }
 })
