@@ -24,11 +24,9 @@ if (majorVersion && minorVersion && maintenanceVersion) {
 }
 
 /**
- * No arguments
  * tests if the version provided in arguments is following Semantic Versioning norms
- * @return {[number, number, number]} Array of numbers
  */
-function splitVersion() {
+function splitVersion(): [string, string, string] {
   if (!cliVersion) {
     const {version} = JSON.parse(fs.readFileSync('build.json', 'utf8'))
     return [version.major, version.minor, version.maintenance]
