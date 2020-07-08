@@ -35,7 +35,26 @@ const StoreCartScreen = (props: Props) => {
     (storeAndOffers &&
       storeAndOffers.offers.filter(offer => product_ids[offer.product_id])) ||
     []
-
+  const paymentFailureAlert = () => {
+    Alert.alert(
+      Config.i18n('alertBuyProblemTitle'),
+      Config.i18n('alertBuyProblemText'),
+      [
+        {
+          text: Config.i18n('alertOk'),
+          onPress: () => {
+            Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
+          }
+        }
+      ]
+    )
+  }
+  const orderFailAlert = () => {
+    Alert.alert(
+      'Order failed',
+      'Order was unsuccessful, please check the availability of ordered proudcts'
+    )
+  }
   const onKoreanBuy = (inType: 0 | 1, product_ids: StoreCartType) => {
     console.log('product_ids onKoreanBuy', product_ids)
     setRefreshing(true)
@@ -95,6 +114,7 @@ const StoreCartScreen = (props: Props) => {
               buySuccess()
             })
             .catch(error => {
+              paymentFailureAlert()
               refreshOffersAndUpdateNavParam()
               setRefreshing(false)
               Analytics.trackEvent('ERROR', {
@@ -158,8 +178,10 @@ const StoreCartScreen = (props: Props) => {
               5,
               'OfferDetail: onKoreanBuy: createOrder: CATCH: Unknown error.'
             )
+            orderFailAlert()
           }
         } catch (err) {
+          orderFailAlert()
           Config.log(
             5,
             'OfferDetail: onKoreanBuy: createOrder: CATCH: error is NOT valid JSON.'
@@ -225,12 +247,14 @@ const StoreCartScreen = (props: Props) => {
                     Config.i18n('alertInsufficientItemsText')
                   )
                 } else {
+                  orderFailAlert()
                   Config.log(
                     5,
                     'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
                   )
                 }
               } catch (err) {
+                orderFailAlert()
                 Config.log(
                   5,
                   'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
@@ -290,7 +314,6 @@ const StoreCartScreen = (props: Props) => {
     thenHandler: (receipt_code: string, product_ids: StoreCartType) => void,
     catchHandler: (e: Error | string) => void
   ) => {
-    console.log('product_ids ', product_ids)
     if (Config.sessionToken) {
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
@@ -377,18 +400,7 @@ const StoreCartScreen = (props: Props) => {
         setRefreshing(false)
       })
 
-    Alert.alert(
-      Config.i18n('alertBuyProblemTitle'),
-      Config.i18n('alertBuyProblemText'),
-      [
-        {
-          text: Config.i18n('alertOk'),
-          onPress: () => {
-            Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
-          }
-        }
-      ]
-    )
+    paymentFailureAlert()
   }
   const checkFullPaymentAndReload = () => {
     return ApiConn.checkFullPayment(receiptCode.current).then(result => {
