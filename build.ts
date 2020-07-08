@@ -1,10 +1,10 @@
-const fs = require('fs')
-const util = require('util')
+import fs from 'fs'
+import util from 'util'
 const readFilePromise = util.promisify(fs.readFile)
 const writeFilePromise = util.promisify(fs.writeFile)
 console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
 
-// process.argv [0] is location of node, [1] is location of build.js,
+// process.argv [0] is location of ts-node, [1] is location of build.ts,
 // arguments after node coming [2] as a first argument and [3] as a second argument
 const cliEnvironment =
   process.argv.length > 2 ? process.argv[2].toLowerCase() : 'staging'
@@ -48,7 +48,7 @@ function splitVersion() {
  * Semantic Versioning. Also bumps up the build version if environment is production
  */
 async function editFiles() {
-  const {midtransSandbox} = editBuildJson()
+  const {midtransSandbox} = await editBuildJson()
   await Promise.all([
     replaceStringInFile(
       'ios/damogoCust.xcodeproj/project.pbxproj',
@@ -82,7 +82,11 @@ async function editFiles() {
   )
 }
 
-async function replaceStringInFile(fileName, searchValue, replaceValue) {
+async function replaceStringInFile(
+  fileName: string,
+  searchValue: RegExp,
+  replaceValue: string
+) {
   console.log(
     '\x1b[36m%s\x1b[0m',
     `Editing ${fileName} for ${cliEnvironment} v${majorVersion}.${minorVersion}. Maintenance isn't included in native versions. because its handled by CodePush`
@@ -131,7 +135,7 @@ async function editBuildJson() {
     `Editing build.json for v${majorVersion}.${minorVersion}.${maintenanceVersion}`
   )
   try {
-    const content = await readFilePromise('build.json')
+    const content = await readFilePromise('build.json', 'utf8')
     const jsonObj = JSON.parse(content)
 
     jsonObj.version.major = majorVersion
