@@ -130,7 +130,7 @@ class StoreOffers extends React.Component<Props, State> {
     }
   }
 
-  refreshList() {
+  refreshList(callback?: (storeAndOffers: StoreOffersType) => void) {
     Config.log(3, 'StoreOffers: refreshList.')
 
     this.setState({refreshing: true})
@@ -162,6 +162,9 @@ class StoreOffers extends React.Component<Props, State> {
           refreshing: false,
           refreshToggle: !this.state.refreshToggle
         })
+        if (typeof callback === 'function') {
+          callback(this.storeAndOffers)
+        }
       })
       .catch((error: Error) => {
         Analytics.trackEvent('ERROR', {
@@ -604,7 +607,9 @@ class StoreOffers extends React.Component<Props, State> {
                 this.props.navigation.navigate('StoreCartScreen', {
                   storeAndOffers: this.storeAndOffers,
                   // () => this.refreshList() is important to get "this" binding
-                  refreshStoreOffers: () => this.refreshList()
+                  refreshStoreOffers: (
+                    callback?: (storeAndOffers: StoreOffersType) => void
+                  ) => this.refreshList(callback)
                 })
             }}
             title={Config.i18nName(store.store_name)}

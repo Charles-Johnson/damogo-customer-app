@@ -11,6 +11,7 @@ import {
   TransactionResult,
   MidtransPaymentBuilder
 } from 'src/services/MidtransPayment'
+import {StoreOffersType} from 'src/damogo-models'
 
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
@@ -94,7 +95,7 @@ const StoreCartScreen = (props: Props) => {
               buySuccess()
             })
             .catch(error => {
-              refreshStoreOffers()
+              refreshOffersAndUpdateNavParam()
               setRefreshing(false)
               Analytics.trackEvent('ERROR', {
                 'onKoreanBuy: createPayment': JSON.stringify(error)
@@ -131,7 +132,7 @@ const StoreCartScreen = (props: Props) => {
         }
       },
       error => {
-        refreshStoreOffers()
+        refreshOffersAndUpdateNavParam()
         Config.log(
           1,
           'OfferDetail: onKoreanBuy: createOrder: CATCH: error:',
@@ -202,7 +203,7 @@ const StoreCartScreen = (props: Props) => {
               store: (storeAndOffers && storeAndOffers.store.store_name) || ''
             })
             createOrders(product_ids, onReserveSuccess, (error: any) => {
-              refreshStoreOffers()
+              refreshOffersAndUpdateNavParam()
               Config.log(
                 1,
                 'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
@@ -355,7 +356,7 @@ const StoreCartScreen = (props: Props) => {
   const buyFailure = () => {
     Config.log(3, 'OfferDetail: buyFailure.')
     Analytics.trackEvent('Buy Failure')
-    refreshStoreOffers()
+    refreshOffersAndUpdateNavParam()
 
     ApiConn.orderCancel(receiptCode.current)
       .then(() => {
@@ -404,11 +405,16 @@ const StoreCartScreen = (props: Props) => {
     setRefreshing(true)
     createOrders(product_ids, buySuccess, buyFailure)
   }
+  const refreshOffersAndUpdateNavParam = () => {
+    refreshStoreOffers((item: StoreOffersType) => {
+      navigation.setParams({storeAndOffers: item})
+    })
+  }
   const reload = () => {
     // getOfferDetail() // Get the info again, and refresh display!
 
     // if (navigationParams.type === 'BROWSE') {
-    // refreshStoreOffers() // Refresh the parent's component, as well.
+    refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',

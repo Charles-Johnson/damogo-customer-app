@@ -77,7 +77,9 @@ export type MainStackParamList = {
   StoreOffers: {store_id: number}
   StoreCartScreen: {
     storeAndOffers: StoreOffersType | undefined
-    refreshStoreOffers: () => void
+    refreshStoreOffers: (
+      callback?: (storeAndOffers: StoreOffersType) => void
+    ) => void
   }
   OfferDetail:
     | {
