@@ -136,21 +136,23 @@ async function editBuildJson() {
   try {
     return await Promise.all([
       readFilePromise(`${cliEnvironment}_build.json`, 'utf8'),
-      writeFilePromise(
-        'build.json',
-        JSON.stringify(
-          {
-            version: {
-              ...version,
-              major: majorVersion,
-              minor: minorVersion,
-              maintenance: maintenanceVersion
-            }
-          },
-          undefined,
-          4
-        )
-      )
+      cliVersion
+        ? writeFilePromise(
+            'build.json',
+            JSON.stringify(
+              {
+                version: {
+                  ...version,
+                  major: majorVersion,
+                  minor: minorVersion,
+                  maintenance: maintenanceVersion
+                }
+              },
+              undefined,
+              4
+            )
+          )
+        : Promise.resolve()
     ]).then(([environmentBuild]) => JSON.parse(environmentBuild))
   } catch (error) {
     console.log('\x1b[31m%s\x1b[0m', error)
