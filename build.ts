@@ -1,5 +1,7 @@
 import fs from 'fs'
 import util from 'util'
+import {version} from './build.json'
+
 const readFilePromise = util.promisify(fs.readFile)
 const writeFilePromise = util.promisify(fs.writeFile)
 console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
@@ -28,7 +30,6 @@ if (majorVersion && minorVersion && maintenanceVersion) {
  */
 function splitVersion(): [string, string, string] {
   if (!cliVersion) {
-    const {version} = JSON.parse(fs.readFileSync('build.json', 'utf8'))
     return [version.major, version.minor, version.maintenance]
   } else if (/^\d+\.\d+(\.\d+){0,1}(?!.+)/.test(cliVersion)) {
     let versionArray = cliVersion.split('.')
@@ -46,7 +47,7 @@ function splitVersion(): [string, string, string] {
  * Semantic Versioning. Also bumps up the build version if environment is production
  */
 async function editFiles() {
-  const {midtransSandbox} = await editBuildJson()
+  const {midtransSandbox} = await readEnvironmentBuildJson()
   await Promise.all([
     replaceStringInFile(
       'ios/damogoCust.xcodeproj/project.pbxproj',
@@ -124,25 +125,17 @@ async function createOrUpdateEnvJson() {
 }
 
 /**
- * Edits build.json depending on environment
  * returns the object that the JSON file for the corresponding environment represents
  */
-async function editBuildJson() {
+async function readEnvironmentBuildJson() {
   console.log(
     '\x1b[36m%s\x1b[0m',
     `Editing build.json for v${majorVersion}.${minorVersion}.${maintenanceVersion}`
   )
   try {
-    const content = await readFilePromise('build.json', 'utf8')
-    const jsonObj = JSON.parse(content)
-
-    jsonObj.version.major = majorVersion
-    jsonObj.version.minor = minorVersion
-    jsonObj.version.maintenance = maintenanceVersion
-    return await Promise.all([
-      readFilePromise(`${cliEnvironment}_build.json`, 'utf8'),
-      writeFilePromise('build.json', JSON.stringify(jsonObj, undefined, 4))
-    ]).then(([environmentBuild]) => JSON.parse(environmentBuild))
+    return await readFilePromise(`${cliEnvironment}_build.json`, 'utf8').then(
+      environmentBuild => JSON.parse(environmentBuild)
+    )
   } catch (error) {
     console.log('\x1b[31m%s\x1b[0m', error)
   }
