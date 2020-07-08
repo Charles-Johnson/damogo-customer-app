@@ -758,7 +758,9 @@ class OfferDetail extends React.Component<Props, State> {
           }}>
           <Text
             style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
-            {itemCount > 0 ? 'Remove from Cart' : 'Add to cart'}
+            {itemCount > 0
+              ? Config.i18n('removeFromCart')
+              : Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
       )
@@ -971,7 +973,9 @@ class OfferDetail extends React.Component<Props, State> {
               {Config.i18n('offerTotalTitle')}:
             </Text>
             <View style={styles.itemPriceWrapper}>
-              <Text style={styles.itemsSmallText}>Original: </Text>
+              <Text style={styles.itemsSmallText}>
+                {Config.i18n('original')}:{' '}
+              </Text>
               <Text
                 style={[
                   styles.itemStandardText,
@@ -981,13 +985,17 @@ class OfferDetail extends React.Component<Props, State> {
               </Text>
             </View>
             <View style={styles.itemPriceWrapper}>
-              <Text style={styles.itemsSmallText}>Sale: </Text>
+              <Text style={styles.itemsSmallText}>
+                {Config.i18n('salePrice')}:{' '}
+              </Text>
               <Text style={styles.itemStandardText}>
                 {store.displayPrice(Config, sale_price)}
               </Text>
             </View>
             <View style={styles.itemPriceWrapper}>
-              <Text style={styles.itemsSmallText}>Discount: </Text>
+              <Text style={styles.itemsSmallText}>
+                {Config.i18n('offerDetailDiscount')}:{' '}
+              </Text>
               <Text style={styles.itemStandardText}>
                 {displayDiscount(sale_price, original_price)}
               </Text>
@@ -1010,17 +1018,17 @@ class OfferDetail extends React.Component<Props, State> {
         <View style={{flexDirection: 'row', marginBottom: 10}}>
           <View style={styles.infoSectionCol}>
             <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
-              Name
+              {Config.i18n('placeholderName')}
             </Text>
           </View>
           <View style={styles.infoSectionCol}>
             <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
-              Quantity
+              {Config.i18n('quantity')}
             </Text>
           </View>
           <View style={styles.infoSectionCol}>
             <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
-              Total Price
+              {Config.i18n('offerQtyTotalPrice')}
             </Text>
           </View>
         </View>
