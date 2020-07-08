@@ -7,7 +7,7 @@
     "test": "jest",
     "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
-    "damogo": "npm install && cd ios && pod install && cd .. && node build.js",
+    "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts",
     "codegen": "graphql-codegen --config codegen.yml"
   },
   "dependencies": {
@@ -69,8 +69,8 @@
     "@types/react-native-fbsdk": "^1.0.0",
     "babel-eslint": "^10.0.3",
     "babel-jest": "^24.8.0",
-    "create-react-native-module": "^0.19.0",
     "babel-plugin-module-resolver": "^4.0.0",
+    "create-react-native-module": "^0.19.0",
     "eslint": "^6.8.0",
     "eslint-config-standard": "^14.1.0",
     "eslint-plugin-import": "^2.20.1",
@@ -83,6 +83,7 @@
     "jetifier": "^1.6.5",
     "metro-react-native-babel-preset": "^0.56.0",
     "react-test-renderer": "16.9.0",
+    "ts-node": "^8.10.2",
     "typescript": "3.8.3"
   },
   "jest": {

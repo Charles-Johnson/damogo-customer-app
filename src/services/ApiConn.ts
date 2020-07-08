@@ -654,26 +654,18 @@ class ApiConn {
 
   getOfferDetails = (
     inStoreId: number,
-    inProductId: number,
-    inOrderId: number | undefined,
-    inSellByDate: string
+    inProductId: number
   ): Promise<OfferDetails> => {
     Config.log(
       3,
       'ApiConn: getOfferDetails: inStoreId:',
       inStoreId,
       'inProductId',
-      inProductId,
-      'inOrderId',
-      inOrderId,
-      'inSellByDate',
-      inSellByDate
+      inProductId
     )
     return testableGetOfferDetails(
       inStoreId,
       inProductId,
-      inOrderId,
-      inSellByDate,
       Config,
       trackEvent
     ).catch(error => {

@@ -157,12 +157,7 @@ class OfferDetail extends React.Component<Props, State> {
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
       const {store_id, product_id, sell_by_date} = this.navigationParams
-      ApiConn.getOfferDetails(
-        store_id,
-        product_id,
-        undefined,
-        Config.convertISO8601ToSQLDate(sell_by_date)
-      )
+      ApiConn.getOfferDetails(store_id, product_id)
         .then(results => {
           Config.log(
             5,
