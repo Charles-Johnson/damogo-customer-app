@@ -295,6 +295,7 @@ const StoreCartScreen = (props: Props) => {
       case 'failed':
       case 'invalid':
         buyFailure()
+        paymentFailureAlert()
         break
       case 'pending':
         setRefreshing(false)
@@ -304,7 +305,10 @@ const StoreCartScreen = (props: Props) => {
   }
   const onIndonesianBuy = (storeCart: StoreCartType) => {
     setRefreshing(true)
-    createOrders(storeCart, onIndoBuySuccess, buyFailure)
+    createOrders(storeCart, onIndoBuySuccess, () => {
+      buyFailure()
+      orderFailAlert()
+    })
   }
   const createOrders = (
     storeCart: StoreCartType,
@@ -396,8 +400,6 @@ const StoreCartScreen = (props: Props) => {
 
         setRefreshing(false)
       })
-
-    paymentFailureAlert()
   }
   const checkFullPaymentAndReload = () => {
     return ApiConn.checkFullPayment(receiptCode.current).then(result => {
@@ -412,7 +414,10 @@ const StoreCartScreen = (props: Props) => {
   }
   const onFreeItemsBuy = (storeCart: StoreCartType) => {
     setRefreshing(true)
-    createOrders(storeCart, buySuccess, buyFailure)
+    createOrders(storeCart, buySuccess, () => {
+      buyFailure()
+      orderFailAlert()
+    })
   }
   const refreshOffersAndUpdateNavParam = () => {
     refreshStoreOffers((item: StoreOffersType) => {
