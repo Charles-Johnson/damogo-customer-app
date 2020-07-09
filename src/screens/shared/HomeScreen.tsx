@@ -24,21 +24,21 @@ type Props = {
 
 const dummyData = [
   {
-    id: 1,
+    id: '1',
     title: 'DamoGo, Startup Korea Karya Indonesia',
     image: require('../../../assets/images/noFoodPic.png'),
     description:
       'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
   },
   {
-    id: 2,
+    id: '2',
     title: 'DamoGo, Indonesia Startup Korea Karya',
     image: require('../../../assets/images/noFoodPic.png'),
     description:
       'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
   },
   {
-    id: 3,
+    id: '3',
     title: 'DamoGo, Startup Indonesia Korea Karya',
     image: require('../../../assets/images/noFoodPic.png'),
     description:
