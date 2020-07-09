@@ -849,7 +849,14 @@ class OfferDetail extends React.Component<Props, State> {
                   ? Config.i18n('whatsappSharer')
                   : Config.i18n('offerPickupPrefix') +
                     ' ' +
-                    displayScheduledTime(pickupSchedule, Config)}
+                    displayScheduledTime(
+                      pickupSchedule,
+                      Config,
+                      offer.store.last_order_time,
+                      isReceipt(offer)
+                        ? new Date(offer.created_datetime)
+                        : undefined
+                    )}
               </DGText>
             </View>
             {notifyBell}

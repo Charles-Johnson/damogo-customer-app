@@ -1,7 +1,6 @@
 import {Store} from '../src/damogo-models'
 import {displayScheduledTime} from '../src/damogo-models/Store'
 import lang, {SimpleKey, ArrayKey} from '../src/config/Lang'
-import {TimeOfDay} from '../src/damogo-models/utils'
 
 const i18nConfig = {
   i18n: (key: SimpleKey) => lang.en[key],
@@ -24,7 +23,8 @@ const testData = {
   pilot: 'false',
   logo_path: 'https://example.com/logo.jpg',
   store_type: 'BAKE',
-  damogo_commission: 0.15
+  damogo_commission: 0.15,
+  last_order_time: '11:45'
 }
 
 const storeByHour = new Store(testData, {lat: 0, lon: 0})
@@ -106,7 +106,7 @@ describe('Store', () => {
       displayScheduledTime(
         weeklySchedule,
         i18nConfig,
-        TimeOfDay.noon(),
+        storeWithOffer.last_order_time,
         new Date(0, 0, 0, 12, 30)
       )
     ).toBe('Tue 12am - 12pm')
@@ -119,7 +119,7 @@ describe('Store', () => {
       displayScheduledTime(
         weeklySchedule,
         i18nConfig,
-        TimeOfDay.noon(),
+        storeWithDifferentPickupTime.last_order_time,
         new Date(0, 0, 0, 11, 30)
       )
     ).toBe('Tomorrow 11am - 1am')
