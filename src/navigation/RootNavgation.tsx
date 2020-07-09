@@ -11,11 +11,11 @@ import Carousel from 'src/screens/shared/CarouselScreen'
 import Login from 'src/screens/shared/LoginScreen'
 import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
-import {SideDrawer} from 'src/screens/shared/SideDrawerScreen' // MainDrawer
 import StoreOffers from 'src/screens/damogo/StoreOffers'
 import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
+import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
 import Profile from 'src/screens/damogo/ProfileScreen'
 import Settings from 'src/screens/damogo/SettingsScreen'
 import CustomerSupport from 'src/screens/shared/CustomerSupport'
@@ -32,6 +32,7 @@ import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
+import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 
 type MainStackRoute =
   | 'Splash'
@@ -43,6 +44,7 @@ type MainStackRoute =
   | 'StoreOffers'
   | 'OfferDetail'
   | 'DGFirstData'
+  | 'LocationDistance'
 
 interface StackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
@@ -54,7 +56,9 @@ const withNotifications = <R extends MainStackRoute>(
 ) => (props: StackScreenProps<R>) => {
   useEffect(() => {
     Notifications.startListeners(props.navigation)
-    return Notifications.stopListeners
+    return () => {
+      Notifications.stopListeners()
+    }
   }, []) // replaces componentDidMount and componentWillUnmount
   return component(props)
 }
@@ -100,6 +104,7 @@ export type MainStackParamList = {
     goBack?: () => void
     type: 1 | 0
   }
+  LocationDistance: {}
   SideDrawer: {}
   Profile: {name: string}
   Settings: {}
@@ -116,41 +121,20 @@ const RootNavgation = () => {
     <MainStack.Navigator
       initialRouteName="Splash"
       screenOptions={{headerShown: false}}>
-      <MainStack.Screen name="Splash" component={withNotifications(Splash)} />
-      <MainStack.Screen
-        name="Carousel"
-        component={withNotifications(Carousel)}
-      />
-      <MainStack.Screen name="Login" component={withNotifications(Login)} />
-      <MainStack.Screen
-        name="EmailLogin"
-        component={withNotifications(EmailLogin)}
-      />
-      <MainStack.Screen name="Signup" component={withNotifications(Signup)} />
+      <MainStack.Screen name="Splash" component={Splash} />
+      <MainStack.Screen name="Carousel" component={Carousel} />
+      <MainStack.Screen name="Login" component={Login} />
+      <MainStack.Screen name="EmailLogin" component={EmailLogin} />
+      <MainStack.Screen name="Signup" component={Signup} />
       <MainStack.Screen
         name="HomeScreen"
         component={withNotifications(HomeScreen)}
       />
-      <MainStack.Screen
-        name="DamogoNav"
-        component={withNotifications(DamogoNav)}
-      />
-      <MainStack.Screen
-        name="DamogoPlusNav"
-        component={withNotifications(DamogoPlusNav)}
-      />
-      <MainStack.Screen
-        name="StoreOffers"
-        component={withNotifications(StoreOffers)}
-      />
-      <MainStack.Screen
-        name="OfferDetail"
-        component={withNotifications(OfferDetail)}
-      />
-      <MainStack.Screen
-        name="DGFirstData"
-        component={withNotifications(DGFirstData)}
-      />
+      <MainStack.Screen name="DamogoNav" component={DamogoNav} />
+      <MainStack.Screen name="DamogoPlusNav" component={DamogoPlusNav} />
+      <MainStack.Screen name="StoreOffers" component={StoreOffers} />
+      <MainStack.Screen name="OfferDetail" component={OfferDetail} />
+      <MainStack.Screen name="DGFirstData" component={DGFirstData} />
       <MainStack.Screen name="SideDrawer" component={SideDrawer} />
       <MainStack.Screen name="Profile" component={Profile} />
       <MainStack.Screen name="Settings" component={Settings} />
@@ -158,6 +142,10 @@ const RootNavgation = () => {
       <MainStack.Screen name="HowToUse" component={HowToUse} />
       <MainStack.Screen name="Faq" component={Faq} />
       <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen
+        name="LocationDistance"
+        component={LocationDistanceScreen}
+      />
       <MainStack.Screen name="SignOut" component={SignOut} />
     </MainStack.Navigator>
   )

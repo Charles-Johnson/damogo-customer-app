@@ -55,7 +55,8 @@ export default class FilterModal extends React.Component<Props, State> {
     {code: 'REST', icon: '\uf2e7'},
     {code: 'GROC', icon: '\uf094'},
     {code: 'COFF', icon: '\uf0f4'},
-    {code: 'BAKE', icon: '\uf54e'}
+    {code: 'BAKE', icon: '\uf54e'},
+    {code: 'FARM', icon: '\uf722'}
   ]
 
   // allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.

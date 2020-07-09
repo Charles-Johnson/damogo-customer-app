@@ -85,7 +85,7 @@ const lang: {
     disclaimer2a: 'to our',
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'and',
-    disclaimer2c: '',
+    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Privacy Policy',
     phoneLoginAgreement:
       'By creating your DamoGO account, you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
@@ -130,6 +130,8 @@ const lang: {
     slideThreeTitle: '',
     slideThreeText: '',
     slideDone: 'Done',
+    HomeScreenTitle: 'TRANSLATE ME',
+    HomeScreenSubTitle: 'TRANSLATE ME',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profile',
@@ -246,7 +248,8 @@ const lang: {
       GROC: 'GROCERY',
       COFF: 'COFFEE',
       BAKE: 'BAKERY',
-      SHAR: 'SHARER'
+      SHAR: 'SHARER',
+      FARM: 'FARM'
     },
     buttonReset: 'RESET',
     buttonConfirm: 'CONFIRM',
@@ -453,7 +456,7 @@ const lang: {
     emailLoginEmail: '이메일',
     emailLoginPassword: '비밀번호',
     placeholderFullName: '이름',
-    placeholderPhone: '',
+    placeholderPhone: 'TRANSLATE ME',
     placeholderPhoneVerification: '휴대폰본인인증 발생',
     placeholderEmail: 'damogo@co.kr',
     emailLoginPasswordPlaceholder: '영문+숫자 8자리 비밀번호 입력',
@@ -532,6 +535,8 @@ const lang: {
     slideThreeTitle: '',
     slideThreeText: '',
     slideDone: '완료',
+    HomeScreenTitle: 'TRANSLATE ME',
+    HomeScreenSubTitle: 'TRANSLATE ME',
     // SlideDrawer
     drawerItemOffersTabs: '구매 가능',
     drawerItemProfile: '프로필',
@@ -650,7 +655,8 @@ const lang: {
       GROC: '식료품점',
       COFF: '카페',
       BAKE: '베이커리',
-      SHAR: '쉐어인'
+      SHAR: '쉐어인',
+      FARM: 'TRANSLATE ME'
     },
     buttonReset: '재설정',
     buttonConfirm: '확인',
@@ -877,7 +883,7 @@ const lang: {
     disclaimer2a: 'terhadap',
     termsAndConditions: 'Kebijakan Penggunaan',
     disclaimer2b: 'dan',
-    disclaimer2c: '',
+    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Kebijakan Privasi kami',
     phoneLoginAgreement:
       'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
@@ -927,6 +933,8 @@ const lang: {
     slideThreeText:
       'Punya barang bekas? makanan yang berlebih? \nBagi atau jual deh melalui aplikasi kami.',
     slideDone: 'Selesai',
+    HomeScreenTitle: 'Mulai rescue!',
+    HomeScreenSubTitle: 'Pilihlah salah satu layanan yang terdapat di DamoGO',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profil',
@@ -1035,7 +1043,7 @@ const lang: {
     // Filter Modal
     filterModalTitle: 'FILTER',
     fliterModalPickupTimes: 'Waktu untuk pick up',
-    filterModalShowOnly: '',
+    filterModalShowOnly: 'TRANSLATE ME',
     filterModalShowFavoritesOnly: 'Lihat gerai favorit',
     filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
     filterModalShowClosestToMe: 'Lihat gerai terdekat',
@@ -1045,7 +1053,8 @@ const lang: {
       GROC: 'SWALAYAN',
       COFF: 'KAFE',
       BAKE: 'TOKO ROTI',
-      SHAR: 'SHARER'
+      SHAR: 'SHARER',
+      FARM: 'TRANSLATE ME'
     },
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
@@ -1328,6 +1337,8 @@ export type SimpleKey =
   | 'slideThreeTitle'
   | 'slideThreeText'
   | 'slideDone'
+  | 'HomeScreenTitle'
+  | 'HomeScreenSubTitle'
   | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
   | 'drawerItemSettings'
