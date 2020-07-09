@@ -5,7 +5,8 @@ import {
   View,
   Image,
   FlatList,
-  Alert
+  Alert,
+  BackHandler
 } from 'react-native'
 
 import Analytics from 'appcenter-analytics'
@@ -21,6 +22,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
+import {Listener} from './StoreOffers/StoreOffersScreen'
 
 type State = {
   refreshing: boolean
@@ -43,18 +45,30 @@ export default class AllReceipts extends React.Component<Props, State> {
 
   // allReceipts = [];
   allReceipts: Receipt[] | null = null
+  backHandler: Listener | null = null
 
-  removeFocusListener: (() => void) | null = null
-
+  removeBlurListener: () => void = this.props.navigation.addListener(
+    'blur',
+    () => {
+      this.backHandler && this.backHandler.remove()
+    }
+  )
+  removeFocusListener: () => void = this.props.navigation.addListener(
+    'focus',
+    () => {
+      this.backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        this.handleBackPress
+      )
+      this.receiptsFocused()
+    }
+  )
+  handleBackPress = () => {
+    this.props.navigation.navigate('HomeScreen')
+    return true // Need this for the BackHandler to not propagate.
+  }
   componentDidMount() {
     Config.log(3, 'AllReceipts: componentDidMount.')
-
-    this.removeFocusListener = this.props.navigation.addListener(
-      'focus',
-      () => {
-        this.receiptsFocused()
-      }
-    )
 
     if (Config.sessionToken !== '') {
       // Config.addFavoritesListener(this.receiptsUpdatedHandler);  // Listen for changes in the receipts list.
