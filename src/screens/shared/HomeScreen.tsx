@@ -16,6 +16,7 @@ import DGNews from 'src/components/DGNews'
 import Bell from '../../../assets/svgs/bell.svg'
 import Forum from '../../../assets/svgs/forum.svg'
 
+import firebase from 'react-native-firebase'
 type HomeScreenNavProp = StackNavigationProp<MainStackParamList, 'HomeScreen'>
 
 type Props = {
@@ -50,7 +51,16 @@ export default (props: Props) => {
   const bowlIcon = Config.images.bowlIcon
   const b2cPic = Config.images.b2cPic
   const c2cPic = Config.images.c2cPic
-
+  firebase
+    .config()
+    .fetch()
+    .then(() => firebase.config().activateFetched())
+    .then(() => firebase.config().getValue('featureList'))
+    .then(data => {
+      // Do something with data
+      console.log(JSON.parse(data.val()))
+    })
+    .catch(error => console.log(`Error processing config: ${error}`))
   const {top: paddingTop, bottom: paddingBottom} = useSafeArea()
   return (
     <>
