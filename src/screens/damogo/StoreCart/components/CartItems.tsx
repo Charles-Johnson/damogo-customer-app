@@ -34,9 +34,10 @@ const CartItems = ({
 }: Props) => {
   const {store, offers, sold_out} = storeAndOffers
   const cartObject = Config.getCartObject()
-  const currentStoreCart = cartObject[(store && store.store_id) || 0] || {}
+  const currentStoreCart = cartObject[store.store_id || 0] || {}
 
   const [storeCart, setStoreCart] = useState(() => currentStoreCart)
+  const isSharer = store.store_type === 'SHAR'
 
   const storeCartProducts =
     (Array.isArray(offers) &&
@@ -62,11 +63,42 @@ const CartItems = ({
 
   useEffect(() => {
     const cartObjectSaved = Config.getCartObject() || {}
-    if (store && store.store_id) {
+    if (store.store_id) {
       cartObjectSaved[store.store_id] = storeCart
     }
     Config.setCartObject(cartObjectSaved)
   }, [storeCart])
+
+  const onDecrease = (offer: Offer) => {
+    let newStore = {...storeCart}
+    if (newStore[offer.product_id] > offer.offer_qty) {
+      newStore[offer.product_id] = offer.offer_qty
+      setStoreCart(newStore)
+    } else if (newStore[offer.product_id] > 1) {
+      // newStore[offer.product_id] = 2 // for testing
+      newStore[offer.product_id] = newStore[offer.product_id] - 1
+      setStoreCart(newStore)
+    }
+  }
+
+  const onIcrease = (offer: Offer) => {
+    const newStore = {...storeCart}
+    if (newStore[offer.product_id] > offer.offer_qty) {
+      newStore[offer.product_id] = offer.offer_qty
+      setStoreCart(newStore)
+    }
+    if (newStore[offer.product_id] < offer.offer_qty) {
+      // newStore[offer.product_id] = 1000 // for testing
+      newStore[offer.product_id] = newStore[offer.product_id] + 1
+      setStoreCart(newStore)
+    }
+  }
+
+  const onRemoveItem = (offer: Offer) => {
+    let newStore = {...storeCart}
+    delete newStore[offer.product_id]
+    setStoreCart(newStore)
+  }
 
   const renderItems = (offer: Offer, soldOut?: boolean) => {
     return (
@@ -81,17 +113,7 @@ const CartItems = ({
           <View style={styles.countContainer}>
             <TouchableOpacity
               disabled={soldOut}
-              onPress={() => {
-                let newStore = {...storeCart}
-                if (newStore[offer.product_id] > offer.offer_qty) {
-                  newStore[offer.product_id] = offer.offer_qty
-                  setStoreCart(newStore)
-                } else if (newStore[offer.product_id] > 1) {
-                  // newStore[offer.product_id] = 2 // for testing
-                  newStore[offer.product_id] = newStore[offer.product_id] - 1
-                  setStoreCart(newStore)
-                }
-              }}>
+              onPress={() => onDecrease(offer)}>
               <Minus />
             </TouchableOpacity>
             {!soldOut && (
@@ -108,35 +130,20 @@ const CartItems = ({
             {soldOut && <Text style={{marginHorizontal: 20}}>{0}</Text>}
             <TouchableOpacity
               disabled={soldOut}
-              onPress={() => {
-                const newStore = {...storeCart}
-                if (newStore[offer.product_id] > offer.offer_qty) {
-                  newStore[offer.product_id] = offer.offer_qty
-                  setStoreCart(newStore)
-                }
-                if (newStore[offer.product_id] < offer.offer_qty) {
-                  // newStore[offer.product_id] = 1000 // for testing
-                  newStore[offer.product_id] = newStore[offer.product_id] + 1
-                  setStoreCart(newStore)
-                }
-              }}>
+              onPress={() => onIcrease(offer)}>
               <Plus />
             </TouchableOpacity>
           </View>
           <View style={{flexDirection: 'row'}}>
             <Text>
-              {store &&
-                store.displayPrice(
-                  Config,
-                  offer.sale_price * storeCart[offer.product_id]
-                )}
+              {isSharer || offer.sale_price === 0
+                ? Config.i18n('free')
+                : store.displayPrice(
+                    Config,
+                    offer.sale_price * storeCart[offer.product_id]
+                  )}
             </Text>
-            <TouchableOpacity
-              onPress={() => {
-                let newStore = {...storeCart}
-                delete newStore[offer.product_id]
-                setStoreCart(newStore)
-              }}>
+            <TouchableOpacity onPress={() => onRemoveItem(offer)}>
               <Text style={styles.deleteIcon}>{'\uf2ed'}</Text>
             </TouchableOpacity>
           </View>
@@ -175,10 +182,12 @@ const CartItems = ({
               {storeCartProductsSoldOut.map(offer => renderItems(offer, true))}
             </>
           )}
-          <View style={styles.subTotal}>
-            <Text>{Config.i18n('subtotal')}</Text>
-            <Text>{store && store.displayPrice(Config, supTotal)}</Text>
-          </View>
+          {!isSharer && (
+            <View style={styles.subTotal}>
+              <Text>{Config.i18n('subtotal')}</Text>
+              <Text>{store.displayPrice(Config, supTotal)}</Text>
+            </View>
+          )}
         </View>
         <BuyButton
           supTotal={supTotal}

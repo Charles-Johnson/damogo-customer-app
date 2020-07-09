@@ -39,7 +39,7 @@ const BuyButton = (props: Props) => {
       <View style={styles.totalAmountWrapper}>
         <Text style={styles.totalAmountText}>{Config.i18n('totalPrice')}</Text>
         <Text style={[styles.totalAmountText, {fontWeight: 'bold'}]}>
-          {isSharer ? Config.i18n('cartPriceFree') : totalPrice}
+          {isSharer ? Config.i18n('free') : totalPrice}
         </Text>
       </View>
       {buttonType === 'P' && (
