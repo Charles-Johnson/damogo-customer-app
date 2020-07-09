@@ -51,6 +51,19 @@ const storeWithOffer = new Store(
   {lat: 0, lon: 0}
 )
 
+const storeWithDifferentPickupTime = new Store(
+  {
+    ...testData,
+    discount: 50,
+    original_price: 5000,
+    sale_price: 2500,
+    offer_qty: 1,
+    pickup_start_time: '11:00:00',
+    pickup_end_time: '01:00:00'
+  },
+  {lat: 0, lon: 0}
+)
+
 describe('Store', () => {
   test('Before store opens that day', () => {
     expect(
@@ -85,7 +98,7 @@ describe('Store', () => {
       storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30)) // Monday 12:30pm
     ).toBe('Tomorrow 12am - 12pm')
   })
-  test('Displays next day to pickup based on last order time', () => {
+  test('Displays next day to pickup after last order time', () => {
     const weeklySchedule = storeWithOffer.pickupSchedule(
       storeWithOffer.offerInfo.cheapestOffer
     )
@@ -97,5 +110,18 @@ describe('Store', () => {
         new Date(0, 0, 0, 12, 30)
       )
     ).toBe('Tue 12am - 12pm')
+  })
+  test('Displays next day to pickup before last order time', () => {
+    const weeklySchedule = storeWithOffer.pickupSchedule(
+      storeWithDifferentPickupTime.offerInfo.cheapestOffer
+    )
+    expect(
+      displayScheduledTime(
+        weeklySchedule,
+        i18nConfig,
+        TimeOfDay.noon(),
+        new Date(0, 0, 0, 11, 30)
+      )
+    ).toBe('Tomorrow 11am - 1am')
   })
 })
