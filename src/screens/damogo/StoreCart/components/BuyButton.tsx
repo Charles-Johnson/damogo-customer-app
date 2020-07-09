@@ -3,15 +3,16 @@ import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
 import Config, {StoreCartType} from 'src/config/Config'
 import {Store, Offer} from 'src/damogo-models'
+import {StandardBuyFunc, KoreanBuyFunc} from './StoreCart'
 
 type Props = {
   hasItems: boolean
   supTotal: number
   storeCart: StoreCartType
-  reserveButtonPressed: (ids: StoreCartType) => void
-  onIndonesianBuy: (ids: StoreCartType) => void
-  onFreeItemsBuy: (ids: StoreCartType) => void
-  onKoreanBuy: (type: 0 | 1, ids: StoreCartType) => void
+  reserveButtonPressed: StandardBuyFunc
+  onIndonesianBuy: StandardBuyFunc
+  onFreeItemsBuy: StandardBuyFunc
+  onKoreanBuy: KoreanBuyFunc
   store: Store | undefined
   offers: Offer[]
 }

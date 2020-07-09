@@ -605,7 +605,7 @@ class StoreOffers extends React.Component<Props, State> {
               icon: '\uf07a',
               onPress: () =>
                 this.props.navigation.navigate('StoreCartScreen', {
-                  storeAndOffers: this.storeAndOffers,
+                  storeAndOffers: this.storeAndOffers as StoreOffersType,
                   // () => this.refreshList() is important to get "this" binding
                   refreshStoreOffers: (
                     callback?: (storeAndOffers: StoreOffersType) => void

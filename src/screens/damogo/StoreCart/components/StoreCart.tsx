@@ -7,13 +7,16 @@ import CartItems from './CartItems'
 import LoadingPopup from 'src/components/LoadingPopup'
 import Config, {StoreCartType} from 'src/config/Config'
 
+export type StandardBuyFunc = (storeCart: StoreCartType) => void
+export type KoreanBuyFunc = (type: 0 | 1, storeCart: StoreCartType) => void
+
 type Props = {
   navigation: StoreCartNavigation
   route: StoreCartRoute
-  onKoreanBuy: (type: 0 | 1, product_ids: StoreCartType) => void
-  onIndonesianBuy: (product_ids: StoreCartType) => void
-  reserveButtonPressed: (product_ids: StoreCartType) => void
-  onFreeItemsBuy: (product_ids: StoreCartType) => void
+  onKoreanBuy: KoreanBuyFunc
+  onIndonesianBuy: StandardBuyFunc
+  reserveButtonPressed: StandardBuyFunc
+  onFreeItemsBuy: StandardBuyFunc
   refreshing: boolean
 }
 const StoreCart = (props: Props) => {
@@ -39,7 +42,7 @@ const StoreCart = (props: Props) => {
           //@ts-ignore
           navigation={navigation}
         />
-        <Banner store={storeAndOffers && storeAndOffers.store} />
+        <Banner store={storeAndOffers.store} />
       </View>
       <CartItems
         storeAndOffers={storeAndOffers}

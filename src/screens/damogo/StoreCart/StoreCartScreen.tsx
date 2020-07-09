@@ -31,10 +31,8 @@ const StoreCartScreen = (props: Props) => {
   const {
     params: {storeAndOffers, refreshStoreOffers}
   } = route
-  const getOffersInCart = (product_ids: StoreCartType) =>
-    (storeAndOffers &&
-      storeAndOffers.offers.filter(offer => product_ids[offer.product_id])) ||
-    []
+  const getOffersInCart = (storeCart: StoreCartType) =>
+    storeAndOffers.offers.filter(offer => storeCart[offer.product_id]) || []
   const paymentFailureAlert = () => {
     Alert.alert(
       Config.i18n('alertBuyProblemTitle'),
@@ -55,8 +53,8 @@ const StoreCartScreen = (props: Props) => {
       'Order was unsuccessful, please check the availability of ordered proudcts'
     )
   }
-  const onKoreanBuy = (inType: 0 | 1, product_ids: StoreCartType) => {
-    console.log('product_ids onKoreanBuy', product_ids)
+  const onKoreanBuy = (inType: 0 | 1, storeCart: StoreCartType) => {
+    console.log('storeCart onKoreanBuy', storeCart)
     setRefreshing(true)
     Analytics.trackEvent('Buy button', {
       type:
@@ -68,19 +66,19 @@ const StoreCartScreen = (props: Props) => {
     })
 
     createOrders(
-      product_ids,
+      storeCart,
       receipt_code => {
         Config.log(
           3,
           'OfferDetail: onKoreanBuy: createOrder: SUCCESS: result:',
           receipt_code
         )
-        const offersInCart = getOffersInCart(product_ids)
+        const offersInCart = getOffersInCart(storeCart)
         const total_price = offersInCart.reduce(
-          (sum, item) => sum + product_ids[item.product_id] * item.sale_price,
+          (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
           0
         )
-        console.log('product_ids ', product_ids)
+        console.log('storeCart ', storeCart)
         console.log('total_price ', total_price)
         // For debug purposes, we're incuding the ability to enter a fake payment and continue.
         if (Config.PAYMENT_MODE === 'SKIP') {
@@ -138,9 +136,8 @@ const StoreCartScreen = (props: Props) => {
             cust_name: Config.profile && Config.profile.name,
             cust_phone: Config.profile && Config.profile.phone,
             cust_email: Config.profile && Config.profile.email,
-            store_name:
-              (storeAndOffers && storeAndOffers.store.store_name) || '',
-            store_id: (storeAndOffers && storeAndOffers.store.store_id) || 0
+            store_name: storeAndOffers.store.store_name || '',
+            store_id: storeAndOffers.store.store_id || 0
           }
 
           navigation.navigate('DGFirstData', {
@@ -206,7 +203,7 @@ const StoreCartScreen = (props: Props) => {
     })
     // }
   }
-  const reserveButtonPressed = (product_ids: StoreCartType) => {
+  const reserveButtonPressed = (storeCart: StoreCartType) => {
     setRefreshing(true)
     Alert.alert(
       Config.i18n('reserveConfirmationTitle'),
@@ -222,9 +219,9 @@ const StoreCartScreen = (props: Props) => {
           text: Config.i18n('alertOk'),
           onPress: async () => {
             Analytics.trackEvent('Reserve item', {
-              store: (storeAndOffers && storeAndOffers.store.store_name) || ''
+              store: storeAndOffers.store.store_name || ''
             })
-            createOrders(product_ids, onReserveSuccess, (error: any) => {
+            createOrders(storeCart, onReserveSuccess, (error: any) => {
               refreshOffersAndUpdateNavParam()
               Config.log(
                 1,
@@ -268,22 +265,22 @@ const StoreCartScreen = (props: Props) => {
   }
   const onIndoBuySuccess = async (
     receipt_code: string,
-    product_ids: StoreCartType
+    storeCart: StoreCartType
   ) => {
     //TODO
     // Would be more efficient if we stored stores as an object mapping store_id to Store
     const store = Config.allOffers.find(
-      s => storeAndOffers && s.store_id === storeAndOffers.store.store_id
+      s => s.store_id === storeAndOffers.store.store_id
     )
     const damogo_commission = store ? store.damogo_commission : 0.2
 
     const result: TransactionResult = await new MidtransPaymentBuilder()
       .addItems(
-        getOffersInCart(product_ids).map(offer => ({
+        getOffersInCart(storeCart).map(offer => ({
           id: String(offer.product_id),
           name: offer.product_name,
           price: offer.sale_price,
-          quantity: product_ids[offer.product_id]
+          quantity: storeCart[offer.product_id]
         }))
       )
       .checkout(receipt_code, damogo_commission)
@@ -305,13 +302,13 @@ const StoreCartScreen = (props: Props) => {
         break
     }
   }
-  const onIndonesianBuy = (product_ids: StoreCartType) => {
+  const onIndonesianBuy = (storeCart: StoreCartType) => {
     setRefreshing(true)
-    createOrders(product_ids, onIndoBuySuccess, buyFailure)
+    createOrders(storeCart, onIndoBuySuccess, buyFailure)
   }
   const createOrders = (
-    product_ids: StoreCartType,
-    thenHandler: (receipt_code: string, product_ids: StoreCartType) => void,
+    storeCart: StoreCartType,
+    thenHandler: (receipt_code: string, storeCart: StoreCartType) => void,
     catchHandler: (e: Error | string) => void
   ) => {
     if (Config.sessionToken) {
@@ -319,12 +316,12 @@ const StoreCartScreen = (props: Props) => {
       // Config.convertISO8601ToSQLDate does the work.
       ApiConn.createOrders(
         (Config.profile && Config.profile.user_id) || 0,
-        (storeAndOffers && storeAndOffers.store.store_id) || 0,
-        product_ids
+        storeAndOffers.store.store_id || 0,
+        storeCart
       )
         .then(receipt_code => {
           receiptCode.current = receipt_code
-          thenHandler(receipt_code, product_ids)
+          thenHandler(receipt_code, storeCart)
         })
         .catch(catchHandler)
     } else {
@@ -413,9 +410,9 @@ const StoreCartScreen = (props: Props) => {
       reload()
     })
   }
-  const onFreeItemsBuy = (product_ids: StoreCartType) => {
+  const onFreeItemsBuy = (storeCart: StoreCartType) => {
     setRefreshing(true)
-    createOrders(product_ids, buySuccess, buyFailure)
+    createOrders(storeCart, buySuccess, buyFailure)
   }
   const refreshOffersAndUpdateNavParam = () => {
     refreshStoreOffers((item: StoreOffersType) => {

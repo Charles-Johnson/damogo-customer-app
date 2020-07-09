@@ -10,18 +10,19 @@ import Styles from 'src/config/Styles'
 import Plus from 'assets/svgs/plus-solid.svg'
 import Minus from 'assets/svgs/minus-solid.svg'
 import {StoreOffersType, Offer} from 'src/damogo-models'
-import Config, {StoreCartType} from 'src/config/Config'
+import Config from 'src/config/Config'
+import {toArray} from 'src/utils'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
-import {toArray} from 'src/utils'
+import {StandardBuyFunc, KoreanBuyFunc} from './StoreCart'
 
 type Props = {
-  storeAndOffers: StoreOffersType | undefined
+  storeAndOffers: StoreOffersType
   navigation: StoreCartNavigation
-  onKoreanBuy: (type: 0 | 1, product_ids: StoreCartType) => void
-  onIndonesianBuy: (product_ids: StoreCartType) => void
-  reserveButtonPressed: (product_ids: StoreCartType) => void
-  onFreeItemsBuy: (product_ids: StoreCartType) => void
+  onKoreanBuy: KoreanBuyFunc
+  onIndonesianBuy: StandardBuyFunc
+  reserveButtonPressed: StandardBuyFunc
+  onFreeItemsBuy: StandardBuyFunc
 }
 const CartItems = ({
   storeAndOffers,
@@ -31,7 +32,7 @@ const CartItems = ({
   reserveButtonPressed,
   onFreeItemsBuy
 }: Props) => {
-  const {store, offers, sold_out} = (storeAndOffers && storeAndOffers) || {}
+  const {store, offers, sold_out} = storeAndOffers
   const cartObject = Config.getCartObject()
   const currentStoreCart = cartObject[(store && store.store_id) || 0] || {}
 

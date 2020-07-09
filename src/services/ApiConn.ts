@@ -1,6 +1,6 @@
 import {Alert} from 'react-native'
 
-import Config from 'src/config/Config'
+import Config, {StoreCartType} from 'src/config/Config'
 import {Store, StoreOffersType, typeCheckAPIData} from '../damogo-models'
 import Notifications from './Notifications'
 import {
@@ -513,12 +513,12 @@ class ApiConn {
   createOrders = (
     user_id: number,
     inStoreId: number,
-    products_ids: object
+    storeCart: StoreCartType
   ): Promise<string> => {
     Config.log(3, 'ApiConn: createOrder: ', {
       user_id,
       inStoreId,
-      products_ids
+      storeCart
     })
 
     const jsonObj = {
@@ -526,7 +526,7 @@ class ApiConn {
       session_id: Config.sessionToken,
       params: {
         user_id,
-        qty_of_product: products_ids,
+        qty_of_product: storeCart,
         lat: Config.lat,
         lon: Config.lon,
         store_id: inStoreId
