@@ -113,6 +113,7 @@ const Carousel = (props: Props) => {
                     const [text, color] = section.split('=')
                     return (
                       <DGText
+                        key={rest.key + text}
                         style={{
                           color: color && Styles.colors.carouselBackground
                         }}>
