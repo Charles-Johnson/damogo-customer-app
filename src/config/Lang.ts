@@ -123,14 +123,12 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: 'Follow',
-    slideOneText:
-      'Click the heart to follow your favorite stores and receive notifications when new offers are available!',
-    slideTwoTitle: 'Confirm Pickup Time',
-    slideTwoText:
-      'Purchase through the app,\nvisit the store within the pickup time!',
-    slideThreeTitle: 'Scan QR code to confirm the order',
-    slideThreeText: 'Show your screen in the store\nand pickup your order!',
+    slideOneTitle: '',
+    slideOneText: '',
+    slideTwoTitle: '',
+    slideTwoText: '',
+    slideThreeTitle: '',
+    slideThreeText: '',
     slideDone: 'Done',
     HomeScreenTitle: 'TRANSLATE ME',
     HomeScreenSubTitle: 'TRANSLATE ME',
@@ -545,14 +543,12 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: '알림신청',
-    slideOneText:
-      '하트 버튼을 눌러두면, 내가 좋아하는\n매장에서 아이템이 등록되는 즉시\n알림을 받을 수 있어요!',
-    slideTwoTitle: '픽업 시간 확인',
-    slideTwoText:
-      '앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!',
-    slideThreeTitle: '주문 완료하기 위해 QR 코드를 스캔하세요',
-    slideThreeText: '매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!',
+    slideOneTitle: '',
+    slideOneText: '',
+    slideTwoTitle: '',
+    slideTwoText: '',
+    slideThreeTitle: '',
+    slideThreeText: '',
     slideDone: '완료',
     HomeScreenTitle: 'TRANSLATE ME',
     HomeScreenSubTitle: 'TRANSLATE ME',
@@ -957,15 +953,15 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: 'Follow gerai yang kamu suka',
+    slideOneTitle: 'There is so much love \ninside our community!',
     slideOneText:
-      'Kamu bisa klik tombol hati untuk follow gerai yang kamu suka, terus dapetin pemberitahuan kalau mereka upload item baru!',
-    slideTwoTitle: 'Pickup kapanpun, sesukamu!',
+      'Kami percaya banyak orang baik di sekitar kita. \nYuk, tularkan _#semangatberbagi=color_ \nbersama DamoGO.',
+    slideTwoTitle: 'Temukan restoran \nfavoritmu!',
     slideTwoText:
-      'Pesan makanan langsung melalui app,\ndan kamu tinggal pickup deh di jam yang udah kamu atur!',
-    slideThreeTitle: 'Cukup scan kode QR saat mengambil pesanan',
+      'Pilih makanan di restoran yang kamu suka, \ndan pick up di jam yang telah ditentukan.',
+    slideThreeTitle: 'Terhubung langsung dengan orang-orang di sekitarmu!',
     slideThreeText:
-      'Tunjukkan screen QR pembayaran kamu di restoran\npada saat pickup pesanan kamu. Simpel!',
+      'Punya barang bekas? makanan yang berlebih? \nBagi atau jual deh melalui aplikasi kami.',
     slideDone: 'Selesai',
     HomeScreenTitle: 'Mulai rescue!',
     HomeScreenSubTitle: 'Pilihlah salah satu layanan yang terdapat di DamoGO',
