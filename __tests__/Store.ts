@@ -1,5 +1,7 @@
 import {Store} from '../src/damogo-models'
+import {displayScheduledTime} from '../src/damogo-models/Store'
 import lang, {SimpleKey, ArrayKey} from '../src/config/Lang'
+import {TimeOfDay} from '../src/damogo-models/utils'
 
 const i18nConfig = {
   i18n: (key: SimpleKey) => lang.en[key],
@@ -52,35 +54,48 @@ const storeWithOffer = new Store(
 describe('Store', () => {
   test('Before store opens that day', () => {
     expect(
-      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30)) // Monday 12:30pm
     ).toBe('Today 5pm - 2am')
   })
   test('When store next opens tomorrow', () => {
     expect(
-      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 4, 10, 15))
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 4, 10, 15)) // Thursday 10:15am
     ).toBe('Tomorrow 5pm - 2am')
   })
   test('When store next opens on Friday', () => {
     expect(
-      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 3, 18, 55))
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 3, 18, 55)) // Wednesday 6:55 pm
     ).toBe('Fri 5pm - 2am')
   })
   test('When store in currently open', () => {
     expect(
-      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 3, 1))
+      storeByHour.displayOpeningTime(i18nConfig, new Date(0, 0, 3, 1)) // Wednesday 1am
     ).toBe('Now - 2am')
   })
   test('Displays minutes if open times not on the hour', () => {
     expect(
       storeByHourAndMinute.displayOpeningTime(
         i18nConfig,
-        new Date(0, 0, 0, 9, 30)
+        new Date(0, 0, 0, 9, 30) // Sunday 9:30am
       )
     ).toBe('Today 10:05am - 6:30pm')
   })
   test('Ignores open hours if offers are available and goes by pickup time', () => {
     expect(
-      storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30))
+      storeWithOffer.displayOpeningTime(i18nConfig, new Date(0, 0, 1, 12, 30)) // Monday 12:30pm
     ).toBe('Tomorrow 12am - 12pm')
+  })
+  test('Displays next day to pickup based on last order time', () => {
+    const weeklySchedule = storeWithOffer.pickupSchedule(
+      storeWithOffer.offerInfo.cheapestOffer
+    )
+    expect(
+      displayScheduledTime(
+        weeklySchedule,
+        i18nConfig,
+        TimeOfDay.noon(),
+        new Date(0, 0, 0, 12, 30)
+      )
+    ).toBe('Tuesday 12am - 12pm')
   })
 })
