@@ -13,7 +13,7 @@ type Props = {
   onIndonesianBuy: StandardBuyFunc
   onFreeItemsBuy: StandardBuyFunc
   onKoreanBuy: KoreanBuyFunc
-  store: Store | undefined
+  store: Store
   offers: Offer[]
 }
 const BuyButton = (props: Props) => {
@@ -28,18 +28,18 @@ const BuyButton = (props: Props) => {
     hasItems,
     offers
   } = props
-
-  const totalPrice = (store && store.displayPrice(Config, supTotal)) || ''
+  const totalPrice = store.displayPrice(Config, supTotal) || ''
   const {bottom} = useSafeArea()
+  const isSharer = store.store_type === 'SHAR' || false
   const buttonType = getButtonType(store, supTotal, hasItems)
   const isDisabled = Object.keys(storeCart).length === 0
 
   return (
     <View style={[styles.container, {paddingBottom: bottom}]}>
       <View style={styles.totalAmountWrapper}>
-        <Text style={styles.totalAmountText}>Total harga</Text>
+        <Text style={styles.totalAmountText}>{Config.i18n('totalPrice')}</Text>
         <Text style={[styles.totalAmountText, {fontWeight: 'bold'}]}>
-          {totalPrice}
+          {isSharer ? Config.i18n('cartPriceFree') : totalPrice}
         </Text>
       </View>
       {buttonType === 'P' && (
@@ -129,7 +129,7 @@ const filterCart = (storeCart: StoreCartType, offers: Offer[]) => {
 }
 type ButtonType = 'P' | 'I' | 'K' | 'F' | undefined
 const getButtonType = (
-  store: Store | undefined,
+  store: Store,
   subTotal: number,
   hasItems: boolean
 ): ButtonType => {

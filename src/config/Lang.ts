@@ -229,6 +229,8 @@ const lang: {
     offerDetailOriginal: 'Original',
     offerDetailDiscount: 'Discount',
     storeCart: 'Store Cart',
+    cartPriceFree: 'Free',
+    totalPrice: 'Total Price',
     orderSummary: 'Order summary',
     addMoreItems: 'Add more items',
     itemsBelowAreSoldOut: 'Items below are sold out',
@@ -646,6 +648,8 @@ const lang: {
     offerDetailOriginal: '기존가격',
     offerDetailDiscount: '할인율',
     storeCart: '',
+    cartPriceFree: '',
+    totalPrice: '',
     orderSummary: '',
     addMoreItems: '',
     itemsBelowAreSoldOut: '',
@@ -1063,6 +1067,8 @@ const lang: {
     offerDetailOriginal: 'Original',
     offerDetailDiscount: 'Diskon',
     storeCart: '',
+    cartPriceFree: '',
+    totalPrice: 'Total harga',
     orderSummary: 'Rangkuman pesanan',
     addMoreItems: 'Tambah persanan',
     itemsBelowAreSoldOut: '',
@@ -1465,6 +1471,8 @@ export type SimpleKey =
   | 'offerDetailOriginal'
   | 'offerDetailDiscount'
   | 'storeCart'
+  | 'cartPriceFree'
+  | 'totalPrice'
   | 'orderSummary'
   | 'addMoreItems'
   | 'itemsBelowAreSoldOut'
