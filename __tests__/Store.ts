@@ -96,6 +96,6 @@ describe('Store', () => {
         TimeOfDay.noon(),
         new Date(0, 0, 0, 12, 30)
       )
-    ).toBe('Tuesday 12am - 12pm')
+    ).toBe('Tue 12am - 12pm')
   })
 })
