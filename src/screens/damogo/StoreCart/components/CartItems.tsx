@@ -87,8 +87,8 @@ const CartItems = ({
                   newStore[offer.product_id] = offer.offer_qty
                   setStoreCart(newStore)
                 } else if (newStore[offer.product_id] > 1) {
-                  newStore[offer.product_id] = 2 // for testing
-                  // newStore[offer.product_id] = newStore[offer.product_id] - 1
+                  // newStore[offer.product_id] = 2 // for testing
+                  newStore[offer.product_id] = newStore[offer.product_id] - 1
                   setStoreCart(newStore)
                 }
               }}>
@@ -115,8 +115,8 @@ const CartItems = ({
                   setStoreCart(newStore)
                 }
                 if (newStore[offer.product_id] < offer.offer_qty) {
-                  newStore[offer.product_id] = 1000 // for testing
-                  // newStore[offer.product_id] = newStore[offer.product_id] + 1
+                  // newStore[offer.product_id] = 1000 // for testing
+                  newStore[offer.product_id] = newStore[offer.product_id] + 1
                   setStoreCart(newStore)
                 }
               }}>
