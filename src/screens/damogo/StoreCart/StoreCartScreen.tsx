@@ -54,7 +54,6 @@ const StoreCartScreen = (props: Props) => {
     )
   }
   const onKoreanBuy = (inType: 0 | 1, storeCart: StoreCartType) => {
-    console.log('storeCart onKoreanBuy', storeCart)
     setRefreshing(true)
     Analytics.trackEvent('Buy button', {
       type:
@@ -78,8 +77,6 @@ const StoreCartScreen = (props: Props) => {
           (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
           0
         )
-        console.log('storeCart ', storeCart)
-        console.log('total_price ', total_price)
         // For debug purposes, we're incuding the ability to enter a fake payment and continue.
         if (Config.PAYMENT_MODE === 'SKIP') {
           const payObj = {
