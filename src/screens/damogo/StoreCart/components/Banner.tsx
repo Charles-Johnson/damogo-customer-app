@@ -1,0 +1,72 @@
+import React from 'react'
+import {View, StyleSheet, Image} from 'react-native'
+import DGText from 'src/components/DGText'
+import Styles from 'src/config/Styles'
+import {Store} from 'src/damogo-models'
+import Config from 'src/config/Config'
+
+const Banner = ({store}: {store?: Store}) => {
+  const source =
+    store && store.image_path
+      ? {uri: Config.apiUrl + store.image_path}
+      : Config.images.noFoodPic
+
+  return (
+    <View style={styles.container}>
+      <Image style={styles.image} source={source} />
+      <View>
+        <DGText style={styles.storeTitle}>
+          {(store && store.store_name) || ''}
+        </DGText>
+        <View style={styles.infoContaier}>
+          <DGText style={styles.imageIcon}>{'\uf3c5'}</DGText>
+          <DGText style={[styles.textStyle, {fontWeight: 'bold'}]}>
+            {(store && store.distance.toFixed(1)) || ''}
+            {Config.i18n('storeDistance')}
+          </DGText>
+          <DGText style={styles.textStyle}>
+            ({(store && store.postal_address) || ''})
+          </DGText>
+        </View>
+      </View>
+    </View>
+  )
+}
+export default Banner
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 20,
+    backgroundColor: '#FFF',
+    paddingHorizontal: 20
+  },
+  infoContaier: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  image: {
+    width: 80,
+    height: 80,
+    backgroundColor: 'red',
+    borderRadius: 40,
+    marginRight: 10
+    // resizeMode: 'contain'
+  },
+  storeTitle: {
+    color: '#000000',
+    fontSize: 20,
+    fontWeight: 'bold'
+  },
+  imageIcon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    color: '#AAAAAA'
+  },
+  textStyle: {
+    fontSize: 15,
+    marginHorizontal: 4,
+    lineHeight: 24,
+    color: '#AAA'
+  }
+})

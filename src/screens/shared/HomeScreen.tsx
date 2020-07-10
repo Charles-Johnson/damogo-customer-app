@@ -38,7 +38,7 @@ const dummyData = [
     description: 'DamoGO has seen the potential to do good in the community...'
   },
   {
-    id: 3,
+    id: '3',
     title: 'DamoGo, Startup Indonesia Korea Karya',
     image: require('../../../assets/images/noFoodPic.png'),
     description:

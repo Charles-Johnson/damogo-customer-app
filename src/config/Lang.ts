@@ -219,6 +219,21 @@ const lang: {
     follow: 'Follow',
     following: 'Following',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
+    addToCart: 'Add to cart',
+    removeFromCart: 'Remove from Cart',
+    original: 'Original',
+    salePrice: 'Sale Price',
+    offerQtyTotalPrice: 'Total',
+    offerDetailOriginal: 'Original',
+    offerDetailDiscount: 'Discount',
+    storeCart: 'Store Cart',
+    totalPrice: 'Total Price',
+    orderSummary: 'Order summary',
+    addMoreItems: 'Add more items',
+    itemsBelowAreSoldOut: 'Items below are sold out',
+    subtotal: 'Subtotal',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
+    quantity: 'Quantity',
     // AllReceipts
     allReceiptsHeader: 'All Receipts',
     itemsSold: 'Sold',
@@ -620,6 +635,21 @@ const lang: {
     follow: '알림 신청',
     following: '알림 끄기',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
+    addToCart: '',
+    removeFromCart: '',
+    original: '',
+    salePrice: '할인 금액',
+    offerQtyTotalPrice: 'Total',
+    offerDetailOriginal: '기존가격',
+    offerDetailDiscount: '할인율',
+    storeCart: '',
+    totalPrice: '',
+    orderSummary: '',
+    addMoreItems: '',
+    itemsBelowAreSoldOut: '',
+    subtotal: '',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
+    quantity: '수량',
     discoverTab: '둘러보기',
     listTab: '매장목록',
     mapTab: '지도',
@@ -1023,6 +1053,21 @@ const lang: {
     follow: 'Follow',
     following: 'Following',
     donateGoods: 'Berbagi Bersama Untuk Pejuang Kesehatan',
+    addToCart: '',
+    removeFromCart: '',
+    original: '',
+    salePrice: 'Harga Diskon',
+    offerQtyTotalPrice: 'Total Harga',
+    offerDetailOriginal: 'Original',
+    offerDetailDiscount: 'Diskon',
+    storeCart: '',
+    totalPrice: 'Total harga',
+    orderSummary: 'Rangkuman pesanan',
+    addMoreItems: 'Tambah persanan',
+    itemsBelowAreSoldOut: '',
+    subtotal: '',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
+    quantity: 'Kuantitas',
     // AllReceipts
     allReceiptsHeader: 'Semua histori pembayaran',
     itemsSold: 'Terjual',
@@ -1411,6 +1456,21 @@ export type SimpleKey =
   | 'follow'
   | 'following'
   | 'donateGoods'
+  | 'addToCart'
+  | 'removeFromCart'
+  | 'original'
+  | 'salePrice'
+  | 'offerQtyTotalPrice'
+  | 'offerDetailOriginal'
+  | 'offerDetailDiscount'
+  | 'storeCart'
+  | 'totalPrice'
+  | 'orderSummary'
+  | 'addMoreItems'
+  | 'itemsBelowAreSoldOut'
+  | 'subtotal'
+  | 'productLimitWarning'
+  | 'quantity'
   | 'discoverTab'
   | 'listTab'
   | 'mapTab'
