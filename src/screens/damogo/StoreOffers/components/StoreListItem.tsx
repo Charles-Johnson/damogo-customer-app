@@ -65,7 +65,11 @@ const StoreListItem = (props: Props) => {
                 ? Config.i18n('whatsappSharer')
                 : Config.i18n('storePickup') +
                   ' ' +
-                  displayScheduledTime(pickupSchedule, Config)}
+                  displayScheduledTime(
+                    pickupSchedule,
+                    Config,
+                    store.last_order_time
+                  )}
             </DGText>
             <DGText>
               {thisItem.offer_qty} {Config.i18n('itemsAvailable')}
