@@ -1,6 +1,6 @@
 import {Alert} from 'react-native'
 
-import Config from 'src/config/Config'
+import Config, {StoreCartType} from 'src/config/Config'
 import {Store, StoreOffersType, typeCheckAPIData} from '../damogo-models'
 import Notifications from './Notifications'
 import {
@@ -490,6 +490,46 @@ class ApiConn {
         distance: inDistance,
         total_price: inTotalPrice,
         sell_by_date: inSellByDate
+      }
+    }
+
+    return new Promise((resolve, reject) => {
+      fetchJson('damogo_cust/order', 'POST', jsonObj, Config)
+        .then((result: unknown) => {
+          if (typeof result !== 'string') {
+            trackEvent('APIData type warning', {
+              instance: JSON.stringify(result),
+              className: 'string'
+            })
+          }
+          Config.log(5, 'ApiConn: createOrder: result:', result)
+          resolve(result as string)
+        })
+        .catch(error => {
+          reject(error)
+        })
+    })
+  }
+  createOrders = (
+    user_id: number,
+    inStoreId: number,
+    storeCart: StoreCartType
+  ): Promise<string> => {
+    Config.log(3, 'ApiConn: createOrder: ', {
+      user_id,
+      inStoreId,
+      storeCart
+    })
+
+    const jsonObj = {
+      route: 'create_order',
+      session_id: Config.sessionToken,
+      params: {
+        user_id,
+        qty_of_product: storeCart,
+        lat: Config.lat,
+        lon: Config.lon,
+        store_id: inStoreId
       }
     }
 

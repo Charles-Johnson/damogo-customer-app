@@ -17,6 +17,18 @@ export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
   receipt_code?: string
 }
+export type StoreCartType = {
+  [productId: number]: number
+}
+
+// CartsDictType = dictionary/object of all store carts
+export type CartsDictType = {
+  [storeId: number]: StoreCartType
+}
+
+// for example if cart = {34: {22: 4}}, then 34 is store id, 22 is product id and the count of that product
+// cart can be empty object if no stores are saved yet
+// similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -26,6 +38,7 @@ type AllAsyncKeys =
   | 'filters'
   | 'news'
   | 'favoriteIds'
+  | 'cartObject'
 
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
@@ -78,7 +91,8 @@ class Config {
     'mute',
     'filters',
     'news',
-    'favoriteIds'
+    'favoriteIds',
+    'cartObject'
   ]
 
   profile?: Profile
@@ -88,6 +102,7 @@ class Config {
   mute?: string
   news?: string
   favoriteIds: string = ''
+  cartObject: string = ''
 
   // default filters for "reset" buttonandfor initializing config
   // First luanch
@@ -334,6 +349,16 @@ class Config {
   }
   getFavoriteSortIds = () => {
     return this.favoriteIds ? JSON.parse(this.favoriteIds) : []
+  }
+  setCartObject = (cart: CartsDictType, onSuccess?: () => void) => {
+    this.setToStorage('cartObject', JSON.stringify(cart)).then(() => {
+      if (typeof onSuccess === 'function') {
+        onSuccess()
+      }
+    })
+  }
+  getCartObject = (): CartsDictType => {
+    return this.cartObject ? JSON.parse(this.cartObject) : {}
   }
   logout = () => {
     this.log(3, 'Config: logout.')

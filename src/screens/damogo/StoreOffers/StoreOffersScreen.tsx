@@ -130,7 +130,7 @@ class StoreOffers extends React.Component<Props, State> {
     }
   }
 
-  refreshList() {
+  refreshList(callback?: (storeAndOffers: StoreOffersType) => void) {
     Config.log(3, 'StoreOffers: refreshList.')
 
     this.setState({refreshing: true})
@@ -162,6 +162,9 @@ class StoreOffers extends React.Component<Props, State> {
           refreshing: false,
           refreshToggle: !this.state.refreshToggle
         })
+        if (typeof callback === 'function') {
+          callback(this.storeAndOffers)
+        }
       })
       .catch((error: Error) => {
         Analytics.trackEvent('ERROR', {
@@ -602,6 +605,17 @@ class StoreOffers extends React.Component<Props, State> {
           ) : null}
           <Header
             left="back"
+            right={{
+              icon: '\uf07a',
+              onPress: () =>
+                this.props.navigation.navigate('StoreCartScreen', {
+                  storeAndOffers: this.storeAndOffers as StoreOffersType,
+                  // () => this.refreshList() is important to get "this" binding
+                  refreshStoreOffers: (
+                    callback?: (storeAndOffers: StoreOffersType) => void
+                  ) => this.refreshList(callback)
+                })
+            }}
             title={Config.i18nName(store.store_name)}
             navigation={this.props.navigation}
           />
@@ -664,12 +678,12 @@ const Price = (props: {offer: Offer; store: StoreSummary}) =>
     <View style={styles.itemPricesWrapper}>
       <View style={styles.itemPriceRightWrapper}>
         <DGText style={styles.itemPriceOriginal}>
-          {props.store.displayPrice(Config, props.offer.original_price)}
+          {props.store.displayPrice(Config, props.offer.original_price) || 0}
         </DGText>
       </View>
       <View style={styles.itemPriceLeftWrapper}>
         <DGText style={styles.itemPriceSale}>
-          {props.store.displayPrice(Config, props.offer.sale_price)}
+          {props.store.displayPrice(Config, props.offer.sale_price) || 0}
         </DGText>
       </View>
     </View>
