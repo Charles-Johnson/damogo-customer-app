@@ -1001,6 +1001,16 @@ class OfferDetail extends React.Component<Props, State> {
                 {store.displayPrice(Config, sale_price)}
               </Text>
             </View>
+            {store.store_type === 'FARM' && (
+              <View style={styles.itemPriceWrapper}>
+                <Text style={styles.itemsSmallText}>
+                  {Config.i18n('adminFee')}:{' '}
+                </Text>
+                <Text style={styles.itemStandardText}>
+                  {store.displayPrice(Config, 5000)}
+                </Text>
+              </View>
+            )}
             <View style={styles.itemPriceWrapper}>
               <Text style={styles.itemsSmallText}>
                 {Config.i18n('offerDetailDiscount')}:{' '}
@@ -1265,13 +1275,10 @@ class OfferDetail extends React.Component<Props, State> {
     } else {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
       if (Array.isArray(offer) && offer[0]) {
-        if (offer.length > 1) {
+        if (offer.length >= 1) {
           receipt_code = (offer as Receipt[])[0].receipt_code
           headerName = `Receipt code : ${receipt_code}`
           bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
-        } else {
-          headerName = offer[0].product_name
-          bodyView = this.renderOfferDetail(offer[0], this.pickupSchedule)
         }
       } else {
         headerName = (offer as Offer).product_name

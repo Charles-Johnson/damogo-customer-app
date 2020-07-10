@@ -232,6 +232,7 @@ const lang: {
     addMoreItems: 'Add more items',
     itemsBelowAreSoldOut: 'Items below are sold out',
     subtotal: 'Subtotal',
+    adminFee: 'Admin Fee',
     productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: 'Quantity',
     // AllReceipts
@@ -648,6 +649,7 @@ const lang: {
     addMoreItems: '',
     itemsBelowAreSoldOut: '',
     subtotal: '',
+    adminFee: '',
     productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: '수량',
     discoverTab: '둘러보기',
@@ -1066,6 +1068,7 @@ const lang: {
     addMoreItems: 'Tambah persanan',
     itemsBelowAreSoldOut: '',
     subtotal: '',
+    adminFee: '',
     productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: 'Kuantitas',
     // AllReceipts
@@ -1469,6 +1472,7 @@ export type SimpleKey =
   | 'addMoreItems'
   | 'itemsBelowAreSoldOut'
   | 'subtotal'
+  | 'adminFee'
   | 'productLimitWarning'
   | 'quantity'
   | 'discoverTab'
