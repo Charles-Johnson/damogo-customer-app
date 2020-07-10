@@ -12,7 +12,7 @@ import {
   MidtransPaymentBuilder
 } from 'src/services/MidtransPayment'
 import {StoreOffersType} from 'src/damogo-models'
-
+const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
   'StoreCartScreen'
@@ -33,6 +33,8 @@ const StoreCartScreen = (props: Props) => {
   } = route
   const getOffersInCart = (storeCart: StoreCartType) =>
     storeAndOffers.offers.filter(offer => storeCart[offer.product_id]) || []
+  const store = storeAndOffers.store
+
   const paymentFailureAlert = () => {
     Alert.alert(
       Config.i18n('alertBuyProblemTitle'),
@@ -73,10 +75,13 @@ const StoreCartScreen = (props: Props) => {
           receipt_code
         )
         const offersInCart = getOffersInCart(storeCart)
-        const total_price = offersInCart.reduce(
+        let total_price = offersInCart.reduce(
           (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
           0
         )
+        if (store.store_type === 'FARM') {
+          total_price += ADMIN_FEE
+        }
         // For debug purposes, we're incuding the ability to enter a fake payment and continue.
         if (Config.PAYMENT_MODE === 'SKIP') {
           const payObj = {
@@ -264,22 +269,24 @@ const StoreCartScreen = (props: Props) => {
     receipt_code: string,
     storeCart: StoreCartType
   ) => {
-    //TODO
-    // Would be more efficient if we stored stores as an object mapping store_id to Store
-    const store = Config.allOffers.find(
-      s => s.store_id === storeAndOffers.store.store_id
-    )
     const damogo_commission = store ? store.damogo_commission : 0.2
 
+    let cartOffersArray = getOffersInCart(storeCart).map(offer => ({
+      id: String(offer.product_id),
+      name: offer.product_name,
+      price: offer.sale_price,
+      quantity: storeCart[offer.product_id]
+    }))
+    if (store.store_type === 'FARM') {
+      cartOffersArray.push({
+        id: 'adminFee',
+        name: 'Admin Fee',
+        price: ADMIN_FEE,
+        quantity: 1
+      })
+    }
     const result: TransactionResult = await new MidtransPaymentBuilder()
-      .addItems(
-        getOffersInCart(storeCart).map(offer => ({
-          id: String(offer.product_id),
-          name: offer.product_name,
-          price: offer.sale_price,
-          quantity: storeCart[offer.product_id]
-        }))
-      )
+      .addItems(cartOffersArray)
       .checkout(receipt_code, damogo_commission)
       .catch(_ => 'failed' as const)
     switch (result) {

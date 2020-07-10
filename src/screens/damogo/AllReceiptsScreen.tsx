@@ -3,7 +3,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
-  Image,
   FlatList,
   Alert,
   BackHandler
@@ -23,6 +22,7 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {Listener} from './StoreOffers/StoreOffersScreen'
+import FBCollage from 'react-native-fb-collage'
 
 type State = {
   refreshing: boolean
@@ -44,7 +44,8 @@ export default class AllReceipts extends React.Component<Props, State> {
   }
 
   // allReceipts = [];
-  allReceipts: Receipt[] | null = null
+  allReceipts: [Receipt[]] | [] = []
+  allReceiptsObject: {[receipt_code: string]: Receipt[]} = {}
   backHandler: Listener | null = null
 
   removeBlurListener: () => void = this.props.navigation.addListener(
@@ -136,10 +137,32 @@ export default class AllReceipts extends React.Component<Props, State> {
     ApiConn.getAllReceipts()
       .then(results => {
         Config.log(5, 'AllReceipts: refreshList: results:', results)
+        this.allReceiptsObject = {}
+        this.allReceipts = []
 
-        this.allReceipts = results
-          .reverse()
-          .filter(item => item.order_status_code !== 'C') // Reverse to have the newer ones on top.
+        results
+          .filter(item => item.order_status_code !== 'C')
+          .forEach(receipt => {
+            if (Array.isArray(this.allReceiptsObject[receipt.receipt_code])) {
+              this.allReceiptsObject[receipt.receipt_code].push(receipt)
+            } else {
+              this.allReceiptsObject[receipt.receipt_code] = [receipt]
+            }
+          })
+
+        for (var keyReceipt in this.allReceiptsObject) {
+          //@ts-ignore
+          this.allReceipts!.push(this.allReceiptsObject[keyReceipt])
+        }
+
+        this.allReceipts!.sort((a, b) => {
+          //@ts-ignore
+          if (a[0].created_datetime > b[0].created_datetime) {
+            return -1
+          } else {
+            return 0
+          }
+        })
 
         this.setState({
           refreshing: false,
@@ -155,52 +178,55 @@ export default class AllReceipts extends React.Component<Props, State> {
       })
   }
 
-  renderListItem(inItem: {item: Receipt}) {
+  renderListItem(inItem: {item: Receipt[]}) {
     const thisItem = inItem.item
     Config.log(5, 'AllReceipts: renderListItem: thisItem:', thisItem)
 
-    const itemPic = thisItem.image_path
-      ? {uri: Config.apiUrl + thisItem.image_path}
-      : Config.images.logoGreyBlue
     return (
       <TouchableOpacity
         style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
         onPress={() =>
           this.props.navigation.navigate('OfferDetail', {
             type: 'RECEIPT',
-            receipt_code: thisItem.receipt_code
+            receipt_code: thisItem[0].receipt_code
           })
         }>
         <View style={styles.itemLeftWrapper}>
-          <Image
-            style={[Styles.common.itemPic, styles.itemPic]}
-            source={itemPic}
+          <FBCollage
+            style={{flex: 1}}
+            width={100}
+            height={65}
+            // height={scaledSize(30, {minSize: 20, maxSize: 40})}
+            images={thisItem.map(({image_path}) =>
+              image_path ? Config.apiUrl + image_path : Config.images.noFoodPic
+            )}
           />
         </View>
         <View style={styles.itemRightWrapper}>
           <View style={styles.itemRightUpperWrapper}>
             <DGText style={styles.itemNameText}>
-              {thisItem.offer_qty}x {thisItem.product_name}
+              {/* {thisItem.offer_qty}x {thisItem.product_name} */}
+              {'Receipt code: ' + thisItem[0].receipt_code}
             </DGText>
           </View>
           <View style={styles.itemRightLowerWrapper}>
             <View style={styles.itemDetailsWrapper}>
               <DGText style={styles.itemSoldTimeText}>
-                {thisItem.store.pilot
+                {thisItem[0].store.pilot
                   ? Config.i18n('reservedDate')
                   : Config.i18n('purchasedDate')}{' '}
-                {thisItem.sold_datetime}
+                {thisItem[0].sold_datetime}
               </DGText>
-              <DGText>{Config.i18nName(thisItem.store.store_name)}</DGText>
+              <DGText>{Config.i18nName(thisItem[0].store.store_name)}</DGText>
             </View>
             <View style={styles.itemPricesWrapper}>
               <View style={styles.itemPriceLeftWrapper}>
                 <DGText style={styles.itemPriceSale}>
-                  {thisItem.store.store_type === 'SHAR'
+                  {thisItem[0].store.store_type === 'SHAR'
                     ? Config.i18n('free')
-                    : thisItem.store.displayPrice(
+                    : thisItem[0].store.displayPrice(
                         Config,
-                        thisItem.sale_price * thisItem.offer_qty
+                        thisItem[0].sale_price * thisItem[0].offer_qty
                       )}
                 </DGText>
               </View>
@@ -292,7 +318,7 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.backgroundWhite
     // backgroundColor: 'pink',
   },
-  itemLeftWrapper: {},
+  itemLeftWrapper: {flexBasis: '25%'},
   itemPic: {},
   itemRightWrapper: {
     flex: 1,
