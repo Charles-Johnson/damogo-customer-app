@@ -11,8 +11,8 @@ import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
-import {envConfig} from '../components/envConfig'
-
+import {envConfig, featureList} from '../components/envConfig'
+import firebase from 'react-native-firebase'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
   receipt_code?: string
@@ -26,7 +26,6 @@ type AllAsyncKeys =
   | 'filters'
   | 'news'
   | 'favoriteIds'
-
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
   // Used by the ApiConn to point to the API server.
@@ -117,6 +116,8 @@ class Config {
   neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
   initialCC: string = 'Indonesia'
 
+  remoteConfig: {[feature: string]: boolean} = {}
+  localConfig: {[feature: string]: boolean} = featureList
   notificationNavigation: (() => void) | null = null
 
   // =======================================================================
@@ -126,6 +127,28 @@ class Config {
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
   initializeConfig = (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
+    if (!__DEV__) {
+      this.remoteConfig = this.localConfig
+    } else {
+      firebase
+        .config()
+        .fetch()
+        .then(() => firebase.config().activateFetched())
+        .then(() => firebase.config().getValue('featureList'))
+        .then(data => {
+          this.remoteConfig = JSON.parse(data.val())
+        })
+        .catch(error => {
+          Analytics.trackEvent('ERROR', {
+            'initializeConfig remoteConfig fetch': JSON.stringify(error)
+          })
+          this.remoteConfig = {
+            damogoFriends: false,
+            damogoForum: false,
+            damogoNews: false
+          }
+        })
+    }
 
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major

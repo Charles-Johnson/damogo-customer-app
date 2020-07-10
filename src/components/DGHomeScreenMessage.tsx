@@ -12,6 +12,7 @@ import {
 import Damogo from '../../assets/svgs/damogo.svg'
 import DGText from './DGText'
 import Styles from '../config/Styles'
+import {ComingSoon} from './DGComingSoon'
 
 export default (
   props: {
@@ -19,7 +20,7 @@ export default (
     image: ImageRequireSource
     damogoPlus: boolean
     description: string
-    comingSoon: boolean
+    activeFeature: boolean
   } & TextProps
 ) => {
   return (
@@ -36,6 +37,7 @@ export default (
           {props.description}
         </DGText>
       </View>
+      {props.activeFeature ? null : <ComingSoon />}
     </View>
   )
 }
