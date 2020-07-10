@@ -854,7 +854,9 @@ class OfferDetail extends React.Component<Props, State> {
                       Config,
                       offer.store.last_order_time,
                       isReceipt(offer)
-                        ? new Date(offer.created_datetime)
+                        ? new Date(
+                            offer.created_datetime.replace(' ', 'T') + '+09:00' // Database's timezone is Seoul
+                          )
                         : undefined
                     )}
               </DGText>
