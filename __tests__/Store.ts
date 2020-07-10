@@ -23,8 +23,7 @@ const testData = {
   pilot: 'false',
   logo_path: 'https://example.com/logo.jpg',
   store_type: 'BAKE',
-  damogo_commission: 0.15,
-  last_order_time: '11:45'
+  damogo_commission: 0.15
 }
 
 const storeByHour = new Store(testData, {lat: 0, lon: 0})
@@ -51,7 +50,22 @@ const storeWithOffer = new Store(
   {lat: 0, lon: 0}
 )
 
-const storeWithDifferentPickupTime = new Store(
+const farmStoreWithOffer = new Store(
+  {
+    ...testData,
+    discount: 50,
+    original_price: 5000,
+    sale_price: 2500,
+    offer_qty: 1,
+    pickup_start_time: '00:00:00',
+    pickup_end_time: '12:00:00',
+    last_order_time: '11:45',
+    store_type: 'FARM'
+  },
+  {lat: 0, lon: 0}
+)
+
+const farmStoreWithDifferentPickupTime = new Store(
   {
     ...testData,
     discount: 50,
@@ -59,7 +73,9 @@ const storeWithDifferentPickupTime = new Store(
     sale_price: 2500,
     offer_qty: 1,
     pickup_start_time: '11:00:00',
-    pickup_end_time: '01:00:00'
+    pickup_end_time: '01:00:00',
+    last_order_time: '11:45',
+    store_type: 'FARM'
   },
   {lat: 0, lon: 0}
 )
@@ -99,27 +115,27 @@ describe('Store', () => {
     ).toBe('Tomorrow 12am - 12pm')
   })
   test('Displays next day to pickup after last order time', () => {
-    const weeklySchedule = storeWithOffer.pickupSchedule(
-      storeWithOffer.offerInfo.cheapestOffer
+    const weeklySchedule = farmStoreWithOffer.pickupSchedule(
+      farmStoreWithOffer.offerInfo.cheapestOffer
     )
     expect(
       displayScheduledTime(
         weeklySchedule,
         i18nConfig,
-        storeWithOffer.last_order_time,
+        farmStoreWithOffer.last_order_time,
         new Date(0, 0, 0, 12, 30)
       )
     ).toBe('Tue 12am - 12pm')
   })
   test('Displays next day to pickup before last order time', () => {
-    const weeklySchedule = storeWithOffer.pickupSchedule(
-      storeWithDifferentPickupTime.offerInfo.cheapestOffer
+    const weeklySchedule = farmStoreWithDifferentPickupTime.pickupSchedule(
+      farmStoreWithDifferentPickupTime.offerInfo.cheapestOffer
     )
     expect(
       displayScheduledTime(
         weeklySchedule,
         i18nConfig,
-        storeWithDifferentPickupTime.last_order_time,
+        farmStoreWithDifferentPickupTime.last_order_time,
         new Date(0, 0, 0, 11, 30)
       )
     ).toBe('Tomorrow 11am - 1am')
