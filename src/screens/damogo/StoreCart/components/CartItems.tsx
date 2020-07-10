@@ -38,7 +38,8 @@ const CartItems = ({
 
   const [storeCart, setStoreCart] = useState(() => currentStoreCart)
   const isSharer = store.store_type === 'SHAR'
-
+  const isFarm = store.store_type === 'FARM'
+  const ADMIN_FEE = 5000
   const storeCartProducts =
     (Array.isArray(offers) &&
       offers.filter(offer => storeCart && storeCart[offer.product_id])) ||
@@ -57,6 +58,7 @@ const CartItems = ({
     (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
     0
   )
+  console.log(storeAndOffers)
   const isMoreThanAvailable = (item: Offer) => {
     return storeCart[item.product_id] > item.offer_qty
   }
@@ -182,7 +184,19 @@ const CartItems = ({
               {storeCartProductsSoldOut.map(offer => renderItems(offer, true))}
             </>
           )}
-          {!isSharer && (
+          {isFarm && (
+            <>
+              <View style={styles.subTotal}>
+                <Text>{Config.i18n('adminFee')}</Text>
+                <Text>{store.displayPrice(Config, ADMIN_FEE)}</Text>
+              </View>
+              <View style={styles.subTotal}>
+                <Text>{Config.i18n('subtotal')}</Text>
+                <Text>{store.displayPrice(Config, supTotal + ADMIN_FEE)}</Text>
+              </View>
+            </>
+          )}
+          {!isSharer && !isFarm && (
             <View style={styles.subTotal}>
               <Text>{Config.i18n('subtotal')}</Text>
               <Text>{store.displayPrice(Config, supTotal)}</Text>
@@ -190,7 +204,7 @@ const CartItems = ({
           )}
         </View>
         <BuyButton
-          supTotal={supTotal}
+          supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
           storeCart={storeCart}
           store={store}
           offers={offers || []}
