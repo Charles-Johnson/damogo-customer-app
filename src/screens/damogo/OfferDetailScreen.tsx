@@ -746,6 +746,9 @@ class OfferDetail extends React.Component<Props, State> {
             onPress={() => {
               if (itemCount > 0) {
                 delete cartObject[store_id][product_id]
+                if (Object.keys(cartObject[store_id]).length === 0) {
+                  delete cartObject[store_id]
+                }
               } else {
                 if (!cartObject[store_id]) {
                   cartObject[store_id] = {}
