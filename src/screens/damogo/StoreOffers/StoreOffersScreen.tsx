@@ -616,7 +616,9 @@ class StoreOffers extends React.Component<Props, State> {
             left="back"
             right={{
               icon: '\uf07a',
-              onPress: this.navigateToCart
+              onPress: this.navigateToCart,
+              showBadge: true,
+              store: store
             }}
             title={Config.i18nName(store.store_name)}
             navigation={this.props.navigation}

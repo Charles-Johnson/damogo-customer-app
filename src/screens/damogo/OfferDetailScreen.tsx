@@ -1347,7 +1347,10 @@ class OfferDetail extends React.Component<Props, State> {
             this.navigationParams.type === 'BROWSE'
               ? {
                   icon: '\uf07a',
-                  onPress: this.navigationParams.navigateToCart
+                  onPress: this.navigationParams.navigateToCart,
+                  showBadge: true,
+                  //@ts-ignore because 'BROWSE'
+                  store: this.offer.store
                 }
               : undefined
           }
