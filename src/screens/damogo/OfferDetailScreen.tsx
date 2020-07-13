@@ -64,9 +64,6 @@ type State = {
   refreshToggle: boolean
 }
 
-const isReceipt = (obj: Offer | Receipt): obj is Receipt => {
-  return !!(obj as Receipt).receipt_code
-}
 export default (props: Props) => <OfferDetail {...props} />
 
 // Display component for choosing a number.
@@ -81,7 +78,8 @@ class OfferDetail extends React.Component<Props, State> {
       ? this.navigationParams.pickupSchedule
       : undefined
 
-  offer: Offer | null | Receipt[] = null
+  offer: Offer | null = null
+  receipts: Receipt[] = []
   showReviewDialog = false
   state = {
     gotOfferDetail: false,
@@ -153,6 +151,7 @@ class OfferDetail extends React.Component<Props, State> {
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
       const {store_id, product_id, sell_by_date} = this.navigationParams
+      this.receipts = []
       ApiConn.getOfferDetails(store_id, product_id)
         .then(results => {
           Config.log(
@@ -182,6 +181,7 @@ class OfferDetail extends React.Component<Props, State> {
           this.setState({gotOfferDetail: true, refreshing: false})
         })
     } else {
+      this.offer = null
       ApiConn.getOrderDetailsByReceiptCode(this.navigationParams.receipt_code)
         .then(async results => {
           Config.log(
@@ -191,7 +191,7 @@ class OfferDetail extends React.Component<Props, State> {
           )
           const store = await ApiConn.getStoresById(results[0].store.store_id)
           this.pickupSchedule = store.pickupSchedule(results[0])
-          this.offer = results
+          this.receipts = results
 
           this.setState({
             gotOfferDetail: true,
@@ -311,7 +311,7 @@ class OfferDetail extends React.Component<Props, State> {
     }
   }
 
-  renderOfferDetail(offer: Offer | Receipt, pickupSchedule: WeeklySchedule) {
+  renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -326,7 +326,7 @@ class OfferDetail extends React.Component<Props, State> {
     // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
     let offerQty = null
-    if (!isReceipt(offer) && offer.offer_state === 'U') {
+    if (offer.offer_state === 'U') {
       // let allQtys = []
       // if (offer.offer_qty) {
       //   for (let i = 1; i <= offer.offer_qty; i++) {
@@ -372,122 +372,80 @@ class OfferDetail extends React.Component<Props, State> {
     let orderQtyAndPrice = null
     let notifyBell = null
 
-    if (isReceipt(offer)) {
-      lowerBody = (() => {
-        switch (offer.order_status_code) {
-          case 'S':
-            return this.displayQRButton('offerBoughtTitle')
-          case 'R':
-            return this.displayQRButton('offerReservedTitle')
-          case 'P':
-            return this.showPickedUp(offer)
-          case 'C':
-            return this.showCancelled()
-          case 'W':
-            return this.showWaitingForPaymentConfirmation()
-        }
-      })()
-      if (offer.order_status_code !== 'C') {
-        orderQtyAndPrice = (
-          <DGText style={styles.lowerBodyQtyAndPrice}>
-            {Config.i18n('offerQtyAndPrice', [
-              offer.offer_qty.toString(),
-              offer.store.displayPrice(Config, offer.sale_price),
-              offer.store.displayPrice(
-                Config,
-                offer.sale_price * offer.offer_qty
-              )
-            ])}
-          </DGText>
-        )
+    const cartObject = Config.getCartObject()
+    const {
+      store: {store_id},
+      product_id
+    } = offer
+    const currentStore = cartObject[store_id] || {}
+    const itemCount = currentStore && currentStore[product_id]
 
-        notifyBell = (
-          <TouchableOpacity
-            style={styles.pickupIconWrapper}
-            onPress={() => this.notifyShowModal()}>
-            <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
-          </TouchableOpacity>
-        )
-      }
-    } else {
-      const cartObject = Config.getCartObject()
-      const {
-        store: {store_id},
-        product_id
-      } = offer
-      const currentStore = cartObject[store_id] || {}
-      const itemCount = currentStore && currentStore[product_id]
-
-      lowerBody = (
-        <>
-          <TouchableOpacity
-            style={[
-              styles.actionBtn,
-              itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
-            ]}
-            onPress={() => {
-              if (itemCount > 0) {
-                delete cartObject[store_id][product_id]
-              } else {
-                if (!cartObject[store_id]) {
-                  cartObject[store_id] = {}
-                }
-                cartObject[store_id][product_id] = 1
+    lowerBody = (
+      <>
+        <TouchableOpacity
+          style={[
+            styles.actionBtn,
+            itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
+          ]}
+          onPress={() => {
+            if (itemCount > 0) {
+              delete cartObject[store_id][product_id]
+            } else {
+              if (!cartObject[store_id]) {
+                cartObject[store_id] = {}
               }
+              cartObject[store_id][product_id] = 1
+            }
 
-              Config.setCartObject(cartObject, () =>
+            Config.setCartObject(cartObject, () =>
+              this.setState({refreshToggle: !this.state.refreshToggle})
+            )
+          }}>
+          <Text
+            style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
+            {itemCount > 0
+              ? Config.i18n('removeFromCart')
+              : Config.i18n('addToCart')}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.actionBtn]}
+          onPress={() => {
+            if (
+              !cartObject[store_id] ||
+              (cartObject[store_id] && !(cartObject[store_id][product_id] > 0))
+            ) {
+              if (!cartObject[store_id]) {
+                cartObject[store_id] = {}
+              }
+              cartObject[store_id][product_id] = 1
+              Config.setCartObject(cartObject, () => {
                 this.setState({refreshToggle: !this.state.refreshToggle})
-              )
-            }}>
-            <Text
-              style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
-              {itemCount > 0
-                ? Config.i18n('removeFromCart')
-                : Config.i18n('addToCart')}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.actionBtn]}
-            onPress={() => {
-              if (
-                !cartObject[store_id] ||
-                (cartObject[store_id] &&
-                  !(cartObject[store_id][product_id] > 0))
-              ) {
-                if (!cartObject[store_id]) {
-                  cartObject[store_id] = {}
-                }
-                cartObject[store_id][product_id] = 1
-                Config.setCartObject(cartObject, () => {
-                  this.setState({refreshToggle: !this.state.refreshToggle})
-                  if (this.navigationParams.type === 'BROWSE') {
-                    this.navigationParams.navigateToCart()
-                  }
-                })
-              } else {
                 if (this.navigationParams.type === 'BROWSE') {
                   this.navigationParams.navigateToCart()
                 }
+              })
+            } else {
+              if (this.navigationParams.type === 'BROWSE') {
+                this.navigationParams.navigateToCart()
               }
-            }}>
-            <Text style={[{textAlign: 'center'}]}>
-              {Config.i18n('cartBuyNow')}
-            </Text>
-          </TouchableOpacity>
-        </>
-      )
-    }
+            }
+          }}>
+          <Text style={[{textAlign: 'center'}]}>
+            {Config.i18n('cartBuyNow')}
+          </Text>
+        </TouchableOpacity>
+      </>
+    )
 
     let unitText = ''
-    if (!isReceipt(offer)) {
-      const localizedUnitOption = Config.i18nUnitOptions()[
-        offer.unit as UnitOptions
-      ]
-      if (localizedUnitOption) {
-        unitText = ' - ' + localizedUnitOption
-      } else {
-        unitText = ' - ' + offer.unit
-      }
+    const localizedUnitOption = Config.i18nUnitOptions()[
+      offer.unit as UnitOptions
+    ]
+    if (localizedUnitOption) {
+      unitText = ' - ' + localizedUnitOption
+    } else {
+      unitText = ' - ' + offer.unit
     }
 
     return (
@@ -557,7 +515,7 @@ class OfferDetail extends React.Component<Props, State> {
             {unitText}
           </DGText>
         </View>
-        {!isReceipt(offer) && offer.description ? (
+        {offer.description ? (
           <DGText style={styles.productDesc}>{offer.description}</DGText>
         ) : null}
         <View style={[styles.mid, Styles.common.dropShadowShallow]}>
@@ -573,11 +531,7 @@ class OfferDetail extends React.Component<Props, State> {
                       pickupSchedule,
                       Config,
                       offer.store.last_order_time,
-                      isReceipt(offer)
-                        ? new Date(
-                            offer.created_datetime.replace(' ', 'T') + '+09:00' // Database's timezone is Seoul
-                          )
-                        : undefined
+                      undefined
                     )}
               </DGText>
             </View>
@@ -593,37 +547,37 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-  renderMultiOffersDetail(offers: Receipt[], pickupSchedule: WeeklySchedule) {
-    const store = offers[0].store
+  renderReceiptsDetail(receipts: Receipt[], pickupSchedule: WeeklySchedule) {
+    const store = receipts[0].store
     let original_price = 0
     let sale_price = 0
 
-    offers.forEach(offer => {
+    receipts.forEach(offer => {
       original_price += offer.original_price
       sale_price += offer.sale_price
     })
     // Store pic or default pic.
-    Config.log(5, 'OfferDetail: renderMultiOffersDetail: offers: ', offers)
+    Config.log(5, 'OfferDetail: renderReceiptsDetail: receipts: ', receipts)
 
     let lowerBody: JSX.Element | null = null
     let orderQtyAndPrice = null
     let notifyBell = null
 
     lowerBody = (() => {
-      switch (offers[0].order_status_code) {
+      switch (receipts[0].order_status_code) {
         case 'S':
           return this.displayQRButton('offerBoughtTitle')
         case 'R':
           return this.displayQRButton('offerReservedTitle')
         case 'P':
-          return this.showPickedUp(offers[0])
+          return this.showPickedUp(receipts[0])
         case 'C':
           return this.showCancelled()
         case 'W':
           return this.showWaitingForPaymentConfirmation()
       }
     })()
-    if (offers[0].order_status_code !== 'C') {
+    if (receipts[0].order_status_code !== 'C') {
       notifyBell = (
         <TouchableOpacity
           style={styles.pickupIconWrapper}
@@ -639,7 +593,7 @@ class OfferDetail extends React.Component<Props, State> {
           <View style={styles.itemImageWrapper}>
             <FBCollage
               height={scaledSize(150, {minSize: 140, maxSize: 160})}
-              images={offers.map(({image_path}) =>
+              images={receipts.map(({image_path}) =>
                 image_path
                   ? Config.apiUrl + image_path
                   : Config.images.noFoodPic
@@ -733,7 +687,7 @@ class OfferDetail extends React.Component<Props, State> {
             </View>
           </>
         )}
-        {this.renderItemsInfo(store, offers)}
+        {this.renderReceiptItem(store, receipts)}
         <View style={styles.lower}>
           <View style={styles.lowerBodyWrapper}>
             {orderQtyAndPrice}
@@ -743,7 +697,7 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-  renderItemsInfo = (store: StoreSummary, items: Receipt[]) => {
+  renderReceiptItem = (store: StoreSummary, items: Receipt[]) => {
     return (
       <View style={styles.infoSectionWrapper}>
         <View style={{flexDirection: 'row', marginBottom: 10}}>
@@ -884,24 +838,25 @@ class OfferDetail extends React.Component<Props, State> {
   render() {
     Config.log(3, 'OfferDetail: render.')
     const offer = this.offer
+    const receipts = this.receipts
+    const isBrowse = this.navigationParams.type === 'BROWSE'
     let headerName = ''
     let bodyView = null
     // let ratingScore = 0
     let receipt_code = ''
     if (
       this.state.refreshing ||
-      offer === null ||
+      (isBrowse && offer === null) ||
+      (!isBrowse && this.receipts.length === 0) ||
       this.pickupSchedule === undefined
     ) {
       return <LoadingPopup />
     } else {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
-      if (Array.isArray(offer) && offer[0]) {
-        if (offer.length >= 1) {
-          receipt_code = (offer as Receipt[])[0].receipt_code
-          headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
-          bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
-        }
+      if (!isBrowse) {
+        receipt_code = receipts[0].receipt_code
+        headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
+        bodyView = this.renderReceiptsDetail(receipts, this.pickupSchedule)
       } else {
         headerName = (offer as Offer).product_name
         bodyView = this.renderOfferDetail(offer as Offer, this.pickupSchedule)
