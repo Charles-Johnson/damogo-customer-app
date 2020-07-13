@@ -746,6 +746,9 @@ class OfferDetail extends React.Component<Props, State> {
             onPress={() => {
               if (itemCount > 0) {
                 delete cartObject[store_id][product_id]
+                if (Object.keys(cartObject[store_id]).length === 0) {
+                  delete cartObject[store_id]
+                }
               } else {
                 if (!cartObject[store_id]) {
                   cartObject[store_id] = {}
@@ -1377,7 +1380,10 @@ class OfferDetail extends React.Component<Props, State> {
             this.navigationParams.type === 'BROWSE'
               ? {
                   icon: '\uf07a',
-                  onPress: this.navigationParams.navigateToCart
+                  onPress: this.navigationParams.navigateToCart,
+                  showBadge: true,
+                  //@ts-ignore because 'BROWSE'
+                  store: this.offer.store
                 }
               : undefined
           }

@@ -279,7 +279,7 @@ const StoreCartScreen = (props: Props) => {
     }))
     if (store.store_type === 'FARM') {
       cartOffersArray.push({
-        id: 'adminFee',
+        id: 'admin_fee',
         name: 'Admin Fee',
         price: ADMIN_FEE,
         quantity: 1
