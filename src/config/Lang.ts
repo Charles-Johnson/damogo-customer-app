@@ -220,6 +220,7 @@ const lang: {
     following: 'Following',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
     addToCart: 'Add to cart',
+    cartBuyNow: 'Buy now',
     removeFromCart: 'Remove from Cart',
     original: 'Original',
     salePrice: 'Sale Price',
@@ -233,6 +234,7 @@ const lang: {
     itemsBelowAreSoldOut: 'Items below are sold out',
     subtotal: 'Subtotal',
     adminFee: 'Admin Fee',
+    receiptCode: 'Receipt code',
     productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: 'Quantity',
     // AllReceipts
@@ -637,6 +639,7 @@ const lang: {
     following: '알림 끄기',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
     addToCart: '',
+    cartBuyNow: '',
     removeFromCart: '',
     original: '',
     salePrice: '할인 금액',
@@ -650,6 +653,7 @@ const lang: {
     itemsBelowAreSoldOut: '',
     subtotal: '',
     adminFee: '',
+    receiptCode: '',
     productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: '수량',
     discoverTab: '둘러보기',
@@ -1056,6 +1060,7 @@ const lang: {
     following: 'Following',
     donateGoods: 'Berbagi Bersama Untuk Pejuang Kesehatan',
     addToCart: '',
+    cartBuyNow: '',
     removeFromCart: '',
     original: '',
     salePrice: 'Harga Diskon',
@@ -1069,6 +1074,7 @@ const lang: {
     itemsBelowAreSoldOut: '',
     subtotal: '',
     adminFee: '',
+    receiptCode: '',
     productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
     quantity: 'Kuantitas',
     // AllReceipts
@@ -1460,6 +1466,7 @@ export type SimpleKey =
   | 'following'
   | 'donateGoods'
   | 'addToCart'
+  | 'cartBuyNow'
   | 'removeFromCart'
   | 'original'
   | 'salePrice'
@@ -1473,6 +1480,7 @@ export type SimpleKey =
   | 'itemsBelowAreSoldOut'
   | 'subtotal'
   | 'adminFee'
+  | 'receiptCode'
   | 'productLimitWarning'
   | 'quantity'
   | 'discoverTab'

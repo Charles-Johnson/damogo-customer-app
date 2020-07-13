@@ -206,7 +206,7 @@ export default class AllReceipts extends React.Component<Props, State> {
           <View style={styles.itemRightUpperWrapper}>
             <DGText style={styles.itemNameText}>
               {/* {thisItem.offer_qty}x {thisItem.product_name} */}
-              {'Receipt code: ' + thisItem[0].receipt_code}
+              {`${Config.i18n('receiptCode')}: ` + thisItem[0].receipt_code}
             </DGText>
           </View>
           <View style={styles.itemRightLowerWrapper}>
