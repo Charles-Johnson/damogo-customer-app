@@ -254,7 +254,8 @@ class StoreOffers extends React.Component<Props, State> {
               product_id: thisItem.product_id,
               sell_by_date: thisItem.sell_by_date,
               refreshStoreOffers: () => this.refreshList(),
-              pickupSchedule
+              pickupSchedule,
+              navigateToCart: this.navigateToCart
             })
           }}>
           {itemBody}
@@ -593,7 +594,15 @@ class StoreOffers extends React.Component<Props, State> {
       </View>
     )
   }
-
+  navigateToCart = () => {
+    this.props.navigation.navigate('StoreCartScreen', {
+      storeAndOffers: this.storeAndOffers as StoreOffersType,
+      // () => this.refreshList() is important to get "this" binding
+      refreshStoreOffers: (
+        callback?: (storeAndOffers: StoreOffersType) => void
+      ) => this.refreshList(callback)
+    })
+  }
   render() {
     Config.log(3, 'StoreOffers: render.')
     if (this.storeAndOffers) {
@@ -607,14 +616,7 @@ class StoreOffers extends React.Component<Props, State> {
             left="back"
             right={{
               icon: '\uf07a',
-              onPress: () =>
-                this.props.navigation.navigate('StoreCartScreen', {
-                  storeAndOffers: this.storeAndOffers as StoreOffersType,
-                  // () => this.refreshList() is important to get "this" binding
-                  refreshStoreOffers: (
-                    callback?: (storeAndOffers: StoreOffersType) => void
-                  ) => this.refreshList(callback)
-                })
+              onPress: this.navigateToCart
             }}
             title={Config.i18nName(store.store_name)}
             navigation={this.props.navigation}
