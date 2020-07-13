@@ -778,7 +778,9 @@ class OfferDetail extends React.Component<Props, State> {
                 cartObject[store_id][product_id] = 1
                 Config.setCartObject(cartObject, () => {
                   this.setState({refreshToggle: !this.state.refreshToggle})
-                  this.navigationParams.navigateToCart()
+                  if (this.navigationParams.type === 'BROWSE') {
+                    this.navigationParams.navigateToCart()
+                  }
                 })
               } else {
                 if (this.navigationParams.type === 'BROWSE') {
