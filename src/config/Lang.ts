@@ -321,6 +321,7 @@ const lang: {
     settingsChangePasswordNew: 'New Password',
     settingsChangePasswordConfirm: 'Confirm New Password',
     settingsChangePasswordButton: 'SAVE PASSWORD',
+    settingsDeleteUser: 'Delete account',
     //FAQ
     faqQuestion: [
       'Who is DamoGO?',
@@ -743,6 +744,7 @@ const lang: {
     settingsChangePasswordNew: '새로운 비밀번호를 입력하세요',
     settingsChangePasswordConfirm: '새로운 비밀번호 확인',
     settingsChangePasswordButton: '비밀번호 저장하기',
+    settingsDeleteUser: '회원 탈퇴',
     // FAQ
     faqQuestion: [
       '‘다모고’란?',
@@ -1162,6 +1164,7 @@ const lang: {
     settingsChangePasswordNew: 'Kata sandi baru',
     settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
     settingsChangePasswordButton: 'SIMPAN KATA SANDI',
+    settingsDeleteUser: 'Hapus akun',
     //FAQ
     faqQuestion: [
       'Apa sih DamoGO itu?',
@@ -1545,6 +1548,7 @@ export type SimpleKey =
   | 'settingsChangePasswordNew'
   | 'settingsChangePasswordConfirm'
   | 'settingsChangePasswordButton'
+  | 'settingsDeleteUser'
   | 'aboutDamogo'
   | 'aboutDamogoLegalInfo'
   | 'howToUse1'

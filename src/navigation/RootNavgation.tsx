@@ -123,7 +123,7 @@ export type MainStackParamList = {
   HowToUse: {name: string}
   Faq: {name: string}
   AboutDamogo: {name: string}
-  SignOut: {}
+  SignOut: {forceLogOut: boolean}
 }
 const MainStack = createStackNavigator<MainStackParamList>()
 
