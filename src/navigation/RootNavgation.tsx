@@ -94,6 +94,7 @@ export type MainStackParamList = {
         sell_by_date: string
         refreshStoreOffers: () => void
         pickupSchedule: WeeklySchedule
+        navigateToCart: () => void
       }
   DGFirstData: {
     failure: () => void
