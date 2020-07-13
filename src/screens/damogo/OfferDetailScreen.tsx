@@ -737,32 +737,60 @@ class OfferDetail extends React.Component<Props, State> {
       const itemCount = currentStore && currentStore[product_id]
 
       lowerBody = (
-        <TouchableOpacity
-          style={[
-            styles.actionBtn,
-            itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
-          ]}
-          onPress={() => {
-            if (itemCount > 0) {
-              delete cartObject[store_id][product_id]
-            } else {
-              if (!cartObject[store_id]) {
-                cartObject[store_id] = {}
+        <>
+          <TouchableOpacity
+            style={[
+              styles.actionBtn,
+              itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
+            ]}
+            onPress={() => {
+              if (itemCount > 0) {
+                delete cartObject[store_id][product_id]
+              } else {
+                if (!cartObject[store_id]) {
+                  cartObject[store_id] = {}
+                }
+                cartObject[store_id][product_id] = 1
               }
-              cartObject[store_id][product_id] = 1
-            }
 
-            Config.setCartObject(cartObject, () =>
-              this.setState({refreshToggle: !this.state.refreshToggle})
-            )
-          }}>
-          <Text
-            style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
-            {itemCount > 0
-              ? Config.i18n('removeFromCart')
-              : Config.i18n('addToCart')}
-          </Text>
-        </TouchableOpacity>
+              Config.setCartObject(cartObject, () =>
+                this.setState({refreshToggle: !this.state.refreshToggle})
+              )
+            }}>
+            <Text
+              style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
+              {itemCount > 0
+                ? Config.i18n('removeFromCart')
+                : Config.i18n('addToCart')}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.actionBtn]}
+            onPress={() => {
+              if (
+                !cartObject[store_id] ||
+                (cartObject[store_id] &&
+                  !(cartObject[store_id][product_id] > 0))
+              ) {
+                if (!cartObject[store_id]) {
+                  cartObject[store_id] = {}
+                }
+                cartObject[store_id][product_id] = 1
+                Config.setCartObject(cartObject, () => {
+                  this.setState({refreshToggle: !this.state.refreshToggle})
+                  this.navigationParams.navigateToCart()
+                })
+              } else {
+                if (this.navigationParams.type === 'BROWSE') {
+                  this.navigationParams.navigateToCart()
+                }
+              }
+            }}>
+            <Text style={[{textAlign: 'center'}]}>
+              {Config.i18n('cartBuyNow')}
+            </Text>
+          </TouchableOpacity>
+        </>
       )
     }
 
@@ -1277,7 +1305,7 @@ class OfferDetail extends React.Component<Props, State> {
       if (Array.isArray(offer) && offer[0]) {
         if (offer.length >= 1) {
           receipt_code = (offer as Receipt[])[0].receipt_code
-          headerName = `Receipt code : ${receipt_code}`
+          headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
           bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
         }
       } else {
