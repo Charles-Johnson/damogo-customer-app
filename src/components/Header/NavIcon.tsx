@@ -1,16 +1,53 @@
 import React from 'react'
-import {Image, TouchableOpacity, ViewStyle, StyleSheet} from 'react-native'
+import {
+  Image,
+  TouchableOpacity,
+  ViewStyle,
+  StyleSheet,
+  View,
+  Text
+} from 'react-native'
 import DGText from '../DGText'
 import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import Store from 'src/damogo-models/Store'
 
 type Props = {
   inIcon: string
   iconClickHandler: () => void
   right?: null | boolean
   iconColor?: string
+  showBadge?: boolean
+  store?: Store
 }
 const NavIcon = (props: Props) => {
-  const {inIcon, iconClickHandler, right, iconColor} = props
+  const {
+    inIcon,
+    iconClickHandler,
+    right,
+    iconColor,
+    showBadge = false,
+    store
+  } = props
+  const thisStoreId = store ? store.store_id : null
+  const [badgeCount, setBadgeCount] = React.useState(
+    thisStoreId && Config.getCartObject()[thisStoreId]
+      ? Object.keys(Config.getCartObject()[thisStoreId]).length
+      : 0
+  )
+  const updateBadge = () => {
+    setBadgeCount(
+      thisStoreId && Config.getCartObject()[thisStoreId]
+        ? Object.keys(Config.getCartObject()[thisStoreId]).length
+        : 0
+    )
+  }
+  React.useEffect(() => {
+    Config.addCartListener(updateBadge)
+    return () => {
+      Config.removeCartListener(updateBadge)
+    }
+  }, [])
 
   let thisIcon = null
   if (typeof inIcon === 'string') {
@@ -42,6 +79,23 @@ const NavIcon = (props: Props) => {
         ...styles.iconBtn,
         ...side
       }}>
+      {badgeCount !== 0 && showBadge ? (
+        <View
+          style={{
+            position: 'absolute',
+            top: '10%',
+            right: 7,
+            width: 16,
+            height: 16,
+            borderRadius: 10,
+            backgroundColor: Styles.colors.brightRed,
+            zIndex: 999,
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}>
+          <Text style={{color: Styles.colors.textWhite}}>{badgeCount}</Text>
+        </View>
+      ) : null}
       {thisIcon}
     </TouchableOpacity>
   )

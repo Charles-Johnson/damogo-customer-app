@@ -25,14 +25,14 @@ type Props = {
 
 const dummyData = [
   {
-    id: 1,
+    id: '1',
     title: 'Top 10 Social Impact Startups in Korea',
     image: require('../../../assets/images/noFoodPic.png'),
     description:
       'Korean social impact startup DamoGO is looking to make a difference in the food waste problem...'
   },
   {
-    id: 2,
+    id: '2',
     title: 'Making sustainable eating easy with DamoGO',
     image: require('../../../assets/images/noFoodPic.png'),
     description: 'DamoGO has seen the potential to do good in the community...'

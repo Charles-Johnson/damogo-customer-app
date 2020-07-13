@@ -100,6 +100,9 @@ const CartItems = ({
     let newStore = {...storeCart}
     delete newStore[offer.product_id]
     setStoreCart(newStore)
+    if (Object.keys(newStore).length === 0) {
+      delete cartObject[store.store_id]
+    }
   }
 
   const renderItems = (offer: Offer, soldOut?: boolean) => {

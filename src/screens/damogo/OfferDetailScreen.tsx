@@ -920,11 +920,16 @@ class OfferDetail extends React.Component<Props, State> {
         <Header
           titleStyle={styles.headerText as TextStyle}
           left="back"
+          //@ts-ignore
           right={
             this.navigationParams.type === 'BROWSE'
               ? {
                   icon: '\uf07a',
-                  onPress: this.navigationParams.navigateToCart
+                  onPress: this.navigationParams.navigateToCart,
+                  showBadge: true,
+                  store: isBrowse
+                    ? (offer as Offer).store
+                    : this.receipts[0].store
                 }
               : undefined
           }
