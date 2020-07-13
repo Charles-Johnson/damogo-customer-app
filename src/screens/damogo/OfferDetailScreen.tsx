@@ -6,7 +6,6 @@ import {
   ScrollView,
   Dimensions,
   Image,
-  Alert,
   TextStyle,
   Text
 } from 'react-native'
@@ -20,10 +19,7 @@ import FBCollage from 'react-native-fb-collage'
 import {UnitOptions, SimpleKey} from 'src/config/Lang'
 import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
 import QRModal from 'src/components/QRModal'
-import {
-  MidtransPaymentBuilder,
-  TransactionResult
-} from 'src/services/MidtransPayment'
+
 import {Receipt} from 'src/damogo-models'
 
 import Styles from 'src/config/Styles'
@@ -68,9 +64,6 @@ type State = {
   refreshToggle: boolean
 }
 
-const isReceipt = (obj: Offer | Receipt): obj is Receipt => {
-  return !!(obj as Receipt).receipt_code
-}
 export default (props: Props) => <OfferDetail {...props} />
 
 // Display component for choosing a number.
@@ -85,7 +78,8 @@ class OfferDetail extends React.Component<Props, State> {
       ? this.navigationParams.pickupSchedule
       : undefined
 
-  offer: Offer | null | Receipt[] = null
+  offer: Offer | null = null
+  receipts: Receipt[] = []
   showReviewDialog = false
   state = {
     gotOfferDetail: false,
@@ -157,6 +151,7 @@ class OfferDetail extends React.Component<Props, State> {
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
       const {store_id, product_id, sell_by_date} = this.navigationParams
+      this.receipts = []
       ApiConn.getOfferDetails(store_id, product_id)
         .then(results => {
           Config.log(
@@ -186,6 +181,7 @@ class OfferDetail extends React.Component<Props, State> {
           this.setState({gotOfferDetail: true, refreshing: false})
         })
     } else {
+      this.offer = null
       ApiConn.getOrderDetailsByReceiptCode(this.navigationParams.receipt_code)
         .then(async results => {
           Config.log(
@@ -195,7 +191,7 @@ class OfferDetail extends React.Component<Props, State> {
           )
           const store = await ApiConn.getStoresById(results[0].store.store_id)
           this.pickupSchedule = store.pickupSchedule(results[0])
-          this.offer = results
+          this.receipts = results
 
           this.setState({
             gotOfferDetail: true,
@@ -290,316 +286,7 @@ class OfferDetail extends React.Component<Props, State> {
       })
     }
   }
-  buySuccess = () => {
-    Config.log(3, 'OfferDetail: buySuccess.')
-    Analytics.trackEvent('Buy Success')
-    this.checkFullPaymentAndReload().catch(error => {
-      Analytics.trackEvent('ERROR', {
-        'buySuccess: orderPaid': JSON.stringify(error)
-      })
-      Config.log(
-        1,
-        'OfferDetail: buySuccess: orderPaid: CATCH: error:',
-        error,
-        typeof error
-      )
 
-      this.buyFailure() // If not fully paid on the one payment transaction, cancel the whole order.
-    })
-  }
-
-  buyCancel = () => {
-    Config.log(3, 'OfferDetail: buyCancel.')
-    Analytics.trackEvent('Buy Cancel')
-
-    ApiConn.orderCancel(this.receipt_code)
-      .then(() => {
-        Config.log(5, 'OfferDetail: buyCancel: orderCancel.')
-
-        this.setState({refreshing: false})
-      })
-      .catch(error => {
-        Config.log(
-          1,
-          'OfferDetail: buyCancel: orderCancel: CATCH: error:',
-          error
-        )
-        Analytics.trackEvent('ERROR', {
-          'buyCancel: orderCancel': JSON.stringify(error)
-        })
-
-        this.setState({refreshing: false})
-      })
-  }
-
-  buyFailure = () => {
-    Config.log(3, 'OfferDetail: buyFailure.')
-    Analytics.trackEvent('Buy Failure')
-
-    ApiConn.orderCancel(this.receipt_code)
-      .then(() => {
-        Config.log(5, 'OfferDetail: buyFailure: orderCancel.')
-
-        this.setState({refreshing: false})
-      })
-      .catch(error => {
-        Config.log(
-          1,
-          'OfferDetail: buyFailure: orderCancel: CATCH: error:',
-          error
-        )
-        Analytics.trackEvent('ERROR', {
-          'buyFailure: orderCancel': JSON.stringify(error)
-        })
-
-        this.setState({refreshing: false})
-      })
-
-    Alert.alert(
-      Config.i18n('alertBuyProblemTitle'),
-      Config.i18n('alertBuyProblemText'),
-      [
-        {
-          text: Config.i18n('alertOk'),
-          onPress: () => {
-            Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
-          }
-        }
-      ]
-    )
-  }
-  /** This is called regardless of Dev or Prod. SKIP is for payment only, since we dont have payment,
-   * this will be for orders with price 0 or pilot stores.
-   * For determining between dev and prod we have different DB*/
-  reserveButtonPressed(offer: Offer) {
-    this.setState({refreshing: true})
-    Alert.alert(
-      Config.i18n('reserveConfirmationTitle'),
-      Config.i18n('reserveConfirmation'),
-      [
-        {
-          text: Config.i18n('alertCancel'),
-          onPress: () => {
-            this.setState({refreshing: false})
-          }
-        },
-        {
-          text: Config.i18n('alertOk'),
-          onPress: async () => {
-            Analytics.trackEvent('Reserve item', {
-              store: offer.store.store_name
-            })
-            this.createOrder(
-              offer,
-              receipt_code => {
-                this.setState({refreshing: false})
-                this.getOfferDetail() // Get the info again, and refresh display!
-
-                if (this.navigationParams.type === 'BROWSE') {
-                  this.navigationParams.refreshStoreOffers() // Refresh the parent's component, as well.
-                  this.props.navigation.replace('OfferDetail', {
-                    // for displaying receipt after purchase, later on receipt will be different screen anyway
-                    type: 'RECEIPT',
-                    receipt_code
-                  })
-                }
-              },
-              error => {
-                Config.log(
-                  1,
-                  'OfferDetail: reserveButtonPressed: createOrder: CATCH: error:',
-                  error,
-                  typeof error
-                )
-                Analytics.trackEvent('ERROR', {
-                  'reserveButtonPressed: createOrder': JSON.stringify(error)
-                })
-
-                this.setState({refreshing: false})
-
-                try {
-                  const errObj = JSON.parse(error as string)
-
-                  if (errObj.message === 'INSUFFICENT_ITEMS') {
-                    Alert.alert(
-                      Config.i18n('alertOrderErrorTitle'),
-                      Config.i18n('alertInsufficientItemsText')
-                    )
-                  } else {
-                    Config.log(
-                      5,
-                      'OfferDetail: reserveButtonPressed: createOrder: CATCH: Unknown error.'
-                    )
-                  }
-                } catch (err) {
-                  Config.log(
-                    5,
-                    'OfferDetail: reserveButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
-                  )
-                }
-              }
-            )
-          }
-        }
-      ]
-    )
-  }
-
-  createOrder(
-    offer: Offer,
-    thenHandler: (receipt_code: string) => void,
-    catchHandler: (e: Error | string) => void
-  ) {
-    if (Config.sessionToken) {
-      const total_price = this.state.offer_qty * offer.sale_price
-      // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
-      // Config.convertISO8601ToSQLDate does the work.
-      ApiConn.createOrder(
-        offer.store.store_id,
-        offer.product_id,
-        this.state.offer_qty,
-        total_price,
-        offer.store.distance.toFixed(1),
-        Config.convertISO8601ToSQLDate(offer.sell_by_date)
-      )
-        .then(receipt_code => {
-          this.receipt_code = receipt_code
-          thenHandler(receipt_code)
-        })
-        .catch(catchHandler)
-    } else {
-      Config.promptForLogin(() => {
-        this.props.navigation.navigate('Login')
-      })
-      this.setState({refreshing: false})
-    }
-  }
-
-  buyButtonPressed(inType: 0 | 1, offer: Offer) {
-    this.setState({refreshing: true})
-    Analytics.trackEvent('Buy button', {
-      type:
-        inType === 0
-          ? 'Korean FirstData'
-          : inType === 1
-          ? 'Foreign FirstData'
-          : 'TBD'
-    })
-    Config.log(
-      3,
-      'OfferDetail: buyButtonPressed: this.offer.sell_by_date:',
-      offer.sell_by_date
-    )
-    this.createOrder(
-      offer,
-      receipt_code => {
-        Config.log(
-          3,
-          'OfferDetail: buyButtonPressed: createOrder: SUCCESS: result:',
-          receipt_code
-        )
-
-        const total_price = this.state.offer_qty * offer.sale_price
-        // For debug purposes, we're incuding the ability to enter a fake payment and continue.
-        if (Config.PAYMENT_MODE === 'SKIP') {
-          const payObj = {
-            MOID: receipt_code,
-            PayMethod: 'SKIP',
-            Amt: total_price,
-            TID: '12345abcde',
-            AuthDate: Config.formatISODate(),
-            AuthCode: '12345abcde',
-            ResultCode: '200',
-            ResultMsg: 'SUCCESS'
-          }
-
-          ApiConn.createPayment(
-            payObj.MOID,
-            payObj.PayMethod as 'SKIP',
-            payObj.Amt,
-            payObj.TID as '12345abcde',
-            payObj.AuthDate,
-            payObj.AuthCode as '12345abcde',
-            payObj.ResultCode + ': ' + payObj.ResultMsg,
-            JSON.stringify(payObj)
-          )
-            .then(result => {
-              Config.log(
-                5,
-                'OfferDetail: buyButtonPressed: createPayment: SUCCESS: result:',
-                result
-              )
-              this.buySuccess()
-            })
-            .catch(error => {
-              Analytics.trackEvent('ERROR', {
-                'buyButtonPressed: createPayment': JSON.stringify(error)
-              })
-              Config.log(
-                1,
-                'OfferDetail: buyButtonPressed: createPayment: CATCH: error:',
-                error,
-                typeof error
-              )
-            })
-        } else {
-          const newOrder = {
-            offer_qty: this.state.offer_qty,
-            product_name: offer.product_name,
-            total_price,
-            receipt_code,
-            cust_name: Config.profile && Config.profile.name,
-            cust_phone: Config.profile && Config.profile.phone,
-            cust_email: Config.profile && Config.profile.email,
-            store_name: offer.store.store_name,
-            store_id: offer.store.store_id,
-            product_id: offer.product_id
-          }
-
-          this.props.navigation.navigate('DGFirstData', {
-            order: newOrder,
-            type: inType,
-            success: this.buySuccess,
-            failure: this.buyFailure
-          })
-        }
-      },
-      error => {
-        Config.log(
-          1,
-          'OfferDetail: buyButtonPressed: createOrder: CATCH: error:',
-          error,
-          typeof error
-        )
-        Analytics.trackEvent('ERROR', {
-          'buyButtonPressed: createOrder': JSON.stringify(error)
-        })
-
-        this.setState({refreshing: false})
-
-        try {
-          const errObj = JSON.parse(error as string)
-
-          if (errObj.message === 'INSUFFICENT_ITEMS') {
-            Alert.alert(
-              Config.i18n('alertOrderErrorTitle'),
-              Config.i18n('alertInsufficientItemsText')
-            )
-          } else {
-            Config.log(
-              5,
-              'OfferDetail: buyButtonPressed: createOrder: CATCH: Unknown error.'
-            )
-          }
-        } catch (err) {
-          Config.log(
-            5,
-            'OfferDetail: buyButtonPressed: createOrder: CATCH: error is NOT valid JSON.'
-          )
-        }
-      }
-    )
-  }
   notifyShowModal = () => {
     Config.log(
       5,
@@ -624,12 +311,7 @@ class OfferDetail extends React.Component<Props, State> {
     }
   }
 
-  // markOrderPickedUp(inReceipt: string, inStoreId: number) {
-  //   console.log(inReceipt, inStoreId)
-  //   ApiConn.pickupOrderByReceiptCode(inReceipt, inStoreId)
-  // }
-
-  renderOfferDetail(offer: Offer | Receipt, pickupSchedule: WeeklySchedule) {
+  renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -644,7 +326,7 @@ class OfferDetail extends React.Component<Props, State> {
     // const percentStars = ((Math.round((this.offer.rating / 5) * 10)) * 10) + "%";  // Rounded to the nearest 10's %
 
     let offerQty = null
-    if (!isReceipt(offer) && offer.offer_state === 'U') {
+    if (offer.offer_state === 'U') {
       // let allQtys = []
       // if (offer.offer_qty) {
       //   for (let i = 1; i <= offer.offer_qty; i++) {
@@ -690,125 +372,80 @@ class OfferDetail extends React.Component<Props, State> {
     let orderQtyAndPrice = null
     let notifyBell = null
 
-    if (isReceipt(offer)) {
-      lowerBody = (() => {
-        switch (offer.order_status_code) {
-          case 'S':
-            return this.displayQRButton('offerBoughtTitle')
-          case 'R':
-            return this.displayQRButton('offerReservedTitle')
-          case 'P':
-            return this.showPickedUp(offer)
-          case 'C':
-            return this.showCancelled()
-          case 'W':
-            return this.showWaitingForPaymentConfirmation()
-        }
-      })()
-      if (offer.order_status_code !== 'C') {
-        orderQtyAndPrice = (
-          <DGText style={styles.lowerBodyQtyAndPrice}>
-            {Config.i18n('offerQtyAndPrice', [
-              offer.offer_qty.toString(),
-              offer.store.displayPrice(Config, offer.sale_price),
-              offer.store.displayPrice(
-                Config,
-                offer.sale_price * offer.offer_qty
-              )
-            ])}
-          </DGText>
-        )
+    const cartObject = Config.getCartObject()
+    const {
+      store: {store_id},
+      product_id
+    } = offer
+    const currentStore = cartObject[store_id] || {}
+    const itemCount = currentStore && currentStore[product_id]
 
-        notifyBell = (
-          <TouchableOpacity
-            style={styles.pickupIconWrapper}
-            onPress={() => this.notifyShowModal()}>
-            <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
-          </TouchableOpacity>
-        )
-      }
-    } else {
-      const cartObject = Config.getCartObject()
-      const {
-        store: {store_id},
-        product_id
-      } = offer
-      const currentStore = cartObject[store_id] || {}
-      const itemCount = currentStore && currentStore[product_id]
-
-      lowerBody = (
-        <>
-          <TouchableOpacity
-            style={[
-              styles.actionBtn,
-              itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
-            ]}
-            onPress={() => {
-              if (itemCount > 0) {
-                delete cartObject[store_id][product_id]
-                if (Object.keys(cartObject[store_id]).length === 0) {
-                  delete cartObject[store_id]
-                }
-              } else {
-                if (!cartObject[store_id]) {
-                  cartObject[store_id] = {}
-                }
-                cartObject[store_id][product_id] = 1
+    lowerBody = (
+      <>
+        <TouchableOpacity
+          style={[
+            styles.actionBtn,
+            itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
+          ]}
+          onPress={() => {
+            if (itemCount > 0) {
+              delete cartObject[store_id][product_id]
+            } else {
+              if (!cartObject[store_id]) {
+                cartObject[store_id] = {}
               }
+              cartObject[store_id][product_id] = 1
+            }
 
-              Config.setCartObject(cartObject, () =>
+            Config.setCartObject(cartObject, () =>
+              this.setState({refreshToggle: !this.state.refreshToggle})
+            )
+          }}>
+          <Text
+            style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
+            {itemCount > 0
+              ? Config.i18n('removeFromCart')
+              : Config.i18n('addToCart')}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.actionBtn]}
+          onPress={() => {
+            if (
+              !cartObject[store_id] ||
+              (cartObject[store_id] && !(cartObject[store_id][product_id] > 0))
+            ) {
+              if (!cartObject[store_id]) {
+                cartObject[store_id] = {}
+              }
+              cartObject[store_id][product_id] = 1
+              Config.setCartObject(cartObject, () => {
                 this.setState({refreshToggle: !this.state.refreshToggle})
-              )
-            }}>
-            <Text
-              style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
-              {itemCount > 0
-                ? Config.i18n('removeFromCart')
-                : Config.i18n('addToCart')}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.actionBtn]}
-            onPress={() => {
-              if (
-                !cartObject[store_id] ||
-                (cartObject[store_id] &&
-                  !(cartObject[store_id][product_id] > 0))
-              ) {
-                if (!cartObject[store_id]) {
-                  cartObject[store_id] = {}
-                }
-                cartObject[store_id][product_id] = 1
-                Config.setCartObject(cartObject, () => {
-                  this.setState({refreshToggle: !this.state.refreshToggle})
-                  if (this.navigationParams.type === 'BROWSE') {
-                    this.navigationParams.navigateToCart()
-                  }
-                })
-              } else {
                 if (this.navigationParams.type === 'BROWSE') {
                   this.navigationParams.navigateToCart()
                 }
+              })
+            } else {
+              if (this.navigationParams.type === 'BROWSE') {
+                this.navigationParams.navigateToCart()
               }
-            }}>
-            <Text style={[{textAlign: 'center'}]}>
-              {Config.i18n('cartBuyNow')}
-            </Text>
-          </TouchableOpacity>
-        </>
-      )
-    }
+            }
+          }}>
+          <Text style={[{textAlign: 'center'}]}>
+            {Config.i18n('cartBuyNow')}
+          </Text>
+        </TouchableOpacity>
+      </>
+    )
 
     let unitText = ''
-    if (!isReceipt(offer)) {
-      const localizedUnitOption = Config.i18nUnitOptions()[
-        offer.unit as UnitOptions
-      ]
-      if (localizedUnitOption) {
-        unitText = ' - ' + localizedUnitOption
-      } else {
-        unitText = ' - ' + offer.unit
-      }
+    const localizedUnitOption = Config.i18nUnitOptions()[
+      offer.unit as UnitOptions
+    ]
+    if (localizedUnitOption) {
+      unitText = ' - ' + localizedUnitOption
+    } else {
+      unitText = ' - ' + offer.unit
     }
 
     return (
@@ -878,7 +515,7 @@ class OfferDetail extends React.Component<Props, State> {
             {unitText}
           </DGText>
         </View>
-        {!isReceipt(offer) && offer.description ? (
+        {offer.description ? (
           <DGText style={styles.productDesc}>{offer.description}</DGText>
         ) : null}
         <View style={[styles.mid, Styles.common.dropShadowShallow]}>
@@ -894,11 +531,7 @@ class OfferDetail extends React.Component<Props, State> {
                       pickupSchedule,
                       Config,
                       offer.store.last_order_time,
-                      isReceipt(offer)
-                        ? new Date(
-                            offer.created_datetime.replace(' ', 'T') + '+09:00' // Database's timezone is Seoul
-                          )
-                        : undefined
+                      undefined
                     )}
               </DGText>
             </View>
@@ -914,37 +547,37 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-  renderMultiOffersDetail(offers: Receipt[], pickupSchedule: WeeklySchedule) {
-    const store = offers[0].store
+  renderReceiptsDetail(receipts: Receipt[], pickupSchedule: WeeklySchedule) {
+    const store = receipts[0].store
     let original_price = 0
     let sale_price = 0
 
-    offers.forEach(offer => {
+    receipts.forEach(offer => {
       original_price += offer.original_price
       sale_price += offer.sale_price
     })
     // Store pic or default pic.
-    Config.log(5, 'OfferDetail: renderMultiOffersDetail: offers: ', offers)
+    Config.log(5, 'OfferDetail: renderReceiptsDetail: receipts: ', receipts)
 
     let lowerBody: JSX.Element | null = null
     let orderQtyAndPrice = null
     let notifyBell = null
 
     lowerBody = (() => {
-      switch (offers[0].order_status_code) {
+      switch (receipts[0].order_status_code) {
         case 'S':
           return this.displayQRButton('offerBoughtTitle')
         case 'R':
           return this.displayQRButton('offerReservedTitle')
         case 'P':
-          return this.showPickedUp(offers[0])
+          return this.showPickedUp(receipts[0])
         case 'C':
           return this.showCancelled()
         case 'W':
           return this.showWaitingForPaymentConfirmation()
       }
     })()
-    if (offers[0].order_status_code !== 'C') {
+    if (receipts[0].order_status_code !== 'C') {
       notifyBell = (
         <TouchableOpacity
           style={styles.pickupIconWrapper}
@@ -960,7 +593,7 @@ class OfferDetail extends React.Component<Props, State> {
           <View style={styles.itemImageWrapper}>
             <FBCollage
               height={scaledSize(150, {minSize: 140, maxSize: 160})}
-              images={offers.map(({image_path}) =>
+              images={receipts.map(({image_path}) =>
                 image_path
                   ? Config.apiUrl + image_path
                   : Config.images.noFoodPic
@@ -1054,7 +687,7 @@ class OfferDetail extends React.Component<Props, State> {
             </View>
           </>
         )}
-        {this.renderItemsInfo(store, offers)}
+        {this.renderReceiptItem(store, receipts)}
         <View style={styles.lower}>
           <View style={styles.lowerBodyWrapper}>
             {orderQtyAndPrice}
@@ -1064,7 +697,7 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-  renderItemsInfo = (store: StoreSummary, items: Receipt[]) => {
+  renderReceiptItem = (store: StoreSummary, items: Receipt[]) => {
     return (
       <View style={styles.infoSectionWrapper}>
         <View style={{flexDirection: 'row', marginBottom: 10}}>
@@ -1181,97 +814,7 @@ class OfferDetail extends React.Component<Props, State> {
       </View>
     )
   }
-  koreanBuyButtons(offer: Offer) {
-    return (
-      <>
-        <View style={styles.productBuyButtonTitleWrapper}>
-          <View style={styles.productBuyButtonTitleLines} />
-          <DGText style={styles.productBuyButtonTitle}>
-            {Config.i18n('buttonBuyTitle')}
-          </DGText>
-        </View>
-        <View style={styles.productBuyButtonWrapper}>
-          <DGButton
-            style={styles.productBuyButton}
-            text={Config.i18n('buttonBuyDomestic')}
-            onPress={() => this.buyButtonPressed(0, offer)}
-          />
-          <DGButton
-            style={styles.productBuyButton}
-            text={Config.i18n('buttonBuyForeign')}
-            onPress={() => this.buyButtonPressed(1, offer)}
-          />
-        </View>
-      </>
-    )
-  }
-  indonesianBuyButton(offer: Offer) {
-    return (
-      <DGButton
-        style={styles.productBuyButton}
-        textStyle={{textAlign: 'center'}}
-        text={Config.i18n('buttonBuy')}
-        onPress={() => {
-          this.setState({refreshing: true})
-          this.createOrder(
-            offer,
-            async receipt_code => {
-              // Would be more efficient if we stored stores as an object mapping store_id to Store
-              const store = Config.allOffers.find(
-                s => s.store_id === offer.store.store_id
-              )
-              const damogo_commission = store ? store.damogo_commission : 0.2
-              const result: TransactionResult = await new MidtransPaymentBuilder()
-                .addItem({
-                  id: String(offer.product_id),
-                  name: offer.product_name,
-                  price: offer.sale_price,
-                  quantity: this.state.offer_qty
-                })
-                .checkout(receipt_code, damogo_commission)
-                .catch(_ => 'failed' as const)
-              switch (result) {
-                case 'success':
-                  this.buySuccess()
-                  break
-                case 'canceled':
-                  this.buyCancel()
-                  break
-                case 'failed':
-                case 'invalid':
-                  this.buyFailure()
-                  break
-                case 'pending':
-                  this.setState({refreshing: false})
-                  this.reload()
-                  break
-              }
-            },
-            _ => this.buyFailure()
-          )
-        }}
-      />
-    )
-  }
-  getFreeOfferButton(offer: Offer) {
-    return (
-      <DGButton
-        style={styles.productBuyButton}
-        textStyle={{textAlign: 'center'}}
-        text={Config.i18n('getForFree')}
-        onPress={() => {
-          this.setState({refreshing: true})
-          this.createOrder(
-            offer,
-            _ => {
-              this.buySuccess()
-            },
-            () => this.buyFailure()
-          )
-        }}
-      />
-    )
-  }
+
   compareTime(timeOld: string, timeNew: string) {
     let arrayTimeOld = timeOld.split(':')
     let arrayTimeNew = timeNew.split(':')
@@ -1295,24 +838,25 @@ class OfferDetail extends React.Component<Props, State> {
   render() {
     Config.log(3, 'OfferDetail: render.')
     const offer = this.offer
+    const receipts = this.receipts
+    const isBrowse = this.navigationParams.type === 'BROWSE'
     let headerName = ''
     let bodyView = null
     // let ratingScore = 0
     let receipt_code = ''
     if (
       this.state.refreshing ||
-      offer === null ||
+      (isBrowse && offer === null) ||
+      (!isBrowse && this.receipts.length === 0) ||
       this.pickupSchedule === undefined
     ) {
       return <LoadingPopup />
     } else {
       // else if (this.state.gotOfferDetail && this.offer !== null) {
-      if (Array.isArray(offer) && offer[0]) {
-        if (offer.length >= 1) {
-          receipt_code = (offer as Receipt[])[0].receipt_code
-          headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
-          bodyView = this.renderMultiOffersDetail(offer, this.pickupSchedule)
-        }
+      if (!isBrowse) {
+        receipt_code = receipts[0].receipt_code
+        headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
+        bodyView = this.renderReceiptsDetail(receipts, this.pickupSchedule)
       } else {
         headerName = (offer as Offer).product_name
         bodyView = this.renderOfferDetail(offer as Offer, this.pickupSchedule)
@@ -1376,14 +920,16 @@ class OfferDetail extends React.Component<Props, State> {
         <Header
           titleStyle={styles.headerText as TextStyle}
           left="back"
+          //@ts-ignore
           right={
             this.navigationParams.type === 'BROWSE'
               ? {
                   icon: '\uf07a',
                   onPress: this.navigationParams.navigateToCart,
                   showBadge: true,
-                  //@ts-ignore because 'BROWSE'
-                  store: this.offer.store
+                  store: isBrowse
+                    ? (offer as Offer).store
+                    : this.receipts[0].store
                 }
               : undefined
           }

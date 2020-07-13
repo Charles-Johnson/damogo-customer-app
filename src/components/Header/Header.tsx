@@ -14,12 +14,14 @@ const Header = <
   U extends string | number | symbol
 >(props: {
   left: T
-  right?: {
-    icon: string
-    onPress: () => void
-    showBadge?: boolean
-    store?: Store
-  }
+  right?:
+    | {
+        icon: string
+        onPress: () => void
+        showBadge?: boolean
+        store?: Store
+      }
+    | undefined
   title?: string
   titleStyle?: StyleProp<TextStyle>
   addUnderHeader?: JSX.Element
