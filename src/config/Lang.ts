@@ -1169,7 +1169,7 @@ const lang: {
     damogoPlusDescription:
       'Punya barang ga terpakai numpuk di gudang atau kamar kamu? Daripada kamu buang, mending dibagi atau dijual lagi yuk!',
     damogoDescription:
-      'Makan hemat dan murah dari restoran, toko roti, kelontong, hingga hotel dengan diskon 90%! Wih serbu cuy!',
+      'Makan hemat dan murah dari restoran, toko roti, kelontong, dan hotel dengan diskon hingga 90%! Wih serbu cuy!',
     slideOneTitle: "There's so much love \nin our community!",
     slideOneText:
       'Kami percaya banyak orang baik di sekitar kita. \nYuk, tularkan _#semangatberbagi=color_ \nbersama DamoGO.',
@@ -1398,7 +1398,7 @@ const lang: {
     phoneLoginOption: 'Nomor handphone',
     loginTitle: 'Masuk',
     loginWithFacebookTitle: 'Masuk dengan Facebook',
-    loginWithGoogleTitle: 'Login with Google',
+    loginWithGoogleTitle: 'Masuk dengan Google',
     or: 'Atau',
     HomeScreenTitle: 'Yuk mulai rescue!',
     HomeScreenSubTitle: 'Pilih salah satu layanan yang terdapat di DamoGO',
@@ -1536,7 +1536,7 @@ const lang: {
     offerDetailDiscount: 'Diskon',
     storeCart: 'Keranjang Pemesanan',
     totalPrice: 'Total Pembayaran',
-    orderSummary: 'Rangkuman pesanan',
+    orderSummary: 'Detail pemesanan',
     addMoreItems: 'Tambah pesanan',
     itemsBelowAreSoldOut: 'Item di bawah ini sudah sold out',
     subtotal: 'Jumlah',
