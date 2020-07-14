@@ -80,20 +80,14 @@ const NavIcon = (props: Props) => {
         ...side
       }}>
       {badgeCount !== 0 && showBadge ? (
-        <View
-          style={{
-            position: 'absolute',
-            top: '10%',
-            right: 7,
-            width: 16,
-            height: 16,
-            borderRadius: 10,
-            backgroundColor: Styles.colors.brightRed,
-            zIndex: 999,
-            justifyContent: 'center',
-            alignItems: 'center'
-          }}>
-          <Text style={{color: Styles.colors.textWhite}}>{badgeCount}</Text>
+        <View style={[styles.badge, badgeCount > 9 && styles.badgeLarge]}>
+          <Text
+            style={[
+              {color: Styles.colors.textWhite},
+              badgeCount > 9 && {fontSize: 12}
+            ]}>
+            {badgeCount}
+          </Text>
         </View>
       ) : null}
       {thisIcon}
@@ -112,5 +106,24 @@ const styles = StyleSheet.create({
     width: 60,
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  badge: {
+    position: 'absolute',
+    top: '10%',
+    right: 7,
+    width: 16,
+    height: 16,
+    borderRadius: 10,
+    backgroundColor: Styles.colors.brightRed,
+    zIndex: 999,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  badgeLarge: {
+    top: '5%',
+    right: 7,
+    width: 20,
+    height: 20,
+    borderRadius: 12
   }
 })
