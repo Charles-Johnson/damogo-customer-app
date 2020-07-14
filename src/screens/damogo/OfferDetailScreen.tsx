@@ -90,7 +90,9 @@ class OfferDetail extends React.Component<Props, State> {
     refreshing: true,
     refreshToggle: false
   }
-
+  refreshListener = () => {
+    this.setState({refreshToggle: !this.state.refreshToggle})
+  }
   componentDidMount() {
     Config.log(3, 'OfferDetail: componentDidMount.')
     Config.log(
@@ -107,6 +109,7 @@ class OfferDetail extends React.Component<Props, State> {
     }
 
     Config.addNotificationsListener(this.notificationsUpdatedHandler) // Listen for notifications.
+    Config.addCartListener(this.refreshListener)
 
     this.getOfferDetail()
   }
@@ -115,6 +118,7 @@ class OfferDetail extends React.Component<Props, State> {
     Config.log(3, 'OfferDetail: componentWillUnmount.')
 
     Config.removeNotificationsListener(this.notificationsUpdatedHandler)
+    Config.removeCartListener(this.refreshListener)
   }
 
   notificationsUpdatedHandler = (data: Notification) => {
