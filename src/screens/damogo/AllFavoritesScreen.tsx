@@ -118,7 +118,7 @@ const AllFavorites = (props: {
   const favoritesFocused = () => {
     if (Config.sessionToken === '') {
       Alert.alert(
-        Config.i18n('notLoggedInFavoritesTitle'),
+        Config.i18n('notLoggedInTitle'),
         Config.i18n('notLoggedInFavoritesText'),
         [
           {
@@ -314,7 +314,7 @@ const AllFavorites = (props: {
         containerStyle={{paddingVertical: 10}}
         rightIcon={renderNavRightIcon()}
         // isWhiteBg={true}
-        title={Config.i18n('allFavoritesHeader')}
+        title={Config.i18n('likeTab')}
       />
       <View style={[Styles.common.mainBody, styles.mainBody]}>{mainBody}</View>
     </View>

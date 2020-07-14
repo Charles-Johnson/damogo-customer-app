@@ -14,7 +14,6 @@ const lang: {
     linkSNSFacebook: 'https://www.facebook.com/damogoindonesia/',
     linkSNSInstagram: 'https://instagram.com/damogo_id',
     linkWAMe: 'https://wa.me/6281317561379',
-    // General
     alertCancel: 'Cancel',
     alertDiscard: 'Discard',
     alertSave: 'SAVE',
@@ -30,7 +29,6 @@ const lang: {
     currencyFormat: '{{0}}{{1}}',
     koreanWon: '₩',
     indonesianRupiah: 'Rp ',
-    backToQuit: 'Press back one more time to exit the app',
     alertLoginToContinueTitle: 'Login to Continue',
     alertLoginToContinueText: 'You’ll have to login to use this function.',
     alertServerErrorTitle: 'Sorry!',
@@ -38,15 +36,6 @@ const lang: {
       'We’re experiencing temporary difficulty with our servers. Please try again, later!',
     alertBadLinkingTitle: 'Link',
     alertBadLinkingText: '{{0}}',
-    alertLocationOffTitle: 'Location is off',
-    alertLocationOffText: 'Please turn on location on your device',
-    alertLocationPermissionTitle: 'Location Permission',
-    alertLocationPermissionText:
-      'Please grant location permission and try again',
-    // Splash
-    logoTagLine: 'Create taste, not waste.',
-    // Login
-    signInText: 'Sign in with your current account',
     emailLoginEmail: 'Email',
     emailLoginPassword: 'Password',
     placeholderFullName: 'Full Name',
@@ -54,38 +43,21 @@ const lang: {
     placeholderPhoneVerification: 'Verification Code',
     placeholderEmail: 'damogo@co.kr',
     emailLoginPasswordPlaceholder: 'Enter at least 8 characters',
-    placeholderConfirm: 'Confirm Password',
-    placeholderAgreements: 'Agreements',
-    passwordHint: '* minimum 8 characters',
-    signupCreateTitle: 'Create new account',
     signupAgreeTerms: 'I have read and agree to the Terms and Conditions.',
     signupAgreePrivacy: 'I have read and agree to the Privacy Policy.',
     signupCheckTitle: 'Check',
-    signupCheckText: 'can not be empty.',
-    signupCheckFullNameTitle: 'Check Full Name',
-    signupCheckPhoneTitle: 'Check Phone',
-    signupCheckEmailTitle: 'Check Email',
     signupCheckPasswordTitle: 'Check Password',
     signupCheckAgreementsTitle: 'Check Agreements',
     signupPasswordLength: 'Password must be at least 8 characters long.',
     signupPasswordMismatch: 'Passwords do not match!',
-    signupPasswordLess: 'Password must have at least 8 characters!',
     signupMustAgree:
       'You must agree to the Terms & Conditions and the Privacy Policy to create an account.',
-    signupSuccessTitle: 'SUCCESS',
-    signupSuccessText:
-      'Your account has been created. Please go back and use your email and password to login!',
     signupFailureTitle: 'ERROR',
     signupFailureText:
       'There was a problem creating your account. Please try again.',
     forgotPassword: 'Forgot password?',
     buttonSignin: 'SIGN IN',
     buttonCreateAccount: 'CREATE ACCOUNT',
-    disclaimer1: 'By creating your DamoGO account, you agree',
-    disclaimer2a: 'to our',
-    termsAndConditions: 'Terms of Use',
-    disclaimer2b: 'and',
-    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Privacy Policy',
     phoneLoginAgreement:
       'By creating your DamoGO account, you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
@@ -110,30 +82,26 @@ const lang: {
     phoneLoginHeader: 'Shall we rescue\nsome food?',
     phoneLoginDescription: 'Then you should sign up.',
     phoneLoginCountryPlaceholder: 'Search country by name or dial code',
-    // Fogot Password
     alertEmptyEmail: 'Please fill in your email address!',
     alertContactUs: 'Having troubles? Contact us at cs@damogo.co.kr!',
     contactUs: 'Contact Us',
     alertSentEmail: 'Email sent!',
     alertSentEmailText: 'Please check your mail inbox!',
     alertErrorEmail: 'Oh snap! There was an error:( Try again!',
-    // Homescreen
     damogoPlusDescription:
-      'Bagikan makanan gratis dan barang bukan makanan dengan tetanggamu. Jadilah penerima, atau tangan kedua!',
+      'Share food and non-food items with people around you for free. Feel free to share or take!',
     damogoDescription:
-      'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
-    // Carousel
-    slideOneTitle: '',
-    slideOneText: '',
-    slideTwoTitle: '',
-    slideTwoText: '',
-    slideThreeTitle: '',
-    slideThreeText: '',
+      'Enjoy delicious food from restaurants, bakeries, grocery stores, and farms at up to 90% off!',
+    slideOneTitle: "There's so much love \\nin our community!",
+    slideOneText:
+      'We create trust with your neighbors. \\nSpread the spirit of _#sharing=color_ \\nwith DamoGO!',
+    slideTwoTitle: 'Discover your favorite restaurants!',
+    slideTwoText:
+      "Rescue food at restaurants you like, \\nand pick it up during the store's pickup time.",
+    slideThreeTitle: 'Connect directly with \\ neighbors around you!',
+    slideThreeText:
+      'Do you have used goods or extra food? \\nShare or sell them on our app.',
     slideDone: 'Done',
-    HomeScreenTitle: 'TRANSLATE ME',
-    HomeScreenSubTitle: 'TRANSLATE ME',
-    // SlideDrawer
-    drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profile',
     drawerItemSettings: 'Settings',
     drawerItemCustomerSupport: 'Customer Support',
@@ -141,19 +109,13 @@ const lang: {
     drawerItemFaq: 'FAQ',
     drawerItemTermsConditions: 'Terms & Conditions',
     drawerItemSignOut: 'Sign Out',
-    drawerItemSignUp: 'Sign Up',
     drawerItemAbout: 'About DamoGO',
-    drawerItemPrivacy: 'Privacy Policy',
     drawerItemShare: 'Share Me!',
     shareAppMessage:
       'Hey check out this amazing app to buy half-priced food AND reduce food waste! \n{{0}}',
     drawerGuestName: 'Guest',
     drawerGuestEmail: 'Sign in or create account!',
     drawerSNSTitle: 'Find us also on...',
-    drawerBetaMessage:
-      'We’re working on making some necessary changes. You can continue to use our app to purchase food but please bear with us as we will have a better experience for you soon!',
-    // Offer Details
-    offerDetailsHeader: 'Offer Details',
     offerQty: 'Qty:',
     selectQty: 'Select Quantity',
     alertOrderErrorTitle: 'Sorry',
@@ -177,15 +139,9 @@ const lang: {
     offerPickedUpTitle: 'REDEEMED',
     offerPickedUpText: 'This item was redeemed {{0}}.',
     offerSoldOutTitle: 'SOLD OUT!',
-    offerPickupPrefix: 'Pick up',
-    offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
-    alertBuyButtonTitle: 'Confirm purchase?',
-    alertBuyButtonText:
-      'Are you sure you want to purchase? You MUST pay for item in store when you go pick up.',
     alertBuyProblemTitle: 'Problem with Payment',
     alertBuyProblemText:
       'There was an unexpected problem processing your payment. Please try again.',
-    // Profile
     placeholderName: 'Name',
     buttonSaveProfile: 'SAVE PROFILE',
     alertChangesMadeTitle: 'Save changes?',
@@ -195,72 +151,37 @@ const lang: {
     alertProfileSavedText: 'Your data has been successfully saved!',
     alertNoChangesTitle: 'No Changes',
     alertNoChangesText: 'No changes made.',
-    // DGUploadedImage
     popupTitleSelectImage: 'Select Image',
-    // Sign Out
     signOutConfirmTitle: 'Sign Out?',
     signOutConfirmText: 'Are you sure you would like to sign out?',
     signOutOK: 'SIGN OUT',
-    // Store and Offers
-    headerSearchPlaceholder: 'Search by store name or food item',
     storePickup: 'Pick up',
-    storeOpenHours: 'Open',
     storeOffers: 'Offers',
     storeDistance: 'km',
-    storePickupUntil: 'Pick up until',
     itemsAvailable: 'available',
-    neighborhoodPickerPlaceholder: 'Getting neighborhoods...',
     overlaySoldOut: 'SOLD OUT',
-    overlayNoOffers: 'NO OFFERS',
     emptyOffersList:
       'There are no available stores with the filters you are currently using.',
     storeNoOffersList:
       'No current offers - follow this store to receive immediate notifications on new items!',
     follow: 'Follow',
     following: 'Following',
-    donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
-    addToCart: 'Add to cart',
-    cartBuyNow: 'Buy now',
-    removeFromCart: 'Remove from Cart',
-    original: 'Original',
-    salePrice: 'Sale Price',
-    offerQtyTotalPrice: 'Total',
-    offerDetailOriginal: 'Original',
-    offerDetailDiscount: 'Discount',
-    storeCart: 'Store Cart',
-    totalPrice: 'Total Price',
-    orderSummary: 'Order summary',
-    addMoreItems: 'Add more items',
-    itemsBelowAreSoldOut: 'Items below are sold out',
-    subtotal: 'Subtotal',
-    adminFee: 'Admin Fee',
-    receiptCode: 'Receipt code',
-    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
-    quantity: 'Quantity',
-    // AllReceipts
+    donateGoods: 'Join as DamoGO store partner!',
     allReceiptsHeader: 'All Receipts',
-    itemsSold: 'Sold',
     purchasedDate: 'Purchase date',
     reservedDate: 'Reserved date',
     allReceiptsNoItemsText:
       'You have no purchases. Once you make a purchase, your receipts will show here.',
-    notLoggedInReceiptsTitle: 'Login',
     notLoggedInReceiptsText: 'Log in to view your receipts!',
-    // QRModal
     qrModalTitle: 'Scan QR Code',
     qrModalText:
       'Show the QR code below to a store employee to redeem your item.',
-    // RatingModal
     ratingModalTitle: 'Rating',
     ratingModalText: 'How would you rate your experience with this store?',
-    // Filter Modal
-    filterModalTitle: 'FILTERS',
-    fliterModalPickupTimes: 'Pick up time',
+    filterModalTitle: 'Filters',
     filterModalShowOnly: 'Show only',
-    filterModalShowFavoritesOnly: 'Show favorites only',
     filterModalShowOnlyAvailable: 'Only show stores with available items',
     filterModalShowClosestToMe: 'Closest to me',
-    filterModalShowNeighborhood: 'By neighborhood',
     filterOption: {
       REST: 'RESTAURANT',
       GROC: 'GROCERY',
@@ -271,11 +192,9 @@ const lang: {
     },
     buttonReset: 'RESET',
     buttonConfirm: 'CONFIRM',
-    // Notification Modal
     notificationModalTitle: 'Pick up notification',
     notificationModalText:
       'Select a time to receive a pickup notification reminder',
-    // Notification Permission modal
     permissionModalTitle:
       'For best user experience DamoGo needs to activate these features',
     permissionModalLocation:
@@ -284,45 +203,22 @@ const lang: {
       'Get real time notifications when stores upload new discounted food',
     permissionModalLater: 'You also can adjust this later',
     permissionModalButton: 'Save',
-    // All Favorites
-    allFavoritesHeader: 'Favorites',
     allFavoritesNoItemsText:
       'Add your favorite stores by clicking on the heart on their profile! Choose to receive notifications when they upload new items!',
-    notLoggedInFavoritesTitle: 'Login',
     notLoggedInFavoritesText: 'Log in to add your favorite stores here!',
     customSettingTabLabel: 'Custom Setting',
     nearestStoreTabLabel: 'Nearest Store',
-    // Notifications
     notificationsPickedupTitle: 'Thank you!',
-    // notificationsPickedupText: "Thanks for picking up your order! Would you like to leave a review for the store?",
     notificationsPickedupText: 'Thanks for picking up your order!',
-    notificationsPickedupButton: 'REVIEW',
-    notificationsCancelledTitle: 'Sorry!',
+    notificationsReviewButton: 'REVIEW',
     notificationsCancelledText:
       'Sorry, but your order had to be cancelled by the store.',
-    notificationsCancelledButton: 'REVIEW',
     notificationsNewOfferTitle: 'New Offers!',
     notificationsNewOfferText: '{{0}} has uploaded new offers!',
     notificationsNewOfferButton: 'OPEN STORE',
-    // Settings
-    settingsLanguageTitle: 'LANGUAGE',
-    settingsBadPasswordTitle: 'Password Error',
-    settingsBadPasswordText:
-      'There was a problem changing your password. Please check your new password and try again.',
-    // settingsLanguageText: "Change language to (requires restart.): ",
-    settingsLanguageText: 'Change language to:',
     settingsNotificationsTitle: 'NOTIFICATIONS',
     settingsNotificationsEnable: 'Enable notifications for new store offers',
-    settingsNotificationsMute: 'Mute notification sounds.',
-    // settingsDefaultPickupTitle: "DEFAULT PICKUP TIMES",
-    settingsChangePasswordTitle: 'CHANGE PASSWORD',
-    settingsChangePasswordText: 'Passwords must be at least 6 characters',
-    settingsChangePasswordOld: 'Old Password',
-    settingsChangePasswordNew: 'New Password',
-    settingsChangePasswordConfirm: 'Confirm New Password',
-    settingsChangePasswordButton: 'SAVE PASSWORD',
     settingsDeleteUser: 'Delete account',
-    //FAQ
     faqQuestion: [
       'Who is DamoGO?',
       'Is the unsold food safe to eat?',
@@ -356,9 +252,7 @@ const lang: {
     howToUse3: '3. WIN-WIN FOR EVERYONE',
     howToUseAnswer3:
       'You save up to 80% on delicious food, businesses earn extra revenue, and we all help to reduce food waste and save the planet!',
-    // Units.
     unitOptions: {
-      // orders: "Order(s)",
       grams: 'Grams',
       small: 'Small',
       medium: 'Medium',
@@ -377,12 +271,10 @@ const lang: {
       sandwiches: 'Sandwhich(es)',
       custom: 'Custom'
     },
-    // Customer Support
     customerSupportText:
       'For any assistance, please don’t hesitate to contact us at:',
     reminderAlertTitle: 'DamoGO Reminder!',
     reminderAlertText: 'Please pick up your DamoGO order!',
-    // CodePush Update Dialog
     updateDescriptionPrefix: ' Changes: ',
     updateMandatoryContinueButtonLabel: 'Continue',
     updateMandatoryUpdateMessage:
@@ -392,21 +284,16 @@ const lang: {
     updateOptionalUpdateMessage:
       'An update is available. Would you like to install it?',
     updateTitle: 'Update available!',
-    // Get Directions
     toastMessageInstall: 'Please install {{0}} to use this feature!',
-    toastMessageAndroid: 'Please install a map application to get directions!',
-    actionSheetCancel: 'Cancel',
     actionSheetKakaoMap: 'KakaoMap',
     actionSheetNaverMap: 'NAVER Map',
     actionSheetTMap: 'T Map',
     actionSheetGoogleMap: 'Google Maps',
-    // Time
     Today: 'Today',
     Tomorrow: 'Tomorrow',
     dayOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     now: 'Now',
     timeIntervalSeparator: ' - ',
-    //Sign up
     signUpHeader: 'Sign Up',
     signUpDescription:
       'You can place orders and follow stores after signing up',
@@ -421,10 +308,244 @@ const lang: {
     purchaseTab: 'Receipts',
     moreTitle: 'More',
     searchPlaceholder: 'Search by restaurant or food name',
-    updateForIndonesianPayment:
-      'Payments can now be made directly in the app. Please update to the latest version in {{0}} to continue.',
+    phoneLoginOption: 'Enter mobile number',
+    loginTitle: 'Submit',
+    loginWithFacebookTitle: 'Login with Facebook',
+    loginWithGoogleTitle: 'Login with Google',
+    or: 'Or',
+    HomeScreenTitle: "Let's Start Rescuing!",
+    HomeScreenSubTitle: 'Choose our services below',
     getForFree: 'GET FOR FREE',
-    waitingForPaymentConfirmation: 'Waiting for payment confirmation'
+    waitingForPaymentConfirmation: 'Waiting for payment confirmation',
+    locationTitle: '',
+    currentAddress: '',
+    selectCategory: '',
+    backTitle: '',
+    categoryFood: '',
+    categoryNonFood: '',
+    damogoForum: 'DamoGO Forum',
+    damogoNews: 'DamoGO News',
+    categoryCosmetics: '',
+    categoryElectronics: '',
+    categoryFurniture: '',
+    categoryEducation: '',
+    selectedCosmetics: 'Select Cosmetic',
+    selectedElectronics: '',
+    selectedBooks: 'Book',
+    sortByNewest: '',
+    sortByNearest: '',
+    sortByCheapest: '',
+    sortByFavorites: '',
+    maxLocationDistance: '',
+    buttonApply: '',
+    sortByTitle: '',
+    viewStyle: '',
+    priceTitle: '',
+    priceLabels: '',
+    distanceLabels: '',
+    posts: '',
+    followers: '',
+    editProfile: '',
+    selectLanguage: '',
+    shareDamogo: '',
+    help: '',
+    security: '',
+    aboutUs: '',
+    deleteAccount: '',
+    deleteAccountWarning: '',
+    deleteAccountConfirmation: '',
+    profileNamePlaceholder: '',
+    categoryCommunity: '',
+    likes: '',
+    comments: '',
+    createPostHeader: '',
+    createPostPlaceholder: '',
+    addPhoto: '',
+    takePhoto: '',
+    notificationsHeader: '',
+    forumHeader: 'Forum',
+    setLocationHeader: '',
+    searchLocationPlaceholder: '',
+    locateMeButton: '',
+    selectArea: '',
+    searchAreaPlaceholder: '',
+    addAreaButton: '',
+    shareItemOfType: '',
+    foodItemDetailsHeader: '',
+    uploadPhotoText: '',
+    addButton: '',
+    uploadPhotoNote: '',
+    foodName: '',
+    foodDescription: '',
+    foodPickupTimePlaceholder: '',
+    pricePlaceholder: '',
+    freeItem: '',
+    postButton: '',
+    foodPostConfirmationText: '',
+    nonFoodItemDetailsHeader: '',
+    itemName: '',
+    categoryTitle: '',
+    categoryHobbiesAndSports: '',
+    categoryClothes: '',
+    categoryAutomotive: '',
+    categoryToy: '',
+    itemDescription: '',
+    itemPickupTime: '',
+    itemPickupTimePlaceholder: '',
+    itemPostConfirmationText: '',
+    pickupItemTime: '',
+    pickupItemLocation: '',
+    followButton: '',
+    viewProfileButton: '',
+    reviewsTitle: '',
+    viewAllButton: '',
+    reportPostButton: '',
+    chatButton: '',
+    chatInputPlaceholder: '',
+    markAsSoldButton: '',
+    buyersListText: '',
+    continueButton: '',
+    rateTitle: '',
+    successConfirmationTitle: '',
+    rateBuyerText: '',
+    feedbackQuestion: '',
+    feedbackCODFriendly: '',
+    feedbackFastResponse: '',
+    feedbackOnTime: '',
+    commentText: '',
+    commentPlaceholder: '',
+    laterButton: '',
+    offersPostedCount: '',
+    closedOffersPostedCount: '',
+    offersPostedList: '',
+    closedOffersPostedList: '',
+    seeReviewsButton: '',
+    allTitle: '',
+    reviewsFromBuyers: '',
+    reviewsFromSellers: '',
+    chatHeader: '',
+    buyersListMessages: '',
+    sellersListMessages: '',
+    markAsSoldText: '',
+    markSoldConfirmationText: '',
+    yesButton: '',
+    reportHeader: '',
+    reportQuestionText: '',
+    reportInappropriatePosts: '',
+    reportSuspiciousBehavior: '',
+    reportProblemsMeeting: '',
+    reportOtherPlaceholder: '',
+    reportButton: '',
+    reportConfirmationMessage: '',
+    usersOffersTitle: '',
+    usersOrdersTitle: '',
+    savedOrdersList: '',
+    addToCart: 'Add to cart',
+    removeFromCart: 'Remove from Cart',
+    original: 'Original',
+    salePrice: 'Sale Price',
+    offerDetailDiscount: 'Discount',
+    storeCart: 'Store Cart',
+    totalPrice: 'Total Price',
+    orderSummary: 'Order summary',
+    addMoreItems: 'Add more items',
+    itemsBelowAreSoldOut: 'Items below are sold out',
+    subtotal: 'Subtotal',
+    adminFee: 'Admin Fee',
+    productLimitWarning: 'Only {{0}} {{1}}are available',
+    quantity: 'Quantity',
+    branchStoresTitle: '',
+    categoryRestaurant: '',
+    categoryCafe: '',
+    categoryHotel: '',
+    recentlyAddedStoresTitle: '',
+    navigationOrders: '',
+    categoryWholesaler: '',
+    categoryBakery: '',
+    categoryStreetVendor: '',
+    categoryVegetablesFruits: '',
+    categoryFishery: '',
+    searchHeaderPlaceholder: '',
+    exploreRestaurantsSearchPlaceholder: '',
+    promotionsTitle: '',
+    recommendedRestaurantsTitle: '',
+    sortByVariety: '',
+    sortByRating: '',
+    selectedBranchTitle: '',
+    foodSafetyButton: '',
+    todaysMenuTitle: '',
+    menuItemsCount: '',
+    storeInformationText: '',
+    goToCartButton: '',
+    ordersCount: '',
+    totalText: '',
+    addToCartButton: '',
+    messageStoreButton: '',
+    foodSafetyTitle: '',
+    foodSafetyText: '',
+    storeInformationTitle: '',
+    cartTitle: '',
+    addAnotherOrderTitle: '',
+    shippingMethodTitle: '',
+    byMotorcycle: '',
+    changeButton: '',
+    paymentMethodTitle: '',
+    byCash: '',
+    byCreditCard: '',
+    byOVOCash: '',
+    messageButton: '',
+    selectShippingMethod: '',
+    bySelfPickup: '',
+    byBicycle: '',
+    byCar: '',
+    deliveredByTitle: '',
+    orderStatusTitle: '',
+    statusBeingOrdered: '',
+    statusOnTheWay: '',
+    statusArrived: '',
+    orderNoteTitle: '',
+    motocycleShippingCost: '',
+    paymentMethodText: '',
+    orderReceivedText: '',
+    orderReceivedSwipe: '',
+    feedbackFriendly: '',
+    pickupInstructionsNote1: '',
+    remindMeButton: '',
+    seeMapButton: '',
+    cancelOrderButton: '',
+    pickupInstructionsNote2: '',
+    remainingPickupTime: '',
+    confirmationSwipe: '',
+    pickupInstructionsNote3: '',
+    feedbackFriendlyStaff: '',
+    feedbackGoodProduct: '',
+    feedbackFixedPrices: '',
+    submitButton: '',
+    orderListTitle: '',
+    seeOrderNote: '',
+    historyTitle: '',
+    seeMyReview: '',
+    storeMapTitle: '',
+    searchStorePlaceholder: '',
+    callOutTitle: '',
+    storesFoundListTitle: '',
+    selectVisibleStores: '',
+    notificationsDelete: '',
+    arrayOfMonths: '',
+    timeAgo: '',
+    isSelling: '',
+    postedTimeAgo: '',
+    pickupBeforeTime: '',
+    memberSinceTime: '',
+    hoursTitle: '',
+    daysTitle: '',
+    cartBuyNow: 'Buy now',
+    receiptCode: 'Receipt code',
+    numberOfBranches: '',
+    storeOpenHours: '',
+    branchesNearbyCount: '',
+    availableItemCount: '',
+    notLoggedInTitle: 'Login'
   },
   ko: {
     whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -435,7 +556,6 @@ const lang: {
     linkSNSFacebook: 'https://www.facebook.com/damogoKR/',
     linkSNSInstagram: 'https://instagram.com/damogo_kr',
     linkWAMe: 'https://wa.me/6281317561379',
-    // General
     alertCancel: '취소',
     alertDiscard: '삭제',
     alertSave: '저장',
@@ -451,10 +571,6 @@ const lang: {
     currencyFormat: '{{1}}{{0}}',
     koreanWon: '원',
     indonesianRupiah: 'Rp ',
-    backToQuit: '한 번 더 누르면 앱이 종료됩니다',
-    // currencySymbolPrefix: "",
-    // currencySymbolPostfix: "₩",
-    // currencySymbol: "원",
     alertLoginToContinueTitle: '로그인하기',
     alertLoginToContinueText: '로그인이 필요해요.',
     alertServerErrorTitle: '죄송해요!',
@@ -462,54 +578,27 @@ const lang: {
       '서버에 일시적인 문제가 있어요. 잠시 후 다시 시도해 주세요!',
     alertBadLinkingTitle: 'Link',
     alertBadLinkingText: '{{0}}',
-    alertLocationOffTitle: '위치 기능 꺼짐',
-    alertLocationOffText: '핸드폰의 위치 기능을 켜주세요',
-    alertLocationPermissionTitle: '위치 접근 권한',
-    alertLocationPermissionText: '위치 접근 권한을 허용 후 다시 시도해주세요',
-    alertNoChangesTitle: '변경이 없습니다',
-    alertNoChangesText: '변경하지 않았습니다',
-    // Splash
-    logoTagLine: 'Create taste, not waste.',
-    // Login
-    signInText: '기존 계정으로 로그인하기',
     emailLoginEmail: '이메일',
     emailLoginPassword: '비밀번호',
     placeholderFullName: '이름',
-    placeholderPhone: 'TRANSLATE ME',
+    placeholderPhone: '예)',
     placeholderPhoneVerification: '휴대폰본인인증 발생',
     placeholderEmail: 'damogo@co.kr',
     emailLoginPasswordPlaceholder: '영문+숫자 8자리 비밀번호 입력',
-    placeholderConfirm: '비밀번호 확인',
-    placeholderAgreements: '이용약관',
-    passwordHint: '* 8글자 이상으로 입력해주세요',
-    signupCreateTitle: '회원가입하기',
     signupAgreeTerms: '(필수)회원가입 시 다모고 이용약관에 동의합니다.',
     signupAgreePrivacy: '(필수)회원가입 시 개인 정보 처리방침에 동의합니다.',
     signupCheckTitle: '확인',
-    signupCheckText: '비워둘 수 없어요',
-    signupCheckFullNameTitle: '이름 확인',
-    signupCheckPhoneTitle: '핸드폰 번호 확인',
-    signupCheckEmailTitle: '이메일 확인',
     signupCheckPasswordTitle: '비밀번호 확인',
     signupCheckAgreementsTitle: '이용약관 확인',
     signupPasswordLength: '최소 8글자 이상으로만 가능해요',
     signupPasswordMismatch: '입력하신 비밀번호가 일치하지 않습니다!!',
     signupMustAgree:
       '이용약관 및 개인 정보 보호 처리방침 동의하고 회원가입하기.',
-    signupSuccessTitle: '회원가입 완료',
-    signupSuccessText:
-      '계정이 생성되었어요. 이제 이메일 및 비밀번호를 사용하여 로그인이 가능해요!',
     signupFailureTitle: '오류 발생',
     signupFailureText: '계정을 생성하는데 문제가 생겼어요. 다시 시도해주세요.',
-    signupPasswordLess: '비밀번호는 최소 8자여야 합니다',
     forgotPassword: '비밀번호를 잊으셨나요?',
     buttonSignin: '로그인',
     buttonCreateAccount: '회원가입',
-    disclaimer1: 'DamoGO 계정을 생성하고',
-    disclaimer2a: '우리의',
-    termsAndConditions: '이용약관',
-    disclaimer2b: '및',
-    disclaimer2c: '동의합니다',
     privacyPolicy: '개인 정보 처리 방침을',
     phoneLoginAgreement:
       '회원가입 시 _다모고의 서비스 이용약관=terms_ 및 _개인정보 처리방침=privacy_에 동의하는 것으로 간주합니다.',
@@ -533,7 +622,6 @@ const lang: {
     phoneLoginHeader: '음식을 구하러\n가볼까요?',
     phoneLoginDescription: '회원가입이 필요합니다.',
     phoneLoginCountryPlaceholder: '국가명 또는 국가코드로 검색하기',
-    // Fogot Password
     alertEmptyEmail: '벅스 안에 이메일을 등록하십시오!',
     alertContactUs:
       '문제를 발생했나요? cs@damogo.co.kr으로 저희 팀에 연락하세요!',
@@ -541,23 +629,20 @@ const lang: {
     alertSentEmail: '이메일이 발송되었습니다!',
     alertSentEmailText: '메일 받은 편지함을 확인하세요!',
     alertErrorEmail: '앗 죄송합니다 :( 다시 한 번 시도해주세요!',
-    // Homescreen
     damogoPlusDescription:
-      'Bagikan makanan gratis danbarang bukan makanan dengantetanggamu. Jadilah penerima,atau tangan kedua!',
+      '음식 및 비음식 품목들을 여러분 주변 사람들과 무료로 공유해보세요!기부만 해도 되고 받기만 해도 된답니다!',
     damogoDescription:
-      'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
-    // Carousel
-    slideOneTitle: '',
-    slideOneText: '',
-    slideTwoTitle: '',
-    slideTwoText: '',
-    slideThreeTitle: '',
-    slideThreeText: '',
+      '음식점, 베이커리, 식료품점, 농장의 음식을 최대 90% 할인된 가격으로 즐겨보세요!',
+    slideOneTitle: '우리 커뮤니티에는 \\n사랑이 넘칩니다.',
+    slideOneText:
+      '우리는 여러분 이웃과의 신뢰를 만들어냅니다. \\n #나눔=color_정신을 다모고와 함께 \\n퍼뜨려보세요.',
+    slideTwoTitle: '최애 음식점을 \\n발굴해보세요!',
+    slideTwoText:
+      '여러분이 좋아하는 식당에서 음식을 구조하고 \\n식당의 픽업 시간에 맞게 음식을 픽업해보세요',
+    slideThreeTitle: '주변 이웃과 바로 \\n소통해보세요',
+    slideThreeText:
+      '사용한 물건이나 여분의 음식이 있나요? \\n우리 앱에서 공유하거나 판매해보세요',
     slideDone: '완료',
-    HomeScreenTitle: 'TRANSLATE ME',
-    HomeScreenSubTitle: 'TRANSLATE ME',
-    // SlideDrawer
-    drawerItemOffersTabs: '구매 가능',
     drawerItemProfile: '프로필',
     drawerItemSettings: '설정',
     drawerItemCustomerSupport: '고객지원팀',
@@ -565,19 +650,13 @@ const lang: {
     drawerItemFaq: 'FAQ',
     drawerItemTermsConditions: '이용약관',
     drawerItemSignOut: '로그아웃',
-    drawerItemSignUp: '가입하기',
     drawerItemAbout: 'About DamoGO',
-    drawerItemPrivacy: '개인정보 처리방침',
     drawerItemShare: '친구에게 공유하기',
     shareAppMessage:
       '반값습니다! 저희와 함께 음식 구조대가 되어주세요! \n{{0}}',
     drawerGuestName: '둘러보기',
     drawerGuestEmail: '로그인하거나 신규 가입해주세요!',
     drawerSNSTitle: '팔로우하러 가기:',
-    drawerBetaMessage:
-      '음식 구조대 다모고팀은 서비스 안정화를 위해 업데이트를 진행하고 있습니다. 물론, 업데이트 기간에도 다모고 앱은 사용 가능합니다. 오늘도 저희와 함께해줘서 고맙습니다. 그럼 내일 또 만나요!',
-    // Offer Details
-    offerDetailsHeader: '제품 설명',
     offerQty: '수량:',
     selectQty: '수량 선택',
     alertOrderErrorTitle: '죄송해요',
@@ -601,106 +680,58 @@ const lang: {
     offerPickedUpTitle: '픽업 완료',
     offerPickedUpText: '이 제품을 픽업했습니다 {{0}}.',
     offerSoldOutTitle: '재고 없음!',
-    offerPickupPrefix: '픽업',
-    offerQtyAndPrice: '총 금액: {{0}}x {{1}} = {{2}}',
-    alertBuyButtonTitle: '메뉴를 구매하시겠어요?',
-    alertBuyButtonText:
-      '확인 버튼 클릭 시 구매가 완료됩니다. 매장에서 현장 결제 후 픽업할 수 있어요.',
     alertBuyProblemTitle: '결제 시스템 오류',
     alertBuyProblemText:
       '예상치 못한 문제로 결제를 완료하지 못했어요. 다시 시도해주세요.',
-    // Profile
     placeholderName: '이름',
     buttonSaveProfile: '프로필 저장',
     alertChangesMadeTitle: '변경 내용을 저장하기',
     alertChangesMadeText: '변경완료. 홈으로 돌아가시겠어요?',
     alertProfileSavedTitle: '프로필 저장',
     alertProfileSavedText: '데이터가 성공적으로 저장됐어요!',
-    // DGUploadedImage
+    alertNoChangesTitle: '변경이 없습니다',
+    alertNoChangesText: '변경하지 않았습니다',
     popupTitleSelectImage: '이미지 검색하기',
-    // Sign Out
     signOutConfirmTitle: '로그아웃?',
     signOutConfirmText: '로그아웃 하시겠어요?',
     signOutOK: '로그아웃 완료',
-    // Store and Offers
-    headerSearchPlaceholder: '매장명 또는 식품별로 검색하기',
     storePickup: '픽업',
-    storeOpenHours: '영업',
     storeOffers: '구매 가능',
     storeDistance: 'km',
-    storePickupUntil: '픽업 시간 설정',
     itemsAvailable: '개 구매 가능',
-    neighborhoodPickerPlaceholder: '지역(다모고동)으로 검색하기',
     overlaySoldOut: '품절',
-    overlayNoOffers: '재고가 없어요',
     emptyOffersList: '현재 사용중인 필터가있는 상점이 없습니다.',
     storeNoOffersList:
       '모든 메뉴 품절 - 이 매장을 팔로우하면 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!',
     follow: '알림 신청',
     following: '알림 끄기',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
-    addToCart: '',
-    cartBuyNow: '',
-    removeFromCart: '',
-    original: '',
-    salePrice: '할인 금액',
-    offerQtyTotalPrice: 'Total',
-    offerDetailOriginal: '기존가격',
-    offerDetailDiscount: '할인율',
-    storeCart: '',
-    totalPrice: '',
-    orderSummary: '',
-    addMoreItems: '',
-    itemsBelowAreSoldOut: '',
-    subtotal: '',
-    adminFee: '',
-    receiptCode: '',
-    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
-    quantity: '수량',
-    discoverTab: '둘러보기',
-    listTab: '매장목록',
-    mapTab: '지도',
-    likeTab: '즐겨찾기',
-    purchaseTab: '구매',
-    moreTitle: '더보기',
-    searchPlaceholder: '식당, 음식명으로 검색하기',
-    // AllReceipts
     allReceiptsHeader: '모든 영수증 표시하기',
-    itemsSold: '재고 없음',
     purchasedDate: '구매 일자',
     reservedDate: '주문 일자',
     allReceiptsNoItemsText:
       '현재 구매 내역이 없어요. 구매했던 매장(영수증)을 확인할 수 있어요.',
-    notLoggedInReceiptsTitle: '로그인이',
     notLoggedInReceiptsText: '영수증을 확인하려면 로그인이 필요해요!',
-    // QRModal
     qrModalTitle: 'QR코드 스캔하기',
     qrModalText: '아래 QR 코드를 매장 직원에게 보여주고 상품을 교환해주세요',
-    // RatingModal
     ratingModalTitle: '평가',
     ratingModalText: '이 매장은 어땠나요?',
-    // Filter Modal
     filterModalTitle: '필터',
-    fliterModalPickupTimes: '픽업 시간',
     filterModalShowOnly: '표시',
-    filterModalShowFavoritesOnly: '내가 좋아하는 매장만 표시하기',
     filterModalShowOnlyAvailable: '구매 가능한 매장만 표시하기',
     filterModalShowClosestToMe: '현 위치에서 가까운 매장',
-    filterModalShowNeighborhood: '주변에 있는 모든 매장',
     filterOption: {
       REST: '레스토랑',
       GROC: '식료품점',
       COFF: '카페',
       BAKE: '베이커리',
       SHAR: '쉐어인',
-      FARM: 'TRANSLATE ME'
+      FARM: '농장'
     },
     buttonReset: '재설정',
     buttonConfirm: '확인',
-    // Notification Modal
     notificationModalTitle: '픽업 알림',
     notificationModalText: '픽업하기 전 미리 알림을 받을 시간 선택하세요.',
-    // Notification Permission modal
     permissionModalTitle: '위치 정보 허용',
     permissionModalLocation:
       '내 주변에 있는 매장의 새로운 할인 메뉴 등록시 알림받기',
@@ -708,44 +739,21 @@ const lang: {
       '실시간으로 매장의 새로운 할인 메뉴 등록시 알림받기',
     permissionModalLater: '다음에도 변경이 가능해요',
     permissionModalButton: '저장하기',
-    // All Favorites
-    allFavoritesHeader: '즐겨찾기',
     allFavoritesNoItemsText:
       '프로필의 하트를 클릭하여 가장 좋아하는 상점을 추가하세요. 매장에서 새로운 메뉴가 등록되는 즉시 알림을 받을 수 있어요!',
-    notLoggedInFavoritesTitle: '로그인이',
     notLoggedInFavoritesText: '좋아하는 매장을 추가하려면 로그인이 필요해요!',
     customSettingTabLabel: '맞춤 설정',
     nearestStoreTabLabel: '가까운 매장',
-    // Notifications
     notificationsPickedupTitle: '감사해요!',
-    // notificationsPickedupText: "주문해주셔서 감사해요! 이 매장은 어땠나요?",
     notificationsPickedupText: '주문해주셔서 감사해요!',
-    notificationsPickedupButton: '리뷰',
-    notificationsCancelledTitle: '죄송해요',
+    notificationsReviewButton: '리뷰',
     notificationsCancelledText: '현재, 매장 사정상 주문이 취소 됐어요.',
-    notificationsCancelledButton: '주문 취소 확인',
     notificationsNewOfferTitle: '새로운 메뉴 알림!',
     notificationsNewOfferText: '{{0}} 내가 좋아하는 매장의 메뉴가 등록됐어요!',
     notificationsNewOfferButton: '매장 확인하기',
-    // Settings
-    settingsLanguageTitle: '언어',
-    settingsBadPasswordTitle: '비밀번호 오류',
-    settingsBadPasswordText:
-      '변경한 비밀번호에 문제가 있어요. 확인 후 다시 시도해주세요.',
-    // settingsLanguageText: "언어를 다음으로 변경하기 (앱이 다시 시작될 수 있어요.): ",
-    settingsLanguageText: '언어 변경하기:',
     settingsNotificationsTitle: '알림',
     settingsNotificationsEnable: '고객에게 구매 알림 받기',
-    settingsNotificationsMute: '알림 끄기.',
-    // settingsDefaultPickupTitle: "기본 픽업 가능 시간",
-    settingsChangePasswordTitle: '비밀번호 변경하기',
-    settingsChangePasswordText: '최소 6글자 이상으로만 가능해요',
-    settingsChangePasswordOld: '현재 비밀번호',
-    settingsChangePasswordNew: '새로운 비밀번호를 입력하세요',
-    settingsChangePasswordConfirm: '새로운 비밀번호 확인',
-    settingsChangePasswordButton: '비밀번호 저장하기',
     settingsDeleteUser: '회원 탈퇴',
-    // FAQ
     faqQuestion: [
       '‘다모고’란?',
       '안전한 제품들이 맞나요?',
@@ -754,7 +762,6 @@ const lang: {
       '사용자가 얻을 수 있는 식품을 뭔가요?',
       '주문 취소가 가능한가요?',
       '구매 가능한 메뉴만 볼 수 있나요?',
-      '타인이 제품을 픽업할 수 있나요?',
       '타인이 제품을 픽업할 수 있나요?'
     ],
     faqAnswer: [
@@ -780,9 +787,7 @@ const lang: {
     howToUse3: '3) 모두에게 윈-윈',
     howToUseAnswer3:
       '신선하고 맛있는 음식을 80%까지 할인된 가격으로 저렴하게 구매할 수 있고, 매장은 매일 신선한 음식을 사용하면서도 추가 매출을 통한 수입을 얻을 수 있어요.\n다모고는, 사용하는 것만으로도 음식물 쓰레기를 줄이고 지구를 보호할 수 있는 ‘윈-윈 서비스’에요.',
-    // Units.
     unitOptions: {
-      // orders: "수량 설정",
       grams: '그램(g)',
       small: '스몰(Small)',
       medium: '미디움(Medium)',
@@ -801,11 +806,9 @@ const lang: {
       sandwiches: '샌드위치',
       custom: '직접입력'
     },
-    // Customer Support
     customerSupportText: '도움이 필요하시면 아래로 연락 부탁드려요:',
     reminderAlertTitle: '잊지 마세요!',
     reminderAlertText: '주문하신 메뉴를 픽업할 시간이에요!',
-    // CodePush Update Dialog
     updateDescriptionPrefix: ' 업데이트 내용: ',
     updateMandatoryContinueButtonLabel: '계속하기',
     updateMandatoryUpdateMessage: '새로운 버전 업데이트 후 사용 가능해요.',
@@ -814,34 +817,270 @@ const lang: {
     updateOptionalUpdateMessage:
       '새로운 버전 업데이트가 가능해요, 지금 설치할까요?',
     updateTitle: '새로운 버전 설치가능!',
-    // Get Directions
     toastMessageInstall: '길찾기를 이용하시려면 {{0}} 앱이 필요해요!',
-    toastMessageAndroid: '길찾기를 이용하시려면 지도 앱을 설치해주세요!',
-    actionSheetCancel: '취소',
     actionSheetKakaoMap: '카카오맵',
     actionSheetNaverMap: '네이버 지도',
     actionSheetTMap: '티맵',
     actionSheetGoogleMap: 'Google 지도',
-    // Time
     Today: '오늘',
     Tomorrow: '내일',
     dayOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
     now: '현재',
     timeIntervalSeparator: '~',
-    //Sign up
     signUpHeader: '회원가입',
     signUpDescription: '회원가입 후 다모고의 서비스를 이용하세요.',
     signUpNamePlaceholder: '홍길동',
     signupButtonText: '회원 가입 및 로그인',
     signUpCheckFullName: '성명이 비면 안 됩니다',
     signUpCheckEmail: '유효한 이메일 주소를 입력하십시오',
+    discoverTab: '둘러보기',
+    listTab: '매장목록',
+    mapTab: '지도',
+    likeTab: '즐겨찾기',
+    purchaseTab: '구매',
+    moreTitle: '더보기',
+    searchPlaceholder: '식당, 음식명으로 검색하기',
+    phoneLoginOption: '핸드폰 번호를 입력해주세요',
+    loginTitle: '인증 완료',
+    loginWithFacebookTitle: '페이스북으로 로그인하기',
+    loginWithGoogleTitle: '구글로 로그인하기',
+    or: '또는',
+    HomeScreenTitle: '구조 시작하기!',
+    HomeScreenSubTitle: '서비스를 선택해주세요',
     getForFree: '무료로 받기',
-    updateForIndonesianPayment:
-      '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.',
-    waitingForPaymentConfirmation: '구매 확인 대기 중'
+    waitingForPaymentConfirmation: '구매 확인 대기 중',
+    locationTitle: '',
+    currentAddress: '',
+    selectCategory: '',
+    backTitle: '',
+    categoryFood: '',
+    categoryNonFood: '',
+    damogoForum: '다모고 커뮤니티',
+    damogoNews: '다모고 소식',
+    categoryCosmetics: '',
+    categoryElectronics: '',
+    categoryFurniture: '',
+    categoryEducation: '',
+    selectedCosmetics: '',
+    selectedElectronics: '',
+    selectedBooks: '',
+    sortByNewest: '',
+    sortByNearest: '',
+    sortByCheapest: '',
+    sortByFavorites: '',
+    maxLocationDistance: '',
+    buttonApply: '',
+    sortByTitle: '',
+    viewStyle: '',
+    priceTitle: '',
+    priceLabels: '',
+    distanceLabels: '',
+    posts: '',
+    followers: '',
+    editProfile: '',
+    selectLanguage: '',
+    shareDamogo: '',
+    help: '',
+    security: '',
+    aboutUs: '',
+    deleteAccount: '',
+    deleteAccountWarning: '',
+    deleteAccountConfirmation: '',
+    profileNamePlaceholder: '',
+    categoryCommunity: '',
+    likes: '',
+    comments: '',
+    createPostHeader: '',
+    createPostPlaceholder: '',
+    addPhoto: '',
+    takePhoto: '',
+    notificationsHeader: '',
+    forumHeader: '',
+    setLocationHeader: '',
+    searchLocationPlaceholder: '',
+    locateMeButton: '',
+    selectArea: '',
+    searchAreaPlaceholder: '',
+    addAreaButton: '',
+    shareItemOfType: '',
+    foodItemDetailsHeader: '',
+    uploadPhotoText: '',
+    addButton: '',
+    uploadPhotoNote: '',
+    foodName: '',
+    foodDescription: '',
+    foodPickupTimePlaceholder: '',
+    pricePlaceholder: '',
+    freeItem: '',
+    postButton: '',
+    foodPostConfirmationText: '',
+    nonFoodItemDetailsHeader: '',
+    itemName: '',
+    categoryTitle: '',
+    categoryHobbiesAndSports: '',
+    categoryClothes: '',
+    categoryAutomotive: '',
+    categoryToy: '',
+    itemDescription: '',
+    itemPickupTime: '',
+    itemPickupTimePlaceholder: '',
+    itemPostConfirmationText: '',
+    pickupItemTime: '',
+    pickupItemLocation: '',
+    followButton: '',
+    viewProfileButton: '',
+    reviewsTitle: '',
+    viewAllButton: '',
+    reportPostButton: '',
+    chatButton: '',
+    chatInputPlaceholder: '',
+    markAsSoldButton: '',
+    buyersListText: '',
+    continueButton: '',
+    rateTitle: '',
+    successConfirmationTitle: '',
+    rateBuyerText: '',
+    feedbackQuestion: '',
+    feedbackCODFriendly: '',
+    feedbackFastResponse: '',
+    feedbackOnTime: '',
+    commentText: '',
+    commentPlaceholder: '',
+    laterButton: '',
+    offersPostedCount: '',
+    closedOffersPostedCount: '',
+    offersPostedList: '',
+    closedOffersPostedList: '',
+    seeReviewsButton: '',
+    allTitle: '',
+    reviewsFromBuyers: '',
+    reviewsFromSellers: '',
+    chatHeader: '',
+    buyersListMessages: '',
+    sellersListMessages: '',
+    markAsSoldText: '',
+    markSoldConfirmationText: '',
+    yesButton: '',
+    reportHeader: '',
+    reportQuestionText: '',
+    reportInappropriatePosts: '',
+    reportSuspiciousBehavior: '',
+    reportProblemsMeeting: '',
+    reportOtherPlaceholder: '',
+    reportButton: '',
+    reportConfirmationMessage: '',
+    usersOffersTitle: '',
+    usersOrdersTitle: '',
+    savedOrdersList: '',
+    addToCart: '장바구니에 담기',
+    removeFromCart: '장바구니에서 빼기',
+    original: '할인 전 가격',
+    salePrice: '할인 금액',
+    offerDetailDiscount: '할인율',
+    storeCart: '장바구니',
+    totalPrice: '총 결제금액',
+    orderSummary: '주문내역 요약',
+    addMoreItems: '메뉴 추가하기',
+    itemsBelowAreSoldOut: '품절된 상품입니다',
+    subtotal: '총 주문금액',
+    adminFee: '서비스 요금',
+    productLimitWarning: 'Only {{0}} {{1}}are available',
+    quantity: '수량',
+    branchStoresTitle: '',
+    categoryRestaurant: '',
+    categoryCafe: '',
+    categoryHotel: '',
+    recentlyAddedStoresTitle: '',
+    navigationOrders: '',
+    categoryWholesaler: '',
+    categoryBakery: '',
+    categoryStreetVendor: '',
+    categoryVegetablesFruits: '',
+    categoryFishery: '',
+    searchHeaderPlaceholder: '',
+    exploreRestaurantsSearchPlaceholder: '',
+    promotionsTitle: '',
+    recommendedRestaurantsTitle: '',
+    sortByVariety: '',
+    sortByRating: '',
+    selectedBranchTitle: '',
+    foodSafetyButton: '',
+    todaysMenuTitle: '',
+    menuItemsCount: '',
+    storeInformationText: '',
+    goToCartButton: '',
+    ordersCount: '',
+    totalText: '',
+    addToCartButton: '',
+    messageStoreButton: '',
+    foodSafetyTitle: '',
+    foodSafetyText: '',
+    storeInformationTitle: '',
+    cartTitle: '',
+    addAnotherOrderTitle: '',
+    shippingMethodTitle: '',
+    byMotorcycle: '',
+    changeButton: '',
+    paymentMethodTitle: '',
+    byCash: '',
+    byCreditCard: '',
+    byOVOCash: '',
+    messageButton: '',
+    selectShippingMethod: '',
+    bySelfPickup: '',
+    byBicycle: '',
+    byCar: '',
+    deliveredByTitle: '',
+    orderStatusTitle: '',
+    statusBeingOrdered: '',
+    statusOnTheWay: '',
+    statusArrived: '',
+    orderNoteTitle: '',
+    motocycleShippingCost: '',
+    paymentMethodText: '',
+    orderReceivedText: '',
+    orderReceivedSwipe: '',
+    feedbackFriendly: '',
+    pickupInstructionsNote1: '',
+    remindMeButton: '',
+    seeMapButton: '',
+    cancelOrderButton: '',
+    pickupInstructionsNote2: '',
+    remainingPickupTime: '',
+    confirmationSwipe: '',
+    pickupInstructionsNote3: '',
+    feedbackFriendlyStaff: '',
+    feedbackGoodProduct: '',
+    feedbackFixedPrices: '',
+    submitButton: '',
+    orderListTitle: '',
+    seeOrderNote: '',
+    historyTitle: '',
+    seeMyReview: '',
+    storeMapTitle: '',
+    searchStorePlaceholder: '',
+    callOutTitle: '',
+    storesFoundListTitle: '',
+    selectVisibleStores: '',
+    notificationsDelete: '',
+    arrayOfMonths: '',
+    timeAgo: '',
+    isSelling: '',
+    postedTimeAgo: '',
+    pickupBeforeTime: '',
+    memberSinceTime: '',
+    hoursTitle: '',
+    daysTitle: '',
+    cartBuyNow: '바로 구매',
+    receiptCode: '영수증 번호',
+    numberOfBranches: '',
+    storeOpenHours: '',
+    branchesNearbyCount: '',
+    availableItemCount: '',
+    notLoggedInTitle: '로그인'
   },
   id: {
-    whatsappSharer: 'Chat WhatsApp untuk mengambil item',
+    whatsappSharer: 'Chat via WhatsApp untuk mengambil item',
     free: 'GRATIS',
     regionPickerTitle: 'Pilih negara kamu dong!',
     indonesiaRegion: 'Indonesia',
@@ -849,7 +1088,6 @@ const lang: {
     linkSNSFacebook: 'https://www.facebook.com/damogoindonesia/',
     linkSNSInstagram: 'https://instagram.com/damogo_id',
     linkWAMe: 'https://wa.me/6281317561379',
-    // General
     alertCancel: 'Batal',
     alertDiscard: 'Hapus',
     alertSave: 'SIMPAN',
@@ -865,7 +1103,6 @@ const lang: {
     currencyFormat: '{{0}}{{1}}',
     koreanWon: '₩',
     indonesianRupiah: 'Rp ',
-    backToQuit: 'Klik sekali lagi deh  untuk menutup aplikasi',
     alertLoginToContinueTitle: 'Login dulu buat lanjut',
     alertLoginToContinueText: 'Login dulu  untuk menggunakan fitur ini.',
     alertServerErrorTitle: 'Maaf!',
@@ -873,15 +1110,6 @@ const lang: {
       'Yah, ada kesalahan teknis di server kami. Coba yaa bentar lagi!',
     alertBadLinkingTitle: 'Link',
     alertBadLinkingText: '{{0}}',
-    alertLocationOffTitle: 'Fitur lokasi mati ya?',
-    alertLocationOffText: 'Tolong aktifkan fitur lokasi di hape kamu deh',
-    alertLocationPermissionTitle: 'Izin menggunakan lokasi',
-    alertLocationPermissionText:
-      'Tolong izinkan kami menggunakan fitur lokasi dan coba lagi !',
-    // Splash
-    logoTagLine: 'Create taste, not waste.',
-    // Login
-    signInText: 'Masuk dengan akun kamu',
     emailLoginEmail: 'Email',
     emailLoginPassword: 'Kata sandi',
     placeholderFullName: 'Nama lengkap',
@@ -889,39 +1117,22 @@ const lang: {
     placeholderPhoneVerification: 'Kode verifikasi',
     placeholderEmail: 'damogo@co.kr',
     emailLoginPasswordPlaceholder: 'Masukkan minimum 8 karakter ya',
-    placeholderConfirm: 'Konfirmasi kata sandi',
-    placeholderAgreements: 'Persetujuan',
-    passwordHint: '* minimum 8 karakter',
-    signupCreateTitle: 'Buat akun baru',
     signupAgreeTerms:
       'Saya telah membaca dan setuju terhadap Kebijakan Penggunaan yang berlaku.',
     signupAgreePrivacy:
       'Saya telah membaca dan setuju terhadap Kebijakan Privasi.',
     signupCheckTitle: 'Cek deh!',
-    signupCheckText: 'ga bisa kosong :( .',
-    signupCheckFullNameTitle: 'Cek nama lengkap kamu',
-    signupCheckPhoneTitle: 'Cek nomor hape',
-    signupCheckEmailTitle: 'Cek email',
     signupCheckPasswordTitle: 'Cek kata sandi',
     signupCheckAgreementsTitle: 'Cek dokumen persetujuan',
     signupPasswordLength: 'Kata sandi yang diinput minimum 8 karakter .',
     signupPasswordMismatch: 'Yah kata sandinya ga sama ☹',
-    signupPasswordLess: 'Kata sandi minimum 8 karakter !',
     signupMustAgree:
       'Kamu harus setuju terhadap Kebijakan Penggunaan dan Kebijakan Privasi untuk membuka akun baru.',
-    signupSuccessTitle: 'SUKSES',
-    signupSuccessText:
-      'Akun kamu sukses dibuat. Kembali ke menu utama dan masuk menggunakan email dan kata sandi ya!',
     signupFailureTitle: 'YAH ERROR ☹',
     signupFailureText: 'Kayaknya ada error deh ☹. Coba lagi ya .',
     forgotPassword: 'Lupa kata sandi?',
     buttonSignin: 'MASUK',
     buttonCreateAccount: 'BUAT AKUN BARU',
-    disclaimer1: 'Dengan membuat akun baru di DamoGO, kamu menyetujui',
-    disclaimer2a: 'terhadap',
-    termsAndConditions: 'Kebijakan Penggunaan',
-    disclaimer2b: 'dan',
-    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Kebijakan Privasi kami',
     phoneLoginAgreement:
       'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
@@ -943,11 +1154,11 @@ const lang: {
     alertLoginErrorText: 'Cek koneksi internet dan coba lagi.',
     emailLoginHeader: 'Masuk dengan email',
     emailLoginDescription: 'Masukkan detail email kamu',
-    phoneLoginHeader: 'Mau rescue\napa kamu hari ini?',
-    phoneLoginDescription: 'Daftar dulu yuk sebagai #rekandamogo.',
+    phoneLoginHeader: 'Mau rescue\napa kamu \\nhari ini?',
+    phoneLoginDescription:
+      '_Daftar=bold_ dulu yuk sebagai _#rekandamogo=bold=color_',
     phoneLoginCountryPlaceholder:
       'Cari negara berdasarkan nama atau kode nomor',
-    // Fogot Password
     alertEmptyEmail: 'Masukkan alamat email kamu ya!',
     alertContactUs:
       'Ada masalah ya ? Cus hubungi kita langsung di cs@damogo.co.kr!',
@@ -955,26 +1166,20 @@ const lang: {
     alertSentEmail: 'Email berhasil terkirim!',
     alertSentEmailText: 'Cek inbox email kamu ya!',
     alertErrorEmail: 'Yaaah,, error  :( Coba lagi yuk!',
-    // Homescreen
     damogoPlusDescription:
-      'Bagikan makanan gratis danbarang bukan makanan dengantetanggamu. Jadilah penerima,atau tangan kedua!',
+      'Punya barang ga terpakai numpuk di gudang atau kamar kamu? Daripada kamu buang, mending dibagi atau dijual lagi yuk!',
     damogoDescription:
-      'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
-    // Carousel
-    slideOneTitle: 'There is so much love \ninside our community!',
+      'Makan hemat dan murah dari restoran, toko roti, kelontong, hingga hotel dengan diskon 90%! Wih serbu cuy!',
+    slideOneTitle: "There's so much love \\nin our community!",
     slideOneText:
-      'Kami percaya banyak orang baik di sekitar kita. \nYuk, tularkan _#semangatberbagi=color_ \nbersama DamoGO.',
-    slideTwoTitle: 'Temukan restoran \nfavoritmu!',
+      'Kami percaya banyak orang baik di sekitar kita. \\nYuk, tularkan _#semangatberbagi=color_ \\nbersama DamoGO.',
+    slideTwoTitle: 'Temukan restoran \\nfavoritmu!',
     slideTwoText:
-      'Pilih makanan di restoran yang kamu suka, \ndan pick up di jam yang telah ditentukan.',
-    slideThreeTitle: 'Terhubung langsung dengan orang-orang di sekitarmu!',
+      'Pilih makanan di restoran yang kamu suka, \\ndan pick up di jam yang telah ditentukan.',
+    slideThreeTitle: 'Terhubung langsung dengan \\norang-orang di sekitarmu!',
     slideThreeText:
-      'Punya barang bekas? makanan yang berlebih? \nBagi atau jual deh melalui aplikasi kami.',
+      'Punya barang bekas? makanan yang berlebih? \\nBagi atau jual deh melalui aplikasi kami.',
     slideDone: 'Selesai',
-    HomeScreenTitle: 'Mulai rescue!',
-    HomeScreenSubTitle: 'Pilihlah salah satu layanan yang terdapat di DamoGO',
-    // SlideDrawer
-    drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profil',
     drawerItemSettings: 'Pengaturan',
     drawerItemCustomerSupport: 'Customer Support',
@@ -982,19 +1187,13 @@ const lang: {
     drawerItemFaq: 'FAQ',
     drawerItemTermsConditions: 'Kebijakan Penggunaan',
     drawerItemSignOut: 'Keluar',
-    drawerItemSignUp: 'Daftar',
     drawerItemAbout: 'Tentang DamoGO',
-    drawerItemPrivacy: 'Kebijakan Privasi',
     drawerItemShare: 'Bagi kita ke temen kamu!',
     shareAppMessage:
       'Eh sob coba deh cek app ini untuk berbagi ke sesama DAN reduce food waste bareng-bareng! \n{{0}}',
     drawerGuestName: 'Guest',
     drawerGuestEmail: 'Masuk atau buat akun baru !',
     drawerSNSTitle: 'Temui kami disini \njuga :',
-    drawerBetaMessage:
-      'Kami terus berusaha untuk update kinerja app ini . Kamu bisa terus menggunakan app untuk rescue makanan tapi sabar ya, kita lagi nyiapin surprise manteb buat kamu kok!',
-    // Offer Details
-    offerDetailsHeader: 'Detail item',
     offerQty: 'Qty:',
     selectQty: 'Pilih Kuantitas',
     alertOrderErrorTitle: 'Coba lagi ',
@@ -1018,15 +1217,9 @@ const lang: {
     offerPickedUpTitle: 'REDEEMED',
     offerPickedUpText: 'Item ini sudah di redeemed {{0}}.',
     offerSoldOutTitle: 'SOLD OUT!',
-    offerPickupPrefix: 'Pick up',
-    offerQtyAndPrice: 'Total: {{0}}x {{1}} = {{2}}',
-    alertBuyButtonTitle: 'Konfirmasi pembelian?',
-    alertBuyButtonText:
-      'Kamu yakin untuk membeli? Jangan LUPA bayar di tempat dulu ya sewaktu pick up.',
     alertBuyProblemTitle: 'Yah ada masalah dengan pembayaran ☹ hiks',
     alertBuyProblemText:
       'Ada masalah saat memproses pembayaran kamu deh. Tolong coba lagi yaa.',
-    // Profile
     placeholderName: 'Nama',
     buttonSaveProfile: 'SIMPAN PROFIL',
     alertChangesMadeTitle: 'Simpan perubahan?',
@@ -1036,88 +1229,50 @@ const lang: {
     alertProfileSavedText: 'Data kamu sudah berhasil tersimpan!',
     alertNoChangesTitle: 'Tidak ada perubahan',
     alertNoChangesText: 'Tidak ada yang diubah :/.',
-    // DGUploadedImage
     popupTitleSelectImage: 'Pilih foto',
-    // Sign Out
     signOutConfirmTitle: 'Keluar?',
     signOutConfirmText: 'kamu yakin ingin keluar?',
     signOutOK: 'KELUAR',
-    // Store and Offers
-    headerSearchPlaceholder:
-      'Cari berdasarkan nama restoran atau jenis makanan',
     storePickup: 'Pick up',
-    storeOpenHours: 'Jam buka',
     storeOffers: 'Offers',
     storeDistance: 'km',
-    storePickupUntil: 'Pick up sampai pukul',
     itemsAvailable: 'tersedia',
-    neighborhoodPickerPlaceholder: 'Proses mencari di sekitar kamu...',
     overlaySoldOut: 'SOLD OUT',
-    overlayNoOffers: 'TIDAK ADA OFFER',
     emptyOffersList:
       'Tidak ada restoran tersedia dengan filter yang kamu set deh huhu ☹.',
     storeNoOffersList:
       'Tidak ada offer tersedia – yu follow restoran ini aja, jaga-jaga pas mereka upload item baru!',
     follow: 'Follow',
-    following: 'Following',
-    donateGoods: 'Berbagi Bersama Untuk Pejuang Kesehatan',
-    addToCart: '',
-    cartBuyNow: '',
-    removeFromCart: '',
-    original: '',
-    salePrice: 'Harga Diskon',
-    offerQtyTotalPrice: 'Total Harga',
-    offerDetailOriginal: 'Original',
-    offerDetailDiscount: 'Diskon',
-    storeCart: '',
-    totalPrice: 'Total harga',
-    orderSummary: 'Rangkuman pesanan',
-    addMoreItems: 'Tambah persanan',
-    itemsBelowAreSoldOut: '',
-    subtotal: '',
-    adminFee: '',
-    receiptCode: '',
-    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
-    quantity: 'Kuantitas',
-    // AllReceipts
+    following: 'Mengikuti',
+    donateGoods: 'Bergabung menjadi Mitra DamoGO!',
     allReceiptsHeader: 'Semua histori pembayaran',
-    itemsSold: 'Terjual',
     purchasedDate: 'Tanggal Penjualan',
     reservedDate: 'Tanggal pemesanan',
     allReceiptsNoItemsText:
       'Tidak ada penjualan tercatat . Saat melakukan pembelian, nota pembayaran kamu akan muncul disini.',
-    notLoggedInReceiptsTitle: 'Masuk',
     notLoggedInReceiptsText: 'Masuk dulu untuk melihat nota pembayaran!',
-    // QRModal
     qrModalTitle: 'Scan kode QR',
     qrModalText:
       'Tunjukkan kode QR di bawah ini kepada pemilik gerai untuk mengambil itemnya ya.',
-    // RatingModal
     ratingModalTitle: 'Rating',
     ratingModalText:
       'Gimana pengalaman kamu dengan gerai ini? Tolong di rate ya',
-    // Filter Modal
-    filterModalTitle: 'FILTER',
-    fliterModalPickupTimes: 'Waktu untuk pick up',
-    filterModalShowOnly: 'TRANSLATE ME',
-    filterModalShowFavoritesOnly: 'Lihat gerai favorit',
+    filterModalTitle: 'Filter',
+    filterModalShowOnly: 'Hanya perlihatkan',
     filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
     filterModalShowClosestToMe: 'Lihat gerai terdekat',
-    filterModalShowNeighborhood: 'Cari berdasar alamat',
     filterOption: {
       REST: 'RESTORAN',
       GROC: 'SWALAYAN',
       COFF: 'KAFE',
       BAKE: 'TOKO ROTI',
       SHAR: 'SHARER',
-      FARM: 'TRANSLATE ME'
+      FARM: 'FARM'
     },
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
-    // Notification Modal
     notificationModalTitle: 'Notifikasi pick up',
     notificationModalText: 'Set waktu untuk mendapatkan notifikasi pick up',
-    // Notification Permission modal
     permissionModalTitle:
       'Biar DamoGO makin manteb, kita butuh aktifin fitur ini',
     permissionModalLocation:
@@ -1126,46 +1281,23 @@ const lang: {
       'Dapatkan notifikasi realtime saat restoran upload item baru!',
     permissionModalLater: 'Bisa dirubah nanti juga kok !',
     permissionModalButton: 'Simpan',
-    // All Favorites
-    allFavoritesHeader: 'Favorit',
     allFavoritesNoItemsText:
       'Tambahkan sebagai gerai favorit kamu dengan klik tombol hati di profil mereka deh! Dapatkan notifikasi langsung sewaktu mereka upload item baru!',
-    notLoggedInFavoritesTitle: 'Masuk',
     notLoggedInFavoritesText: 'Masuk untuk menambah restoran favorit disini!',
     customSettingTabLabel: 'Pengaturan Custom',
     nearestStoreTabLabel: 'Gerai terdekat',
-    // Notifications
     notificationsPickedupTitle: 'Makasih !',
-    // notificationsPickedupText: "Ecieh yang habis ambil pesanannya! Mau meninggalkan review untuk pemilik item?",
     notificationsPickedupText: 'Makasih sudah ambil pemesanannya !',
-    notificationsPickedupButton: 'REVIEW',
-    notificationsCancelledTitle: 'Yah, maaf !',
+    notificationsReviewButton: 'REVIEW',
     notificationsCancelledText:
       'Mohon maaf, tapi order kamu sudah di cancel oleh pemilik gerai.',
-    notificationsCancelledButton: 'REVIEW',
     notificationsNewOfferTitle: 'Offer baru!',
     notificationsNewOfferText: '{{0}} baru aja upload item baru nih!',
     notificationsNewOfferButton: 'CEK TOKO',
-    // Settings
-    settingsLanguageTitle: 'BAHASA',
-    settingsBadPasswordTitle: 'Error kata sandi',
-    settingsBadPasswordText:
-      'Ada masalah nih saat mengganti passwordnya. Tolong cek kata sandi kamu terus coba lagi ya!',
-    // settingsLanguageText: "Habis ganti bahasa nih butuh restart ulang: ",
-    settingsLanguageText: 'Ganti bahasa ke:',
     settingsNotificationsTitle: 'NOTIFIKASI',
     settingsNotificationsEnable:
       'Nyalakan notifikasi untuk mendapatkan pemberitahuan item baru',
-    settingsNotificationsMute: 'Matikan pemberitahuan notifikasi.',
-    // settingsDefaultPickupTitle: "DEFAULT JAM PICKUP",
-    settingsChangePasswordTitle: 'GANTI KATA SANDI',
-    settingsChangePasswordText: 'Kata sandi minimum 6 karakter',
-    settingsChangePasswordOld: 'Kata sandi lama',
-    settingsChangePasswordNew: 'Kata sandi baru',
-    settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
-    settingsChangePasswordButton: 'SIMPAN KATA SANDI',
     settingsDeleteUser: 'Hapus akun',
-    //FAQ
     faqQuestion: [
       'Apa sih DamoGO itu?',
       'Apakah makanan belum laku aman dikonsumsi?',
@@ -1199,9 +1331,7 @@ const lang: {
     howToUse3: '3. WIN-WIN BUAT SEMUA PIHAK',
     howToUseAnswer3:
       ' Anda menghemat hingga 80% pada makanan lezat, pemilik bisnis mendapatkan penghasilan tambahan, dan kita semua membantu mengurangi limbah makanan dan menyelamatkan planet ini! There is no planet B dude!',
-    // Units.
     unitOptions: {
-      // orders: "Satuan",
       grams: 'Gram',
       small: 'Kecil',
       medium: 'Medium',
@@ -1220,29 +1350,24 @@ const lang: {
       sandwiches: 'Roti(es)',
       custom: 'Tulis sendiri'
     },
-    // Customer Support
     customerSupportText:
       'Untuk mendapatkan bantuan, langsung saja hubungi tim kami di:',
     reminderAlertTitle: 'Pemberitahuan dari DamoGO!',
     reminderAlertText: 'Jangan lupa ambil pemesanannya ',
-    // CodePush Update Dialog
     updateDescriptionPrefix: ' Changes: ',
     updateMandatoryContinueButtonLabel: 'Lanjutkan',
     updateMandatoryUpdateMessage: 'Ada update baru yang harus di install nih.',
     updateOptionalIgnoreButtonLabel: 'Abaikan',
     updateOptionalInstallButtonLabel: 'Install',
-    updateOptionalUpdateMessage: 'Ada update baru nih. Install aja yuk ?',
+    updateOptionalUpdateMessage:
+      'Update baru berhasil ditemukan. Install aja yuk!',
     updateTitle: 'Ada update manteb nih!',
-    // Get Directions
     toastMessageInstall:
       'Tolong install {{0}} fitur ini untuk melanjutkan akses!',
-    toastMessageAndroid: 'Tolong install aplikasi Google Map untuk akses Map !',
-    actionSheetCancel: 'Batal',
     actionSheetKakaoMap: 'KakaoMap',
     actionSheetNaverMap: 'NAVER Map',
     actionSheetTMap: 'T Map',
     actionSheetGoogleMap: 'Google Maps',
-    // Time
     Today: 'Hari ini',
     Tomorrow: 'Besuk',
     dayOfTheWeek: [
@@ -1256,7 +1381,6 @@ const lang: {
     ],
     now: 'Sekarang',
     timeIntervalSeparator: ' - ',
-    //Sign up
     signUpHeader: 'Daftar',
     signUpDescription:
       'Kamu bisa mulai memesan dan follow toko yang kamu suka setelah daftar akun baru ya',
@@ -1264,42 +1388,264 @@ const lang: {
     signupButtonText: 'Daftar dan masuk ke app',
     signUpCheckFullName: 'Nama ga bisa kosong ☹',
     signUpCheckEmail: 'Tolong masukkan email yang valid ',
-    discoverTab: 'Discover',
+    discoverTab: 'Jelajahi',
     listTab: 'List',
     mapTab: 'Peta',
     likeTab: 'Favorit',
     purchaseTab: 'Histori',
     moreTitle: 'Lainnya',
     searchPlaceholder: 'Cari berdasar nama restoran atau item',
+    phoneLoginOption: 'Nomor handphone',
+    loginTitle: 'Masuk',
+    loginWithFacebookTitle: 'Masuk dengan Facebook',
+    loginWithGoogleTitle: 'Login with Google',
+    or: 'Atau',
+    HomeScreenTitle: 'Yuk mulai rescue!',
+    HomeScreenSubTitle: 'Pilih salah satu layanan yang terdapat di DamoGO',
     getForFree: 'Dapatkan Secara Gratis',
-    updateForIndonesianPayment:
-      'Sistem pembayaran saat ini sudah tersedia dalam app! Mohon untuk update versi terbaru di {{0}}.',
-    waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran'
+    waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran',
+    locationTitle: 'Lokasi saat ini',
+    currentAddress: 'Kec. Mertoyudan, Magelang',
+    selectCategory: 'Pilih kategori',
+    backTitle: 'Kembali',
+    categoryFood: 'Makanan',
+    categoryNonFood: 'Bukan Makanan',
+    damogoForum: 'Forum DamoGO',
+    damogoNews: 'Berita DamoGO',
+    categoryCosmetics: 'Kosmetik',
+    categoryElectronics: 'Elektronik',
+    categoryFurniture: 'Furnitur',
+    categoryEducation: 'Buku/Majalah',
+    selectedCosmetics: 'Select Cosmetic',
+    selectedElectronics: 'Pilihan elektronik',
+    selectedBooks: 'Buku',
+    sortByNewest: 'Terbaru',
+    sortByNearest: 'Terdekat',
+    sortByCheapest: 'Termurah',
+    sortByFavorites: 'Terfavorit',
+    maxLocationDistance: 'Maksimal jarak lokasi',
+    buttonApply: 'Terapkan',
+    sortByTitle: 'Urutkan berdasarkan',
+    viewStyle: 'Gaya pencarian',
+    priceTitle: 'Harga',
+    priceLabels: "['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']",
+    distanceLabels: "['500m', '1km', '3km', '5km', '10km']",
+    posts: 'Postingan',
+    followers: 'Pengikut',
+    editProfile: 'Edit Profil',
+    selectLanguage: 'Pilihan bahasa',
+    shareDamogo: 'Bagikan tentang DamoGO',
+    help: 'Bantuan',
+    security: 'Keamanan',
+    aboutUs: 'Tentang kami',
+    deleteAccount: 'Hapus akun',
+    deleteAccountWarning:
+      'Jika anda menghapus akun DamoGO anda, maka\u2028semua data dan riwayat yang tersimpan pada sistem\u2028akan terhapus secara permanen.',
+    deleteAccountConfirmation: 'Apakah anda yakin akan menghapus akun?',
+    profileNamePlaceholder: 'Ubah nama anda',
+    categoryCommunity: 'Komunitas',
+    likes: 'suka',
+    comments: 'komentar',
+    createPostHeader: 'Buat Postingan',
+    createPostPlaceholder: 'Apa yang kamu pikirkan?',
+    addPhoto: 'Tambahkan foto',
+    takePhoto: 'Ambil foto',
+    notificationsHeader: 'Notifikasi',
+    forumHeader: 'Forum',
+    setLocationHeader: 'Atur Jarak Lokasi',
+    searchLocationPlaceholder: 'Cari alamat atau lokasi anda',
+    locateMeButton: 'Lokasi saya saat ini',
+    selectArea: 'Pilih area {{0}} kamu',
+    searchAreaPlaceholder: 'Cari nama batas lokasi',
+    addAreaButton: 'Tambah area',
+    shareItemOfType: 'Pilih jenis barang apa yang akan dibagi:',
+    foodItemDetailsHeader: 'Detail Makanan',
+    uploadPhotoText: 'Kamu harus mengunggah foto',
+    addButton: 'Tambah',
+    uploadPhotoNote: '* Wajib posting minimal 1 foto',
+    foodName: 'Judul makanan',
+    foodDescription: 'Contoh: Saya memasak dengan porsi banyak',
+    foodPickupTimePlaceholder: 'Contoh: Hari ini jam 3 sore',
+    pricePlaceholder: 'Masukkan harga (Rp)',
+    freeItem: 'Gratis',
+    postButton: 'POSTING',
+    foodPostConfirmationText: 'Makanan anda sudah tayang \\ndi DamoGO',
+    nonFoodItemDetailsHeader: 'Detail Barang',
+    itemName: 'Judul barang',
+    categoryTitle: 'Kategori',
+    categoryHobbiesAndSports: 'Hobi & \\nOlahraga',
+    categoryClothes: 'Pakaian',
+    categoryAutomotive: 'Otomotif',
+    categoryToy: 'Mainan',
+    itemDescription: 'Deskripsi',
+    itemPickupTime: 'Waktu penjemputan',
+    itemPickupTimePlaceholder: 'Contoh: Diambil sebelum tanggal dan jam',
+    itemPostConfirmationText: 'Barang anda sudah tayang \\ndi DamoGO',
+    pickupItemTime: 'Waktu pengambilan',
+    pickupItemLocation: 'Lokasi penjual',
+    followButton: 'Ikuti',
+    viewProfileButton: 'Lihat Profil',
+    reviewsTitle: 'Ulasan',
+    viewAllButton: 'Lihat semua',
+    reportPostButton: 'Laporkan postingan Ini',
+    chatButton: 'Mengobrol',
+    chatInputPlaceholder: 'Ketik Pesan...',
+    markAsSoldButton: 'Tandai telah terjual',
+    buyersListText: 'Siapa yang membeli barang anda?',
+    continueButton: 'LANJUT',
+    rateTitle: 'Beri Ulasan',
+    successConfirmationTitle: 'Sukses diterima',
+    rateBuyerText: 'Beri rating pada',
+    feedbackQuestion: 'Apa saja yang kamu sukai?',
+    feedbackCODFriendly: 'COD Ramah',
+    feedbackFastResponse: 'Respon cepat',
+    feedbackOnTime: 'Tepat Waktu',
+    commentText: 'Beri komentar',
+    commentPlaceholder: 'Ketikkan komentar disini...',
+    laterButton: 'Beri nanti',
+    offersPostedCount: 'Diposting',
+    closedOffersPostedCount: 'Diberikan/Terjual',
+    offersPostedList: 'Daftar barang',
+    closedOffersPostedList: 'Sudah diambil',
+    seeReviewsButton: 'Lihat ulasan',
+    allTitle: 'Semua',
+    reviewsFromBuyers: 'Dari Pembeli',
+    reviewsFromSellers: 'Dari Penjual',
+    chatHeader: 'Obrolan',
+    buyersListMessages: 'Pembeli',
+    sellersListMessages: 'Penjual',
+    markAsSoldText: 'Tandai diambil',
+    markSoldConfirmationText:
+      'Apakah anda sudah bertemu dengan\nPembeli ini dan barang anda sudah\nditerima oleh Pembeli ini?',
+    yesButton: 'Ya',
+    reportHeader: 'Pelaporan',
+    reportQuestionText: 'Mengapa anda ingin melaporkan pengguna ini?',
+    reportInappropriatePosts: 'Postingan yang tidak pantas',
+    reportSuspiciousBehavior: 'Perilaku mencurigakan',
+    reportProblemsMeeting: 'Bermasalah ketika bertemu',
+    reportOtherPlaceholder: 'Ketikkan disini ...',
+    reportButton: 'Laporkan',
+    reportConfirmationMessage: 'Laporan anda sudah \\nkami terima',
+    usersOffersTitle: 'Barangmu',
+    usersOrdersTitle: 'Pesananmu',
+    savedOrdersList: 'Disimpan',
+    addToCart: '+ Keranjang',
+    removeFromCart: 'Hapus dari keranjang',
+    original: 'Original',
+    salePrice: 'Harga Diskon',
+    offerDetailDiscount: 'Diskon',
+    storeCart: 'Keranjang Toko',
+    totalPrice: 'Total harga',
+    orderSummary: 'Rangkuman pesanan',
+    addMoreItems: 'Tambah persanan',
+    itemsBelowAreSoldOut: 'Item di bawah ini sudah sold out',
+    subtotal: 'Jumlah total',
+    adminFee: 'Biaya admin',
+    productLimitWarning: 'Only {{0}} {{1}}are available',
+    quantity: 'Kuantitas',
+    branchStoresTitle: 'Cabang Toko',
+    categoryRestaurant: 'Restoran',
+    categoryCafe: 'Cafe',
+    categoryHotel: 'Hotel',
+    recentlyAddedStoresTitle: 'Baru aja bergabung nih!',
+    navigationOrders: 'Pesanan',
+    categoryWholesaler: 'Grosir',
+    categoryBakery: 'Toko Roti',
+    categoryStreetVendor: 'Kaki Lima',
+    categoryVegetablesFruits: 'Buah Sayur',
+    categoryFishery: 'Perikanan',
+    searchHeaderPlaceholder: 'Hari ini mau makan apa?',
+    exploreRestaurantsSearchPlaceholder: 'Restoran apa yang kamu cari?',
+    promotionsTitle: 'Promo termurah!',
+    recommendedRestaurantsTitle: 'Rekomendasi restoran',
+    sortByVariety: 'Menu terbanyak',
+    sortByRating: 'Rating tertinggi',
+    selectedBranchTitle: 'Pilih cabang toko',
+    foodSafetyButton: 'Keamanan makanan',
+    todaysMenuTitle: 'Menu hari ini',
+    menuItemsCount: '{{0}} Menu',
+    storeInformationText: 'Informasi Toko',
+    goToCartButton: 'Lihat keranjang',
+    ordersCount: '{{0}} Pesanan',
+    totalText: 'Total',
+    addToCartButton: 'Pesan langsung',
+    messageStoreButton: 'Taruh keranjang',
+    foodSafetyTitle: 'Informasi Keamanan Makanan',
+    foodSafetyText:
+      "[ 'Makanan harus dimakan atau didinginkan segera', 'Makanan harus didinginkan pada suhu 4 derajat \\nCelcius atau lebih rendah', 'Panaskan kembali makanan hingga di atas 75 derajat \\nCelcius sebelum memakannya', 'Panaskan kembali sup, saus, gravies, kari sampai mendidih', 'Makanan harus dimakan atau didinginkan segera', 'Makanan harus didinginkan pada suhu 4 derajat \\nCelcius atau lebih rendah', 'Panaskan kembali makanan hingga di atas 75 derajat \\nCelcius sebelum memakannya', 'Panaskan kembali sup, saus, gravies, kari sampai mendidih' ]",
+    storeInformationTitle: 'Informasi',
+    cartTitle: 'Keranjang',
+    addAnotherOrderTitle: 'Tambah pesanan',
+    shippingMethodTitle: 'Metode pengiriman',
+    byMotorcycle: 'Sepeda motor',
+    changeButton: 'Ganti',
+    paymentMethodTitle: 'Metode pembayaran',
+    byCash: 'Tunai',
+    byCreditCard: 'Kartu kredit',
+    byOVOCash: 'OVO Cash',
+    messageButton: 'Pesan',
+    selectShippingMethod: 'Pilih metode pengiriman',
+    bySelfPickup: 'Ambil sendiri',
+    byBicycle: 'Sepeda',
+    byCar: 'Mobil',
+    deliveredByTitle: 'Diantar oleh',
+    orderStatusTitle: 'Status pesanan',
+    statusBeingOrdered: 'Sedang \\ndipesan',
+    statusOnTheWay: 'Dalam \\nperjalanan',
+    statusArrived: 'Sampai \\ntujuan',
+    orderNoteTitle: 'Nota pesanan',
+    motocycleShippingCost: 'Ongkir sepeda motor',
+    paymentMethodText: 'Pembayaran',
+    orderReceivedText:
+      'Jika anda sudah menerima barang, harap konfirmasi pesanan Anda',
+    orderReceivedSwipe: 'Swipe kanan untuk Konfirmasi',
+    feedbackFriendly: 'Ramah',
+    pickupInstructionsNote1:
+      'Tunjukkan nota pembayaran ini setelah sampai ke gerai sewaktu pick up ya!',
+    remindMeButton: 'Ingatkan saya',
+    seeMapButton: 'Lihat Peta',
+    cancelOrderButton: 'BATALKAN PESANAN',
+    pickupInstructionsNote2: 'Ambil di toko dan konfirmasi pesanan Anda',
+    remainingPickupTime: 'Sisa waktu penjemputan',
+    confirmationSwipe: 'Swipe kanan untuk \\nKonfirmasi',
+    pickupInstructionsNote3: 'Hanya staf toko yang dapat mengonfirmasi',
+    feedbackFriendlyStaff: 'Staf Ramah',
+    feedbackGoodProduct: 'Produk bagus',
+    feedbackFixedPrices: 'Harga Pas',
+    submitButton: 'Kirim',
+    orderListTitle: 'Daftar Pesanan',
+    seeOrderNote: 'Lihat Nota',
+    historyTitle: 'Riwayat',
+    seeMyReview: 'Lihat ulasan saya',
+    storeMapTitle: 'Peta Toko',
+    searchStorePlaceholder: 'Cari alamat atau lokasi',
+    callOutTitle: 'Toko Ganda',
+    storesFoundListTitle: 'Toko yang ditemukan',
+    selectVisibleStores: 'Pilih toko apa saja yang terlihat',
+    notificationsDelete: 'Bersihkan',
+    arrayOfMonths:
+      '[Januari, Februari, Maret, April, Mei, Juni, Juli, Agustus, September, Oktober, November, Desember]',
+    timeAgo: '{{0}} {{1}} yang lalu',
+    isSelling: '{{0}} menjual',
+    postedTimeAgo: 'Ditambahkan {{0}} jam yang lalu',
+    pickupBeforeTime: 'Hari ini sebelum jam {{0}} sore',
+    memberSinceTime: 'Anggota sejak {{0}}{{1}}{{2}}',
+    hoursTitle: 'jam',
+    daysTitle: 'hari',
+    cartBuyNow: 'Beli',
+    receiptCode: 'Nota pembayaran',
+    numberOfBranches: '{{0}} Toko',
+    storeOpenHours: 'Sekarang - {{0}}',
+    branchesNearbyCount: '{{0}} cabang didekatmu',
+    availableItemCount: '{{0}} tersedia',
+    notLoggedInTitle: 'Login'
   }
 }
 
 export default lang
 export type SimpleKey =
-  | 'koreanWon'
-  | 'indonesianRupiah'
-  | 'timeIntervalSeparator'
-  | 'now'
-  | 'Today'
-  | 'Tomorrow'
-  | 'emailLoginDescription'
-  | 'emailLoginHeader'
-  | 'emailLoginEmail'
-  | 'emailLoginPassword'
-  | 'phoneLoginHeader'
-  | 'phoneLoginDescription'
-  | 'phoneLoginCountryPlaceholder'
-  | 'signUpHeader'
-  | 'signUpDescription'
-  | 'signUpNamePlaceholder'
-  | 'signupButtonText'
-  | 'signUpCheckFullName'
-  | 'signUpCheckEmail'
-  | 'phoneLoginResendOTP'
+  | 'whatsappSharer'
+  | 'free'
   | 'regionPickerTitle'
   | 'indonesiaRegion'
   | 'koreaRegion'
@@ -1319,57 +1665,39 @@ export type SimpleKey =
   | 'dateFormat'
   | 'timeFormat'
   | 'currencyFormat'
-  | 'backToQuit'
+  | 'koreanWon'
+  | 'indonesianRupiah'
   | 'alertLoginToContinueTitle'
   | 'alertLoginToContinueText'
   | 'alertServerErrorTitle'
   | 'alertServerErrorText'
   | 'alertBadLinkingTitle'
   | 'alertBadLinkingText'
-  | 'alertLocationOffTitle'
-  | 'alertLocationOffText'
-  | 'alertLocationPermissionTitle'
-  | 'alertLocationPermissionText'
-  | 'logoTagLine'
-  | 'signInText'
+  | 'emailLoginEmail'
+  | 'emailLoginPassword'
   | 'placeholderFullName'
   | 'placeholderPhone'
   | 'placeholderPhoneVerification'
   | 'placeholderEmail'
   | 'emailLoginPasswordPlaceholder'
-  | 'placeholderConfirm'
-  | 'placeholderAgreements'
-  | 'passwordHint'
-  | 'signupCreateTitle'
   | 'signupAgreeTerms'
   | 'signupAgreePrivacy'
   | 'signupCheckTitle'
-  | 'signupCheckText'
-  | 'signupCheckFullNameTitle'
-  | 'signupCheckPhoneTitle'
-  | 'signupCheckEmailTitle'
   | 'signupCheckPasswordTitle'
   | 'signupCheckAgreementsTitle'
   | 'signupPasswordLength'
   | 'signupPasswordMismatch'
-  | 'signupPasswordLess'
   | 'signupMustAgree'
-  | 'signupSuccessTitle'
-  | 'signupSuccessText'
   | 'signupFailureTitle'
   | 'signupFailureText'
   | 'forgotPassword'
   | 'buttonSignin'
   | 'buttonCreateAccount'
-  | 'disclaimer1'
-  | 'disclaimer2a'
-  | 'termsAndConditions'
-  | 'disclaimer2b'
-  | 'disclaimer2c'
   | 'privacyPolicy'
   | 'phoneLoginAgreement'
   | 'signupWith'
   | 'phoneLoginSendOTP'
+  | 'phoneLoginResendOTP'
   | 'verifyPhonePlease'
   | 'wrongPhoneNumber'
   | 'viewWithoutLogin'
@@ -1381,12 +1709,19 @@ export type SimpleKey =
   | 'alertBadLoginText'
   | 'alertLoginErrorTitle'
   | 'alertLoginErrorText'
+  | 'emailLoginHeader'
+  | 'emailLoginDescription'
+  | 'phoneLoginHeader'
+  | 'phoneLoginDescription'
+  | 'phoneLoginCountryPlaceholder'
   | 'alertEmptyEmail'
   | 'alertContactUs'
   | 'contactUs'
   | 'alertSentEmail'
   | 'alertSentEmailText'
   | 'alertErrorEmail'
+  | 'damogoPlusDescription'
+  | 'damogoDescription'
   | 'slideOneTitle'
   | 'slideOneText'
   | 'slideTwoTitle'
@@ -1394,9 +1729,6 @@ export type SimpleKey =
   | 'slideThreeTitle'
   | 'slideThreeText'
   | 'slideDone'
-  | 'HomeScreenTitle'
-  | 'HomeScreenSubTitle'
-  | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
   | 'drawerItemSettings'
   | 'drawerItemCustomerSupport'
@@ -1404,18 +1736,12 @@ export type SimpleKey =
   | 'drawerItemFaq'
   | 'drawerItemTermsConditions'
   | 'drawerItemSignOut'
-  | 'drawerItemSignUp'
   | 'drawerItemAbout'
-  | 'drawerItemPrivacy'
   | 'drawerItemShare'
   | 'shareAppMessage'
   | 'drawerGuestName'
   | 'drawerGuestEmail'
   | 'drawerSNSTitle'
-  | 'drawerBetaMessage'
-  | 'damogoPlusDescription'
-  | 'damogoDescription'
-  | 'offerDetailsHeader'
   | 'offerQty'
   | 'selectQty'
   | 'alertOrderErrorTitle'
@@ -1435,10 +1761,6 @@ export type SimpleKey =
   | 'offerPickedUpTitle'
   | 'offerPickedUpText'
   | 'offerSoldOutTitle'
-  | 'offerPickupPrefix'
-  | 'offerQtyAndPrice'
-  | 'alertBuyButtonTitle'
-  | 'alertBuyButtonText'
   | 'alertBuyProblemTitle'
   | 'alertBuyProblemText'
   | 'placeholderName'
@@ -1453,64 +1775,29 @@ export type SimpleKey =
   | 'signOutConfirmTitle'
   | 'signOutConfirmText'
   | 'signOutOK'
-  | 'headerSearchPlaceholder'
   | 'storePickup'
-  | 'storeOpenHours'
   | 'storeOffers'
   | 'storeDistance'
-  | 'storePickupUntil'
   | 'itemsAvailable'
-  | 'neighborhoodPickerPlaceholder'
   | 'overlaySoldOut'
-  | 'overlayNoOffers'
   | 'emptyOffersList'
   | 'storeNoOffersList'
   | 'follow'
   | 'following'
   | 'donateGoods'
-  | 'addToCart'
-  | 'cartBuyNow'
-  | 'removeFromCart'
-  | 'original'
-  | 'salePrice'
-  | 'offerQtyTotalPrice'
-  | 'offerDetailOriginal'
-  | 'offerDetailDiscount'
-  | 'storeCart'
-  | 'totalPrice'
-  | 'orderSummary'
-  | 'addMoreItems'
-  | 'itemsBelowAreSoldOut'
-  | 'subtotal'
-  | 'adminFee'
-  | 'receiptCode'
-  | 'productLimitWarning'
-  | 'quantity'
-  | 'discoverTab'
-  | 'listTab'
-  | 'mapTab'
-  | 'likeTab'
-  | 'purchaseTab'
-  | 'moreTitle'
-  | 'searchPlaceholder'
   | 'allReceiptsHeader'
-  | 'itemsSold'
   | 'purchasedDate'
   | 'reservedDate'
   | 'allReceiptsNoItemsText'
-  | 'notLoggedInReceiptsTitle'
   | 'notLoggedInReceiptsText'
   | 'qrModalTitle'
   | 'qrModalText'
   | 'ratingModalTitle'
   | 'ratingModalText'
   | 'filterModalTitle'
-  | 'fliterModalPickupTimes'
   | 'filterModalShowOnly'
-  | 'filterModalShowFavoritesOnly'
   | 'filterModalShowOnlyAvailable'
   | 'filterModalShowClosestToMe'
-  | 'filterModalShowNeighborhood'
   | 'buttonReset'
   | 'buttonConfirm'
   | 'notificationModalTitle'
@@ -1520,34 +1807,19 @@ export type SimpleKey =
   | 'permissionModalNotifications'
   | 'permissionModalLater'
   | 'permissionModalButton'
-  | 'allFavoritesHeader'
   | 'allFavoritesNoItemsText'
-  | 'notLoggedInFavoritesTitle'
   | 'notLoggedInFavoritesText'
   | 'customSettingTabLabel'
   | 'nearestStoreTabLabel'
   | 'notificationsPickedupTitle'
   | 'notificationsPickedupText'
-  | 'notificationsPickedupButton'
-  | 'notificationsCancelledTitle'
+  | 'notificationsReviewButton'
   | 'notificationsCancelledText'
-  | 'notificationsCancelledButton'
   | 'notificationsNewOfferTitle'
   | 'notificationsNewOfferText'
   | 'notificationsNewOfferButton'
-  | 'settingsLanguageTitle'
-  | 'settingsBadPasswordTitle'
-  | 'settingsBadPasswordText'
-  | 'settingsLanguageText'
   | 'settingsNotificationsTitle'
   | 'settingsNotificationsEnable'
-  | 'settingsNotificationsMute'
-  | 'settingsChangePasswordTitle'
-  | 'settingsChangePasswordText'
-  | 'settingsChangePasswordOld'
-  | 'settingsChangePasswordNew'
-  | 'settingsChangePasswordConfirm'
-  | 'settingsChangePasswordButton'
   | 'settingsDeleteUser'
   | 'aboutDamogo'
   | 'aboutDamogoLegalInfo'
@@ -1568,17 +1840,265 @@ export type SimpleKey =
   | 'updateOptionalUpdateMessage'
   | 'updateTitle'
   | 'toastMessageInstall'
-  | 'toastMessageAndroid'
-  | 'actionSheetCancel'
   | 'actionSheetKakaoMap'
   | 'actionSheetNaverMap'
   | 'actionSheetTMap'
   | 'actionSheetGoogleMap'
-  | 'free'
-  | 'whatsappSharer'
-  | 'updateForIndonesianPayment'
+  | 'Today'
+  | 'Tomorrow'
+  | 'now'
+  | 'timeIntervalSeparator'
+  | 'signUpHeader'
+  | 'signUpDescription'
+  | 'signUpNamePlaceholder'
+  | 'signupButtonText'
+  | 'signUpCheckFullName'
+  | 'signUpCheckEmail'
+  | 'discoverTab'
+  | 'listTab'
+  | 'mapTab'
+  | 'likeTab'
+  | 'purchaseTab'
+  | 'moreTitle'
+  | 'searchPlaceholder'
+  | 'phoneLoginOption'
+  | 'loginTitle'
+  | 'loginWithFacebookTitle'
+  | 'loginWithGoogleTitle'
+  | 'or'
+  | 'HomeScreenTitle'
+  | 'HomeScreenSubTitle'
   | 'getForFree'
   | 'waitingForPaymentConfirmation'
+  | 'locationTitle'
+  | 'currentAddress'
+  | 'selectCategory'
+  | 'backTitle'
+  | 'categoryFood'
+  | 'categoryNonFood'
+  | 'damogoForum'
+  | 'damogoNews'
+  | 'categoryCosmetics'
+  | 'categoryElectronics'
+  | 'categoryFurniture'
+  | 'categoryEducation'
+  | 'selectedCosmetics'
+  | 'selectedElectronics'
+  | 'selectedBooks'
+  | 'sortByNewest'
+  | 'sortByNearest'
+  | 'sortByCheapest'
+  | 'sortByFavorites'
+  | 'maxLocationDistance'
+  | 'buttonApply'
+  | 'sortByTitle'
+  | 'viewStyle'
+  | 'priceTitle'
+  | 'priceLabels'
+  | 'distanceLabels'
+  | 'posts'
+  | 'followers'
+  | 'editProfile'
+  | 'selectLanguage'
+  | 'shareDamogo'
+  | 'help'
+  | 'security'
+  | 'aboutUs'
+  | 'deleteAccount'
+  | 'deleteAccountWarning'
+  | 'deleteAccountConfirmation'
+  | 'profileNamePlaceholder'
+  | 'categoryCommunity'
+  | 'likes'
+  | 'comments'
+  | 'createPostHeader'
+  | 'createPostPlaceholder'
+  | 'addPhoto'
+  | 'takePhoto'
+  | 'notificationsHeader'
+  | 'forumHeader'
+  | 'setLocationHeader'
+  | 'searchLocationPlaceholder'
+  | 'locateMeButton'
+  | 'selectArea'
+  | 'searchAreaPlaceholder'
+  | 'addAreaButton'
+  | 'shareItemOfType'
+  | 'foodItemDetailsHeader'
+  | 'uploadPhotoText'
+  | 'addButton'
+  | 'uploadPhotoNote'
+  | 'foodName'
+  | 'foodDescription'
+  | 'foodPickupTimePlaceholder'
+  | 'pricePlaceholder'
+  | 'freeItem'
+  | 'postButton'
+  | 'foodPostConfirmationText'
+  | 'nonFoodItemDetailsHeader'
+  | 'itemName'
+  | 'categoryTitle'
+  | 'categoryHobbiesAndSports'
+  | 'categoryClothes'
+  | 'categoryAutomotive'
+  | 'categoryToy'
+  | 'itemDescription'
+  | 'itemPickupTime'
+  | 'itemPickupTimePlaceholder'
+  | 'itemPostConfirmationText'
+  | 'pickupItemTime'
+  | 'pickupItemLocation'
+  | 'followButton'
+  | 'viewProfileButton'
+  | 'reviewsTitle'
+  | 'viewAllButton'
+  | 'reportPostButton'
+  | 'chatButton'
+  | 'chatInputPlaceholder'
+  | 'markAsSoldButton'
+  | 'buyersListText'
+  | 'continueButton'
+  | 'rateTitle'
+  | 'successConfirmationTitle'
+  | 'rateBuyerText'
+  | 'feedbackQuestion'
+  | 'feedbackCODFriendly'
+  | 'feedbackFastResponse'
+  | 'feedbackOnTime'
+  | 'commentText'
+  | 'commentPlaceholder'
+  | 'laterButton'
+  | 'offersPostedCount'
+  | 'closedOffersPostedCount'
+  | 'offersPostedList'
+  | 'closedOffersPostedList'
+  | 'seeReviewsButton'
+  | 'allTitle'
+  | 'reviewsFromBuyers'
+  | 'reviewsFromSellers'
+  | 'chatHeader'
+  | 'buyersListMessages'
+  | 'sellersListMessages'
+  | 'markAsSoldText'
+  | 'markSoldConfirmationText'
+  | 'yesButton'
+  | 'reportHeader'
+  | 'reportQuestionText'
+  | 'reportInappropriatePosts'
+  | 'reportSuspiciousBehavior'
+  | 'reportProblemsMeeting'
+  | 'reportOtherPlaceholder'
+  | 'reportButton'
+  | 'reportConfirmationMessage'
+  | 'usersOffersTitle'
+  | 'usersOrdersTitle'
+  | 'savedOrdersList'
+  | 'addToCart'
+  | 'removeFromCart'
+  | 'original'
+  | 'salePrice'
+  | 'offerDetailDiscount'
+  | 'storeCart'
+  | 'totalPrice'
+  | 'orderSummary'
+  | 'addMoreItems'
+  | 'itemsBelowAreSoldOut'
+  | 'subtotal'
+  | 'adminFee'
+  | 'productLimitWarning'
+  | 'quantity'
+  | 'branchStoresTitle'
+  | 'categoryRestaurant'
+  | 'categoryCafe'
+  | 'categoryHotel'
+  | 'recentlyAddedStoresTitle'
+  | 'navigationOrders'
+  | 'categoryWholesaler'
+  | 'categoryBakery'
+  | 'categoryStreetVendor'
+  | 'categoryVegetablesFruits'
+  | 'categoryFishery'
+  | 'searchHeaderPlaceholder'
+  | 'exploreRestaurantsSearchPlaceholder'
+  | 'promotionsTitle'
+  | 'recommendedRestaurantsTitle'
+  | 'sortByVariety'
+  | 'sortByRating'
+  | 'selectedBranchTitle'
+  | 'foodSafetyButton'
+  | 'todaysMenuTitle'
+  | 'menuItemsCount'
+  | 'storeInformationText'
+  | 'goToCartButton'
+  | 'ordersCount'
+  | 'totalText'
+  | 'addToCartButton'
+  | 'messageStoreButton'
+  | 'foodSafetyTitle'
+  | 'foodSafetyText'
+  | 'storeInformationTitle'
+  | 'cartTitle'
+  | 'addAnotherOrderTitle'
+  | 'shippingMethodTitle'
+  | 'byMotorcycle'
+  | 'changeButton'
+  | 'paymentMethodTitle'
+  | 'byCash'
+  | 'byCreditCard'
+  | 'byOVOCash'
+  | 'messageButton'
+  | 'selectShippingMethod'
+  | 'bySelfPickup'
+  | 'byBicycle'
+  | 'byCar'
+  | 'deliveredByTitle'
+  | 'orderStatusTitle'
+  | 'statusBeingOrdered'
+  | 'statusOnTheWay'
+  | 'statusArrived'
+  | 'orderNoteTitle'
+  | 'motocycleShippingCost'
+  | 'paymentMethodText'
+  | 'orderReceivedText'
+  | 'orderReceivedSwipe'
+  | 'feedbackFriendly'
+  | 'pickupInstructionsNote1'
+  | 'remindMeButton'
+  | 'seeMapButton'
+  | 'cancelOrderButton'
+  | 'pickupInstructionsNote2'
+  | 'remainingPickupTime'
+  | 'confirmationSwipe'
+  | 'pickupInstructionsNote3'
+  | 'feedbackFriendlyStaff'
+  | 'feedbackGoodProduct'
+  | 'feedbackFixedPrices'
+  | 'submitButton'
+  | 'orderListTitle'
+  | 'seeOrderNote'
+  | 'historyTitle'
+  | 'seeMyReview'
+  | 'storeMapTitle'
+  | 'searchStorePlaceholder'
+  | 'callOutTitle'
+  | 'storesFoundListTitle'
+  | 'selectVisibleStores'
+  | 'notificationsDelete'
+  | 'arrayOfMonths'
+  | 'timeAgo'
+  | 'isSelling'
+  | 'postedTimeAgo'
+  | 'pickupBeforeTime'
+  | 'memberSinceTime'
+  | 'hoursTitle'
+  | 'daysTitle'
+  | 'cartBuyNow'
+  | 'receiptCode'
+  | 'numberOfBranches'
+  | 'storeOpenHours'
+  | 'branchesNearbyCount'
+  | 'availableItemCount'
+  | 'notLoggedInTitle'
 
 export type ArrayKey = 'dayOfTheWeek' | 'faqQuestion' | 'faqAnswer'
 export type UnitOptions =
