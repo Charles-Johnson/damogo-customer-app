@@ -403,15 +403,21 @@ class OfferDetail extends React.Component<Props, State> {
               this.setState({refreshToggle: !this.state.refreshToggle})
             )
           }}>
-          <Text
-            style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
+          <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
             {itemCount > 0
               ? Config.i18n('removeFromCart')
               : Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.actionBtn]}
+          style={[
+            styles.actionBtn,
+            {
+              backgroundColor: Styles.colors.backgroundWhite,
+              borderWidth: 1,
+              borderColor: Styles.colors.pantone299c
+            }
+          ]}
           onPress={() => {
             if (
               !cartObject[store_id] ||
@@ -433,7 +439,8 @@ class OfferDetail extends React.Component<Props, State> {
               }
             }
           }}>
-          <Text style={[{textAlign: 'center'}]}>
+          <Text
+            style={[{textAlign: 'center', color: Styles.colors.pantone299c}]}>
             {Config.i18n('cartBuyNow')}
           </Text>
         </TouchableOpacity>
@@ -1310,7 +1317,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     minWidth: 200,
     marginTop: scaledSize(20),
-    backgroundColor: '#15B9FF',
+    backgroundColor: Styles.colors.pantone299c,
     borderRadius: 3,
     flex: 1
   }
