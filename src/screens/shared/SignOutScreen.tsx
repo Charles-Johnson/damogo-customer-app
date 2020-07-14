@@ -44,7 +44,7 @@ export default class SignOut extends React.Component<Props, State> {
   }
 
   async componentDidMount() {
-    if (this.props.route.params.forceLogOut) {
+    if (this.props.route.params?.forceLogOut) {
       try {
         Notifications.unsubscribeFromFavorites()
         await Promise.all([
@@ -65,7 +65,10 @@ export default class SignOut extends React.Component<Props, State> {
       // This one works.
       // this.props.navigation.navigate('Login')
       this.props.navigation.dispatch(
-        CommonActions.reset({index: 1, routes: [{name: 'Login'}]})
+        CommonActions.reset({
+          index: 1,
+          routes: [{name: 'Splash', params: {skipCarousel: true}}]
+        })
       )
     } else {
       try {
