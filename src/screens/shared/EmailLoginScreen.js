@@ -205,7 +205,6 @@ class EmailLogin extends React.Component {
   createAccount = () => {
     Config.log(3, 'Login: createAccount.')
     this.props.navigation.navigate('Signup')
-    // TODO: Go to sign up screens.
   }
 
   togglePassword = () =>

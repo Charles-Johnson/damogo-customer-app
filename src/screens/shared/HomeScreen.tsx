@@ -15,6 +15,7 @@ import DGText from 'src/components/DGText'
 import DGNews from 'src/components/DGNews'
 import Bell from '../../../assets/svgs/bell.svg'
 import Forum from '../../../assets/svgs/forum.svg'
+import {ComingSoon} from 'src/components/DGComingSoon'
 
 type HomeScreenNavProp = StackNavigationProp<MainStackParamList, 'HomeScreen'>
 
@@ -24,21 +25,20 @@ type Props = {
 
 const dummyData = [
   {
-    id: 1,
-    title: 'DamoGo, Startup Korea Karya Indonesia',
+    id: '1',
+    title: 'Top 10 Social Impact Startups in Korea',
     image: require('../../../assets/images/noFoodPic.png'),
     description:
-      'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
+      'Korean social impact startup DamoGO is looking to make a difference in the food waste problem...'
   },
   {
-    id: 2,
-    title: 'DamoGo, Indonesia Startup Korea Karya',
+    id: '2',
+    title: 'Making sustainable eating easy with DamoGO',
     image: require('../../../assets/images/noFoodPic.png'),
-    description:
-      'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla provident nihil sed quod.'
+    description: 'DamoGO has seen the potential to do good in the community...'
   },
   {
-    id: 3,
+    id: '3',
     title: 'DamoGo, Startup Indonesia Korea Karya',
     image: require('../../../assets/images/noFoodPic.png'),
     description:
@@ -52,7 +52,6 @@ export default (props: Props) => {
   const c2cPic = Config.images.c2cPic
 
   const {top: paddingTop, bottom: paddingBottom} = useSafeArea()
-
   return (
     <>
       <View
@@ -61,21 +60,33 @@ export default (props: Props) => {
           backgroundColor: Styles.colors.backgroundWhite
         }}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView
+        style={styles.container}
+        bounces={false}
+        showsVerticalScrollIndicator={false}>
         <DGCard style={styles.card}>
           <View style={styles.topPart}>
             <View style={styles.textContainer}>
-              <DGText style={styles.textTitle}>Mulai rescue!</DGText>
+              <DGText style={styles.textTitle}>
+                {Config.i18n('HomeScreenTitle')}
+              </DGText>
               <DGText style={styles.textContent}>
-                Pilihlah salah satu layanan yang terdapat di DamoGO
+                {Config.i18n('HomeScreenSubTitle')}
               </DGText>
             </View>
             <View style={styles.rightTop}>
-              <TouchableOpacity>
-                <Bell style={styles.bell} />
+              <TouchableOpacity style={{aspectRatio: 1}}>
+                <Bell />
               </TouchableOpacity>
-              <TouchableOpacity>
-                <Image style={styles.bowlIcon} source={bowlIcon} />
+              <TouchableOpacity
+                onPress={() => {
+                  props.navigation.navigate('SideDrawer')
+                }}>
+                <Image
+                  style={styles.bowlIcon}
+                  source={bowlIcon}
+                  resizeMode={'contain'}
+                />
               </TouchableOpacity>
             </View>
           </View>
@@ -83,10 +94,20 @@ export default (props: Props) => {
           <TouchableOpacity
             onPress={() => {
               props.navigation.navigate('DamogoPlusNav')
-            }}>
+            }}
+            disabled={
+              !(
+                Config.localConfig.damogoFriends &&
+                Config.remoteConfig.damogoFriends
+              )
+            }>
             <DGHomeScreenMessage
               image={c2cPic}
               damogoPlus={true}
+              activeFeature={
+                Config.localConfig.damogoFriends &&
+                Config.remoteConfig.damogoFriends
+              }
               style={styles.damogoPlus}
               description={Config.i18n('damogoPlusDescription')}
             />
@@ -99,6 +120,7 @@ export default (props: Props) => {
             <DGHomeScreenMessage
               image={b2cPic}
               damogoPlus={false}
+              activeFeature={true}
               style={styles.damogo}
               description={Config.i18n('damogoDescription')}
             />
@@ -106,7 +128,13 @@ export default (props: Props) => {
         </DGCard>
 
         <DGCard>
-          <TouchableOpacity>
+          <TouchableOpacity
+            disabled={
+              !(
+                Config.localConfig.damogoForum &&
+                Config.remoteConfig.damogoForum
+              )
+            }>
             <View style={styles.buttonContainer}>
               <View style={styles.buttonLeft}>
                 <Forum style={styles.forum} />
@@ -115,6 +143,10 @@ export default (props: Props) => {
               <View style={styles.buttonRight}>
                 <DGText style={styles.buttonRightText}>Masuk</DGText>
               </View>
+              {Config.localConfig.damogoForum &&
+              Config.remoteConfig.damogoForum ? null : (
+                <ComingSoon />
+              )}
             </View>
           </TouchableOpacity>
         </DGCard>
@@ -135,6 +167,10 @@ export default (props: Props) => {
                 </TouchableOpacity>
               )}
             />
+            {Config.localConfig.damogoNews &&
+            Config.remoteConfig.damogoNews ? null : (
+              <ComingSoon />
+            )}
           </View>
         </DGCard>
       </ScrollView>
@@ -154,37 +190,34 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.lightGrey
   },
   card: {
-    paddingBottom: 32
+    paddingBottom: 25
   },
   topPart: {
     flexDirection: 'row',
     alignSelf: 'center',
     marginLeft: 10,
-    paddingBottom: 26
+    paddingBottom: 25
   },
   rightTop: {
-    flex: 1,
+    width: 110,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    paddingBottom: 30
-  },
-  bell: {
-    // alignSelf: 'center'
+    paddingBottom: 30,
+    marginLeft: 20
   },
   bowlIcon: {
-    width: 40,
-    height: 40,
+    width: 35,
+    height: 35,
     borderRadius: 20
   },
   textContainer: {
-    width: '70%',
-    paddingTop: 10
+    flex: 1
   },
   textTitle: {
     fontSize: 28,
-    fontWeight: 'bold',
-    lineHeight: 33
+    fontWeight: '500',
+    marginBottom: 5
   },
   textContent: {
     fontSize: 18,
@@ -201,7 +234,7 @@ const styles = StyleSheet.create({
   },
   // Button
   buttonContainer: {
-    marginVertical: 10,
+    marginVertical: 15,
     justifyContent: 'center',
     alignSelf: 'center',
     flexDirection: 'row',
@@ -220,7 +253,8 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   buttonLeftText: {
-    color: Styles.colors.carouselBackground
+    color: Styles.colors.carouselBackground,
+    fontWeight: '500'
   },
   buttonRight: {
     flex: 1,
@@ -235,7 +269,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 15
   },
   buttonRightText: {
-    color: Styles.colors.backgroundWhite
+    color: Styles.colors.backgroundWhite,
+    fontWeight: '500'
   },
   /// News
   newsContainer: {

@@ -28,6 +28,7 @@ build/
 .gradle
 local.properties
 *.iml
+*.hprof
 
 # node.js
 #
@@ -71,3 +72,6 @@ android/vendor
 
 # Google Play API credentials
 google-play.json
+
+# Current backend environment and access keys
+env.json

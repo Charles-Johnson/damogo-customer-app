@@ -18,7 +18,7 @@ import Styles from '../config/Styles'
 import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
-import FilterIcon from '../../assets/svgs/equalizer-line.svg'
+import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
 import {StoreType} from '../damogo-models/utils'
@@ -56,7 +56,7 @@ export default class FilterModal extends React.Component<Props, State> {
     {code: 'GROC', icon: '\uf094'},
     {code: 'COFF', icon: '\uf0f4'},
     {code: 'BAKE', icon: '\uf54e'},
-    {code: 'SHAR', icon: '\uf4be'}
+    {code: 'FARM', icon: '\uf722'}
   ]
 
   // allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.

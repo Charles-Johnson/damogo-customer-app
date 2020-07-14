@@ -28,7 +28,6 @@ export type TabNavRoute =
   | 'StoresMap'
   | 'AllFavorites'
   | 'AllReceipts'
-  | 'More'
 
 type Props<T extends TabNavRoute> = {
   item: Store

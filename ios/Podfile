@@ -5,6 +5,7 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 pod 'Firebase/Core', '~> 6.13.0'  # For react-native-firebase
 pod 'Firebase/Auth', '~> 6.13.0'
 pod 'Firebase/Messaging', '~> 6.13.0'
+pod 'Firebase/RemoteConfig', '~> 6.13.0'
 
 target 'damogoCust' do
   pod 'react-native-geolocation', path: '../node_modules/@react-native-community/geolocation'
@@ -44,6 +45,8 @@ target 'damogoCust' do
   pod 'Google-Maps-iOS-Utils'
   pod 'FBSDKLoginKit'
   pod 'GoogleSignIn', '~> 5.0.2'
+  pod 'MidtransCoreKit'
+  pod 'MidtransKit'
 
 
   target 'damogoCustTests' do

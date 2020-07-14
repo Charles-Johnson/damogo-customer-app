@@ -33,7 +33,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>43</string>
+	<string>48</string>
 	<key>CodePushDeploymentKey</key>
 	<string>0SQ-KOpF7xswmhpii9sS3knlsXA-SyneE_xiV</string>
 	<key>FacebookAppID</key>
@@ -63,6 +63,7 @@
 		<string>fbauth</string>
 		<string>fbauth2</string>
 		<string>fbshareextension</string>
+		<string>gojek</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

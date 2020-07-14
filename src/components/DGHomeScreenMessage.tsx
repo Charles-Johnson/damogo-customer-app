@@ -12,6 +12,7 @@ import {
 import Damogo from '../../assets/svgs/damogo.svg'
 import DGText from './DGText'
 import Styles from '../config/Styles'
+import {ComingSoon} from './DGComingSoon'
 
 export default (
   props: {
@@ -19,25 +20,24 @@ export default (
     image: ImageRequireSource
     damogoPlus: boolean
     description: string
+    activeFeature: boolean
   } & TextProps
 ) => {
   return (
     <View style={[styles.container, props.style]}>
       <Image style={styles.image} source={props.image} />
       <View style={styles.rightContainer}>
-        <View
-          style={
-            props.damogoPlus ? styles.logoContainerPlus : styles.logoContainer
-          }>
+        <View style={styles.logoContainer}>
           <Damogo style={styles.logo} />
           {props.damogoPlus && (
-            <DGText style={[styles.text, styles.textPlus]}>Plus</DGText>
+            <DGText style={[styles.text, styles.textPlus]}>Friends</DGText>
           )}
         </View>
-        <DGText style={[styles.text, props.style]} allowFontScaling={false}>
+        <DGText style={styles.text} allowFontScaling={false}>
           {props.description}
         </DGText>
       </View>
+      {props.activeFeature ? null : <ComingSoon />}
     </View>
   )
 }
@@ -45,39 +45,39 @@ export default (
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    width: '95%',
-    height: 164,
+    height: 160,
     margin: 10,
     borderRadius: 10,
-    justifyContent: 'space-evenly',
-    alignItems: 'center'
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'red'
   },
   rightContainer: {
-    width: '60%'
+    flex: 2,
+    justifyContent: 'flex-start',
+    // backgroundColor: 'red',
+    height: '80%'
   },
   image: {
     flex: 1,
-    width: 100,
-    height: 100,
-    resizeMode: 'contain'
+    resizeMode: 'contain',
+    aspectRatio: 1,
+    marginHorizontal: 20
   },
   logoContainer: {
     flexDirection: 'row',
-    marginBottom: 12
-  },
-  logoContainerPlus: {
-    flexDirection: 'row',
-    marginBottom: 7
+    marginBottom: 10
   },
   logo: {
     marginTop: 5,
     marginRight: 7
   },
   text: {
-    fontFamily: 'GibsonRegular',
-    fontSize: 14,
+    fontSize: 15,
     color: Styles.colors.backgroundWhite,
-    width: '90%'
+    flexWrap: 'wrap',
+    marginRight: 20
+    // width: '80%'
   },
   textPlus: {
     fontSize: 25

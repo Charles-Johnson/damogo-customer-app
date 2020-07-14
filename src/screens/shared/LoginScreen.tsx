@@ -87,9 +87,10 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
 
           await ApiConn.loadFavorites() // Load the user favorites.
 
-          this.setState({requestLoading: false, modal: true}) // resets/goes to mainDrawer thru the modal after clicking save on modal
-
-          this.navigateToHomeNav()
+          this.setState({requestLoading: false, modal: true}, () => {
+            this.navigateToHomeNav()
+            return
+          }) // resets/goes to mainDrawer thru the modal after clicking save on modal
 
           // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
         } else {
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
   withoutLogin: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: scaledSize(14, {maxDiff: 2}),
-    color: Styles.colors.midGrey5
+    color: Styles.colors.midGreyText
   },
   snsTitle: {
     flexDirection: 'row',

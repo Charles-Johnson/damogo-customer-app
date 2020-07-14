@@ -85,7 +85,7 @@ const lang: {
     disclaimer2a: 'to our',
     termsAndConditions: 'Terms of Use',
     disclaimer2b: 'and',
-    disclaimer2c: '',
+    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Privacy Policy',
     phoneLoginAgreement:
       'By creating your DamoGO account, you agree to our _Terms of Use=terms_ and _Privacy Policy=privacy_',
@@ -123,15 +123,15 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: 'Follow',
-    slideOneText:
-      'Click the heart to follow your favorite stores and receive notifications when new offers are available!',
-    slideTwoTitle: 'Confirm Pickup Time',
-    slideTwoText:
-      'Purchase through the app,\nvisit the store within the pickup time!',
-    slideThreeTitle: 'Scan QR code to confirm the order',
-    slideThreeText: 'Show your screen in the store\nand pickup your order!',
+    slideOneTitle: '',
+    slideOneText: '',
+    slideTwoTitle: '',
+    slideTwoText: '',
+    slideThreeTitle: '',
+    slideThreeText: '',
     slideDone: 'Done',
+    HomeScreenTitle: 'TRANSLATE ME',
+    HomeScreenSubTitle: 'TRANSLATE ME',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profile',
@@ -219,6 +219,24 @@ const lang: {
     follow: 'Follow',
     following: 'Following',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
+    addToCart: 'Add to cart',
+    cartBuyNow: 'Buy now',
+    removeFromCart: 'Remove from Cart',
+    original: 'Original',
+    salePrice: 'Sale Price',
+    offerQtyTotalPrice: 'Total',
+    offerDetailOriginal: 'Original',
+    offerDetailDiscount: 'Discount',
+    storeCart: 'Store Cart',
+    totalPrice: 'Total Price',
+    orderSummary: 'Order summary',
+    addMoreItems: 'Add more items',
+    itemsBelowAreSoldOut: 'Items below are sold out',
+    subtotal: 'Subtotal',
+    adminFee: 'Admin Fee',
+    receiptCode: 'Receipt code',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
+    quantity: 'Quantity',
     // AllReceipts
     allReceiptsHeader: 'All Receipts',
     itemsSold: 'Sold',
@@ -248,7 +266,8 @@ const lang: {
       GROC: 'GROCERY',
       COFF: 'COFFEE',
       BAKE: 'BAKERY',
-      SHAR: 'SHARER'
+      SHAR: 'SHARER',
+      FARM: 'FARM'
     },
     buttonReset: 'RESET',
     buttonConfirm: 'CONFIRM',
@@ -302,6 +321,7 @@ const lang: {
     settingsChangePasswordNew: 'New Password',
     settingsChangePasswordConfirm: 'Confirm New Password',
     settingsChangePasswordButton: 'SAVE PASSWORD',
+    settingsDeleteUser: 'Delete account',
     //FAQ
     faqQuestion: [
       'Who is DamoGO?',
@@ -400,7 +420,11 @@ const lang: {
     likeTab: 'Favorites',
     purchaseTab: 'Receipts',
     moreTitle: 'More',
-    searchPlaceholder: 'Search by restaurant or food name'
+    searchPlaceholder: 'Search by restaurant or food name',
+    updateForIndonesianPayment:
+      'Payments can now be made directly in the app. Please update to the latest version in {{0}} to continue.',
+    getForFree: 'GET FOR FREE',
+    waitingForPaymentConfirmation: 'Waiting for payment confirmation'
   },
   ko: {
     whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -451,7 +475,7 @@ const lang: {
     emailLoginEmail: '이메일',
     emailLoginPassword: '비밀번호',
     placeholderFullName: '이름',
-    placeholderPhone: '',
+    placeholderPhone: 'TRANSLATE ME',
     placeholderPhoneVerification: '휴대폰본인인증 발생',
     placeholderEmail: 'damogo@co.kr',
     emailLoginPasswordPlaceholder: '영문+숫자 8자리 비밀번호 입력',
@@ -523,15 +547,15 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: '알림신청',
-    slideOneText:
-      '하트 버튼을 눌러두면, 내가 좋아하는\n매장에서 아이템이 등록되는 즉시\n알림을 받을 수 있어요!',
-    slideTwoTitle: '픽업 시간 확인',
-    slideTwoText:
-      '앱을 통해 먼저 결제하고,\n정해진 픽업시간 안에 방문해주세요!',
-    slideThreeTitle: '주문 완료하기 위해 QR 코드를 스캔하세요',
-    slideThreeText: '매장 방문 후 QR코드를 보여주시고,\n제품을 픽업하세요!',
+    slideOneTitle: '',
+    slideOneText: '',
+    slideTwoTitle: '',
+    slideTwoText: '',
+    slideThreeTitle: '',
+    slideThreeText: '',
     slideDone: '완료',
+    HomeScreenTitle: 'TRANSLATE ME',
+    HomeScreenSubTitle: 'TRANSLATE ME',
     // SlideDrawer
     drawerItemOffersTabs: '구매 가능',
     drawerItemProfile: '프로필',
@@ -615,6 +639,24 @@ const lang: {
     follow: '알림 신청',
     following: '알림 끄기',
     donateGoods: 'Donate Your Home Goods to Our Healthcare Heroes',
+    addToCart: '',
+    cartBuyNow: '',
+    removeFromCart: '',
+    original: '',
+    salePrice: '할인 금액',
+    offerQtyTotalPrice: 'Total',
+    offerDetailOriginal: '기존가격',
+    offerDetailDiscount: '할인율',
+    storeCart: '',
+    totalPrice: '',
+    orderSummary: '',
+    addMoreItems: '',
+    itemsBelowAreSoldOut: '',
+    subtotal: '',
+    adminFee: '',
+    receiptCode: '',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
+    quantity: '수량',
     discoverTab: '둘러보기',
     listTab: '매장목록',
     mapTab: '지도',
@@ -650,7 +692,8 @@ const lang: {
       GROC: '식료품점',
       COFF: '카페',
       BAKE: '베이커리',
-      SHAR: '쉐어인'
+      SHAR: '쉐어인',
+      FARM: 'TRANSLATE ME'
     },
     buttonReset: '재설정',
     buttonConfirm: '확인',
@@ -701,6 +744,7 @@ const lang: {
     settingsChangePasswordNew: '새로운 비밀번호를 입력하세요',
     settingsChangePasswordConfirm: '새로운 비밀번호 확인',
     settingsChangePasswordButton: '비밀번호 저장하기',
+    settingsDeleteUser: '회원 탈퇴',
     // FAQ
     faqQuestion: [
       '‘다모고’란?',
@@ -790,7 +834,11 @@ const lang: {
     signUpNamePlaceholder: '홍길동',
     signupButtonText: '회원 가입 및 로그인',
     signUpCheckFullName: '성명이 비면 안 됩니다',
-    signUpCheckEmail: '유효한 이메일 주소를 입력하십시오'
+    signUpCheckEmail: '유효한 이메일 주소를 입력하십시오',
+    getForFree: '무료로 받기',
+    updateForIndonesianPayment:
+      '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.',
+    waitingForPaymentConfirmation: '구매 확인 대기 중'
   },
   id: {
     whatsappSharer: 'Chat WhatsApp untuk mengambil item',
@@ -873,7 +921,7 @@ const lang: {
     disclaimer2a: 'terhadap',
     termsAndConditions: 'Kebijakan Penggunaan',
     disclaimer2b: 'dan',
-    disclaimer2c: '',
+    disclaimer2c: 'TRANSLATE ME',
     privacyPolicy: 'Kebijakan Privasi kami',
     phoneLoginAgreement:
       'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
@@ -913,16 +961,18 @@ const lang: {
     damogoDescription:
       'Selamatkan kelezatan makanan dari restoran, toko roti, kelontong, dan lainnya! Hemat hingga 90%.',
     // Carousel
-    slideOneTitle: 'Follow gerai yang kamu suka',
+    slideOneTitle: 'There is so much love \ninside our community!',
     slideOneText:
-      'Kamu bisa klik tombol hati untuk follow gerai yang kamu suka, terus dapetin pemberitahuan kalau mereka upload item baru!',
-    slideTwoTitle: 'Pickup kapanpun, sesukamu!',
+      'Kami percaya banyak orang baik di sekitar kita. \nYuk, tularkan _#semangatberbagi=color_ \nbersama DamoGO.',
+    slideTwoTitle: 'Temukan restoran \nfavoritmu!',
     slideTwoText:
-      'Pesan makanan langsung melalui app,\ndan kamu tinggal pickup deh di jam yang udah kamu atur!',
-    slideThreeTitle: 'Cukup scan kode QR saat mengambil pesanan',
+      'Pilih makanan di restoran yang kamu suka, \ndan pick up di jam yang telah ditentukan.',
+    slideThreeTitle: 'Terhubung langsung dengan orang-orang di sekitarmu!',
     slideThreeText:
-      'Tunjukkan screen QR pembayaran kamu di restoran\npada saat pickup pesanan kamu. Simpel!',
+      'Punya barang bekas? makanan yang berlebih? \nBagi atau jual deh melalui aplikasi kami.',
     slideDone: 'Selesai',
+    HomeScreenTitle: 'Mulai rescue!',
+    HomeScreenSubTitle: 'Pilihlah salah satu layanan yang terdapat di DamoGO',
     // SlideDrawer
     drawerItemOffersTabs: 'Offers',
     drawerItemProfile: 'Profil',
@@ -1011,6 +1061,24 @@ const lang: {
     follow: 'Follow',
     following: 'Following',
     donateGoods: 'Berbagi Bersama Untuk Pejuang Kesehatan',
+    addToCart: '',
+    cartBuyNow: '',
+    removeFromCart: '',
+    original: '',
+    salePrice: 'Harga Diskon',
+    offerQtyTotalPrice: 'Total Harga',
+    offerDetailOriginal: 'Original',
+    offerDetailDiscount: 'Diskon',
+    storeCart: '',
+    totalPrice: 'Total harga',
+    orderSummary: 'Rangkuman pesanan',
+    addMoreItems: 'Tambah persanan',
+    itemsBelowAreSoldOut: '',
+    subtotal: '',
+    adminFee: '',
+    receiptCode: '',
+    productLimitWarning: 'Only {{0}} {{1}}are available', //no space in {{1}}are is intentional
+    quantity: 'Kuantitas',
     // AllReceipts
     allReceiptsHeader: 'Semua histori pembayaran',
     itemsSold: 'Terjual',
@@ -1031,7 +1099,7 @@ const lang: {
     // Filter Modal
     filterModalTitle: 'FILTER',
     fliterModalPickupTimes: 'Waktu untuk pick up',
-    filterModalShowOnly: '',
+    filterModalShowOnly: 'TRANSLATE ME',
     filterModalShowFavoritesOnly: 'Lihat gerai favorit',
     filterModalShowOnlyAvailable: 'Lihat gerai yang menyediakan item',
     filterModalShowClosestToMe: 'Lihat gerai terdekat',
@@ -1041,7 +1109,8 @@ const lang: {
       GROC: 'SWALAYAN',
       COFF: 'KAFE',
       BAKE: 'TOKO ROTI',
-      SHAR: 'SHARER'
+      SHAR: 'SHARER',
+      FARM: 'TRANSLATE ME'
     },
     buttonReset: 'ATUR ULANG',
     buttonConfirm: 'KONFIRMASI',
@@ -1095,6 +1164,7 @@ const lang: {
     settingsChangePasswordNew: 'Kata sandi baru',
     settingsChangePasswordConfirm: 'Konfirmasi kata sandi baru',
     settingsChangePasswordButton: 'SIMPAN KATA SANDI',
+    settingsDeleteUser: 'Hapus akun',
     //FAQ
     faqQuestion: [
       'Apa sih DamoGO itu?',
@@ -1200,7 +1270,11 @@ const lang: {
     likeTab: 'Favorit',
     purchaseTab: 'Histori',
     moreTitle: 'Lainnya',
-    searchPlaceholder: 'Cari berdasar nama restoran atau item'
+    searchPlaceholder: 'Cari berdasar nama restoran atau item',
+    getForFree: 'Dapatkan Secara Gratis',
+    updateForIndonesianPayment:
+      'Sistem pembayaran saat ini sudah tersedia dalam app! Mohon untuk update versi terbaru di {{0}}.',
+    waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran'
   }
 }
 
@@ -1320,6 +1394,8 @@ export type SimpleKey =
   | 'slideThreeTitle'
   | 'slideThreeText'
   | 'slideDone'
+  | 'HomeScreenTitle'
+  | 'HomeScreenSubTitle'
   | 'drawerItemOffersTabs'
   | 'drawerItemProfile'
   | 'drawerItemSettings'
@@ -1392,6 +1468,24 @@ export type SimpleKey =
   | 'follow'
   | 'following'
   | 'donateGoods'
+  | 'addToCart'
+  | 'cartBuyNow'
+  | 'removeFromCart'
+  | 'original'
+  | 'salePrice'
+  | 'offerQtyTotalPrice'
+  | 'offerDetailOriginal'
+  | 'offerDetailDiscount'
+  | 'storeCart'
+  | 'totalPrice'
+  | 'orderSummary'
+  | 'addMoreItems'
+  | 'itemsBelowAreSoldOut'
+  | 'subtotal'
+  | 'adminFee'
+  | 'receiptCode'
+  | 'productLimitWarning'
+  | 'quantity'
   | 'discoverTab'
   | 'listTab'
   | 'mapTab'
@@ -1454,6 +1548,7 @@ export type SimpleKey =
   | 'settingsChangePasswordNew'
   | 'settingsChangePasswordConfirm'
   | 'settingsChangePasswordButton'
+  | 'settingsDeleteUser'
   | 'aboutDamogo'
   | 'aboutDamogoLegalInfo'
   | 'howToUse1'
@@ -1481,6 +1576,10 @@ export type SimpleKey =
   | 'actionSheetGoogleMap'
   | 'free'
   | 'whatsappSharer'
+  | 'updateForIndonesianPayment'
+  | 'getForFree'
+  | 'waitingForPaymentConfirmation'
+
 export type ArrayKey = 'dayOfTheWeek' | 'faqQuestion' | 'faqAnswer'
 export type UnitOptions =
   | 'grams'

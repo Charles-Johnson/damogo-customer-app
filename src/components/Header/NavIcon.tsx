@@ -1,0 +1,116 @@
+import React from 'react'
+import {
+  Image,
+  TouchableOpacity,
+  ViewStyle,
+  StyleSheet,
+  View,
+  Text
+} from 'react-native'
+import DGText from '../DGText'
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import Store from 'src/damogo-models/Store'
+
+type Props = {
+  inIcon: string
+  iconClickHandler: () => void
+  right?: null | boolean
+  iconColor?: string
+  showBadge?: boolean
+  store?: Store
+}
+const NavIcon = (props: Props) => {
+  const {
+    inIcon,
+    iconClickHandler,
+    right,
+    iconColor,
+    showBadge = false,
+    store
+  } = props
+  const thisStoreId = store ? store.store_id : null
+  const [badgeCount, setBadgeCount] = React.useState(
+    thisStoreId && Config.getCartObject()[thisStoreId]
+      ? Object.keys(Config.getCartObject()[thisStoreId]).length
+      : 0
+  )
+  const updateBadge = () => {
+    setBadgeCount(
+      thisStoreId && Config.getCartObject()[thisStoreId]
+        ? Object.keys(Config.getCartObject()[thisStoreId]).length
+        : 0
+    )
+  }
+  React.useEffect(() => {
+    Config.addCartListener(updateBadge)
+    return () => {
+      Config.removeCartListener(updateBadge)
+    }
+  }, [])
+
+  let thisIcon = null
+  if (typeof inIcon === 'string') {
+    thisIcon = (
+      <DGText
+        style={[
+          styles.inIconText,
+          {color: iconColor || Styles.colors.headerText}
+        ]}>
+        {inIcon}
+      </DGText>
+    )
+  } else {
+    thisIcon = (
+      <Image style={{width: 20}} resizeMode="contain" source={inIcon} />
+    )
+  }
+
+  // Determine what side to put the icon on.
+  let side: ViewStyle = {left: 0}
+  if (typeof right !== 'undefined' && right !== null && right) {
+    side = {right: 0}
+  } // If on right.
+
+  return (
+    <TouchableOpacity
+      onPress={iconClickHandler}
+      style={{
+        ...styles.iconBtn,
+        ...side
+      }}>
+      {badgeCount !== 0 && showBadge ? (
+        <View
+          style={{
+            position: 'absolute',
+            top: '10%',
+            right: 7,
+            width: 16,
+            height: 16,
+            borderRadius: 10,
+            backgroundColor: Styles.colors.brightRed,
+            zIndex: 999,
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}>
+          <Text style={{color: Styles.colors.textWhite}}>{badgeCount}</Text>
+        </View>
+      ) : null}
+      {thisIcon}
+    </TouchableOpacity>
+  )
+}
+export default NavIcon
+const styles = StyleSheet.create({
+  inIconText: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25,
+    color: Styles.colors.headerText
+  },
+  iconBtn: {
+    height: '100%',
+    width: 60,
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
+})

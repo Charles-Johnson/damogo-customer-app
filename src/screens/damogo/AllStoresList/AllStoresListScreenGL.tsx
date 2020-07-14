@@ -26,11 +26,7 @@ type Variables = {parameters: StoresParameters}
 const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)
-  const [toastVisible, setToastVisible] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
   const backHandler = useRef<Listener | null>(null)
-  const exitAllow = useRef<boolean>(false)
-  const timeOut = useRef<number | undefined>()
 
   const {data, loading, refetch} = useQuery<Data, Variables>(STORES_QUERY, {
     variables: {
@@ -96,15 +92,10 @@ const AllStoresListScreen = (props: Props) => {
       Config.filterSearch = ''
       setRefreshToggle(bool => !bool)
       return true
-    } else if (exitAllow.current) {
-      BackHandler.exitApp()
+    } else {
+      props.navigation.navigate('HomeScreen')
+      return true
     }
-    toast2Seconds()
-    exitAllow.current = true
-    setTimeout(() => {
-      exitAllow.current = false
-    }, 3000)
-    return true
   }
 
   const refreshList = () => {
@@ -116,19 +107,6 @@ const AllStoresListScreen = (props: Props) => {
     refetch().then(({data: refetchData}) => {
       setShowEmpty(refetchData.stores.length < 0)
     })
-  }
-  const toast2Seconds = (message = Config.i18n('backToQuit')) => {
-    if (timeOut.current) {
-      clearTimeout(timeOut.current)
-      setToastMessage('')
-      setToastVisible(false)
-    }
-    setToastMessage(message)
-    setToastVisible(true)
-    timeOut.current = setTimeout(() => {
-      setToastVisible(false)
-      setToastMessage('')
-    }, 2500)
   }
 
   const onTextChange = (inStr: string) => {
@@ -148,9 +126,7 @@ const AllStoresListScreen = (props: Props) => {
         navigation,
         loading,
         refreshToggle,
-        showEmpty,
-        toastVisible,
-        toastMessage
+        showEmpty
       }}
       stores={(data && data.stores) || []}
       onRefresh={refreshList}
