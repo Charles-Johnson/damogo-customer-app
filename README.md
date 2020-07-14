@@ -28,11 +28,11 @@ To install project dependencies:
 
 To switch between production, staging or localhost environment:
 
-- Run from the project root directory e.g. `node build.js` will change the environment to `staging` and ask if you want to build the app(and OS).
-- node build.js `[production|staging|localhost]` `[version]` version is only for production builds.
+- Run from the project root directory e.g. `npx ts-node build.ts` will change the environment to `staging` and ask if you want to build the app(and OS).
+- npx ts-node build.ts `[production|staging|localhost]` `[version]` version is only for production builds.
 - To run on a localhost you will need to setup the damogo-back project and start XAMPP.
 
-- If you didn't run the application from `node build.js` you can run it separately 
+- If you didn't run the application from `npx ts-node build.ts` you can run it separately 
 Run the application:
 - `npm run cleaning`
 - `npm run damogo`

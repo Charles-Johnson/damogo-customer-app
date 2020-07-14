@@ -140,7 +140,15 @@ class DGFirstData extends React.Component<Props> {
     } else {
       newItem = nameSplit[0].trim()
     }
-    newItem += ':' + inOrder.store_id + ':' + inOrder.product_id
+
+    if (Array.isArray(inOrder.offersInCart)) {
+      newItem += ':' + inOrder.store_id
+      if (inOrder.offersInCart.length === 1) {
+        newItem += ':' + inOrder.offersInCart[0].product_id
+      }
+    } else {
+      newItem += ':' + inOrder.store_id + ':' + inOrder.product_id
+    }
 
     const newAmt = '' + (inOrder.total_price || '10')
     const newOrderID = '' + (inOrder.receipt_code || 'abcd1234')

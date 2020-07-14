@@ -19,14 +19,17 @@ import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import {MainStackParamList} from 'src/navigation'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-const {height} = Dimensions.get('window')
+import ArrowRight from '../../../assets/svgs/more-than.svg'
+import ArrowLeft from '../../../assets/svgs/less-than.svg'
+
+const {height, width} = Dimensions.get('window')
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'Carousel'>
 }
 
 const Carousel = (props: Props) => {
-  const scrollRef = React.useRef()
+  const scrollRef = React.useRef() as React.MutableRefObject<ScrollView>
   const [currentIndex, setIndex] = React.useState<number>(0)
 
   const slides = [
@@ -65,6 +68,23 @@ const Carousel = (props: Props) => {
   const onDone = () => {
     props.navigation.navigate('Login')
   }
+
+  const scrollRight = () => {
+    if (currentIndex === 0) {
+      scrollRef.current.scrollTo({x: width})
+    } else {
+      scrollRef.current.scrollTo({x: width * 2})
+    }
+  }
+
+  const scrollLeft = () => {
+    if (currentIndex === 2) {
+      scrollRef.current.scrollTo({x: width})
+    } else {
+      scrollRef.current.scrollTo({x: 0})
+    }
+  }
+
   return (
     <View style={{height: '100%', width: '100%'}}>
       <ScrollView
@@ -72,34 +92,42 @@ const Carousel = (props: Props) => {
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         style={{backgroundColor: 'white'}}
-        onMomentumScrollEnd={setSelectedIndex}
-        ref={scrollRef.current}>
-        {slides.map(({Icon, ...rest}) => (
-          <View key={rest.key} style={[styles.content]}>
-            <View style={styles.imageContainer}>
-              <Icon
-                style={styles.imageIcon}
-                height="100%"
-                width="100%"
-                preserveAspectRatio="none"
-              />
+        onScroll={setSelectedIndex}
+        ref={scrollRef}>
+        {slides.map(({Icon, ...rest}) => {
+          const subtitleArray = rest.text.split('_')
+          return (
+            <View key={rest.key} style={[styles.content]}>
+              <View style={styles.imageContainer}>
+                <Icon
+                  style={styles.imageIcon}
+                  height="100%"
+                  width="100%"
+                  preserveAspectRatio="none"
+                />
+              </View>
+              <View style={styles.textContainer}>
+                <Text style={styles.title}>{rest.title}</Text>
+                <Text style={styles.text}>
+                  {subtitleArray.map(section => {
+                    const [text, color] = section.split('=')
+                    return (
+                      <DGText
+                        key={rest.key + text}
+                        style={{
+                          color: color && Styles.colors.carouselBackground
+                        }}>
+                        {text}
+                      </DGText>
+                    )
+                  })}
+                </Text>
+              </View>
             </View>
-            <View style={styles.textContainer}>
-              <Text style={styles.title}>{rest.title}</Text>
-              <DGText style={styles.text}>{rest.text}</DGText>
-            </View>
-          </View>
-        ))}
+          )
+        })}
       </ScrollView>
-      {currentIndex === length - 1 ? (
-        <View style={styles.doneBtnWrapper}>
-          <TouchableOpacity onPress={onDone} style={styles.doneBtn}>
-            <DGText style={styles.doneBtnText}>
-              {Config.i18n('slideDone')}
-            </DGText>
-          </TouchableOpacity>
-        </View>
-      ) : (
+      <>
         <View style={styles.circleContainer}>
           {toArray(slides.slice(0, length)).map((item, i) => (
             <View
@@ -109,7 +137,37 @@ const Carousel = (props: Props) => {
             />
           ))}
         </View>
-      )}
+        {currentIndex <= 1 && (
+          <>
+            <View style={styles.doneBtnWrapper}>
+              <TouchableOpacity onPress={scrollRight} style={styles.doneBtn}>
+                <ArrowRight />
+              </TouchableOpacity>
+            </View>
+            <View style={[styles.doneBtnWrapper, styles.arrowLeft]}>
+              <TouchableOpacity onPress={scrollLeft} style={styles.doneBtn}>
+                <ArrowLeft />
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
+        {currentIndex === length - 1 && (
+          <>
+            <View style={styles.doneBtnWrapper}>
+              <TouchableOpacity onPress={onDone} style={styles.doneBtn}>
+                <DGText style={styles.doneBtnText}>
+                  {Config.i18n('slideDone')}
+                </DGText>
+              </TouchableOpacity>
+            </View>
+            <View style={[styles.doneBtnWrapper, styles.arrowLeft]}>
+              <TouchableOpacity onPress={scrollLeft} style={styles.doneBtn}>
+                <ArrowLeft />
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
+      </>
     </View>
   )
 }
@@ -127,7 +185,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     width: '100%',
     position: 'absolute',
-    bottom: height > 600 ? scaledSize(100) : scaledSize(85),
+    // bottom: height > 600 ? scaledSize(125) : scaledSize(106),
+    top: height / 1.515,
     flex: 1,
     alignItems: 'center'
   },
@@ -135,18 +194,18 @@ const styles = StyleSheet.create({
     fontFamily: Platform.OS === 'android' ? 'sans-serif' : 'Helvetica',
     fontSize: scaledSize(25, {maxDiff: 10}),
     lineHeight: scaledSize(30, {maxDiff: 10}),
-    fontWeight: '600',
+    fontWeight: 'bold',
     marginTop: 10,
-    marginBottom: 10,
-    color: Styles.colors.medBlue1,
+    marginBottom: scaledSize(25),
     textAlign: 'center'
   },
   text: {
-    fontSize: scaledSize(16, {maxDiff: 4}),
-    lineHeight: scaledSize(26, {maxDiff: 8}),
-    color: Styles.colors.medBlue1,
-    textAlign: 'center',
-    flex: 1
+    width: '90%',
+    color: Styles.colors.midGrey5,
+    lineHeight: scaledSize(24),
+    fontWeight: 'normal',
+    fontSize: scaledSize(18, {minSize: 12}),
+    textAlign: 'center'
   },
   imageContainer: {
     flex: 1,
@@ -168,24 +227,23 @@ const styles = StyleSheet.create({
     width: '100%'
     // height: 20
   },
+  arrowLeft: {
+    left: height > 600 ? scaledSize(22.5) : scaledSize(15),
+    right: undefined,
+    color: Styles.colors.circle
+  },
   doneBtnWrapper: {
     position: 'absolute',
     bottom: height > 600 ? scaledSize(45) : scaledSize(30),
-    width: '100%',
-    alignItems: 'center'
+    right: height > 600 ? scaledSize(22.5) : scaledSize(15)
   },
   doneBtn: {
-    backgroundColor: Styles.colors.medBlue1,
-    borderRadius: scaledSize(8),
-    paddingHorizontal: scaledSize(30),
-    minWidth: scaledSize(150),
     height: scaledSize(35),
     lineHeight: scaledSize(35)
   },
   doneBtnText: {
     fontSize: scaledSize(16),
-    color: '#fff',
-    textAlign: 'center',
+    color: Styles.colors.carouselBackground,
     lineHeight: scaledSize(35)
   },
   circle: {
@@ -193,16 +251,14 @@ const styles = StyleSheet.create({
     height: scaledSize(10, {maxDiff: 2}),
     borderRadius: scaledSize(5, {maxDiff: 1}),
     margin: scaledSize(5, {maxDiff: 1}),
-    borderColor: Styles.colors.medBlue1,
-    borderWidth: 1,
-    backgroundColor: '#fff'
+    backgroundColor: Styles.colors.circle
   },
   activeCircle: {
     width: scaledSize(11, {maxDiff: 2}),
     height: scaledSize(11, {maxDiff: 2}),
     borderRadius: scaledSize(5.5, {maxDiff: 1}),
     margin: scaledSize(5, {maxDiff: 1}),
-    backgroundColor: Styles.colors.medBlue1
+    backgroundColor: Styles.colors.carouselBackground
   },
   button: {
     position: 'relative',

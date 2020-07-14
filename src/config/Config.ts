@@ -11,12 +11,24 @@ import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
-import {envConfig} from '../components/envConfig'
-
+import {envConfig, featureList} from '../components/envConfig'
+import firebase from 'react-native-firebase'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
   receipt_code?: string
 }
+export type StoreCartType = {
+  [productId: number]: number
+}
+
+// CartsDictType = dictionary/object of all store carts
+export type CartsDictType = {
+  [storeId: number]: StoreCartType
+}
+
+// for example if cart = {34: {22: 4}}, then 34 is store id, 22 is product id and the count of that product
+// cart can be empty object if no stores are saved yet
+// similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
 type AllAsyncKeys =
   | 'sessionToken'
@@ -26,6 +38,7 @@ type AllAsyncKeys =
   | 'filters'
   | 'news'
   | 'favoriteIds'
+  | 'cartObject'
 
 class Config {
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
@@ -78,7 +91,8 @@ class Config {
     'mute',
     'filters',
     'news',
-    'favoriteIds'
+    'favoriteIds',
+    'cartObject'
   ]
 
   profile?: Profile
@@ -88,6 +102,7 @@ class Config {
   mute?: string
   news?: string
   favoriteIds: string = ''
+  cartObject: string = ''
 
   // default filters for "reset" buttonandfor initializing config
   // First luanch
@@ -117,6 +132,8 @@ class Config {
   neighborhoodById: {[id: number]: {name_en: string; name_ko?: string}} = {}
   initialCC: string = 'Indonesia'
 
+  remoteConfig: {[feature: string]: boolean} = {}
+  localConfig: {[feature: string]: boolean} = featureList
   notificationNavigation: (() => void) | null = null
 
   // =======================================================================
@@ -126,6 +143,28 @@ class Config {
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
   initializeConfig = (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
+    if (!__DEV__) {
+      this.remoteConfig = this.localConfig
+    } else {
+      firebase
+        .config()
+        .fetch()
+        .then(() => firebase.config().activateFetched())
+        .then(() => firebase.config().getValue('featureList'))
+        .then(data => {
+          this.remoteConfig = JSON.parse(data.val())
+        })
+        .catch(error => {
+          Analytics.trackEvent('ERROR', {
+            'initializeConfig remoteConfig fetch': JSON.stringify(error)
+          })
+          this.remoteConfig = {
+            damogoFriends: false,
+            damogoForum: false,
+            damogoNews: false
+          }
+        })
+    }
 
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
@@ -329,12 +368,89 @@ class Config {
       ]
     )
   }
+
+  // =======================================================================
+  // FAVORITES SORT
+  // =======================================================================
+
   setFavoriteSortIds = (ids: number[]) => {
     this.setToStorage('favoriteIds', JSON.stringify(ids))
   }
   getFavoriteSortIds = () => {
     return this.favoriteIds ? JSON.parse(this.favoriteIds) : []
   }
+
+  // =======================================================================
+  // CART
+  // =======================================================================
+
+  setCartObject = (cart: CartsDictType, onSuccess?: () => void) => {
+    this.setToStorage('cartObject', JSON.stringify(cart)).then(() => {
+      if (typeof onSuccess === 'function') {
+        onSuccess()
+      }
+      this.notifyCartListener()
+    })
+  }
+  getCartObject = (): CartsDictType => {
+    return this.cartObject ? JSON.parse(this.cartObject) : {}
+  }
+  cartListener: (() => void)[] = []
+
+  // Convenience function to add to cartListener. The newListeners should be handlers (functions!).
+  addCartListener = (newListener: () => void) => {
+    this.log(3, 'Config: addCartListener: newListener:', newListener)
+    // Toggle the existence of a listener within the cartListener array.
+    const idxListener = this.cartListener.indexOf(newListener) // Check to see if the newListener is already in the cartListener list.
+    this.log(
+      5,
+      'Config: addCartListener: idxListener:',
+      idxListener,
+      ' cartListener:',
+      this.cartListener
+    )
+
+    if (idxListener === -1) {
+      // If it doesn't exist, add it.
+      const newLen = this.cartListener.push(newListener)
+      return newLen - 1
+    }
+  }
+
+  // Convenience function to remove from cartListener. The newListeners should be handlers (functions!).
+  removeCartListener = (newListener: () => void) => {
+    this.log(
+      3,
+      'Config: removeCartListener: newListener:',
+      newListener,
+      ' cartListener.length:',
+      this.cartListener.length
+    )
+    // Toggle the existence of a listener within the cartListener array.
+    const idxListener = this.cartListener.indexOf(newListener) // Check to see if the newListener is already in the cartListener list.
+    this.log(5, 'Config: removeCartListener: idxListener:', idxListener)
+
+    if (idxListener !== -1) {
+      this.cartListener.splice(idxListener, 1)
+    } // If it doesn't exist, add it.
+    this.log(
+      5,
+      'Config: removeCartListener: END: cartListener.length:',
+      this.cartListener.length
+    )
+  }
+
+  // Convenience function to notify everyone on the cartListener list.
+  notifyCartListener = () => {
+    this.log(3, 'Config: notifycartListener: ')
+    for (let i = 0; i < this.cartListener.length; i++) {
+      if (typeof this.cartListener[i] === 'function') {
+        this.cartListener[i]()
+      }
+    }
+    this.log(5, 'Config: notifycartListener: success')
+  }
+
   logout = () => {
     this.log(3, 'Config: logout.')
 
