@@ -44,7 +44,7 @@ export default class SignOut extends React.Component<Props, State> {
   }
 
   async componentDidMount() {
-    if (this.props.route.params?.forceLogOut) {
+    if (this.props.route.params && this.props.route.params.forceLogOut) {
       try {
         Notifications.unsubscribeFromFavorites()
         await Promise.all([

@@ -46,7 +46,7 @@ export default (props: Props) => {
           'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
         })
         Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
-        if (props.route.params?.skipCarousel) {
+        if (props.route.params && props.route.params.skipCarousel) {
           moveTo('Login', props.navigation)
         } else {
           moveTo('Carousel', props.navigation)
@@ -99,7 +99,7 @@ export default (props: Props) => {
           )
         }
       }
-      if (props.route.params?.skipCarousel) {
+      if (props.route.params && props.route.params.skipCarousel) {
         moveTo('Login', props.navigation)
       } else {
         moveTo('Carousel', props.navigation)
