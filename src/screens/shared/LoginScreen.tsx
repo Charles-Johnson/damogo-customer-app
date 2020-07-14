@@ -87,9 +87,10 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
 
           await ApiConn.loadFavorites() // Load the user favorites.
 
-          this.setState({requestLoading: false, modal: true}) // resets/goes to mainDrawer thru the modal after clicking save on modal
-
-          this.navigateToHomeNav()
+          this.setState({requestLoading: false, modal: true}, () => {
+            this.navigateToHomeNav()
+            return
+          }) // resets/goes to mainDrawer thru the modal after clicking save on modal
 
           // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
         } else {

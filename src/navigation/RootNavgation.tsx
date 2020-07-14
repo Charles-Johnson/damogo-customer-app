@@ -66,7 +66,7 @@ const withNotifications = <R extends MainStackRoute>(
   return component(props)
 }
 export type MainStackParamList = {
-  Splash: {}
+  Splash: {skipCarousel?: boolean}
   Carousel: {}
   Login: {}
   EmailLogin: {}
@@ -123,7 +123,7 @@ export type MainStackParamList = {
   HowToUse: {name: string}
   Faq: {name: string}
   AboutDamogo: {name: string}
-  SignOut: {}
+  SignOut: {forceLogOut?: boolean}
 }
 const MainStack = createStackNavigator<MainStackParamList>()
 

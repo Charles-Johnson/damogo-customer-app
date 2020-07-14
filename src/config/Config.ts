@@ -143,7 +143,7 @@ class Config {
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
   initializeConfig = (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
-    if (!__DEV__) {
+    if (__DEV__) {
       this.remoteConfig = this.localConfig
     } else {
       firebase
