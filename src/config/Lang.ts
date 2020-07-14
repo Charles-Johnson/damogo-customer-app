@@ -218,6 +218,7 @@ const lang: {
     notificationsNewOfferButton: 'OPEN STORE',
     settingsNotificationsTitle: 'NOTIFICATIONS',
     settingsNotificationsEnable: 'Enable notifications for new store offers',
+    settingsDeleteUser: 'Delete account',
     faqQuestion: [
       'Who is DamoGO?',
       'Is the unsold food safe to eat?',
@@ -752,6 +753,7 @@ const lang: {
     notificationsNewOfferButton: '매장 확인하기',
     settingsNotificationsTitle: '알림',
     settingsNotificationsEnable: '고객에게 구매 알림 받기',
+    settingsDeleteUser: '회원 탈퇴',
     faqQuestion: [
       '‘다모고’란?',
       '안전한 제품들이 맞나요?',
@@ -1295,6 +1297,7 @@ const lang: {
     settingsNotificationsTitle: 'NOTIFIKASI',
     settingsNotificationsEnable:
       'Nyalakan notifikasi untuk mendapatkan pemberitahuan item baru',
+    settingsDeleteUser: 'Hapus akun',
     faqQuestion: [
       'Apa sih DamoGO itu?',
       'Apakah makanan belum laku aman dikonsumsi?',
@@ -1817,6 +1820,7 @@ export type SimpleKey =
   | 'notificationsNewOfferButton'
   | 'settingsNotificationsTitle'
   | 'settingsNotificationsEnable'
+  | 'settingsDeleteUser'
   | 'aboutDamogo'
   | 'aboutDamogoLegalInfo'
   | 'howToUse1'
