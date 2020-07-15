@@ -35,6 +35,20 @@ const StoreCartScreen = (props: Props) => {
     storeAndOffers.offers.filter(offer => storeCart[offer.product_id]) || []
   const store = storeAndOffers.store
 
+  const removeOrderedItems = (storeCart: StoreCartType) => {
+    let cartObject = Config.getCartObject()
+    const storeCartObject = cartObject[store.store_id] 
+
+    if(storeCartObject){
+      Object.keys(storeCart).forEach((key: string) => {
+        delete storeCartObject[Number(key)]
+      })
+      if(Object.keys(storeCartObject).length === 0){
+         delete cartObject[store.store_id]
+      }
+        Config.setCartObject(cartObject)
+    }
+  }
   const paymentFailureAlert = () => {
     Alert.alert(
       Config.i18n('alertBuyProblemTitle'),
@@ -111,7 +125,7 @@ const StoreCartScreen = (props: Props) => {
                 'OfferDetail: onKoreanBuy: createPayment: SUCCESS: result:',
                 result
               )
-              buySuccess()
+              buySuccess(storeCart)
             })
             .catch(error => {
               paymentFailureAlert()
@@ -121,7 +135,7 @@ const StoreCartScreen = (props: Props) => {
                 'onKoreanBuy: createPayment': JSON.stringify(error)
               })
               Config.log(
-                1,
+                5,
                 'OfferDetail: onKoreanBuy: createPayment: CATCH: error:',
                 error,
                 typeof error
@@ -145,7 +159,7 @@ const StoreCartScreen = (props: Props) => {
           navigation.navigate('DGFirstData', {
             order: newOrder,
             type: inType,
-            success: buySuccess,
+            success: () => buySuccess(storeCart),
             failure: buyFailure
           })
         }
@@ -192,7 +206,8 @@ const StoreCartScreen = (props: Props) => {
   /** This is called regardless of Dev or Prod. SKIP is for payment only, since we dont have payment,
    * this will be for orders with price 0 or pilot stores.
    * For determining between dev and prod we have different DB*/
-  const onReserveSuccess = (receipt_code: string) => {
+  const onReserveSuccess = (receipt_code: string, storeCart: StoreCartType) => {
+    removeOrderedItems(storeCart)
     setRefreshing(false)
     // getOfferDetail() // Get the info again, and refresh display!
 
@@ -291,7 +306,7 @@ const StoreCartScreen = (props: Props) => {
       .catch(_ => 'failed' as const)
     switch (result) {
       case 'success':
-        buySuccess()
+        buySuccess(storeCart)
         break
       case 'canceled':
         buyCancel()
@@ -339,7 +354,8 @@ const StoreCartScreen = (props: Props) => {
       setRefreshing(false)
     }
   }
-  const buySuccess = () => {
+  const buySuccess = (storeCart: StoreCartType) => {
+    removeOrderedItems(storeCart)
     Config.log(3, 'OfferDetail: buySuccess.')
     Analytics.trackEvent('Buy Success')
     checkFullPaymentAndReload().catch(error => {
@@ -418,7 +434,7 @@ const StoreCartScreen = (props: Props) => {
   }
   const onFreeItemsBuy = (storeCart: StoreCartType) => {
     setRefreshing(true)
-    createOrders(storeCart, buySuccess, () => {
+    createOrders(storeCart, () => buySuccess(storeCart), () => {
       buyFailure()
       orderFailAlert()
     })

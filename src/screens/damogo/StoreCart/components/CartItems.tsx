@@ -53,7 +53,8 @@ const CartItems = ({
             !storeCartProducts.some(p => p.product_id === offer.product_id)
         )) ||
     []
-
+console.log('storeCartProducts ',storeCartProducts);
+console.log('storeCartProductsSoldOut ',storeCartProductsSoldOut);
   const supTotal = storeCartProducts.reduce(
     (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
     0
