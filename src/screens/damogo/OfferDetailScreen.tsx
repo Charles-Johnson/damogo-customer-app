@@ -55,6 +55,7 @@ type OfferDetailNavigation = StackNavigationProp<
 >
 
 type State = {
+  offer_qty: number
   gotOfferDetail: boolean
   displayNotify: boolean
   displayRating: boolean
@@ -81,6 +82,7 @@ class OfferDetail extends React.Component<Props, State> {
   receipts: Receipt[] = []
   showReviewDialog = false
   state = {
+    offer_qty: 1,
     gotOfferDetail: false,
     displayNotify: false,
     displayRating: false,
@@ -319,9 +321,26 @@ class OfferDetail extends React.Component<Props, State> {
       store: {store_id},
       product_id
     } = offer
-    const currentStore = cartObject[store_id] || {}
-    const itemCount = currentStore && currentStore[product_id]
 
+    const onBtnPress = (callback?: () => void) => {
+      if (!cartObject[store_id]) {
+        cartObject[store_id] = {}
+      }
+      if (cartObject[store_id][product_id] === this.state.offer_qty) {
+        if (typeof callback === 'function') {
+          callback()
+        }
+        return // no need to do anything
+      }
+      cartObject[store_id][product_id] = this.state.offer_qty
+
+      Config.setCartObject(cartObject, () => {
+        this.setState({refreshToggle: !this.state.refreshToggle})
+        if (typeof callback === 'function') {
+          callback()
+        }
+      })
+    }
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -353,16 +372,12 @@ class OfferDetail extends React.Component<Props, State> {
             label: Config.i18n('selectQty'),
             value: null
           }}
-          value={itemCount > 0 ? itemCount : null}
+          value={this.state.offer_qty}
           items={allQtys}
           style={pickerSelectStyles}
           onValueChange={itemValue => {
-            if (itemValue !== itemCount && itemValue !== null) {
-              currentStore[product_id] = itemValue
-              const updatedCart = {...cartObject, [store_id]: currentStore}
-              Config.setCartObject(updatedCart, () =>
-                this.setState({refreshToggle: !this.state.refreshToggle})
-              )
+            if (itemValue) {
+              this.setState({offer_qty: itemValue})
             }
           }}
           Icon={() => {
@@ -385,54 +400,21 @@ class OfferDetail extends React.Component<Props, State> {
     lowerBody = (
       <>
         <TouchableOpacity
-          style={[
-            styles.actionBtn,
-            itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
-          ]}
-          onPress={() => {
-            if (itemCount > 0) {
-              delete cartObject[store_id][product_id]
-            } else {
-              if (!cartObject[store_id]) {
-                cartObject[store_id] = {}
-              }
-              cartObject[store_id][product_id] = 1
-            }
-
-            Config.setCartObject(cartObject, () =>
-              this.setState({refreshToggle: !this.state.refreshToggle})
-            )
-          }}>
-          <Text
-            style={[{textAlign: 'center'}, itemCount > 0 && {color: '#fff'}]}>
-            {itemCount > 0
-              ? Config.i18n('removeFromCart')
-              : Config.i18n('addToCart')}
+          style={[styles.actionBtn]}
+          onPress={() => onBtnPress()}>
+          <Text style={[{textAlign: 'center'}]}>
+            {Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.actionBtn]}
-          onPress={() => {
-            if (
-              !cartObject[store_id] ||
-              (cartObject[store_id] && !(cartObject[store_id][product_id] > 0))
-            ) {
-              if (!cartObject[store_id]) {
-                cartObject[store_id] = {}
-              }
-              cartObject[store_id][product_id] = 1
-              Config.setCartObject(cartObject, () => {
-                this.setState({refreshToggle: !this.state.refreshToggle})
-                if (this.navigationParams.type === 'BROWSE') {
-                  this.navigationParams.navigateToCart()
-                }
-              })
-            } else {
+          onPress={() =>
+            onBtnPress(() => {
               if (this.navigationParams.type === 'BROWSE') {
                 this.navigationParams.navigateToCart()
               }
-            }
-          }}>
+            })
+          }>
           <Text style={[{textAlign: 'center'}]}>
             {Config.i18n('cartBuyNow')}
           </Text>
