@@ -76,7 +76,8 @@ class Config {
     b2cPic: require('../../assets/images/B2C.png'),
     c2cPic: require('../../assets/images/C2C.png'),
     foodCategory: require('../../assets/images/food_category.png'),
-    nonfoodCategory: require('../../assets/images/nonfood_category.png')
+    nonfoodCategory: require('../../assets/images/nonfood_category.png'),
+    profilePlaceHolder: require('../../assets/images/profilePlaceholder.png')
   }
 
   // Used by AllStoresList and StoreMaps.
