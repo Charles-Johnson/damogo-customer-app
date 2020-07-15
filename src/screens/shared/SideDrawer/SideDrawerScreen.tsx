@@ -52,7 +52,7 @@ const drawerLabels = {
   AboutDamogo: 'drawerItemAbout',
   SignOut: 'drawerItemSignOut',
   TermsConditions: 'drawerItemTermsConditions',
-  PrivacyPolicy: 'drawerItemPrivacy'
+  PrivacyPolicy: 'privacyPolicy'
 } as const
 
 type Navigation = CompositeNavigationProp<

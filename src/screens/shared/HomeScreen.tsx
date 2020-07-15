@@ -196,7 +196,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'center',
     marginLeft: 10,
-    paddingBottom: 25
+    paddingBottom: 25,
+    paddingTop: 10
   },
   rightTop: {
     width: 110,

@@ -98,7 +98,7 @@ export default class AllReceipts extends React.Component<Props, State> {
   receiptsFocused() {
     if (Config.sessionToken === '') {
       Alert.alert(
-        Config.i18n('notLoggedInReceiptsTitle'),
+        Config.i18n('notLoggedInTitle'),
         Config.i18n('notLoggedInReceiptsText'),
         [
           {
