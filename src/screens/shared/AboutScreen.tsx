@@ -25,9 +25,9 @@ export default (props: {
       <ScrollView>
         <View style={styles.body}>
           <DGText style={styles.bodyText}>{Config.i18n('aboutDamogo')}</DGText>
-          <DGText style={styles.legalInfo}>
+          {/* <DGText style={styles.legalInfo}>
             {Config.i18n('aboutDamogoLegalInfo')}
-          </DGText>
+          </DGText> */}
         </View>
       </ScrollView>
     </View>
