@@ -172,7 +172,7 @@ console.log('storeCartProductsSoldOut ',storeCartProductsSoldOut);
         <View style={styles.container}>
           <View style={styles.textContainer}>
             <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
-            <TouchableOpacity onPress={navigation.goBack}>
+            <TouchableOpacity onPress={() => navigation.navigate('StoreOffers')}>
               <Text style={[styles.boldText, styles.addBtnText]}>
                 {Config.i18n('addMoreItems')}
               </Text>
