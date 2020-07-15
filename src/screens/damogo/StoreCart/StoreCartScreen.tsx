@@ -37,16 +37,16 @@ const StoreCartScreen = (props: Props) => {
 
   const removeOrderedItems = (storeCart: StoreCartType) => {
     let cartObject = Config.getCartObject()
-    const storeCartObject = cartObject[store.store_id] 
+    const storeCartObject = cartObject[store.store_id]
 
-    if(storeCartObject){
+    if (storeCartObject) {
       Object.keys(storeCart).forEach((key: string) => {
         delete storeCartObject[Number(key)]
       })
-      if(Object.keys(storeCartObject).length === 0){
-         delete cartObject[store.store_id]
+      if (Object.keys(storeCartObject).length === 0) {
+        delete cartObject[store.store_id]
       }
-        Config.setCartObject(cartObject)
+      Config.setCartObject(cartObject)
     }
   }
   const paymentFailureAlert = () => {
@@ -434,10 +434,14 @@ const StoreCartScreen = (props: Props) => {
   }
   const onFreeItemsBuy = (storeCart: StoreCartType) => {
     setRefreshing(true)
-    createOrders(storeCart, () => buySuccess(storeCart), () => {
-      buyFailure()
-      orderFailAlert()
-    })
+    createOrders(
+      storeCart,
+      () => buySuccess(storeCart),
+      () => {
+        buyFailure()
+        orderFailAlert()
+      }
+    )
   }
   const refreshOffersAndUpdateNavParam = () => {
     refreshStoreOffers((item: StoreOffersType) => {
