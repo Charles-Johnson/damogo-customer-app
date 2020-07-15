@@ -315,6 +315,8 @@ const lang: {
     or: 'Or',
     HomeScreenTitle: "Let's Start Rescuing!",
     HomeScreenSubTitle: 'Choose our services below',
+    HomeScreenForum: 'DamoGO Forum',
+    HomeScreenNews: 'DamoGO News',
     getForFree: 'GET FOR FREE',
     waitingForPaymentConfirmation: 'Waiting for payment confirmation',
     locationTitle: '',
@@ -847,6 +849,8 @@ const lang: {
     or: '또는',
     HomeScreenTitle: '구조 시작하기!',
     HomeScreenSubTitle: '서비스를 선택해주세요',
+    HomeScreenForum: '다모고 커뮤니티',
+    HomeScreenNews: '다모고 뉴스',
     getForFree: '무료로 받기',
     waitingForPaymentConfirmation: '구매 확인 대기 중',
     locationTitle: '',
@@ -1402,6 +1406,8 @@ const lang: {
     or: 'Atau',
     HomeScreenTitle: 'Yuk mulai rescue!',
     HomeScreenSubTitle: 'Pilih salah satu layanan yang terdapat di DamoGO',
+    HomeScreenForum: 'Forum DamoGO',
+    HomeScreenNews: 'Berita DamoGO',
     getForFree: 'Dapatkan Secara Gratis',
     waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran',
     locationTitle: 'Lokasi saat ini',
@@ -1868,6 +1874,8 @@ export type SimpleKey =
   | 'or'
   | 'HomeScreenTitle'
   | 'HomeScreenSubTitle'
+  | 'HomeScreenForum'
+  | 'HomeScreenNews'
   | 'getForFree'
   | 'waitingForPaymentConfirmation'
   | 'locationTitle'

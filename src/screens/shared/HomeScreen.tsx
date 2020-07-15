@@ -138,10 +138,14 @@ export default (props: Props) => {
             <View style={styles.buttonContainer}>
               <View style={styles.buttonLeft}>
                 <Forum style={styles.forum} />
-                <DGText style={styles.buttonLeftText}>DamoGO Forum</DGText>
+                <DGText style={styles.buttonLeftText}>
+                  {Config.i18n('HomeScreenForum')}
+                </DGText>
               </View>
               <View style={styles.buttonRight}>
-                <DGText style={styles.buttonRightText}>Masuk</DGText>
+                <DGText style={styles.buttonRightText}>
+                  {Config.i18n('loginTitle')}
+                </DGText>
               </View>
               {Config.localConfig.damogoForum &&
               Config.remoteConfig.damogoForum ? null : (
@@ -153,7 +157,9 @@ export default (props: Props) => {
 
         <DGCard>
           <View style={styles.newsContainer}>
-            <DGText style={styles.title}>DamoGO News</DGText>
+            <DGText style={styles.title}>
+              {Config.i18n('HomeScreenNews')}
+            </DGText>
             <FlatList
               horizontal
               data={dummyData}
