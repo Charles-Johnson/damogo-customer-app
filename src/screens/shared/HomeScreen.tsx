@@ -47,7 +47,7 @@ const dummyData = [
 ]
 
 export default (props: Props) => {
-  const bowlIcon = Config.images.bowlIcon
+  const bowlIcon = Config.images.profilePlaceHolder
   const b2cPic = Config.images.b2cPic
   const c2cPic = Config.images.c2cPic
 
