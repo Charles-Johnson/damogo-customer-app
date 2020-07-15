@@ -830,6 +830,9 @@ class OfferDetail extends React.Component<Props, State> {
     const offer = this.offer
     const receipts = this.receipts
     const isBrowse = this.navigationParams.type === 'BROWSE'
+    if (isBrowse) {
+      console.log('navigationParams ', this.navigationParams)
+    }
     let headerName = ''
     let bodyView = null
     // let ratingScore = 0
@@ -917,9 +920,8 @@ class OfferDetail extends React.Component<Props, State> {
                   icon: '\uf07a',
                   onPress: this.navigationParams.navigateToCart,
                   showBadge: true,
-                  store: isBrowse
-                    ? (offer as Offer).store
-                    : this.receipts[0].store
+                  store: (offer as Offer).store,
+                  offers: this.navigationParams.offers
                 }
               : undefined
           }

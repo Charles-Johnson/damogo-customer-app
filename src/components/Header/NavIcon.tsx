@@ -11,6 +11,7 @@ import DGText from '../DGText'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import Store from 'src/damogo-models/Store'
+import {Offer} from 'src/damogo-models'
 
 type Props = {
   inIcon: string
@@ -19,6 +20,7 @@ type Props = {
   iconColor?: string
   showBadge?: boolean
   store?: Store
+  offers?: Offer[]
 }
 const NavIcon = (props: Props) => {
   const {
@@ -27,19 +29,29 @@ const NavIcon = (props: Props) => {
     right,
     iconColor,
     showBadge = false,
+    offers,
     store
   } = props
+
   const thisStoreId = store ? store.store_id : null
-  const [badgeCount, setBadgeCount] = React.useState(
-    thisStoreId && Config.getCartObject()[thisStoreId]
-      ? Object.keys(Config.getCartObject()[thisStoreId]).length
-      : 0
-  )
+  const getCount = () => {
+    const cartObject = Config.getCartObject()
+    const storeCart = cartObject[thisStoreId || 0] || {}
+
+    const storeCartProducts =
+      (Array.isArray(offers) &&
+        offers.filter(offer => storeCart && storeCart[offer.product_id] > 0)) ||
+      []
+    const count = storeCartProducts.reduce(
+      (acc, item) => acc + storeCart[item.product_id],
+      0
+    )
+    return count
+  }
+  const [badgeCount, setBadgeCount] = React.useState(() => getCount())
   const updateBadge = () => {
     setBadgeCount(
-      thisStoreId && Config.getCartObject()[thisStoreId]
-        ? Object.keys(Config.getCartObject()[thisStoreId]).length
-        : 0
+      thisStoreId && Config.getCartObject()[thisStoreId] ? getCount() : 0
     )
   }
   React.useEffect(() => {

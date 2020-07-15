@@ -7,6 +7,7 @@ import {NavigationProp} from '@react-navigation/native'
 import {useSafeArea} from 'react-native-safe-area-context'
 import NavIcon from './NavIcon'
 import Store from 'src/damogo-models/Store'
+import {Offer} from 'src/damogo-models'
 type CustomHeader = {icon: string; onPress: () => void}
 
 const Header = <
@@ -20,6 +21,7 @@ const Header = <
         onPress: () => void
         showBadge?: boolean
         store?: Store
+        offers?: Offer[]
       }
     | undefined
   title?: string
@@ -70,6 +72,7 @@ const Header = <
         iconClickHandler={right.onPress}
         right={true}
         showBadge={right.showBadge}
+        offers={right.offers}
         store={right.store}
       />
     )

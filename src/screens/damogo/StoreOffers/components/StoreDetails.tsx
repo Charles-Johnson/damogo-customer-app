@@ -34,7 +34,8 @@ const StoreDetails = ({
         renderItem={item =>
           storeAndOffers ? (
             <StoreListItem
-              store_id={''}
+              store_id={0}
+              offers={offers}
               inItem={item}
               pickupSchedule={storeAndOffers.offers_pickup_schedule[item.index]}
               store={storeAndOffers.store}
