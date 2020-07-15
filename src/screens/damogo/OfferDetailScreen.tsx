@@ -398,16 +398,21 @@ class OfferDetail extends React.Component<Props, State> {
     let notifyBell = null
 
     lowerBody = (
-      <>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between'
+        }}>
         <TouchableOpacity
           style={[styles.actionBtn]}
           onPress={() => onBtnPress()}>
-          <Text style={[{textAlign: 'center'}]}>
+          <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
             {Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
+        <View style={{width: 20}} />
         <TouchableOpacity
-          style={[styles.actionBtn]}
+          style={[styles.actionBtn, styles.actionBtnBuy]}
           onPress={() =>
             onBtnPress(() => {
               if (this.navigationParams.type === 'BROWSE') {
@@ -415,11 +420,12 @@ class OfferDetail extends React.Component<Props, State> {
               }
             })
           }>
-          <Text style={[{textAlign: 'center'}]}>
+          <Text
+            style={[{textAlign: 'center', color: Styles.colors.pantone299c}]}>
             {Config.i18n('cartBuyNow')}
           </Text>
         </TouchableOpacity>
-      </>
+      </View>
     )
 
     let unitText = ''
@@ -1290,11 +1296,16 @@ const styles = StyleSheet.create({
   actionBtn: {
     paddingVertical: 15,
     paddingHorizontal: 20,
-    minWidth: 200,
+    minWidth: 150,
     marginTop: scaledSize(20),
     backgroundColor: Styles.colors.pantone299c,
     borderRadius: 3,
-    flex: 1
+    flexBasis: '40%'
+  },
+  actionBtnBuy: {
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderWidth: 1,
+    borderColor: Styles.colors.pantone299c
   }
 })
 
