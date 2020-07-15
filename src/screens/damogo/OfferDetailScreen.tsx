@@ -509,7 +509,7 @@ class OfferDetail extends React.Component<Props, State> {
               <DGText style={styles.pickupText}>
                 {offer.store.store_type === 'SHAR'
                   ? Config.i18n('whatsappSharer')
-                  : Config.i18n('offerPickupPrefix') +
+                  : Config.i18n('storePickup') +
                     ' ' +
                     displayScheduledTime(
                       pickupSchedule,
@@ -618,7 +618,7 @@ class OfferDetail extends React.Component<Props, State> {
               <DGText style={styles.pickupText}>
                 {store.store_type === 'SHAR'
                   ? Config.i18n('whatsappSharer')
-                  : Config.i18n('offerPickupPrefix') +
+                  : Config.i18n('storePickup') +
                     ' ' +
                     displayScheduledTime(pickupSchedule, Config)}
               </DGText>
@@ -697,7 +697,7 @@ class OfferDetail extends React.Component<Props, State> {
           </View>
           <View style={styles.infoSectionCol}>
             <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
-              {Config.i18n('offerQtyTotalPrice')}
+              {Config.i18n('offerTotalTitle')}
             </Text>
           </View>
         </View>
@@ -1292,7 +1292,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     minWidth: 200,
     marginTop: scaledSize(20),
-    backgroundColor: '#15B9FF',
+    backgroundColor: Styles.colors.pantone299c,
     borderRadius: 3,
     flex: 1
   }

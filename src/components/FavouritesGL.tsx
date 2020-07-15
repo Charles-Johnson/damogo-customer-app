@@ -88,7 +88,7 @@ export default class Favorites extends React.Component<Props, State> {
 
   alertLogin() {
     Alert.alert(
-      Config.i18n('notLoggedInFavoritesTitle'),
+      Config.i18n('notLoggedInTitle'),
       Config.i18n('notLoggedInFavoritesText')
     )
   }
