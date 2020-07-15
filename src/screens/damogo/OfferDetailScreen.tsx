@@ -12,7 +12,7 @@ import {
 import Analytics from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
 
-// import RNPickerSelect from 'react-native-picker-select'
+import RNPickerSelect from 'react-native-picker-select'
 
 // import DGSlider from './common/DGSlider'
 
@@ -56,7 +56,6 @@ type OfferDetailNavigation = StackNavigationProp<
 
 type State = {
   gotOfferDetail: boolean
-  offer_qty: number
   displayNotify: boolean
   displayRating: boolean
   displayQR: boolean
@@ -83,7 +82,6 @@ class OfferDetail extends React.Component<Props, State> {
   showReviewDialog = false
   state = {
     gotOfferDetail: false,
-    offer_qty: 1,
     displayNotify: false,
     displayRating: false,
     displayQR: false,
@@ -316,6 +314,14 @@ class OfferDetail extends React.Component<Props, State> {
   }
 
   renderOfferDetail(offer: Offer, pickupSchedule: WeeklySchedule) {
+    const cartObject = Config.getCartObject()
+    const {
+      store: {store_id},
+      product_id
+    } = offer
+    const currentStore = cartObject[store_id] || {}
+    const itemCount = currentStore && currentStore[product_id]
+
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -331,38 +337,38 @@ class OfferDetail extends React.Component<Props, State> {
 
     let offerQty = null
     if (offer.offer_state === 'U') {
-      // let allQtys = []
-      // if (offer.offer_qty) {
-      //   for (let i = 1; i <= offer.offer_qty; i++) {
-      //     allQtys.push({
-      //       label: '' + i,
-      //       value: i,
-      //       color: 'black'
-      //     })
-      //   }
-      // }
-      // offerQty = (
-      //   <RNPickerSelect
-      //     placeholder={{
-      //       label: Config.i18n('selectQty'),
-      //       value: null
-      //     }}
-      //     value={this.state.offer_qty}
-      //     items={allQtys}
-      //     disabled
-      //     style={pickerSelectStyles}
-      //     onValueChange={itemValue => {
-      //       this.setState({offer_qty: itemValue})
-      //     }}
-      //     Icon={() => {
-      //       return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-      //     }}
-      //   />
-      // )
+      let allQtys = []
+      if (offer.offer_qty) {
+        for (let i = 1; i <= offer.offer_qty; i++) {
+          allQtys.push({
+            label: '' + i,
+            value: i,
+            color: 'black'
+          })
+        }
+      }
       offerQty = (
-        <DGText style={styles.itemQtyText}>
-          {Config.i18n('offerQty')} {offer.offer_qty}
-        </DGText>
+        <RNPickerSelect
+          placeholder={{
+            label: Config.i18n('selectQty'),
+            value: null
+          }}
+          value={itemCount > 0 ? itemCount : null}
+          items={allQtys}
+          style={pickerSelectStyles}
+          onValueChange={itemValue => {
+            if (itemValue !== itemCount && itemValue !== null) {
+              currentStore[product_id] = itemValue
+              const updatedCart = {...cartObject, [store_id]: currentStore}
+              Config.setCartObject(updatedCart, () =>
+                this.setState({refreshToggle: !this.state.refreshToggle})
+              )
+            }
+          }}
+          Icon={() => {
+            return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
+          }}
+        />
       )
     } else {
       offerQty = (
@@ -375,14 +381,6 @@ class OfferDetail extends React.Component<Props, State> {
     let lowerBody: JSX.Element | null = null
     let orderQtyAndPrice = null
     let notifyBell = null
-
-    const cartObject = Config.getCartObject()
-    const {
-      store: {store_id},
-      product_id
-    } = offer
-    const currentStore = cartObject[store_id] || {}
-    const itemCount = currentStore && currentStore[product_id]
 
     lowerBody = (
       <>
@@ -1315,5 +1313,31 @@ const styles = StyleSheet.create({
     backgroundColor: '#15B9FF',
     borderRadius: 3,
     flex: 1
+  }
+})
+
+const pickerSelectStyles = StyleSheet.create({
+  inputAndroid: {
+    width: '100%',
+    height: 30,
+    margin: 0,
+    color: 'black',
+    // textAlign: 'center',  // Doesn't work on Android. Blegh.
+    paddingRight: 30
+  },
+  inputIOS: {
+    width: '100%',
+    height: 30,
+    margin: 0,
+    color: 'black',
+    textAlign: 'center',
+    paddingRight: 30
+  },
+  viewContainer: {
+    margin: 0
+  },
+  arrow: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25
   }
 })
