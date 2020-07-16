@@ -1,12 +1,5 @@
 import React from 'react'
-import {
-  Image,
-  TouchableOpacity,
-  ViewStyle,
-  StyleSheet,
-  View,
-  Text
-} from 'react-native'
+import {Image, TouchableOpacity, ViewStyle, StyleSheet} from 'react-native'
 import DGText from '../DGText'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'

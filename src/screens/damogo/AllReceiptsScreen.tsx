@@ -1,12 +1,5 @@
 import React from 'react'
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  FlatList,
-  Alert,
-  BackHandler
-} from 'react-native'
+import {StyleSheet, TouchableOpacity, View, FlatList, Alert} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 
@@ -21,7 +14,6 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {Listener} from './StoreOffers/StoreOffersScreen'
 import FBCollage from 'react-native-fb-collage'
 
 type State = {
