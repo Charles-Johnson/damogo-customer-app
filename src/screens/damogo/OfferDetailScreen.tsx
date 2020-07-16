@@ -326,13 +326,11 @@ class OfferDetail extends React.Component<Props, State> {
       if (!cartObject[store_id]) {
         cartObject[store_id] = {}
       }
-      if (cartObject[store_id][product_id] === this.state.offer_qty) {
-        if (typeof callback === 'function') {
-          callback()
-        }
-        return // no need to do anything
+      if (!cartObject[store_id][product_id]) {
+        cartObject[store_id][product_id] = this.state.offer_qty
+      } else {
+        cartObject[store_id][product_id] += this.state.offer_qty
       }
-      cartObject[store_id][product_id] = this.state.offer_qty
 
       Config.setCartObject(cartObject, () => {
         this.setState({refreshToggle: !this.state.refreshToggle})
