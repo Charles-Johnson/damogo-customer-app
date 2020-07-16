@@ -65,19 +65,19 @@ class StoreOffers extends React.Component<Props, State> {
   }
 
   store_id = this.props.route.params.store_id
-
+  avialableoffers: Offer[] = []
   storeAndOffers?: StoreOffersType
   total_offers = 0
   offers: Offer[] = []
   timeOut?: number | undefined
   androidList: Array<string> = [
-    Config.i18n('actionSheetCancel'),
+    Config.i18n('alertCancel'),
     Config.i18n('actionSheetKakaoMap'),
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetGoogleMap')
   ]
   iosMapsList: Array<string> = [
-    Config.i18n('actionSheetCancel'),
+    Config.i18n('alertCancel'),
     Config.i18n('actionSheetKakaoMap'),
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetTMap'),
@@ -130,7 +130,7 @@ class StoreOffers extends React.Component<Props, State> {
     }
   }
 
-  refreshList() {
+  refreshList(callback?: (storeAndOffers: StoreOffersType) => void) {
     Config.log(3, 'StoreOffers: refreshList.')
 
     this.setState({refreshing: true})
@@ -143,6 +143,7 @@ class StoreOffers extends React.Component<Props, State> {
           results
         )
 
+        this.avialableoffers = [...results.offers]
         this.total_offers = 0
         for (let i = 0; i < results.offers.length; i++) {
           // Datetime string from the server is in UTC but the app assumes it's local time
@@ -152,6 +153,8 @@ class StoreOffers extends React.Component<Props, State> {
           )
           this.total_offers += results.offers[i].offer_qty
         }
+        console.log('results here', results)
+        console.log('this.avialableoffers', this.avialableoffers)
 
         this.storeAndOffers = results
         this.offers = this.storeAndOffers.offers.concat(
@@ -162,6 +165,9 @@ class StoreOffers extends React.Component<Props, State> {
           refreshing: false,
           refreshToggle: !this.state.refreshToggle
         })
+        if (typeof callback === 'function') {
+          callback(this.storeAndOffers)
+        }
       })
       .catch((error: Error) => {
         Analytics.trackEvent('ERROR', {
@@ -221,7 +227,11 @@ class StoreOffers extends React.Component<Props, State> {
                   ? Config.i18n('whatsappSharer')
                   : Config.i18n('storePickup') +
                     ' ' +
-                    displayScheduledTime(pickupSchedule, Config)}
+                    displayScheduledTime(
+                      pickupSchedule,
+                      Config,
+                      store.last_order_time
+                    )}
               </DGText>
               <DGText>
                 {thisItem.offer_qty} {Config.i18n('itemsAvailable')}
@@ -243,11 +253,13 @@ class StoreOffers extends React.Component<Props, State> {
             })
             this.props.navigation.navigate('OfferDetail', {
               type: 'BROWSE',
+              offers: this.avialableoffers || [],
               store_id: this.store_id,
               product_id: thisItem.product_id,
               sell_by_date: thisItem.sell_by_date,
               refreshStoreOffers: () => this.refreshList(),
-              pickupSchedule
+              pickupSchedule,
+              navigateToCart: this.navigateToCart
             })
           }}>
           {itemBody}
@@ -586,7 +598,15 @@ class StoreOffers extends React.Component<Props, State> {
       </View>
     )
   }
-
+  navigateToCart = () => {
+    this.props.navigation.navigate('StoreCartScreen', {
+      storeAndOffers: this.storeAndOffers as StoreOffersType,
+      // () => this.refreshList() is important to get "this" binding
+      refreshStoreOffers: (
+        callback?: (storeAndOffers: StoreOffersType) => void
+      ) => this.refreshList(callback)
+    })
+  }
   render() {
     Config.log(3, 'StoreOffers: render.')
     if (this.storeAndOffers) {
@@ -598,6 +618,13 @@ class StoreOffers extends React.Component<Props, State> {
           ) : null}
           <Header
             left="back"
+            right={{
+              icon: '\uf07a',
+              onPress: this.navigateToCart,
+              showBadge: true,
+              store: store,
+              offers: this.avialableoffers
+            }}
             title={Config.i18nName(store.store_name)}
             navigation={this.props.navigation}
           />
@@ -660,12 +687,12 @@ const Price = (props: {offer: Offer; store: StoreSummary}) =>
     <View style={styles.itemPricesWrapper}>
       <View style={styles.itemPriceRightWrapper}>
         <DGText style={styles.itemPriceOriginal}>
-          {props.store.displayPrice(Config, props.offer.original_price)}
+          {props.store.displayPrice(Config, props.offer.original_price) || 0}
         </DGText>
       </View>
       <View style={styles.itemPriceLeftWrapper}>
         <DGText style={styles.itemPriceSale}>
-          {props.store.displayPrice(Config, props.offer.sale_price)}
+          {props.store.displayPrice(Config, props.offer.sale_price) || 0}
         </DGText>
       </View>
     </View>

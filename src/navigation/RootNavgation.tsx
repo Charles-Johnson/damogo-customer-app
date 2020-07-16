@@ -12,6 +12,7 @@ import Login from 'src/screens/shared/LoginScreen'
 import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import StoreOffers from 'src/screens/damogo/StoreOffers'
+import StoreCartScreen from 'src/screens/damogo/StoreCart'
 import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
@@ -32,6 +33,7 @@ import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
+import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 
 type MainStackRoute =
@@ -42,6 +44,7 @@ type MainStackRoute =
   | 'DamogoNav'
   | 'HomeScreen'
   | 'StoreOffers'
+  | 'StoreCartScreen'
   | 'OfferDetail'
   | 'DGFirstData'
   | 'LocationDistance'
@@ -63,7 +66,7 @@ const withNotifications = <R extends MainStackRoute>(
   return component(props)
 }
 export type MainStackParamList = {
-  Splash: {}
+  Splash: {skipCarousel?: boolean}
   Carousel: {}
   Login: {}
   EmailLogin: {}
@@ -72,6 +75,12 @@ export type MainStackParamList = {
   DamogoNav: {screen: TabNavRoute}
   DamogoPlusNav: {}
   StoreOffers: {store_id: number}
+  StoreCartScreen: {
+    storeAndOffers: StoreOffersType
+    refreshStoreOffers: (
+      callback?: (storeAndOffers: StoreOffersType) => void
+    ) => void
+  }
   OfferDetail:
     | {
         type: 'RECEIPT'
@@ -81,10 +90,12 @@ export type MainStackParamList = {
     | {
         type: 'BROWSE'
         store_id: number
+        offers: Offer[]
         product_id: number
         sell_by_date: string
         refreshStoreOffers: () => void
         pickupSchedule: WeeklySchedule
+        navigateToCart: () => void
       }
   DGFirstData: {
     failure: () => void
@@ -100,6 +111,7 @@ export type MainStackParamList = {
       store_name: string
       store_id: number
       product_id: number
+      offersInCart?: Offer[]
     }
     goBack?: () => void
     type: 1 | 0
@@ -112,7 +124,7 @@ export type MainStackParamList = {
   HowToUse: {name: string}
   Faq: {name: string}
   AboutDamogo: {name: string}
-  SignOut: {}
+  SignOut: {forceLogOut?: boolean}
 }
 const MainStack = createStackNavigator<MainStackParamList>()
 
@@ -130,6 +142,7 @@ const RootNavgation = () => {
         name="HomeScreen"
         component={withNotifications(HomeScreen)}
       />
+      <MainStack.Screen name="StoreCartScreen" component={StoreCartScreen} />
       <MainStack.Screen name="DamogoNav" component={DamogoNav} />
       <MainStack.Screen name="DamogoPlusNav" component={DamogoPlusNav} />
       <MainStack.Screen name="StoreOffers" component={StoreOffers} />

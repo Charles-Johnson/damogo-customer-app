@@ -16,6 +16,7 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {CommonActions} from '@react-navigation/native'
+import {RouteProp} from '@react-navigation/native'
 
 type Props = {
   navigation: CompositeNavigationProp<
@@ -25,7 +26,9 @@ type Props = {
       StackNavigationProp<MainStackParamList>
     >
   >
+  route: SignOutRoute
 }
+type SignOutRoute = RouteProp<MainStackParamList, 'SignOut'>
 
 type State = {
   refreshing: boolean
@@ -40,65 +43,93 @@ export default class SignOut extends React.Component<Props, State> {
     }
   }
 
-  componentDidMount() {
-    try {
-      Alert.alert(
-        Config.i18n('signOutConfirmTitle'),
-        Config.i18n('signOutConfirmText'),
-        [
-          {
-            text: Config.i18n('alertCancel'),
-            onPress: () => {
-              Config.log(5, 'SignOut: componentDidMount: Cancelled.')
-              this.props.navigation.goBack()
+  async componentDidMount() {
+    if (this.props.route.params && this.props.route.params.forceLogOut) {
+      try {
+        Notifications.unsubscribeFromFavorites()
+        await Promise.all([
+          ApiConn.logout(),
+          Config.logout(),
+          GoogleSignin.signOut(),
+          firebase.auth().signOut()
+        ])
+        // await GoogleSignin.revokeAccess();
+        // await GoogleSignin.signOut();
+      } catch (error) {
+        Analytics.trackEvent('ERROR', {
+          'componentDidMount: Signing out': JSON.stringify(error)
+        })
+        Config.log(1, 'SignOut: componentDidMount: Signing out: ERROR:', error)
+      }
+
+      // This one works.
+      // this.props.navigation.navigate('Login')
+      this.props.navigation.dispatch(
+        CommonActions.reset({
+          index: 1,
+          routes: [{name: 'Splash', params: {skipCarousel: true}}]
+        })
+      )
+    } else {
+      try {
+        Alert.alert(
+          Config.i18n('signOutConfirmTitle'),
+          Config.i18n('signOutConfirmText'),
+          [
+            {
+              text: Config.i18n('alertCancel'),
+              onPress: () => {
+                Config.log(5, 'SignOut: componentDidMount: Cancelled.')
+                this.props.navigation.goBack()
+              },
+              style: 'cancel'
             },
-            style: 'cancel'
-          },
-          {
-            text: Config.i18n('signOutOK'),
-            onPress: async () => {
-              Config.log(5, 'SignOut: componentDidMount: Signing out!')
+            {
+              text: Config.i18n('signOutOK'),
+              onPress: async () => {
+                Config.log(5, 'SignOut: componentDidMount: Signing out!')
 
-              this.setState({refreshing: true})
+                this.setState({refreshing: true})
 
-              try {
-                Notifications.unsubscribeFromFavorites()
-                await Promise.all([
-                  ApiConn.logout(),
-                  Config.logout(),
-                  GoogleSignin.signOut(),
-                  firebase.auth().signOut()
-                ])
-                // await GoogleSignin.revokeAccess();
-                // await GoogleSignin.signOut();
-              } catch (error) {
-                Analytics.trackEvent('ERROR', {
-                  'componentDidMount: Signing out': JSON.stringify(error)
-                })
-                Config.log(
-                  1,
-                  'SignOut: componentDidMount: Signing out: ERROR:',
-                  error
+                try {
+                  Notifications.unsubscribeFromFavorites()
+                  await Promise.all([
+                    ApiConn.logout(),
+                    Config.logout(),
+                    GoogleSignin.signOut(),
+                    firebase.auth().signOut()
+                  ])
+                  // await GoogleSignin.revokeAccess();
+                  // await GoogleSignin.signOut();
+                } catch (error) {
+                  Analytics.trackEvent('ERROR', {
+                    'componentDidMount: Signing out': JSON.stringify(error)
+                  })
+                  Config.log(
+                    1,
+                    'SignOut: componentDidMount: Signing out: ERROR:',
+                    error
+                  )
+                }
+
+                this.setState({refreshing: false})
+
+                // This one works.
+                // this.props.navigation.navigate('Login')
+                this.props.navigation.dispatch(
+                  CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
                 )
               }
-
-              this.setState({refreshing: false})
-
-              // This one works.
-              // this.props.navigation.navigate('Login')
-              this.props.navigation.dispatch(
-                CommonActions.reset({index: 1, routes: [{name: 'Splash'}]})
-              )
             }
-          }
-        ],
-        {cancelable: false}
-      )
-    } catch (e) {
-      Analytics.trackEvent('ERROR', {
-        'componentDidMount: Signing out': JSON.stringify(e)
-      })
-      Config.log(1, 'SignOut: componentDidMount: CATCH: e:', e)
+          ],
+          {cancelable: false}
+        )
+      } catch (e) {
+        Analytics.trackEvent('ERROR', {
+          'componentDidMount: Signing out': JSON.stringify(e)
+        })
+        Config.log(1, 'SignOut: componentDidMount: CATCH: e:', e)
+      }
     }
   }
 

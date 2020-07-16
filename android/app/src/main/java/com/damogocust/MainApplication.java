@@ -14,6 +14,7 @@ import com.imagepicker.ImagePickerPackage;
 import io.invertase.firebase.auth.RNFirebaseAuthPackage;  // For react-native-firebase. (Auth)
 import io.invertase.firebase.messaging.RNFirebaseMessagingPackage;  // For react-native-firebase. (Cloud Messaging)
 import io.invertase.firebase.notifications.RNFirebaseNotificationsPackage;  // For react-native-firebase. (Notifications)
+import io.invertase.firebase.config.RNFirebaseRemoteConfigPackage; // For react-native-firebase. (Remote Config)
 
 import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
@@ -47,6 +48,7 @@ public class MainApplication extends Application implements ReactApplication {
           packages.add(new RNFirebaseAuthPackage()); 
           packages.add(new RNFirebaseMessagingPackage());
           packages.add(new CustomWebViewPackage());
+          packages.add(new RNFirebaseRemoteConfigPackage());
           return packages;
     }
 

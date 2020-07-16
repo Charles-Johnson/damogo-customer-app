@@ -65,7 +65,8 @@ const colors = {
   footerText: 'rgb(250, 250, 250)',
   footerTextAccent: 'rgb(0, 117, 191)',
   pricesColor: 'greenyellow',
-  pricesColor2: 'rgb(255, 52, 52)'
+  pricesColor2: 'rgb(255, 52, 52)',
+  circle: 'rgb(216, 243, 255)'
 }
 
 const mainBody: ViewStyle = {

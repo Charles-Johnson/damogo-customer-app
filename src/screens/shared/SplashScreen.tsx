@@ -8,11 +8,14 @@ import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {CommonActions} from '@react-navigation/native'
 import {MainStackParamList} from 'src/navigation'
+import {RouteProp} from '@react-navigation/native'
 
 type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
+type SplashRoute = RouteProp<MainStackParamList, 'Splash'>
 
 type Props = {
   navigation: SplashNavigation
+  route: SplashRoute
 }
 
 const moveTo = (
@@ -43,7 +46,11 @@ export default (props: Props) => {
           'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
         })
         Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
-        moveTo('Carousel', props.navigation)
+        if (props.route.params && props.route.params.skipCarousel) {
+          moveTo('Login', props.navigation)
+        } else {
+          moveTo('Carousel', props.navigation)
+        }
       }
 
       // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
@@ -92,9 +99,11 @@ export default (props: Props) => {
           )
         }
       }
-
-      moveTo('Carousel', props.navigation) // All is good -- probably first launch.
-      // this.moveTo("Login") // For testing
+      if (props.route.params && props.route.params.skipCarousel) {
+        moveTo('Login', props.navigation)
+      } else {
+        moveTo('Carousel', props.navigation)
+      }
     })()
   }, [])
   Config.log(5, 'Splash: render.')

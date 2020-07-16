@@ -294,7 +294,7 @@ class Notifications {
                 //     onPress: () => Config.log(5, 'Notifications: unpackNotification: alert: CANCELLED.')
                 // },
                 {
-                  // text: Config.i18n("notificationsPickedupButton"),
+                  // text: Config.i18n("notificationsReviewButton"),
                   text: Config.i18n('alertOk'),
                   onPress: () => {
                     Config.notifyNotificationsListeners(inNotification.data) // If OfferDetails is already open, refresh.
@@ -333,7 +333,7 @@ class Notifications {
         else if (inNotification.data.type === 'CANCELLED') {
           if (alreadyRunning) {
             Alert.alert(
-              Config.i18n('notificationsCancelledTitle'),
+              Config.i18n('alertServerErrorTitle'),
               Config.i18n('notificationsCancelledText'),
               [
                 {
@@ -345,7 +345,7 @@ class Notifications {
                     )
                 },
                 {
-                  text: Config.i18n('notificationsCancelledButton'),
+                  text: Config.i18n('notificationsReviewButton'),
                   onPress: () => {
                     Config.notifyNotificationsListeners(inNotification.data) // If OfferDetails is already open, refresh.
 
