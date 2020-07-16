@@ -409,9 +409,9 @@ const lang: {
     getForFree: 'GET FOR FREE',
     waitingForPaymentConfirmation: 'Waiting for payment confirmation',
     // DamogoPlus
-    damogoPlusMapTitle: 'Hard Coded',
-    locateMe: 'Hard coded',
-    currentLocation: 'Hard coded'
+    damogoPlusMapTitle: 'Atur Jarak Lokasi',
+    locateMe: 'Lokasi saya saat ini',
+    currentLocation: 'Lokasi saat ini'
   },
   ko: {
     whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -810,9 +810,9 @@ const lang: {
       '최신버전으로 직접 구매 가능합니다. {{0}}로 업데이트하세요.',
     waitingForPaymentConfirmation: '구매 확인 대기 중',
     // DamogoPlus
-    damogoPlusMapTitle: 'Hard Coded',
-    locateMe: 'Hard coded',
-    currentLocation: 'Hard coded'
+    damogoPlusMapTitle: 'Atur Jarak Lokasi',
+    locateMe: 'Lokasi saya saat ini',
+    currentLocation: 'Lokasi saat ini'
   },
   id: {
     whatsappSharer: 'Chat WhatsApp untuk mengambil item',

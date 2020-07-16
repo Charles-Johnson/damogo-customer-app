@@ -21,6 +21,7 @@ const FreeItems = ({data, navigation}: Props) => {
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
         goBack={navigation.goBack}
+        goToMap={() => navigation.navigate('DGPMapScreen')}
         leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
         onFilterPress={() => {
           navigation.navigate('LocationDistance')
