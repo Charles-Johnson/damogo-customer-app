@@ -46,28 +46,13 @@ export default class AllReceipts extends React.Component<Props, State> {
   // allReceipts = [];
   allReceipts: [Receipt[]] | [] = []
   allReceiptsObject: {[receipt_code: string]: Receipt[]} = {}
-  backHandler: Listener | null = null
 
-  removeBlurListener: () => void = this.props.navigation.addListener(
-    'blur',
-    () => {
-      this.backHandler && this.backHandler.remove()
-    }
-  )
   removeFocusListener: () => void = this.props.navigation.addListener(
     'focus',
     () => {
-      this.backHandler = BackHandler.addEventListener(
-        'hardwareBackPress',
-        this.handleBackPress
-      )
       this.receiptsFocused()
     }
   )
-  handleBackPress = () => {
-    this.props.navigation.navigate('HomeScreen')
-    return true // Need this for the BackHandler to not propagate.
-  }
   componentDidMount() {
     Config.log(3, 'AllReceipts: componentDidMount.')
 
@@ -80,8 +65,6 @@ export default class AllReceipts extends React.Component<Props, State> {
 
   componentWillUnmount() {
     Config.log(3, 'AllReceipts: componentWillUnmount.')
-
-    this.removeFocusListener && this.removeFocusListener()
 
     // if (Config.sessionToken !== "") {
     //     Config.removeFavoritesListener(this.receiptsUpdatedHandler);

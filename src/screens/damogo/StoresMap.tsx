@@ -236,7 +236,7 @@ export default class StoreMap extends React.Component<
       this.refreshList()
       return true
     } else {
-      this.props.navigation.navigate('HomeScreen')
+      this.props.navigation.goBack()
       return true
     }
   }

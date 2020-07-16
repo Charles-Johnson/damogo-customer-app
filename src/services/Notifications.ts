@@ -321,13 +321,11 @@ class Notifications {
                 inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
-            Config.notificationNavigation = () => {
-              navigation.navigate('OfferDetail', {
-                type: 'RECEIPT',
-                receipt_code: inNotification.data.receipt_code,
-                action: 'REVIEW'
-              })
-            }
+            navigation.navigate('OfferDetail', {
+              type: 'RECEIPT',
+              receipt_code: inNotification.data.receipt_code,
+              action: 'REVIEW'
+            })
           }
         } // type === "PICKEDUP"
         else if (inNotification.data.type === 'CANCELLED') {
@@ -366,12 +364,10 @@ class Notifications {
                 inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
-            Config.notificationNavigation = () => {
-              navigation.navigate('OfferDetail', {
-                type: 'RECEIPT',
-                receipt_code: inNotification.data.receipt_code
-              })
-            }
+            navigation.navigate('OfferDetail', {
+              type: 'RECEIPT',
+              receipt_code: inNotification.data.receipt_code
+            })
           }
         } // type === "CANCELLED"
         else if (inNotification.data.type === 'NEWOFFER') {
@@ -411,11 +407,9 @@ class Notifications {
                 inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
-            Config.notificationNavigation = () => {
-              navigation.navigate('StoreOffers', {
-                store_id: Number(inNotification.data.store_id)
-              })
-            }
+            navigation.navigate('StoreOffers', {
+              store_id: Number(inNotification.data.store_id)
+            })
           }
         } // type === "NEWOFFER"
         else if (inNotification.data.type === 'REMINDER') {
@@ -454,12 +448,10 @@ class Notifications {
                 inNotification.data.type +
                 ': Setting variable for later consumption.'
             )
-            Config.notificationNavigation = () => {
-              navigation.navigate('OfferDetail', {
-                type: 'RECEIPT',
-                receipt_code: inNotification.data.receipt_code
-              })
-            }
+            navigation.navigate('OfferDetail', {
+              type: 'RECEIPT',
+              receipt_code: inNotification.data.receipt_code
+            })
           }
         } // type === "NEWOFFER"
       } // _data

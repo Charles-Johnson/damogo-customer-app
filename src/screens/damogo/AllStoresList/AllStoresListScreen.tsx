@@ -50,7 +50,7 @@ export default class AllStoresListScreen extends React.Component<{
       })
       return true
     } else {
-      this.props.navigation.navigate('HomeScreen')
+      this.props.navigation.goBack()
       return true
     }
   }
@@ -58,12 +58,6 @@ export default class AllStoresListScreen extends React.Component<{
     Config.log(3, 'AllStoresList: componentDidMount.')
     // Listen for any changes in the templates list.
     Config.addOffersUpdatedListener(this.offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-
-    // TODO
-    if (typeof Config.notificationNavigation === 'function') {
-      Config.notificationNavigation() // If there was a notification that opened the app, do whatever it needs.
-      Config.notificationNavigation = null
-    }
   }
 
   componentWillUnmount() {

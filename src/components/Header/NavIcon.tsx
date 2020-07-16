@@ -12,7 +12,7 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import Store from 'src/damogo-models/Store'
 import {Offer} from 'src/damogo-models'
-
+import Badge from './Badge'
 type Props = {
   inIcon: string
   iconClickHandler: () => void
@@ -91,17 +91,7 @@ const NavIcon = (props: Props) => {
         ...styles.iconBtn,
         ...side
       }}>
-      {badgeCount !== 0 && showBadge ? (
-        <View style={[styles.badge, badgeCount > 9 && styles.badgeLarge]}>
-          <Text
-            style={[
-              {color: Styles.colors.textWhite},
-              badgeCount > 9 && {fontSize: 12}
-            ]}>
-            {badgeCount}
-          </Text>
-        </View>
-      ) : null}
+      {badgeCount !== 0 && showBadge ? <Badge badgeCount={badgeCount} /> : null}
       {thisIcon}
     </TouchableOpacity>
   )

@@ -135,7 +135,6 @@ class Config {
 
   remoteConfig: {[feature: string]: boolean} = {}
   localConfig: {[feature: string]: boolean} = featureList
-  notificationNavigation: (() => void) | null = null
 
   // =======================================================================
   // INIT AND LOGOUT
