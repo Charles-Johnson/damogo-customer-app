@@ -15,17 +15,20 @@ import DGText from 'src/components/DGText'
 import Analytics from 'appcenter-analytics'
 import Price from './Price'
 import {UnitOptions} from 'src/config/Lang'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackParamList} from 'src/navigation'
 
 type Props = {
   inItem: ListRenderItemInfo<Offer>
   pickupSchedule: WeeklySchedule
   store: StoreSummary
-  refreshList: any
-  navigation: any
-  store_id: any
+  offers: Offer[]
+  refreshList: () => void
+  navigation: StackNavigationProp<MainStackParamList, 'OfferDetail'>
+  store_id: number
 }
 const StoreListItem = (props: Props) => {
-  const {inItem, pickupSchedule, store, refreshList, store_id} = props
+  const {inItem, pickupSchedule, store, refreshList, store_id, offers} = props
   const thisItem = inItem.item
   Config.log(5, 'StoreOffers: renderListItem: thisItem:', thisItem)
 
@@ -92,6 +95,8 @@ const StoreListItem = (props: Props) => {
           props.navigation.navigate('OfferDetail', {
             type: 'BROWSE',
             store_id: store_id,
+            offers: offers,
+            navigateToCart: () => {},
             product_id: thisItem.product_id,
             sell_by_date: thisItem.sell_by_date,
             refreshStoreOffers: () => refreshList(),

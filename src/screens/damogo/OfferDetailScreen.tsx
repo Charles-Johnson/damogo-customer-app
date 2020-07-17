@@ -55,6 +55,7 @@ type OfferDetailNavigation = StackNavigationProp<
 >
 
 type State = {
+  offer_qty: number
   gotOfferDetail: boolean
   displayNotify: boolean
   displayRating: boolean
@@ -81,6 +82,7 @@ class OfferDetail extends React.Component<Props, State> {
   receipts: Receipt[] = []
   showReviewDialog = false
   state = {
+    offer_qty: 1,
     gotOfferDetail: false,
     displayNotify: false,
     displayRating: false,
@@ -319,9 +321,24 @@ class OfferDetail extends React.Component<Props, State> {
       store: {store_id},
       product_id
     } = offer
-    const currentStore = cartObject[store_id] || {}
-    const itemCount = currentStore && currentStore[product_id]
 
+    const onBtnPress = (callback?: () => void) => {
+      if (!cartObject[store_id]) {
+        cartObject[store_id] = {}
+      }
+      if (!cartObject[store_id][product_id]) {
+        cartObject[store_id][product_id] = this.state.offer_qty
+      } else {
+        cartObject[store_id][product_id] += this.state.offer_qty
+      }
+
+      Config.setCartObject(cartObject, () => {
+        this.setState({refreshToggle: !this.state.refreshToggle})
+        if (typeof callback === 'function') {
+          callback()
+        }
+      })
+    }
     // Store pic or default pic.
     Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
     const offerPic = offer.image_path
@@ -353,16 +370,12 @@ class OfferDetail extends React.Component<Props, State> {
             label: Config.i18n('selectQty'),
             value: null
           }}
-          value={itemCount > 0 ? itemCount : null}
+          value={this.state.offer_qty}
           items={allQtys}
           style={pickerSelectStyles}
           onValueChange={itemValue => {
-            if (itemValue !== itemCount && itemValue !== null) {
-              currentStore[product_id] = itemValue
-              const updatedCart = {...cartObject, [store_id]: currentStore}
-              Config.setCartObject(updatedCart, () =>
-                this.setState({refreshToggle: !this.state.refreshToggle})
-              )
+            if (itemValue) {
+              this.setState({offer_qty: itemValue})
             }
           }}
           Icon={() => {
@@ -383,68 +396,34 @@ class OfferDetail extends React.Component<Props, State> {
     let notifyBell = null
 
     lowerBody = (
-      <>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between'
+        }}>
         <TouchableOpacity
-          style={[
-            styles.actionBtn,
-            itemCount > 0 && {backgroundColor: Styles.colors.brightRed}
-          ]}
-          onPress={() => {
-            if (itemCount > 0) {
-              delete cartObject[store_id][product_id]
-            } else {
-              if (!cartObject[store_id]) {
-                cartObject[store_id] = {}
-              }
-              cartObject[store_id][product_id] = 1
-            }
-
-            Config.setCartObject(cartObject, () =>
-              this.setState({refreshToggle: !this.state.refreshToggle})
-            )
-          }}>
+          style={[styles.actionBtn]}
+          onPress={() => onBtnPress()}>
           <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
-            {itemCount > 0
-              ? Config.i18n('removeFromCart')
-              : Config.i18n('addToCart')}
+            {Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
+        <View style={{width: 20}} />
         <TouchableOpacity
-          style={[
-            styles.actionBtn,
-            {
-              backgroundColor: Styles.colors.backgroundWhite,
-              borderWidth: 1,
-              borderColor: Styles.colors.pantone299c
-            }
-          ]}
-          onPress={() => {
-            if (
-              !cartObject[store_id] ||
-              (cartObject[store_id] && !(cartObject[store_id][product_id] > 0))
-            ) {
-              if (!cartObject[store_id]) {
-                cartObject[store_id] = {}
-              }
-              cartObject[store_id][product_id] = 1
-              Config.setCartObject(cartObject, () => {
-                this.setState({refreshToggle: !this.state.refreshToggle})
-                if (this.navigationParams.type === 'BROWSE') {
-                  this.navigationParams.navigateToCart()
-                }
-              })
-            } else {
+          style={[styles.actionBtn, styles.actionBtnBuy]}
+          onPress={() =>
+            onBtnPress(() => {
               if (this.navigationParams.type === 'BROWSE') {
                 this.navigationParams.navigateToCart()
               }
-            }
-          }}>
+            })
+          }>
           <Text
             style={[{textAlign: 'center', color: Styles.colors.pantone299c}]}>
             {Config.i18n('cartBuyNow')}
           </Text>
         </TouchableOpacity>
-      </>
+      </View>
     )
 
     let unitText = ''
@@ -849,6 +828,9 @@ class OfferDetail extends React.Component<Props, State> {
     const offer = this.offer
     const receipts = this.receipts
     const isBrowse = this.navigationParams.type === 'BROWSE'
+    if (isBrowse) {
+      console.log('navigationParams ', this.navigationParams)
+    }
     let headerName = ''
     let bodyView = null
     // let ratingScore = 0
@@ -936,9 +918,8 @@ class OfferDetail extends React.Component<Props, State> {
                   icon: '\uf07a',
                   onPress: this.navigationParams.navigateToCart,
                   showBadge: true,
-                  store: isBrowse
-                    ? (offer as Offer).store
-                    : this.receipts[0].store
+                  store: (offer as Offer).store,
+                  offers: this.navigationParams.offers
                 }
               : undefined
           }
@@ -1315,11 +1296,16 @@ const styles = StyleSheet.create({
   actionBtn: {
     paddingVertical: 15,
     paddingHorizontal: 20,
-    minWidth: 200,
+    minWidth: 150,
     marginTop: scaledSize(20),
     backgroundColor: Styles.colors.pantone299c,
     borderRadius: 3,
-    flex: 1
+    flexBasis: '40%'
+  },
+  actionBtnBuy: {
+    backgroundColor: Styles.colors.backgroundWhite,
+    borderWidth: 1,
+    borderColor: Styles.colors.pantone299c
   }
 })
 
