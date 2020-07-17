@@ -36,7 +36,7 @@ export default class DGLanguageToggle extends React.Component {
   }
 
   render() {
-    const {medBlue1, midGrey4} = Styles.colors
+    const {medBlue1, midGrey5} = Styles.colors
 
     return (
       <OutsideClickWrapper
@@ -54,7 +54,7 @@ export default class DGLanguageToggle extends React.Component {
               <DGText
                 style={{
                   fontFamily: Styles.fonts.awesomeSolid,
-                  color: medBlue1
+                  color: midGrey5
                 }}>
                 {' \uf0dd'}
               </DGText>
@@ -63,7 +63,7 @@ export default class DGLanguageToggle extends React.Component {
           {this.state.dropped && (
             <View style={[styles.droppedWrapper]}>
               {Object.keys(languages).map(key => {
-                const color = Config.lang === key ? medBlue1 : midGrey4
+                const color = Config.lang === key ? medBlue1 : midGrey5
                 return (
                   <TouchableOpacity
                     key={key}
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   langWrapper: {
     position: 'absolute',
     top: 0,
-    right: 0,
+    left: 0,
     margin: scaledSize(20, {maxDiff: 5}),
     justifyContent: 'center',
     alignItems: 'center'
@@ -97,13 +97,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minWidth: scaledSize(100, {minSize: 75}),
     padding: scaledSize(8, {maxDiff: 2}),
-    borderColor: Styles.colors.medBlue1,
+    borderColor: Styles.colors.midGrey5,
     borderWidth: 1,
-    borderRadius: 15
+    borderRadius: 3
   },
   selectedLang: {
-    fontSize: scaledSize(14, {maxDiff: 2}),
-    color: Styles.colors.medBlue1,
+    fontSize: scaledSize(15, {maxDiff: 2}),
+    color: Styles.colors.midGrey5,
     width: '100%'
   },
   droppedWrapper: {

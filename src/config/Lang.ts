@@ -1036,13 +1036,13 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   buttonCreateAccount: 'BUAT AKUN BARU',
   privacyPolicy: 'Kebijakan Privasi kami',
   phoneLoginAgreement:
-    'Dengan membuat akun baru di DamoGO, kamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
+    'Dengan membuat akun baru di DamoGO,\nkamu menyetujui terhadap _Kebijakan penggunaan=terms_ dan _Kebijakan Privasi kami=privacy_',
   signupWith: 'Daftar dengan',
   phoneLoginSendOTP: 'Konfirmasi',
   phoneLoginResendOTP: 'Kirim ulang',
   verifyPhonePlease: 'Verifikasi dulu nomor hape kamu ya',
   wrongPhoneNumber: 'Pastikan nomor hape yang kamu masukkan benar deh!',
-  viewWithoutLogin: 'Lihat dulu tanpa daftar',
+  viewWithoutLogin: 'Masuk tanpa daftar',
   alertSessionErrorTitle: 'Terjadi kesalahan ☹',
   alertSessionErrorText:
     'Ada masalah dengan sesi kamu deh. Tolong coba masuk lagi ya',
