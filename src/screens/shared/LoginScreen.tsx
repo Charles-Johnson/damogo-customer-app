@@ -27,8 +27,8 @@ import Disclaimer from 'src/damogo-ui/Disclaimer'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
 import {useSafeArea} from 'react-native-safe-area-context'
-import Facebook from '../../../assets/svgs/facebook.svg'
-import Google from '../../../assets/svgs/google.svg'
+// import Facebook from '../../../assets/svgs/facebook.svg'
+// import Google from '../../../assets/svgs/google.svg'
 import DGSubtitle from '../../components/DGSubtitle'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
@@ -203,9 +203,6 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
               <DGText style={styles.mainTitle}>
                 {Config.i18n('phoneLoginHeader')}
               </DGText>
-              {/* <DGText style={[styles.mainTitle, styles.subTitle]}>
-                {Config.i18n('phoneLoginDescription')}
-              </DGText> */}
               <DGSubtitle
                 localizedSubtitle={Config.i18n('phoneLoginDescription')}
               />
@@ -224,7 +221,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                   this.setState({requestLoading: val})
                 }}
               />
-              <DGText style={[styles.subTitle, styles.orTitle]}>
+              {/* <DGText style={[styles.subTitle, styles.orTitle]}>
                 {Config.i18n('or')}
               </DGText>
               <TouchableOpacity style={styles.snsLoginButton}>
@@ -238,7 +235,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                 <DGText style={styles.snsLoginButtonText}>
                   {Config.i18n('loginWithGoogleTitle')}
                 </DGText>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
 
               {/* <View style={styles.snsWrapper}>
                 <View style={styles.snsTitle}>
