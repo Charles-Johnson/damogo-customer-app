@@ -90,6 +90,7 @@ export type MainStackParamList = {
     | {
         type: 'BROWSE'
         store_id: number
+        offers: Offer[]
         product_id: number
         sell_by_date: string
         refreshStoreOffers: () => void

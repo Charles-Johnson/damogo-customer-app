@@ -27,6 +27,9 @@ import Disclaimer from 'src/damogo-ui/Disclaimer'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
 import {useSafeArea} from 'react-native-safe-area-context'
+// import Facebook from '../../../assets/svgs/facebook.svg'
+// import Google from '../../../assets/svgs/google.svg'
+import DGSubtitle from '../../components/DGSubtitle'
 // import Google from './auth/Google'
 // import Facebook from './auth/Facebook'
 // import Email from './auth/Email'
@@ -200,8 +203,12 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
               <DGText style={styles.mainTitle}>
                 {Config.i18n('phoneLoginHeader')}
               </DGText>
-              <DGText style={[styles.mainTitle, styles.subTitle]}>
-                {Config.i18n('phoneLoginDescription')}
+              <DGSubtitle
+                localizedSubtitle={Config.i18n('phoneLoginDescription')}
+              />
+              <DGText
+                style={[styles.mainTitle, styles.subTitle, {paddingBottom: 0}]}>
+                {Config.i18n('phoneLoginOption')}
               </DGText>
               <DGPhoneVerification
                 onDone={(sessionReceived: {
@@ -214,6 +221,22 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                   this.setState({requestLoading: val})
                 }}
               />
+              {/* <DGText style={[styles.subTitle, styles.orTitle]}>
+                {Config.i18n('or')}
+              </DGText>
+              <TouchableOpacity style={styles.snsLoginButton}>
+                <Facebook style={styles.snsLoginIcon} />
+                <DGText style={styles.snsLoginButtonText}>
+                  {Config.i18n('loginWithFacebookTitle')}
+                </DGText>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.snsLoginButton}>
+                <Google style={styles.snsLoginIcon} />
+                <DGText style={styles.snsLoginButtonText}>
+                  {Config.i18n('loginWithGoogleTitle')}
+                </DGText>
+              </TouchableOpacity> */}
+
               {/* <View style={styles.snsWrapper}>
                 <View style={styles.snsTitle}>
                   <View style={styles.snsBorder} />
@@ -265,16 +288,20 @@ const styles = StyleSheet.create({
   mainTitle: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
-    width: '80%',
-    fontSize: scaledSize(30),
-    lineHeight: scaledSize(50),
+    width: '90%',
+    fontSize: scaledSize(28),
+    lineHeight: scaledSize(33),
     fontWeight: 'bold'
   },
   subTitle: {
     fontWeight: 'normal',
-    fontSize: scaledSize(15, {minSize: 12}),
-    color: Styles.colors.textGrey,
-    paddingBottom: height / 20
+    fontSize: scaledSize(18, {minSize: 12}),
+    paddingBottom: height / 40
+  },
+  orTitle: {
+    height: scaledSize(36, {maxDiff: 5}),
+    color: Styles.colors.midGrey5,
+    fontSize: scaledSize(15, {minSize: 12})
   },
   loginWithText: {
     fontSize: 13,
@@ -283,7 +310,7 @@ const styles = StyleSheet.create({
     color: '#707070'
   },
   loginSection: {
-    justifyContent: 'center',
+    paddingTop: height / 12,
     alignItems: 'center'
   },
   snsWrapper: {
@@ -310,6 +337,29 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: Styles.colors.textBlue
   },
+  snsLoginIcon: {
+    position: 'absolute',
+    left: scaledSize(20)
+  },
+  snsLoginButton: {
+    // marginTop: height / 20,
+    // marginBottom: height / 40,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: Styles.colors.backgroundWhite,
+    height: scaledSize(36, {maxDiff: 5}),
+    borderRadius: 3,
+    width: '90%',
+    borderWidth: 1,
+    borderColor: Styles.colors.midGrey5,
+    marginVertical: height / 180
+  },
+  snsLoginButtonText: {
+    fontSize: scaledSize(15, {maxDiff: 2}),
+    fontWeight: 'normal',
+    color: Styles.colors.midGrey5
+  },
   footerButton: {
     position: 'absolute',
     bottom: 0,
@@ -335,6 +385,6 @@ const styles = StyleSheet.create({
   snsBorder: {
     height: 1,
     flex: 1,
-    backgroundColor: Styles.colors.midGrey4
+    backgroundColor: Styles.colors.midGrey5
   }
 })

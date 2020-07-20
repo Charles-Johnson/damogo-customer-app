@@ -1,12 +1,5 @@
 import React from 'react'
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  FlatList,
-  Alert,
-  BackHandler
-} from 'react-native'
+import {StyleSheet, TouchableOpacity, View, FlatList, Alert} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 
@@ -21,7 +14,6 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {Listener} from './StoreOffers/StoreOffersScreen'
 import FBCollage from 'react-native-fb-collage'
 
 type State = {
@@ -46,28 +38,13 @@ export default class AllReceipts extends React.Component<Props, State> {
   // allReceipts = [];
   allReceipts: [Receipt[]] | [] = []
   allReceiptsObject: {[receipt_code: string]: Receipt[]} = {}
-  backHandler: Listener | null = null
 
-  removeBlurListener: () => void = this.props.navigation.addListener(
-    'blur',
-    () => {
-      this.backHandler && this.backHandler.remove()
-    }
-  )
   removeFocusListener: () => void = this.props.navigation.addListener(
     'focus',
     () => {
-      this.backHandler = BackHandler.addEventListener(
-        'hardwareBackPress',
-        this.handleBackPress
-      )
       this.receiptsFocused()
     }
   )
-  handleBackPress = () => {
-    this.props.navigation.navigate('HomeScreen')
-    return true // Need this for the BackHandler to not propagate.
-  }
   componentDidMount() {
     Config.log(3, 'AllReceipts: componentDidMount.')
 
@@ -80,8 +57,6 @@ export default class AllReceipts extends React.Component<Props, State> {
 
   componentWillUnmount() {
     Config.log(3, 'AllReceipts: componentWillUnmount.')
-
-    this.removeFocusListener && this.removeFocusListener()
 
     // if (Config.sessionToken !== "") {
     //     Config.removeFavoritesListener(this.receiptsUpdatedHandler);
@@ -98,7 +73,7 @@ export default class AllReceipts extends React.Component<Props, State> {
   receiptsFocused() {
     if (Config.sessionToken === '') {
       Alert.alert(
-        Config.i18n('notLoggedInReceiptsTitle'),
+        Config.i18n('notLoggedInTitle'),
         Config.i18n('notLoggedInReceiptsText'),
         [
           {

@@ -65,19 +65,19 @@ class StoreOffers extends React.Component<Props, State> {
   }
 
   store_id = this.props.route.params.store_id
-
+  avialableoffers: Offer[] = []
   storeAndOffers?: StoreOffersType
   total_offers = 0
   offers: Offer[] = []
   timeOut?: number | undefined
   androidList: Array<string> = [
-    Config.i18n('actionSheetCancel'),
+    Config.i18n('alertCancel'),
     Config.i18n('actionSheetKakaoMap'),
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetGoogleMap')
   ]
   iosMapsList: Array<string> = [
-    Config.i18n('actionSheetCancel'),
+    Config.i18n('alertCancel'),
     Config.i18n('actionSheetKakaoMap'),
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetTMap'),
@@ -143,6 +143,7 @@ class StoreOffers extends React.Component<Props, State> {
           results
         )
 
+        this.avialableoffers = [...results.offers]
         this.total_offers = 0
         for (let i = 0; i < results.offers.length; i++) {
           // Datetime string from the server is in UTC but the app assumes it's local time
@@ -152,6 +153,8 @@ class StoreOffers extends React.Component<Props, State> {
           )
           this.total_offers += results.offers[i].offer_qty
         }
+        console.log('results here', results)
+        console.log('this.avialableoffers', this.avialableoffers)
 
         this.storeAndOffers = results
         this.offers = this.storeAndOffers.offers.concat(
@@ -250,6 +253,7 @@ class StoreOffers extends React.Component<Props, State> {
             })
             this.props.navigation.navigate('OfferDetail', {
               type: 'BROWSE',
+              offers: this.avialableoffers || [],
               store_id: this.store_id,
               product_id: thisItem.product_id,
               sell_by_date: thisItem.sell_by_date,
@@ -618,7 +622,8 @@ class StoreOffers extends React.Component<Props, State> {
               icon: '\uf07a',
               onPress: this.navigateToCart,
               showBadge: true,
-              store: store
+              store: store,
+              offers: this.avialableoffers
             }}
             title={Config.i18nName(store.store_name)}
             navigation={this.props.navigation}

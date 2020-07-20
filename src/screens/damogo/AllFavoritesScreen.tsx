@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react'
-import {StyleSheet, View, Alert, BackHandler} from 'react-native'
+import {StyleSheet, View, Alert} from 'react-native'
 
 import Analytics from 'appcenter-analytics'
 
@@ -53,10 +53,6 @@ const AllFavorites = (props: {
 
   const {navigation} = props
 
-  const handleBackPress = () => {
-    navigation.navigate('HomeScreen')
-    return true // Need this for the BackHandler to not propagate.
-  }
   const sortFavsByDistance = () => {
     const sortedByDistance = allFavorites.sort(
       (a, b) => a.distance - b.distance
@@ -86,11 +82,9 @@ const AllFavorites = (props: {
     const removeFocusListener = navigation.addListener('focus', () => {
       setScreenFocused(true)
       favoritesFocused()
-      BackHandler.addEventListener('hardwareBackPress', handleBackPress)
     })
     const removeBlurListener = navigation.addListener('blur', () => {
       setScreenFocused(false)
-      BackHandler.removeEventListener('hardwareBackPress', handleBackPress)
     })
 
     if (Config.sessionToken !== '') {
@@ -118,7 +112,7 @@ const AllFavorites = (props: {
   const favoritesFocused = () => {
     if (Config.sessionToken === '') {
       Alert.alert(
-        Config.i18n('notLoggedInFavoritesTitle'),
+        Config.i18n('notLoggedInTitle'),
         Config.i18n('notLoggedInFavoritesText'),
         [
           {
@@ -314,7 +308,7 @@ const AllFavorites = (props: {
         containerStyle={{paddingVertical: 10}}
         rightIcon={renderNavRightIcon()}
         // isWhiteBg={true}
-        title={Config.i18n('allFavoritesHeader')}
+        title={Config.i18n('likeTab')}
       />
       <View style={[Styles.common.mainBody, styles.mainBody]}>{mainBody}</View>
     </View>

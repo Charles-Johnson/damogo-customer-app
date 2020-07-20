@@ -236,7 +236,7 @@ export default class StoreMap extends React.Component<
       this.refreshList()
       return true
     } else {
-      this.props.navigation.navigate('HomeScreen')
+      this.props.navigation.goBack()
       return true
     }
   }
@@ -397,7 +397,11 @@ export default class StoreMap extends React.Component<
         coordinate={cluster.coordinate}
         onPress={onPress}
         tracksViewChanges={false}>
-        <View style={styles.clusterContainer}>
+        <View
+          style={[
+            styles.clusterContainer,
+            cluster.pointCount > 100 ? styles.clusterBig : styles.clusterSmall
+          ]}>
           <Text style={styles.clusterText}>{cluster.pointCount}</Text>
         </View>
       </Marker>
@@ -531,17 +535,23 @@ const styles = StyleSheet.create({
     // borderWidth: 1,
     // borderColor: 'green'
   },
-
   clusterContainer: {
-    width: 34,
-    height: 34,
     padding: 8,
     borderWidth: 1,
-    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
     borderColor: Styles.colors.textBlue,
     backgroundColor: Styles.colors.backgroundWhite
+  },
+  clusterBig: {
+    width: 44,
+    height: 44,
+    borderRadius: 22
+  },
+  clusterSmall: {
+    width: 34,
+    height: 34,
+    borderRadius: 17
   },
   clusterText: {
     fontSize: 13,

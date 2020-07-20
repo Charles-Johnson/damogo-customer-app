@@ -46,13 +46,13 @@ const StoreOffers = (props: Props) => {
   let timeOut: number | undefined
 
   const androidList: Array<string> = [
-    Config.i18n('actionSheetCancel'),
+    Config.i18n('alertCancel'),
     Config.i18n('actionSheetKakaoMap'),
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetGoogleMap')
   ]
   const iosMapsList: Array<string> = [
-    Config.i18n('actionSheetCancel'),
+    Config.i18n('alertCancel'),
     Config.i18n('actionSheetKakaoMap'),
     Config.i18n('actionSheetNaverMap'),
     Config.i18n('actionSheetTMap'),
