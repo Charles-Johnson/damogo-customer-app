@@ -885,7 +885,7 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   itemsBelowAreSoldOut: '품절된 상품입니다',
   subtotal: '총 주문금액',
   adminFee: '서비스 요금',
-  minimumOrder: 'Minimum order is {{0}}',
+  minimumOrder: '최소주문금액은 {{0}}입니다',
   productLimitWarning: 'Only {{0}} {{1}}are available',
   quantity: '수량',
   branchStoresTitle: '',

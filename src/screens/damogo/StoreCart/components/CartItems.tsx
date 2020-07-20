@@ -216,7 +216,7 @@ const CartItems = ({
               alignSelf: 'flex-end'
             }}>
             <DGText style={{color: Styles.colors.textRed, fontSize: 12}}>
-              {Config.i18n('minimumOrder', ['20,000'])}
+              {Config.i18n('minimumOrder', [store.displayPrice(Config, 20000)])}
             </DGText>
           </View>
         )}
