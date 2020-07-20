@@ -207,13 +207,20 @@ const CartItems = ({
             </View>
           )}
         </View>
-          {isFarm && supTotal < 20000 && (
-          <View style={{paddingHorizontal: 20,margin:0, padding:0, alignSelf:'flex-end'}}>
-            <DGText style={{color:Styles.colors.textRed, fontSize:12}}>
-              {Config.i18n('minimumOrder',['20,000'])}
-              </DGText>
-            </View>)}
-          <BuyButton
+        {isFarm && supTotal < 20000 && (
+          <View
+            style={{
+              paddingHorizontal: 20,
+              margin: 0,
+              padding: 0,
+              alignSelf: 'flex-end'
+            }}>
+            <DGText style={{color: Styles.colors.textRed, fontSize: 12}}>
+              {Config.i18n('minimumOrder', ['20,000'])}
+            </DGText>
+          </View>
+        )}
+        <BuyButton
           supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
           storeCart={storeCart}
           store={store}

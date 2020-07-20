@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#15B9FF',
     borderRadius: 3,
     flex: 1,
-    justifyContent:'center'
+    justifyContent: 'center'
   },
   totalAmountWrapper: {
     flexDirection: 'row',

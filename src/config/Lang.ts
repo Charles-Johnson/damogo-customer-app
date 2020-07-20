@@ -1388,7 +1388,7 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   itemsBelowAreSoldOut: 'Item di bawah ini sudah sold out',
   subtotal: 'Jumlah',
   adminFee: 'Biaya admin',
-  minimumOrder:'Order minimum {{0}}',
+  minimumOrder: 'Order minimum {{0}}',
   productLimitWarning: 'Only {{0}} {{1}}are available',
   quantity: 'Kuantitas',
   branchStoresTitle: 'Cabang Toko',
