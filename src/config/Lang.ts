@@ -400,6 +400,7 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   itemsBelowAreSoldOut: 'Items below are sold out',
   subtotal: 'Subtotal',
   adminFee: 'Admin Fee',
+  minimumOrder: 'Minimum order is {{0}}',
   productLimitWarning: 'Only {{0}} {{1}}are available',
   quantity: 'Quantity',
   branchStoresTitle: '',
@@ -884,6 +885,7 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   itemsBelowAreSoldOut: '품절된 상품입니다',
   subtotal: '총 주문금액',
   adminFee: '서비스 요금',
+  minimumOrder: '최소주문금액은 {{0}}입니다',
   productLimitWarning: 'Only {{0}} {{1}}are available',
   quantity: '수량',
   branchStoresTitle: '',
@@ -1386,6 +1388,7 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   itemsBelowAreSoldOut: 'Item di bawah ini sudah sold out',
   subtotal: 'Jumlah',
   adminFee: 'Biaya admin',
+  minimumOrder: 'Order minimum {{0}}',
   productLimitWarning: 'Only {{0}} {{1}}are available',
   quantity: 'Kuantitas',
   branchStoresTitle: 'Cabang Toko',
@@ -2018,6 +2021,7 @@ export type SimpleKey =
   | 'itemsBelowAreSoldOut'
   | 'subtotal'
   | 'adminFee'
+  | 'minimumOrder'
   | 'productLimitWarning'
   | 'quantity'
   | 'branchStoresTitle'
