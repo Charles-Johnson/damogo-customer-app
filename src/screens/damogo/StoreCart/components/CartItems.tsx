@@ -15,6 +15,7 @@ import {toArray} from 'src/utils'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
 import {StandardBuyFunc, KoreanBuyFunc} from './StoreCart'
+import DGText from 'src/components/DGText'
 
 type Props = {
   storeAndOffers: StoreOffersType
@@ -206,11 +207,18 @@ const CartItems = ({
             </View>
           )}
         </View>
-        <BuyButton
+          {isFarm && supTotal < 20000 && (
+          <View style={{paddingHorizontal: 20,margin:0, padding:0, alignSelf:'flex-end'}}>
+            <DGText style={{color:Styles.colors.textRed, fontSize:12}}>
+              {Config.i18n('minimumOrder',['20,000'])}
+              </DGText>
+            </View>)}
+          <BuyButton
           supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
           storeCart={storeCart}
           store={store}
           offers={offers || []}
+          disabled={isFarm && supTotal < 20000}
           hasItems={
             Array.isArray(storeCartProducts) && storeCartProducts.length > 0
           }

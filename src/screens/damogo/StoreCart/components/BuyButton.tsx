@@ -15,6 +15,7 @@ type Props = {
   onKoreanBuy: KoreanBuyFunc
   store: Store
   offers: Offer[]
+  disabled?: boolean
 }
 const BuyButton = (props: Props) => {
   const {
@@ -26,7 +27,8 @@ const BuyButton = (props: Props) => {
     store,
     supTotal,
     hasItems,
-    offers
+    offers,
+    disabled
   } = props
   const totalPrice = store.displayPrice(Config, supTotal) || ''
   const {bottom} = useSafeArea()
@@ -43,7 +45,7 @@ const BuyButton = (props: Props) => {
       </View>
       {buttonType === 'P' && (
         <TouchableOpacity
-          disabled={!hasItems}
+          disabled={!hasItems && disabled}
           style={styles.actionBtn}
           onPress={() => {
             const filteredCart = filterCart(storeCart, offers)
@@ -57,7 +59,7 @@ const BuyButton = (props: Props) => {
       {buttonType === 'I' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems}
+            disabled={!hasItems && disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -70,7 +72,7 @@ const BuyButton = (props: Props) => {
       {buttonType === 'K' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems}
+            disabled={!hasItems && disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -82,7 +84,7 @@ const BuyButton = (props: Props) => {
           </TouchableOpacity>
           <View style={{width: 20}} />
           <TouchableOpacity
-            disabled={!hasItems}
+            disabled={!hasItems && disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -97,7 +99,7 @@ const BuyButton = (props: Props) => {
       {buttonType === 'F' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems}
+            disabled={!hasItems && disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -160,7 +162,8 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     backgroundColor: '#15B9FF',
     borderRadius: 3,
-    flex: 1
+    flex: 1,
+    justifyContent:'center'
   },
   totalAmountWrapper: {
     flexDirection: 'row',
