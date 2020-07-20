@@ -14,7 +14,7 @@ import DGCard from 'src/components/DGCard'
 import DGText from 'src/components/DGText'
 import DGNews from 'src/components/DGNews'
 import Bell from '../../../assets/svgs/bell.svg'
-import Forum from '../../../assets/svgs/forum.svg'
+import NewForum from '../../../assets/svgs/new-forum.svg'
 import {ComingSoon} from 'src/components/DGComingSoon'
 
 type HomeScreenNavProp = StackNavigationProp<MainStackParamList, 'HomeScreen'>
@@ -137,7 +137,7 @@ export default (props: Props) => {
             }>
             <View style={styles.buttonContainer}>
               <View style={styles.buttonLeft}>
-                <Forum style={styles.forum} />
+                <NewForum style={styles.forum} />
                 <DGText style={styles.buttonLeftText}>
                   {Config.i18n('HomeScreenForum')}
                 </DGText>
