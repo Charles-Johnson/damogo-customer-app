@@ -1,4 +1,4 @@
-import {Alert, Platform, PermissionsAndroid} from 'react-native'
+import {Alert, Platform, PermissionsAndroid, Linking} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import Analytics from 'appcenter-analytics'
 import Geolocation from 'react-native-geolocation-service'
@@ -141,7 +141,7 @@ class Config {
   // =======================================================================
 
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-  initializeConfig = (): Promise<string | undefined> => {
+  initializeConfig = async (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
     if (__DEV__) {
       this.remoteConfig = this.localConfig
@@ -169,6 +169,35 @@ class Config {
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
+
+    try {
+      const {major, minor} = await this.getSupportedVersion()
+      if (
+        Number(major) > Number(BuildConfig.version.major) ||
+        (Number(major) === Number(BuildConfig.version.major) &&
+          Number(minor) > Number(BuildConfig.version.minor))
+      ) {
+        Alert.alert(
+          'Please update the app',
+          'My main message',
+          [
+            {
+              text: 'OK',
+              onPress: () => {
+                this.gotoLink('https://bit.ly/damogo_app')
+              }
+            }
+          ],
+          {cancelable: false}
+        )
+      }
+    } catch (err) {
+      console.log(err)
+      Analytics.trackEvent('Min supported fetch error', {
+        Version: this.versionNum
+      })
+    }
+
     this.LOG_LEVEL = envConfig.debug
     this.apiUrl = envConfig.apiUrl
     this.apiUrl =
@@ -271,7 +300,16 @@ class Config {
       }
     })
   }
-
+  gotoLink(inLink: string) {
+    Linking.openURL(inLink).catch(error =>
+      Analytics.trackEvent('ERROR: Config: gotoLink', {
+        message: error.message
+      })
+    )
+  }
+  getSupportedVersion = (): Promise<{major: string; minor: string}> => {
+    return new Promise(res => res({major: '2', minor: '5'}))
+  }
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
