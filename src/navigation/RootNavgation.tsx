@@ -93,8 +93,8 @@ export type MainStackParamList = {
         offers: Offer[]
         product_id: number
         sell_by_date: string
-        refreshStoreOffers: () => void
         pickupSchedule: WeeklySchedule
+        refreshStoreOffers: () => void
         navigateToCart: () => void
       }
   DGFirstData: {

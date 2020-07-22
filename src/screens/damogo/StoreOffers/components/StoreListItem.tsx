@@ -9,7 +9,6 @@ import {UnitOptions} from 'src/config/Lang'
 import {offersNavigation} from './StoreOffers'
 import {Store, Offer} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
-
 type Props = {
   store: Store
   offer: Offer
@@ -85,9 +84,12 @@ const StoreListItem = (props: Props) => {
           props.navigation.navigate('OfferDetail', {
             type: 'BROWSE',
             store_id: offer.storeId,
+            offers: [],
             product_id: offer.productId,
             sell_by_date: '',
-            refreshStoreOffers: () => refreshList()
+            // pickupSchedule,
+            refreshStoreOffers: () => refreshList(),
+            navigateToCart: () => {}
           })
         }}>
         {itemBody}
