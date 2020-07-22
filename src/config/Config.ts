@@ -13,6 +13,8 @@ import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
 import {envConfig, featureList} from '../components/envConfig'
 import firebase from 'react-native-firebase'
+import {Store as StoreGL} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
   receipt_code?: string
@@ -841,9 +843,132 @@ class Config {
       // this.allOffers.sort((a: Store[], b: Store[]) => a[0].distance - b[0].distance)
     }
   }
+  applyFiltersGL = (passedStores: StoreGL[]) => {
+    let resultStores: StoreGL[] = []
+    this.log(5, 'Config: applyFilters: this.filters: ', this.filters)
+
+    const filtersParsed = JSON.parse(this.filters)
+    this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
+
+    let listHasOffersKR: StoreGL[] = []
+    let listHasOffersID: StoreGL[] = []
+    let listNoOffersKR: StoreGL[] = []
+    let listNoOffersID: StoreGL[] = []
+    for (let i = 0; i < passedStores.length; i++) {
+      let thisStore = passedStores[i]
+      let filterOut = false
+
+      // Check if this offer is one of the enabled types.
+      // if (
+      //   !filterOut &&
+      //   !filtersParsed.storesEnabled.includes(thisStore.category)
+      // ) {
+      //   this.log(
+      //     5,
+      //     'this: applyFilters: Store NOT enabled:',
+      //     thisStore.name,
+      //     thisStore.category
+      //   )
+      //   filterOut = true
+      // }
+
+      // Only include stores in the favorites list.
+      if (
+        !filterOut &&
+        filtersParsed.showFavoritesOnly &&
+        !this.allFavorites.includes(thisStore.id)
+      ) {
+        this.log(
+          5,
+          'this: applyFilters: Store NOT a favorite:',
+          thisStore.name,
+          thisStore.id
+        )
+        filterOut = true
+      }
+
+      // Only include stores with the selected neighborhood.
+      if (
+        !filterOut &&
+        !filtersParsed.filterLocationByMe &&
+        filtersParsed.showOnlyHood !== '' &&
+        thisStore.neighborhoodIds &&
+        thisStore.neighborhoodIds.indexOf(filtersParsed.showOnlyHood) === -1
+      ) {
+        this.log(
+          5,
+          'this: applyFilters: Store NOT in selected neighborhood:',
+          thisStore.name,
+          thisStore.neighborhoodIds
+        )
+        filterOut = true
+      }
+
+      if (!filterOut) {
+        console.log('thisStore ', thisStore)
+        console.log('thisStore.unsoldOfferStats ', thisStore.unsoldOfferStats)
+        // thisStore.name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
+
+        if (thisStore.country.cca2 === 'KR') {
+          thisStore.unsoldOfferStats && thisStore.unsoldOfferStats.count > 0
+            ? listHasOffersKR.push(thisStore)
+            : listNoOffersKR.push(thisStore)
+        }
+        if (thisStore.country.cca2 === 'ID') {
+          thisStore.unsoldOfferStats && thisStore.unsoldOfferStats.count > 0
+            ? listHasOffersID.push(thisStore)
+            : listNoOffersID.push(thisStore)
+        }
+      }
+    }
+
+    listHasOffersKR.sort(this.storeDistanceSortGL) // Sorting by distance.
+    listHasOffersID.sort(this.storeDistanceSortGL) // Sorting by distance.
+    listNoOffersKR.sort(this.storeDistanceSortGL) // Sorting by distance.
+    listNoOffersID.sort(this.storeDistanceSortGL)
+
+    if (filtersParsed.showAvailableOnly) {
+      if (
+        listNoOffersID[0] &&
+        listNoOffersKR[0] &&
+        new StoreMethods(listNoOffersID[0]).getDistance() <
+          new StoreMethods(listNoOffersKR[0]).getDistance()
+      ) {
+        resultStores = [...listHasOffersID, ...listHasOffersKR]
+      } else {
+        resultStores = [...listHasOffersKR, ...listHasOffersID]
+      }
+      // resultStores.sort(this.storeDistanceSort) // this overrides the sort we made earlier
+    } else {
+      if (
+        listNoOffersID[0] &&
+        listNoOffersKR[0] &&
+        new StoreMethods(listNoOffersID[0]).getDistance() <
+          new StoreMethods(listNoOffersKR[0]).getDistance()
+      ) {
+        resultStores = [
+          ...listHasOffersID,
+          ...listNoOffersID,
+          ...listHasOffersKR,
+          ...listNoOffersKR
+        ]
+      } else {
+        resultStores = [
+          ...listHasOffersKR,
+          ...listNoOffersKR,
+          ...listHasOffersID,
+          ...listNoOffersID
+        ]
+      }
+    }
+    return resultStores
+  }
 
   storeDistanceSort(a: Store, b: Store) {
     return a.distance - b.distance
+  }
+  storeDistanceSortGL(a: StoreGL, b: StoreGL) {
+    return new StoreMethods(a).getDistance() - new StoreMethods(b).getDistance()
   }
 
   // =======================================================================

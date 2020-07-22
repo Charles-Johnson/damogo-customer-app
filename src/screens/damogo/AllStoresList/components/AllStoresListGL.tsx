@@ -15,7 +15,7 @@ import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
 import {Store} from 'src/apollo/generated'
 import {toStr} from 'src/utils'
-import {filterStores} from 'src/helpers/filterStores'
+// import {filterStores} from 'src/helpers/filterStores'
 
 type Props = {
   showEmpty: boolean
@@ -96,7 +96,7 @@ const AllStoresList = (props: Props) => {
                 flatListRef.current = ref
               }}
               style={styles.flatList}
-              data={filterStores(stores)}
+              data={stores}
               renderItem={({item}) => <StoreItemGL {...{item, navigation}} />}
               keyExtractor={(store: Store) => toStr(store.id)}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.

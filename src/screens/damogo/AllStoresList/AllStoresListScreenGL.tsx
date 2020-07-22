@@ -113,6 +113,7 @@ const AllStoresListScreen = (props: Props) => {
 
   const {navigation} = props
   Config.log(5, 'AllStoresList: render,')
+  const stores = (data && data.stores) || []
 
   return (
     <AllStoresList
@@ -122,7 +123,7 @@ const AllStoresListScreen = (props: Props) => {
         refreshToggle,
         showEmpty
       }}
-      stores={(data && data.stores) || []}
+      stores={Config.applyFiltersGL(stores)}
       onRefresh={refreshList}
       onTextChange={onTextChange}
     />
