@@ -30,6 +30,7 @@ export type CartsDictType = {
 // cart can be empty object if no stores are saved yet
 // similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
+export type AppVersionStatus = 'NEED_UPDATING' | 'OPTIONAL' | 'UP_TO_DATE'
 type AllAsyncKeys =
   | 'sessionToken'
   | 'lang'
@@ -136,6 +137,32 @@ class Config {
   remoteConfig: {[feature: string]: boolean} = {}
   localConfig: {[feature: string]: boolean} = featureList
 
+  getVersionStatus = async (): Promise<AppVersionStatus> => {
+    try {
+      const {minimum, latest} = await this.getSupportedVersion()
+      if (
+        Number(minimum.major) > Number(BuildConfig.version.major) ||
+        (Number(minimum.major) === Number(BuildConfig.version.major) &&
+          Number(minimum.minor) > Number(BuildConfig.version.minor))
+      ) {
+        return 'NEED_UPDATING'
+      } else if (
+        Number(latest.major) > Number(BuildConfig.version.major) ||
+        (Number(latest.major) === Number(BuildConfig.version.major) &&
+          Number(latest.minor) > Number(BuildConfig.version.minor))
+      ) {
+        return 'OPTIONAL'
+      } else {
+        return 'UP_TO_DATE'
+      }
+    } catch (err) {
+      console.log(err)
+      Analytics.trackEvent('Min supported fetch error', {
+        Version: this.versionNum
+      })
+      return 'UP_TO_DATE'
+    }
+  }
   // =======================================================================
   // INIT AND LOGOUT
   // =======================================================================
@@ -169,34 +196,6 @@ class Config {
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
-
-    try {
-      const {major, minor} = await this.getSupportedVersion()
-      if (
-        Number(major) > Number(BuildConfig.version.major) ||
-        (Number(major) === Number(BuildConfig.version.major) &&
-          Number(minor) > Number(BuildConfig.version.minor))
-      ) {
-        Alert.alert(
-          'Please update the app',
-          'My main message',
-          [
-            {
-              text: 'OK',
-              onPress: () => {
-                this.gotoLink('https://bit.ly/damogo_app')
-              }
-            }
-          ],
-          {cancelable: false}
-        )
-      }
-    } catch (err) {
-      console.log(err)
-      Analytics.trackEvent('Min supported fetch error', {
-        Version: this.versionNum
-      })
-    }
 
     this.LOG_LEVEL = envConfig.debug
     this.apiUrl = envConfig.apiUrl
@@ -307,15 +306,19 @@ class Config {
       })
     )
   }
-  getSupportedVersion = (): Promise<{major: string; minor: string}> => {
-    return new Promise(res => res({major: '2', minor: '5'}))
+  getSupportedVersion = (): Promise<{
+    minimum: {major: string; minor: string}
+    latest: {major: string; minor: string}
+  }> => {
+    return new Promise(res =>
+      res({minimum: {major: '2', minor: '1'}, latest: {major: '2', minor: '2'}})
+    )
   }
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
     try {
       this.profile = inData
-
       return true
     } catch (error) {
       Analytics.trackEvent('ERROR', {setAppData: JSON.stringify(error)})
