@@ -311,7 +311,7 @@ class Config {
     latest: {major: string; minor: string}
   }> => {
     return new Promise(res =>
-      res({minimum: {major: '2', minor: '1'}, latest: {major: '2', minor: '2'}})
+      res({minimum: {major: '2', minor: '0'}, latest: {major: '2', minor: '2'}})
     )
   }
   async setAppData(inData: Profile) {
