@@ -30,8 +30,8 @@ import {useSafeArea} from 'react-native-safe-area-context'
 // import Facebook from '../../../assets/svgs/facebook.svg'
 // import Google from '../../../assets/svgs/google.svg'
 import DGSubtitle from '../../components/DGSubtitle'
-// import Google from './auth/Google'
-// import Facebook from './auth/Facebook'
+import Google from '../../auth/Google'
+import Facebook from '../../auth/Facebook'
 // import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 import {CommonActions} from '@react-navigation/native'
@@ -221,36 +221,11 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                   this.setState({requestLoading: val})
                 }}
               />
-              {/* <DGText style={[styles.subTitle, styles.orTitle]}>
+              <DGText style={[styles.subTitle, styles.orTitle]}>
                 {Config.i18n('or')}
               </DGText>
-              <TouchableOpacity style={styles.snsLoginButton}>
-                <Facebook style={styles.snsLoginIcon} />
-                <DGText style={styles.snsLoginButtonText}>
-                  {Config.i18n('loginWithFacebookTitle')}
-                </DGText>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.snsLoginButton}>
-                <Google style={styles.snsLoginIcon} />
-                <DGText style={styles.snsLoginButtonText}>
-                  {Config.i18n('loginWithGoogleTitle')}
-                </DGText>
-              </TouchableOpacity> */}
-
-              {/* <View style={styles.snsWrapper}>
-                <View style={styles.snsTitle}>
-                  <View style={styles.snsBorder} />
-                  <Text style={styles.loginWithText}>
-                    {Config.i18n('signupWith')}
-                  </Text>
-                  <View style={styles.snsBorder} />
-                </View>
-                <View style={styles.snsRow}>
-                  <Facebook onDone={this.resetToDrawer} />
-                  <Google onDone={this.resetToDrawer} />
-                  <Email onPress={this.loginWithEmail} />
-                </View>
-              </View> */}
+              <Facebook onDone={this.navigateToHomeNav} />
+              <Google onDone={this.navigateToHomeNav} />
               <Disclaimer
                 textStyle={{fontFamily: Styles.fonts.mainFontRegular}}
                 localizedDisclaimer={Config.i18n('phoneLoginAgreement')}

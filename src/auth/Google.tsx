@@ -1,6 +1,6 @@
 import firebase from 'react-native-firebase'
 import React, {useEffect, useState} from 'react'
-import {Alert, Text, View, StyleSheet, ActivityIndicator} from 'react-native'
+import {Alert, ActivityIndicator} from 'react-native'
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import ProviderButton from './ProviderButton'
 import {getProviderButtonTitle} from '../utils/firebaseUtils'
@@ -128,7 +128,6 @@ function Google({onDone}: Props) {
 
   useEffect(() => {
     GoogleSignin.configure({
-      //   scopes: ['profile', 'email'],
       webClientId:
         '970232425845-uf1ksjeapbfqul5s63scbuttlgmpl7d6.apps.googleusercontent.com',
       forceConsentPrompt: false
@@ -140,20 +139,12 @@ function Google({onDone}: Props) {
   }
 
   return (
-    <View style={styles.bodyGroup}>
-      <ProviderButton onPress={handleGoogle}>
-        {!loading ? <GoogleSVG /> : <ActivityIndicator />}
-      </ProviderButton>
-      <Text>Google</Text>
-    </View>
+    <ProviderButton
+      onPress={handleGoogle}
+      title={Config.i18n('loginWithGoogleTitle')}
+      loading={loading}>
+      <GoogleSVG width={20} height={20} />
+    </ProviderButton>
   )
 }
-const styles = StyleSheet.create({
-  bodyGroup: {
-    flexDirection: 'column',
-    // backgroundColor: 'red',
-    alignItems: 'center'
-  }
-})
-
 export default Google
