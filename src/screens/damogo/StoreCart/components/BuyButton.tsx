@@ -45,7 +45,7 @@ const BuyButton = (props: Props) => {
       </View>
       {buttonType === 'P' && (
         <TouchableOpacity
-          disabled={!hasItems && disabled}
+          disabled={!hasItems || disabled}
           style={styles.actionBtn}
           onPress={() => {
             const filteredCart = filterCart(storeCart, offers)
@@ -59,7 +59,7 @@ const BuyButton = (props: Props) => {
       {buttonType === 'I' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems && disabled}
+            disabled={!hasItems || disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -72,7 +72,7 @@ const BuyButton = (props: Props) => {
       {buttonType === 'K' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems && disabled}
+            disabled={!hasItems || disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -84,7 +84,7 @@ const BuyButton = (props: Props) => {
           </TouchableOpacity>
           <View style={{width: 20}} />
           <TouchableOpacity
-            disabled={!hasItems && disabled}
+            disabled={!hasItems || disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
@@ -99,7 +99,7 @@ const BuyButton = (props: Props) => {
       {buttonType === 'F' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems && disabled}
+            disabled={!hasItems || disabled}
             style={styles.actionBtn}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
