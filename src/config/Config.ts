@@ -46,7 +46,7 @@ class Config {
   // Used by the ApiConn to point to the API server.
   // apiUrl = "http://damogoapi.wcoding.com:8880/";
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
-  apiUrl = 'http://192.168.1.111/'
+  apiUrl = envConfig.apiUrl
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
   customerServiceEmail = 'cs@damogo.co.kr'
@@ -139,24 +139,25 @@ class Config {
 
   getVersionStatus = async (): Promise<AppVersionStatus> => {
     try {
-      const {minimum, latest} = await this.getSupportedVersion()
+      const res = await ApiConn.customerAppVersions()
+      const {minimumVersion, latestVersion} = res
       if (
-        Number(minimum.major) > Number(BuildConfig.version.major) ||
-        (Number(minimum.major) === Number(BuildConfig.version.major) &&
-          Number(minimum.minor) > Number(BuildConfig.version.minor))
+        Number(minimumVersion.major) > Number(BuildConfig.version.major) ||
+        (Number(minimumVersion.major) === Number(BuildConfig.version.major) &&
+          Number(minimumVersion.minor) > Number(BuildConfig.version.minor))
       ) {
         return 'NEED_UPDATING'
       } else if (
-        Number(latest.major) > Number(BuildConfig.version.major) ||
-        (Number(latest.major) === Number(BuildConfig.version.major) &&
-          Number(latest.minor) > Number(BuildConfig.version.minor))
+        Number(latestVersion.major) > Number(BuildConfig.version.major) ||
+        (Number(latestVersion.major) === Number(BuildConfig.version.major) &&
+          Number(latestVersion.minor) > Number(BuildConfig.version.minor))
       ) {
         return 'OPTIONAL'
       } else {
         return 'UP_TO_DATE'
       }
     } catch (err) {
-      console.log(err)
+      console.log('getVersionStatus err', err)
       Analytics.trackEvent('Min supported fetch error', {
         Version: this.versionNum
       })
@@ -306,14 +307,7 @@ class Config {
       })
     )
   }
-  getSupportedVersion = (): Promise<{
-    minimum: {major: string; minor: string}
-    latest: {major: string; minor: string}
-  }> => {
-    return new Promise(res =>
-      res({minimum: {major: '2', minor: '0'}, latest: {major: '2', minor: '2'}})
-    )
-  }
+
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
