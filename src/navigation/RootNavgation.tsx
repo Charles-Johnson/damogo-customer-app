@@ -24,6 +24,7 @@ import HowToUse from 'src/screens/shared/HowToUseScreen'
 import Faq from 'src/screens/shared/FaqScreen'
 import AboutDamogo from 'src/screens/shared/AboutScreen'
 import SignOut from 'src/screens/shared/SignOutScreen'
+import LinkPhoneScreen from 'src/screens/shared/LinkPhone'
 
 import HomeScreen from 'src/screens/shared/HomeScreen'
 
@@ -48,6 +49,7 @@ type MainStackRoute =
   | 'OfferDetail'
   | 'DGFirstData'
   | 'LocationDistance'
+  | 'LinkPhone'
 
 interface StackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
@@ -120,6 +122,7 @@ export type MainStackParamList = {
   SideDrawer: {}
   Profile: {name: string}
   Settings: {}
+  LinkPhone: {}
   CustomerSupport: {name: string}
   HowToUse: {name: string}
   Faq: {name: string}
@@ -151,6 +154,7 @@ const RootNavgation = () => {
       <MainStack.Screen name="SideDrawer" component={SideDrawer} />
       <MainStack.Screen name="Profile" component={Profile} />
       <MainStack.Screen name="Settings" component={Settings} />
+      <MainStack.Screen name="LinkPhone" component={LinkPhoneScreen} />
       <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />
       <MainStack.Screen name="HowToUse" component={HowToUse} />
       <MainStack.Screen name="Faq" component={Faq} />

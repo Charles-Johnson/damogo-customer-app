@@ -68,6 +68,6 @@ const styles = StyleSheet.create({
     fontWeight: 'normal',
     color: Styles.colors.midGrey5,
     textAlign: 'center',
-    flex: 1
+    flex: 2
   }
 })

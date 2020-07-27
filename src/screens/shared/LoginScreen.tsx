@@ -35,6 +35,7 @@ import Facebook from '../../auth/Facebook'
 // import Email from './auth/Email'
 const {height} = Dimensions.get('window')
 import {CommonActions} from '@react-navigation/native'
+import {RNFirebase} from 'react-native-firebase'
 
 type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'Login'>
@@ -71,54 +72,79 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
     )
   }
 
-  onLoginWithPhone = async (sessionReceived: {
-    session_id?: string
-    message: string
-  }) => {
+  onLoginWithPhone = async (responseFirebase: RNFirebase.UserCredential) => {
     Analytics.trackEvent('Sign In with Phone')
+    responseFirebase.user.getIdTokenResult().then(tokenResult => {
+      ApiConn.loginCheck(tokenResult.token)
+        .then(() => {
+          ApiConn.loginRequest(tokenResult.token).then(
+            async sessionReceived => {
+              Config.log(
+                5,
+                'LoginScreen: loginCheck: loginRequest: sessionReceived:',
+                sessionReceived
+              )
+              try {
+                if (sessionReceived !== null && sessionReceived.session_id) {
+                  // Assume successful login.
+                  await Config.setToStorage(
+                    'sessionToken',
+                    sessionReceived.session_id
+                  ) // Save the session_id to use later.
+                  // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
 
+                  var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
+                  if (Config.setAppData(profileData)) {
+                    ApiConn.getStores()
+
+                    await ApiConn.loadFavorites() // Load the user favorites.
+
+                    this.setState({requestLoading: false, modal: true}, () => {
+                      this.navigateToHomeNav()
+                      return
+                    }) // resets/goes to mainDrawer thru the modal after clicking save on modal
+
+                    // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
+                  } else {
+                    this.setState({requestLoading: false})
+                    throw {message: 'Could not determine user.'}
+                  }
+                } else {
+                  // User exists, but the login already exists?
+                  this.setState({requestLoading: false}) // Always close this box after doing our work.
+                  Alert.alert(
+                    Config.i18n('alertAlreadyRegisteredTitle'),
+                    Config.i18n('alertAlreadyRegisteredText', [
+                      sessionReceived.message
+                    ])
+                  )
+                }
+              } catch (err) {
+                Config.log(1, 'Login: onLoginWithPhone: CATCH: err:', err)
+                Analytics.trackEvent('ERROR', {
+                  'Sign In with Phone': JSON.stringify(err)
+                })
+
+                this.setState({requestLoading: false}) // Always close this box after doing our work.
+
+                Alert.alert(
+                  Config.i18n('alertLoginErrorTitle'),
+                  Config.i18n('alertLoginErrorText')
+                )
+              }
+            }
+          )
+        })
+        .catch(error => {
+          Alert.alert(
+            Config.i18n('alertLoginErrorTitle'),
+            Config.i18n('alertLoginErrorText')
+          )
+          this.setState({requestLoading: false}) // Always close this box after doing our work.
+          Config.log(5, 'LoginScreen: loginCheck: loginRequest: cATCH:', error)
+        })
+    })
     this.setState({requestLoading: true})
-    try {
-      if (sessionReceived !== null && sessionReceived.session_id) {
-        // Assume successful login.
-        await Config.setToStorage('sessionToken', sessionReceived.session_id) // Save the session_id to use later.
-        // Config.setToStorage('alreadyLaunched', 'ok');  // Save that the app has already been launched and logged in. (This means it's the same as sessionToken having a value. Don't need it.)
-
-        var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
-        if (Config.setAppData(profileData)) {
-          ApiConn.getStores()
-
-          await ApiConn.loadFavorites() // Load the user favorites.
-
-          this.setState({requestLoading: false, modal: true}, () => {
-            this.navigateToHomeNav()
-            return
-          }) // resets/goes to mainDrawer thru the modal after clicking save on modal
-
-          // return;  // Not needed after moving the setState to deactivates the spinner into the code blocks.
-        } else {
-          this.setState({requestLoading: false})
-          throw {message: 'Could not determine user.'}
-        }
-      } else {
-        // User exists, but the login already exists?
-        this.setState({requestLoading: false}) // Always close this box after doing our work.
-        Alert.alert(
-          Config.i18n('alertAlreadyRegisteredTitle'),
-          Config.i18n('alertAlreadyRegisteredText', [sessionReceived.message])
-        )
-      }
-    } catch (err) {
-      Config.log(1, 'Login: onLoginWithPhone: CATCH: err:', err)
-      Analytics.trackEvent('ERROR', {'Sign In with Phone': JSON.stringify(err)})
-
-      this.setState({requestLoading: false}) // Always close this box after doing our work.
-
-      Alert.alert(
-        Config.i18n('alertLoginErrorTitle'),
-        Config.i18n('alertLoginErrorText')
-      )
-    }
   }
 
   continueWithoutLogin = () => {
@@ -211,11 +237,8 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                 {Config.i18n('phoneLoginOption')}
               </DGText>
               <DGPhoneVerification
-                onDone={(sessionReceived: {
-                  session_id?: string
-                  message: string
-                }) => {
-                  this.onLoginWithPhone(sessionReceived)
+                onDone={(firebaseResponse: RNFirebase.UserCredential) => {
+                  this.onLoginWithPhone(firebaseResponse)
                 }}
                 setLoading={(val: boolean) => {
                   this.setState({requestLoading: val})
