@@ -1421,6 +1421,8 @@ const lang: {
     HomeScreenNews: 'Berita DamoGO',
     getForFree: 'Dapatkan Secara Gratis',
     updateForIndonesianPayment: '',
+    locateMe: 'Lokasi saya saat ini',
+    currentLocation: 'Lokasi saat ini',
     waitingForPaymentConfirmation: 'Menunggu konfirmasi pembayaran',
     locationTitle: 'Lokasi saat ini',
     currentAddress: 'Kec. Mertoyudan, Magelang',
@@ -1656,7 +1658,8 @@ const lang: {
     storeOpenHours: 'Sekarang - {{0}}',
     branchesNearbyCount: '{{0}} cabang didekatmu',
     availableItemCount: '{{0}} tersedia',
-    notLoggedInTitle: 'Login'
+    notLoggedInTitle: 'Login',
+    damogoPlusMapTitle: 'Atur Jarak Lokasi'
   }
 }
 

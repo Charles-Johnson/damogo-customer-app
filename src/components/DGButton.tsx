@@ -12,6 +12,7 @@ import {
 
 // import Config from './Config';
 import Styles from '../config/Styles'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 type Props = {
   onPress: () => void
@@ -47,7 +48,7 @@ const styles = StyleSheet.create({
   buttonWrapper: {
     marginVertical: 20,
     width: 200,
-    height: 40,
+    height: scaledSize(40),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,

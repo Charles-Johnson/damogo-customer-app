@@ -92,11 +92,6 @@ const DamogoPlusNav = () => (
         }
       }
     })}>
-    <TabNav.Screen name="FreeItemsScreen" component={FreeItemsScreen} />
-    <TabNav.Screen name="PaidItemsScreen" component={PaidItemsScreen} />
-    <TabNav.Screen name="ShareItemsScreen" component={ShareItemsScreen} />
-    <TabNav.Screen name="MessagesScreen" component={MessagesScreen} />
-    <TabNav.Screen name="ItemsListScreen" component={ItemsListScreen} />
     <TabNav.Screen
       name="DGPMapScreen"
       component={DGPMapScreen}
@@ -104,6 +99,11 @@ const DamogoPlusNav = () => (
         tabBarVisible: false
       }}
     />
+    <TabNav.Screen name="FreeItemsScreen" component={FreeItemsScreen} />
+    <TabNav.Screen name="PaidItemsScreen" component={PaidItemsScreen} />
+    <TabNav.Screen name="ShareItemsScreen" component={ShareItemsScreen} />
+    <TabNav.Screen name="MessagesScreen" component={MessagesScreen} />
+    <TabNav.Screen name="ItemsListScreen" component={ItemsListScreen} />
   </TabNav.Navigator>
 )
 export default DamogoPlusNav

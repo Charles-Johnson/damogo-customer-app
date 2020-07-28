@@ -131,7 +131,7 @@ const MainStack = createStackNavigator<MainStackParamList>()
 const RootNavgation = () => {
   return (
     <MainStack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="DamogoPlusNav"
       screenOptions={{headerShown: false}}>
       <MainStack.Screen name="Splash" component={Splash} />
       <MainStack.Screen name="Carousel" component={Carousel} />
