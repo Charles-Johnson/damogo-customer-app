@@ -1,7 +1,16 @@
-import React, {useEffect} from 'react'
-import {StyleSheet, View, Alert} from 'react-native'
+import React, {useEffect, useState, useRef} from 'react'
+import {
+  StyleSheet,
+  View,
+  Alert,
+  Text,
+  Modal,
+  SafeAreaView,
+  Dimensions,
+  Linking
+} from 'react-native'
 import Analytics from 'appcenter-analytics'
-import Config from 'src/config/Config'
+import Config, {AppVersionStatus} from 'src/config/Config'
 import Styles from 'src/config/Styles'
 import ApiConn from 'src/services/ApiConn'
 import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
@@ -9,6 +18,7 @@ import {StackNavigationProp} from '@react-navigation/stack'
 import {CommonActions} from '@react-navigation/native'
 import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
+import {TouchableOpacity} from 'react-native-gesture-handler'
 
 type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
 type SplashRoute = RouteProp<MainStackParamList, 'Splash'>
@@ -18,98 +28,155 @@ type Props = {
   route: SplashRoute
 }
 
-const moveTo = (
-  nextScreen: 'Carousel' | 'Login' | 'HomeScreen',
-  navigation: SplashNavigation
-) => {
-  Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
-
-  // Go to the next page. However, don't make it possible to come back to the splash screen.
-  navigation.dispatch(
-    CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
+const gotoLink = (inLink: string) => {
+  Linking.openURL(inLink).catch(error =>
+    Analytics.trackEvent('ERROR: Config: gotoLink', {
+      message: error.message
+    })
   )
 }
-
 export default (props: Props) => {
-  useEffect(() => {
+  const show = useRef(false)
+  let [status, setVersionStatus] = useState<AppVersionStatus | undefined>()
+
+  const moveTo = (
+    nextScreen: 'Carousel' | 'Login' | 'HomeScreen',
+    navigation: SplashNavigation
+  ) => {
+    if (!show.current) {
+      Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
+
+      // Go to the next page. However, don't make it possible to come back to the splash screen.
+      navigation.dispatch(
+        CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
+      )
+    }
+  }
+  const identifyNextScreen = async (skipVersionCheck?: boolean) => {
+    let versionStatus: AppVersionStatus | undefined
     // eslint-disable-next-line prettier/prettier
-    (async () => {
-      Config.log(3, 'Splash: componentDidMount.')
+    Config.log(3, 'Splash: componentDidMount.')
 
-      let sessionToken: string | undefined
-
-      // Just catching Config errors -- go to Carousel on errors.
+    let sessionToken: string | undefined
+    if (!skipVersionCheck) {
       try {
-        sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
-      } catch (err) {
-        Analytics.trackEvent('ERROR', {
-          'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
-        })
-        Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
-        if (props.route.params && props.route.params.skipCarousel) {
-          moveTo('Login', props.navigation)
-        } else {
-          moveTo('Carousel', props.navigation)
-        }
-      }
-
-      // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
-      try {
-        if (sessionToken !== null && sessionToken !== '') {
-          // See if there's already a sessionToken.
-          Config.log(
-            5,
-            'Splash: componentDidMount: sessionToken:',
-            sessionToken
-          )
-
-          const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
-          Config.log(5, 'Splash: componentDidMount: custData:', custData)
-
-          // See if profile cust names match up. Shallow test for session.
-          Config.profile = custData // Set the cust data into Config.
-
-          ApiConn.getStores()
-
-          await ApiConn.loadFavorites() // Load the user favorites.
-
-          moveTo('HomeScreen', props.navigation)
-          return // Short-circuit return.
+        versionStatus = await Config.getVersionStatus() // Let the app start getting stuff...
+        setVersionStatus(versionStatus)
+        if (versionStatus === 'NEED_UPDATING' || versionStatus === 'OPTIONAL') {
+          show.current = true
         }
       } catch (err) {
         Analytics.trackEvent('ERROR', {
-          'Splash componentDidMount: checkinAndGetProfile': JSON.stringify(err)
+          'Splash componentDidMount: getVersionStatus': JSON.stringify(err)
         })
-        Config.log(1, 'Splash: componentDidMount: CATCH: err:', err)
-        try {
-          const jsonObj = JSON.parse(err)
-          if (jsonObj !== null && jsonObj.status === 'ERR_06') {
-            Alert.alert(
-              Config.i18n('alertSessionErrorTitle'),
-              Config.i18n('alertSessionErrorText')
-            )
-            moveTo('Login', props.navigation)
-            return // Short-circuit return.
-          }
-        } catch (e) {
-          Config.log(
-            1,
-            'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
-            e
-          )
-        }
+        Config.log(
+          1,
+          'Splash: componentDidMount: getVersionStatusT ERROR:',
+          err
+        )
       }
+    }
+    // Just catching Config errors -- go to Carousel on errors.
+    try {
+      sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
+    } catch (err) {
+      Analytics.trackEvent('ERROR', {
+        'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
+      })
+      Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
       if (props.route.params && props.route.params.skipCarousel) {
         moveTo('Login', props.navigation)
       } else {
         moveTo('Carousel', props.navigation)
       }
-    })()
+    }
+
+    // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
+    try {
+      if (sessionToken !== null && sessionToken !== '') {
+        // See if there's already a sessionToken.
+        Config.log(5, 'Splash: componentDidMount: sessionToken:', sessionToken)
+
+        const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
+        Config.log(5, 'Splash: componentDidMount: custData:', custData)
+
+        // See if profile cust names match up. Shallow test for session.
+        Config.profile = custData // Set the cust data into Config.
+
+        ApiConn.getStores()
+
+        await ApiConn.loadFavorites() // Load the user favorites.
+
+        moveTo('HomeScreen', props.navigation)
+        return // Short-circuit return.
+      }
+    } catch (err) {
+      Analytics.trackEvent('ERROR', {
+        'Splash componentDidMount: checkinAndGetProfile': JSON.stringify(err)
+      })
+      Config.log(1, 'Splash: componentDidMount: CATCH: err:', err)
+      try {
+        const jsonObj = JSON.parse(err)
+        if (jsonObj !== null && jsonObj.status === 'ERR_06') {
+          Alert.alert(
+            Config.i18n('alertSessionErrorTitle'),
+            Config.i18n('alertSessionErrorText')
+          )
+          moveTo('Login', props.navigation)
+          return // Short-circuit return.
+        }
+      } catch (e) {
+        Config.log(
+          1,
+          'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
+          e
+        )
+      }
+    }
+    if (props.route.params && props.route.params.skipCarousel) {
+      moveTo('Login', props.navigation)
+    } else {
+      moveTo('Carousel', props.navigation)
+    }
+  }
+  useEffect(() => {
+    identifyNextScreen()
   }, [])
   Config.log(5, 'Splash: render.')
 
   return (
     <View style={styles.mainContainer}>
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={status === 'NEED_UPDATING' || status === 'OPTIONAL'}>
+        <SafeAreaView style={{alignItems: 'center'}}>
+          <View style={styles.modal}>
+            <Text style={styles.updateWarning}>
+              You need to update Damogo app to continue
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                gotoLink('https://bit.ly/damogo_app')
+              }}
+              style={styles.updateBtn}>
+              <Text style={styles.updateBtnText}>Update</Text>
+            </TouchableOpacity>
+            {status === 'OPTIONAL' && (
+              <TouchableOpacity
+                onPress={() => {
+                  show.current = false
+                  setVersionStatus(undefined)
+                  identifyNextScreen(true)
+                  // setVersionStatus(undefined)
+                }}
+                style={styles.updateBtn}>
+                <Text style={styles.updateBtnText}>Skip</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </SafeAreaView>
+      </Modal>
       <SplashScreenSvg />
     </View>
   )
@@ -135,5 +202,35 @@ const styles = StyleSheet.create({
     // letterSpacing: 15,
     lineHeight: 20,
     color: Styles.colors.textWhite
+  },
+  modal: {
+    width: '70%',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 20,
+    marginTop: Dimensions.get('screen').height / 3,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5
+  },
+  updateWarning: {textAlign: 'center', color: 'red', fontSize: 20},
+  updateBtn: {
+    backgroundColor: Styles.colors.medBlue2,
+    paddingHorizontal: 30,
+    paddingVertical: 10,
+    marginTop: 15,
+    borderRadius: 10,
+    minWidth: 100
+  },
+  updateBtnText: {
+    textAlign: 'center',
+    color: '#fff'
   }
 })
