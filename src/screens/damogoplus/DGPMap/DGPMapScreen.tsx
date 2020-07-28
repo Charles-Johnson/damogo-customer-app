@@ -73,16 +73,12 @@ type State = {
     latitudeDelta: number
     longitudeDelta: number
   }
-  // newRegion: {
-  //   latitude: number
-  //   longitude: number
-  //   latitudeDelta: number
-  //   longitudeDelta: number
-  // }
-  latitude: number
-  longitude: number
-  latitudeDelta: number
-  longitudeDelta: number
+  newRegion: {
+    latitude: number
+    longitude: number
+    latitudeDelta: number
+    longitudeDelta: number
+  }
   geolocationProcessing: boolean
   refreshing: boolean
   refreshToggle: boolean
@@ -141,16 +137,12 @@ export default class DGPMapScreen extends React.Component<
             // latitudeDelta: KOREA_INDONESIA_DELTA,
             // longitudeDelta: KOREA_INDONESIA_LON_DELTA
           },
-    // newRegion: {
-    //   latitude: 0,
-    //   longitude: 0,
-    //   latitudeDelta: ZOOMED_LATITUDE_DELTA,
-    //   longitudeDelta: ZOOMED_LONGITUDE_DELTA
-    // },
-    latitude: 0,
-    longitude: 0,
-    latitudeDelta: ZOOMED_LATITUDE_DELTA,
-    longitudeDelta: ZOOMED_LONGITUDE_DELTA,
+    newRegion: {
+      latitude: 0,
+      longitude: 0,
+      latitudeDelta: ZOOMED_LATITUDE_DELTA,
+      longitudeDelta: ZOOMED_LONGITUDE_DELTA
+    },
     pins: [],
     refreshing: false,
     refreshToggle: false,
@@ -174,36 +166,25 @@ export default class DGPMapScreen extends React.Component<
   onRegionChange = (region: Region) => {
     console.log(`new region ${region.latitude}`)
     this.setState(
-      {
-        // newRegion
-
-        // newRegion: {
-        //   latitude: region.latitude,
-        //   longitude: region.longitude,
-        //   latitudeDelta: ZOOMED_LATITUDE_DELTA,
-        //   longitudeDelta: ZOOMED_LONGITUDE_DELTA
-        // }
-        latitude: region.latitude,
-        longitude: region.longitude,
-        latitudeDelta: ZOOMED_LATITUDE_DELTA,
-        longitudeDelta: ZOOMED_LONGITUDE_DELTA
-      },
+      prevState => ({
+        newRegion: {
+          ...prevState.newRegion,
+          latitude: region.latitude,
+          longitude: region.longitude
+        }
+      }),
       () =>
         console.log(
-          // `On region change: ${this.state.newRegion.latitude}, ${
-          //   this.state.newRegion.longitude
-          // }`
-          `On region change: ${this.state.latitude}, ${this.state.longitude}`
+          `On region change: ${this.state.newRegion.latitude}, ${
+            this.state.newRegion.longitude
+          }`
         )
     )
-    // if (this.state.newRegion.latitude && this.state.newRegion.longitude) {
-    //   this.fetchAddress(
-    //     this.state.newRegion.latitude,
-    //     this.state.newRegion.longitude
-    //   )
-    // }
-    if (this.state.latitude && this.state.longitude) {
-      this.fetchAddress(this.state.latitude, this.state.longitude)
+    if (this.state.newRegion.latitude && this.state.newRegion.longitude) {
+      this.fetchAddress(
+        this.state.newRegion.latitude,
+        this.state.newRegion.longitude
+      )
     }
   }
 
@@ -365,7 +346,7 @@ export default class DGPMapScreen extends React.Component<
   moveToUserPosition() {
     Config.log(3, 'moveToUserPosition')
     const newRegion = {
-      latitude: Config.lat,
+      latitude: 37.532805,
       longitude: Config.lon,
       latitudeDelta: ZOOMED_LATITUDE_DELTA,
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
@@ -388,7 +369,7 @@ export default class DGPMapScreen extends React.Component<
 
   render() {
     const {region} = this.state
-    const {latitude, longitude} = this.state
+    const {latitude, longitude} = this.state.newRegion
     const {currentAddress} = this.state
     return (
       <View style={styles.container}>
@@ -410,7 +391,7 @@ export default class DGPMapScreen extends React.Component<
               this.map = ref
             }}
             // style={styles.map}
-            style={[StyleSheet.absoluteFill, {zIndex: 0}]}
+            style={[StyleSheet.absoluteFill, {zIndex: 0, marginTop: 10}]} // marginTop: 10
             provider={PROVIDER_GOOGLE}
             initialRegion={region}
             onRegionChangeComplete={this.onRegionChange}
@@ -506,7 +487,8 @@ const styles = StyleSheet.create({
   markerFixed: {
     left: '50%',
     marginLeft: -19,
-    marginTop: -12,
+    // marginTop: -12,
+    marginTop: -48,
     position: 'absolute',
     top: '50%',
     justifyContent: 'center',

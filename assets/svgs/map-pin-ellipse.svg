@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="11" viewBox="0 0 24 11">
+<!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="11" viewBox="0 0 24 11">
   <ellipse id="Ellipse_191" data-name="Ellipse 191" cx="12" cy="5.5" rx="12" ry="5.5" fill="rgba(92,92,92,0.6)"/>
+</svg> -->
+<svg xmlns="http://www.w3.org/2000/svg" width="7" height="7" viewBox="0 0 24 11">
+  <ellipse id="Ellipse_191" data-name="Ellipse 191" cx="12" cy="5.5" rx="12" ry="5.5" fill="red"/>
 </svg>
