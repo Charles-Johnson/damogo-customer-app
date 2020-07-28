@@ -1,4 +1,4 @@
-import {Alert, Platform, PermissionsAndroid, Linking} from 'react-native'
+import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import Analytics from 'appcenter-analytics'
 import Geolocation from 'react-native-geolocation-service'
