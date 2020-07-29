@@ -1,4 +1,4 @@
-import {Alert, Platform, PermissionsAndroid} from 'react-native'
+import {Alert, Platform, PermissionsAndroid, Linking} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import Analytics from 'appcenter-analytics'
 import Geolocation from 'react-native-geolocation-service'
@@ -30,6 +30,7 @@ export type CartsDictType = {
 // cart can be empty object if no stores are saved yet
 // similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
+export type AppVersionStatus = 'NEED_UPDATING' | 'OPTIONAL' | 'UP_TO_DATE'
 type AllAsyncKeys =
   | 'sessionToken'
   | 'lang'
@@ -45,7 +46,7 @@ class Config {
   // Used by the ApiConn to point to the API server.
   // apiUrl = "http://damogoapi.wcoding.com:8880/";
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
-  apiUrl = 'http://192.168.1.111/'
+  apiUrl = envConfig.apiUrl
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
   customerServiceEmail = 'cs@damogo.co.kr'
@@ -136,12 +137,39 @@ class Config {
   remoteConfig: {[feature: string]: boolean} = {}
   localConfig: {[feature: string]: boolean} = featureList
 
+  getVersionStatus = async (): Promise<AppVersionStatus> => {
+    try {
+      const res = await ApiConn.customerAppVersions()
+      const {minimumVersion, latestVersion} = res
+      if (
+        Number(minimumVersion.major) > Number(BuildConfig.version.major) ||
+        (Number(minimumVersion.major) === Number(BuildConfig.version.major) &&
+          Number(minimumVersion.minor) > Number(BuildConfig.version.minor))
+      ) {
+        return 'NEED_UPDATING'
+      } else if (
+        Number(latestVersion.major) > Number(BuildConfig.version.major) ||
+        (Number(latestVersion.major) === Number(BuildConfig.version.major) &&
+          Number(latestVersion.minor) > Number(BuildConfig.version.minor))
+      ) {
+        return 'OPTIONAL'
+      } else {
+        return 'UP_TO_DATE'
+      }
+    } catch (err) {
+      console.log('getVersionStatus err', err)
+      Analytics.trackEvent('Min supported fetch error', {
+        Version: this.versionNum
+      })
+      return 'UP_TO_DATE'
+    }
+  }
   // =======================================================================
   // INIT AND LOGOUT
   // =======================================================================
 
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-  initializeConfig = (): Promise<string | undefined> => {
+  initializeConfig = async (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
     if (__DEV__) {
       this.remoteConfig = this.localConfig
@@ -169,6 +197,7 @@ class Config {
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
+
     this.LOG_LEVEL = envConfig.debug
     this.apiUrl = envConfig.apiUrl
     this.apiUrl =
@@ -271,13 +300,19 @@ class Config {
       }
     })
   }
+  gotoLink(inLink: string) {
+    Linking.openURL(inLink).catch(error =>
+      Analytics.trackEvent('ERROR: Config: gotoLink', {
+        message: error.message
+      })
+    )
+  }
 
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
     try {
       this.profile = inData
-
       return true
     } catch (error) {
       Analytics.trackEvent('ERROR', {setAppData: JSON.stringify(error)})
