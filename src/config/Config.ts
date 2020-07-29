@@ -30,6 +30,7 @@ export type CartsDictType = {
 // cart can be empty object if no stores are saved yet
 // similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
+export type AppVersionStatus = 'NEED_UPDATING' | 'OPTIONAL' | 'UP_TO_DATE'
 type AllAsyncKeys =
   | 'sessionToken'
   | 'lang'
@@ -45,7 +46,7 @@ class Config {
   // Used by the ApiConn to point to the API server.
   // apiUrl = "http://damogoapi.wcoding.com:8880/";
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
-  apiUrl = 'http://192.168.1.111/'
+  apiUrl = envConfig.apiUrl
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
   customerServiceEmail = 'cs@damogo.co.kr'
@@ -136,6 +137,33 @@ class Config {
   remoteConfig: {[feature: string]: boolean} = {}
   localConfig: {[feature: string]: boolean} = featureList
 
+  getVersionStatus = async (): Promise<AppVersionStatus> => {
+    try {
+      const res = await ApiConn.customerAppVersions()
+      const {minimumVersion, latestVersion} = res
+      if (
+        Number(minimumVersion.major) > Number(BuildConfig.version.major) ||
+        (Number(minimumVersion.major) === Number(BuildConfig.version.major) &&
+          Number(minimumVersion.minor) > Number(BuildConfig.version.minor))
+      ) {
+        return 'NEED_UPDATING'
+      } else if (
+        Number(latestVersion.major) > Number(BuildConfig.version.major) ||
+        (Number(latestVersion.major) === Number(BuildConfig.version.major) &&
+          Number(latestVersion.minor) > Number(BuildConfig.version.minor))
+      ) {
+        return 'OPTIONAL'
+      } else {
+        return 'UP_TO_DATE'
+      }
+    } catch (err) {
+      console.log('getVersionStatus err', err)
+      Analytics.trackEvent('Min supported fetch error', {
+        Version: this.versionNum
+      })
+      return 'UP_TO_DATE'
+    }
+  }
   // =======================================================================
   // INIT AND LOGOUT
   // =======================================================================

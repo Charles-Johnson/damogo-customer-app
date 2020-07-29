@@ -494,7 +494,11 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   storeOpenHours: '',
   branchesNearbyCount: '',
   availableItemCount: '',
-  notLoggedInTitle: 'Login'
+  notLoggedInTitle: 'Login',
+  updateAppPrompt: 'Please update app to continue.',
+  newVersionAvailable: 'A new version is available.',
+  updateText: 'Update',
+  skipText: 'Skip'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -979,7 +983,11 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   storeOpenHours: '',
   branchesNearbyCount: '',
   availableItemCount: '',
-  notLoggedInTitle: '로그인'
+  notLoggedInTitle: '로그인',
+  updateAppPrompt: '계속 이용하려면 업데이트를 해주세요.',
+  newVersionAvailable: '새로운 버전이 업데이트 되었습니다.',
+  updateText: '업데이트',
+  skipText: '건너뛰기'
 }
 
 const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
@@ -1486,7 +1494,11 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   storeOpenHours: 'Sekarang - {{0}}',
   branchesNearbyCount: '{{0}} cabang didekatmu',
   availableItemCount: '{{0}} tersedia',
-  notLoggedInTitle: 'Login'
+  notLoggedInTitle: 'Login',
+  updateAppPrompt: 'Update dulu yuk appnya :)',
+  newVersionAvailable: 'Versi baru telah tersedia',
+  updateText: 'Update',
+  skipText: 'Lewati'
 }
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
@@ -2116,6 +2128,10 @@ export type SimpleKey =
   | 'branchesNearbyCount'
   | 'availableItemCount'
   | 'notLoggedInTitle'
+  | 'updateAppPrompt'
+  | 'newVersionAvailable'
+  | 'updateText'
+  | 'skipText'
 
 export type ArrayKey = 'dayOfTheWeek' | 'faqQuestion' | 'faqAnswer'
 export type UnitOptions =
