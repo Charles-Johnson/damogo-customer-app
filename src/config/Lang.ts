@@ -289,8 +289,6 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   sortByTitle: '',
   viewStyle: '',
   priceTitle: '',
-  priceLabels: '',
-  distanceLabels: '',
   posts: '',
   followers: '',
   editProfile: '',
@@ -778,8 +776,6 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   sortByTitle: '',
   viewStyle: '',
   priceTitle: '',
-  priceLabels: '',
-  distanceLabels: '',
   posts: '',
   followers: '',
   editProfile: '',
@@ -1283,8 +1279,6 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   sortByTitle: 'Urutkan berdasarkan',
   viewStyle: 'Gaya pencarian',
   priceTitle: 'Harga',
-  priceLabels: "['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']",
-  distanceLabels: "['500m', '1km', '3km', '5km', '10km']",
   posts: 'Postingan',
   followers: 'Pengikut',
   editProfile: 'Edit Profil',
@@ -1535,6 +1529,8 @@ const lang: {
       custom: 'Custom'
     },
     dayOfTheWeek: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    priceLabels: ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt'],
+    distanceLabels: ['500m', '1km', '3km', '5km', '10km'],
     faqQuestion: [
       'Who is DamoGO?',
       'Is the unsold food safe to eat?',
@@ -1586,6 +1582,8 @@ const lang: {
       custom: '직접입력'
     },
     dayOfTheWeek: ['일', '월', '화', '수', '목', '금', '토'],
+    priceLabels: ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt'],
+    distanceLabels: ['500m', '1km', '3km', '5km', '10km'],
     faqQuestion: [
       '‘다모고’란?',
       '안전한 제품들이 맞나요?',
@@ -1645,6 +1643,8 @@ const lang: {
       'Jumat',
       'Sabtu'
     ],
+    priceLabels: ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt'],
+    distanceLabels: ['500m', '1km', '3km', '5km', '10km'],
     faqQuestion: [
       'Apa sih DamoGO itu?',
       'Apakah makanan belum laku aman dikonsumsi?',
@@ -1922,8 +1922,6 @@ export type SimpleKey =
   | 'sortByTitle'
   | 'viewStyle'
   | 'priceTitle'
-  | 'priceLabels'
-  | 'distanceLabels'
   | 'posts'
   | 'followers'
   | 'editProfile'
@@ -2133,7 +2131,12 @@ export type SimpleKey =
   | 'updateText'
   | 'skipText'
 
-export type ArrayKey = 'dayOfTheWeek' | 'faqQuestion' | 'faqAnswer'
+export type ArrayKey =
+  | 'dayOfTheWeek'
+  | 'priceLabels'
+  | 'distanceLabels'
+  | 'faqQuestion'
+  | 'faqAnswer'
 export type UnitOptions =
   | 'grams'
   | 'small'
