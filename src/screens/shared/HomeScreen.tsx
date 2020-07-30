@@ -75,11 +75,7 @@ export default (props: Props) => {
               </DGText>
             </View>
             <View style={styles.rightTop}>
-              <TouchableOpacity
-                style={{aspectRatio: 1}}
-                onPress={() => {
-                  props.navigation.navigate('LinkPhone')
-                }}>
+              <TouchableOpacity style={{aspectRatio: 1}}>
                 <Bell />
               </TouchableOpacity>
               <TouchableOpacity

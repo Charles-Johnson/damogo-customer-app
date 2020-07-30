@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/*@ts-ignore*/
+// WIP file, development paused for some time.
 import React from 'react'
 import {
   StyleSheet,
@@ -55,7 +58,7 @@ const LinkPhoneScreen = ({navigation}: iProps) => {
         .linkWithCredential(creds)
         .then(newCreds => {
           console.log('new creds here: ', newCreds)
-          return firebase.auth().signInWithCredential(newCreds.credential)
+          // return firebase.auth().signInWithCredential(newCreds.credential)
         })
         .catch(e => {
           console.log('YAHA: ', e.code)

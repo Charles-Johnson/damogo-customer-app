@@ -1,14 +1,13 @@
 import firebase from 'react-native-firebase'
 import React, {useState} from 'react'
-import {Alert, StyleSheet, ActivityIndicator} from 'react-native'
+import {Alert} from 'react-native'
 import {AccessToken, LoginManager} from 'react-native-fbsdk'
 import ProviderButton from './ProviderButton'
 import {getProviderButtonTitle} from '../utils/firebaseUtils'
 import ApiConn from 'src/services/ApiConn'
 import Config from 'src/config/Config'
 import Analytics from 'appcenter-analytics'
-// import FacebookSVG from '../../assets/svgs/facebook.svg'
-import FacebookSVG from '../../assets/svgs/facebook-svgrepo-com.svg'
+import FacebookSVG from '../../assets/svgs/facebook.svg'
 const PROVIDER_ID = 'facebook.com'
 
 interface Props {
