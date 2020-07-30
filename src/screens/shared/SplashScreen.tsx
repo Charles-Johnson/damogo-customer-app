@@ -7,7 +7,8 @@ import {
   Modal,
   SafeAreaView,
   Dimensions,
-  Linking
+  Linking,
+  Platform
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import Config, {AppVersionStatus} from 'src/config/Config'
@@ -28,11 +29,11 @@ type Props = {
   route: SplashRoute
 }
 
-const gotoLink = (inLink: string) => {
-  Linking.openURL(inLink).catch(error =>
-    Analytics.trackEvent('ERROR: Config: gotoLink', {
-      message: error.message
-    })
+const gotoLink = () => {
+  Linking.openURL(
+    Platform.OS === 'ios'
+      ? 'https://apps.apple.com/us/app/damogo/id1460679727'
+      : 'https://play.google.com/store/apps/details?id=com.damogocust'
   )
 }
 export default (props: Props) => {
@@ -45,6 +46,7 @@ export default (props: Props) => {
   ) => {
     if (!show.current) {
       Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
+
       // Go to the next page. However, don't make it possible to come back to the splash screen.
       navigation.dispatch(
         CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
@@ -105,6 +107,7 @@ export default (props: Props) => {
         ApiConn.getStores()
 
         await ApiConn.loadFavorites() // Load the user favorites.
+
         moveTo('HomeScreen', props.navigation)
         return // Short-circuit return.
       }
@@ -151,14 +154,19 @@ export default (props: Props) => {
         <SafeAreaView style={{alignItems: 'center'}}>
           <View style={styles.modal}>
             <Text style={styles.updateWarning}>
-              You need to update Damogo app to continue
+              {Config.i18n('updateAppPrompt')}
+            </Text>
+            <Text style={[styles.updateWarning, styles.newVersion]}>
+              {Config.i18n('newVersionAvailable')}
             </Text>
             <TouchableOpacity
               onPress={() => {
-                gotoLink('https://bit.ly/damogo_app')
+                gotoLink()
               }}
               style={styles.updateBtn}>
-              <Text style={styles.updateBtnText}>Update</Text>
+              <Text style={styles.updateBtnText}>
+                {Config.i18n('updateText')}
+              </Text>
             </TouchableOpacity>
             {status === 'OPTIONAL' && (
               <TouchableOpacity
@@ -166,10 +174,11 @@ export default (props: Props) => {
                   show.current = false
                   setVersionStatus(undefined)
                   identifyNextScreen(true)
-                  // setVersionStatus(undefined)
                 }}
                 style={styles.updateBtn}>
-                <Text style={styles.updateBtnText}>Skip</Text>
+                <Text style={styles.updateBtnText}>
+                  {Config.i18n('skipText')}
+                </Text>
               </TouchableOpacity>
             )}
           </View>
@@ -219,6 +228,7 @@ const styles = StyleSheet.create({
     elevation: 5
   },
   updateWarning: {textAlign: 'center', color: 'red', fontSize: 20},
+  newVersion: {fontSize: 15, marginTop: 5, color: Styles.colors.medBlue2},
   updateBtn: {
     backgroundColor: Styles.colors.medBlue2,
     paddingHorizontal: 30,

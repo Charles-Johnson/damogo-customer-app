@@ -1,4 +1,4 @@
-import {Alert, Platform, PermissionsAndroid, Linking} from 'react-native'
+import {Alert, Platform, PermissionsAndroid} from 'react-native'
 import AsyncStorage from '@react-native-community/async-storage'
 import Analytics from 'appcenter-analytics'
 import Geolocation from 'react-native-geolocation-service'
@@ -169,7 +169,7 @@ class Config {
   // =======================================================================
 
   // Makes sure the Config is in sync with the Async Storage. This should be first thing called as app loads.
-  initializeConfig = async (): Promise<string | undefined> => {
+  initializeConfig = (): Promise<string | undefined> => {
     this.log(3, 'Config: initializeConfig.')
     if (__DEV__) {
       this.remoteConfig = this.localConfig
@@ -197,7 +197,6 @@ class Config {
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
-
     this.LOG_LEVEL = envConfig.debug
     this.apiUrl = envConfig.apiUrl
     this.apiUrl =
@@ -300,19 +299,13 @@ class Config {
       }
     })
   }
-  gotoLink(inLink: string) {
-    Linking.openURL(inLink).catch(error =>
-      Analytics.trackEvent('ERROR: Config: gotoLink', {
-        message: error.message
-      })
-    )
-  }
 
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
     try {
       this.profile = inData
+
       return true
     } catch (error) {
       Analytics.trackEvent('ERROR', {setAppData: JSON.stringify(error)})
