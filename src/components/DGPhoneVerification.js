@@ -76,38 +76,14 @@ export default class DGPhoneVerification extends React.Component {
         verificationId,
         phoneNumVerification
       )
-      if (credential) {
+      if (this.props.linking) {
+        return this.props.onDone(credential)
+      } else if (credential) {
         firebase
           .auth()
           .signInWithCredential(credential)
           .then(response => {
-            response.user.getIdTokenResult().then(tokenResult => {
-              ApiConn.loginCheck(tokenResult.token)
-                .then(() => {
-                  ApiConn.loginRequest(tokenResult.token).then(
-                    sessionReceived => {
-                      Config.log(
-                        5,
-                        'DGPhoneVerification: loginCheck: loginRequest: sessionReceived:',
-                        sessionReceived
-                      )
-                      this.props.onDone(sessionReceived)
-                    }
-                  )
-                })
-                .catch(error => {
-                  Alert.alert(
-                    Config.i18n('alertLoginErrorTitle'),
-                    Config.i18n('alertLoginErrorText')
-                  )
-                  this.props.setLoading(false)
-                  Config.log(
-                    5,
-                    'DGPhoneVerification: loginCheck: loginRequest: cATCH:',
-                    error
-                  )
-                })
-            })
+            this.props.onDone(response)
           })
           .catch(error => {
             Analytics.trackEvent('ERROR', {
