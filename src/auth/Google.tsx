@@ -1,6 +1,6 @@
 import firebase from 'react-native-firebase'
 import React, {useEffect, useState} from 'react'
-import {Alert, ActivityIndicator} from 'react-native'
+import {Alert} from 'react-native'
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import ProviderButton from './ProviderButton'
 import {getProviderButtonTitle} from '../utils/firebaseUtils'
