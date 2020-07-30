@@ -1,6 +1,6 @@
 import firebase from 'react-native-firebase'
 import React, {useState} from 'react'
-import {Alert, View, StyleSheet, Text, ActivityIndicator} from 'react-native'
+import {Alert} from 'react-native'
 import {AccessToken, LoginManager} from 'react-native-fbsdk'
 import ProviderButton from './ProviderButton'
 import {getProviderButtonTitle} from '../utils/firebaseUtils'
@@ -135,20 +135,13 @@ function Facebook({onDone}: Props) {
   }
 
   return (
-    <View style={localStyles.bodyGroup}>
-      <ProviderButton onPress={handleFacebook}>
-        {!loading ? <FacebookSVG /> : <ActivityIndicator />}
-      </ProviderButton>
-      <Text>Facebook</Text>
-    </View>
+    <ProviderButton
+      onPress={handleFacebook}
+      title={Config.i18n('loginWithFacebookTitle')}
+      loading={loading}>
+      <FacebookSVG width={20} height={20} />
+    </ProviderButton>
   )
 }
-const localStyles = StyleSheet.create({
-  bodyGroup: {
-    flexDirection: 'column',
-    // backgroundColor: 'red',
-    alignItems: 'center'
-  }
-})
 
 export default Facebook
