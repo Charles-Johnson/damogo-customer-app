@@ -8,7 +8,8 @@
     "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
     "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts",
-    "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && cd android bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
+    "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
+    "codepush": "appcenter codepush release-react -a wcoding.damogo/damogo-cust -t \"$VERSION\" -d Production && appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t \"$VERSION\" -d Production",
     "codegen": "graphql-codegen --config codegen.yml"
   },
   "dependencies": {
