@@ -50,6 +50,7 @@ eslint:
 unit_tests:
   stage: test
   script:
+    - npx ts-node build.ts $([[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
     - npm test
   only:
     - merge_requests
