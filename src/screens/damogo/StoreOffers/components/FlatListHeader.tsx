@@ -54,7 +54,7 @@ const FlatListHeader = (props: Props) => {
       ? {uri: Config.apiUrl + store.images.background}
       : Config.images.logoGreyBlue
 
-  const total_offers = (store && store.unsoldOffers.length) || 0
+  const total_offers = (store && store.availableOffers.length) || 0
 
   const detectSNS = (link?: string) => {
     if (link) {

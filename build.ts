@@ -1,6 +1,8 @@
 import fs from 'fs'
 import util from 'util'
 import {version} from './build.json'
+import {spawn} from 'child_process'
+import YAML from 'yaml'
 
 const readFilePromise = util.promisify(fs.readFile)
 const writeFilePromise = util.promisify(fs.writeFile)
@@ -23,6 +25,13 @@ if (!['production', 'staging', 'localhost'].includes(cliEnvironment)) {
 
 if (majorVersion && minorVersion && maintenanceVersion) {
   editFiles()
+  const child = spawn('npm', ['run', 'codegen'])
+  const log_output = async () => {
+    for await (const output of child.stdout) {
+      console.log('\x1b[36m%s\x1b[0m', output)
+    }
+  }
+  log_output()
 }
 
 /**
@@ -47,13 +56,19 @@ function splitVersion(): [string, string, string] {
  * Semantic Versioning. Also bumps up the build version if environment is production
  */
 async function editFiles() {
-  const {midtransSandbox} = await editBuildJson()
+  const updateIosVersion = replaceStringInFile(
+    'ios/damogoCust.xcodeproj/project.pbxproj',
+    /MARKETING_VERSION = (\d+\.\d+);/g,
+    `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
+  )
+  const updateAndroidVersion = replaceStringInFile(
+    'android/app/build.gradle',
+    /versionName \'\d+\.\d+\'/g,
+    `versionName '${majorVersion}.${minorVersion}'`
+  )
+  const {midtransSandbox, graphQLUrl} = await editBuildJson()
   await Promise.all([
-    replaceStringInFile(
-      'ios/damogoCust.xcodeproj/project.pbxproj',
-      /MARKETING_VERSION = (\d+\.\d+);/g,
-      `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
-    ),
+    updateIosVersion,
     replaceStringInFile(
       'react-native-midtrans/ios/Midtrans.m',
       /MidtransServerEnvironment(Sandbox|Production)/g,
@@ -61,11 +76,7 @@ async function editFiles() {
         ? 'MidtransServerEnvironmentSandbox'
         : 'MidtransServerEnvironmentProduction'
     ),
-    replaceStringInFile(
-      'android/app/build.gradle',
-      /versionName \'\d+\.\d+\'/g,
-      `versionName '${majorVersion}.${minorVersion}'`
-    ),
+    updateAndroidVersion,
     replaceStringInFile(
       'react-native-midtrans/android/build.gradle',
       /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,
@@ -73,7 +84,8 @@ async function editFiles() {
         ? "implementation 'com.midtrans:uikit:1.23.1-SANDBOX'"
         : "implementation 'com.midtrans:uikit:1.23.1'"
     ),
-    createOrUpdateEnvJson()
+    createOrUpdateEnvJson(),
+    createOrUpdateCodegenYaml(graphQLUrl)
   ]).then(() =>
     console.log(
       "You may now run 'react-native run-ios' or 'react-native run-android'"
@@ -120,6 +132,29 @@ async function createOrUpdateEnvJson() {
         undefined,
         4
       )
+    )
+  }
+}
+
+async function createOrUpdateCodegenYaml(graphQLUrl: string) {
+  try {
+    const content = await readFilePromise('codegen.yml', 'utf8')
+    const contentObj = YAML.parse(content)
+    contentObj.schema = graphQLUrl
+    await writeFilePromise('codegen.yml', YAML.stringify(contentObj))
+  } catch (_) {
+    await writeFilePromise(
+      'codegen.yml',
+      YAML.stringify({
+        schema: graphQLUrl,
+        overwrite: true,
+        generates: {
+          'src/apollo/generated.ts': {
+            plugins: ['typescript', 'typescript-operations']
+          }
+        },
+        documents: ['src/apollo/fragments/*.ts']
+      })
     )
   }
 }

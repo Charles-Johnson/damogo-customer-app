@@ -32,11 +32,11 @@ const StoreDetails = (props: Props) => {
     setVisibleDirectionAndroid
   } = props
   const offers = [
-    ...store.unsoldOffers,
+    ...store.availableOffers,
     ...store.reservedOffers,
     ...store.soldoutOffers
   ]
-  const unsoldLastIndex = store.unsoldOffers.length
+  const availableLastIndex = store.availableOffers.length
   console.log('store ', store)
 
   let noOffersText: JSX.Element | null = null
@@ -59,7 +59,7 @@ const StoreDetails = (props: Props) => {
         renderItem={({item, index}) => {
           return (
             <StoreListItem
-              offer_state={unsoldLastIndex - 1 >= index ? 'U' : 'S'}
+              offer_state={availableLastIndex - 1 >= index ? 'U' : 'S'}
               store={store}
               offer={item}
               navigation={navigation}

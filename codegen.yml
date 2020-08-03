@@ -1,9 +1,9 @@
+schema: http://localhost:3000/graphql
 overwrite: true
-schema: 'https://staging.damogo.co.kr/graphql'
 generates:
   src/apollo/generated.ts:
     plugins:
-      - 'typescript'
-  # components/generated/introspection.json:
-  #   plugins:
-  #     - 'introspection'
+      - typescript
+      - typescript-operations
+documents:
+  - src/apollo/fragments/*.ts

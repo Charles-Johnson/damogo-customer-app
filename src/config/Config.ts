@@ -906,16 +906,21 @@ class Config {
 
       if (!filterOut) {
         console.log('thisStore ', thisStore)
-        console.log('thisStore.unsoldOfferStats ', thisStore.unsoldOfferStats)
+        console.log(
+          'thisStore.availableOfferStats ',
+          thisStore.availableOfferStats
+        )
         // thisStore.name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
 
         if (thisStore.country.cca2 === 'KR') {
-          thisStore.unsoldOfferStats && thisStore.unsoldOfferStats.count > 0
+          thisStore.availableOfferStats &&
+          thisStore.availableOfferStats.count > 0
             ? listHasOffersKR.push(thisStore)
             : listNoOffersKR.push(thisStore)
         }
         if (thisStore.country.cca2 === 'ID') {
-          thisStore.unsoldOfferStats && thisStore.unsoldOfferStats.count > 0
+          thisStore.availableOfferStats &&
+          thisStore.availableOfferStats.count > 0
             ? listHasOffersID.push(thisStore)
             : listNoOffersID.push(thisStore)
         }

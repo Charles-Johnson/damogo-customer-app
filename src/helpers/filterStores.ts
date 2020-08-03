@@ -8,7 +8,7 @@ export const filterStores = (stores: Store[] | []): Store[] | [] => {
 
   for (let index = 0; index < storeArr.length; index++) {
     const element: Store = storeArr[index]
-    if (element.unsoldOfferStats && element.unsoldOfferStats.count > 0) {
+    if (element.availableOfferStats && element.availableOfferStats.count > 0) {
       storesWithOffers.push(element)
     } else {
       storesWithoutOffers.push(element)

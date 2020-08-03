@@ -1,6 +1,7 @@
 import ApolloClient from 'apollo-boost'
+import {envConfig} from 'src/components/envConfig'
 
 const client = new ApolloClient({
-  uri: 'https://staging.damogo.co.kr/graphql'
+  uri: envConfig.graphQLUrl
 })
 export default client

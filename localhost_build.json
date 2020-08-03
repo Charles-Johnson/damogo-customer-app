@@ -1,6 +1,7 @@
 {
     "debug": 5,
     "apiUrl": "http://localhost/",
+    "graphQLUrl": "http://localhost:3000/graphql",
     "errorAlerts": true,
     "paymentMode": "SKIP",
     "midtransSandbox": false
