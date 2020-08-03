@@ -4,5 +4,5 @@
     "graphQLUrl": "https://staging.damogo.co.kr/graphql",
     "errorAlerts": true,
     "paymentMode": "SKIP",
-    "midtransSandbox": false
+    "midtransSandbox": true
 }

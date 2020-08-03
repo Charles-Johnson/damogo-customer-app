@@ -36,6 +36,7 @@ declare module 'react-native-maps-super-cluster' {
     ) => JSX.Element
     initialRegion: Region
     showsUserLocation: boolean
+    onMapReady?: () => void
   }) => JSX.Element
   export default ClusteredMapView
 }
