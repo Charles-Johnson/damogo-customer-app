@@ -52,10 +52,10 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
     ? {uri: Config.apiUrl + item.images.logo}
     : Config.images.logoGreyBlue
 
-  const offer = item.unsoldOfferStats && item.unsoldOfferStats.cheapestPrice
+  const offer = item.availableOfferStats && item.availableOfferStats.cheapestPrice
 
   const renderPickUpText = (store: Store) =>
-    store.unsoldOfferStats && store.unsoldOfferStats.count ? (
+    store.availableOfferStats && store.availableOfferStats.count ? (
       <>
         <Clock
           style={styles.tileStoreHoursIcon}
@@ -151,7 +151,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
     Analytics.trackEvent('Store clicked', {
       'store name': item.name.latin || '',
       orders: String(
-        (item.unsoldOfferStats && item.unsoldOfferStats.count) || 0
+        (item.availableOfferStats && item.availableOfferStats.count) || 0
       )
     })
   }
@@ -184,7 +184,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
                 />
                 <DGText style={styles.tileCaptionText}>
                   {String(
-                    (item.unsoldOfferStats && item.unsoldOfferStats.count) || 0
+                    (item.availableOfferStats && item.availableOfferStats.count) || 0
                   )}{' '}
                   {Config.i18n('storeOffers')}
                 </DGText>

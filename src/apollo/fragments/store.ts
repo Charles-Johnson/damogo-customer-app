@@ -27,12 +27,12 @@ export const STORE_MAIN_FRAGMENT = gql`
       cca2
       pilot
     }
-    unsoldOfferStats {
+    availableOfferStats {
       count
       cheapestPrice {
         ...PriceFields
       }
-      pickupTimeRange {
+      pickupSchedule {
         ...PickupTimeFields
       }
     }
@@ -47,7 +47,7 @@ export const STORE_ALL_FRAGMENT = gql`
     phoneNumber
     websiteOrSnsUrl
     description
-    unsoldOffers {
+    availableOffers {
       ...OfferFields
     }
     soldoutOffers {

@@ -10,16 +10,16 @@ class StoreMethods {
     this.store = store
   }
   displayOpeningTime() {
-    const unsoldOfferStats = this.store && this.store.unsoldOfferStats
+    const availableOfferStats = this.store && this.store.availableOfferStats
 
     const start =
-      unsoldOfferStats &&
-      unsoldOfferStats.pickupTimeRange &&
-      unsoldOfferStats.pickupTimeRange.start
+      availableOfferStats &&
+      availableOfferStats.pickupSchedule &&
+      availableOfferStats.pickupSchedule.start
     const end =
-      unsoldOfferStats &&
-      unsoldOfferStats.pickupTimeRange &&
-      unsoldOfferStats.pickupTimeRange.end
+      availableOfferStats &&
+      availableOfferStats.pickupSchedule &&
+      availableOfferStats.pickupSchedule.end
 
     const pickUpTimeStart = getPickTime(
       toNumber(start && start.hour),
