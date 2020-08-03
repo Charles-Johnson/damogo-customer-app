@@ -1,4 +1,4 @@
-import {gql} from 'apollo-boost'
+import {gql} from '@apollo/client'
 import {STORE_ALL_FRAGMENT} from 'src/apollo/fragments'
 
 export const NEIGHBORHOODS_QUERY = gql`

@@ -1,4 +1,4 @@
-import {gql} from 'apollo-boost'
+import {gql} from '@apollo/client'
 import {PRICE_FRAGMENT} from './price'
 import {PICK_UP_TIME_FRAGMENT} from './pickUpTime'
 import {OFFER_FRAGMENT} from './offer'

@@ -147,7 +147,7 @@ If the screen does not contain data fetching/API calls, and it consists of only 
 
 ```javascript
 import React from 'react'
-import {useQuery} from '@apollo/react-hooks'
+import {useQuery} from '@apollo/client'
 import {STORE_QUERY} from './apollo/queries'
 import AllStoresList from './components/AllStoresList'
 import {Store, AppVersion} from './generated/graphql'

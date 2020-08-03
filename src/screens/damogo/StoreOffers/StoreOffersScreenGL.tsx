@@ -5,7 +5,7 @@ import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 import StoreOffers from './components/StoreOffers'
-import {useQuery} from '@apollo/react-hooks'
+import {useQuery} from '@apollo/client'
 import {Store} from 'src/apollo/generated'
 import {STORE_QUERY} from './apollo/queries'
 

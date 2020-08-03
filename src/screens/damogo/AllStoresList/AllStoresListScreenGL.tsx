@@ -1,7 +1,7 @@
 import React, {useState, useRef, useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
-import {useQuery} from '@apollo/react-hooks'
+import {useQuery} from '@apollo/client'
 import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresListGL'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
@@ -87,7 +87,7 @@ const AllStoresListScreen = (props: Props) => {
       setRefreshToggle(bool => !bool)
       return true
     } else {
-      props.navigation.navigate('HomeScreen')
+      props.navigation.navigate('HomeScreen', {})
       return true
     }
   }
@@ -99,7 +99,7 @@ const AllStoresListScreen = (props: Props) => {
 
     Config.filterSearch = Config.filterSearch.trim()
     refetch().then(({data: refetchData}) => {
-      setShowEmpty(refetchData.stores.length < 0)
+      setShowEmpty(!refetchData || refetchData.stores.length < 0)
     })
   }
 

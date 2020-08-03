@@ -1,4 +1,4 @@
-schema: https://production.damogo.co.kr/graphql
+schema: https://staging.damogo.co.kr/graphql
 overwrite: true
 generates:
   src/apollo/generated.ts:
