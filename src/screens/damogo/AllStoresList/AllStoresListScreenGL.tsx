@@ -55,12 +55,6 @@ const AllStoresListScreen = (props: Props) => {
 
   const componentDidMount = () => {
     Config.log(3, 'AllStoresList: componentDidMount.')
-
-    // TODO
-    if (typeof Config.notificationNavigation === 'function') {
-      Config.notificationNavigation() // If there was a notification that opened the app, do whatever it needs.
-      Config.notificationNavigation = null
-    }
   }
 
   const componentWillUnmount = () => {

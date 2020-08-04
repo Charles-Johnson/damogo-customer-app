@@ -10,9 +10,7 @@ import {useSafeArea} from 'react-native-safe-area-context'
 import DamogoSlider from 'src/components/DamogoSlider'
 import Home from 'src/components/svg/Home'
 import Ladder from 'assets/svgs/ladder.svg'
-
-const priceLabels = ['Rp0', 'Rp100 rb', 'Rp500 rb', 'Rp10 jt', 'Rp 100 jt']
-const distanceLabel = ['500m', '1km', '3km', '5km', '10km']
+import Config from 'src/config/Config'
 
 export type FilterButtonType =
   | 'Terbaru'
@@ -50,7 +48,7 @@ const LocationDistance = (props: Props) => {
             max={4}
             LRpadding={70}
             single={true}
-            labels={distanceLabel}
+            labels={Config.i18nArray('distanceLabels')}
           />
           <Buttons
             activeBtn={activeBtn}
@@ -66,7 +64,7 @@ const LocationDistance = (props: Props) => {
             max={4}
             LRpadding={70}
             single={false}
-            labels={priceLabels}
+            labels={Config.i18nArray('priceLabels')}
           />
         </View>
       </View>

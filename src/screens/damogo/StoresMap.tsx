@@ -181,6 +181,7 @@ export default class StoreMap extends React.Component<
   granted = false
   backHandler?: {remove: () => void}
   timeOut?: number | undefined
+  removeFocusListener?: () => void
   removeBlurListener = this.props.navigation.addListener('blur', () => {
     Config.log(3, 'StoreMap: willBlur.')
     if (this.locationWatcher !== null) {
@@ -191,52 +192,13 @@ export default class StoreMap extends React.Component<
     this.backHandler && this.backHandler.remove()
   })
 
-  removeFocusListener = this.props.navigation.addListener('focus', () => {
-    Config.log(
-      3,
-      'StoreMap: didFocus. Config.newLat: ',
-      Config.newLat,
-      'newLon: ',
-      Config.newLon,
-      'newStoreId: ',
-      Config.newStoreId
-    )
-    if (
-      Config.newLat !== 0 &&
-      Config.newLon !== 0 &&
-      Config.newStoreId !== 0 &&
-      this.map
-    ) {
-      this.map.getMapRef().animateToRegion(
-        {
-          latitude: Config.newLat,
-          longitude: Config.newLon,
-          latitudeDelta: ZOOMED_LATITUDE_DELTA,
-          longitudeDelta: ZOOMED_LONGITUDE_DELTA
-        },
-        1000
-      )
-      setTimeout(() => {
-        const markerRef = this.referenceObject[Config.newStoreId.toString()]
-        markerRef && markerRef.showCallout()
-        Config.newStoreId = 0 // cleaning pointer after showling callout
-      }, 1200)
-      Config.newLat = 0
-      Config.newLon = 0
-    }
-    this.backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      this.handleBackPress
-    )
-  })
-
   handleBackPress = () => {
     if (Config.filterSearch) {
       Config.filterSearch = ''
       this.refreshList()
       return true
     } else {
-      this.props.navigation.navigate('HomeScreen')
+      this.props.navigation.goBack()
       return true
     }
   }
@@ -287,7 +249,7 @@ export default class StoreMap extends React.Component<
 
     this.backHandler && this.backHandler.remove()
     this.removeBlurListener()
-    this.removeFocusListener()
+    this.removeFocusListener && this.removeFocusListener()
 
     Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
   }
@@ -364,6 +326,32 @@ export default class StoreMap extends React.Component<
     this.map && this.map.mapview.animateToRegion(newRegion, 500)
   }
 
+  moveToStoreWithCallout = () => {
+    if (
+      Config.newLat !== 0 &&
+      Config.newLon !== 0 &&
+      Config.newStoreId !== 0 &&
+      this.map
+    ) {
+      this.map.getMapRef().animateToRegion(
+        {
+          latitude: Config.newLat,
+          longitude: Config.newLon,
+          latitudeDelta: ZOOMED_LATITUDE_DELTA,
+          longitudeDelta: ZOOMED_LONGITUDE_DELTA
+        },
+        1000
+      )
+      setTimeout(() => {
+        const markerRef = this.referenceObject[Config.newStoreId.toString()]
+        markerRef && markerRef.showCallout()
+        Config.newStoreId = 0 // cleaning pointer after showling callout
+      }, 1200)
+      Config.newLat = 0
+      Config.newLon = 0
+    }
+  }
+
   renderMyLocationButton() {
     return (
       <TouchableOpacity
@@ -397,7 +385,11 @@ export default class StoreMap extends React.Component<
         coordinate={cluster.coordinate}
         onPress={onPress}
         tracksViewChanges={false}>
-        <View style={styles.clusterContainer}>
+        <View
+          style={[
+            styles.clusterContainer,
+            cluster.pointCount > 100 ? styles.clusterBig : styles.clusterSmall
+          ]}>
           <Text style={styles.clusterText}>{cluster.pointCount}</Text>
         </View>
       </Marker>
@@ -508,6 +500,21 @@ export default class StoreMap extends React.Component<
             renderCluster={this.renderCluster}
             initialRegion={this.state.region}
             showsUserLocation={true}
+            onMapReady={() => {
+              if (!this.removeFocusListener) {
+                this.removeFocusListener = this.props.navigation.addListener(
+                  'focus',
+                  () => {
+                    this.moveToStoreWithCallout()
+                    this.backHandler = BackHandler.addEventListener(
+                      'hardwareBackPress',
+                      this.handleBackPress
+                    )
+                  }
+                )
+              }
+              this.moveToStoreWithCallout()
+            }}
           />
           {this.renderMyLocationButton()}
         </View>
@@ -531,17 +538,23 @@ const styles = StyleSheet.create({
     // borderWidth: 1,
     // borderColor: 'green'
   },
-
   clusterContainer: {
-    width: 34,
-    height: 34,
     padding: 8,
     borderWidth: 1,
-    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
     borderColor: Styles.colors.textBlue,
     backgroundColor: Styles.colors.backgroundWhite
+  },
+  clusterBig: {
+    width: 44,
+    height: 44,
+    borderRadius: 22
+  },
+  clusterSmall: {
+    width: 34,
+    height: 34,
+    borderRadius: 17
   },
   clusterText: {
     fontSize: 13,

@@ -170,6 +170,26 @@ class ApiConn {
     }
   }
 
+  customerAppVersions = () => {
+    Config.log(3, 'ApiConn: customerAppVersions.')
+    return fetchJson('customerAppVersions', 'POST', {}, Config)
+      .then(result => {
+        Config.log(5, 'ApiConn: customerAppVersions result', result)
+        return result
+      })
+      .catch(error => {
+        Config.log(5, 'ApiConn: customerAppVersions: error:', error)
+        if (Config.SHOW_ERROR_ALERTS) {
+          Alert.alert('API ERROR', error.message)
+        } else {
+          Alert.alert(
+            Config.i18n('alertServerErrorTitle'),
+            Config.i18n('alertServerErrorText')
+          )
+        }
+        throw error
+      })
+  }
   /**
    * @Check if incoming offers are not undefined or null
    * @Determine distances for all items.
