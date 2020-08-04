@@ -13,7 +13,6 @@ import {
 } from 'react-native'
 import DGText from 'src/components/DGText'
 import HomeNavHeader from 'src/components/HomeNavHeader'
-// import Config from 'src/config/Config'
 import BackIcon from 'assets/svgs/back.svg'
 import LocateMe from 'assets/svgs/locate-me.svg'
 import CurrentLocation from 'assets/svgs/current-location.svg'
@@ -30,7 +29,7 @@ import {DamogoPlusTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-import MapView, {PROVIDER_GOOGLE, MapType} from 'react-native-maps'
+import MapView, {PROVIDER_GOOGLE, MapRef} from 'react-native-maps'
 import MapPin from 'assets/svgs/map-pin.svg'
 import MapPinEllipse from 'assets/svgs/map-pin-ellipse.svg'
 
@@ -77,10 +76,6 @@ type State = {
     longitudeDelta: number
   }
   geolocationProcessing: boolean
-  refreshing: boolean
-  refreshToggle: boolean
-  filterVisible: boolean
-  focusedItem: number
   currentAddress: string
   newLat: number
   newLon: number
@@ -88,7 +83,7 @@ type State = {
   searchLon: number
   search: string
   springAnim: Animated.Value
-  scale: number
+  scale: Animated.Value
 }
 
 const myApiKey = 'AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI'
@@ -123,12 +118,6 @@ export default class DGPMapScreen extends React.Component<
       latitudeDelta: ZOOMED_LATITUDE_DELTA,
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
     },
-    pins: [],
-    refreshing: false,
-    refreshToggle: false,
-    searchStr: '',
-    filterVisible: false,
-    focusedItem: 1,
     geolocationProcessing: true,
     currentAddress: '',
     newLat: 0,
@@ -141,7 +130,7 @@ export default class DGPMapScreen extends React.Component<
   }
   locationWatcher: number | null = null
   backHandler?: {remove: () => void}
-  map: MapType | null = null
+  map: MapRef | null = null
 
   springAnimationUp = () => {
     Animated.spring(this.state.springAnim, {
@@ -209,10 +198,8 @@ export default class DGPMapScreen extends React.Component<
         )
         Config.address = addressRes
         this.setState({
-          // currentAddress: responseJson.results[0].formatted_address
           currentAddress: addressRes
         })
-        // console.log(JSON.stringify(responseJson))
       })
   }
 
@@ -264,9 +251,6 @@ export default class DGPMapScreen extends React.Component<
             position.coords.longitude
           )
           this.setState({geolocationProcessing: false})
-          // if (Config.lon && Config.lat) {
-          //   this.fetchAddress(Config.lat, Config.lon)
-          // }
         },
         error => {
           Config.log(1, 'DGPMap: moveToUserPosition: CATCH:', error)
@@ -289,7 +273,7 @@ export default class DGPMapScreen extends React.Component<
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
     }
     Config.log(3, {newRegion})
-    this.map && this.map.mapview.animateToRegion(newRegion, 500)
+    this.map && this.map.animateToRegion(newRegion, 500)
   }
 
   moveToSearchPosition() {
@@ -301,7 +285,7 @@ export default class DGPMapScreen extends React.Component<
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
     }
     // Config.log(3, {searchRegion})
-    this.map && this.map.mapview.animateToRegion(searchRegion, 500)
+    this.map && this.map.animateToRegion(searchRegion, 500)
   }
 
   componentWillUnmount() {
@@ -331,7 +315,7 @@ export default class DGPMapScreen extends React.Component<
       Config.newStoreId !== 0 &&
       this.map
     ) {
-      this.map.mapview.animateToRegion(
+      this.map.animateToRegion(
         {
           latitude: Config.newLat,
           longitude: Config.newLon,
@@ -370,7 +354,6 @@ export default class DGPMapScreen extends React.Component<
   }
 
   render() {
-    // const {region} = this.state
     const {latitude, longitude} = this.state.newRegion
     const {currentAddress} = this.state
     const dynamicStyle = {
@@ -378,7 +361,7 @@ export default class DGPMapScreen extends React.Component<
     }
     return (
       <KeyboardAvoidingView
-        behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.container}>
         <View style={styles.map}>
           <HomeNavHeader
@@ -391,7 +374,7 @@ export default class DGPMapScreen extends React.Component<
             title={Config.i18n('damogoPlusMapTitle')}
             isWhiteBg={true}
             titleStyle={styles.headerTitle}
-            containerStyle={{zIndex: 1}}
+            containerStyle={styles.homeNavHeader}
           />
           <MapView
             ref={ref => {
@@ -404,15 +387,15 @@ export default class DGPMapScreen extends React.Component<
             onRegionChange={this.springAnimationUp}
           />
           <View style={styles.markerFixed}>
-            <Animated.View style={[dynamicStyle, {paddingBottom: 10}]}>
+            <Animated.View style={[dynamicStyle, styles.mapPin]}>
               <MapPin />
             </Animated.View>
             <View>
               <Animated.View
-                style={{
-                  transform: [{scale: this.state.scale}],
-                  paddingBottom: 10
-                }}>
+                style={[
+                  {transform: [{scale: this.state.scale}]},
+                  styles.mapPinEllipse
+                ]}>
                 <MapPinEllipse />
               </Animated.View>
             </View>
@@ -423,10 +406,8 @@ export default class DGPMapScreen extends React.Component<
           onPress={() => {
             if (this.state.geolocationProcessing) {
               this.handleRequestAndWatch()
-              // this.fetchAddress(Config.lat, Config.lon)
             } else {
               this.moveToUserPosition()
-              // this.fetchAddress(Config.lat, Config.lon)
             }
           }}>
           <LocateMe style={styles.locateMeIcon} />
@@ -448,7 +429,7 @@ export default class DGPMapScreen extends React.Component<
           <DGTextInput
             style={styles.inputText}
             placeholder="Cari nama batas lokasi"
-            iconWrapperStyle={styles.iconWrap} // IDK why extra bottom padding
+            iconWrapperStyle={styles.iconWrap}
             icon={<SearchIcon />}
             styleWrapper={styles.styleWrapper}
             value={this.state.search}
@@ -460,7 +441,6 @@ export default class DGPMapScreen extends React.Component<
               Config.lat = latitude
               Config.lon = longitude
             }}
-            // ADD TODO API \\ ADD TODO API \\ ADD TODO API \\ ADD TODO API \\ ADD TODO API \\ ADD TODO API \\
             style={styles.applyButton}>
             <DGText style={styles.applyButtonText}>Simpan</DGText>
           </DGButton>
@@ -475,6 +455,9 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     backgroundColor: '#fff'
+  },
+  homeNavHeader: {
+    zIndex: 1
   },
   search: {
     position: 'absolute',
@@ -502,9 +485,15 @@ const styles = StyleSheet.create({
   marker: {
     marginBottom: 10
   },
+  mapPin: {
+    paddingBottom: 10
+  },
   ellipse: {
     fontFamily: Styles.fonts.awesomeSolid,
     color: Styles.colors.medBlue1
+  },
+  mapPinEllipse: {
+    paddingBottom: 10
   },
   iconWrap: {
     paddingTop: 5,
