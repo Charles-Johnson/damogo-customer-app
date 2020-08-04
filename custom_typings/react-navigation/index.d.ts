@@ -46,28 +46,32 @@ declare module '*.svg' {
   export default content
 }
 
-declare module 'react-native-maps' {
-  type MapRegion = {
-    latitude: number
-    longitude: number
-    latitudeDelta: number
-    longitudeDelta: number
-  }
-
-  type MapAnimate = {
-    animateToRegion: (region: MapRegion, time: number) => void
-  }
-
-  export type MapType = {
-    getMapRef: () => MapAnimate
-    mapview: MapAnimate
-  }
-
-  export const MapView: (props: {
-    ref: (ref: MapType) => void
-    provider: 'google'
-    style: object
-    initialRegion: Region
-    showsUserLocation?: boolean
-  }) => JSX.Element
-}
+// declare module 'react-native-maps' {
+//   // type MapRegion = {
+//   //   latitude: number
+//   //   longitude: number
+//   //   latitudeDelta: number
+//   //   longitudeDelta: number
+//   // }
+//   type MapAnimate = {
+//     animateToRegion: (region: Region, time: number) => void
+//   }
+//   export type MapType = {
+//     getMapRef: () => MapAnimate
+//     mapview: MapAnimate
+//   }
+//   // const MapView: (props: {
+//   //   ref: (ref: MapType) => void
+//   //   provider: 'google'
+//   //   style: object
+//   //   initialRegion: Region
+//   //   showsUserLocation?: boolean
+//   // }) => JSX.Element
+//   // export default MapView
+//   // type Region = {
+//   //   latitude: number
+//   //   longitude: number
+//   //   latitudeDelta: number
+//   //   longitudeDelta: number
+//   // }
+// }

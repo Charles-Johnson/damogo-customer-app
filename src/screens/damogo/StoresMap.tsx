@@ -363,11 +363,6 @@ export default class StoreMap extends React.Component<
     }
     this.map && this.map.mapview.animateToRegion(newRegion, 500)
   }
-  // FIGURE THIS OUT FIGURE THIS OUT
-  // FIGURE THIS OUT FIGURE THIS OUT
-  // FIGURE THIS OUT FIGURE THIS OUT
-  // FIGURE THIS OUT FIGURE THIS OUT
-  // FIGURE THIS OUT FIGURE THIS OUT
 
   renderMyLocationButton() {
     return (

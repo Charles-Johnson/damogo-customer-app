@@ -5,7 +5,11 @@ import {
   Dimensions,
   Alert,
   BackHandler,
-  TouchableOpacity
+  TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+  Keyboard,
+  Animated
 } from 'react-native'
 import DGText from 'src/components/DGText'
 import HomeNavHeader from 'src/components/HomeNavHeader'
@@ -44,13 +48,6 @@ const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 const ZOOMED_LATITUDE_DELTA = 0.01 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
-const INACCURACY_ZOOM_001 = 0.00021
-const INACCURACY_ZOOM_02 = 0.0042
-
-// PHILIPS서비스센터 용산점
-// Seoul, Yongsan-gu, Hangangno 3(sam)-ga, 16-9
-// 37.532800, 126.959445
-
 export type PlusTabNavRoute =
   | 'FreeItemsScreen'
   | 'PaidItemsScreen'
@@ -87,9 +84,11 @@ type State = {
   currentAddress: string
   newLat: number
   newLon: number
-  newLat1: number
-  newLon2: number
+  searchLat: number
+  searchLon: number
   search: string
+  springAnim: Animated.Value
+  scale: number
 }
 
 const myApiKey = 'AIzaSyC-iGjkqX80lmduZeOzOQ3Ra5FjyhIrzuI'
@@ -105,7 +104,6 @@ export default class DGPMapScreen extends React.Component<
 > {
   state = {
     region:
-      // INITIAL REGION SET || INITIAL REGION SET || INITIAL REGION SET || INITIAL REGION SET || INITIAL REGION SET ||
       Config.lat && Config.lon
         ? {
             latitude: Config.lat,
@@ -114,28 +112,10 @@ export default class DGPMapScreen extends React.Component<
             longitudeDelta: LONGITUDE_DELTA
           }
         : {
-            // Between Indonesia and Korea
-            // latitude: 37.5328,
-            // longitude: 126.959439,
-            // LESS THAN GIVEN LATITUDE BY
-            // latitude: 17.002975, // 17.002765 // 0.00021 ** 0.0042
-            // longitude: 123.392826, // 123.3928259
-
-            // latitude: 18.002975, // 18.0027645 // 0.0002105
-            // longitude: 124.392826, // 124.3928259
-
-            // latitude: 33, // 32.9997896 // 0.0002104
-            // longitude: 110, // 109.999999
-
-            // latitude: 50, // 49.9997897 // zoomed=0.01 0.0002103 ** zoomed=0.2 0.0042
-            // longitude: 130, // 129.9999999
-            // 37.53265024136798, 126.95765241980553
-            latitude: 37.532805,
-            longitude: 126.959453,
-            latitudeDelta: ZOOMED_LATITUDE_DELTA,
-            longitudeDelta: ZOOMED_LONGITUDE_DELTA
-            // latitudeDelta: KOREA_INDONESIA_DELTA,
-            // longitudeDelta: KOREA_INDONESIA_LON_DELTA
+            latitude: 17.002975, // Between Indonesia and Korea
+            longitude: 123.392826,
+            latitudeDelta: KOREA_INDONESIA_DELTA,
+            longitudeDelta: KOREA_INDONESIA_LON_DELTA
           },
     newRegion: {
       latitude: 0,
@@ -153,16 +133,39 @@ export default class DGPMapScreen extends React.Component<
     currentAddress: '',
     newLat: 0,
     newLon: 0,
-    newLat1: 0,
-    newLon2: 0,
-    search: ''
+    searchLat: 0,
+    searchLon: 0,
+    search: '',
+    springAnim: new Animated.Value(0),
+    scale: new Animated.Value(2)
   }
   locationWatcher: number | null = null
   backHandler?: {remove: () => void}
-  // map: Map | null = null
-  map
+  map: MapType | null = null
 
-  // ON REGION CHANGE COMPLETE || ON REGION CHANGE COMPLETE || ON REGION CHANGE COMPLETE ||ON REGION CHANGE COMPLETE ||
+  springAnimationUp = () => {
+    Animated.spring(this.state.springAnim, {
+      toValue: -35
+    }).start()
+
+    Animated.timing(this.state.scale, {
+      toValue: 1,
+      duration: 150
+    }).start()
+  }
+
+  springAnimationDown = () => {
+    Animated.spring(this.state.springAnim, {
+      toValue: 0,
+      friction: 4
+    }).start()
+
+    Animated.timing(this.state.scale, {
+      toValue: 2,
+      duration: 150
+    }).start()
+  }
+
   onRegionChange = (region: Region) => {
     console.log(`new region ${region.latitude}`)
     this.setState(
@@ -173,19 +176,21 @@ export default class DGPMapScreen extends React.Component<
           longitude: region.longitude
         }
       }),
-      () =>
+      () => {
         console.log(
           `On region change: ${this.state.newRegion.latitude}, ${
             this.state.newRegion.longitude
           }`
         )
+        if (this.state.newRegion.latitude && this.state.newRegion.longitude) {
+          this.fetchAddress(
+            this.state.newRegion.latitude,
+            this.state.newRegion.longitude
+          )
+        }
+        this.springAnimationDown()
+      }
     )
-    if (this.state.newRegion.latitude && this.state.newRegion.longitude) {
-      this.fetchAddress(
-        this.state.newRegion.latitude,
-        this.state.newRegion.longitude
-      )
-    }
   }
 
   fetchAddress = (lat: number, lon: number) => {
@@ -211,26 +216,40 @@ export default class DGPMapScreen extends React.Component<
       })
   }
 
-  fetchSearch = async () => {
-    await fetch(
-      'https://maps.googleapis.com/maps/api/geocode/json?address=' +
-        this.state.search.replace(/ /g, '+') +
-        '&key=' +
-        myApiKey
+  searchAlert = () => {
+    Alert.alert(
+      'Error retrieving address',
+      'Please, Provide more detailed address',
+      [{text: 'OK', onPress: () => console.log('OK Pressed')}],
+      {cancelable: false}
     )
-      .then(response => response.json())
-      .then(responseJson => {
-        const res = responseJson.results[0].geometry.location
-        console.log('fetch search')
-        this.setState({
-          newLat1: res.lat,
-          newLon2: res.lng
-        })
-      })
-    this.moveToUserPosition1()
   }
 
-  // GEOLOCATION WATCH POSITION || GEOLOCATION WATCH POSITION ||GEOLOCATION WATCH POSITION ||GEOLOCATION WATCH POSITION ||
+  fetchSearch = async () => {
+    try {
+      await fetch(
+        'https://maps.googleapis.com/maps/api/geocode/json?address=' +
+          this.state.search.replace(/ /g, '+') +
+          '&key=' +
+          myApiKey
+      )
+        .then(response => response.json())
+        .then(responseJson => {
+          const res = responseJson.results[0].geometry.location
+          console.log('fetch search')
+          this.setState({
+            searchLat: res.lat,
+            searchLon: res.lng,
+            search: ''
+          })
+        })
+      this.moveToSearchPosition()
+    } catch (error) {
+      console.log(error)
+      this.searchAlert()
+    }
+  }
+
   handleRequestAndWatch() {
     Config.androidCheckOrRequest().then(() => {
       this.locationWatcher = Geolocation.watchPosition(
@@ -245,6 +264,9 @@ export default class DGPMapScreen extends React.Component<
             position.coords.longitude
           )
           this.setState({geolocationProcessing: false})
+          // if (Config.lon && Config.lat) {
+          //   this.fetchAddress(Config.lat, Config.lon)
+          // }
         },
         error => {
           Config.log(1, 'DGPMap: moveToUserPosition: CATCH:', error)
@@ -255,27 +277,31 @@ export default class DGPMapScreen extends React.Component<
   }
 
   componentDidMount() {
-    fetch(
-      'https://maps.googleapis.com/maps/api/geocode/json?address=' +
-        17.002975 +
-        ',' +
-        123.392826 +
-        '&key=' +
-        myApiKey
-    )
-      .then(response => response.json())
-      .then(responseJson => {
-        // Config.address = JSON.stringify(
-        //   responseJson.results[0].formatted_address
-        // )
-        this.setState({
-          currentAddress: responseJson.results[0].formatted_address
-        })
-        console.log('Initial fetch')
-      })
-      .catch(error => console.log(`Initial fetch: ${error}`))
-
     this.handleRequestAndWatch()
+  }
+
+  moveToUserPosition() {
+    Config.log(3, 'moveToUserPosition')
+    const newRegion = {
+      latitude: Config.lat,
+      longitude: Config.lon,
+      latitudeDelta: ZOOMED_LATITUDE_DELTA,
+      longitudeDelta: ZOOMED_LONGITUDE_DELTA
+    }
+    Config.log(3, {newRegion})
+    this.map && this.map.mapview.animateToRegion(newRegion, 500)
+  }
+
+  moveToSearchPosition() {
+    Config.log(3, 'moveToSearchPosition')
+    const searchRegion = {
+      latitude: this.state.searchLat,
+      longitude: this.state.searchLon,
+      latitudeDelta: ZOOMED_LATITUDE_DELTA,
+      longitudeDelta: ZOOMED_LONGITUDE_DELTA
+    }
+    // Config.log(3, {searchRegion})
+    this.map && this.map.mapview.animateToRegion(searchRegion, 500)
   }
 
   componentWillUnmount() {
@@ -305,7 +331,7 @@ export default class DGPMapScreen extends React.Component<
       Config.newStoreId !== 0 &&
       this.map
     ) {
-      this.map.animateToRegion(
+      this.map.mapview.animateToRegion(
         {
           latitude: Config.newLat,
           longitude: Config.newLon,
@@ -343,38 +369,18 @@ export default class DGPMapScreen extends React.Component<
     }
   }
 
-  moveToUserPosition() {
-    Config.log(3, 'moveToUserPosition')
-    const newRegion = {
-      latitude: 37.532805,
-      longitude: Config.lon,
-      latitudeDelta: ZOOMED_LATITUDE_DELTA,
-      longitudeDelta: ZOOMED_LONGITUDE_DELTA
-    }
-    Config.log(3, {newRegion})
-    this.map && this.map.animateToRegion(newRegion, 500)
-  }
-
-  moveToUserPosition1() {
-    Config.log(3, 'moveToUserPosition')
-    const newRegion1 = {
-      latitude: this.state.newLat1,
-      longitude: this.state.newLon2,
-      latitudeDelta: ZOOMED_LATITUDE_DELTA,
-      longitudeDelta: ZOOMED_LONGITUDE_DELTA
-    }
-    // Config.log(3, {newRegion1})
-    this.map && this.map.animateToRegion(newRegion1, 500)
-  }
-
   render() {
-    const {region} = this.state
+    // const {region} = this.state
     const {latitude, longitude} = this.state.newRegion
     const {currentAddress} = this.state
+    const dynamicStyle = {
+      transform: [{translateY: this.state.springAnim}]
+    }
     return (
-      <View style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
+        style={styles.container}>
         <View style={styles.map}>
-          {/* <HomeNavHeader containerStyle={{paddingTop: 0}} /> */}
           <HomeNavHeader
             leftIcon={
               <TouchableOpacity onPress={() => this.props.navigation.goBack()}>
@@ -385,59 +391,52 @@ export default class DGPMapScreen extends React.Component<
             title={Config.i18n('damogoPlusMapTitle')}
             isWhiteBg={true}
             titleStyle={styles.headerTitle}
+            containerStyle={{zIndex: 1}}
           />
           <MapView
             ref={ref => {
               this.map = ref
             }}
-            // style={styles.map}
-            style={[StyleSheet.absoluteFill, {zIndex: 0, marginTop: 10}]} // marginTop: 10
+            style={styles.map}
             provider={PROVIDER_GOOGLE}
-            initialRegion={region}
+            initialRegion={this.state.region}
             onRegionChangeComplete={this.onRegionChange}
+            onRegionChange={this.springAnimationUp}
           />
           <View style={styles.markerFixed}>
-            <MapPin style={styles.marker} />
-            <MapPinEllipse />
+            <Animated.View style={[dynamicStyle, {paddingBottom: 10}]}>
+              <MapPin />
+            </Animated.View>
+            <View>
+              <Animated.View
+                style={{
+                  transform: [{scale: this.state.scale}],
+                  paddingBottom: 10
+                }}>
+                <MapPinEllipse />
+              </Animated.View>
+            </View>
           </View>
         </View>
-        {/* <View
-          style={{
-            position: 'absolute',
-            top: '20%',
-            left: '10%',
-            height: 150,
-            width: 300
-          }}>
-          <DGText style={styles.region}>
-            {JSON.stringify(this.state.newRegion, null, 2)}
-          </DGText>
-        </View> */}
         <TouchableOpacity
           style={styles.locationButton}
           onPress={() => {
             if (this.state.geolocationProcessing) {
               this.handleRequestAndWatch()
-              this.fetchAddress(Config.lat, Config.lon)
+              // this.fetchAddress(Config.lat, Config.lon)
             } else {
               this.moveToUserPosition()
-              this.fetchAddress(Config.lat, Config.lon)
+              // this.fetchAddress(Config.lat, Config.lon)
             }
           }}>
           <LocateMe style={styles.locateMeIcon} />
           <DGText style={styles.locateMe}>{Config.i18n('locateMe')}</DGText>
         </TouchableOpacity>
-        <View style={styles.bottom}>
-          <View
-            style={{
-              width: scaledSize(56),
-              borderRadius: scaledSize(28),
-              borderWidth: scaledSize(2),
-              borderColor: Styles.colors.midGrey6,
-              marginTop: scaledSize(25)
-            }}
-          />
-          <View style={styles.currentLocation}>
+        <View style={styles.bottomContainer}>
+          <TouchableOpacity onPress={() => Keyboard.dismiss()}>
+            <View style={styles.line} />
+          </TouchableOpacity>
+          <View style={styles.currentLocationContainer}>
             <CurrentLocation />
             <DGText style={styles.currentLocationText}>
               {Config.i18n('currentLocation')}
@@ -454,48 +453,58 @@ export default class DGPMapScreen extends React.Component<
             styleWrapper={styles.styleWrapper}
             value={this.state.search}
             onChangeText={(search: string) => this.setState({search})}
-            onEndEditing={this.fetchSearch}
+            onSubmitEditing={this.fetchSearch}
           />
           <DGButton
             onPress={() => {
-              console.log(`On save: ${Config.lat}, ${Config.lon}`)
               Config.lat = latitude
               Config.lon = longitude
-              console.log(`On save: ${Config.lat}, ${Config.lon}`)
             }}
             // ADD TODO API \\ ADD TODO API \\ ADD TODO API \\ ADD TODO API \\ ADD TODO API \\ ADD TODO API \\
             style={styles.applyButton}>
             <DGText style={styles.applyButtonText}>Simpan</DGText>
           </DGButton>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     )
   }
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: '#fff'
   },
   search: {
     position: 'absolute',
     top: height / 9
   },
   map: {
-    flex: 1
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    zIndex: 0,
+    marginTop: 10
   },
   markerFixed: {
     left: '50%',
     marginLeft: -19,
-    // marginTop: -12,
     marginTop: -48,
     position: 'absolute',
-    top: '50%',
+    // top: '50%',
+    bottom: '48%',
     justifyContent: 'center',
     alignItems: 'center'
   },
   marker: {
     marginBottom: 10
+  },
+  ellipse: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    color: Styles.colors.medBlue1
   },
   iconWrap: {
     paddingTop: 5,
@@ -508,9 +517,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: scaledSize(10),
     marginBottom: scaledSize(20)
-  },
-  inputText: {
-    fontSize: scaledSize(15)
   },
   plus: {
     color: Styles.colors.carouselBackground,
@@ -533,10 +539,10 @@ const styles = StyleSheet.create({
     left: 0
   },
   locationButton: {
+    position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'absolute',
-    alignSelf: 'center',
+    left: '27.9%',
     bottom: height / 3.5 + scaledSize(15),
     height: scaledSize(32),
     width: width / 2.26,
@@ -559,108 +565,60 @@ const styles = StyleSheet.create({
     color: Styles.colors.backgroundBlue,
     fontSize: 20
   },
-  bottom: {
-    position: 'absolute',
-    bottom: 0,
+  bottomContainer: {
+    alignSelf: 'flex-end',
     alignItems: 'center',
     height: height / 3.5,
     width: '100%',
-    borderTopRightRadius: width / 20,
-    borderTopLeftRadius: width / 20,
+    borderTopRightRadius: width / scaledSize(20),
+    borderTopLeftRadius: width / scaledSize(20),
     backgroundColor: Styles.colors.backgroundWhite
   },
-  currentLocation: {
+  line: {
+    width: scaledSize(56),
+    borderRadius: scaledSize(28),
+    borderWidth: scaledSize(2),
+    borderColor: Styles.colors.midGrey6,
+    marginTop: scaledSize(15),
+    marginBottom: scaledSize(7)
+  },
+  currentLocationContainer: {
+    flex: 1,
     flexDirection: 'row',
     width: width / 3,
     justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: scaledSize(12)
+    alignItems: 'center'
+    // paddingTop: scaledSize(12)
   },
   currentLocationText: {
     textAlign: 'center',
     paddingLeft: scaledSize(5.5),
     lineHeight: scaledSize(24),
     fontSize: scaledSize(15)
-    // letterSpacing: scaledSize(1)
   },
   currentAddress: {
+    flex: 1.5,
+    marginVertical: scaledSize(7),
     fontWeight: 'bold',
     fontSize: scaledSize(15),
     height: scaledSize(24),
-    textAlign: 'center'
+    textAlign: 'center',
+    width: '90%'
+  },
+  inputText: {
+    flex: 1,
+    fontSize: scaledSize(15)
   },
   applyButton: {
-    position: 'absolute',
-    bottom: '10%',
+    flex: 2,
     width: '90%',
     borderRadius: 3,
     backgroundColor: Styles.colors.carouselBackground,
-    marginVertical: scaledSize(7)
+    marginBottom: scaledSize(25),
+    marginTop: scaledSize(15),
+    marginVertical: 0
   },
   applyButtonText: {
     color: Styles.colors.backgroundWhite
   }
 })
-
-// 'https://maps.googleapis.com/maps/api/geocode/json?address=1600+Amphitheatre+Parkway,+Mountain+View,+CA&key=YOUR_API_KEY'
-
-// this.fetchSearch()
-// fetch(
-//   'https://maps.googleapis.com/maps/api/geocode/json?address=' +
-//     '1600' +
-//     'Amphitheatre' +
-//     'Parkway,' +
-//     'Mountain' +
-//     'View,' +
-//     'CA' +
-//     '&key=' +
-//     myApiKey
-// )
-//   .then(response => response.json())
-//   .then(
-//     responseJson => {
-//       const res = responseJson.results[0].geometry.location
-//       this.setState({
-//         newLat1: res.lat,
-//         newLon2: res.lng
-//       })
-//     }
-// Config.address = JSON.stringify(
-//   responseJson.results[0].formatted_address
-// )
-// this.setState({
-//   currentAddress: responseJson.results[0].formatted_address
-// })
-// console.log(Config.address)
-// console.log(
-//   'ADDRESS GEOCODE is BACK!! => ' +
-//     JSON.stringify(responseJson.results[0].formatted_address)
-// )
-
-// setTimeout(() => {
-//   this.fetchAddress()
-// }, 2000)
-
-// if (this.state.geolocationProcessing === false) {
-//   this.fetchAddress()
-// }
-
-// renderMyLocationButton() {
-//   return (
-//     <TouchableOpacity
-//       style={styles.myLocationWrapper}
-//       onPress={() => {
-//         this.state.geolocationProcessing
-//           ? this.handleRequestAndWatch() // in case user denied and wants to invoke request again.
-//           : this.moveToUserPosition() // start watching user's position when he clicks the GPS button
-//       }}>
-//       {this.state.geolocationProcessing ? (
-//         <ActivityIndicator />
-//       ) : (
-//         <>
-//           <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
-//         </>
-//       )}
-//     </TouchableOpacity>
-//   )
-// }
