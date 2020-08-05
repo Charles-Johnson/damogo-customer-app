@@ -69,13 +69,13 @@ const withNotifications = <R extends MainStackRoute>(
 }
 export type MainStackParamList = {
   Splash: {skipCarousel?: boolean}
-  Carousel: {}
-  Login: {}
-  EmailLogin: {}
-  Signup: {}
-  HomeScreen: {}
+  Carousel: undefined
+  Login: undefined
+  EmailLogin: undefined
+  Signup: undefined
+  HomeScreen: undefined
   DamogoNav: {screen: TabNavRoute}
-  DamogoPlusNav: {}
+  DamogoPlusNav: undefined
   StoreOffers: {store_id: number}
   StoreCartScreen: {
     storeAndOffers: StoreOffersType
@@ -118,11 +118,11 @@ export type MainStackParamList = {
     goBack?: () => void
     type: 1 | 0
   }
-  LocationDistance: {}
-  SideDrawer: {}
+  LocationDistance: undefined
+  SideDrawer: undefined
   Profile: {name: string}
-  Settings: {}
-  LinkPhone: {}
+  Settings: undefined
+  LinkPhone: undefined
   CustomerSupport: {name: string}
   HowToUse: {name: string}
   Faq: {name: string}

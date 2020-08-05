@@ -84,7 +84,7 @@ const AllStoresListScreen = (props: Props) => {
       setRefreshToggle(bool => !bool)
       return true
     } else {
-      props.navigation.navigate('HomeScreen', {})
+      props.navigation.navigate('HomeScreen')
       return true
     }
   }

@@ -2,10 +2,13 @@ import React from 'react'
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'
 import {View, StyleSheet} from 'react-native'
-import {Offer, StoreAllFieldsFragment} from 'src/apollo/generated'
+import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 
-const Price = (props: {offer: Offer; store: StoreAllFieldsFragment}) => {
+const Price = (props: {
+  offer: OfferFieldsFragment
+  store: StoreAllFieldsFragment
+}) => {
   const {store, offer} = props
   const storeMethods = new StoreMethods(store)
   return props.store.category === 'SHARER' ? (

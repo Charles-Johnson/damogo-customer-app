@@ -26,7 +26,8 @@ export default (props: Props) => {
       </TouchableOpacity>
       <TouchableOpacity
         onPress={() => {
-          props.navigation.navigate('DamogoNav')
+          props.navigation.navigate('DamogoNav', {screen: 'AllFavorites'})
+          // props.navigation.navigate('DamogoNav')
         }}>
         <DGText>Damogo</DGText>
       </TouchableOpacity>

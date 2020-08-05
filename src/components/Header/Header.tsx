@@ -28,7 +28,7 @@ const Header = <
   titleStyle?: StyleProp<TextStyle>
   addUnderHeader?: JSX.Element
   navigation: T extends string
-    ? NavigationProp<{[k in U]: object}, U>
+    ? NavigationProp<{[k in U]: object | undefined}, U>
     : undefined
   bgColor?: string
   iconColor?: string

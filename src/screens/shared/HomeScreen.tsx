@@ -115,7 +115,7 @@ export default (props: Props) => {
 
           <TouchableOpacity
             onPress={() => {
-              props.navigation.navigate('DamogoNav')
+              props.navigation.navigate('DamogoNav', {screen: 'AllFavorites'})
             }}>
             <DGHomeScreenMessage
               image={b2cPic}

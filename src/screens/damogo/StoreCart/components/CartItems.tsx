@@ -172,7 +172,9 @@ const CartItems = ({
           <View style={styles.textContainer}>
             <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
             <TouchableOpacity
-              onPress={() => navigation.navigate('StoreOffers')}>
+              onPress={() =>
+                navigation.navigate('StoreOffers', {store_id: store.store_id})
+              }>
               <Text style={[styles.boldText, styles.addBtnText]}>
                 {Config.i18n('addMoreItems')}
               </Text>

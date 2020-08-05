@@ -43,7 +43,7 @@ const DamogoPlusNav = () => (
       }
     }}
     screenOptions={({route}) => ({
-      tabBarIcon: ({focused, color}): JSX.Element => {
+      tabBarIcon: ({focused, color}): JSX.Element | undefined => {
         switch (route.name) {
           case 'FreeItemsScreen':
             return (

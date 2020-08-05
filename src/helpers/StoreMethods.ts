@@ -5,7 +5,7 @@ import {
 import Config from 'src/config/Config'
 import {distance} from '../damogo-models/utils'
 import {toStr} from 'src/utils/stringUtils'
-import {get2D, toNumber} from 'src/utils/numberUtils'
+import {get2D} from 'src/utils/numberUtils'
 
 class StoreMethods {
   store: StoreMainFieldsFragment | StoreAllFieldsFragment | undefined
@@ -19,21 +19,15 @@ class StoreMethods {
 
     const start =
       availableOfferStats &&
-      availableOfferStats.pickupSchedule &&
-      availableOfferStats.pickupSchedule.start
+      availableOfferStats.nextPickupTime &&
+      availableOfferStats.nextPickupTime.start
     const end =
       availableOfferStats &&
-      availableOfferStats.pickupSchedule &&
-      availableOfferStats.pickupSchedule.end
+      availableOfferStats.nextPickupTime &&
+      availableOfferStats.nextPickupTime.end
 
-    const pickUpTimeStart = getPickTime(
-      toNumber(start && start.hour),
-      toNumber(start && start.minute)
-    )
-    const pickUpTimeEnd = getPickTime(
-      toNumber(end && end.hour),
-      toNumber(end && end.minute)
-    )
+    const pickUpTimeStart = Config.convertUTCDateToLocalDate(start)
+    const pickUpTimeEnd = Config.convertUTCDateToLocalDate(end)
     const timeRange = `${pickUpTimeStart} - ${pickUpTimeEnd}`
 
     return this.store && this.store.category === 'SHARER'
