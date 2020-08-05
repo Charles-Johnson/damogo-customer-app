@@ -13,13 +13,13 @@ import Config from 'src/config/Config'
 import Analytics from 'appcenter-analytics'
 import FavouritesGL from 'src/components/FavouritesGL'
 import Styles from 'src/config/Styles'
-import {Store} from 'src/apollo/generated'
+import {StoreAllFieldsFragment} from 'src/apollo/generated'
 import {offersNavigation} from './StoreOffers'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {phoneLinkHandlerGL} from 'src/services/PhoneLink'
 
 type Props = {
-  store: Store
+  store: StoreAllFieldsFragment
   navigation: offersNavigation
   getDirectionAndroid: (index: number) => void
   openGoogleMapIOS: (index: number) => void

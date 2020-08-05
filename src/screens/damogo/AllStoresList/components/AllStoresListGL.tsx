@@ -13,15 +13,14 @@ import {View, FlatList, StyleSheet} from 'react-native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
-import {Store} from 'src/apollo/generated'
+import {StoreMainFieldsFragment} from 'src/apollo/generated'
 import {toStr} from 'src/utils'
-// import {filterStores} from 'src/helpers/filterStores'
 
 type Props = {
   showEmpty: boolean
   refreshToggle: boolean | null
   loading: boolean
-  stores: Store[] | []
+  stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
   onRefresh: () => void
@@ -37,7 +36,7 @@ const AllStoresList = (props: Props) => {
     onRefresh
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
-  const flatListRef = useRef<FlatList<Store> | null>(null)
+  const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
   const scrollToTop = () => {
     Config.log(3, 'AllStoresList: scrollToTop.')
@@ -98,7 +97,7 @@ const AllStoresList = (props: Props) => {
               style={styles.flatList}
               data={stores}
               renderItem={({item}) => <StoreItemGL {...{item, navigation}} />}
-              keyExtractor={(store: Store) => toStr(store.id)}
+              keyExtractor={(store: StoreMainFieldsFragment) => toStr(store.id)}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={loading}

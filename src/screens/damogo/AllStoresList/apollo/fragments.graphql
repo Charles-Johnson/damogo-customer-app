@@ -1,0 +1,33 @@
+fragment StoreMainFields on Store {
+  id
+  category
+  openDays
+  neighborhoodIds
+  favoriteCount
+  name {
+    latin
+    korean
+  }
+  location {
+    latitude
+    longitude
+  }
+  images {
+    logo
+    background
+  }
+  country {
+    id
+    cca2
+    pilot
+  }
+  availableOfferStats {
+    count
+    cheapestPrice {
+      ...PriceFields
+    }
+    nextPickupTime {
+      ...NextPickupTimeFields
+    }
+  }
+}

@@ -1,17 +1,15 @@
 import React, {useState, useRef, useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
-import {useQuery} from '@apollo/client'
 import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresListGL'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {STORES_QUERY} from './apollo'
-import {Store, StoresParameters} from 'src/apollo/generated'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
+import {useStoresQuery} from 'src/apollo/generated'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
@@ -20,15 +18,13 @@ export type AllStoresListNavigation = CompositeNavigationProp<
 type Props = {
   navigation: AllStoresListNavigation
 }
-type Data = {stores: Store[]}
-type Variables = {parameters: StoresParameters}
 
 const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
 
-  const {data, loading, refetch} = useQuery<Data, Variables>(STORES_QUERY, {
+  const {data, loading, refetch, error} = useStoresQuery({
     variables: {
       parameters: {
         appVersion: {
@@ -40,6 +36,7 @@ const AllStoresListScreen = (props: Props) => {
     }
   })
 
+  // console.log(data?.stores[0])
   useEffect(() => {
     componentDidMount()
     return () => {
@@ -114,6 +111,7 @@ const AllStoresListScreen = (props: Props) => {
   const {navigation} = props
   Config.log(5, 'AllStoresList: render,')
   const stores = (data && data.stores) || []
+  console.log('error ', error)
 
   return (
     <AllStoresList

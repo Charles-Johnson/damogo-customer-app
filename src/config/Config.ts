@@ -13,7 +13,10 @@ import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
 import {envConfig, featureList} from '../components/envConfig'
 import firebase from 'react-native-firebase'
-import {Store as StoreGL} from 'src/apollo/generated'
+import {
+  StoreMainFieldsFragment,
+  StoreAllFieldsFragment
+} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
@@ -33,6 +36,7 @@ export type CartsDictType = {
 // similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
 export type AppVersionStatus = 'NEED_UPDATING' | 'OPTIONAL' | 'UP_TO_DATE'
+type StoreGL = StoreMainFieldsFragment | StoreAllFieldsFragment
 type AllAsyncKeys =
   | 'sessionToken'
   | 'lang'

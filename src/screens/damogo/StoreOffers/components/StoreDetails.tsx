@@ -5,11 +5,11 @@ import StoreListItem from './StoreListItem'
 import FlatListHeader from './FlatListHeader'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
-import {Store} from 'src/apollo/generated'
+import {StoreAllFieldsFragment} from 'src/apollo/generated'
 import {offersNavigation} from './StoreOffers'
 
 type Props = {
-  store: Store
+  store: StoreAllFieldsFragment
   refreshToggle: boolean
   refreshList: () => void
   navigation: offersNavigation

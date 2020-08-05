@@ -3,13 +3,15 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
+    "start": "npm run clean:loader && node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
+    "clean:loader": "rm -rf ./node_modules/.cache/babel-loader",
     "postinstall": "jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
     "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts",
     "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && cd android bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
-    "codegen": "npx graphql-codegen"
+    "codegen": "npx graphql-codegen",
+    "codegen:watch": "npx graphql-codegen --watch"
   },
   "dependencies": {
     "@apollo/client": "^3.1.1",
@@ -61,6 +63,7 @@
     "@graphql-codegen/cli": "1.14.0",
     "@graphql-codegen/typescript": "^1.14.0",
     "@graphql-codegen/typescript-operations": "^1.17.7",
+    "@graphql-codegen/typescript-react-apollo": "^2.0.4",
     "@react-native-community/eslint-config": "^0.0.5",
     "@types/jest": "^25.1.2",
     "@types/node": "=10.17",
@@ -69,6 +72,7 @@
     "@types/react-native-fbsdk": "^1.0.0",
     "babel-eslint": "^10.0.3",
     "babel-jest": "^24.8.0",
+    "babel-plugin-import-graphql": "^2.7.0",
     "babel-plugin-module-resolver": "^4.0.0",
     "create-react-native-module": "^0.19.0",
     "eslint": "^6.8.0",

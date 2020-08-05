@@ -1,0 +1,13 @@
+fragment OfferFields on Offer {
+  storeId
+  productId
+  count
+  image
+  name
+  unit
+  description
+  count
+  price {
+    ...PriceFields
+  }
+}

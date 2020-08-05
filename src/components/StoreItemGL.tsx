@@ -19,10 +19,10 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {Store} from 'src/apollo/generated'
 import Styles from 'src/config/Styles'
 import StoreMethods from 'src/helpers/StoreMethods'
 import Config from 'src/config/Config'
+import {StoreMainFieldsFragment} from 'src/apollo/generated'
 
 export type TabNavRoute =
   | 'AllStoresList'
@@ -31,7 +31,7 @@ export type TabNavRoute =
   | 'AllReceipts'
 
 type Props<T extends TabNavRoute> = {
-  item: Store
+  item: StoreMainFieldsFragment
   leftIcon?: ReactNode
   onLongPress?: () => void
   rightIcon?: ReactNode
@@ -52,9 +52,10 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
     ? {uri: Config.apiUrl + item.images.logo}
     : Config.images.logoGreyBlue
 
-  const offer = item.availableOfferStats && item.availableOfferStats.cheapestPrice
+  const offer =
+    item.availableOfferStats && item.availableOfferStats.cheapestPrice
 
-  const renderPickUpText = (store: Store) =>
+  const renderPickUpText = (store: StoreMainFieldsFragment) =>
     store.availableOfferStats && store.availableOfferStats.count ? (
       <>
         <Clock
@@ -184,7 +185,9 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
                 />
                 <DGText style={styles.tileCaptionText}>
                   {String(
-                    (item.availableOfferStats && item.availableOfferStats.count) || 0
+                    (item.availableOfferStats &&
+                      item.availableOfferStats.count) ||
+                      0
                   )}{' '}
                   {Config.i18n('storeOffers')}
                 </DGText>

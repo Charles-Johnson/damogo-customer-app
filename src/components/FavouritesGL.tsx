@@ -13,12 +13,15 @@ import FollowFill from '../../assets/svgs/follow-fill.svg'
 import Analytics from 'appcenter-analytics'
 import ApiConn from '../services/ApiConn'
 import DGText from './DGText'
-import {Store} from 'src/apollo/generated'
+import {
+  StoreMainFieldsFragment,
+  StoreAllFieldsFragment
+} from 'src/apollo/generated'
 import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
 
 type Props = {
-  store: Store
+  store: StoreMainFieldsFragment | StoreAllFieldsFragment
   style: ViewStyle
   textStyle?: TextStyle
   iconStyle?: TextStyle

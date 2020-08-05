@@ -1,0 +1,15 @@
+query stores($parameters: StoresParameters!) {
+  stores(parameters: $parameters) {
+    ...StoreMainFields
+  }
+}
+
+query neighborhoodsQuery {
+  neighborhoods {
+    id
+    name {
+      latin
+      korean
+    }
+  }
+}

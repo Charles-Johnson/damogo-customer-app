@@ -1,12 +1,17 @@
-import {Store} from 'src/apollo/generated'
+import {
+  StoreMainFieldsFragment,
+  StoreAllFieldsFragment
+} from 'src/apollo/generated'
 import Config from 'src/config/Config'
 import {distance} from '../damogo-models/utils'
 import {toStr} from 'src/utils/stringUtils'
 import {get2D, toNumber} from 'src/utils/numberUtils'
 
 class StoreMethods {
-  store: Store | undefined
-  constructor(store: Store | undefined) {
+  store: StoreMainFieldsFragment | StoreAllFieldsFragment | undefined
+  constructor(
+    store: StoreMainFieldsFragment | StoreAllFieldsFragment | undefined
+  ) {
     this.store = store
   }
   displayOpeningTime() {

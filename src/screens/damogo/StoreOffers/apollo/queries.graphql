@@ -1,0 +1,15 @@
+query neighborhoods {
+  neighborhoods {
+    id
+    name {
+      latin
+      korean
+    }
+  }
+}
+
+query singleStore($id: Int!) {
+  store(id: $id) {
+    ...StoreAllFields
+  }
+}

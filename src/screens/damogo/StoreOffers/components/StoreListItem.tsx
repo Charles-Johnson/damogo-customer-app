@@ -7,10 +7,10 @@ import Analytics from 'appcenter-analytics'
 import Price from './Price'
 import {UnitOptions} from 'src/config/Lang'
 import {offersNavigation} from './StoreOffers'
-import {Store, Offer} from 'src/apollo/generated'
+import {Offer, StoreAllFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 type Props = {
-  store: Store
+  store: StoreAllFieldsFragment
   offer: Offer
   refreshList: () => void
   navigation: offersNavigation

@@ -22,7 +22,8 @@ module.exports = {
           // screens: './src/screens',
           // components: './src/components'
         }
-      }
+      },
+      'import-graphql'
     ]
   ]
 }

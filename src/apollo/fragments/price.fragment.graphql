@@ -1,0 +1,4 @@
+fragment PriceFields on Price {
+  original
+  sale
+}

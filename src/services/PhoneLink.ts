@@ -2,7 +2,7 @@ import {StoreSummary} from '../damogo-models/StoreSummary'
 import {Linking, Platform} from 'react-native'
 import Config from 'src/config/Config'
 import {trackEvent} from 'appcenter-analytics'
-import {Store} from 'src/apollo/generated'
+import {StoreMainFieldsFragment} from 'src/apollo/generated'
 
 export const phoneLinkHandler = (phone_num: string, store: StoreSummary) => {
   trackEvent('Call clicked', {'Phone Number': phone_num})
@@ -18,7 +18,10 @@ export const phoneLinkHandler = (phone_num: string, store: StoreSummary) => {
     Config.log(3, 'Catched openURL url: ', err)
   })
 }
-export const phoneLinkHandlerGL = (phone_num: string, store: Store) => {
+export const phoneLinkHandlerGL = (
+  phone_num: string,
+  store: StoreMainFieldsFragment
+) => {
   trackEvent('Call clicked', {'Phone Number': phone_num})
 
   const handledUrl =
