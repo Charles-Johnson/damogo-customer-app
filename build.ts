@@ -150,10 +150,17 @@ async function createOrUpdateCodegenYaml(graphQLUrl: string) {
         overwrite: true,
         generates: {
           'src/apollo/generated.ts': {
-            plugins: ['typescript', 'typescript-operations']
+            config: {
+              withHooks: true
+            },
+            plugins: [
+              'typescript',
+              'typescript-operations',
+              'typescript-react-apollo'
+            ]
           }
         },
-        documents: ['src/apollo/fragments/*.ts']
+        documents: ['src/**/*.graphql']
       })
     )
   }

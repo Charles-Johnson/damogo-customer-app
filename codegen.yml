@@ -1,5 +1,5 @@
 schema: https://staging.damogo.co.kr/graphql
-documents: './src/**/*.graphql'
+documents: ./src/**/*.graphql
 overwrite: true
 generates:
   src/apollo/generated.ts:
