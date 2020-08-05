@@ -1197,7 +1197,38 @@ class Config {
     // So you have to add time zone first and then format it into ISO8601.
     return new Date(UTCTimeStr.trim().replace(' ', 'T') + 'Z').toJSON()
   }
-
+  convertUTCtoLocalTime = ({
+    timeStr,
+    withSeconds,
+    is24Format,
+    onlyDate
+  }: {
+    timeStr: string
+    withSeconds?: boolean
+    is24Format?: boolean
+    onlyDate?: boolean
+  }) => {
+    // Remove offset +00:00 from timeStr in case of XRP.
+    const timeString = String(timeStr)
+    let time: RegExpMatchArray | null | string = timeString.match(/\+.*/)
+    if (time) {
+      time = timeString.replace(time[0], '')
+    } else {
+      time = timeString
+    }
+    const UTC = time.includes('Z') ? time : time + 'Z'
+    const date = new Date(UTC)
+    const dateOnly = date.toLocaleDateString().replace(/\//gi, '-')
+    let localeTime = date.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: !is24Format
+    })
+    if (withSeconds) {
+      localeTime = date.toLocaleTimeString()
+    }
+    return onlyDate ? dateOnly : dateOnly + ' ' + localeTime
+  }
   /**
    * @param {string} dateString
    * @description : convert ISO8601 date to SQL format one

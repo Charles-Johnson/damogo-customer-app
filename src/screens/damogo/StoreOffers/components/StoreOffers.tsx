@@ -183,7 +183,7 @@ const StoreOffers = (props: Props) => {
         {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
         <Header
           left="back"
-          title={storeWithMethods.displayOpeningTime()}
+          title={storeWithMethods.displayOpeningTime({onlyDate: true})}
           navigation={props.navigation}
         />
         {store.country.cca2 !== 'ID' && (

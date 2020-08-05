@@ -5,8 +5,12 @@ import {
 import Config from 'src/config/Config'
 import {distance} from '../damogo-models/utils'
 import {toStr} from 'src/utils/stringUtils'
-import {get2D} from 'src/utils/numberUtils'
-
+// import {get2D} from 'src/utils/numberUtils'
+type Options = {
+  withSeconds?: boolean
+  is24Format?: boolean
+  onlyDate?: boolean
+}
 class StoreMethods {
   store: StoreMainFieldsFragment | StoreAllFieldsFragment | undefined
   constructor(
@@ -14,9 +18,8 @@ class StoreMethods {
   ) {
     this.store = store
   }
-  displayOpeningTime() {
+  displayOpeningTime(options?: Options) {
     const availableOfferStats = this.store && this.store.availableOfferStats
-
     const start =
       availableOfferStats &&
       availableOfferStats.nextPickupTime &&
@@ -26,8 +29,14 @@ class StoreMethods {
       availableOfferStats.nextPickupTime &&
       availableOfferStats.nextPickupTime.end
 
-    const pickUpTimeStart = Config.convertUTCDateToLocalDate(start)
-    const pickUpTimeEnd = Config.convertUTCDateToLocalDate(end)
+    const pickUpTimeStart = Config.convertUTCtoLocalTime({
+      timeStr: start,
+      ...options
+    })
+    const pickUpTimeEnd = Config.convertUTCtoLocalTime({
+      timeStr: end,
+      ...options
+    })
     const timeRange = `${pickUpTimeStart} - ${pickUpTimeEnd}`
 
     return this.store && this.store.category === 'SHARER'
@@ -71,9 +80,9 @@ class StoreMethods {
 }
 export default StoreMethods
 
-function getPickTime(minutes: number, seconds: number): string {
-  const mins = get2D(minutes)
-  const secs = get2D(seconds)
+// function getPickTime(minutes: number, seconds: number): string {
+//   const mins = get2D(minutes)
+//   const secs = get2D(seconds)
 
-  return `${mins}:${secs}`
-}
+//   return `${mins}:${secs}`
+// }
