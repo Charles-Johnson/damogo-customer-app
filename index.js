@@ -5,7 +5,7 @@ import React from 'react'
 import App from './App.tsx'
 import {name as appName} from './app.json'
 import codePush from 'react-native-code-push'
-import { ApolloProvider } from '@apollo/client';
+import {ApolloProvider} from '@apollo/client'
 import Config from './src/config/Config'
 import cleint from './src/apollo/client'
 
