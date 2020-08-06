@@ -168,6 +168,8 @@ export default class DGPhoneVerification extends React.Component {
     const {timerActive, phoneNumVerification} = this.state
     const sendOtpDisabled = !isMinSixDigits(this.state.phoneNum)
     const isOtpValid = isMinSixDigits(phoneNumVerification)
+    const sendDisabled =
+      timerActive || sendOtpDisabled || this.state.spamDisabled
 
     return (
       <View style={styles.mainContainer}>
@@ -200,14 +202,9 @@ export default class DGPhoneVerification extends React.Component {
             maxLength={20}
           />
           <View>
-            <TouchableOpacity
-              onPress={this.sendOTP}
-              disabled={sendOtpDisabled || this.state.spamDisabled}>
+            <TouchableOpacity onPress={this.sendOTP} disabled={sendDisabled}>
               <DGText
-                style={[
-                  styles.sendCodeText,
-                  (sendOtpDisabled || this.state.spamDisabled) && disabledStyle
-                ]}>
+                style={[styles.sendCodeText, sendDisabled && disabledStyle]}>
                 {timerActive === null
                   ? Config.i18n('phoneLoginSendOTP')
                   : Config.i18n('phoneLoginResendOTP')}
