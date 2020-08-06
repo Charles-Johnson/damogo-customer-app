@@ -29,7 +29,7 @@ import {DamogoPlusTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 
-import MapView, {PROVIDER_GOOGLE, MapRef} from 'react-native-maps'
+import MapView, {PROVIDER_GOOGLE} from 'react-native-maps'
 import MapPin from 'assets/svgs/map-pin.svg'
 import MapPinEllipse from 'assets/svgs/map-pin-ellipse.svg'
 
@@ -130,7 +130,7 @@ export default class DGPMapScreen extends React.Component<
   }
   locationWatcher: number | null = null
   backHandler?: {remove: () => void}
-  map: MapRef | null = null
+  map: MapView | null = null
 
   springAnimationUp = () => {
     Animated.spring(this.state.springAnim, {

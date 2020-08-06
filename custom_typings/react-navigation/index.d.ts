@@ -46,36 +46,3 @@ declare module '*.svg' {
   const content: React.FC<SvgProps>
   export default content
 }
-
-declare module 'react-native-maps' {
-  export interface MapRef {
-    animateToRegion: (region: Region, duration: number) => void
-  }
-  //   // type MapRegion = {
-  //   //   latitude: number
-  //   //   longitude: number
-  //   //   latitudeDelta: number
-  //   //   longitudeDelta: number
-  //   // }
-  //   type MapAnimate = {
-  //     animateToRegion: (region: Region, time: number) => void
-  //   }
-  //   export type MapType = {
-  //     getMapRef: () => MapAnimate
-  //     mapview: MapAnimate
-  //   }
-  //   // const MapView: (props: {
-  //   //   ref: (ref: MapType) => void
-  //   //   provider: 'google'
-  //   //   style: object
-  //   //   initialRegion: Region
-  //   //   showsUserLocation?: boolean
-  //   // }) => JSX.Element
-  //   // export default MapView
-  //   // type Region = {
-  //   //   latitude: number
-  //   //   longitude: number
-  //   //   latitudeDelta: number
-  //   //   longitudeDelta: number
-  //   // }
-}
