@@ -4,7 +4,6 @@ import {
   StyleSheet,
   Dimensions,
   Alert,
-  BackHandler,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
@@ -130,7 +129,6 @@ export default class DGPMapScreen extends React.Component<
     scale: new Animated.Value(2)
   }
   locationWatcher: number | null = null
-  backHandler?: {remove: () => void}
   map: MapView | null = null
 
   springAnimationUp = () => {
@@ -285,7 +283,6 @@ export default class DGPMapScreen extends React.Component<
       latitudeDelta: ZOOMED_LATITUDE_DELTA,
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
     }
-    // Config.log(3, {searchRegion})
     this.map && this.map.animateToRegion(searchRegion, 500)
   }
 
@@ -293,64 +290,6 @@ export default class DGPMapScreen extends React.Component<
     Config.log(3, 'StoreMap: componentWillUnmount.')
     if (this.locationWatcher !== null) {
       Geolocation.clearWatch(this.locationWatcher)
-    }
-
-    this.backHandler && this.backHandler.remove()
-    this.removeBlurListener()
-    this.removeFocusListener()
-  }
-
-  removeFocusListener = this.props.navigation.addListener('focus', () => {
-    Config.log(
-      3,
-      'StoreMap: didFocus. Config.newLat: ',
-      Config.newLat,
-      'newLon: ',
-      Config.newLon,
-      'newStoreId: ',
-      Config.newStoreId
-    )
-    if (
-      Config.newLat !== 0 &&
-      Config.newLon !== 0 &&
-      Config.newStoreId !== 0 &&
-      this.map
-    ) {
-      this.map.animateToRegion(
-        {
-          latitude: Config.newLat,
-          longitude: Config.newLon,
-          latitudeDelta: ZOOMED_LATITUDE_DELTA,
-          longitudeDelta: ZOOMED_LONGITUDE_DELTA
-        },
-        1000
-      )
-      Config.newLat = 0
-      Config.newLon = 0
-    }
-    this.backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      this.handleBackPress
-    )
-  })
-
-  removeBlurListener = this.props.navigation.addListener('blur', () => {
-    Config.log(3, 'StoreMap: willBlur.')
-    if (this.locationWatcher !== null) {
-      Geolocation.clearWatch(this.locationWatcher)
-      Geolocation.stopObserving()
-      this.locationWatcher = null
-    }
-    this.backHandler && this.backHandler.remove()
-  })
-
-  handleBackPress = () => {
-    if (Config.filterSearch) {
-      Config.filterSearch = ''
-      return true
-    } else {
-      this.props.navigation.navigate('FreeItemsScreen')
-      return true
     }
   }
 
