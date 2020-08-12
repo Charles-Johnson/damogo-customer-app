@@ -33,7 +33,7 @@ type Props = {
   navigation: offersNavigation
   route: RouteProp<MainStackParamList, 'StoreOffers'>
   refreshToggle: boolean
-  store: StoreAllFieldsFragment | undefined
+  store: StoreAllFieldsFragment
   refreshList: () => void
 }
 
@@ -183,7 +183,7 @@ const StoreOffers = (props: Props) => {
         {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
         <Header
           left="back"
-          title={storeWithMethods.displayOpeningTime({onlyDate: true})}
+          title={storeWithMethods.displayName()}
           navigation={props.navigation}
         />
         {store.country.cca2 !== 'ID' && (

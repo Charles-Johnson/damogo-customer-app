@@ -28,6 +28,7 @@
     "appcenter-cli": "^2.3.3",
     "appcenter-crashes": "^2.6.1",
     "graphql": "^15.3.0",
+    "moment-timezone": "^0.5.31",
     "react": "16.12.0",
     "react-native": "0.61.5",
     "react-native-code-push": "^6.1.0",

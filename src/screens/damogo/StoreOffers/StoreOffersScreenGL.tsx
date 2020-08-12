@@ -78,13 +78,16 @@ const StoreOffersScreen = (props: Props) => {
     refetch()
   }
   return (
-    <StoreOffers
-      navigation={props.navigation}
-      route={props.route}
-      refreshToggle={loading || false}
-      store={data && data.store}
-      refreshList={refreshList}
-    />
+    (data && data.store && (
+      <StoreOffers
+        navigation={props.navigation}
+        route={props.route}
+        refreshToggle={loading || false}
+        store={data.store}
+        refreshList={refreshList}
+      />
+    )) ||
+    null // May need to render error message if no store data
   )
 }
 export default StoreOffersScreen
