@@ -496,7 +496,8 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   updateAppPrompt: 'Please update app to continue.',
   newVersionAvailable: 'A new version is available.',
   updateText: 'Update',
-  skipText: 'Skip'
+  skipText: 'Skip',
+  justMissedPickup: 'You just missed the pickup time'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -984,7 +985,8 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   updateAppPrompt: '계속 이용하려면 업데이트를 해주세요.',
   newVersionAvailable: '새로운 버전이 업데이트 되었습니다.',
   updateText: '업데이트',
-  skipText: '건너뛰기'
+  skipText: '건너뛰기',
+  justMissedPickup: '픽업 시간이 방금 지났습니다'
 }
 
 const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
@@ -1493,7 +1495,8 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   updateAppPrompt: 'Update dulu yuk appnya :)',
   newVersionAvailable: 'Versi baru telah tersedia',
   updateText: 'Update',
-  skipText: 'Lewati'
+  skipText: 'Lewati',
+  justMissedPickup: 'Yah, waktu pengambilan item sudah terlewat 😞'
 }
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
@@ -2131,6 +2134,7 @@ export type SimpleKey =
   | 'newVersionAvailable'
   | 'updateText'
   | 'skipText'
+  | 'justMissedPickup'
 
 export type ArrayKey =
   | 'dayOfTheWeek'
