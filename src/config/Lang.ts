@@ -1496,7 +1496,7 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   newVersionAvailable: 'Versi baru telah tersedia',
   updateText: 'Update',
   skipText: 'Lewati',
-  justMissedPickup: 'Anda baru saja melewatkan waktu penjemputan'
+  justMissedPickup: 'Yah, waktu pengambilan item sudah terlewat 😞'
 }
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
