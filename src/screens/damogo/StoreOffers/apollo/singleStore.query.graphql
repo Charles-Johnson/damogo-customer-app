@@ -1,0 +1,5 @@
+query singleStore($id: Int!) {
+  store(id: $id) {
+    ...StoreAllFields
+  }
+}
