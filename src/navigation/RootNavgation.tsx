@@ -13,7 +13,7 @@ import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import StoreOffers from 'src/screens/damogo/StoreOffers'
 import StoreCartScreen from 'src/screens/damogo/StoreCart'
-import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
+import OfferDetail from 'src/screens/damogo/OfferDetails'
 
 // For MainDrawer
 import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
@@ -51,7 +51,7 @@ type MainStackRoute =
   | 'LocationDistance'
   | 'LinkPhone'
 
-interface StackScreenProps<R extends MainStackRoute> {
+export interface StackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
   route: RouteProp<MainStackParamList, R>
 }
