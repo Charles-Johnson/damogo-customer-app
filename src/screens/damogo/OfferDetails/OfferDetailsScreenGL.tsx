@@ -8,6 +8,7 @@ import {StackNavigationProp} from '@react-navigation/stack'
 import {RouteProp} from '@react-navigation/native'
 import {useOfferQuery} from 'src/apollo/generated'
 import OfferOrRecieptDetails from './components/OfferOrRecieptDetails'
+import LoadingPopup from 'src/components/LoadingPopup'
 
 type Props = {
   navigation: OfferDetailNavigation
@@ -30,18 +31,18 @@ const OfferDetailsScreen = (props: Props) => {
       ? navigationParams.receipt_code
       : undefined
   )
-  const pickupSchedule = useRef(
-    navigationParams.type === 'BROWSE'
-      ? navigationParams.pickupSchedule
-      : undefined
-  )
+  // const pickupSchedule = useRef(
+  //   navigationParams.type === 'BROWSE'
+  //     ? navigationParams.pickupSchedule
+  //     : undefined
+  // )
 
   let receipts: Receipt[] = []
 
   const [displayNotify, setDisplayNotify] = useState(false)
   const [displayRating, setDisplayRating] = useState(false)
   const [displayQR, setDisplayQR] = useState(false)
-  const [refreshing, setRefreshing] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
   const [refreshToggle, setRefreshToggle] = useState(false)
   const {data, error, loading, refetch} = useOfferQuery({
     variables: {
@@ -126,8 +127,8 @@ const OfferDetailsScreen = (props: Props) => {
             'OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:',
             results
           )
-          const store = await ApiConn.getStoresById(results[0].store.store_id)
-          pickupSchedule.current = store.pickupSchedule(results[0])
+          // const store = await ApiConn.getStoresById(results[0].store.store_id)
+          // pickupSchedule.current = store.pickupSchedule(results[0])
           receipts = results
 
           setRefreshing(false)
@@ -188,6 +189,12 @@ const OfferDetailsScreen = (props: Props) => {
       })
     }
   }
+  const offer = data && data.offer
+  console.log('error ', error)
+  console.log('offer ', offer)
+  if (!offer) {
+    return <LoadingPopup />
+  }
   return (
     <OfferOrRecieptDetails
       newRating={newRating}
@@ -196,8 +203,9 @@ const OfferDetailsScreen = (props: Props) => {
       displayQR={displayQR}
       refreshing={refreshing}
       refreshToggle={refreshToggle}
+      setRefreshToggle={setRefreshToggle}
       loading={loading}
-      data={data}
+      offer={offer}
       refetch={refetch}
       error={error}
       reload={reload}
@@ -207,8 +215,6 @@ const OfferDetailsScreen = (props: Props) => {
       setDisplayQR={setDisplayQR}
       navigation={props.navigation}
       route={props.route}
-      //@ts-ignore
-      pickupSchedule={pickupSchedule}
     />
   )
 }

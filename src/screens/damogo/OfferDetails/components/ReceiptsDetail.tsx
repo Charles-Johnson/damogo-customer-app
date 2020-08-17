@@ -18,7 +18,6 @@ import {displayDiscount} from 'src/utils/displayDiscount'
 import {compareTime} from '../helpers'
 type Props = {
   receipts: Receipt[]
-  pickupSchedule: WeeklySchedule
 }
 const ReceiptsDetail = (props: Props) => {
   const {receipts, pickupSchedule} = props

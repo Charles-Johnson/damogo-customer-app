@@ -15,9 +15,10 @@ type Props = {
   refreshList: () => void
   navigation: offersNavigation
   offer_state: 'U' | 'S' | 'R'
+  cartCount: number
 }
 const StoreListItem = (props: Props) => {
-  const {store, refreshList, offer, offer_state} = props
+  const {store, refreshList, offer, offer_state, cartCount} = props
   const storeWithMethods = new StoreMethods(store)
 
   Config.log(5, 'StoreOffers: renderListItem: thisItem:', offer)
@@ -80,14 +81,11 @@ const StoreListItem = (props: Props) => {
           Analytics.trackEvent('Item pressed', {
             Item: `${store.id} ${offer.name}`
           })
-          //@ts-ignore
           props.navigation.navigate('OfferDetail', {
             type: 'BROWSE',
-            store_id: offer.storeId,
-            offers: [],
+            cartCount,
             product_id: offer.productId,
-            sell_by_date: '',
-            // pickupSchedule,
+            store: store,
             refreshStoreOffers: () => refreshList(),
             navigateToCart: () => {}
           })

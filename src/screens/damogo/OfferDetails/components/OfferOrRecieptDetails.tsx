@@ -3,9 +3,9 @@ import {
   StyleSheet,
   View,
   ScrollView,
-  TextStyle,
   Dimensions,
-  Text
+  Text,
+  TextStyle
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import {Receipt} from 'src/damogo-models'
@@ -16,14 +16,12 @@ import Header from 'src/components/Header'
 import LoadingPopup from 'src/components/LoadingPopup'
 import NotificationModal from 'src/components/NotificationModal'
 import {OfferDetailNavigation, OfferDetailRoute} from '../OfferDetailsScreenGL'
-import Offer from 'src/damogo-models/OfferDetails'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import RatingModal from 'src/components/RatingModal'
 import ReceiptsDetail from './ReceiptsDetail'
-import {OfferQuery} from 'src/apollo/generated'
+import {OfferFieldsFragment} from 'src/apollo/generated'
 import OfferDetail from './OfferDetail'
 import QRModal from 'src/components/QRModal'
-import {WeeklySchedule} from 'src/damogo-models/Store'
 const fullWidth = Dimensions.get('window').width //full width
 
 type Props = {
@@ -35,16 +33,18 @@ type Props = {
   refreshing: boolean
   refreshToggle: boolean
   loading: boolean
-  data: OfferQuery | undefined
+  // data: OfferQuery | undefined
   refetch: () => {}
   error: any
-  pickupSchedule: WeeklySchedule | undefined
+  // pickupSchedule: WeeklySchedule | undefined
   navigation: OfferDetailNavigation
   route: OfferDetailRoute
   receipts: Receipt[]
+  offer: OfferFieldsFragment
   setDisplayNotify: (b: boolean) => void
   setDisplayRating: (b: boolean) => void
   setDisplayQR: (b: boolean) => void
+  setRefreshToggle: (s: boolean) => void
 }
 const OfferOrRecieptDetails = (props: Props) => {
   const {
@@ -54,17 +54,17 @@ const OfferOrRecieptDetails = (props: Props) => {
     displayQR,
     refreshing,
     receipts,
-    pickupSchedule,
-    navigation,
     route,
     setDisplayNotify,
     setDisplayRating,
     setDisplayQR,
-    data
-    // refreshToggle,
-    // loading,
+    refreshToggle,
+    setRefreshToggle,
     // refetch,
-    // error,
+    loading,
+    offer,
+    error,
+    navigation
     // reload,
   } = props
   let headerName = ''
@@ -72,33 +72,44 @@ const OfferOrRecieptDetails = (props: Props) => {
   let ratingScore = 0
   let receipt_code = ''
   const navigationParams = route.params
-  const isBrowse = navigationParams.type === 'RECEIPT'
-  const offer = (data && data.offer) || null
+  const isBrowse = navigationParams.type === 'BROWSE'
 
-  if (!offer) {
+  if (error) {
     return (
       <View>
         <Text>Offer not available</Text>
       </View>
     )
   }
+
   if (
     refreshing ||
+    loading ||
     (isBrowse && offer === null) ||
-    (!isBrowse && receipts.length === 0) ||
-    pickupSchedule === undefined
+    (!isBrowse && receipts.length === 0)
   ) {
+    console.log('isBrowse', isBrowse)
+    console.log('receipts', receipts)
+    // console.log('pickupSchedule', pickupSchedule)
+    console.log('refreshing', refreshing)
+    console.log('offer', offer)
     return <LoadingPopup />
   } else {
-    if (!isBrowse) {
+    if (navigationParams.type === 'RECEIPT') {
       receipt_code = receipts[0].receipt_code
       headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
-      bodyView = (
-        <ReceiptsDetail receipts={receipts} pickupSchedule={pickupSchedule} />
-      )
+      bodyView = <ReceiptsDetail receipts={receipts} />
     } else {
       headerName = (offer && offer.name) || ''
-      bodyView = <OfferDetail offer={offer} pickupSchedule={pickupSchedule} />
+      bodyView = (
+        <OfferDetail
+          offer={offer}
+          navigationParams={navigationParams}
+          navigation={props.navigation}
+          refreshToggle={refreshToggle}
+          setRefreshToggle={setRefreshToggle}
+        />
+      )
     }
     // ratingScore =offer.rating;
   }
@@ -133,7 +144,7 @@ const OfferOrRecieptDetails = (props: Props) => {
           onTimeSubmit={(inTime: string) => newNotifyTime(inTime)}
         />
       ) : null}
-      {displayRating && receipts[0].order_id && (
+      {!isBrowse && displayRating && receipts[0] && receipts[0].order_id && (
         <RatingModal
           visible={displayRating}
           onRequestClose={() => closeModalRating()}
@@ -147,7 +158,6 @@ const OfferOrRecieptDetails = (props: Props) => {
           onRequestClose={() => closeModalQR()}
           qrData={{receipt_code: receipt_code}}
           title={headerName}
-          // title={offer!.offer_qty + 'x ' + headerName}
         />
       )}
       <Header
@@ -158,10 +168,9 @@ const OfferOrRecieptDetails = (props: Props) => {
           navigationParams.type === 'BROWSE'
             ? {
                 icon: '\uf07a',
-                onPress: isBrowse ? navigationParams.navigateToCart : () => {},
+                onPress: navigationParams.navigateToCart,
                 showBadge: true,
-                store: (offer as Offer).store,
-                offers: navigationParams.offers
+                cartCount: navigationParams.cartCount
               }
             : undefined
         }
@@ -548,31 +557,5 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.backgroundWhite,
     borderWidth: 1,
     borderColor: Styles.colors.pantone299c
-  }
-})
-
-const pickerSelectStyles = StyleSheet.create({
-  inputAndroid: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
-    paddingRight: 30
-  },
-  inputIOS: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    color: 'black',
-    textAlign: 'center',
-    paddingRight: 30
-  },
-  viewContainer: {
-    margin: 0
-  },
-  arrow: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25
   }
 })

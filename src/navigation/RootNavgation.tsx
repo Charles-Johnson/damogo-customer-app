@@ -29,13 +29,13 @@ import LinkPhoneScreen from 'src/screens/shared/LinkPhone'
 import HomeScreen from 'src/screens/shared/HomeScreen'
 
 import Notifications from 'src/services/Notifications'
-import {WeeklySchedule} from 'src/damogo-models/Store'
 import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
+import {StoreAllFieldsFragment} from 'src/apollo/generated'
 
 type MainStackRoute =
   | 'Splash'
@@ -50,7 +50,19 @@ type MainStackRoute =
   | 'DGFirstData'
   | 'LocationDistance'
   | 'LinkPhone'
-
+export type OfferDetailBrowseParams = {
+  type: 'BROWSE'
+  product_id: number
+  cartCount: number
+  store: StoreAllFieldsFragment
+  refreshStoreOffers: () => void
+  navigateToCart: () => void
+}
+export type OfferDetailReceiptParams = {
+  type: 'RECEIPT'
+  receipt_code: string
+  action?: 'REVIEW'
+}
 export interface StackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
   route: RouteProp<MainStackParamList, R>
@@ -83,22 +95,7 @@ export type MainStackParamList = {
       callback?: (storeAndOffers: StoreOffersType) => void
     ) => void
   }
-  OfferDetail:
-    | {
-        type: 'RECEIPT'
-        receipt_code: string
-        action?: 'REVIEW'
-      }
-    | {
-        type: 'BROWSE'
-        store_id: number
-        offers: Offer[]
-        product_id: number
-        sell_by_date: string
-        pickupSchedule: WeeklySchedule
-        refreshStoreOffers: () => void
-        navigateToCart: () => void
-      }
+  OfferDetail: OfferDetailReceiptParams | OfferDetailBrowseParams
   DGFirstData: {
     failure: () => void
     success: () => void

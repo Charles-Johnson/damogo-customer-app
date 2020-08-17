@@ -1,40 +1,46 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {StyleSheet, TouchableOpacity, View, Image, Text} from 'react-native'
 import Analytics from 'appcenter-analytics'
 import RNPickerSelect from 'react-native-picker-select'
 import {UnitOptions} from 'src/config/Lang'
-import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
-import {OfferQuery} from 'src/apollo/generated'
+import {OfferFieldsFragment} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
+import {OfferDetailBrowseParams} from 'src/navigation'
+import {OfferDetailNavigation} from '../OfferDetailsScreenGL'
+import {displayDiscount} from 'src/utils/displayDiscount'
 
 type Props = {
-  offer: OfferQuery
-  pickupSchedule: WeeklySchedule
+  offer: OfferFieldsFragment
+  navigationParams: OfferDetailBrowseParams
+  navigation: OfferDetailNavigation
+  refreshToggle: boolean
+  setRefreshToggle(b: boolean | ((b: boolean) => boolean)): void
 }
 const OfferDetail = (props: Props) => {
-  const {offer, pickupSchedule} = props
+  const {offer, navigationParams, setRefreshToggle, navigation} = props
+  const {store} = navigationParams
+  const storeMethod = new StoreMethods(store)
   const cartObject = Config.getCartObject()
-  const {
-    store: {store_id},
-    product_id
-  } = offer
+  const [offer_qty, setOfferQty] = useState(1)
+  const {productId} = offer
 
   const onBtnPress = (callback?: () => void) => {
-    if (!cartObject[store_id]) {
-      cartObject[store_id] = {}
+    if (!cartObject[store.id]) {
+      cartObject[store.id] = {}
     }
-    if (!cartObject[store_id][product_id]) {
-      cartObject[store_id][product_id] = this.state.offer_qty
+    if (!cartObject[store.id][productId]) {
+      cartObject[store.id][productId] = offer_qty
     } else {
-      cartObject[store_id][product_id] += this.state.offer_qty
+      cartObject[store.id][productId] += offer_qty
     }
 
     Config.setCartObject(cartObject, () => {
-      this.setState({refreshToggle: !this.state.refreshToggle})
+      setRefreshToggle(b => !b)
       if (typeof callback === 'function') {
         callback()
       }
@@ -42,48 +48,40 @@ const OfferDetail = (props: Props) => {
   }
   // Store pic or default pic.
   Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
-  const offerPic = offer.image_path
-    ? {uri: Config.apiUrl + offer.image_path}
+  const offerPic = offer.image
+    ? {uri: Config.apiUrl + offer.image}
     : Config.images.logoGreyBlue
 
   let offerQty = null
-  if (offer.offer_state === 'U') {
-    let allQtys = []
-    if (offer.offer_qty) {
-      for (let i = 1; i <= offer.offer_qty; i++) {
-        allQtys.push({
-          label: '' + i,
-          value: i,
-          color: 'black'
-        })
-      }
+  let allQtys = []
+  if (offer.count) {
+    for (let i = 1; i <= offer.count; i++) {
+      allQtys.push({
+        label: '' + i,
+        value: i,
+        color: 'black'
+      })
     }
-    offerQty = (
-      <RNPickerSelect
-        placeholder={{
-          label: Config.i18n('selectQty'),
-          value: null
-        }}
-        value={this.state.offer_qty}
-        items={allQtys}
-        style={pickerSelectStyles}
-        onValueChange={itemValue => {
-          if (itemValue) {
-            this.setState({offer_qty: itemValue})
-          }
-        }}
-        Icon={() => {
-          return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-        }}
-      />
-    )
-  } else {
-    offerQty = (
-      <DGText style={styles.itemQtyText}>
-        {Config.i18n('offerQty')} {offer.offer_qty}
-      </DGText>
-    )
   }
+  offerQty = (
+    <RNPickerSelect
+      placeholder={{
+        label: Config.i18n('selectQty'),
+        value: null
+      }}
+      value={offer_qty}
+      items={allQtys}
+      style={pickerSelectStyles}
+      onValueChange={itemValue => {
+        if (itemValue) {
+          setOfferQty(itemValue)
+        }
+      }}
+      Icon={() => {
+        return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
+      }}
+    />
+  )
 
   let lowerBody: JSX.Element | null = null
   let orderQtyAndPrice = null
@@ -105,8 +103,8 @@ const OfferDetail = (props: Props) => {
         style={[styles.actionBtn, styles.actionBtnBuy]}
         onPress={() =>
           onBtnPress(() => {
-            if (this.navigationParams.type === 'BROWSE') {
-              this.navigationParams.navigateToCart()
+            if (navigationParams.type === 'BROWSE') {
+              navigationParams.navigateToCart()
             }
           })
         }>
@@ -128,16 +126,14 @@ const OfferDetail = (props: Props) => {
   }
 
   return (
-    <View
-      style={[Styles.common.mainBody, styles.mainBody]}
-      key={offer.product_name}>
+    <View style={[Styles.common.mainBody, styles.mainBody]}>
       <View style={styles.upper}>
         <View style={styles.picAndPriceWrapper}>
           <View style={styles.picWrapper}>
             <Image style={styles.pic} source={offerPic} />
           </View>
           <View style={styles.itemPricesWrapper}>
-            {offer.store.store_type === 'SHAR' ? (
+            {store.category === 'SHARER' ? (
               <DGText style={styles.itemPriceSale}>
                 {Config.i18n('free')}
               </DGText>
@@ -145,15 +141,19 @@ const OfferDetail = (props: Props) => {
               <>
                 <View style={styles.itemPriceLeftWrapper}>
                   <DGText style={styles.itemPriceSale}>
-                    {offer.store.displayPrice(Config, offer.sale_price)}
+                    {storeMethod.displayPrice(offer.price.sale)}
                   </DGText>
                 </View>
                 <View style={styles.itemPriceRightWrapper}>
                   <DGText style={styles.itemPriceDiscount}>
-                    -{offer.discount}%
+                    -
+                    {displayDiscount(
+                      offer.price.sale,
+                      offer.price.original || 0
+                    )}
                   </DGText>
                   <DGText style={styles.itemPriceOriginal}>
-                    {offer.store.displayPrice(Config, offer.original_price)}
+                    {storeMethod.displayPrice(offer.price.original)}
                   </DGText>
                 </View>
               </>
@@ -164,25 +164,25 @@ const OfferDetail = (props: Props) => {
           style={styles.distanceAndAddressWrapper}
           onPress={() => {
             Analytics.trackEvent('Address clicked from Receipts/Offers', {
-              Store: Config.i18nName(offer.store.store_name)
+              Store: storeMethod.displayName()
             })
-            Config.newLat = offer.store.lat
-            Config.newLon = offer.store.lon
-            Config.newStoreId = offer.store.store_id
-            this.props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
+            Config.newLat = store.location.latitude
+            Config.newLon = store.location.longitude
+            Config.newStoreId = store.id
+            navigation.navigate('DamogoNav', {screen: 'StoresMap'})
           }}>
           <View style={{width: '50%'}}>
             <DGText style={styles.storeNameText}>
-              {Config.i18nName(offer.store.store_name)}
+              {storeMethod.displayName()}
             </DGText>
             <DGText style={styles.postalAddressText}>
-              {offer.store.postal_address}
+              {store.postalAddress || ''}
             </DGText>
           </View>
           <View style={styles.distanceWrapper}>
             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
             <DGText>
-              {offer.store.distance.toFixed(1)}
+              {storeMethod.getDistance(2)}
               {Config.i18n('storeDistance')}
             </DGText>
           </View>
@@ -190,7 +190,7 @@ const OfferDetail = (props: Props) => {
       </View>
       <View style={styles.productNameWrapper}>
         <DGText style={styles.productName}>
-          {offer.product_name}
+          {offer.name || ''}
           {unitText}
         </DGText>
       </View>
@@ -202,16 +202,11 @@ const OfferDetail = (props: Props) => {
         <View style={styles.midRight}>
           <View style={styles.pickupTextWrapper}>
             <DGText style={styles.pickupText}>
-              {offer.store.store_type === 'SHAR'
+              {store.category === 'SHARER'
                 ? Config.i18n('whatsappSharer')
                 : Config.i18n('storePickup') +
                   ' ' +
-                  displayScheduledTime(
-                    pickupSchedule,
-                    Config,
-                    offer.store.last_order_time,
-                    undefined
-                  )}
+                  storeMethod.displayOpeningTime()}
             </DGText>
           </View>
           {notifyBell}
@@ -326,7 +321,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingVertical: 5,
     paddingHorizontal: 10,
-    // width: '100%',
+    // marginHorizontal: 20,
+    // width: '95%',
     borderColor: Styles.colors.textInputBorder,
     borderWidth: 1,
     borderRadius: 10,
@@ -338,7 +334,7 @@ const styles = StyleSheet.create({
     shadowOffset: {width: 1, height: 1},
     shadowColor: 'grey',
     shadowOpacity: 0.5,
-    backgroundColor: 'white',
+    // backgroundColor: 'red',
     shadowRadius: 3
   },
   distanceWrapper: {

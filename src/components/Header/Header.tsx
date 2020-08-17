@@ -20,8 +20,9 @@ const Header = <
         icon: string
         onPress: () => void
         showBadge?: boolean
-        store?: Store
-        offers?: Offer[]
+        // store?: Store
+        // offers?: Offer[]
+        cartCount: number
       }
     | undefined
   title?: string
@@ -34,6 +35,7 @@ const Header = <
   iconColor?: string
 }) => {
   const {left, right, title, titleStyle, addUnderHeader, navigation} = props
+  const cartCount = (right && right.cartCount) || 0
   // Icon on the left side.
   let leftIcon = null
   if (left) {
@@ -44,6 +46,7 @@ const Header = <
           inIcon={'\uf053'}
           iconClickHandler={navigation && navigation.goBack}
           iconColor={props.iconColor}
+          cartCount={cartCount}
         />
       )
       // For some reason, the goBack needs to be called explicitly.
@@ -54,6 +57,7 @@ const Header = <
           inIcon={icon}
           iconClickHandler={onPress}
           iconColor={props.iconColor}
+          cartCount={cartCount}
         />
       )
     }
@@ -72,8 +76,9 @@ const Header = <
         iconClickHandler={right.onPress}
         right={true}
         showBadge={right.showBadge}
-        offers={right.offers}
-        store={right.store}
+        cartCount={cartCount}
+        // offers={right.offers}
+        // store={right.store}
       />
     )
   } else {
@@ -83,6 +88,7 @@ const Header = <
         iconClickHandler={() => {}}
         right={true}
         iconColor={props.iconColor}
+        cartCount={cartCount}
       />
     )
   }

@@ -38,7 +38,20 @@ const StoreDetails = (props: Props) => {
   ]
   const availableLastIndex = store.availableOffers.length
   console.log('store ', store)
+  // const getCount = () => {
+  const cartObject = Config.getCartObject()
+  const storeCart = cartObject[store.id || 0] || {}
 
+  const storeCartProducts =
+    (Array.isArray(offers) &&
+      offers.filter(offer => storeCart && storeCart[offer.productId] > 0)) ||
+    []
+  const count = storeCartProducts.reduce(
+    (acc, item) => acc + storeCart[item.productId],
+    0
+  )
+  //   return count
+  // }
   let noOffersText: JSX.Element | null = null
   if (offers.length === 0) {
     noOffersText = (
@@ -64,6 +77,7 @@ const StoreDetails = (props: Props) => {
               offer={item}
               navigation={navigation}
               refreshList={refreshList}
+              cartCount={count}
             />
           )
         }}
