@@ -3,7 +3,7 @@ import {StyleSheet, TouchableOpacity, View, Text} from 'react-native'
 import Analytics from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
 import {SimpleKey} from 'src/config/Lang'
-import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
+import {displayScheduledTime} from 'src/damogo-models/Store'
 import {Receipt} from 'src/damogo-models'
 
 import Styles from 'src/config/Styles'
@@ -16,12 +16,19 @@ import {StoreSummary} from 'src/damogo-models/StoreSummary'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import {displayDiscount} from 'src/utils/displayDiscount'
 import {compareTime} from '../helpers'
+import {OfferDetailReceiptParams} from 'src/navigation'
+import {OfferDetailNavigation} from '../OfferDetailsScreenGL'
 type Props = {
   receipts: Receipt[]
+  navigationParams: OfferDetailReceiptParams
+  navigation: OfferDetailNavigation
+  refreshToggle: boolean
+  setRefreshToggle(b: boolean | ((b: boolean) => boolean)): void
 }
 const ReceiptsDetail = (props: Props) => {
-  const {receipts, pickupSchedule} = props
-  const store = receipts[0].store
+  const {receipts, setRefreshToggle, navigationParams} = props
+  const {receipt_code} = navigationParams
+  // const {} = useSingleStoreQuery({variables: {}})
   let original_price = 0
   let sale_price = 0
   const recieptStatusCode = receipts[0].order_status_code
@@ -92,15 +99,15 @@ const ReceiptsDetail = (props: Props) => {
     )
   }
   function checkFullPaymentAndReload() {
-    return ApiConn.checkFullPayment(this.receipt_code).then(result => {
+    return ApiConn.checkFullPayment(receipt_code).then(result => {
       Config.log(
         3,
         'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
         result
       )
 
-      this.setState({refreshing: false})
-      this.reload()
+      setRefreshToggle(false)
+      // this.reload()
     })
   }
   function showWaitingForPaymentConfirmation() {

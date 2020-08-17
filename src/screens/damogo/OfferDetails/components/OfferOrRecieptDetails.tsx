@@ -75,9 +75,10 @@ const OfferOrRecieptDetails = (props: Props) => {
   const isBrowse = navigationParams.type === 'BROWSE'
 
   if (error) {
+    //temporary
     return (
       <View>
-        <Text>Offer not available</Text>
+        <Text>Error has occured</Text>
       </View>
     )
   }
@@ -88,17 +89,20 @@ const OfferOrRecieptDetails = (props: Props) => {
     (isBrowse && offer === null) ||
     (!isBrowse && receipts.length === 0)
   ) {
-    console.log('isBrowse', isBrowse)
-    console.log('receipts', receipts)
-    // console.log('pickupSchedule', pickupSchedule)
-    console.log('refreshing', refreshing)
-    console.log('offer', offer)
     return <LoadingPopup />
   } else {
     if (navigationParams.type === 'RECEIPT') {
       receipt_code = receipts[0].receipt_code
       headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
-      bodyView = <ReceiptsDetail receipts={receipts} />
+      bodyView = (
+        <ReceiptsDetail
+          receipts={receipts}
+          navigationParams={navigationParams}
+          navigation={props.navigation}
+          refreshToggle={refreshToggle}
+          setRefreshToggle={setRefreshToggle}
+        />
+      )
     } else {
       headerName = (offer && offer.name) || ''
       bodyView = (
