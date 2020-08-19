@@ -7,11 +7,12 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
 import {offersNavigation} from './StoreOffers'
+import {RefreshCallback} from '../StoreOffersScreenGL'
 
 type Props = {
   store: StoreAllFieldsFragment
   refreshToggle: boolean
-  refreshList: () => void
+  refreshList: (callback?: RefreshCallback) => void
   navigation: offersNavigation
   refreshing: boolean
   getDirectionAndroid: (index: number) => void
@@ -70,7 +71,12 @@ const StoreDetails = (props: Props) => {
       </View>
     )
   }
-
+  const navigateToCart = () => {
+    props.navigation.navigate('StoreCartScreen', {
+      store: props.store,
+      refreshStoreOffers: (callback?: RefreshCallback) => refreshList(callback)
+    })
+  }
   return (
     <View style={[Styles.common.mainBody, styles.mainBody]}>
       <FlatList
@@ -86,6 +92,7 @@ const StoreDetails = (props: Props) => {
               navigation={navigation}
               refreshList={refreshList}
               getCartCount={getCartCount}
+              navigateToCart={navigateToCart}
             />
           )
         }}

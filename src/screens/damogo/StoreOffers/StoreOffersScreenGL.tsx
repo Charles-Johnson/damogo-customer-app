@@ -5,7 +5,7 @@ import {StackNavigationProp} from '@react-navigation/stack'
 import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 import StoreOffers from './components/StoreOffers'
-import {useSingleStoreQuery} from 'src/apollo/generated'
+import {useSingleStoreQuery, StoreAllFieldsFragment} from 'src/apollo/generated'
 
 export type Listener = {remove: () => void}
 
@@ -13,6 +13,7 @@ type Props = {
   navigation: StackNavigationProp<MainStackParamList, 'StoreOffers'>
   route: RouteProp<MainStackParamList, 'StoreOffers'>
 }
+export type RefreshCallback = (store: StoreAllFieldsFragment) => void
 
 const StoreOffersScreen = (props: Props) => {
   const [, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
@@ -73,9 +74,13 @@ const StoreOffersScreen = (props: Props) => {
     }
   }
 
-  const refreshList = () => {
+  const refreshList = (callBack?: RefreshCallback) => {
     Config.log(3, 'StoreOffers: refreshList.')
-    refetch()
+    refetch().then(({data}) => {
+      if (typeof callBack === 'function' && data) {
+        callBack(data.store)
+      }
+    })
   }
   return (
     (data && data.store && (

@@ -16,6 +16,7 @@ type Props = {
   navigation: offersNavigation
   offer_state: 'U' | 'S' | 'R'
   getCartCount: () => number
+  navigateToCart: () => void
 }
 const StoreListItem = (props: Props) => {
   const {store, refreshList, offer, offer_state, getCartCount} = props
@@ -87,7 +88,7 @@ const StoreListItem = (props: Props) => {
             product_id: offer.productId,
             store: store,
             refreshStoreOffers: () => refreshList(),
-            navigateToCart: () => {}
+            navigateToCart: props.navigateToCart
           })
         }}>
         {itemBody}

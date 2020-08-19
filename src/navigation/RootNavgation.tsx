@@ -33,9 +33,9 @@ import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
-import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
-import {StoreAllFieldsFragment} from 'src/apollo/generated'
+import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
+import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreenGL'
 
 type MainStackRoute =
   | 'Splash'
@@ -90,10 +90,8 @@ export type MainStackParamList = {
   DamogoPlusNav: undefined
   StoreOffers: {store_id: number}
   StoreCartScreen: {
-    storeAndOffers: StoreOffersType
-    refreshStoreOffers: (
-      callback?: (storeAndOffers: StoreOffersType) => void
-    ) => void
+    store: StoreAllFieldsFragment
+    refreshStoreOffers: (callback?: StoreRefreshCallback) => void
   }
   OfferDetail: OfferDetailReceiptParams | OfferDetailBrowseParams
   DGFirstData: {
@@ -110,7 +108,7 @@ export type MainStackParamList = {
       store_name: string
       store_id: number
       product_id: number
-      offersInCart?: Offer[]
+      offersInCart?: OfferFieldsFragment[]
     }
     goBack?: () => void
     type: 1 | 0

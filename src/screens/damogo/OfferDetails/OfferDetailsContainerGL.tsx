@@ -5,7 +5,7 @@ import {useOfferQuery} from 'src/apollo/generated'
 import OfferDetails from './components/OfferDetails'
 import LoadingPopup from 'src/components/LoadingPopup'
 import {OfferDetailNavigation} from './OfferDetailsOrReceiptScreen'
-import {View, Text, SafeAreaView} from 'react-native'
+import {Text, SafeAreaView} from 'react-native'
 
 type Props = {
   navigation: OfferDetailNavigation

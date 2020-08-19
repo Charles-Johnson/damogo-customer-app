@@ -23,6 +23,7 @@ import {RouteProp} from '@react-navigation/native'
 import StoreDetails from './StoreDetails'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
+import {RefreshCallback} from '../StoreOffersScreenGL'
 
 export type Listener = {remove: () => void}
 export type offersNavigation = StackNavigationProp<
@@ -34,7 +35,7 @@ type Props = {
   route: RouteProp<MainStackParamList, 'StoreOffers'>
   refreshToggle: boolean
   store: StoreAllFieldsFragment
-  refreshList: () => void
+  refreshList: (callback?: RefreshCallback) => void
 }
 
 const StoreOffers = (props: Props) => {

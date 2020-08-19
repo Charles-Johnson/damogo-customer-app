@@ -29,7 +29,7 @@ const StoreCart = (props: Props) => {
     reserveButtonPressed,
     onFreeItemsBuy
   } = props
-  const {storeAndOffers} = route.params
+  const {store} = route.params
   if (refreshing) {
     return <LoadingPopup />
   }
@@ -42,7 +42,7 @@ const StoreCart = (props: Props) => {
           //@ts-ignore
           navigation={navigation}
         />
-        <Banner store={storeAndOffers.store} />
+        <Banner store={store} />
       </View>
       <CartItems
         storeAndOffers={storeAndOffers}
