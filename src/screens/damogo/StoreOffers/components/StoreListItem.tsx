@@ -15,10 +15,10 @@ type Props = {
   refreshList: () => void
   navigation: offersNavigation
   offer_state: 'U' | 'S' | 'R'
-  cartCount: number
+  getCartCount: () => number
 }
 const StoreListItem = (props: Props) => {
-  const {store, refreshList, offer, offer_state, cartCount} = props
+  const {store, refreshList, offer, offer_state, getCartCount} = props
   const storeWithMethods = new StoreMethods(store)
 
   Config.log(5, 'StoreOffers: renderListItem: thisItem:', offer)
@@ -83,7 +83,7 @@ const StoreListItem = (props: Props) => {
           })
           props.navigation.navigate('OfferDetail', {
             type: 'BROWSE',
-            cartCount,
+            getCartCount,
             product_id: offer.productId,
             store: store,
             refreshStoreOffers: () => refreshList(),

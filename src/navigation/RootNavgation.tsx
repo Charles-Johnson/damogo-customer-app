@@ -53,7 +53,7 @@ type MainStackRoute =
 export type OfferDetailBrowseParams = {
   type: 'BROWSE'
   product_id: number
-  cartCount: number
+  getCartCount: () => number
   store: StoreAllFieldsFragment
   refreshStoreOffers: () => void
   navigateToCart: () => void
