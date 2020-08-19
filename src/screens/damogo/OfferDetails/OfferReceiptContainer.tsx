@@ -1,29 +1,20 @@
-import React, {useRef, useState, useEffect} from 'react'
+import React, {useState, useEffect, useRef} from 'react'
 import Analytics from 'appcenter-analytics'
 import {Receipt} from 'src/damogo-models'
 import Config, {Notification} from 'src/config/Config'
 import ApiConn from 'src/services/ApiConn'
-import {MainStackParamList, OfferDetailReceiptParams} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {RouteProp} from '@react-navigation/native'
-import OfferOrRecieptDetails from './components/OfferOrRecieptDetails'
+import {OfferDetailReceiptParams} from 'src/navigation'
+import RecieptDetails from './components/RecieptDetails'
+import {OfferDetailNavigation} from './OfferDetailsOrReceiptScreen'
+import {WeeklySchedule} from 'src/damogo-models/Store'
 
 type Props = {
   navigation: OfferDetailNavigation
   navigationParams: OfferDetailReceiptParams
 }
 
-export type OfferDetailRoute = RouteProp<MainStackParamList, 'OfferDetail'>
-
-export type OfferDetailNavigation = StackNavigationProp<
-  MainStackParamList,
-  'OfferDetail'
->
-
-// Display component for choosing a number.
-const OfferDetailsScreen = (props: Props) => {
+const OfferReceiptContainer = (props: Props) => {
   const {navigationParams} = props
-  const receipt_code = useRef(navigationParams.receipt_code)
 
   let receipts: Receipt[] = []
 
@@ -32,6 +23,7 @@ const OfferDetailsScreen = (props: Props) => {
   const [displayQR, setDisplayQR] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [refreshToggle, setRefreshToggle] = useState(false)
+  const pickupSchedule = useRef<WeeklySchedule | null>(null)
 
   useEffect(() => {
     componentDidMount()
@@ -51,10 +43,7 @@ const OfferDetailsScreen = (props: Props) => {
       navigationParams
     )
 
-    if (
-      navigationParams.type === 'RECEIPT' &&
-      navigationParams.action === 'REVIEW'
-    ) {
+    if (navigationParams.action === 'REVIEW') {
       // showReviewDialog = true
     }
 
@@ -84,41 +73,36 @@ const OfferDetailsScreen = (props: Props) => {
       setDisplayNotify(false)
       setDisplayQR(false)
       setDisplayRating(false)
-
-      receipt_code.current = data.receipt_code
       getRecieptDetail()
     }
   }
 
   function getRecieptDetail() {
-    if (navigationParams.type === 'RECEIPT') {
-      Config.log(3, 'OfferDetail: getOfferDetail.')
-      setRefreshing(true)
-      ApiConn.getOrderDetailsByReceiptCode(navigationParams.receipt_code)
-        .then(async results => {
-          Config.log(
-            5,
-            'OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:',
-            results
-          )
-          // const store = await ApiConn.getStoresById(results[0].store.store_id)
-          // pickupSchedule.current = store.pickupSchedule(results[0])
-          receipts = results
-
-          setRefreshing(false)
+    Config.log(3, 'OfferDetail: getOfferDetail.')
+    setRefreshing(true)
+    ApiConn.getOrderDetailsByReceiptCode(navigationParams.receipt_code)
+      .then(async results => {
+        Config.log(
+          5,
+          'OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:',
+          results
+        )
+        receipts = results
+        const store = await ApiConn.getStoresById(results[0].store.store_id)
+        pickupSchedule.current = store.pickupSchedule(results[0])
+        setRefreshing(false)
+      })
+      .catch((error: Error) => {
+        Analytics.trackEvent('ERROR', {
+          getOrderDetailsByReceiptCode: JSON.stringify(error)
         })
-        .catch((error: Error) => {
-          Analytics.trackEvent('ERROR', {
-            getOrderDetailsByReceiptCode: JSON.stringify(error)
-          })
-          Config.log(
-            1,
-            'OfferDetail: refreshList: getOrderDetailsByReceiptCode: CATCH: error:',
-            error
-          )
-          setRefreshing(false)
-        })
-    }
+        Config.log(
+          1,
+          'OfferDetail: refreshList: getOrderDetailsByReceiptCode: CATCH: error:',
+          error
+        )
+        setRefreshing(false)
+      })
   }
 
   function closeModalRating() {
@@ -147,30 +131,25 @@ const OfferDetailsScreen = (props: Props) => {
       })
   }
 
-  function reload() {
-    getRecieptDetail()
-  }
   return (
-    <OfferOrRecieptDetails
-      newRating={newRating}
+    <RecieptDetails
       displayNotify={displayNotify}
       displayRating={displayRating}
       displayQR={displayQR}
       refreshing={refreshing}
       refreshToggle={refreshToggle}
-      setRefreshToggle={setRefreshToggle}
-      loading={loading}
-      offer={offer}
-      refetch={refetch}
-      error={error}
-      reload={reload}
+      navigation={props.navigation}
+      navigationParams={props.navigationParams}
       receipts={receipts}
+      newRating={newRating}
+      setRefreshToggle={setRefreshToggle}
+      setRefreshing={setRefreshing}
       setDisplayNotify={setDisplayNotify}
       setDisplayRating={setDisplayRating}
       setDisplayQR={setDisplayQR}
-      navigation={props.navigation}
-      route={props.route}
+      reload={getRecieptDetail}
+      pickupSchedule={pickupSchedule.current}
     />
   )
 }
-export default OfferDetailsScreen
+export default OfferReceiptContainer

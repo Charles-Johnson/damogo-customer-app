@@ -1,233 +1,349 @@
-import React, {useState} from 'react'
-import {StyleSheet, TouchableOpacity, View, Image, Text} from 'react-native'
+import React from 'react'
+import {StyleSheet, TouchableOpacity, View, Text} from 'react-native'
 import Analytics from 'appcenter-analytics'
-import RNPickerSelect from 'react-native-picker-select'
-import {UnitOptions} from 'src/config/Lang'
+import FBCollage from 'react-native-fb-collage'
+import {SimpleKey} from 'src/config/Lang'
+import {displayScheduledTime, WeeklySchedule} from 'src/damogo-models/Store'
+import {Receipt} from 'src/damogo-models'
+
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
+import DGButton from 'src/components/DGButton'
 
+import ApiConn from 'src/services/ApiConn'
+import {StoreSummary} from 'src/damogo-models/StoreSummary'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
-import {OfferFieldsFragment} from 'src/apollo/generated'
-import StoreMethods from 'src/helpers/StoreMethods'
-import {OfferDetailBrowseParams} from 'src/navigation'
-import {OfferDetailNavigation} from '../OfferDetailsScreenGL'
 import {displayDiscount} from 'src/utils/displayDiscount'
-
+import {compareTime} from '../helpers'
+import {OfferDetailReceiptParams} from 'src/navigation'
+import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
 type Props = {
-  offer: OfferFieldsFragment
-  navigationParams: OfferDetailBrowseParams
+  receipts: Receipt[]
+  navigationParams: OfferDetailReceiptParams
   navigation: OfferDetailNavigation
   refreshToggle: boolean
   setRefreshToggle(b: boolean | ((b: boolean) => boolean)): void
+  reload: () => void
+  setDisplayNotify: (b: boolean) => void
+  setDisplayRating: (b: boolean) => void
+  setDisplayQR: (b: boolean) => void
+  setRefreshing: (s: boolean) => void
+  pickupSchedule: WeeklySchedule
 }
-const OfferDetail = (props: Props) => {
-  const {offer, navigationParams, setRefreshToggle, navigation} = props
-  const {store} = navigationParams
-  const storeMethod = new StoreMethods(store)
-  const cartObject = Config.getCartObject()
-  const [offer_qty, setOfferQty] = useState(() => 1)
-  const {productId} = offer
+const ReceiptsDetail = (props: Props) => {
+  const {
+    receipts,
+    setRefreshToggle,
+    navigationParams,
+    reload,
+    setDisplayNotify,
+    setRefreshing,
+    setDisplayQR,
+    pickupSchedule
+  } = props
+  const {receipt_code} = navigationParams
+  let original_price = 0
+  let sale_price = 0
+  const recieptStatusCode = receipts[0].order_status_code
+  const store = receipts[0].store
 
-  const onBtnPress = (callback?: () => void) => {
-    console.log('BTN PRess', offer_qty)
-    // console.log('store.id', store.id)
-    console.log('productId', productId)
-
-    if (!cartObject[store.id]) {
-      cartObject[store.id] = {}
-    }
-    if (!cartObject[store.id][productId]) {
-      cartObject[store.id][productId] = offer_qty
-    } else {
-      cartObject[store.id][productId] += offer_qty
-    }
-    console.log('cartObject', cartObject)
-
-    Config.setCartObject(cartObject, () => {
-      setRefreshToggle(b => !b)
-      if (typeof callback === 'function') {
-        callback()
-      }
-    })
-  }
+  receipts.forEach(offer => {
+    original_price += offer.original_price
+    sale_price += offer.sale_price
+  })
   // Store pic or default pic.
-  Config.log(5, 'OfferDetail: renderOfferDetail: offer: ', offer)
-  const offerPic = offer.image
-    ? {uri: Config.apiUrl + offer.image}
-    : Config.images.logoGreyBlue
+  Config.log(5, 'OfferDetail: renderReceiptsDetail: receipts: ', receipts)
 
-  let offerQty = null
-  let allQtys = []
-  if (offer.count) {
-    for (let i = 1; i <= offer.count; i++) {
-      allQtys.push({
-        label: '' + i,
-        value: i,
-        color: 'black'
-      })
-    }
-  }
-  offerQty = (
-    <RNPickerSelect
-      placeholder={{
-        label: Config.i18n('selectQty'),
-        value: null
-      }}
-      value={offer_qty}
-      items={allQtys}
-      style={pickerSelectStyles}
-      onValueChange={itemValue => {
-        if (itemValue) {
-          setOfferQty(itemValue)
-        }
-      }}
-      Icon={() => {
-        return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-      }}
-    />
-  )
-
-  let lowerBody: JSX.Element | null = null
-  let orderQtyAndPrice = null
   let notifyBell = null
 
-  lowerBody = (
-    <View
-      style={{
-        flexDirection: 'row',
-        justifyContent: 'space-between'
-      }}>
-      <TouchableOpacity style={[styles.actionBtn]} onPress={() => onBtnPress()}>
-        <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
-          {Config.i18n('addToCart')}
-        </Text>
-      </TouchableOpacity>
-      <View style={{width: 20}} />
-      <TouchableOpacity
-        style={[styles.actionBtn, styles.actionBtnBuy]}
-        onPress={() =>
-          onBtnPress(() => {
-            if (navigationParams.type === 'BROWSE') {
-              navigationParams.navigateToCart()
-            }
-          })
-        }>
-        <Text style={[{textAlign: 'center', color: Styles.colors.pantone299c}]}>
-          {Config.i18n('cartBuyNow')}
-        </Text>
-      </TouchableOpacity>
-    </View>
-  )
+  function displayQRButton(i18nKey: SimpleKey) {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n(i18nKey)}
+          </DGText>
+          <DGText style={styles.lowerBodyBoughtText}>
+            {Config.i18n('offerBoughtText')}
+          </DGText>
+        </View>
+        <DGButton
+          style={styles.lowerBodyQRButton}
+          text={'\uf029'}
+          textStyle={styles.lowerBodyQRButtonText}
+          onPress={() => setDisplayQR(true)}
+        />
+      </View>
+    )
+  }
+  function showPickedUp(receipt: Receipt) {
+    let newDate = ''
+    let newTime = ''
+    if (
+      receipt.pickedup_datetime !== '' &&
+      receipt.pickedup_datetime !== undefined
+    ) {
+      const dateTimeArr = receipt.pickedup_datetime.split(' ')
+      newDate = dateTimeArr[0]
+      newTime = Config.i18nTime(dateTimeArr[1])
+    }
 
-  let unitText = ''
-  const localizedUnitOption = Config.i18nUnitOptions()[
-    offer.unit as UnitOptions
-  ]
-  if (localizedUnitOption) {
-    unitText = ' - ' + localizedUnitOption
-  } else {
-    unitText = ' - ' + offer.unit
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyPickedUpTextWrapper}>
+          <DGText style={styles.lowerBodyPickedUpTitle}>
+            {Config.i18n('offerPickedUpTitle')}
+          </DGText>
+          <DGText style={styles.lowerBodyPickedUpText}>
+            {Config.i18n('offerPickedUpText', [newDate + ' ' + newTime])}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  function showCancelled() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n('offerSoldOutTitle')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  function checkFullPaymentAndReload() {
+    return ApiConn.checkFullPayment(receipt_code).then(result => {
+      Config.log(
+        3,
+        'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
+        result
+      )
+
+      setRefreshToggle(false)
+      reload()
+    })
+  }
+  function showWaitingForPaymentConfirmation() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText
+            style={styles.lowerBodyBoughtTextTitle}
+            onPress={() => {
+              setRefreshing(true)
+              checkFullPaymentAndReload().catch(_ => {
+                Config.log(5, 'Payment not yet confirmed')
+                setRefreshing(false)
+              })
+            }}>
+            {Config.i18n('waitingForPaymentConfirmation')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  function renderReceiptItem(storeProp: StoreSummary, items: Receipt[]) {
+    return (
+      <View style={styles.infoSectionWrapper}>
+        <View style={{flexDirection: 'row', marginBottom: 10}}>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              {Config.i18n('placeholderName')}
+            </Text>
+          </View>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              {Config.i18n('quantity')}
+            </Text>
+          </View>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              {Config.i18n('offerTotalTitle')}
+            </Text>
+          </View>
+        </View>
+        {items.map(item => (
+          <View style={{flexDirection: 'row'}} key={item.order_id}>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>{item.product_name}</Text>
+            </View>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>
+                {item.unit
+                  ? `${item.offer_qty} x ${item.unit}`
+                  : item.offer_qty}
+              </Text>
+            </View>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>
+                {storeProp.displayPrice(
+                  Config,
+                  item.sale_price * item.offer_qty
+                )}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    )
+  }
+  function renderLowerBody() {
+    if (recieptStatusCode === 'S') {
+      return displayQRButton('offerBoughtTitle')
+    }
+    if (recieptStatusCode === 'R') {
+      return displayQRButton('offerReservedTitle')
+    }
+    if (recieptStatusCode === 'P') {
+      return showPickedUp(receipts[0])
+    }
+    if (recieptStatusCode === 'C') {
+      return showCancelled()
+    }
+    if (recieptStatusCode === 'W') {
+      return showWaitingForPaymentConfirmation()
+    }
+    return null
+  }
+  const notifyShowModal = () => {
+    Config.log(
+      5,
+      'OfferDetail: notifyShowModal: Config.notifyTime: ',
+      Config.notifyTime
+    )
+    setDisplayNotify(true)
+    const newDate = new Date()
+    const hour = newDate.getHours()
+    const minute = newDate.getMinutes()
+    let newTimeForCheck =
+      (hour < 10 ? '0' + hour : hour) +
+      ':' +
+      (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
+    if (compareTime(Config.notifyTime, newTimeForCheck)) {
+      Config.notifyTime = newTimeForCheck
+      Config.log(
+        5,
+        'OfferDetail: notifyShowModal: compareTime: true: new Config.notifyTime',
+        Config.notifyTime
+      )
+    }
+  }
+  if (recieptStatusCode !== 'C') {
+    notifyBell = (
+      <TouchableOpacity
+        style={styles.pickupIconWrapper}
+        onPress={() => notifyShowModal()}>
+        <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
+      </TouchableOpacity>
+    )
   }
 
   return (
     <View style={[Styles.common.mainBody, styles.mainBody]}>
       <View style={styles.upper}>
-        <View style={styles.picAndPriceWrapper}>
-          <View style={styles.picWrapper}>
-            <Image style={styles.pic} source={offerPic} />
-          </View>
-          <View style={styles.itemPricesWrapper}>
-            {store.category === 'SHARER' ? (
-              <DGText style={styles.itemPriceSale}>
-                {Config.i18n('free')}
-              </DGText>
-            ) : (
-              <>
-                <View style={styles.itemPriceLeftWrapper}>
-                  <DGText style={styles.itemPriceSale}>
-                    {storeMethod.displayPrice(offer.price.sale)}
-                  </DGText>
-                </View>
-                <View style={styles.itemPriceRightWrapper}>
-                  <DGText style={styles.itemPriceDiscount}>
-                    -
-                    {displayDiscount(
-                      offer.price.sale,
-                      offer.price.original || 0
-                    )}
-                  </DGText>
-                  <DGText style={styles.itemPriceOriginal}>
-                    {storeMethod.displayPrice(offer.price.original)}
-                  </DGText>
-                </View>
-              </>
+        <View style={styles.itemImageWrapper}>
+          <FBCollage
+            height={scaledSize(150, {minSize: 140, maxSize: 160})}
+            images={receipts.map(({image_path}) =>
+              image_path ? Config.apiUrl + image_path : Config.images.noFoodPic
             )}
-          </View>
+          />
         </View>
         <TouchableOpacity
           style={styles.distanceAndAddressWrapper}
           onPress={() => {
             Analytics.trackEvent('Address clicked from Receipts/Offers', {
-              Store: storeMethod.displayName()
+              Store: Config.i18nName(store.store_name)
             })
-            Config.newLat = store.location.latitude
-            Config.newLon = store.location.longitude
-            Config.newStoreId = store.id
-            navigation.navigate('DamogoNav', {screen: 'StoresMap'})
+            Config.newLat = store.lat
+            Config.newLon = store.lon
+            Config.newStoreId = store.store_id
+            props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
           }}>
           <View style={{width: '50%'}}>
             <DGText style={styles.storeNameText}>
-              {storeMethod.displayName()}
+              {Config.i18nName(store.store_name)}
             </DGText>
             <DGText style={styles.postalAddressText}>
-              {store.postalAddress || ''}
+              {store.postal_address}
             </DGText>
           </View>
           <View style={styles.distanceWrapper}>
             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
             <DGText>
-              {storeMethod.getDistance(2)}
+              {store.distance.toFixed(1)}
               {Config.i18n('storeDistance')}
             </DGText>
           </View>
         </TouchableOpacity>
       </View>
-      <View style={styles.productNameWrapper}>
-        <DGText style={styles.productName}>
-          {offer.name || ''}
-          {unitText}
-        </DGText>
-      </View>
-      {offer.description ? (
-        <DGText style={styles.productDesc}>{offer.description}</DGText>
-      ) : null}
       <View style={[styles.mid, Styles.common.dropShadowShallow]}>
-        <View style={styles.midLeft}>{offerQty}</View>
         <View style={styles.midRight}>
           <View style={styles.pickupTextWrapper}>
             <DGText style={styles.pickupText}>
-              {store.category === 'SHARER'
+              {store.store_type === 'SHAR'
                 ? Config.i18n('whatsappSharer')
                 : Config.i18n('storePickup') +
                   ' ' +
-                  storeMethod.displayOpeningTime()}
+                  displayScheduledTime(pickupSchedule, Config)}
             </DGText>
           </View>
           {notifyBell}
         </View>
       </View>
+      {!(store.store_type === 'SHAR') && (
+        <>
+          <Text style={styles.sectionTitle}>
+            {Config.i18n('offerTotalTitle')}:
+          </Text>
+          <View style={styles.itemPriceWrapper}>
+            <Text style={styles.itemsSmallText}>
+              {Config.i18n('original')}:{' '}
+            </Text>
+            <Text
+              style={[styles.itemStandardText, styles.itemPriceOriginalStrike]}>
+              {store.displayPrice(Config, original_price)}
+            </Text>
+          </View>
+          <View style={styles.itemPriceWrapper}>
+            <Text style={styles.itemsSmallText}>
+              {Config.i18n('salePrice')}:{' '}
+            </Text>
+            <Text style={styles.itemStandardText}>
+              {store.displayPrice(Config, sale_price)}
+            </Text>
+          </View>
+          {store.store_type === 'FARM' && (
+            <View style={styles.itemPriceWrapper}>
+              <Text style={styles.itemsSmallText}>
+                {Config.i18n('adminFee')}:{' '}
+              </Text>
+              <Text style={styles.itemStandardText}>
+                {store.displayPrice(Config, 5000)}
+              </Text>
+            </View>
+          )}
+          <View style={styles.itemPriceWrapper}>
+            <Text style={styles.itemsSmallText}>
+              {Config.i18n('offerDetailDiscount')}:{' '}
+            </Text>
+            <Text style={styles.itemStandardText}>
+              {displayDiscount(sale_price, original_price)}
+            </Text>
+          </View>
+        </>
+      )}
+      {renderReceiptItem(store, receipts)}
       <View style={styles.lower}>
-        <View style={styles.lowerBodyWrapper}>
-          {orderQtyAndPrice}
-          {lowerBody}
-        </View>
+        <View style={styles.lowerBodyWrapper}>{renderLowerBody()}</View>
       </View>
     </View>
   )
 }
-export default OfferDetail
 
+export default ReceiptsDetail
 const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
@@ -326,8 +442,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingVertical: 5,
     paddingHorizontal: 10,
-    // marginHorizontal: 20,
-    // width: '95%',
+    // width: '100%',
     borderColor: Styles.colors.textInputBorder,
     borderWidth: 1,
     borderRadius: 10,
@@ -339,7 +454,7 @@ const styles = StyleSheet.create({
     shadowOffset: {width: 1, height: 1},
     shadowColor: 'grey',
     shadowOpacity: 0.5,
-    // backgroundColor: 'red',
+    backgroundColor: 'white',
     shadowRadius: 3
   },
   distanceWrapper: {
@@ -601,31 +716,5 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.backgroundWhite,
     borderWidth: 1,
     borderColor: Styles.colors.pantone299c
-  }
-})
-
-const pickerSelectStyles = StyleSheet.create({
-  inputAndroid: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
-    paddingRight: 30
-  },
-  inputIOS: {
-    width: '100%',
-    height: 30,
-    margin: 0,
-    color: 'black',
-    textAlign: 'center',
-    paddingRight: 30
-  },
-  viewContainer: {
-    margin: 0
-  },
-  arrow: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25
   }
 })

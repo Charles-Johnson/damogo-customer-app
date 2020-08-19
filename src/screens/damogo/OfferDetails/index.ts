@@ -1,3 +1,3 @@
-import OfferDetailsScreenGL from './OfferDetailsOrReceiptScreen'
+import OfferDetailsOrReceiptScreen from './OfferDetailsOrReceiptScreen'
 
-export default OfferDetailsScreenGL
+export default OfferDetailsOrReceiptScreen
