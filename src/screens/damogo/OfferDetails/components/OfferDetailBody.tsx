@@ -228,23 +228,10 @@ const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
   },
-  headerText: {
-    fontSize: 20
-  },
   upper: {
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%'
-  },
-  favoritesWrapper: {
-    position: 'absolute',
-    top: 20,
-    right: 30,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  tileFavoritesText: {
-    color: Styles.colors.brightRed
   },
   picAndPriceWrapper: {
     width: '100%',
@@ -258,7 +245,6 @@ const styles = StyleSheet.create({
   pic: {
     height: 200,
     width: '100%',
-    // borderRadius: 10,
     backgroundColor: Styles.colors.lightGrey
   },
   itemPricesWrapper: {
@@ -285,35 +271,9 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   itemPriceOriginal: {
-    // fontSize: 20,
-    // textDecorationColor: 'red',
     lineHeight: 18,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid'
-  },
-  timesWrapper: {
-    flexDirection: 'row',
-    marginTop: 10,
-    marginBottom: 5
-    // backgroundColor: 'blue',
-  },
-  ratingWrapper: {
-    marginTop: 10,
-    width: 114
-    // backgroundColor: 'green',
-  },
-  ratingStars: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    height: 20,
-    width: '100%',
-    color: Styles.colors.disabledGrey,
-    fontSize: 20
-  },
-  filledStars: {
-    position: 'absolute',
-    top: 0,
-    color: Styles.colors.textBlue
-    // backgroundColor: 'red',
   },
   distanceAndAddressWrapper: {
     flexDirection: 'row',
@@ -322,20 +282,16 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingVertical: 5,
     paddingHorizontal: 10,
-    // marginHorizontal: 20,
-    // width: '95%',
     borderColor: Styles.colors.textInputBorder,
     borderWidth: 1,
     borderRadius: 10,
     // For Android.
     elevation: 5,
     borderTopWidth: 0, // Sometimes the drop shadow doesn't show unless there's a border.
-
     // For iOS.
     shadowOffset: {width: 1, height: 1},
     shadowColor: 'grey',
     shadowOpacity: 0.5,
-    // backgroundColor: 'red',
     shadowRadius: 3
   },
   distanceWrapper: {
@@ -361,20 +317,14 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'blue',
   },
   midLeft: {
-    // flex: 1,
     width: 85,
     justifyContent: 'center',
     alignItems: 'center', // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
     paddingHorizontal: 5,
     borderRightWidth: 0.5,
     borderRightColor: Styles.colors.lightGrey
-  },
-  itemQtyText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20
   },
   midRight: {
     flex: 1,
@@ -388,21 +338,6 @@ const styles = StyleSheet.create({
   },
   pickupText: {
     fontSize: 14
-    // flex: 1,
-  },
-  sellByDateText: {
-    fontSize: 14
-  },
-  pickupIconWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: 'pink',
-  },
-  pickupIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 20,
-    width: 50,
-    textAlign: 'center'
   },
   lower: {
     flex: 1,
@@ -414,7 +349,6 @@ const styles = StyleSheet.create({
   },
   productNameWrapper: {
     marginTop: 10
-    // backgroundColor: 'yellow',
   },
   productName: {
     textAlign: 'center',
@@ -424,169 +358,15 @@ const styles = StyleSheet.create({
   productDesc: {
     marginTop: 5,
     paddingHorizontal: 30
-    // backgroundColor: 'cyan',
-  },
-
-  lowerBodyNotBoughtWrapper: {
-    width: '100%',
-    flex: 1,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: 'pink',
-  },
-  productBuyPriceWrapper: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    // alignItems: 'center',
-    marginTop: 20
-    // backgroundColor: 'cyan',
-  },
-  productBuyTitle: {
-    fontSize: 16,
-    marginRight: 10
-  },
-  productBuyPrice: {
-    fontSize: 30,
-    textAlign: 'center'
-  },
-  productBuyButtonView: {
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 10
-  },
-  productBuyButtonTitleWrapper: {
-    height: 30,
-    width: 200,
-    display: 'flex',
-    justifyContent: 'flex-end',
-    alignItems: 'center'
-  },
-  productBuyButtonTitleLines: {
-    height: '50%',
-    width: '100%',
-    borderTopWidth: 0.5,
-    borderLeftWidth: 0.5,
-    borderRightWidth: 0.5
-  },
-  productBuyButtonTitle: {
-    alignSelf: 'center',
-    position: 'absolute',
-    top: 5,
-    backgroundColor: Styles.colors.backgroundWhite,
-    width: 80,
-    textAlign: 'center',
-    fontWeight: 'bold'
-  },
-  productBuyButton: {
-    marginVertical: 5,
-    marginHorizontal: 10,
-    width: 150,
-    height: 50
-  },
-  productBuyButtonWrapper: {
-    flexDirection: 'row'
-    // backgroundColor: 'cyan',
   },
   lowerBodyWrapper: {
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center'
-    // borderWidth: 1, borderColor: 'red',
-  },
-  lowerBodyQtyAndPrice: {
-    fontSize: 20
   },
   lowerBodyContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between'
-  },
-  lowerBodyBoughtWrapper: {
-    width: '100%',
-    flexDirection: 'row',
-    marginTop: 5,
-    paddingHorizontal: 20,
-    alignItems: 'center',
-    justifyContent: 'center'
-    // borderWidth: 1, borderColor: 'red',
-    // backgroundColor: 'cyan',
-  },
-  lowerBodyBoughtTextWrapper: {
-    flexShrink: 1
-    // borderWidth: 1, borderColor: 'blue',
-  },
-  lowerBodyBoughtTextTitle: {
-    color: Styles.colors.brightRed,
-    fontSize: 30,
-    textAlign: 'center'
-  },
-  lowerBodyBoughtText: {
-    marginTop: 5,
-    fontSize: 14
-  },
-  lowerBodyPickedUpTextWrapper: {
-    width: '100%',
-    padding: 20,
-    borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue2,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  lowerBodyPickedUpTitle: {
-    fontSize: 50,
-    color: Styles.colors.textWhite
-  },
-  lowerBodyPickedUpText: {
-    fontSize: 14,
-    color: Styles.colors.textWhite,
-    textAlign: 'center'
-  },
-  lowerBodyQRButton: {
-    width: 100,
-    height: 100,
-    margin: 10
-  },
-  lowerBodyQRButtonText: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 80
-  },
-  infoSectionWrapper: {
-    width: '95%',
-    borderColor: '#000',
-    borderWidth: 1,
-    borderRadius: 5,
-    padding: 10,
-    marginTop: 20
-  },
-  infoSectionText: {textAlign: 'center'},
-  infoSectionCol: {flexBasis: '33%'},
-  itemImageWrapper: {
-    width: '100%'
-  },
-  itemPriceWrapper: {
-    flexDirection: 'row',
-    width: '93%'
-  },
-  itemPriceOriginalStrike: {
-    textDecorationLine: 'line-through',
-    textDecorationStyle: 'solid',
-    textDecorationColor: 'red'
-  },
-  itemsSmallText: {
-    fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: scaledSize(16, {minSize: 12}),
-    flex: 1
-  },
-  itemStandardText: {
-    fontFamily: Styles.fonts.mainFontRegular,
-    fontSize: scaledSize(16, {minSize: 12})
-  },
-  sectionTitle: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: scaledSize(18),
-    marginTop: 20
   },
   actionBtn: {
     paddingVertical: 15,
@@ -610,7 +390,6 @@ const pickerSelectStyles = StyleSheet.create({
     height: 30,
     margin: 0,
     color: 'black',
-    // textAlign: 'center',  // Doesn't work on Android. Blegh.
     paddingRight: 30
   },
   inputIOS: {

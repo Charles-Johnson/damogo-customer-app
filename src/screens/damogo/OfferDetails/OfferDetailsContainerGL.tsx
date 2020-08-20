@@ -64,8 +64,6 @@ const OfferDetailsContainer = (props: Props) => {
       (data.type === 'PICKEDUP' || data.type === 'CANCELLED') &&
       data.receipt_code
     ) {
-      // First, close other dialog/modals.
-
       receipt_code.current = data.receipt_code
       refetch()
     }

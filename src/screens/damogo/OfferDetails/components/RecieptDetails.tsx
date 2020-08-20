@@ -53,7 +53,6 @@ const OfferOrRecieptDetails = (props: Props) => {
     reload,
     pickupSchedule
   } = props
-  console.log('props here ', props)
   if (refreshing || receipts.length === 0 || pickupSchedule === null) {
     return <LoadingPopup />
   }
