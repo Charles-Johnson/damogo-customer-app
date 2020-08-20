@@ -16,14 +16,13 @@ type Props = {
 const OfferReceiptContainer = (props: Props) => {
   const {navigationParams} = props
 
-  let receipts: Receipt[] = []
-
   const [displayNotify, setDisplayNotify] = useState(false)
   const [displayRating, setDisplayRating] = useState(false)
   const [displayQR, setDisplayQR] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [refreshToggle, setRefreshToggle] = useState(false)
   const pickupSchedule = useRef<WeeklySchedule | null>(null)
+  const receipts = useRef<Receipt[]>([])
 
   useEffect(() => {
     componentDidMount()
@@ -87,7 +86,8 @@ const OfferReceiptContainer = (props: Props) => {
           'OfferDetail: refreshList: getOrderDetailsByReceiptCode: results:',
           results
         )
-        receipts = results
+        receipts.current = results
+        console.log('results', results)
         const store = await ApiConn.getStoresById(results[0].store.store_id)
         pickupSchedule.current = store.pickupSchedule(results[0])
         setRefreshing(false)
@@ -140,7 +140,7 @@ const OfferReceiptContainer = (props: Props) => {
       refreshToggle={refreshToggle}
       navigation={props.navigation}
       navigationParams={props.navigationParams}
-      receipts={receipts}
+      receipts={receipts.current}
       newRating={newRating}
       setRefreshToggle={setRefreshToggle}
       setRefreshing={setRefreshing}

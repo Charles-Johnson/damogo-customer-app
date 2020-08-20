@@ -45,7 +45,7 @@ const StoreCart = (props: Props) => {
         <Banner store={store} />
       </View>
       <CartItems
-        storeAndOffers={storeAndOffers}
+        store={store}
         navigation={navigation}
         onKoreanBuy={onKoreanBuy}
         onIndonesianBuy={onIndonesianBuy}
