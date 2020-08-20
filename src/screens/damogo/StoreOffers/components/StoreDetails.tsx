@@ -18,7 +18,9 @@ type Props = {
   getDirectionAndroid: (index: number) => void
   openGoogleMapIOS: (index: number) => void
   getDirectionIOS: () => void
+  getCartCount: () => number
   setVisibleDirectionAndroid: (bool: boolean) => void
+  navigateToCart: () => void
 }
 const StoreDetails = (props: Props) => {
   const {
@@ -30,39 +32,18 @@ const StoreDetails = (props: Props) => {
     getDirectionAndroid,
     getDirectionIOS,
     openGoogleMapIOS,
-    setVisibleDirectionAndroid
+    setVisibleDirectionAndroid,
+    getCartCount,
+    navigateToCart
   } = props
-  const offers = [
+  const allOffers = [
     ...store.availableOffers,
     ...store.reservedOffers,
     ...store.soldoutOffers
   ]
   const availableLastIndex = store.availableOffers.length
-  function getCartCount() {
-    const cartObject = Config.getCartObject()
-    const storeCart = cartObject[store.id || 0] || {}
-
-    const storeCartProducts =
-      (Array.isArray(store.availableOffers) &&
-        store.availableOffers.filter(
-          offer => storeCart && storeCart[offer.productId] > 0
-        )) ||
-      []
-    console.log('store.id ', store.id)
-    console.log('offers', offers)
-    console.log('storeCart', storeCart)
-
-    console.log('cartObject dd', cartObject)
-    console.log('storeCartProducts', storeCartProducts)
-    const count = storeCartProducts.reduce(
-      (acc, item) => acc + storeCart[item.productId],
-      0
-    )
-    console.log('count', count)
-    return count
-  }
   let noOffersText: JSX.Element | null = null
-  if (offers.length === 0) {
+  if (allOffers.length === 0) {
     noOffersText = (
       <View style={styles.noOffersWrapper}>
         <DGText style={styles.reminderText}>
@@ -71,18 +52,13 @@ const StoreDetails = (props: Props) => {
       </View>
     )
   }
-  const navigateToCart = () => {
-    props.navigation.navigate('StoreCartScreen', {
-      store: props.store,
-      refreshStoreOffers: (callback?: RefreshCallback) => refreshList(callback)
-    })
-  }
+
   return (
     <View style={[Styles.common.mainBody, styles.mainBody]}>
       <FlatList
         style={styles.flatList}
         showsVerticalScrollIndicator={false}
-        data={offers}
+        data={allOffers}
         renderItem={({item, index}) => {
           return (
             <StoreListItem

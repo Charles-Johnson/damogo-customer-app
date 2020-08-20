@@ -6,6 +6,7 @@ import {MainStackParamList} from 'src/navigation'
 import {RouteProp} from '@react-navigation/native'
 import StoreOffers from './components/StoreOffers'
 import {useSingleStoreQuery, StoreAllFieldsFragment} from 'src/apollo/generated'
+import LoadingPopup from 'src/components/LoadingPopup'
 
 export type Listener = {remove: () => void}
 
@@ -76,14 +77,14 @@ const StoreOffersScreen = (props: Props) => {
 
   const refreshList = (callBack?: RefreshCallback) => {
     Config.log(3, 'StoreOffers: refreshList.')
-    refetch().then(({data}) => {
-      if (typeof callBack === 'function' && data) {
-        callBack(data.store)
+    refetch().then(({data: resData}) => {
+      if (typeof callBack === 'function' && resData) {
+        callBack(resData.store)
       }
     })
   }
-  return (
-    (data && data.store && (
+  if (data && data.store) {
+    return (
       <StoreOffers
         navigation={props.navigation}
         route={props.route}
@@ -91,8 +92,8 @@ const StoreOffersScreen = (props: Props) => {
         store={data.store}
         refreshList={refreshList}
       />
-    )) ||
-    null // May need to render error message if no store data
-  )
+    )
+  }
+  return <LoadingPopup /> // May need to render error message if no store data
 }
 export default StoreOffersScreen

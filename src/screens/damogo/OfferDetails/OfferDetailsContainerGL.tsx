@@ -5,7 +5,6 @@ import {useOfferQuery} from 'src/apollo/generated'
 import OfferDetails from './components/OfferDetails'
 import LoadingPopup from 'src/components/LoadingPopup'
 import {OfferDetailNavigation} from './OfferDetailsOrReceiptScreen'
-import {Text, SafeAreaView} from 'react-native'
 
 type Props = {
   navigation: OfferDetailNavigation
@@ -70,16 +69,8 @@ const OfferDetailsContainer = (props: Props) => {
   }
 
   const offer = data && data.offer
-  if (error) {
-    return (
-      <SafeAreaView>
-        <Text style={{textAlign: 'center', marginTop: 50}}>
-          Error has occured
-        </Text>
-      </SafeAreaView>
-    )
-  }
-  if (!offer) {
+
+  if (!offer || error || loading) {
     return <LoadingPopup />
   }
   return (

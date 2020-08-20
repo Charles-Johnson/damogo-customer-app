@@ -3,7 +3,6 @@ import {StyleSheet, View, ScrollView, Dimensions, TextStyle} from 'react-native'
 
 import Styles from 'src/config/Styles'
 import Header from 'src/components/Header'
-import LoadingPopup from 'src/components/LoadingPopup'
 import {OfferFieldsFragment} from 'src/apollo/generated'
 import OfferDetailBody from './OfferDetailBody'
 import {OfferDetailBrowseParams} from 'src/navigation'
@@ -24,15 +23,10 @@ const OfferDetails = (props: Props) => {
   const {
     refreshToggle,
     setRefreshToggle,
-    loading,
     offer,
     navigationParams,
     navigation
   } = props
-
-  if (loading || offer === null) {
-    return <LoadingPopup />
-  }
 
   return (
     <View style={Styles.common.mainContainer}>
