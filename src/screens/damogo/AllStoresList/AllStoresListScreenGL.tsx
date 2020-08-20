@@ -1,7 +1,6 @@
 import React, {useState, useRef, useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
-import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresListGL'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
@@ -10,6 +9,7 @@ import {StackNavigationProp} from '@react-navigation/stack'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
 import {useStoresQuery} from 'src/apollo/generated'
+import {Listener} from '../StoreOffers/StoreOffersScreenGL'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,

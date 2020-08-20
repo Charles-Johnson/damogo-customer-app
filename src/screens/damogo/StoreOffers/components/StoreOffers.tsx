@@ -24,7 +24,6 @@ import StoreMethods from 'src/helpers/StoreMethods'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
 import {RefreshCallback} from '../StoreOffersScreenGL'
 
-export type Listener = {remove: () => void}
 export type offersNavigation = StackNavigationProp<
   MainStackParamList,
   'StoreOffers'
