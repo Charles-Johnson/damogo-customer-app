@@ -22,7 +22,8 @@ const OfferDetailsContainer = (props: Props) => {
         storeId: navigationParams.store.id,
         productId: navigationParams.product_id
       }
-    }
+    },
+    fetchPolicy: 'network-only'
   })
   useEffect(() => {
     componentDidMount()

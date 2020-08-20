@@ -23,6 +23,7 @@ type Props = {
 }
 const OfferDetailBody = (props: Props) => {
   const {offer, navigationParams, setRefreshToggle, navigation} = props
+  console.log('my offer here', offer)
   const {store} = navigationParams
   const storeMethod = new StoreMethods(store)
   const cartObject = Config.getCartObject()
@@ -30,10 +31,6 @@ const OfferDetailBody = (props: Props) => {
   const {productId} = offer
 
   const onBtnPress = (callback?: () => void) => {
-    console.log('BTN PRess', offer_qty)
-    // console.log('store.id', store.id)
-    console.log('productId', productId)
-
     if (!cartObject[store.id]) {
       cartObject[store.id] = {}
     }
@@ -42,7 +39,6 @@ const OfferDetailBody = (props: Props) => {
     } else {
       cartObject[store.id][productId] += offer_qty
     }
-    console.log('cartObject', cartObject)
 
     Config.setCartObject(cartObject, () => {
       setRefreshToggle(b => !b)
@@ -58,6 +54,7 @@ const OfferDetailBody = (props: Props) => {
     : Config.images.logoGreyBlue
 
   let offerQty = null
+  console.log('offer here', offer)
   let allQtys = []
   if (offer.count) {
     for (let i = 1; i <= offer.count; i++) {
@@ -68,6 +65,7 @@ const OfferDetailBody = (props: Props) => {
       })
     }
   }
+  console.log('allQtys', allQtys)
   offerQty = (
     <RNPickerSelect
       placeholder={{

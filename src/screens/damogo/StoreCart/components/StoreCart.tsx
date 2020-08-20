@@ -38,9 +38,12 @@ const StoreCart = (props: Props) => {
       <View>
         <Header
           title={Config.i18n('storeCart')}
-          left={{icon: '\uf104', onPress: navigation.goBack}}
-          //@ts-ignore
-          navigation={navigation}
+          left={{
+            icon: '\uf104',
+            onPress: () =>
+              navigation.navigate('StoreOffers', {store_id: store.id})
+          }}
+          navigation={undefined}
         />
         <Banner store={store} />
       </View>

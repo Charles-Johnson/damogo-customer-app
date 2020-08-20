@@ -175,7 +175,7 @@ const FlatListHeader = (props: Props) => {
           <View style={styles.distanceWrapper}>
             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
             <DGText>
-              {new StoreMethods(store).getDistance().toFixed(1)}
+              {new StoreMethods(store).getDistance(1)}
               {Config.i18n('storeDistance')}
             </DGText>
           </View>
