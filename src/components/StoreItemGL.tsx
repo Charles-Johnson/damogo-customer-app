@@ -119,7 +119,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
             <DGText style={styles.tileNumbersText}>
               {storeWithMethods.getDistance() > 99
                 ? '99+'
-                : storeWithMethods.getDistance().toFixed(1)}
+                : storeWithMethods.getDistance(1)}
               {' ' + Config.i18n('storeDistance')}
             </DGText>
           </View>

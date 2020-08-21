@@ -15,7 +15,6 @@ import FilterModal from 'src/components/FilterModal'
 import {Store} from 'src/damogo-models'
 
 import ApiConn from 'src/services/ApiConn'
-import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import StoreItem from 'src/components/StoreItem'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
@@ -26,6 +25,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
+import {Listener} from '../StoreOffers/StoreOffersScreenGL'
 
 export default class AllStoresListOld extends React.Component<{
   navigation: CompositeNavigationProp<

@@ -14,7 +14,6 @@ import DGToastMessage from 'src/components/DGToastMessage'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import Header from 'src/components/Header'
-import LoadingPopup from 'src/components/LoadingPopup'
 import DGText from 'src/components/DGText'
 
 import {StackNavigationProp} from '@react-navigation/stack'
@@ -23,8 +22,8 @@ import {RouteProp} from '@react-navigation/native'
 import StoreDetails from './StoreDetails'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
+import {RefreshCallback} from '../StoreOffersScreenGL'
 
-export type Listener = {remove: () => void}
 export type offersNavigation = StackNavigationProp<
   MainStackParamList,
   'StoreOffers'
@@ -34,7 +33,7 @@ type Props = {
   route: RouteProp<MainStackParamList, 'StoreOffers'>
   refreshToggle: boolean
   store: StoreAllFieldsFragment
-  refreshList: () => void
+  refreshList: (callback?: RefreshCallback) => void
 }
 
 const StoreOffers = (props: Props) => {
@@ -79,9 +78,6 @@ const StoreOffers = (props: Props) => {
   }
 
   const getDirectionAndroid = (index: number) => {
-    if (!store) {
-      return
-    }
     const {
       location: {latitude: lat, longitude: lon}
     } = store
@@ -110,9 +106,6 @@ const StoreOffers = (props: Props) => {
   }
 
   const getDirectionIOS = () => {
-    if (!store) {
-      return
-    }
     const {
       location: {latitude: lat, longitude: lon}
     } = store
@@ -158,9 +151,6 @@ const StoreOffers = (props: Props) => {
   }
 
   const openGoogleMapIOS = (btnIndex: number) => {
-    if (!store) {
-      return
-    }
     const {
       location: {latitude: lat, longitude: lon}
     } = store
@@ -176,77 +166,100 @@ const StoreOffers = (props: Props) => {
     setDirectionAndroidModal(val)
   }
 
+  const navigateToCart = () => {
+    props.navigation.navigate('StoreCartScreen', {
+      store: props.store,
+      refreshStoreOffers: (callback?: RefreshCallback) => refreshList(callback)
+    })
+  }
+  function getCartCount() {
+    const cartObject = Config.getCartObject()
+    const storeCart = cartObject[store.id || 0] || {}
+
+    const storeCartProducts =
+      (Array.isArray(store.availableOffers) &&
+        store.availableOffers.filter(
+          offer => storeCart && storeCart[offer.productId] > 0
+        )) ||
+      []
+
+    const count = storeCartProducts.reduce(
+      (acc, item) => acc + storeCart[item.productId],
+      0
+    )
+    return count
+  }
   Config.log(3, 'StoreOffers: render.')
-  if (store) {
-    return (
-      <View style={Styles.common.mainContainer}>
-        {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
-        <Header
-          left="back"
-          title={storeWithMethods.displayName()}
-          navigation={props.navigation}
-        />
-        {store.country.cca2 !== 'ID' && (
-          <Modal
-            animationType="fade"
-            transparent={true}
-            visible={directionAndroidModal}>
-            <TouchableOpacity
-              activeOpacity={1}
-              onPressOut={() => {
-                setVisibleDirectionAndroid(false)
-              }}
-              style={styles.modalContent}>
-              <TouchableWithoutFeedback>
-                <View style={styles.optionsContainer}>
-                  {androidList.map((item, index) => {
-                    return (
-                      <TouchableOpacity
-                        style={styles.optionBtn}
-                        onPress={() => {
-                          getDirectionAndroid(index)
-                        }}
-                        key={index}>
-                        <DGText style={{color: Styles.colors.textBlue}}>
-                          {item}
-                        </DGText>
-                      </TouchableOpacity>
-                    )
-                  })}
-                  {
+  return (
+    <View style={Styles.common.mainContainer}>
+      {toastVisible ? <DGToastMessage message={toastMessage} /> : null}
+      <Header
+        left="back"
+        right={{
+          icon: '\uf07a',
+          onPress: navigateToCart,
+          showBadge: true,
+          getCartCount: getCartCount
+        }}
+        title={storeWithMethods.displayName()}
+        navigation={props.navigation}
+      />
+      {store.country.cca2 !== 'ID' && (
+        <Modal
+          animationType="fade"
+          transparent={true}
+          visible={directionAndroidModal}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPressOut={() => {
+              setVisibleDirectionAndroid(false)
+            }}
+            style={styles.modalContent}>
+            <TouchableWithoutFeedback>
+              <View style={styles.optionsContainer}>
+                {androidList.map((item, index) => {
+                  return (
                     <TouchableOpacity
-                      style={styles.cancelBtn}
+                      style={styles.optionBtn}
                       onPress={() => {
-                        setVisibleDirectionAndroid(false)
-                      }}>
-                      <DGText style={{color: 'red'}}>
-                        {androidListCancel}
+                        getDirectionAndroid(index)
+                      }}
+                      key={index}>
+                      <DGText style={{color: Styles.colors.textBlue}}>
+                        {item}
                       </DGText>
                     </TouchableOpacity>
-                  }
-                </View>
-              </TouchableWithoutFeedback>
-            </TouchableOpacity>
-          </Modal>
-        )}
-        {store && (
-          <StoreDetails
-            store={store}
-            refreshList={refreshList}
-            refreshToggle={props.refreshToggle}
-            navigation={props.navigation}
-            refreshing={false}
-            getDirectionAndroid={getDirectionAndroid}
-            getDirectionIOS={getDirectionIOS}
-            openGoogleMapIOS={openGoogleMapIOS}
-            setVisibleDirectionAndroid={setVisibleDirectionAndroid}
-          />
-        )}
-      </View>
-    )
-  } else {
-    return <LoadingPopup />
-  }
+                  )
+                })}
+                {
+                  <TouchableOpacity
+                    style={styles.cancelBtn}
+                    onPress={() => {
+                      setVisibleDirectionAndroid(false)
+                    }}>
+                    <DGText style={{color: 'red'}}>{androidListCancel}</DGText>
+                  </TouchableOpacity>
+                }
+              </View>
+            </TouchableWithoutFeedback>
+          </TouchableOpacity>
+        </Modal>
+      )}
+      <StoreDetails
+        getCartCount={getCartCount}
+        navigateToCart={navigateToCart}
+        store={store}
+        refreshList={refreshList}
+        refreshToggle={props.refreshToggle}
+        navigation={props.navigation}
+        refreshing={false}
+        getDirectionAndroid={getDirectionAndroid}
+        getDirectionIOS={getDirectionIOS}
+        openGoogleMapIOS={openGoogleMapIOS}
+        setVisibleDirectionAndroid={setVisibleDirectionAndroid}
+      />
+    </View>
+  )
 }
 export default StoreOffers
 

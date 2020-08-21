@@ -3,12 +3,12 @@ import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
 
 import ApiConn from 'src/services/ApiConn'
-import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresList'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
+import {Listener} from '../StoreOffers/StoreOffersScreenGL'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,

@@ -38,13 +38,13 @@ const AllStoresList = (props: Props) => {
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
-  const scrollToTop = () => {
-    Config.log(3, 'AllStoresList: scrollToTop.')
-    flatListRef.current!.scrollToOffset({
-      animated: true,
-      offset: 0
-    })
-  }
+  // const scrollToTop = () => {
+  //   Config.log(3, 'AllStoresList: scrollToTop.')
+  //   flatListRef.current!.scrollToOffset({
+  //     animated: true,
+  //     offset: 0
+  //   })
+  // }
   const filterPressed = () => {
     Config.log(3, 'AllStoresList: filterPressed.')
     trackEvent('Filter clicked')
@@ -102,9 +102,9 @@ const AllStoresList = (props: Props) => {
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={loading}
             />
-            <TouchableOpacity style={styles.floatButton} onPress={scrollToTop}>
+            {/* <TouchableOpacity style={styles.floatButton} onPress={scrollToTop}>
               <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </>
         )}
       </View>

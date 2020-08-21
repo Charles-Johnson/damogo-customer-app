@@ -13,7 +13,7 @@ import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import StoreOffers from 'src/screens/damogo/StoreOffers'
 import StoreCartScreen from 'src/screens/damogo/StoreCart'
-import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
+import OfferDetail from 'src/screens/damogo/OfferDetails'
 
 // For MainDrawer
 import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
@@ -29,13 +29,13 @@ import LinkPhoneScreen from 'src/screens/shared/LinkPhone'
 import HomeScreen from 'src/screens/shared/HomeScreen'
 
 import Notifications from 'src/services/Notifications'
-import {WeeklySchedule} from 'src/damogo-models/Store'
 import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
-import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
+import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
+import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreenGL'
 
 type MainStackRoute =
   | 'Splash'
@@ -50,8 +50,20 @@ type MainStackRoute =
   | 'DGFirstData'
   | 'LocationDistance'
   | 'LinkPhone'
-
-interface StackScreenProps<R extends MainStackRoute> {
+export type OfferDetailBrowseParams = {
+  type: 'BROWSE'
+  product_id: number
+  getCartCount: () => number
+  store: StoreAllFieldsFragment
+  refreshStoreOffers: () => void
+  navigateToCart: () => void
+}
+export type OfferDetailReceiptParams = {
+  type: 'RECEIPT'
+  receipt_code: string
+  action?: 'REVIEW'
+}
+export interface StackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
   route: RouteProp<MainStackParamList, R>
 }
@@ -78,27 +90,10 @@ export type MainStackParamList = {
   DamogoPlusNav: undefined
   StoreOffers: {store_id: number}
   StoreCartScreen: {
-    storeAndOffers: StoreOffersType
-    refreshStoreOffers: (
-      callback?: (storeAndOffers: StoreOffersType) => void
-    ) => void
+    store: StoreAllFieldsFragment
+    refreshStoreOffers: (callback?: StoreRefreshCallback) => void
   }
-  OfferDetail:
-    | {
-        type: 'RECEIPT'
-        receipt_code: string
-        action?: 'REVIEW'
-      }
-    | {
-        type: 'BROWSE'
-        store_id: number
-        offers: Offer[]
-        product_id: number
-        sell_by_date: string
-        pickupSchedule: WeeklySchedule
-        refreshStoreOffers: () => void
-        navigateToCart: () => void
-      }
+  OfferDetail: OfferDetailReceiptParams | OfferDetailBrowseParams
   DGFirstData: {
     failure: () => void
     success: () => void
@@ -113,7 +108,7 @@ export type MainStackParamList = {
       store_name: string
       store_id: number
       product_id: number
-      offersInCart?: Offer[]
+      offersInCart?: OfferFieldsFragment[]
     }
     goBack?: () => void
     type: 1 | 0

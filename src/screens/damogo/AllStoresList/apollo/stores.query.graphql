@@ -3,13 +3,3 @@ query stores($parameters: StoresParameters!) {
     ...StoreMainFields
   }
 }
-
-query neighborhoodsQuery {
-  neighborhoods {
-    id
-    name {
-      latin
-      korean
-    }
-  }
-}

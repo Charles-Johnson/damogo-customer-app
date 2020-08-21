@@ -144,7 +144,7 @@ class DGFirstData extends React.Component<Props> {
     if (Array.isArray(inOrder.offersInCart)) {
       newItem += ':' + inOrder.store_id
       if (inOrder.offersInCart.length === 1) {
-        newItem += ':' + inOrder.offersInCart[0].product_id
+        newItem += ':' + inOrder.offersInCart[0].productId
       }
     } else {
       newItem += ':' + inOrder.store_id + ':' + inOrder.product_id

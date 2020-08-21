@@ -38,7 +38,7 @@ class StoreMethods {
       ? Config.i18n('whatsappSharer')
       : timeRange
   }
-  getDistance = () => {
+  getDistance = (decimalCount?: number): number => {
     const location = this.store.location
     const calculated = distance(
       (location && location.latitude) || 0,
@@ -46,6 +46,9 @@ class StoreMethods {
       Config.lat,
       Config.lon
     )
+    if (decimalCount || decimalCount === 0) {
+      return Number(calculated.toFixed(decimalCount))
+    }
     return calculated
   }
   displayPrice(price: number | null | undefined): string {

@@ -11,13 +11,15 @@ import {
   TransactionResult,
   MidtransPaymentBuilder
 } from 'src/services/MidtransPayment'
-import {StoreOffersType} from 'src/damogo-models'
+import StoreMethods from 'src/helpers/StoreMethods'
+import {StoreAllFieldsFragment} from 'src/apollo/generated'
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
   'StoreCartScreen'
 >
 export type StoreCartRoute = RouteProp<MainStackParamList, 'StoreCartScreen'>
+
 type Props = {
   navigation: StoreCartNavigation
   route: StoreCartRoute
@@ -26,25 +28,25 @@ const StoreCartScreen = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
   // const navigationParams = props.route.params
   const receiptCode = useRef('')
-
   const {navigation, route} = props
   const {
-    params: {storeAndOffers, refreshStoreOffers}
+    params: {store, refreshStoreOffers}
   } = route
+  console.log('props', props)
+  const storeMethods = new StoreMethods(store)
   const getOffersInCart = (storeCart: StoreCartType) =>
-    storeAndOffers.offers.filter(offer => storeCart[offer.product_id]) || []
-  const store = storeAndOffers.store
+    store.availableOffers.filter(offer => storeCart[offer.productId]) || []
 
   const removeOrderedItems = (storeCart: StoreCartType) => {
     let cartObject = Config.getCartObject()
-    const storeCartObject = cartObject[store.store_id]
+    const storeCartObject = cartObject[store.id]
 
     if (storeCartObject) {
       Object.keys(storeCart).forEach((key: string) => {
         delete storeCartObject[Number(key)]
       })
       if (Object.keys(storeCartObject).length === 0) {
-        delete cartObject[store.store_id]
+        delete cartObject[store.id]
       }
       Config.setCartObject(cartObject)
     }
@@ -90,10 +92,10 @@ const StoreCartScreen = (props: Props) => {
         )
         const offersInCart = getOffersInCart(storeCart)
         let total_price = offersInCart.reduce(
-          (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
+          (sum, item) => sum + storeCart[item.productId] * item.price.sale,
           0
         )
-        if (store.store_type === 'FARM') {
+        if (store.category === 'FARM_PRODUCE') {
           total_price += ADMIN_FEE
         }
         // For debug purposes, we're incuding the ability to enter a fake payment and continue.
@@ -152,8 +154,8 @@ const StoreCartScreen = (props: Props) => {
             cust_name: Config.profile && Config.profile.name,
             cust_phone: Config.profile && Config.profile.phone,
             cust_email: Config.profile && Config.profile.email,
-            store_name: storeAndOffers.store.store_name || '',
-            store_id: storeAndOffers.store.store_id || 0
+            store_name: storeMethods.displayName() || '',
+            store_id: store.id || 0
           }
 
           navigation.navigate('DGFirstData', {
@@ -236,7 +238,7 @@ const StoreCartScreen = (props: Props) => {
           text: Config.i18n('alertOk'),
           onPress: async () => {
             Analytics.trackEvent('Reserve item', {
-              store: storeAndOffers.store.store_name || ''
+              store: storeMethods.displayName() || ''
             })
             createOrders(storeCart, onReserveSuccess, (error: any) => {
               refreshOffersAndUpdateNavParam()
@@ -284,15 +286,16 @@ const StoreCartScreen = (props: Props) => {
     receipt_code: string,
     storeCart: StoreCartType
   ) => {
-    const damogo_commission = store ? store.damogo_commission : 0.2
+    // const damogo_commission = store ? store.damogo_commission : 0.2
+    const damogo_commission = 0.2
 
     let cartOffersArray = getOffersInCart(storeCart).map(offer => ({
-      id: String(offer.product_id),
-      name: offer.product_name,
-      price: offer.sale_price,
-      quantity: storeCart[offer.product_id]
+      id: String(offer.productId),
+      name: offer.name || '',
+      price: offer.price.sale,
+      quantity: storeCart[offer.productId]
     }))
-    if (store.store_type === 'FARM') {
+    if (store.category === 'FARM_PRODUCE') {
       cartOffersArray.push({
         id: 'admin_fee',
         name: 'Admin Fee',
@@ -339,7 +342,7 @@ const StoreCartScreen = (props: Props) => {
       // Config.convertISO8601ToSQLDate does the work.
       ApiConn.createOrders(
         (Config.profile && Config.profile.user_id) || 0,
-        storeAndOffers.store.store_id || 0,
+        store.id || 0,
         storeCart
       )
         .then(receipt_code => {
@@ -444,8 +447,8 @@ const StoreCartScreen = (props: Props) => {
     )
   }
   const refreshOffersAndUpdateNavParam = () => {
-    refreshStoreOffers((item: StoreOffersType) => {
-      navigation.setParams({storeAndOffers: item})
+    refreshStoreOffers((item: StoreAllFieldsFragment) => {
+      navigation.setParams({store: item})
     })
   }
   const reload = () => {

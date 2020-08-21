@@ -2,18 +2,15 @@ import React from 'react'
 import {Image, TouchableOpacity, ViewStyle, StyleSheet} from 'react-native'
 import DGText from '../DGText'
 import Styles from 'src/config/Styles'
-import Config from 'src/config/Config'
-import Store from 'src/damogo-models/Store'
-import {Offer} from 'src/damogo-models'
 import Badge from './Badge'
+import Config from 'src/config/Config'
 type Props = {
   inIcon: string
   iconClickHandler: () => void
   right?: null | boolean
   iconColor?: string
   showBadge?: boolean
-  store?: Store
-  offers?: Offer[]
+  getCartCount: () => number
 }
 const NavIcon = (props: Props) => {
   const {
@@ -22,30 +19,14 @@ const NavIcon = (props: Props) => {
     right,
     iconColor,
     showBadge = false,
-    offers,
-    store
+    getCartCount
   } = props
 
-  const thisStoreId = store ? store.store_id : null
-  const getCount = () => {
-    const cartObject = Config.getCartObject()
-    const storeCart = cartObject[thisStoreId || 0] || {}
-
-    const storeCartProducts =
-      (Array.isArray(offers) &&
-        offers.filter(offer => storeCart && storeCart[offer.product_id] > 0)) ||
-      []
-    const count = storeCartProducts.reduce(
-      (acc, item) => acc + storeCart[item.product_id],
-      0
-    )
-    return count
-  }
-  const [badgeCount, setBadgeCount] = React.useState(() => getCount())
-  const updateBadge = () => {
-    setBadgeCount(
-      thisStoreId && Config.getCartObject()[thisStoreId] ? getCount() : 0
-    )
+  const [badgeCount, setBadgeCount] = React.useState(() => getCartCount())
+  function updateBadge() {
+    const newCount = getCartCount()
+    console.log('newCount', newCount)
+    setBadgeCount(newCount)
   }
   React.useEffect(() => {
     Config.addCartListener(updateBadge)
