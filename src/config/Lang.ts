@@ -134,6 +134,7 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   offerPickedUpTitle: 'REDEEMED',
   offerPickedUpText: 'This item was redeemed {{0}}.',
   offerSoldOutTitle: 'SOLD OUT!',
+  offerCancelledTitle: 'CANCELLED ORDER',
   alertBuyProblemTitle: 'Problem with Payment',
   alertBuyProblemText:
     'There was an unexpected problem processing your payment. Please try again.',
@@ -631,6 +632,7 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   offerPickedUpTitle: '픽업 완료',
   offerPickedUpText: '이 제품을 픽업했습니다 {{0}}.',
   offerSoldOutTitle: '재고 없음!',
+  offerCancelledTitle: '주문이 취소되었습니다',
   alertBuyProblemTitle: '결제 시스템 오류',
   alertBuyProblemText:
     '예상치 못한 문제로 결제를 완료하지 못했어요. 다시 시도해주세요.',
@@ -1126,6 +1128,7 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   offerPickedUpTitle: 'REDEEMED',
   offerPickedUpText: 'Item ini sudah di redeemed {{0}}.',
   offerSoldOutTitle: 'SOLD OUT!',
+  offerCancelledTitle: 'CANCELLED ORDER',
   alertBuyProblemTitle: 'Yah ada masalah dengan pembayaran ☹ hiks',
   alertBuyProblemText:
     'Ada masalah saat memproses pembayaran kamu deh. Tolong coba lagi yaa.',
@@ -1791,6 +1794,7 @@ export type SimpleKey =
   | 'offerPickedUpTitle'
   | 'offerPickedUpText'
   | 'offerSoldOutTitle'
+  | 'offerCancelledTitle'
   | 'alertBuyProblemTitle'
   | 'alertBuyProblemText'
   | 'placeholderName'

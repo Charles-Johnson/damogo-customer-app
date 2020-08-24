@@ -107,7 +107,7 @@ const ReceiptsDetail = (props: Props) => {
       <View style={styles.lowerBodyBoughtWrapper}>
         <View style={styles.lowerBodyBoughtTextWrapper}>
           <DGText style={styles.lowerBodyBoughtTextTitle}>
-            {Config.i18n('offerSoldOutTitle')}
+            {Config.i18n('offerCancelledTitle')}
           </DGText>
         </View>
       </View>
@@ -230,7 +230,7 @@ const ReceiptsDetail = (props: Props) => {
       )
     }
   }
-  if (recieptStatusCode !== 'C') {
+  if (recieptStatusCode !== 'C' && recieptStatusCode !== 'P') {
     notifyBell = (
       <TouchableOpacity
         style={styles.pickupIconWrapper}
