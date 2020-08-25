@@ -111,9 +111,15 @@ const OfferOrRecieptDetails = (props: Props) => {
       )}
       <Header
         titleStyle={styles.headerText as TextStyle}
-        left="back"
+        left={{
+          icon: '\uf053',
+          onPress: () =>
+            navigation.navigate('StoreOffers', {
+              store_id: receipts[0].store.store_id
+            })
+        }}
         title={headerName}
-        navigation={navigation}
+        navigation={undefined}
       />
       <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
         <ReceiptsDetailBody
