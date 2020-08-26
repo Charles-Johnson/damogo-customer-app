@@ -53,7 +53,11 @@ const ReceiptsDetail = (props: Props) => {
     sale_price += offer.sale_price
   })
   // Store pic or default pic.
-  Config.log(5, 'OfferDetail: renderReceiptsDetail: receipts: ', receipts)
+  Config.log(
+    5,
+    'RecieptDetailsBody: renderReceiptsDetail: receipts: ',
+    receipts
+  )
 
   let notifyBell = null
 
@@ -117,7 +121,7 @@ const ReceiptsDetail = (props: Props) => {
     return ApiConn.checkFullPayment(receipt_code).then(result => {
       Config.log(
         3,
-        'OfferDetail: buySuccess: orderPaid: SUCCESS: result:',
+        'RecieptDetailsBody: buySuccess: orderPaid: SUCCESS: result:',
         result
       )
 
@@ -210,7 +214,7 @@ const ReceiptsDetail = (props: Props) => {
   const notifyShowModal = () => {
     Config.log(
       5,
-      'OfferDetail: notifyShowModal: Config.notifyTime: ',
+      'RecieptDetailsBody: notifyShowModal: Config.notifyTime: ',
       Config.notifyTime
     )
     setDisplayNotify(true)
@@ -225,7 +229,7 @@ const ReceiptsDetail = (props: Props) => {
       Config.notifyTime = newTimeForCheck
       Config.log(
         5,
-        'OfferDetail: notifyShowModal: compareTime: true: new Config.notifyTime',
+        'RecieptDetailsBody: notifyShowModal: compareTime: true: new Config.notifyTime',
         Config.notifyTime
       )
     }

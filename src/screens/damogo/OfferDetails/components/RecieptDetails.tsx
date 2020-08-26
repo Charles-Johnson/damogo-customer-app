@@ -63,22 +63,22 @@ const OfferOrRecieptDetails = (props: Props) => {
 
   // ratingScore =offer.rating;
   function closeModalQR() {
-    Config.log(3, 'OfferDetail: closeModalRating.')
+    Config.log(3, 'RecieptDetails: closeModalRating.')
     setDisplayQR(false)
   }
   function closeModalNotify() {
-    Config.log(3, 'OfferDetail: closeModalNotify.')
+    Config.log(3, 'RecieptDetails: closeModalNotify.')
 
     setDisplayNotify(false)
   }
   function newNotifyTime(inTime: string) {
-    Analytics.trackEvent('OfferDetail: Notification: newNotifyTime')
-    Config.log(3, 'OfferDetail: newNotifyTime: inTime:', inTime)
+    Analytics.trackEvent('RecieptDetails: Notification: newNotifyTime')
+    Config.log(3, 'RecieptDetails: newNotifyTime: inTime:', inTime)
     Config.notifyTime = inTime
     closeModalNotify()
   }
   function closeModalRating() {
-    Config.log(3, 'OfferDetail: closeModalRating.')
+    Config.log(3, 'RecieptDetails: closeModalRating.')
 
     setDisplayRating(false)
   }
@@ -112,16 +112,27 @@ const OfferOrRecieptDetails = (props: Props) => {
       <Header
         titleStyle={styles.headerText as TextStyle}
         title={headerName}
-        left="back"
-        navigation={navigation}
-        // left={{
-        //   icon: '\uf053',
-        //   onPress: () =>
-        //     navigation.navigate('StoreOffers', { // stucking in two screens when navigated from reciepts screen
-        //       store_id: receipts[0].store.store_id
-        //     })
-        // }}
-        // navigation={undefined}
+        // left="back"
+        // navigation={navigation}
+        left={{
+          icon: '\uf053',
+          onPress: () => {
+            console.log(
+              'previos_route is',
+              props.navigationParams.previos_route
+            )
+            // navigate to StoreOffers if previous route was StoreCartScreen.
+            // instead of navigating back to RecieptDetails, it should navigate Store offers after purchasing items because RecieptDetails might not have any offers available after the purchase
+            if (props.navigationParams.previos_route === 'StoreCartScreen') {
+              navigation.navigate('StoreOffers', {
+                store_id: receipts[0].store.store_id
+              })
+            } else {
+              navigation.goBack()
+            }
+          }
+        }}
+        navigation={undefined}
       />
       <ScrollView contentContainerStyle={{flexGrow: 1, width: fullWidth}}>
         <ReceiptsDetailBody

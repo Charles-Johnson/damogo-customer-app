@@ -218,7 +218,8 @@ const StoreCartScreen = (props: Props) => {
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',
-      receipt_code
+      receipt_code,
+      previos_route: 'StoreCartScreen'
     })
     // }
   }
@@ -459,7 +460,8 @@ const StoreCartScreen = (props: Props) => {
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',
-      receipt_code: receiptCode.current
+      receipt_code: receiptCode.current,
+      previos_route: 'StoreCartScreen'
     })
     // }
   }

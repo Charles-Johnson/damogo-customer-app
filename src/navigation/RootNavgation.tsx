@@ -61,6 +61,7 @@ export type OfferDetailBrowseParams = {
 export type OfferDetailReceiptParams = {
   type: 'RECEIPT'
   receipt_code: string
+  previos_route?: MainStackRoute
   action?: 'REVIEW'
 }
 export interface StackScreenProps<R extends MainStackRoute> {
