@@ -66,6 +66,10 @@ const AllStoresList = (props: Props) => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <HomeNavHeader
+        leftBack={true}
+        leftBackPressed={() => {
+          props.navigation.navigate('HomeScreen')
+        }}
         leftIcon={<SearchIcon />}
         rightIcon={<FilterIcon onPress={filterPressed} />}
         onChangeText={onTextChange}
