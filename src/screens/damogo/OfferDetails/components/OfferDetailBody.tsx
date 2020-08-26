@@ -30,20 +30,20 @@ const OfferDetailBody = (props: Props) => {
   const [offer_qty, setOfferQty] = useState(() => 1)
   const {productId} = offer
 
-  const onBtnPress = (callback?: () => void) => {
+  const onBtnPress = (onBuyClick?: () => void) => {
     if (!cartObject[store.id]) {
       cartObject[store.id] = {}
     }
     if (!cartObject[store.id][productId]) {
       cartObject[store.id][productId] = offer_qty
-    } else {
+    } else if (!onBuyClick) {
       cartObject[store.id][productId] += offer_qty
     }
 
     Config.setCartObject(cartObject, () => {
       setRefreshToggle(b => !b)
-      if (typeof callback === 'function') {
-        callback()
+      if (typeof onBuyClick === 'function') {
+        onBuyClick()
       }
     })
   }
