@@ -46,7 +46,7 @@ const PaidItems = ({data, navigation}: Props) => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
-        goBack={navigation.goBack}
+        goBack={() => navigation.navigate('HomeScreen')}
         leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
         innerContentWidth={'92%'}
         onChangeText={() => {}}
@@ -54,7 +54,6 @@ const PaidItems = ({data, navigation}: Props) => {
         inputValue={Config.filterSearch}
       />
       <ScrollView style={{width: '100%'}}>
-        {/* <View style={{backgroundColor: Styles.colors.medBlue1, height: 10}} /> */}
         <SplitBackground
           topBgColor={Styles.colors.medBlue1}
           bottomBgColor={Styles.colors.lightGreyBackground}

@@ -20,7 +20,7 @@ const FreeItems = ({data, navigation}: Props) => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <MainHeader
-        goBack={navigation.goBack}
+        goBack={() => navigation.navigate('HomeScreen')}
         leftIcon={<SearchIcon fill="#FFF" width="20" height="20" />}
         onFilterPress={() => {
           navigation.navigate('LocationDistance')
