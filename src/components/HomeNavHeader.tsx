@@ -2,7 +2,6 @@ import React, {ReactElement} from 'react'
 import {View, StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
 
 import Styles from '../config/Styles'
-//@ts-ignore
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import Config from '../config/Config'
@@ -51,14 +50,9 @@ const HomeNavHeader = (props: HomeNavHeaderProps) => {
         {paddingTop}
       ]}>
       <View style={styles.content}>
-        {leftBack ? (
+        {leftBack && leftBackPressed ? (
           <DGText
-            style={{
-              fontFamily: Styles.fonts.awesomeSolid,
-              fontSize: 25,
-              color: Styles.colors.headerText,
-              marginHorizontal: 5
-            }}
+            style={styles.backIcon}
             onPress={() => {
               leftBackPressed!()
             }}>
@@ -105,8 +99,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 5,
     paddingHorizontal: 5
-    // ...Styles.common.dropShadow
   } as const,
+  backIcon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25,
+    color: Styles.colors.headerText,
+    marginHorizontal: 5
+  },
   content: {
     flexDirection: 'row',
     alignItems: 'center',
