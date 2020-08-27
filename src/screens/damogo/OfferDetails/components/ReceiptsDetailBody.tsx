@@ -17,7 +17,7 @@ import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import {displayDiscount} from 'src/utils/displayDiscount'
 import {compareTime} from '../helpers'
 import {OfferDetailReceiptParams} from 'src/navigation'
-import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from '../OfferDetailsScreen'
 import DistanceButton from './DistanceButton'
 type Props = {
   receipts: Receipt[]

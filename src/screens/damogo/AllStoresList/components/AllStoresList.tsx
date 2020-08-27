@@ -3,9 +3,8 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
-import {Store} from 'src/damogo-models'
 
-import StoreItem from 'src/components/StoreItem'
+import StoreItemGL from 'src/components/StoreItemGL'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
@@ -14,11 +13,14 @@ import {View, FlatList, StyleSheet} from 'react-native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
+import {StoreMainFieldsFragment} from 'src/apollo/generated'
+import {toStr} from 'src/utils'
 
 type Props = {
   showEmpty: boolean
-  refreshToggle: boolean
-  refreshing: boolean
+  refreshToggle: boolean | null
+  loading: boolean
+  stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
   onRefresh: () => void
@@ -27,21 +29,22 @@ const AllStoresList = (props: Props) => {
   const {
     showEmpty,
     refreshToggle,
-    refreshing,
+    loading,
     navigation,
+    stores,
     onTextChange,
     onRefresh
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
-  const flatListRef = useRef<FlatList<Store> | null>(null)
+  const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
-  const scrollToTop = () => {
-    Config.log(3, 'AllStoresList: scrollToTop.')
-    flatListRef.current!.scrollToOffset({
-      animated: true,
-      offset: 0
-    })
-  }
+  // const scrollToTop = () => {
+  //   Config.log(3, 'AllStoresList: scrollToTop.')
+  //   flatListRef.current!.scrollToOffset({
+  //     animated: true,
+  //     offset: 0
+  //   })
+  // }
   const filterPressed = () => {
     Config.log(3, 'AllStoresList: filterPressed.')
     trackEvent('Filter clicked')
@@ -96,16 +99,16 @@ const AllStoresList = (props: Props) => {
                 flatListRef.current = ref
               }}
               style={styles.flatList}
-              data={Config.allOffers}
-              renderItem={({item}) => <StoreItem {...{item, navigation}} />}
-              keyExtractor={(store: Store) => store.store_id.toString()}
+              data={stores}
+              renderItem={({item}) => <StoreItemGL {...{item, navigation}} />}
+              keyExtractor={(store: StoreMainFieldsFragment) => toStr(store.id)}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
-              refreshing={refreshing}
+              refreshing={loading}
             />
-            <TouchableOpacity style={styles.floatButton} onPress={scrollToTop}>
+            {/* <TouchableOpacity style={styles.floatButton} onPress={scrollToTop}>
               <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </>
         )}
       </View>

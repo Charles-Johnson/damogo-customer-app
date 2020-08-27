@@ -12,7 +12,7 @@ import {OfferFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {OfferDetailBrowseParams} from 'src/navigation'
 import {displayDiscount} from 'src/utils/displayDiscount'
-import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from '../OfferDetailsScreen'
 import DistanceButton from './DistanceButton'
 
 type Props = {

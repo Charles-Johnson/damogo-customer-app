@@ -6,7 +6,7 @@ import Header from 'src/components/Header'
 import {OfferFieldsFragment} from 'src/apollo/generated'
 import OfferDetailBody from './OfferDetailBody'
 import {OfferDetailBrowseParams} from 'src/navigation'
-import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from '../OfferDetailsScreen'
 const fullWidth = Dimensions.get('window').width //full width
 
 type Props = {

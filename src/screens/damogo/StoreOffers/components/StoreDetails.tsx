@@ -7,7 +7,7 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
 import {offersNavigation} from './StoreOffers'
-import {RefreshCallback} from '../StoreOffersScreenGL'
+import {RefreshCallback} from '../StoreOffersScreen'
 
 type Props = {
   store: StoreAllFieldsFragment

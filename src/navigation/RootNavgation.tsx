@@ -35,7 +35,7 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
-import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreenGL'
+import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 
 type MainStackRoute =
   | 'Splash'

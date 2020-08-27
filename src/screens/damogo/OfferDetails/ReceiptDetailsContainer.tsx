@@ -5,7 +5,7 @@ import Config, {Notification} from 'src/config/Config'
 import ApiConn from 'src/services/ApiConn'
 import {OfferDetailReceiptParams} from 'src/navigation'
 import RecieptDetails from './components/RecieptDetails'
-import {OfferDetailNavigation} from './OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from './OfferDetailsScreen'
 import {WeeklySchedule} from 'src/damogo-models/Store'
 
 type Props = {

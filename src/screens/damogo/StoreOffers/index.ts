@@ -1,3 +1,3 @@
-import StoreOffersScreen from './StoreOffersScreenGL'
+import StoreOffersScreen from './StoreOffersScreen'
 
 export default StoreOffersScreen
