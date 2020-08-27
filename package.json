@@ -10,7 +10,9 @@
     "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts",
     "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
     "codepush": "appcenter codepush release-react -a wcoding.damogo/damogo-cust -t \"$VERSION\" -d Production && appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t \"$VERSION\" -d Production",
-    "codegen": "graphql-codegen --config codegen.yml"
+    "codegen": "graphql-codegen --config codegen.yml",
+    "ios": "react-native run-ios",
+    "android": "react-native run-android"
   },
   "dependencies": {
     "@apollo/react-hoc": "^3.1.5",
@@ -32,8 +34,8 @@
     "react": "16.12.0",
     "react-native": "0.61.5",
     "react-native-code-push": "^6.1.0",
-    "react-native-fbsdk": "^1.1.2",
     "react-native-fb-collage": "^1.0.7",
+    "react-native-fbsdk": "^1.1.2",
     "react-native-firebase": "^5.6.0",
     "react-native-geolocation-service": "^4.0.1",
     "react-native-gesture-handler": "^1.6.1",

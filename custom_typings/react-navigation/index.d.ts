@@ -31,6 +31,7 @@ declare module 'react-native-maps-super-cluster' {
         clusterId: string
         coordinate: LatLng
         pointCount: number
+        numOffers: number
       },
       onPress?: ((event: any) => void) | undefined
     ) => JSX.Element

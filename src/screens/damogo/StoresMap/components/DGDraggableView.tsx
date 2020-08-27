@@ -6,20 +6,24 @@ import {
   Animated,
   LayoutAnimation,
   Platform,
-  UIManager
+  UIManager,
+  Text
 } from 'react-native'
 import {Store} from 'src/damogo-models'
 import DraggableItem from './DraggableItem'
-const {width} = Dimensions.get('window')
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import DGText from 'src/damogo-ui/DGText'
+const {width, height} = Dimensions.get('window')
 interface iProps {
   showStores: Store[]
   showMenu: boolean
-  renderMylocation: () => void
+  renderMylocation: () => JSX.Element
 }
 
 const HIDDEN_MENU_VALUE = 0
-const ONE_STORE_MENU = 100
-const TWO_STORES_MENU = 200
+const TWO_STORES_MENU = height / 5
+const MORE_STORES_MENU = height / 2
 
 if (
   Platform.OS === 'android' &&
@@ -28,91 +32,82 @@ if (
   UIManager.setLayoutAnimationEnabledExperimental(true)
 }
 
-const DGDraggableView = ({showStores, showMenu}: iProps) => {
+const DGDraggableView = ({showStores, showMenu, renderMylocation}: iProps) => {
   const [menuHeight, setMenuHeight] = React.useState(
     new Animated.Value(HIDDEN_MENU_VALUE)
   )
   React.useEffect(() => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
   }, [showMenu])
-
+  console.log('showStores:', showStores)
   return showMenu ? (
-    <Animated.View style={{position: 'absolute', width, bottom: 0}}>
-      <View
-        style={{
-          height: 20,
-          backgroundColor: 'blue',
-          borderTopRightRadius: 15,
-          borderTopLeftRadius: 15
-        }}
-      />
-      <View
-        style={{
-          flex: 1,
-          height: 100,
-          backgroundColor: 'red'
-        }}
-      />
-
-      {/* <FlatList
-        data={showStores}
-        renderItem={({item}) => <DraggableItem {...{item}} />}
-      /> */}
-    </Animated.View>
-  ) : null
+    <>
+      <Animated.View style={{position: 'absolute', width, bottom: 0}}>
+        {renderMylocation()}
+        {draggableBar()}
+        <View
+          style={{
+            flex: 1,
+            height: TWO_STORES_MENU,
+            backgroundColor: Styles.colors.backgroundWhite,
+            backgroundColor: 'red'
+          }}>
+          <View>
+            {/* <Text>{Config.i18n.('asd')}</Text> */}
+            <DGText
+              style={{
+                lineHeight: 25,
+                backgroundColor: 'green',
+                paddingLeft: 10,
+                fontWeight: '500'
+              }}>
+              asdqwezxc
+            </DGText>
+            {/* <FlatList
+            data={showStores}
+            renderItem={({item}) => <DraggableItem {...{item}} />}
+          /> */}
+          </View>
+        </View>
+      </Animated.View>
+    </>
+  ) : (
+    <View style={{position: 'absolute', bottom: 0, width}}>
+      {renderMylocation()}
+    </View>
+  )
 }
 export default DGDraggableView
 
-// import React, {useState} from 'react'
-// import {
-//   LayoutAnimation,
-//   Platform,
-//   StyleSheet,
-//   Text,
-//   TouchableOpacity,
-//   UIManager,
-//   View
-// } from 'react-native'
+const draggableBar = () => {
+  return (
+    <View
+      style={{
+        height: 20,
+        // backgroundColor: Styles.colors.backgroundWhite,
+        backgroundColor: 'blue',
+        borderTopRightRadius: 15,
+        borderTopLeftRadius: 15,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: {
+          width: 0,
+          height: 1
+        },
+        shadowOpacity: 0.39,
+        shadowRadius: 8.3,
 
-// if (
-//   Platform.OS === 'android' &&
-//   UIManager.setLayoutAnimationEnabledExperimental
-// ) {
-//   UIManager.setLayoutAnimationEnabledExperimental(true)
-// }
-// const DGDraggableView = () => {
-//   const [expanded, setExpanded] = useState(false)
-
-//   return (
-//     <View style={style.container}>
-//       <TouchableOpacity
-//         onPress={() => {
-//           LayoutAnimation.configureNext(LayoutAnimation.Presets.linear)
-//           setExpanded(!expanded)
-//         }}>
-//         <Text>Press me to {expanded ? 'collapse' : 'expand'}!</Text>
-//       </TouchableOpacity>
-//       {expanded && (
-//         <View style={style.tile}>
-//           <Text>I disappear sometimes!</Text>
-//         </View>
-//       )}
-//     </View>
-//   )
-// }
-
-// const style = StyleSheet.create({
-//   tile: {
-//     backgroundColor: 'red',
-//     borderWidth: 0.5,
-//     borderColor: '#d6d7da'
-//   },
-//   container: {
-//     flex: 1,
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//     overflow: 'hidden'
-//   }
-// })
-
-// export default DGDraggableView
+        elevation: 13
+      }}>
+      <View
+        style={{
+          width: 70,
+          borderColor: Styles.colors.midGrey2,
+          borderWidth: 2,
+          borderRadius: 10
+        }}
+      />
+    </View>
+  )
+}

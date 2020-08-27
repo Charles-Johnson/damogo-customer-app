@@ -29,6 +29,7 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
+import DGDraggableView from './StoresMap/components/DGDraggableView'
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -43,8 +44,8 @@ const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
 const ITEM_WIDTH = 200
 
-const emptyRiceBowl = (
-  <Svg width="20" height="20" viewBox="0 0 151.842 143.115">
+const emptyRiceBowl = (size: number = 20) => (
+  <Svg width={size} height={size} viewBox="0 0 151.842 143.115">
     <G id="Group_5" data-name="Group 5" transform="translate(-546.005 -49.217)">
       <G id="Group_4" data-name="Group 4" transform="translate(-5)">
         <Path
@@ -141,6 +142,7 @@ type State = {
   pins: Pin[]
   filterVisible: boolean
   focusedItem: number
+  zoomLevel: number | null
 }
 
 export default class StoreMap extends React.Component<
@@ -173,7 +175,8 @@ export default class StoreMap extends React.Component<
     searchStr: '',
     filterVisible: false,
     focusedItem: 1,
-    geolocationProcessing: true
+    geolocationProcessing: true,
+    zoomLevel: null
   }
   referenceObject: {[id: string]: Marker | null} = {}
   locationWatcher: number | null = null
@@ -371,7 +374,12 @@ export default class StoreMap extends React.Component<
   }
 
   renderCluster = (
-    cluster: {clusterId: string; coordinate: LatLng; pointCount: number},
+    cluster: {
+      clusterId: string
+      coordinate: LatLng
+      pointCount: number
+      numOffers: number
+    },
     onPress?: (
       event: MapEvent<{
         action: 'marker-press'
@@ -379,7 +387,16 @@ export default class StoreMap extends React.Component<
       }>
     ) => void
   ) => {
-    return (
+    // console.log('current map status', this.map)
+    return cluster.numOffers === 0 ? (
+      <Marker
+        identifier={`cluster-${cluster.clusterId}`}
+        coordinate={cluster.coordinate}
+        onPress={onPress}
+        tracksViewChanges={false}>
+        {emptyRiceBowl(33)}
+      </Marker>
+    ) : (
       <Marker
         identifier={`cluster-${cluster.clusterId}`}
         coordinate={cluster.coordinate}
@@ -388,9 +405,9 @@ export default class StoreMap extends React.Component<
         <View
           style={[
             styles.clusterContainer,
-            cluster.pointCount > 100 ? styles.clusterBig : styles.clusterSmall
+            cluster.numOffers > 100 ? styles.clusterBig : styles.clusterSmall
           ]}>
-          <Text style={styles.clusterText}>{cluster.pointCount}</Text>
+          <Text style={styles.clusterText}>{cluster.numOffers}</Text>
         </View>
       </Marker>
     )
@@ -401,7 +418,7 @@ export default class StoreMap extends React.Component<
     let thisIcon = null
     // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
     if (pin.numOffers === 0) {
-      thisIcon = emptyRiceBowl
+      thisIcon = emptyRiceBowl()
     } else {
       if (pin.store_type === 'SHAR') {
         thisIcon = offerNumberLabel(pin.numOffers, '#ff3434')
@@ -515,9 +532,22 @@ export default class StoreMap extends React.Component<
               }
               this.moveToStoreWithCallout()
             }}
+            onRegionChangeComplete={region => {
+              this.setState({
+                zoomLevel: Math.round(
+                  Math.log(360 / region.longitudeDelta) / Math.LN2
+                )
+              })
+              console.log(this.state.zoomLevel)
+            }}
+            maxZoomLevel={18}
           />
-          {this.renderMyLocationButton()}
         </View>
+        <DGDraggableView
+          showMenu={this.state.zoomLevel! >= 16}
+          renderMylocation={() => this.renderMyLocationButton()}
+          showStores={['asd', 'asd']}
+        />
         {this.state.filterVisible ? (
           <FilterModal onClose={this.closeFilter} />
         ) : null}
@@ -543,23 +573,41 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderColor: Styles.colors.textBlue,
-    backgroundColor: Styles.colors.backgroundWhite
+    borderColor: Styles.colors.markerBlue,
+    backgroundColor: Styles.colors.markerBlue
+  },
+  clusterContainerEmpty: {
+    padding: 8,
+    borderWidth: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.midGrey2
   },
   clusterBig: {
+    width: 55,
+    height: 55,
+    borderRadius: 55
+  },
+  clusterSmall: {
     width: 44,
     height: 44,
     borderRadius: 22
   },
-  clusterSmall: {
+  clusterBigEmpty: {
     width: 34,
     height: 34,
     borderRadius: 17
   },
+  clusterSmallEmpty: {
+    width: 8,
+    height: 8,
+    borderRadius: 11
+  },
   clusterText: {
-    fontSize: 13,
-    color: Styles.colors.textBlue,
-    fontWeight: '500',
+    fontSize: 16,
+    color: Styles.colors.textWhite,
+    fontWeight: '800',
     textAlign: 'center'
   },
 
@@ -773,13 +821,15 @@ const styles = StyleSheet.create({
   },
 
   myLocationWrapper: {
-    position: 'absolute',
-    top: 20,
-    right: 10,
+    position: 'relative',
+    bottom: 0,
+    right: 'auto',
+    left: 'auto',
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    // backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: 'red',
     justifyContent: 'center',
     alignItems: 'center'
   },
