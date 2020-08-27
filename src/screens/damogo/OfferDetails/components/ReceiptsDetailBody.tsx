@@ -18,6 +18,7 @@ import {displayDiscount} from 'src/utils/displayDiscount'
 import {compareTime} from '../helpers'
 import {OfferDetailReceiptParams} from 'src/navigation'
 import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
+import DistanceButton from './DistanceButton'
 type Props = {
   receipts: Receipt[]
   navigationParams: OfferDetailReceiptParams
@@ -255,8 +256,7 @@ const ReceiptsDetail = (props: Props) => {
             )}
           />
         </View>
-        <TouchableOpacity
-          style={styles.distanceAndAddressWrapper}
+        <DistanceButton
           onPress={() => {
             Analytics.trackEvent('Address clicked from Receipts/Offers', {
               Store: Config.i18nName(store.store_name)
@@ -265,23 +265,13 @@ const ReceiptsDetail = (props: Props) => {
             Config.newLon = store.lon
             Config.newStoreId = store.store_id
             props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
-          }}>
-          <View style={{width: '50%'}}>
-            <DGText style={styles.storeNameText}>
-              {Config.i18nName(store.store_name)}
-            </DGText>
-            <DGText style={styles.postalAddressText}>
-              {store.postal_address}
-            </DGText>
-          </View>
-          <View style={styles.distanceWrapper}>
-            <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-            <DGText>
-              {store.distance.toFixed(1)}
-              {Config.i18n('storeDistance')}
-            </DGText>
-          </View>
-        </TouchableOpacity>
+          }}
+          name={Config.i18nName(store.store_name)}
+          distance={
+            store.distance.toFixed(1) + ' ' + Config.i18n('storeDistance')
+          }
+          postalAddress={store.postal_address}
+        />
       </View>
       <View style={[styles.mid, Styles.common.dropShadowShallow]}>
         <View style={styles.midRight}>
@@ -357,42 +347,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%'
   },
-  distanceAndAddressWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 10,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderColor: Styles.colors.textInputBorder,
-    borderWidth: 1,
-    borderRadius: 10,
-    elevation: 5,
-    borderTopWidth: 0, // Sometimes the drop shadow doesn't show unless there's a border.
-
-    // For iOS.
-    shadowOffset: {width: 1, height: 1},
-    shadowColor: 'grey',
-    shadowOpacity: 0.5,
-    backgroundColor: 'white',
-    shadowRadius: 3
-  },
-  distanceWrapper: {
-    flexDirection: 'row',
-    marginLeft: 20
-  },
-  distanceIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    marginRight: 5
-  },
-  storeNameText: {
-    fontSize: 18
-  },
-  postalAddressText: {
-    fontSize: 14,
-    color: Styles.colors.disabledGrey,
-    lineHeight: 18
-  },
   mid: {
     flexDirection: 'row',
     marginTop: 10,
@@ -413,12 +367,10 @@ const styles = StyleSheet.create({
   },
   pickupText: {
     fontSize: 14
-    // flex: 1,
   },
   pickupIconWrapper: {
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: 'pink',
   },
   pickupIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
@@ -438,7 +390,6 @@ const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center'
-    // borderWidth: 1, borderColor: 'red',
   },
   lowerBodyBoughtWrapper: {
     width: '100%',
