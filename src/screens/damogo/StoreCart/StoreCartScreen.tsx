@@ -12,7 +12,10 @@ import {
   MidtransPaymentBuilder
 } from 'src/services/MidtransPayment'
 import StoreMethods from 'src/helpers/StoreMethods'
-import {StoreAllFieldsFragment} from 'src/apollo/generated'
+import {
+  StoreAllFieldsFragment
+  // useOrderFromStoreMutation
+} from 'src/apollo/generated'
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
@@ -26,6 +29,7 @@ type Props = {
 }
 const StoreCartScreen = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
+  // const {} = useOrderFromStoreMutation()
   // const navigationParams = props.route.params
   const receiptCode = useRef('')
   const {navigation, route} = props

@@ -1,0 +1,10 @@
+fragment ReceiptFields on Receipt {
+  code
+  totalPrice {
+    ...PriceFields
+  }
+  state
+  store {
+    ...StoreAllFields
+  }
+}
