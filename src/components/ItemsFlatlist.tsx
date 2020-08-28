@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {FunctionComponent} from 'react'
 import DGText from './DGText'
 import {View, StyleSheet, FlatList, TouchableOpacity, Image} from 'react-native'
 import {FakeDataObject} from 'src/screens/damogoplus/FreeItems/FreeItemsScreen'
@@ -11,8 +11,10 @@ import Bookmark from 'assets/svgs/bookmark.svg'
 type Props = {
   data: FakeDataObject[]
   innerContentWidth?: string | number
+  renderHeader?: FunctionComponent
 }
 const ItemsCategory = (props: Props) => {
+  const {renderHeader} = props
   const renderListItem = (item: FakeDataObject) => {
     const itemPic = item.imagePath
       ? {uri: Config.apiUrl + item.imagePath}
@@ -54,31 +56,25 @@ const ItemsCategory = (props: Props) => {
   }
 
   return (
-    <View style={styles.container}>
-      <View
-        style={{
+    <FlatList
+      style={[
+        styles.flatList,
+        {
           width: props.innerContentWidth || Styles.common.innerContentWidth
-        }}>
-        <DGText style={styles.mainTitle}>Pilih kategori</DGText>
-        <FlatList
-          style={styles.flatList}
-          data={props.data}
-          renderItem={({item}) => renderListItem(item)}
-          keyExtractor={item => item.uploader}
-          showsHorizontalScrollIndicator={false}
-        />
-      </View>
-    </View>
+        }
+      ]}
+      ListHeaderComponent={renderHeader ? renderHeader : () => null}
+      showsVerticalScrollIndicator={false}
+      data={props.data}
+      renderItem={({item}) => renderListItem(item)}
+      keyExtractor={item => item.uploader}
+      showsHorizontalScrollIndicator={false}
+    />
   )
 }
 
 export default ItemsCategory
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-    alignItems: 'center',
-    paddingVertical: 5
-  },
   flatList: {},
   itemBoxStyle: {
     borderColor: '#D8D8D8',
@@ -92,11 +88,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 3
-  },
-  mainTitle: {
-    fontWeight: '600',
-    fontSize: 18,
-    lineHeight: 24
   },
   pictureStyle: {
     height: 90,
