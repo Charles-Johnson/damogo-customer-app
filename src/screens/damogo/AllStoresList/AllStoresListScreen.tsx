@@ -1,114 +1,130 @@
-import React from 'react'
+import React, {useState, useRef, useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
-
-import ApiConn from 'src/services/ApiConn'
 import AllStoresList from './components/AllStoresList'
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {Listener} from '../StoreOffers/StoreOffersScreenGL'
+import {toNumber} from 'src/utils/numberUtils'
+import {version} from 'src/../build.json'
+import {useStoresQuery} from 'src/apollo/generated'
+import {Listener} from '../StoreOffers/StoreOffersScreen'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
   StackNavigationProp<MainStackParamList>
 >
-export default class AllStoresListScreen extends React.Component<{
+type Props = {
   navigation: AllStoresListNavigation
-}> {
-  state = {
-    refreshing: false,
-    refreshToggle: false,
-    showEmpty: false
+}
+
+const AllStoresListScreen = (props: Props) => {
+  const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
+  const [showEmpty, setShowEmpty] = useState(false)
+  const backHandler = useRef<Listener | null>(null)
+
+  const {data, loading, refetch, error} = useStoresQuery({
+    variables: {
+      parameters: {
+        appVersion: {
+          major: toNumber(version.major),
+          minor: toNumber(version.minor),
+          patch: toNumber(version.maintenance)
+        }
+      }
+    }
+  })
+
+  // console.log(data?.stores[0])
+  useEffect(() => {
+    componentDidMount()
+    return () => {
+      componentWillUnmount()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (refreshToggle !== null) {
+      refreshList()
+    }
+  }, [refreshToggle])
+
+  const componentDidMount = () => {
+    Config.log(3, 'AllStoresList: componentDidMount.')
   }
-  removeBlurListener: () => void = this.props.navigation.addListener(
+
+  const componentWillUnmount = () => {
+    Config.log(3, 'AllStoresList: componentWillUnmount.')
+    backHandler.current && backHandler.current.remove()
+    removeBlurListener()
+    removeFocusListener()
+  }
+
+  const removeBlurListener: () => void = props.navigation.addListener(
     'blur',
     () => {
-      this.backHandler && this.backHandler.remove()
+      backHandler.current && backHandler.current.remove()
     }
   )
-  removeFocusListener: () => void = this.props.navigation.addListener(
+  const removeFocusListener: () => void = props.navigation.addListener(
     'focus',
     () => {
-      this.backHandler = BackHandler.addEventListener(
+      backHandler.current = BackHandler.addEventListener(
         'hardwareBackPress',
-        this.handleBackPress
+        handleBackPress
       )
-      this.refreshList()
+      refreshList()
     }
   )
-  allFilters = null
-  backHandler: Listener | null = null
-  timeOut?: number | undefined
 
-  handleBackPress = () => {
+  const handleBackPress = () => {
     if (Config.filterSearch) {
       Config.filterSearch = ''
-      this.setState({refreshToggle: !this.state.refreshToggle}, () => {
-        this.refreshList()
-      })
+      setRefreshToggle(bool => !bool)
       return true
     } else {
-      this.props.navigation.goBack()
+      props.navigation.navigate('HomeScreen')
       return true
     }
   }
-  componentDidMount() {
-    Config.log(3, 'AllStoresList: componentDidMount.')
-    // Listen for any changes in the templates list.
-    Config.addOffersUpdatedListener(this.offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-  }
 
-  componentWillUnmount() {
-    Config.log(3, 'AllStoresList: componentWillUnmount.')
-    this.backHandler && this.backHandler.remove()
-    this.removeBlurListener && this.removeBlurListener()
-    this.removeFocusListener && this.removeFocusListener()
-    Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
-  }
-
-  offersUpdatedHandler = () => {
-    // Have to bind here, since the function reference has to be the same when adding and removing.
-    Config.log(3, 'AllStoresList: offersUpdatedHandler: handler: List updated.')
-
-    this.setState({
-      refreshToggle: !this.state.refreshToggle,
-      refreshing: false,
-      showEmpty: Config.allOffers.length === 0
-    }) // Stop the spinner! Refresh page with results!
-  }
-
-  refreshList = () => {
+  const refreshList = () => {
     Config.log(3, 'AllStoresList: refreshList.')
 
-    this.setState({refreshing: true, showEmpty: false}) // Start the spinner!
-    // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
+    setShowEmpty(false)
 
     Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores() // Get new list of uploads from the API server!
+    refetch().then(({data: refetchData}) => {
+      setShowEmpty(!refetchData || refetchData.stores.length < 0)
+    })
   }
 
-  onTextChange = (inStr: string) => {
+  const onTextChange = (inStr: string) => {
     Config.filterSearch = inStr
-    this.setState({refreshToggle: !this.state.refreshToggle})
+    setRefreshToggle(bool => !bool)
     if (inStr === '') {
-      this.refreshList()
+      refreshList()
     }
   }
-  render() {
-    const {navigation} = this.props
-    Config.log(5, 'AllStoresList: render,')
 
-    return (
-      <AllStoresList
-        {...this.state}
-        {...{
-          navigation
-        }}
-        onRefresh={this.refreshList}
-        onTextChange={this.onTextChange}
-      />
-    )
-  }
+  const {navigation} = props
+  Config.log(5, 'AllStoresList: render,')
+  const stores = (data && data.stores) || []
+  console.log('error ', error)
+
+  return (
+    <AllStoresList
+      {...{
+        navigation,
+        loading,
+        refreshToggle,
+        showEmpty
+      }}
+      stores={Config.applyFiltersGL(stores)}
+      onRefresh={refreshList}
+      onTextChange={onTextChange}
+    />
+  )
 }
+export default AllStoresListScreen

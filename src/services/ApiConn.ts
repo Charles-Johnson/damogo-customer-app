@@ -283,6 +283,7 @@ class ApiConn {
           resolve()
         })
         .catch(error => {
+          Config.log(5, 'ApiConn: addRating: error:', error)
           if (Config.SHOW_ERROR_ALERTS) {
             Alert.alert('API ERROR', error.message)
           } else {

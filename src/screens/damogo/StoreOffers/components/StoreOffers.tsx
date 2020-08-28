@@ -22,7 +22,7 @@ import {RouteProp} from '@react-navigation/native'
 import StoreDetails from './StoreDetails'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
-import {RefreshCallback} from '../StoreOffersScreenGL'
+import {RefreshCallback} from '../StoreOffersScreen'
 
 export type offersNavigation = StackNavigationProp<
   MainStackParamList,

@@ -12,7 +12,8 @@ import {OfferFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {OfferDetailBrowseParams} from 'src/navigation'
 import {displayDiscount} from 'src/utils/displayDiscount'
-import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from '../OfferDetailsScreen'
+import DistanceButton from './DistanceButton'
 
 type Props = {
   offer: OfferFieldsFragment
@@ -23,7 +24,6 @@ type Props = {
 }
 const OfferDetailBody = (props: Props) => {
   const {offer, navigationParams, setRefreshToggle, navigation} = props
-  console.log('my offer here', offer)
   const {store} = navigationParams
   const storeMethod = new StoreMethods(store)
   const cartObject = Config.getCartObject()
@@ -53,8 +53,6 @@ const OfferDetailBody = (props: Props) => {
     ? {uri: Config.apiUrl + offer.image}
     : Config.images.logoGreyBlue
 
-  let offerQty = null
-  console.log('offer here', offer)
   let allQtys = []
   if (offer.count) {
     for (let i = 1; i <= offer.count; i++) {
@@ -65,55 +63,6 @@ const OfferDetailBody = (props: Props) => {
       })
     }
   }
-  console.log('allQtys', allQtys)
-  offerQty = (
-    <RNPickerSelect
-      placeholder={{
-        label: Config.i18n('selectQty'),
-        value: null
-      }}
-      value={offer_qty}
-      items={allQtys}
-      style={pickerSelectStyles}
-      onValueChange={itemValue => {
-        if (itemValue) {
-          setOfferQty(itemValue)
-        }
-      }}
-      Icon={() => {
-        return <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
-      }}
-    />
-  )
-
-  let lowerBody: JSX.Element | null = null
-  let orderQtyAndPrice = null
-  let notifyBell = null
-
-  lowerBody = (
-    <View style={styles.lowerBodyContainer}>
-      <TouchableOpacity style={[styles.actionBtn]} onPress={() => onBtnPress()}>
-        <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
-          {Config.i18n('addToCart')}
-        </Text>
-      </TouchableOpacity>
-      <View style={{width: 20}} />
-      <TouchableOpacity
-        style={[styles.actionBtn, styles.actionBtnBuy]}
-        onPress={() =>
-          onBtnPress(() => {
-            if (navigationParams.type === 'BROWSE') {
-              navigationParams.navigateToCart()
-            }
-          })
-        }>
-        <Text style={[{textAlign: 'center', color: Styles.colors.pantone299c}]}>
-          {Config.i18n('cartBuyNow')}
-        </Text>
-      </TouchableOpacity>
-    </View>
-  )
-
   let unitText = ''
   const localizedUnitOption = Config.i18nUnitOptions()[
     offer.unit as UnitOptions
@@ -138,12 +87,12 @@ const OfferDetailBody = (props: Props) => {
               </DGText>
             ) : (
               <>
-                <View style={styles.itemPriceLeftWrapper}>
+                <View>
                   <DGText style={styles.itemPriceSale}>
                     {storeMethod.displayPrice(offer.price.sale)}
                   </DGText>
                 </View>
-                <View style={styles.itemPriceRightWrapper}>
+                <View>
                   <DGText style={styles.itemPriceDiscount}>
                     -
                     {displayDiscount(
@@ -159,8 +108,7 @@ const OfferDetailBody = (props: Props) => {
             )}
           </View>
         </View>
-        <TouchableOpacity
-          style={styles.distanceAndAddressWrapper}
+        <DistanceButton
           onPress={() => {
             Analytics.trackEvent('Address clicked from Receipts/Offers', {
               Store: storeMethod.displayName()
@@ -169,23 +117,13 @@ const OfferDetailBody = (props: Props) => {
             Config.newLon = store.location.longitude
             Config.newStoreId = store.id
             navigation.navigate('DamogoNav', {screen: 'StoresMap'})
-          }}>
-          <View style={{width: '50%'}}>
-            <DGText style={styles.storeNameText}>
-              {storeMethod.displayName()}
-            </DGText>
-            <DGText style={styles.postalAddressText}>
-              {store.postalAddress || ''}
-            </DGText>
-          </View>
-          <View style={styles.distanceWrapper}>
-            <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-            <DGText>
-              {storeMethod.getDistance(2)}
-              {Config.i18n('storeDistance')}
-            </DGText>
-          </View>
-        </TouchableOpacity>
+          }}
+          name={storeMethod.displayName()}
+          distance={
+            storeMethod.getDistance(2) + ' ' + Config.i18n('storeDistance')
+          }
+          postalAddress={store.postalAddress || ''}
+        />
       </View>
       <View style={styles.productNameWrapper}>
         <DGText style={styles.productName}>
@@ -197,7 +135,25 @@ const OfferDetailBody = (props: Props) => {
         <DGText style={styles.productDesc}>{offer.description}</DGText>
       ) : null}
       <View style={[styles.mid, Styles.common.dropShadowShallow]}>
-        <View style={styles.midLeft}>{offerQty}</View>
+        <View style={styles.midLeft}>
+          <RNPickerSelect
+            placeholder={{
+              label: Config.i18n('selectQty'),
+              value: null
+            }}
+            value={offer_qty}
+            items={allQtys}
+            style={pickerSelectStyles}
+            onValueChange={itemValue => {
+              if (itemValue) {
+                setOfferQty(itemValue)
+              }
+            }}
+            Icon={() => (
+              <DGText style={pickerSelectStyles.arrow}>{'\uf0dd'}</DGText>
+            )}
+          />
+        </View>
         <View style={styles.midRight}>
           <View style={styles.pickupTextWrapper}>
             <DGText style={styles.pickupText}>
@@ -208,13 +164,37 @@ const OfferDetailBody = (props: Props) => {
                   storeMethod.displayOpeningTime()}
             </DGText>
           </View>
-          {notifyBell}
         </View>
       </View>
       <View style={styles.lower}>
         <View style={styles.lowerBodyWrapper}>
-          {orderQtyAndPrice}
-          {lowerBody}
+          <View style={styles.lowerBodyContainer}>
+            <TouchableOpacity
+              style={[styles.actionBtn]}
+              onPress={() => onBtnPress()}>
+              <Text
+                style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
+                {Config.i18n('addToCart')}
+              </Text>
+            </TouchableOpacity>
+            <View style={{width: 20}} />
+            <TouchableOpacity
+              style={[styles.actionBtn, styles.actionBtnBuy]}
+              onPress={() =>
+                onBtnPress(() => {
+                  if (navigationParams.type === 'BROWSE') {
+                    navigationParams.navigateToCart()
+                  }
+                })
+              }>
+              <Text
+                style={[
+                  {textAlign: 'center', color: Styles.colors.pantone299c}
+                ]}>
+                {Config.i18n('cartBuyNow')}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </View>
@@ -256,13 +236,11 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.lightBlue1,
     borderRadius: 10
   },
-  itemPriceLeftWrapper: {},
   itemPriceSale: {
     marginRight: 5,
     fontSize: 26,
     color: Styles.colors.textWhite
   },
-  itemPriceRightWrapper: {},
   itemPriceDiscount: {
     textAlign: 'right',
     paddingRight: 5,
@@ -272,41 +250,6 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid'
-  },
-  distanceAndAddressWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 10,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderColor: Styles.colors.textInputBorder,
-    borderWidth: 1,
-    borderRadius: 10,
-    // For Android.
-    elevation: 5,
-    borderTopWidth: 0, // Sometimes the drop shadow doesn't show unless there's a border.
-    // For iOS.
-    shadowOffset: {width: 1, height: 1},
-    shadowColor: 'grey',
-    shadowOpacity: 0.5,
-    shadowRadius: 3
-  },
-  distanceWrapper: {
-    flexDirection: 'row',
-    marginLeft: 20
-  },
-  distanceIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    marginRight: 5
-  },
-  storeNameText: {
-    fontSize: 18
-  },
-  postalAddressText: {
-    fontSize: 14,
-    color: Styles.colors.disabledGrey,
-    lineHeight: 18
   },
   mid: {
     flexDirection: 'row',

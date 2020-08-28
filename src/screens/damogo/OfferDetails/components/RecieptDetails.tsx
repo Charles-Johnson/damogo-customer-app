@@ -12,7 +12,7 @@ import RatingModal from 'src/components/RatingModal'
 import QRModal from 'src/components/QRModal'
 import {OfferDetailReceiptParams} from 'src/navigation'
 import ReceiptsDetailBody from './ReceiptsDetailBody'
-import {OfferDetailNavigation} from '../OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from '../OfferDetailsScreen'
 import {WeeklySchedule} from 'src/damogo-models/Store'
 const fullWidth = Dimensions.get('window').width //full width
 

@@ -5,7 +5,7 @@ import Config, {Notification} from 'src/config/Config'
 import ApiConn from 'src/services/ApiConn'
 import {OfferDetailReceiptParams} from 'src/navigation'
 import RecieptDetails from './components/RecieptDetails'
-import {OfferDetailNavigation} from './OfferDetailsOrReceiptScreen'
+import {OfferDetailNavigation} from './OfferDetailsScreen'
 import {WeeklySchedule} from 'src/damogo-models/Store'
 
 type Props = {
@@ -17,7 +17,10 @@ const OfferReceiptContainer = (props: Props) => {
   const {navigationParams} = props
 
   const [displayNotify, setDisplayNotify] = useState(false)
-  const [displayRating, setDisplayRating] = useState(false)
+  const [displayRating, setDisplayRating] = useState(
+    false
+    // () => navigationParams.action === 'REVIEW'
+  )
   const [displayQR, setDisplayQR] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [refreshToggle, setRefreshToggle] = useState(false)
@@ -41,10 +44,6 @@ const OfferReceiptContainer = (props: Props) => {
       'OfferDetail: componentDidMount. navigation',
       navigationParams
     )
-
-    if (navigationParams.action === 'REVIEW') {
-      // showReviewDialog = true
-    }
 
     Config.addNotificationsListener(notificationsUpdatedHandler) // Listen for notifications.
     Config.addCartListener(refreshListener)
