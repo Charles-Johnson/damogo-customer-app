@@ -4,7 +4,4 @@ fragment ReceiptFields on Receipt {
     ...PriceFields
   }
   state
-  store {
-    ...StoreAllFields
-  }
 }

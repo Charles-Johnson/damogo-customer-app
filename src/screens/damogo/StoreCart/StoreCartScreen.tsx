@@ -13,9 +13,13 @@ import {
 } from 'src/services/MidtransPayment'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {
-  StoreAllFieldsFragment
+  StoreAllFieldsFragment,
+  useOrderFromStoreMutation,
+  OrderInput,
+  Kind
   // useOrderFromStoreMutation
 } from 'src/apollo/generated'
+
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
@@ -29,7 +33,8 @@ type Props = {
 }
 const StoreCartScreen = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
-  // const {} = useOrderFromStoreMutation()
+  const [orderFromStore] = useOrderFromStoreMutation()
+
   // const navigationParams = props.route.params
   const receiptCode = useRef('')
   const {navigation, route} = props
@@ -342,19 +347,50 @@ const StoreCartScreen = (props: Props) => {
     thenHandler: (receipt_code: string, storeCart: StoreCartType) => void,
     catchHandler: (e: Error | string) => void
   ) => {
-    if (Config.sessionToken) {
+    const orderDetails: OrderInput[] = Object.keys(storeCart).map(key => ({
+      productId: Number(key),
+      unitCount: storeCart[Number(key)]
+    }))
+    if (Config.sessionToken && Config.profile) {
       // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
       // Config.convertISO8601ToSQLDate does the work.
-      ApiConn.createOrders(
-        (Config.profile && Config.profile.user_id) || 0,
-        store.id || 0,
-        storeCart
-      )
-        .then(receipt_code => {
-          receiptCode.current = receipt_code
-          thenHandler(receipt_code, storeCart)
+      const input = {
+        storeId: store.id,
+        orderDetails,
+        user: {
+          id: Config.profile.user_id,
+          sessionToken: Config.sessionToken,
+          kind: Kind.Customer
+        }
+      }
+      orderFromStore({
+        variables: {
+          input
+        }
+      })
+        .then(({data}) => {
+          console.log('data ', data)
+          if (data) {
+            const {
+              orderFromStore: {receipt, otherError}
+            } = data
+            if (receipt) {
+              receiptCode.current = receipt.code
+              thenHandler(receipt.code, storeCart)
+            } else if (otherError) {
+              catchHandler(otherError)
+            } else {
+              catchHandler({
+                message: 'Please check amount of ordered products',
+                name: 'Error'
+              })
+            }
+          }
         })
-        .catch(catchHandler)
+        .catch(err => {
+          console.log('catched err', err)
+          catchHandler(err)
+        })
     } else {
       Config.promptForLogin(() => {
         navigation.navigate('Login')
@@ -362,6 +398,31 @@ const StoreCartScreen = (props: Props) => {
       setRefreshing(false)
     }
   }
+  // const createOrders = (
+  //   storeCart: StoreCartType,
+  //   thenHandler: (receipt_code: string, storeCart: StoreCartType) => void,
+  //   catchHandler: (e: Error | string) => void
+  // ) => {
+  //   if (Config.sessionToken) {
+  //     // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
+  //     // Config.convertISO8601ToSQLDate does the work.
+  //     ApiConn.createOrders(
+  //       (Config.profile && Config.profile.user_id) || 0,
+  //       store.id || 0,
+  //       storeCart
+  //     )
+  //       .then(receipt_code => {
+  //         receiptCode.current = receipt_code
+  //         thenHandler(receipt_code, storeCart)
+  //       })
+  //       .catch(catchHandler)
+  //   } else {
+  //     Config.promptForLogin(() => {
+  //       navigation.navigate('Login')
+  //     })
+  //     setRefreshing(false)
+  //   }
+  // }
   const buySuccess = (storeCart: StoreCartType) => {
     removeOrderedItems(storeCart)
     Config.log(3, 'OfferDetail: buySuccess.')
