@@ -17,7 +17,6 @@ import {
   useOrderFromStoreMutation,
   OrderInput,
   Kind
-  // useOrderFromStoreMutation
 } from 'src/apollo/generated'
 
 const ADMIN_FEE = 5000
@@ -369,7 +368,6 @@ const StoreCartScreen = (props: Props) => {
         }
       })
         .then(({data}) => {
-          console.log('data ', data)
           if (data) {
             const {
               orderFromStore: {receipt, otherError}
@@ -398,31 +396,7 @@ const StoreCartScreen = (props: Props) => {
       setRefreshing(false)
     }
   }
-  // const createOrders = (
-  //   storeCart: StoreCartType,
-  //   thenHandler: (receipt_code: string, storeCart: StoreCartType) => void,
-  //   catchHandler: (e: Error | string) => void
-  // ) => {
-  //   if (Config.sessionToken) {
-  //     // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
-  //     // Config.convertISO8601ToSQLDate does the work.
-  //     ApiConn.createOrders(
-  //       (Config.profile && Config.profile.user_id) || 0,
-  //       store.id || 0,
-  //       storeCart
-  //     )
-  //       .then(receipt_code => {
-  //         receiptCode.current = receipt_code
-  //         thenHandler(receipt_code, storeCart)
-  //       })
-  //       .catch(catchHandler)
-  //   } else {
-  //     Config.promptForLogin(() => {
-  //       navigation.navigate('Login')
-  //     })
-  //     setRefreshing(false)
-  //   }
-  // }
+
   const buySuccess = (storeCart: StoreCartType) => {
     removeOrderedItems(storeCart)
     Config.log(3, 'OfferDetail: buySuccess.')
