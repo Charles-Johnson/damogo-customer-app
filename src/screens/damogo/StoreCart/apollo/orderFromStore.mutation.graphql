@@ -1,0 +1,12 @@
+mutation orderFromStore($input: OrderFromStoreInput!) {
+  orderFromStore(input: $input) {
+    receipt {
+      ...ReceiptFields
+    }
+    maximallySatifiableOrder {
+      productId
+      unitCount
+    }
+    otherError
+  }
+}
