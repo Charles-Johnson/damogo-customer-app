@@ -18,6 +18,12 @@ import {
   OrderInput,
   Kind
 } from 'src/apollo/generated'
+import {
+  removeItemsFromCart,
+  orderFailAlert,
+  paymentFailureAlert
+} from './helpers'
+// import {gql} from '@apollo/client'
 
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
@@ -31,54 +37,41 @@ type Props = {
   route: StoreCartRoute
 }
 const StoreCartScreen = (props: Props) => {
-  const [refreshing, setRefreshing] = useState(false)
-  const [orderFromStore] = useOrderFromStoreMutation()
-
-  // const navigationParams = props.route.params
-  const receiptCode = useRef('')
   const {navigation, route} = props
   const {
     params: {store, refreshStoreOffers}
   } = route
-  console.log('props', props)
+
+  const [refreshing, setRefreshing] = useState(false)
+  const [orderFromStore] = useOrderFromStoreMutation({
+    // update(cache, {data}) {
+    //   console.log('cache', cache)
+    //   console.log('data', data)
+    //   cache.modify({
+    //     fields: {
+    //       stores(existingStores = []) {
+    //         if (data && data.orderFromStore.receipt) {
+    //           const newStoreRef = cache.writeFragment({
+    //             data: data.orderFromStore.receipt.store,
+    //             fragment: gql`
+    //               fragment StoreUpdate on Store {
+    //                 id
+    //                 type
+    //               }
+    //             `
+    //           })
+    //         }
+    //       }
+    //     }
+    //   })
+    // }
+  })
+  const receiptCode = useRef('')
+
   const storeMethods = new StoreMethods(store)
   const getOffersInCart = (storeCart: StoreCartType) =>
     store.availableOffers.filter(offer => storeCart[offer.productId]) || []
 
-  const removeOrderedItems = (storeCart: StoreCartType) => {
-    let cartObject = Config.getCartObject()
-    const storeCartObject = cartObject[store.id]
-
-    if (storeCartObject) {
-      Object.keys(storeCart).forEach((key: string) => {
-        delete storeCartObject[Number(key)]
-      })
-      if (Object.keys(storeCartObject).length === 0) {
-        delete cartObject[store.id]
-      }
-      Config.setCartObject(cartObject)
-    }
-  }
-  const paymentFailureAlert = () => {
-    Alert.alert(
-      Config.i18n('alertBuyProblemTitle'),
-      Config.i18n('alertBuyProblemText'),
-      [
-        {
-          text: Config.i18n('alertOk'),
-          onPress: () => {
-            Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
-          }
-        }
-      ]
-    )
-  }
-  const orderFailAlert = () => {
-    Alert.alert(
-      'Order failed',
-      'Order was unsuccessful, please check the availability of ordered proudcts'
-    )
-  }
   const onKoreanBuy = (inType: 0 | 1, storeCart: StoreCartType) => {
     setRefreshing(true)
     Analytics.trackEvent('Buy button', {
@@ -139,7 +132,6 @@ const StoreCartScreen = (props: Props) => {
             })
             .catch(error => {
               paymentFailureAlert()
-              refreshOffersAndUpdateNavParam()
               setRefreshing(false)
               Analytics.trackEvent('ERROR', {
                 'onKoreanBuy: createPayment': JSON.stringify(error)
@@ -217,11 +209,9 @@ const StoreCartScreen = (props: Props) => {
    * this will be for orders with price 0 or pilot stores.
    * For determining between dev and prod we have different DB*/
   const onReserveSuccess = (receipt_code: string, storeCart: StoreCartType) => {
-    removeOrderedItems(storeCart)
+    removeItemsFromCart(storeCart, store.id)
     setRefreshing(false)
-    // getOfferDetail() // Get the info again, and refresh display!
 
-    // if (this.navigationParams.type === 'BROWSE') {
     refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
@@ -229,7 +219,6 @@ const StoreCartScreen = (props: Props) => {
       receipt_code,
       previos_route: 'StoreCartScreen'
     })
-    // }
   }
   const reserveButtonPressed = (storeCart: StoreCartType) => {
     setRefreshing(true)
@@ -295,7 +284,6 @@ const StoreCartScreen = (props: Props) => {
     receipt_code: string,
     storeCart: StoreCartType
   ) => {
-    // const damogo_commission = store ? store.damogo_commission : 0.2
     const damogo_commission = 0.2
 
     let cartOffersArray = getOffersInCart(storeCart).map(offer => ({
@@ -351,8 +339,6 @@ const StoreCartScreen = (props: Props) => {
       unitCount: storeCart[Number(key)]
     }))
     if (Config.sessionToken && Config.profile) {
-      // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
-      // Config.convertISO8601ToSQLDate does the work.
       const input = {
         storeId: store.id,
         orderDetails,
@@ -398,7 +384,7 @@ const StoreCartScreen = (props: Props) => {
   }
 
   const buySuccess = (storeCart: StoreCartType) => {
-    removeOrderedItems(storeCart)
+    removeItemsFromCart(storeCart, store.id)
     Config.log(3, 'OfferDetail: buySuccess.')
     Analytics.trackEvent('Buy Success')
     checkFullPaymentAndReload().catch(error => {
@@ -492,9 +478,6 @@ const StoreCartScreen = (props: Props) => {
     })
   }
   const reload = () => {
-    // getOfferDetail() // Get the info again, and refresh display!
-
-    // if (navigationParams.type === 'BROWSE') {
     refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
@@ -502,7 +485,6 @@ const StoreCartScreen = (props: Props) => {
       receipt_code: receiptCode.current,
       previos_route: 'StoreCartScreen'
     })
-    // }
   }
 
   return (
