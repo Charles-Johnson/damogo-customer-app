@@ -32,7 +32,9 @@ local.properties
 
 # node.js
 #
-node_modules
+node_modules/*
+!node_modules/supercluster
+!node_modules/react-native-maps-super-cluster
 npm-debug.log
 yarn-error.log
 
