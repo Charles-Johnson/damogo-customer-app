@@ -33,7 +33,10 @@ export default (
             <DGText style={[styles.text, styles.textPlus]}>Friends</DGText>
           )}
         </View>
-        <DGText style={styles.text} allowFontScaling={false}>
+        <DGText
+          style={styles.text}
+          allowFontScaling={false}
+          avoidKoreanBreak={true}>
           {props.description}
         </DGText>
       </View>
@@ -55,8 +58,8 @@ const styles = StyleSheet.create({
   rightContainer: {
     flex: 2,
     justifyContent: 'flex-start',
-    // backgroundColor: 'red',
-    height: '80%'
+    height: '80%',
+    paddingRight: 20
   },
   image: {
     flex: 1,
@@ -75,8 +78,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 15,
     color: Styles.colors.backgroundWhite,
-    flexWrap: 'wrap',
-    marginRight: 20
+    flexWrap: 'wrap'
     // width: '80%'
   },
   textPlus: {
