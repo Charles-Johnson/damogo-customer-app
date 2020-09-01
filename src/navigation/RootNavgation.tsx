@@ -36,6 +36,7 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
+// import {StatusBar} from 'react-native'
 
 type MainStackRoute =
   | 'Splash'
@@ -67,6 +68,19 @@ const withNotifications = <R extends MainStackRoute>(
   }, []) // replaces componentDidMount and componentWillUnmount
   return component(props)
 }
+// Does work but with a delay, not using atm
+// const withLightStatusBar = <R extends MainStackRoute>(
+//   component: (props: StackScreenProps<R>) => JSX.Element
+// ) => (props: StackScreenProps<R>) => {
+//   useEffect(() => {
+//     StatusBar.setBarStyle('light-content')
+//     return () => {
+//       StatusBar.setBarStyle('dark-content')
+//     }
+//   }) // replaces componentDidMount and componentWillUnmount
+//   return component(props)
+// }
+
 export type MainStackParamList = {
   Splash: {skipCarousel?: boolean}
   Carousel: {}

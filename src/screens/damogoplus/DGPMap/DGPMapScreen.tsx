@@ -33,6 +33,8 @@ import MapPin from 'assets/svgs/map-pin.svg'
 import MapPinEllipse from 'assets/svgs/map-pin-ellipse.svg'
 
 import Geolocation from 'react-native-geolocation-service'
+import {useSafeArea} from 'react-native-safe-area-context'
+import BottomSafeArea from 'src/components/BottomSafeArea'
 
 const {height, width} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -132,30 +134,31 @@ export default class DGPMapScreen extends React.Component<
   map: MapView | null = null
 
   springAnimationUp = () => {
-    Animated.spring(this.state.springAnim, {
-      toValue: -35
-    }).start()
-
-    Animated.timing(this.state.scale, {
-      toValue: 1,
-      duration: 150
-    }).start()
+    Animated.parallel([
+      Animated.spring(this.state.springAnim, {
+        toValue: -35
+      }),
+      Animated.timing(this.state.scale, {
+        toValue: 1,
+        duration: 150
+      })
+    ]).start()
   }
 
   springAnimationDown = () => {
-    Animated.spring(this.state.springAnim, {
-      toValue: 0,
-      friction: 4
-    }).start()
-
-    Animated.timing(this.state.scale, {
-      toValue: 2,
-      duration: 150
-    }).start()
+    Animated.parallel([
+      Animated.spring(this.state.springAnim, {
+        toValue: 0,
+        friction: 4
+      }),
+      Animated.timing(this.state.scale, {
+        toValue: 2,
+        duration: 150
+      })
+    ]).start()
   }
 
   onRegionChange = (region: Region) => {
-    console.log(`new region ${region.latitude}`)
     this.setState(
       prevState => ({
         newRegion: {
@@ -165,11 +168,6 @@ export default class DGPMapScreen extends React.Component<
         }
       }),
       () => {
-        console.log(
-          `On region change: ${this.state.newRegion.latitude}, ${
-            this.state.newRegion.longitude
-          }`
-        )
         if (this.state.newRegion.latitude && this.state.newRegion.longitude) {
           this.fetchAddress(
             this.state.newRegion.latitude,
@@ -206,7 +204,7 @@ export default class DGPMapScreen extends React.Component<
     Alert.alert(
       'Error retrieving address',
       'Please, Provide more detailed address',
-      [{text: 'OK', onPress: () => console.log('OK Pressed')}],
+      [{text: 'OK', onPress: () => {}}],
       {cancelable: false}
     )
   }
@@ -222,7 +220,6 @@ export default class DGPMapScreen extends React.Component<
         .then(response => response.json())
         .then(responseJson => {
           const res = responseJson.results[0].geometry.location
-          console.log('fetch search')
           this.setState({
             searchLat: res.lat,
             searchLon: res.lng,
@@ -231,8 +228,13 @@ export default class DGPMapScreen extends React.Component<
         })
       this.moveToSearchPosition()
     } catch (error) {
-      console.log(error)
-      this.searchAlert()
+      if (error.status === 'ZERO_RESULTS') {
+        // OVER_QUERY_LIMIT
+        //REQUEST_DENIED
+        // INVALID_REQUEST
+        // error_message
+        this.searchAlert()
+      }
     }
   }
 
@@ -299,10 +301,9 @@ export default class DGPMapScreen extends React.Component<
     const dynamicStyle = {
       transform: [{translateY: this.state.springAnim}]
     }
+    // const {bottom: paddingBottom} = useSafeArea()
     return (
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.container}>
+      <>
         <View style={styles.map}>
           <HomeNavHeader
             leftIcon={
@@ -312,7 +313,7 @@ export default class DGPMapScreen extends React.Component<
             }
             leftIconStyle={{left: scaledSize(17)}}
             title={Config.i18n('damogoPlusMapTitle')}
-            isWhiteBg={true}
+            // isWhiteBg={true}
             titleStyle={styles.headerTitle}
             containerStyle={styles.homeNavHeader}
           />
@@ -326,22 +327,21 @@ export default class DGPMapScreen extends React.Component<
             onRegionChangeComplete={this.onRegionChange}
             onRegionChange={this.springAnimationUp}
           />
+          <BottomSafeArea />
           <View style={styles.markerFixed}>
             <Animated.View style={[dynamicStyle, styles.mapPin]}>
               <MapPin />
             </Animated.View>
-            <View>
-              <Animated.View
-                style={[
-                  {transform: [{scale: this.state.scale}]},
-                  styles.mapPinEllipse
-                ]}>
-                <MapPinEllipse />
-              </Animated.View>
-            </View>
+            <Animated.View
+              style={[
+                {transform: [{scale: this.state.scale}]},
+                styles.mapPinEllipse
+              ]}>
+              <MapPinEllipse />
+            </Animated.View>
           </View>
         </View>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={styles.locationButton}
           onPress={() => {
             if (this.state.geolocationProcessing) {
@@ -384,8 +384,9 @@ export default class DGPMapScreen extends React.Component<
             style={styles.applyButton}>
             <DGText style={styles.applyButtonText}>Simpan</DGText>
           </DGButton>
-        </View>
-      </KeyboardAvoidingView>
+        </View> */}
+      </>
+      // </KeyboardAvoidingView>
     )
   }
 }
@@ -404,21 +405,16 @@ const styles = StyleSheet.create({
     top: height / 9
   },
   map: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
-    zIndex: 0,
-    marginTop: 10
+    flex: 1
   },
   markerFixed: {
     left: '50%',
+    // Marker size margins, make sure marker size is always the same size.
     marginLeft: -19,
     marginTop: -48,
+    //
     position: 'absolute',
-    // top: '50%',
-    bottom: '48%',
+    bottom: '50%',
     justifyContent: 'center',
     alignItems: 'center'
   },
@@ -458,7 +454,7 @@ const styles = StyleSheet.create({
     color: 'black'
   },
   locateMe: {
-    fontSize: scaledSize(15),
+    fontSize: scaledSize(12),
     lineHeight: scaledSize(24),
     color: Styles.colors.carouselBackground,
     paddingLeft: scaledSize(15)

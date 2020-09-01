@@ -497,9 +497,9 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   newVersionAvailable: 'A new version is available.',
   updateText: 'Update',
   skipText: 'Skip',
-  locateMe: '',
+  locateMe: 'Find my current location',
   currentLocation: '',
-  damogoPlusMapTitle: ''
+  damogoPlusMapTitle: 'Set location distance'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -988,9 +988,9 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   newVersionAvailable: '새로운 버전이 업데이트 되었습니다.',
   updateText: '업데이트',
   skipText: '건너뛰기',
-  locateMe: '',
+  locateMe: '나의 현재 위치 찾기',
   currentLocation: '',
-  damogoPlusMapTitle: ''
+  damogoPlusMapTitle: '거리 설정하기'
 }
 
 const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
