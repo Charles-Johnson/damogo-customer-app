@@ -23,7 +23,8 @@ import {
   orderFailAlert,
   paymentFailureAlert
 } from './helpers'
-// import {gql} from '@apollo/client'
+
+// import storeFragment from 'src/screens/damogo/StoreOffers/apollo/StoreAll.fragment.graphql'
 
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
@@ -47,23 +48,34 @@ const StoreCartScreen = (props: Props) => {
     // update(cache, {data}) {
     //   console.log('cache', cache)
     //   console.log('data', data)
-    //   cache.modify({
-    //     fields: {
-    //       stores(existingStores = []) {
-    //         if (data && data.orderFromStore.receipt) {
-    //           const newStoreRef = cache.writeFragment({
-    //             data: data.orderFromStore.receipt.store,
-    //             fragment: gql`
-    //               fragment StoreUpdate on Store {
-    //                 id
-    //                 type
-    //               }
-    //             `
-    //           })
+    //   console.log('storeFragment', storeFragment)
+    //   if (
+    //     data &&
+    //     data.orderFromStore.receipt &&
+    //     data.orderFromStore.receipt.store
+    //   ) {
+    //     const {store: storeUpdated} = data.orderFromStore.receipt
+    //     cache.modify({
+    //       id: cache.identify(storeUpdated),
+    //       fields: {
+    //         name(cachedName) {
+    //           console.log('cachedName', cachedName)
+    //           cachedName.latin = 'EXAMPLE CHANGED'
+    //           return cachedName
+    //         },
+    //         availableOffers(offerAv) {
+    //           console.log('offerAv', offerAv)
+    //           offerAv = []
+    //           return offerAv
+    //         },
+    //         availableOfferStats(cachedStats) {
+    //           console.log('cachedStats', cachedStats)
+    //           cachedStats = {}
+    //           return cachedStats
     //         }
     //       }
-    //     }
-    //   })
+    //     })
+    //   }
     // }
   })
   const receiptCode = useRef('')
