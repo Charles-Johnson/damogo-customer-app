@@ -387,7 +387,7 @@ export default class StoreMap extends React.Component<
       }>
     ) => void
   ) => {
-    // console.log('current map status', this.map)
+    console.log('current marker', cluster)
     return cluster.numOffers === 0 ? (
       <Marker
         identifier={`cluster-${cluster.clusterId}`}
@@ -405,7 +405,11 @@ export default class StoreMap extends React.Component<
         <View
           style={[
             styles.clusterContainer,
-            cluster.numOffers > 100 ? styles.clusterBig : styles.clusterSmall
+            cluster.numOffers > 999
+              ? styles.clusterHuge
+              : cluster.numOffers > 100
+              ? styles.clusterBig
+              : styles.clusterSmall
           ]}>
           <Text style={styles.clusterText}>{cluster.numOffers}</Text>
         </View>
@@ -583,6 +587,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderColor: Styles.colors.backgroundWhite,
     backgroundColor: Styles.colors.midGrey2
+  },
+  clusterHuge: {
+    width: 77,
+    height: 77,
+    borderRadius: 77
   },
   clusterBig: {
     width: 55,
