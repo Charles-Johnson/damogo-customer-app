@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     flex: 2,
     justifyContent: 'flex-start',
     height: '80%',
-    paddingRight: 20
+    paddingRight: 15
   },
   image: {
     flex: 1,
@@ -79,7 +79,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: Styles.colors.backgroundWhite,
     flexWrap: 'wrap'
-    // width: '80%'
   },
   textPlus: {
     fontSize: 25
