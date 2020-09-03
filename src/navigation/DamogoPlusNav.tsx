@@ -11,11 +11,13 @@ import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
 import MessagesScreen from 'src/screens/damogoplus/Messages'
 import ItemsListScreen from 'src/screens/damogoplus/ItemsList'
 
-import FreeItemsIcon from 'src/components/svg/FreeItemsIcon'
-import PaidItemsIcon from 'src/components/svg/PaidItemIcon'
-import MessageIcon from 'src/components/svg/MessageIcon'
-import ListItemIcon from 'src/components/svg/ListItemIcon'
-import ShareItemsIcon from 'src/components/svg/ShareItemsIcon'
+import {
+  FreeItemsIcon,
+  PaidItemsIcon,
+  MessageIcon,
+  ListItemIcon,
+  ShareItemsIcon
+} from 'src/components/svg/bottomnav'
 
 export type DamogoPlusTabNavParamList = {
   FreeItemsScreen: {}
@@ -24,6 +26,9 @@ export type DamogoPlusTabNavParamList = {
   MessagesScreen: {}
   ItemsListScreen: {}
 }
+
+const {activeIcon, inActiveIcon} = Styles.common.icons
+
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 
 const DamogoPlusNav = () => (
@@ -43,14 +48,14 @@ const DamogoPlusNav = () => (
           case 'FreeItemsScreen':
             return (
               <>
-                <FreeItemsIcon fill={focused ? '' : '#AAA'} />
+                <FreeItemsIcon fill={focused ? activeIcon : inActiveIcon} />
                 <Text style={getStyle(color)}>Gratis</Text>
               </>
             )
           case 'PaidItemsScreen':
             return (
               <>
-                <PaidItemsIcon fill={focused ? '' : '#AAA'} />
+                <PaidItemsIcon fill={focused ? activeIcon : inActiveIcon} />
                 <Text style={getStyle(color)}>Berbayar</Text>
               </>
             )
@@ -64,14 +69,14 @@ const DamogoPlusNav = () => (
           case 'MessagesScreen':
             return (
               <>
-                <MessageIcon fill={focused ? '' : '#AAA'} />
+                <MessageIcon fill={focused ? activeIcon : inActiveIcon} />
                 <Text style={getStyle(color)}>Obrolan</Text>
               </>
             )
           case 'ItemsListScreen':
             return (
               <>
-                <ListItemIcon fill={focused ? '' : '#AAA'} />
+                <ListItemIcon fill={focused ? activeIcon : inActiveIcon} />
                 <Text style={getStyle(color)}>Daftar</Text>
               </>
             )
@@ -96,7 +101,6 @@ const getStyle = (color: string): TextStyle => ({
 const styles = StyleSheet.create({
   shareItemContainer: {
     alignItems: 'center',
-    transform: [{translateY: -17}]
-    // backgroundColor: ''
+    transform: [{translateY: -16}]
   }
 })
