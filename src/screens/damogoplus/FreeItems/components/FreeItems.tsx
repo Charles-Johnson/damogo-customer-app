@@ -3,13 +3,14 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 
 import MainHeader from 'src/components/MainHeader'
-import {View, StyleSheet, ScrollView} from 'react-native'
+import {View, StyleSheet} from 'react-native'
 
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
 import {FakeDataObject, FreeItemsScreenNavigation} from '../FreeItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
 import SplitBackground from 'src/components/SplitBackground'
 import FoodNonfoodSelect from 'src/components/FoodNonfoodSelect'
+import DGText from 'src/damogo-ui/DGText'
 
 type Props = {
   data: FakeDataObject[]
@@ -30,7 +31,7 @@ const FreeItems = ({data, navigation}: Props) => {
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
       />
-      <ScrollView style={{width: '100%'}}>
+      <View style={{width: '100%'}}>
         <SplitBackground
           topBgColor={Styles.colors.medBlue1}
           bottomBgColor={Styles.colors.lightGreyBackground}
@@ -41,8 +42,9 @@ const FreeItems = ({data, navigation}: Props) => {
             setFoodCategory={setFoodCategory}
           />
         </SplitBackground>
-        <ItemsFlatlist data={data} innerContentWidth={'92%'} />
-      </ScrollView>
+      </View>
+      <DGText style={styles.mainTitle}>Pilih kategori</DGText>
+      <ItemsFlatlist data={data} innerContentWidth={'92%'} />
     </View>
   )
 }
@@ -50,7 +52,13 @@ export default FreeItems
 
 const styles = StyleSheet.create({
   mainContainer: {
-    // backgroundColor: '#4B4B4B'
     backgroundColor: Styles.colors.lightGreyBackground
+  },
+  mainTitle: {
+    fontWeight: '600',
+    fontSize: 18,
+    lineHeight: 24,
+    marginVertical: 10,
+    width: '92%'
   }
 })

@@ -3,7 +3,7 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 
 import MainHeader from 'src/components/MainHeader'
-import {View, StyleSheet, ScrollView} from 'react-native'
+import {View, StyleSheet} from 'react-native'
 import ItemsCategory, {CategoryObject} from 'src/components/ItemsCategory'
 
 import Cosmetic from 'assets/svgs/cat-cosmetic.svg'
@@ -53,7 +53,7 @@ const PaidItems = ({data, navigation}: Props) => {
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
       />
-      <ScrollView style={{width: '100%'}}>
+      <View style={{width: '100%'}}>
         <SplitBackground
           topBgColor={Styles.colors.medBlue1}
           bottomBgColor={Styles.colors.lightGreyBackground}
@@ -75,8 +75,24 @@ const PaidItems = ({data, navigation}: Props) => {
             setActiveCategory={setActiveCategory}
           />
         </SplitBackground>
-        <ItemsFlatlist data={data} innerContentWidth={'92%'} />
-      </ScrollView>
+      </View>
+      <ItemsFlatlist
+        data={data}
+        innerContentWidth={'92%'}
+        // renderHeader={() => (
+        //   <SplitBackground
+        //     topBgColor={Styles.colors.lightGreyBackground}
+        //     bottomBgColor={Styles.colors.lightGreyBackground}
+        //     innerContentWidth="100%"
+        //     containerStyle={{marginBottom: 10, marginTop: 10}}>
+        //     <ItemsCategory
+        //       categories={categories}
+        //       activeCategory={activeCategory}
+        //       setActiveCategory={setActiveCategory}
+        //     />
+        //   </SplitBackground>
+        // )}
+      />
     </View>
   )
 }
