@@ -250,6 +250,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
               <Facebook onDone={this.navigateToHomeNav} />
               <Google onDone={this.navigateToHomeNav} /> */}
               <Disclaimer
+                wrapperStyle={{position: 'absolute', bottom: height / 10}}
                 textStyle={{fontFamily: Styles.fonts.mainFontRegular}}
                 localizedDisclaimer={Config.i18n('phoneLoginAgreement')}
                 termsHandler={() => this.documentsHandler('TC')}
