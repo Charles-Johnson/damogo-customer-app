@@ -2,7 +2,6 @@ import React from 'react'
 import {TouchableOpacity, StyleSheet, View, ViewStyle} from 'react-native'
 import BackIcon from '../../assets/svgs/arrow-left.svg'
 
-import Styles from '../config/Styles'
 type Props = {
   navigation: {
     goBack: () => void
