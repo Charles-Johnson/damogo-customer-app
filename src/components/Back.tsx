@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     margin: 20,
     marginBottom: 0
   },
-  headerText: {
+  textCreamyWhite: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
     color: Styles.colors.medBlue1,

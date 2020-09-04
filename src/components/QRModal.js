@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Styles.colors.whiteOverlay,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   titleWrapper: {
     // marginTop: 20,
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   titleText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 25,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   descWrapper: {
     marginTop: 10
@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
   qrWrapper: {
     height: 275,
     width: '100%',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     marginVertical: 20,
     padding: 20
   },

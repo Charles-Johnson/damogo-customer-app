@@ -57,7 +57,7 @@ export default (props: Props) => {
       <View
         style={{
           paddingTop,
-          backgroundColor: Styles.colors.backgroundWhite
+          backgroundColor: Styles.colors.bgCreamyWhite
         }}
       />
       <ScrollView
@@ -183,7 +183,7 @@ export default (props: Props) => {
       <View
         style={{
           paddingBottom,
-          backgroundColor: Styles.colors.backgroundWhite
+          backgroundColor: Styles.colors.bgCreamyWhite
         }}
       />
     </>
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.pantone299c
   },
   damogo: {
-    backgroundColor: Styles.colors.backgroundOrange
+    backgroundColor: Styles.colors.midOrange
   },
   // Button
   buttonContainer: {
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 15
   },
   buttonRightText: {
-    color: Styles.colors.backgroundWhite,
+    color: Styles.colors.bgCreamyWhite,
     fontWeight: '500'
   },
   /// News

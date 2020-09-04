@@ -1,5 +1,5 @@
 import React from 'react'
-import {Text, TouchableOpacity} from 'react-native'
+import {Text, TouchableOpacity, StyleSheet} from 'react-native'
 
 import Styles from '../config/Styles'
 
@@ -14,25 +14,50 @@ export default class FilterButton extends React.Component {
 
     // If the current state processed is a displayed state.
     if (this.props.enabled) {
-      enabledFilter = Styles.common.filterToggleEnabled
-      enabledFilterClose = Styles.common.filterToggleEnabledClose
+      enabledFilter = styles.filterToggleEnabled
+      enabledFilterClose = styles.filterToggleEnabledClose
       closeIcon = 'X'
     }
 
     // return the JSX snippet!
     return (
       <TouchableOpacity
-        style={[
-          Styles.common.filterToggle,
-          this.props.custStyle,
-          enabledFilter
-        ]}
+        style={[styles.filterToggle, this.props.custStyle, enabledFilter]}
         onPress={() => this.props.onPress(this.props.value)}>
-        <Text style={[Styles.common.filterToggleClose, enabledFilterClose]}>
+        <Text style={[styles.filterToggleClose, enabledFilterClose]}>
           {closeIcon}
         </Text>
-        <Text style={Styles.common.filterToggleText}>{this.props.value}</Text>
+        <Text style={styles.filterToggleText}>{this.props.value}</Text>
       </TouchableOpacity>
     )
   }
 }
+
+const styles = StyleSheet.create({
+  filterToggle: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    width: 100,
+    height: 30,
+    backgroundColor: Styles.colors.disabledGrey,
+    borderRadius: 20
+  },
+  filterToggleClose: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: 12,
+    color: Styles.colors.disabledGreyClose,
+    marginHorizontal: 8
+  },
+  filterToggleText: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: 12,
+    color: Styles.colors.textCreamyWhite
+  },
+  filterToggleEnabled: {
+    backgroundColor: Styles.colors.enabledBlue
+  },
+  filterToggleEnabledClose: {
+    color: Styles.colors.enabledBlueClose
+  }
+})

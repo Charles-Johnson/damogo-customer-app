@@ -15,7 +15,7 @@ export default (props: {
 const styles = StyleSheet.create({
   card: {
     marginBottom: 8,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
     // shadowColor: Styles.colors.darkGrey,
     // shadowOffset: {
     //   width: 0,

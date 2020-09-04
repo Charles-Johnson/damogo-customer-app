@@ -122,7 +122,7 @@ const Header = <
 export default Header
 const styles = StyleSheet.create({
   centerTitleStyle: {
-    color: Styles.colors.headerText,
+    color: Styles.colors.textCreamyWhite,
     fontSize: 20,
     flex: 1,
     textAlign: 'center'

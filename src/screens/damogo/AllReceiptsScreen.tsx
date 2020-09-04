@@ -248,7 +248,7 @@ export default class AllReceipts extends React.Component<Props, State> {
               style={{
                 fontFamily: Styles.fonts.awesomeSolid,
                 fontSize: 25,
-                color: Styles.colors.headerText,
+                color: Styles.colors.textCreamyWhite,
                 marginHorizontal: 5
               }}
               onPress={() => {
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     // padding: 5,
     margin: 5,
     padding: 5,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
     // backgroundColor: 'pink',
   },
   itemLeftWrapper: {flexBasis: '25%'},

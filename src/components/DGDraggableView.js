@@ -276,7 +276,7 @@ var styles = StyleSheet.create({
     // width: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.whiteOverlay
+    backgroundColor: Styles.colors.bgCreamyWhite
     // backgroundColor: 'cyan',
   },
   drawer: {
@@ -286,7 +286,7 @@ var styles = StyleSheet.create({
     // position: 'absolute',
     // zIndex: 500,
     // backgroundColor: 'blue',
-    // backgroundColor: Styles.colors.backgroundWhite,
+    // backgroundColor: Styles.colors.bgCreamyWhite,
   },
   toggleButtonWrapper: {
     width: 180,

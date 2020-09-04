@@ -89,7 +89,7 @@ export default LocationDistance
 const styles = StyleSheet.create({
   container: {justifyContent: 'space-between', flex: 1},
   content: {
-    backgroundColor: Styles.colors.background.lightGreyBackground,
+    backgroundColor: Styles.colors.background.lightGreyBG,
     paddingTop: 10
   },
   mainTitle: {paddingLeft: 20, paddingBottom: 10, backgroundColor: 'white'},

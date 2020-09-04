@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   },
   floatButton: {
     position: 'absolute',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     width: 45,
     height: 45,
     borderRadius: 22.5,

@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     // marginHorizontal: 15
   },
   actionBtn: {
-    backgroundColor: Styles.colors.background.lightGreyBackground,
+    backgroundColor: Styles.colors.background.lightGreyBG,
     width: 84,
     height: 40,
     borderRadius: 100

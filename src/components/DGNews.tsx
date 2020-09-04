@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     overflow: 'hidden',
     marginRight: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 0.75,
     borderColor: Styles.colors.lightGrey
   },
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 15,
     lineHeight: 24
-    // color: Styles.colors.backgroundWhite
+    // color: Styles.colors.bgCreamyWhite
   },
   description: {
     fontSize: 14,

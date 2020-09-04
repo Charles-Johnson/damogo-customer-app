@@ -32,7 +32,7 @@ export default function ProviderButton({
       style={[
         styles.button,
         style,
-        {backgroundColor: Styles.colors.backgroundWhite}
+        {backgroundColor: Styles.colors.bgCreamyWhite}
       ]}
       onPress={() => onPress()}>
       {!loading ? (
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     height: scaledSize(36, {maxDiff: 5}),
     borderRadius: 3,
     width: '90%',

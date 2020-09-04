@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   },
   optionsContainer: {
     width: '80%',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     alignItems: 'center',
     borderRadius: 10
   },
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     height: 210,
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.backgroundWhite,
+    // backgroundColor: Styles.colors.bgCreamyWhite,
   },
   pic: {
     height: 200,
@@ -300,11 +300,11 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 30,
     marginRight: 10
-    // color: Styles.colors.textWhite,
+    // color: Styles.colors.textCreamyWhite,
   },
   offerTotalText: {
     fontSize: 18,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
 
   timesWrapper: {
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     // backgroundColor: 'blue',
     marginBottom: 10
   },
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   itemWrapper: {
     margin: 5,
     padding: 5,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   itemDisabledWrapper: {
     position: 'absolute',
@@ -437,7 +437,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     padding: 5
   },
@@ -491,7 +491,7 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 20,
     // color: Styles.colors.textBlue,
-    color: Styles.colors.pricesColor2
+    color: Styles.colors.pricesColor
   },
   itemPriceRightWrapper: {
     // borderWidth: 1, borderColor: 'green',

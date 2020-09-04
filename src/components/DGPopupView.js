@@ -133,8 +133,8 @@ var styles = StyleSheet.create({
     // alignItems: 'center',
     // borderWidth: 0.5,
     // borderColor: Styles.colors.darkGrey,
-    // backgroundColor: Styles.colors.backgroundBlue,
-    backgroundColor: Styles.colors.whiteOverlay
+    // backgroundColor: Styles.colors.bgBlue,
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   toggleButtonWrapper: {
     width: 180,
@@ -144,7 +144,7 @@ var styles = StyleSheet.create({
   // toggleButtonIcon: {
   //     fontFamily: Styles.fonts.awesomeSolid,
   //     fontSize: 20,
-  //     color: Styles.colors.textWhite,
+  //     color: Styles.colors.textCreamyWhite,
   // },
   drawer: {
     flex: 1
@@ -154,6 +154,6 @@ var styles = StyleSheet.create({
     // bottom: 0,
     // zIndex: 500,
     // backgroundColor: 'blue',
-    // backgroundColor: Styles.colors.backgroundWhite,
+    // backgroundColor: Styles.colors.bgCreamyWhite,
   }
 })

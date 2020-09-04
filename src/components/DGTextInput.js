@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Styles.colors.textInputBackground,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: Styles.colors.textInputBorder,

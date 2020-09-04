@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
     height: 200,
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.backgroundBlue,
+    // backgroundColor: Styles.colors.bgBlue,
     // borderWidth: 1, borderColor: 'red',
   },
   avatarPic: {
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     paddingHorizontal: 20,
-    backgroundColor: Styles.colors.profileOverlay
+    backgroundColor: Styles.colors.bgBlue
     // backgroundColor: 'rgba(0, 255, 0, 0.75)',
     // borderWidth: 1, borderColor: 'red',
   },
@@ -331,12 +331,12 @@ const styles = StyleSheet.create({
   profileName: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 22,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
     // borderWidth: 1, borderColor: 'green',
   },
   profileOthers: {
     fontSize: 14,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   profileOpenWrapper: {
     // width: '100%',
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
   profileEditIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 16,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   drawerAllItemsWrapper: {
     flex: 1,
@@ -382,11 +382,11 @@ const styles = StyleSheet.create({
   drawerItemIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 15,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   drawerItemText: {
     // fontSize: 18,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textCreamyWhite,
     marginLeft: 20
   },
   linkDrawers: {
@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   linkDrawersTitle: {
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textCreamyWhite,
     marginRight: 20
   },
   snsLinkWrapper: {
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   snsLink: {
     fontFamily: Styles.fonts.awesomeBrands,
     fontSize: 30,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   lowerDrawers: {
     flex: 1,

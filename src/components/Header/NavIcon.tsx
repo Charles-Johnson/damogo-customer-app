@@ -60,7 +60,7 @@ const NavIcon = (props: Props) => {
       <DGText
         style={[
           styles.inIconText,
-          {color: iconColor || Styles.colors.headerText}
+          {color: iconColor || Styles.colors.textCreamyWhite}
         ]}>
         {inIcon}
       </DGText>
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   inIconText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.headerText
+    color: Styles.colors.textCreamyWhite
   },
   iconBtn: {
     height: '100%',

@@ -292,7 +292,7 @@ const AllFavorites = (props: {
             style={{
               fontFamily: Styles.fonts.awesomeSolid,
               fontSize: 25,
-              color: Styles.colors.headerText,
+              color: Styles.colors.textCreamyWhite,
               marginHorizontal: 5
             }}
             onPress={() => {
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     margin: 5,
     padding: 5,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   itemPic: {},
   itemRightWrapper: {

@@ -120,7 +120,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
       textAnchor="middle"
       x="18"
       y="24"
-      fill={Styles.colors.textWhite}
+      fill={Styles.colors.textCreamyWhite}
       fontSize="18"
       fontFamily={Styles.fonts.mainFontRegular}>
       {numberOffers}
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderColor: Styles.colors.textBlue,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   clusterBig: {
     width: 44,
@@ -568,8 +568,8 @@ const styles = StyleSheet.create({
     // paddingHorizontal: 5,
     // width: '100%',
     // backgroundColor: 'yellow',
-    // backgroundColor: Styles.colors.backgroundWhite,
-    backgroundColor: Styles.colors.whiteOverlay
+    // backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
 
   gapWrapper: {
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     marginHorizontal: 5,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
     // backgroundColor: 'pink',
   },
   itemOverlay: {
@@ -597,7 +597,7 @@ const styles = StyleSheet.create({
     right: 0,
     borderRadius: 10,
     zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay
+    backgroundColor: Styles.colors.bgCreamyWhite
     // borderBottomRightRadius: 10,
   },
   itemDetailsWrapper: {
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 16,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
     // backgroundColor: 'yellow',
   },
   itemTextFocused: {
@@ -651,21 +651,21 @@ const styles = StyleSheet.create({
   itemDistance: {
     // fontFamily: Styles.fonts.mainFontBold,
     fontSize: 14,
-    color: Styles.colors.midGrey2,
+    color: Styles.colors.midGrey,
     // marginTop: 30,
     textAlign: 'center'
   },
   itemOfferQtyIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 10,
-    color: Styles.colors.midGrey2,
+    color: Styles.colors.midGrey,
     paddingTop: 3,
     marginLeft: 10,
     marginRight: 5
   },
   itemOfferQty: {
     fontSize: 14,
-    color: Styles.colors.midGrey2
+    color: Styles.colors.midGrey
   },
   itemNoneWrapper: {
     marginTop: 5,
@@ -673,7 +673,7 @@ const styles = StyleSheet.create({
   },
   itemNoneText: {
     fontSize: 18,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textCreamyWhite,
     textAlign: 'center'
   },
   itemPriceWrapper: {
@@ -682,15 +682,15 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontSize: 18,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   itemPriceDiscount: {
     fontSize: 12,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   itemPriceOriginal: {
     fontSize: 14,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   itemPicWrapper: {
     flex: 3,
@@ -735,7 +735,7 @@ const styles = StyleSheet.create({
   pinMarkerText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 14,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   pinMarkerIcon: {
     width: 35,
@@ -747,7 +747,7 @@ const styles = StyleSheet.create({
     // left: 10,
     textAlign: 'center',
     paddingRight: 7,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textCreamyWhite,
     fontSize: 14
   },
   pinMarkerNoOffersIcon: {
@@ -779,13 +779,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     alignItems: 'center'
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.backgroundBlue,
+    color: Styles.colors.bgBlue,
     fontSize: 20
   }
 })

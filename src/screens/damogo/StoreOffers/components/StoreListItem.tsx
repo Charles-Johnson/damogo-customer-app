@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   itemWrapper: {
     margin: 5,
     padding: 5,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   itemPicSoldoutWrapper: {
     alignSelf: 'flex-start',
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     padding: 5
   }

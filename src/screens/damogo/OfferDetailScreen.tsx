@@ -404,7 +404,10 @@ class OfferDetail extends React.Component<Props, State> {
         <TouchableOpacity
           style={[styles.actionBtn]}
           onPress={() => onBtnPress()}>
-          <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
+          <Text
+            style={[
+              {textAlign: 'center', color: Styles.colors.textCreamyWhite}
+            ]}>
             {Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
@@ -909,7 +912,7 @@ class OfferDetail extends React.Component<Props, State> {
         {ratingModal}
         {qrModal}
         <Header
-          titleStyle={styles.headerText as TextStyle}
+          titleStyle={styles.textCreamyWhite as TextStyle}
           left="back"
           //@ts-ignore
           right={
@@ -938,7 +941,7 @@ const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
   },
-  headerText: {
+  textCreamyWhite: {
     fontSize: 20
   },
   upper: {
@@ -986,7 +989,7 @@ const styles = StyleSheet.create({
   itemPriceSale: {
     marginRight: 5,
     fontSize: 26,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   itemPriceRightWrapper: {},
   itemPriceDiscount: {
@@ -1069,7 +1072,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
     // backgroundColor: 'blue',
   },
   midLeft: {
@@ -1184,7 +1187,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     position: 'absolute',
     top: 5,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     width: 80,
     textAlign: 'center',
     fontWeight: 'bold'
@@ -1241,11 +1244,11 @@ const styles = StyleSheet.create({
   },
   lowerBodyPickedUpTitle: {
     fontSize: 50,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   lowerBodyPickedUpText: {
     fontSize: 14,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textCreamyWhite,
     textAlign: 'center'
   },
   lowerBodyQRButton: {
@@ -1303,7 +1306,7 @@ const styles = StyleSheet.create({
     flexBasis: '40%'
   },
   actionBtnBuy: {
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 1,
     borderColor: Styles.colors.pantone299c
   }

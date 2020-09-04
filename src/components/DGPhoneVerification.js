@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   //   padding: 7
   // },
   textInputsDisabled: {
-    color: Styles.colors.midGrey1
+    color: Styles.colors.midGreyText
   },
   loginButton: {
     // marginTop: height / 20,
@@ -421,10 +421,10 @@ const styles = StyleSheet.create({
   loginButtonText: {
     fontSize: scaledSize(15, {maxDiff: 2}),
     fontWeight: 'normal',
-    color: Styles.colors.textWhite
+    color: Styles.colors.textCreamyWhite
   },
   loginButtonDisabled: {
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderColor: Styles.colors.midGrey5,
     borderWidth: 1,
     color: Styles.colors.midGrey5

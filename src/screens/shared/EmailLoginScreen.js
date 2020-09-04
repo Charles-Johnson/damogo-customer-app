@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   mainContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   loginSection: {
     justifyContent: 'center',
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     width: '80%',
     marginTop: 10,
     marginBottom: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 1,
     borderColor: Styles.colors.textBlue
   },

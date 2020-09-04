@@ -1,4 +1,4 @@
-import {ViewStyle, Dimensions} from 'react-native'
+import {ViewStyle, Dimensions, TextStyle} from 'react-native'
 const {height} = Dimensions.get('window')
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
@@ -19,15 +19,12 @@ const colors = {
   medBlue2: '#0075bf',
   darkBlue1: '#006db6',
   darkBlue2: '#032e47',
-  greyBlue: '#748b9b',
   brightRed: '#ff3434',
-  brightWhite1: '#ffffff',
-  brightWhite2: '#fafafa',
+  white: '#ffffff',
   lightGrey: '#e8e5e5',
   lightGrey2: '#e8e8e8',
   lightGrey3: '#d8d8d8',
-  midGrey1: '#dbd6d1',
-  midGrey2: '#c4c4c4',
+  midGrey: '#c4c4c4',
   midGrey3: '#a9a9a9',
   midGrey4: '#bbbbbb',
   midGrey5: '#aaaaaa',
@@ -35,57 +32,28 @@ const colors = {
   midOrange: '#ffae38',
 
   // Basic common colors.
-  backgroundOrange: '#ffae38',
-  backgroundBlue: '#0093d7',
-  backgroundWhite: '#fafafa',
-  textBlue: '#0093d7',
-  textRed: '#ff2e50',
-  textGrey: '#777777',
-  textDark: '#2f2f2f',
-  textWhite: '#fafafa',
+  bgBlue: '#0093d7',
+  bgCreamyWhite: '#fafafa',
   separatorGrey: '#dbd6d1',
   disabledGrey: '#c4c4c4',
   disabledGreyClose: '#e8e5e5',
   enabledBlue: '#0075bf',
   enabledBlueClose: '#032e47',
-  textInputBackground: '#fafafa',
+
+  // text
+  textBlue: '#0093d7',
+  textRed: '#ff2e50',
+  textGrey: '#777777',
+  textDark: '#2f2f2f',
+  textCreamyWhite: '#fafafa',
+
+  //text input
   textInputBorder: '#c4c4c4',
   textInputPlaceholder: '#a9a9a9',
-  textInputInvalid: '#ff3434',
-  modalBackground: '#000000',
-  profileOverlay: '#0093d7',
-  whiteOverlay: '#fafafa',
+
   carouselBackground: '#15b9ff',
-  headerBackground: '#0093d7',
-  statusBarColor: '#3CC5FF',
-  headerText: '#fafafa',
-  footerBackground: '#0093d7',
-  footerText: '#fafafa',
-  footerTextAccent: '#0075bf',
-  pricesColor: 'greenyellow',
-  pricesColor2: '#ff3434',
+  pricesColor: '#ff3434',
   circle: '#d8f3ff'
-}
-
-const mainBody: ViewStyle = {
-  paddingBottom: 20,
-  flex: 1,
-  justifyContent: 'flex-start',
-  alignItems: 'center',
-  width: '100%'
-}
-
-const mainContainer: ViewStyle = {
-  flex: 1,
-  alignItems: 'center',
-  backgroundColor: colors.backgroundWhite,
-  width: '100%'
-}
-
-const itemPic: ViewStyle = {
-  height: 65,
-  width: 100,
-  alignSelf: 'center'
 }
 
 // Shared styles.
@@ -101,21 +69,12 @@ class Styles {
   colors = {
     ...colors, // Repeated in the exported class object for access by other components.
     text: {
-      generalTextColor: colors.textWhite,
-      buttonTextColor: colors.brightWhite1,
-      dialogTextColor: colors.textWhite,
-      splashTextColor: colors.midGrey1,
+      buttonTextColor: colors.white,
       midGreyText: colors.midGrey5
     },
     background: {
-      listItemBackground: colors.backgroundWhite,
-      listItemSeparator: colors.midGrey3,
-      generalBackground: colors.backgroundWhite,
-      buttonBackground: colors.backgroundBlue,
-      dialogBackground: colors.darkBlue1,
-      adBackground: colors.backgroundWhite,
-      splashBackground: colors.backgroundWhite,
-      lightGreyBackground: colors.lightGrey3
+      buttonBackground: colors.bgBlue,
+      lightGreyBG: colors.lightGrey3
     },
     icons: {
       activeIcon: '#15b9ff',
@@ -125,8 +84,24 @@ class Styles {
   }
 
   common = {
-    mainContainer,
-    mainBody,
+    mainContainer: {
+      flex: 1,
+      alignItems: 'center',
+      backgroundColor: colors.bgCreamyWhite,
+      width: '100%'
+    } as ViewStyle,
+    mainBody: {
+      paddingBottom: 20,
+      flex: 1,
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      width: '100%'
+    } as ViewStyle,
+    itemPic: {
+      height: 65,
+      width: 100,
+      alignSelf: 'center'
+    } as ViewStyle,
     innerContentWidth: '90%',
     mainTitle: {
       justifyContent: 'flex-start',
@@ -135,14 +110,13 @@ class Styles {
       fontSize: height / 30,
       lineHeight: height / 20,
       fontWeight: 'bold'
-    },
+    } as TextStyle,
     subTitle: {
       fontWeight: 'normal',
       fontSize: 15,
       color: colors.textGrey,
       paddingBottom: height / 20
-    },
-    itemPic,
+    } as TextStyle,
     dropShadow: {
       // For Android.
       elevation: 20,
@@ -165,39 +139,6 @@ class Styles {
       shadowOpacity: 0.5,
       backgroundColor: 'white',
       shadowRadius: 3
-    },
-    filterToggle: {
-      flexDirection: 'row',
-      justifyContent: 'flex-start',
-      alignItems: 'center',
-      width: 100,
-      height: 30,
-      backgroundColor: colors.disabledGrey,
-      borderRadius: 20
-    },
-    filterToggleClose: {
-      fontFamily: fonts.mainFontRegular,
-      fontSize: 12,
-      color: colors.disabledGreyClose,
-      marginHorizontal: 8
-    },
-    filterToggleText: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 12,
-      color: colors.textWhite
-    },
-    filterToggleEnabled: {
-      backgroundColor: colors.enabledBlue
-    },
-    filterToggleEnabledClose: {
-      color: colors.enabledBlueClose
-    },
-    textInput: {
-      fontFamily: fonts.mainFontRegular,
-      fontSize: 18,
-      width: '90%',
-      borderRadius: 5,
-      padding: 7
     }
   }
 }

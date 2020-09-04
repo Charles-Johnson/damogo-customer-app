@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   inIconStyle: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.headerText
+    color: Styles.colors.textCreamyWhite
   },
   iconBtnStyle: {
     height: '100%',
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   centerTitleStyle: {
-    color: Styles.colors.headerText,
+    color: Styles.colors.textCreamyWhite,
     fontSize: 20,
     flex: 1,
     textAlign: 'center'

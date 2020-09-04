@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     textAlign: 'center',
     flexDirection: 'row',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderRadius: 5,
     paddingHorizontal: 6,
     paddingVertical: 3
