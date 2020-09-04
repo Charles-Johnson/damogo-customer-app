@@ -208,7 +208,7 @@ export default class AllStoresListOld extends React.Component<{
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: 'rgb(240, 255, 255)'
+    backgroundColor: '#f0ffff'
   },
   mainBody: {
     padding: 3,

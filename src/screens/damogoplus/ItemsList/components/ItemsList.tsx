@@ -15,9 +15,7 @@ const ItemsList = () => {
 export default ItemsList
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    // backgroundColor: 'rgb(240, 255, 255)'
-  },
+  mainContainer: {},
   text: {
     textAlign: 'center'
   }
