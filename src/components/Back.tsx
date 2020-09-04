@@ -27,11 +27,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     margin: 20,
     marginBottom: 0
-  },
-  textWhiteCreamy: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.blueMedMain,
-    alignSelf: 'flex-start'
   }
 })
