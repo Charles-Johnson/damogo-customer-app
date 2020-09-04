@@ -110,7 +110,7 @@ const CartItems = ({
       <View
         style={[
           styles.itemContainer,
-          soldOut && {backgroundColor: Styles.colors.lightGreyBG}
+          soldOut && {backgroundColor: Styles.colors.bgLightGrey}
         ]}
         key={offer.product_id}>
         <Text>{offer.product_name}</Text>

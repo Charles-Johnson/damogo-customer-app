@@ -78,6 +78,6 @@ export default PaidItems
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: Styles.colors.lightGreyBG
+    backgroundColor: Styles.colors.bgLightGrey
   }
 })

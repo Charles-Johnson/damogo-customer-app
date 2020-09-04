@@ -292,7 +292,7 @@ const AllFavorites = (props: {
             style={{
               fontFamily: Styles.fonts.awesomeSolid,
               fontSize: 25,
-              color: Styles.colors.textCreamyWhite,
+              color: Styles.colors.textWhiteCreamy,
               marginHorizontal: 5
             }}
             onPress={() => {

@@ -129,7 +129,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
           {item.store_type === 'SHAR' ? (
             <View style={[styles.itemPriceWrapper, {flexDirection: 'column'}]}>
               <ShareIcon style={styles.shareIcon} />
-              <DGText style={{color: Styles.colors.textCreamyWhite}}>
+              <DGText style={{color: Styles.colors.textWhiteCreamy}}>
                 {Config.i18n('free')}
               </DGText>
             </View>
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   },
   thisPicNoItemsText: {
     marginTop: 50,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   tilePicPriceOverlay: {
     position: 'absolute',
@@ -290,9 +290,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderStyle: 'solid',
     borderRightWidth: 13,
-    borderRightColor: Styles.colors.bgBlue,
+    borderRightColor: Styles.colors.blueMedMain,
     borderLeftWidth: 13,
-    borderLeftColor: Styles.colors.bgBlue,
+    borderLeftColor: Styles.colors.blueMedMain,
     borderBottomWidth: 13,
     borderBottomColor: 'transparent'
   },
@@ -301,8 +301,8 @@ const styles = StyleSheet.create({
   //   fontSize: scaledSize(11, {maxDiff: 2}),
   //   lineHeight: scaledSize(25, {maxDiff: 2}),
   //   width: '100%',
-  //   color: Styles.colors.textCreamyWhite,
-  //   backgroundColor: Styles.colors.bgBlue
+  //   color: Styles.colors.textWhiteCreamy,
+  //   backgroundColor: Styles.colors.blueMedMain
   // },
   itemPriceWrapper: {
     position: 'absolute',
@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontSize: scaledSize(20, {minSize: 13}),
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     paddingHorizontal: 5
   },
 

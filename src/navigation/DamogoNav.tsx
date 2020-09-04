@@ -22,7 +22,7 @@ export type DamogoTabNavParamList = {
   AllReceipts: {}
 }
 const TabNav = createBottomTabNavigator<DamogoTabNavParamList>()
-const {activeIcon, inActiveIconLighter} = Styles.colors
+const {iconActive, iconInactiveLight} = Styles.colors
 
 const DamogoNav = () => (
   <TabNav.Navigator
@@ -41,30 +41,28 @@ const DamogoNav = () => (
           case 'AllStoresList':
             return (
               <>
-                <ListItemIcon
-                  fill={focused ? activeIcon : inActiveIconLighter}
-                />
+                <ListItemIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>{Config.i18n('listTab')}</Text>
               </>
             )
           case 'StoresMap':
             return (
               <>
-                <MapIcon fill={focused ? activeIcon : inActiveIconLighter} />
+                <MapIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>{Config.i18n('mapTab')}</Text>
               </>
             )
           case 'AllFavorites':
             return (
               <>
-                <HeartIcon fill={focused ? activeIcon : inActiveIconLighter} />
+                <HeartIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>{Config.i18n('likeTab')}</Text>
               </>
             )
           case 'AllReceipts':
             return (
               <>
-                <StoreIcon fill={focused ? activeIcon : inActiveIconLighter} />
+                <StoreIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>
                   {Config.i18n('purchaseTab')}
                 </Text>

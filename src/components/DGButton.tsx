@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,
-    backgroundColor: Styles.colors.bgBlue
+    backgroundColor: Styles.colors.blueMedMain
   },
   text: {
     fontFamily: Styles.fonts.mainFontBold,

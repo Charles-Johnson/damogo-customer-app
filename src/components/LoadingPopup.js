@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     width: 100,
     height: 50,
     backgroundColor: Styles.colors.greyDark1,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     borderRadius: 10,
     fontFamily: Styles.fonts.awesomeSolid,
     textAlign: 'center',

@@ -109,6 +109,6 @@ const styles = StyleSheet.create({
   picEdit: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 18,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   }
 })

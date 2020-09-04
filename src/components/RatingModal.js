@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   titleText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 25,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   descWrapper: {
     marginTop: 10
@@ -215,6 +215,6 @@ const styles = StyleSheet.create({
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   }
 })

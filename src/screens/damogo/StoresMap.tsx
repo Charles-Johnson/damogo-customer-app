@@ -120,7 +120,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
       textAnchor="middle"
       x="18"
       y="24"
-      fill={Styles.colors.textCreamyWhite}
+      fill={Styles.colors.textWhiteCreamy}
       fontSize="18"
       fontFamily={Styles.fonts.mainFontRegular}>
       {numberOffers}
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 16,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
     // backgroundColor: 'yellow',
   },
   itemTextFocused: {
@@ -673,7 +673,7 @@ const styles = StyleSheet.create({
   },
   itemNoneText: {
     fontSize: 18,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     textAlign: 'center'
   },
   itemPriceWrapper: {
@@ -682,15 +682,15 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontSize: 18,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceDiscount: {
     fontSize: 12,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceOriginal: {
     fontSize: 14,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPicWrapper: {
     flex: 3,
@@ -735,7 +735,7 @@ const styles = StyleSheet.create({
   pinMarkerText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 14,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   pinMarkerIcon: {
     width: 35,
@@ -747,7 +747,7 @@ const styles = StyleSheet.create({
     // left: 10,
     textAlign: 'center',
     paddingRight: 7,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 14
   },
   pinMarkerNoOffersIcon: {
@@ -785,7 +785,7 @@ const styles = StyleSheet.create({
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.bgBlue,
+    color: Styles.colors.blueMedMain,
     fontSize: 20
   }
 })

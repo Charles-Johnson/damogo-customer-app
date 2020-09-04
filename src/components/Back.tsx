@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     margin: 20,
     marginBottom: 0
   },
-  textCreamyWhite: {
+  textWhiteCreamy: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
     color: Styles.colors.blueMedMain,

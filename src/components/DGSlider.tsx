@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     width: buttonSize,
     height: buttonSize,
     borderRadius: 50,
-    backgroundColor: Styles.colors.bgBlue,
+    backgroundColor: Styles.colors.blueMedMain,
     zIndex: 10
   }
 })

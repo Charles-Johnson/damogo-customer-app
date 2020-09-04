@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   bottomBg: {
-    backgroundColor: Styles.colors.lightGreyBG,
+    backgroundColor: Styles.colors.bgLightGrey,
     position: 'absolute',
     top: '50%',
     bottom: 0,
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     lineHeight: 24
   },
   boxText: {
-    color: Styles.colors.textMidGrey,
+    color: Styles.colors.textMedGrey,
     fontWeight: 'bold',
     fontSize: 15,
     marginRight: 5

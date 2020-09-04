@@ -29,7 +29,7 @@ const Badge = ({badgeCount}: iProps) => {
       ]}>
       <Text
         style={[
-          {color: Styles.colors.textCreamyWhite},
+          {color: Styles.colors.textWhiteCreamy},
           badgeCount > 9 && {fontSize: 12}
         ]}>
         {badgeCount}
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   inIconText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   iconBtn: {
     height: '100%',

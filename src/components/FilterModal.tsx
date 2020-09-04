@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.blueDark2
   },
   modalText: {
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalTextDisabled: {
     color: Styles.colors.disabledGrey
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalFilterIcon: {
     fontSize: 12
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
   modalHeaderText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 15,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginLeft: 10
   },
   modalBody: {
@@ -469,9 +469,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: 30,
     height: 30,
-    backgroundColor: Styles.colors.textCreamyWhite,
+    backgroundColor: Styles.colors.textWhiteCreamy,
     // borderWidth: 3,
-    // borderColor: Styles.colors.textCreamyWhite,
+    // borderColor: Styles.colors.textWhiteCreamy,
     borderRadius: 15,
     marginTop: 20,
     marginBottom: 10
@@ -486,7 +486,7 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.textBlue
   },
   modalSelectEnabledTextIcon: {
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalSelectEnabledCaption: {
     color: Styles.colors.textBlue
@@ -524,7 +524,7 @@ const styles = StyleSheet.create({
     marginVertical: 7,
     width: '100%',
     height: 35,
-    backgroundColor: Styles.colors.textCreamyWhite,
+    backgroundColor: Styles.colors.textWhiteCreamy,
     borderRadius: 5
     // backgroundColor: 'yellow',
     // borderWidth: 5, borderColor: 'red',

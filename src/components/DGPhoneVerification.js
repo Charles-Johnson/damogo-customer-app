@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   loginButtonText: {
     fontSize: scaledSize(15, {maxDiff: 2}),
     fontWeight: 'normal',
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   loginButtonDisabled: {
     backgroundColor: Styles.colors.bgCreamyWhite,

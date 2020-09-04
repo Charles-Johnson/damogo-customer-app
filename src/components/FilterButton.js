@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   filterToggleText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 12,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   filterToggleEnabled: {
     backgroundColor: Styles.colors.enabledBlue

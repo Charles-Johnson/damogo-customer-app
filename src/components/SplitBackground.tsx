@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   bottomBg: {
-    backgroundColor: Styles.colors.lightGreyBG,
+    backgroundColor: Styles.colors.bgLightGrey,
     position: 'absolute',
     top: '50%',
     bottom: 0,

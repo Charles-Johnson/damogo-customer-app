@@ -22,8 +22,8 @@ function rgbToHex(rgb) {
 // }
 
 // const colors = {
-//   activeIcon: 'rgb(21, 185, 255)',
-//   inActiveIcon: 'rgb(170, 170, 170)'
+//   iconActive: 'rgb(21, 185, 255)',
+//   iconInactive: 'rgb(170, 170, 170)'
 // }
 // console.log(convertColorObjects(colors))
 

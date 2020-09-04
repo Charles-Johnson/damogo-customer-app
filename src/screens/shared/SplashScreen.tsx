@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     // letterSpacing: 15,
     lineHeight: 20,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modal: {
     width: '70%',

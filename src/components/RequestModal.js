@@ -142,16 +142,16 @@ const styles = StyleSheet.create({
   },
   modalText: {
     marginLeft: 10,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalTextTitle: {
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 32,
     textAlign: 'center',
     padding: 10
   },
   modalFooter: {
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     paddingVertical: 10,
     paddingTop: 15,
     flexDirection: 'row',
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalFilterIcon: {
     fontSize: 12
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   modalHeaderText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 15,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginLeft: 10
   },
   modalSectionWrapper: {

@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   backIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginHorizontal: 5
   },
   content: {
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 5,
     textAlign: 'center',
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   inputStyle: {
     flex: 1,
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   inIconStyle: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   iconBtnStyle: {
     height: '100%',
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   centerTitleStyle: {
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 20,
     flex: 1,
     textAlign: 'center'

@@ -11,7 +11,7 @@ const fonts = {
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
 const colors = {
-  // Color palette from designer.
+  // Color palette
   white: '#ffffff',
   whiteCreamy: '#fafafa',
 
@@ -54,30 +54,29 @@ class Styles {
   // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
   colors = {
     ...colors, // Repeated in the exported class object for access by other components.
-    lightGreyBG: colors.greyLight3,
-    inActiveIcon: colors.greyMed4,
-    inActiveIconLighter: colors.greyMed3,
+    iconInactive: colors.greyMed4,
+    iconInactiveLight: colors.greyMed3,
+    iconActive: colors.blueMed3,
+
     bgCreamyWhite: colors.whiteCreamy,
-    disabledGrey: colors.greyMed1,
-    disabledGreyClose: colors.greyLight1,
-    bgBlue: colors.blueMedMain,
-    enabledBlue: colors.blueMed2,
-    enabledBlueClose: colors.blueDark2,
-    activeIcon: colors.blueMed3,
-    separatorGrey: colors.greyLight4,
+    bgLightGrey: colors.greyLight3,
 
     // text
     textBlue: colors.blueMedMain,
-    textMidGrey: colors.greyMed4,
-    textCreamyWhite: colors.whiteCreamy,
+    textMedGrey: colors.greyMed4,
+    textWhiteCreamy: colors.whiteCreamy,
     textRed: colors.redSharp,
     textGrey: colors.greyDark2,
     textDark: colors.dark,
 
     //text input
     textInputBorder: colors.greyMed1,
-    textInputPlaceholder: colors.greyMed2,
 
+    disabledGrey: colors.greyMed1,
+    disabledGreyClose: colors.greyLight1,
+    enabledBlue: colors.blueMed2,
+    enabledBlueClose: colors.blueDark2,
+    separatorGrey: colors.greyLight4,
     carouselBackground: colors.blueMed3,
     pricesColor: colors.redOrangeBright,
     circle: colors.lightSkyBlue

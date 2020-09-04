@@ -132,11 +132,11 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 30,
     marginRight: 10
-    // color: Styles.colors.textCreamyWhite,
+    // color: Styles.colors.textWhiteCreamy,
   },
   offerTotalText: {
     fontSize: 18,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
 
   timesWrapper: {

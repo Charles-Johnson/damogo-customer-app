@@ -406,7 +406,7 @@ class OfferDetail extends React.Component<Props, State> {
           onPress={() => onBtnPress()}>
           <Text
             style={[
-              {textAlign: 'center', color: Styles.colors.textCreamyWhite}
+              {textAlign: 'center', color: Styles.colors.textWhiteCreamy}
             ]}>
             {Config.i18n('addToCart')}
           </Text>
@@ -912,7 +912,7 @@ class OfferDetail extends React.Component<Props, State> {
         {ratingModal}
         {qrModal}
         <Header
-          titleStyle={styles.textCreamyWhite as TextStyle}
+          titleStyle={styles.textWhiteCreamy as TextStyle}
           left="back"
           //@ts-ignore
           right={
@@ -941,7 +941,7 @@ const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
   },
-  textCreamyWhite: {
+  textWhiteCreamy: {
     fontSize: 20
   },
   upper: {
@@ -989,7 +989,7 @@ const styles = StyleSheet.create({
   itemPriceSale: {
     marginRight: 5,
     fontSize: 26,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceRightWrapper: {},
   itemPriceDiscount: {
@@ -1244,11 +1244,11 @@ const styles = StyleSheet.create({
   },
   lowerBodyPickedUpTitle: {
     fontSize: 50,
-    color: Styles.colors.textCreamyWhite
+    color: Styles.colors.textWhiteCreamy
   },
   lowerBodyPickedUpText: {
     fontSize: 14,
-    color: Styles.colors.textCreamyWhite,
+    color: Styles.colors.textWhiteCreamy,
     textAlign: 'center'
   },
   lowerBodyQRButton: {
