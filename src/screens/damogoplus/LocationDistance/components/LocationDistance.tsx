@@ -34,7 +34,7 @@ const LocationDistance = (props: Props) => {
           title={'Max Location Distance'}
           titleStyle={styles.headerTitle}
           navigation={props.navigation}
-          iconColor={Styles.colors.midGreyText}
+          iconColor={Styles.colors.text.midGreyText}
         />
         <View style={styles.content}>
           <DGText style={styles.mainTitle}>Maksimal jarak lokasi</DGText>
@@ -89,7 +89,7 @@ export default LocationDistance
 const styles = StyleSheet.create({
   container: {justifyContent: 'space-between', flex: 1},
   content: {
-    backgroundColor: Styles.colors.lightGreyBackground,
+    backgroundColor: Styles.colors.background.lightGreyBackground,
     paddingTop: 10
   },
   mainTitle: {paddingLeft: 20, paddingBottom: 10, backgroundColor: 'white'},

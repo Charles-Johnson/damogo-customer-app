@@ -34,7 +34,7 @@ const FreeItems = ({data, navigation}: Props) => {
       <View style={{width: '100%'}}>
         <SplitBackground
           topBgColor={Styles.colors.medBlue1}
-          bottomBgColor={Styles.colors.lightGreyBackground}
+          bottomBgColor={Styles.colors.background.lightGreyBackground}
           innerContentWidth="92%"
           paddingTop={5}>
           <FoodNonfoodSelect
@@ -57,7 +57,7 @@ export default FreeItems
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: Styles.colors.lightGreyBackground
+    backgroundColor: Styles.colors.background.lightGreyBackground
   },
   mainTitle: {
     fontWeight: '600',

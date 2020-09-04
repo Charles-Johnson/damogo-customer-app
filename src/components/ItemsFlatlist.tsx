@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   itemName: {
-    color: Styles.colors.midGreyText,
+    color: Styles.colors.text.midGreyText,
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 3
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   itemText: {
     fontSize: 14,
     lineHeight: 18,
-    color: Styles.colors.midGreyText
+    color: Styles.colors.text.midGreyText
   },
   avatarPic: {
     width: 14,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   },
   bookmarkCount: {
     fontSize: 15,
-    color: Styles.colors.midGreyText,
+    color: Styles.colors.text.midGreyText,
     marginLeft: 5
   }
 })

@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
   withoutLogin: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: scaledSize(14, {maxDiff: 2}),
-    color: Styles.colors.midGreyText
+    color: Styles.colors.text.midGreyText
   },
   snsTitle: {
     flexDirection: 'row',

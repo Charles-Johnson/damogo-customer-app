@@ -167,7 +167,7 @@ export default class Settings extends React.Component<Props, State> {
               </View>
               <Switch
                 onValueChange={this.changeNotification}
-                thumbColor={Styles.colors.buttonBackground}
+                thumbColor={Styles.colors.background.buttonBackground}
                 trackColor={{
                   false: Styles.colors.disabledGrey,
                   true: 'limegreen'
@@ -244,12 +244,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     borderRadius: 5,
-    backgroundColor: Styles.colors.buttonBackground
+    backgroundColor: Styles.colors.background.buttonBackground
     // borderWidth: 1, borderColor: "black",
   },
   buttonText: {
     fontFamily: Styles.fonts.mainFontBold,
-    color: Styles.colors.buttonTextColor,
+    color: Styles.colors.text.buttonTextColor,
     fontSize: 14
   }
 })

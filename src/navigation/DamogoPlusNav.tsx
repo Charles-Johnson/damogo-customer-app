@@ -27,7 +27,7 @@ export type DamogoPlusTabNavParamList = {
   ItemsListScreen: {}
 }
 
-const {activeIcon, inActiveIcon} = Styles.common.icons
+const {activeIcon, inActiveIcon} = Styles.colors.icons
 
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 

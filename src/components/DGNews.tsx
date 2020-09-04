@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     width: '90%',
-    color: Styles.colors.midGreyText
+    color: Styles.colors.text.midGreyText
   }
 })

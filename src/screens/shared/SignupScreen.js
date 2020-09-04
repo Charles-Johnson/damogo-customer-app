@@ -206,7 +206,8 @@ class Login extends React.Component {
             <DGText
               style={[
                 Styles.common.mainTitle,
-                Styles.common.subTitleWithoutPadding
+                Styles.common.subTitle,
+                {paddingBottom: 0}
               ]}>
               {Config.i18n('signUpDescription')}
             </DGText>

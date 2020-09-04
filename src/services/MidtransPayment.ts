@@ -4,7 +4,7 @@ import {
 } from '../../env.json'
 import Midtrans from 'react-native-midtrans'
 import Config from 'src/config/Config'
-import {envConfig} from 'src/components/envConfig'
+import {envConfig} from 'src/config/envConfig'
 
 export type TransactionResult =
   | 'success'

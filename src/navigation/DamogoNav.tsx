@@ -22,7 +22,7 @@ export type DamogoTabNavParamList = {
   AllReceipts: {}
 }
 const TabNav = createBottomTabNavigator<DamogoTabNavParamList>()
-const {activeIcon, inActiveIconLighter} = Styles.common.icons
+const {activeIcon, inActiveIconLighter} = Styles.colors.icons
 
 const DamogoNav = () => (
   <TabNav.Navigator

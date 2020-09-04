@@ -51,12 +51,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,
-    backgroundColor: Styles.colors.buttonBackground
-    // borderWidth: 1, borderColor: "black",
+    backgroundColor: Styles.colors.background.buttonBackground
   },
   text: {
     fontFamily: Styles.fonts.mainFontBold,
-    color: Styles.colors.buttonTextColor,
+    color: Styles.colors.text.buttonTextColor,
     fontSize: 16
   }
 })

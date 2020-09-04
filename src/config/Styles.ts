@@ -48,7 +48,6 @@ const colors = {
   disabledGreyClose: 'rgb(232, 229, 229)',
   enabledBlue: 'rgb(0, 117, 191)',
   enabledBlueClose: 'rgb(3, 46, 71)',
-  // textInputBackground: "rgb(232, 229, 229)",
   textInputBackground: 'rgb(250, 250, 250)',
   textInputBorder: 'rgb(196, 196, 196)',
   textInputPlaceholder: 'rgb(169, 169, 169)',
@@ -101,35 +100,34 @@ class Styles {
   // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
   colors = {
     ...colors, // Repeated in the exported class object for access by other components.
-    listItemBackground: colors.backgroundWhite,
-    listItemSeparator: colors.midGrey3,
-    generalBackground: colors.backgroundWhite,
-    generalTextColor: colors.textWhite,
-    buttonBackground: colors.backgroundBlue,
-    buttonTextColor: colors.brightWhite1,
-    dialogBackground: colors.darkBlue1,
-    dialogTextColor: colors.textWhite,
-    adBackground: colors.backgroundWhite,
-    splashBackground: colors.backgroundWhite,
-    splashTextColor: colors.midGrey1,
-    midGreyText: colors.midGrey5,
-    lightGreyBackground: colors.lightGrey3
+    text: {
+      generalTextColor: colors.textWhite,
+      buttonTextColor: colors.brightWhite1,
+      dialogTextColor: colors.textWhite,
+      splashTextColor: colors.midGrey1,
+      midGreyText: colors.midGrey5
+    },
+    background: {
+      listItemBackground: colors.backgroundWhite,
+      listItemSeparator: colors.midGrey3,
+      generalBackground: colors.backgroundWhite,
+      buttonBackground: colors.backgroundBlue,
+      dialogBackground: colors.darkBlue1,
+      adBackground: colors.backgroundWhite,
+      splashBackground: colors.backgroundWhite,
+      lightGreyBackground: colors.lightGrey3
+    },
+    icons: {
+      activeIcon: 'rgb(21, 185, 255)',
+      inActiveIcon: 'rgb(170, 170, 170)',
+      inActiveIconLighter: 'rgb(187, 187, 187)'
+    }
   }
 
   common = {
     mainContainer,
     mainBody,
     innerContentWidth: '90%',
-    filterWrapper: {
-      width: '100%'
-    },
-    headerSeparator: {
-      alignSelf: 'center',
-      width: '90%',
-      height: 1,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.separatorGrey
-    },
     mainTitle: {
       justifyContent: 'flex-start',
       alignItems: 'flex-start',
@@ -144,97 +142,7 @@ class Styles {
       color: colors.textGrey,
       paddingBottom: height / 20
     },
-    subTitleWithoutPadding: {
-      fontWeight: 'normal',
-      fontSize: 15,
-      color: colors.textGrey
-    },
-    outerListWrapper: {
-      width: '100%',
-      marginTop: 10
-      // backgroundColor: 'pink',
-      // borderWidth: 1, borderColor: 'pink',
-    },
-    itemsListTitleWrapper: {
-      justifyContent: 'center',
-      alignItems: 'center',
-      // marginTop: 20,
-      height: 40,
-      width: '100%',
-      backgroundColor: colors.backgroundWhite
-      // backgroundColor: 'green',
-    },
-    itemsListTitle: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 16
-      // backgroundColor: 'green',
-    },
-    itemsListWrapper: {
-      // flex: 1,
-      // marginTop: 10,
-      // marginBottom: 10,
-      paddingHorizontal: 3,
-      width: '100%'
-      // borderWidth: 1, borderColor: 'blue',
-    },
-    itemsList: {
-      paddingHorizontal: 10,
-      backgroundColor: colors.backgroundWhite,
-      borderRadius: 10,
-      overflow: 'hidden',
-      width: '100%'
-      // borderWidth: 1, borderColor: 'green',
-      // borderWidth: 0, borderColor: 'transparent',
-      // backgroundColor: 'red',
-    },
-    itemOuterView: {
-      // paddingHorizontal: 20,
-      // flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
-      position: 'relative',
-      height: 75,
-      width: '100%'
-      // backgroundColor: 'blue',
-    },
-    itemInnerView: {
-      paddingHorizontal: 10,
-      flexDirection: 'row',
-      // justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%',
-      height: '100%'
-      // borderBottomWidth: 1,
-      // borderBottomColor: colors.separatorGrey,
-      // backgroundColor: 'red',
-    },
-    itemSideMargin: {
-      position: 'absolute',
-      left: 0,
-      width: 10,
-      height: 65
-    },
-    itemTextLeft: {
-      flex: 1,
-      flexDirection: 'row',
-      justifyContent: 'space-between'
-    },
-    itemTextWrapper: {
-      flex: 1,
-      // flexDirection: 'row',
-      // justifyContent: 'space-between',
-      paddingLeft: 10
-    },
-    itemTextRightIcon: {
-      fontFamily: fonts.awesomeSolid,
-      fontSize: 22,
-      color: colors.textBlue
-    },
     itemPic,
-    separator: {
-      borderBottomWidth: 1,
-      borderBottomColor: colors.separatorGrey
-    },
     dropShadow: {
       // For Android.
       elevation: 20,
@@ -257,13 +165,6 @@ class Styles {
       shadowOpacity: 0.5,
       backgroundColor: 'white',
       shadowRadius: 3
-    },
-    filterToggleWrapper: {
-      flexDirection: 'row',
-      justifyContent: 'space-around',
-      alignItems: 'center',
-      padding: 10,
-      width: '100%'
     },
     filterToggle: {
       flexDirection: 'row',
@@ -291,29 +192,12 @@ class Styles {
     filterToggleEnabledClose: {
       color: colors.enabledBlueClose
     },
-    textInputWrapper: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: colors.textInputBackground,
-      borderRadius: 5,
-      borderWidth: 1,
-      borderColor: colors.textInputBorder,
-      margin: 5
-    },
     textInput: {
       fontFamily: fonts.mainFontRegular,
       fontSize: 18,
       width: '90%',
-      // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
       borderRadius: 5,
       padding: 7
-      // borderWidth: 1,
-      // borderColor: "red",
-    },
-    icons: {
-      activeIcon: 'rgb(21, 185, 255)',
-      inActiveIcon: 'rgb(170, 170, 170)',
-      inActiveIconLighter: 'rgb(187, 187, 187)'
     }
   }
 }
