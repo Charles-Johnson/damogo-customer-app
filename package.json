@@ -9,12 +9,9 @@
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
     "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts",
     "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
-    "codepush": "appcenter codepush release-react -a wcoding.damogo/damogo-cust -t \"$VERSION\" -d Production && appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t \"$VERSION\" -d Production",
-    "codegen": "graphql-codegen --config codegen.yml"
+    "codepush": "appcenter codepush release-react -a wcoding.damogo/damogo-cust -t \"$VERSION\" -d Production && appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t \"$VERSION\" -d Production"
   },
   "dependencies": {
-    "@apollo/react-hoc": "^3.1.5",
-    "@apollo/react-hooks": "^3.1.5",
     "@react-native-community/async-storage": "^1.7.1",
     "@react-native-community/datetimepicker": "^2.2.1",
     "@react-native-community/google-signin": "^3.0.4",
@@ -23,12 +20,10 @@
     "@react-navigation/drawer": "^5.6.4",
     "@react-navigation/native": "^5.2.4",
     "@react-navigation/stack": "^5.2.19",
-    "apollo-boost": "^0.4.9",
     "appcenter": "^2.6.1",
     "appcenter-analytics": "^2.6.1",
     "appcenter-cli": "^2.3.3",
     "appcenter-crashes": "^2.6.1",
-    "graphql": "^15.0.0",
     "react": "16.12.0",
     "react-native": "0.61.5",
     "react-native-code-push": "^6.1.0",

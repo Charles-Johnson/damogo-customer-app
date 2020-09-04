@@ -1,13 +1,10 @@
 import 'react-native-gesture-handler' // documentation says that it must be imported in index file otherwise ONLY released version might crash even if debug works
 // Do not change this file to ts or tsx because bridge is looking specifically for index.js
 import {AppRegistry} from 'react-native'
-import React from 'react'
 import App from './App.tsx'
 import {name as appName} from './app.json'
 import codePush from 'react-native-code-push'
-import {ApolloProvider} from '@apollo/react-hooks'
 import Config from './src/config/Config'
-import cleint from './src/apollo/client'
 
 const codePushOptions = {
   updateDialog: {
@@ -27,11 +24,6 @@ const codePushOptions = {
   mandatoryInstallMode: codePush.InstallMode.IMMEDIATE // Default is codePush.InstallMode.IMMEDIATE
 }
 
-let MyApp = codePush(codePushOptions)(App)
+let myApp = codePush(codePushOptions)(App)
 
-const AppWithApollo = () => (
-  <ApolloProvider client={cleint}>
-    <MyApp />
-  </ApolloProvider>
-)
-AppRegistry.registerComponent(appName, () => AppWithApollo)
+AppRegistry.registerComponent(appName, () => myApp)
