@@ -6,24 +6,15 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
 
-// For MainStack
-
 // For DamogoNav
 import AllStoresList from 'src/screens/damogo/AllStoresList'
 import StoresMap from 'src/screens/damogo/StoresMap'
 import AllFavorites from 'src/screens/damogo/AllFavoritesScreen'
 import AllReceipts from 'src/screens/damogo/AllReceiptsScreen'
 
-// import codePush from 'react-native-code-push'
-import StoreListActive from 'assets/svgs/stores-list-fill.svg'
-import StoreListInactive from 'assets/svgs/stores-list-line.svg'
-import FavouriteActive from 'assets/svgs/heart-fill.svg'
-import FavouriteInactive from 'assets/svgs/heart-line.svg'
-import MapActive from 'assets/svgs//map-pin-fill.svg'
-import MapInactive from 'assets/svgs/map-pin-line.svg'
-import StoreActive from 'assets/svgs/store-fill.svg'
-import StoreInactive from 'assets/svgs/store-line.svg'
+import {ListItemIcon, HeartIcon, StoreIcon} from 'src/components/svg/bottomnav'
 
+import {MapIcon} from 'src/components/svg/bottomnav'
 export type DamogoTabNavParamList = {
   AllStoresList: {}
   StoresMap: {}
@@ -31,6 +22,7 @@ export type DamogoTabNavParamList = {
   AllReceipts: {}
 }
 const TabNav = createBottomTabNavigator<DamogoTabNavParamList>()
+const {activeIcon, inActiveIconLighter} = Styles.common.icons
 
 const DamogoNav = () => (
   <TabNav.Navigator
@@ -49,28 +41,30 @@ const DamogoNav = () => (
           case 'AllStoresList':
             return (
               <>
-                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <ListItemIcon
+                  fill={focused ? activeIcon : inActiveIconLighter}
+                />
                 <Text style={getStyle(color)}>{Config.i18n('listTab')}</Text>
               </>
             )
           case 'StoresMap':
             return (
               <>
-                {focused ? <MapActive /> : <MapInactive />}
+                <MapIcon fill={focused ? activeIcon : inActiveIconLighter} />
                 <Text style={getStyle(color)}>{Config.i18n('mapTab')}</Text>
               </>
             )
           case 'AllFavorites':
             return (
               <>
-                {focused ? <FavouriteActive /> : <FavouriteInactive />}
+                <HeartIcon fill={focused ? activeIcon : inActiveIconLighter} />
                 <Text style={getStyle(color)}>{Config.i18n('likeTab')}</Text>
               </>
             )
           case 'AllReceipts':
             return (
               <>
-                {focused ? <StoreActive /> : <StoreInactive />}
+                <StoreIcon fill={focused ? activeIcon : inActiveIconLighter} />
                 <Text style={getStyle(color)}>
                   {Config.i18n('purchaseTab')}
                 </Text>
@@ -90,5 +84,6 @@ export default DamogoNav
 const getStyle = (color: string): TextStyle => ({
   fontWeight: 'bold',
   fontSize: 10,
+  marginTop: 3,
   color
 })

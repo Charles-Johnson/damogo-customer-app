@@ -13,7 +13,6 @@ import Forniture from 'assets/svgs/cat-forniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
 import {FakeDataObject, FreeItemsScreenNavigation} from '../PaidItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
-import SplitBackground from 'src/components/SplitBackground'
 import FoodNonfoodSelect from 'src/components/FoodNonfoodSelect'
 
 const categories: CategoryObject[] = [
@@ -52,46 +51,25 @@ const PaidItems = ({data, navigation}: Props) => {
         onChangeText={() => {}}
         onEndEditing={() => {}}
         inputValue={Config.filterSearch}
+        containerStyle={{paddingBottom: 10}}
       />
-      <View style={{width: '100%'}}>
-        <SplitBackground
-          topBgColor={Styles.colors.medBlue1}
-          bottomBgColor={Styles.colors.lightGreyBackground}
-          innerContentWidth="92%"
-          paddingTop={5}>
-          <FoodNonfoodSelect
-            isFoodCategory={isFoodCategory}
-            setFoodCategory={setFoodCategory}
-          />
-        </SplitBackground>
-        <SplitBackground
-          topBgColor={Styles.colors.lightGreyBackground}
-          bottomBgColor={Styles.colors.lightGreyBackground}
-          innerContentWidth="92%"
-          containerStyle={{marginBottom: 10, marginTop: 10}}>
-          <ItemsCategory
-            categories={categories}
-            activeCategory={activeCategory}
-            setActiveCategory={setActiveCategory}
-          />
-        </SplitBackground>
-      </View>
       <ItemsFlatlist
         data={data}
         innerContentWidth={'92%'}
-        // renderHeader={() => (
-        //   <SplitBackground
-        //     topBgColor={Styles.colors.lightGreyBackground}
-        //     bottomBgColor={Styles.colors.lightGreyBackground}
-        //     innerContentWidth="100%"
-        //     containerStyle={{marginBottom: 10, marginTop: 10}}>
-        //     <ItemsCategory
-        //       categories={categories}
-        //       activeCategory={activeCategory}
-        //       setActiveCategory={setActiveCategory}
-        //     />
-        //   </SplitBackground>
-        // )}
+        renderHeader={() => (
+          <View style={{marginTop: 15}}>
+            <FoodNonfoodSelect
+              isFoodCategory={isFoodCategory}
+              setFoodCategory={setFoodCategory}
+            />
+            <ItemsCategory
+              containerStyle={{marginTop: 10}}
+              categories={categories}
+              activeCategory={activeCategory}
+              setActiveCategory={setActiveCategory}
+            />
+          </View>
+        )}
       />
     </View>
   )
