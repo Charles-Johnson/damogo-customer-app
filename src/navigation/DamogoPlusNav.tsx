@@ -27,15 +27,15 @@ export type DamogoPlusTabNavParamList = {
   ItemsListScreen: {}
 }
 
-const {activeIcon, inActiveIcon} = Styles.colors.icons
+const {activeIcon, inActiveIcon} = Styles.colors
 
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 
 const DamogoPlusNav = () => (
   <TabNav.Navigator
     tabBarOptions={{
-      activeTintColor: Styles.colors.medBlue1,
-      inactiveTintColor: Styles.colors.midGrey4,
+      activeTintColor: Styles.colors.blueMedMain,
+      inactiveTintColor: Styles.colors.greyMed3,
       showLabel: false,
       tabStyle: {
         justifyContent: 'center',

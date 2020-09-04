@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   },
   main: {
     width: '100%',
-    backgroundColor: Styles.colors.darkBlue2,
+    backgroundColor: Styles.colors.blueDark2,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     marginTop: 10
   },
   descText: {
-    color: Styles.colors.lightGrey,
+    color: Styles.colors.greyLight1,
     textAlign: 'center'
   },
 

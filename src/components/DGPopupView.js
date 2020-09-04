@@ -132,14 +132,14 @@ var styles = StyleSheet.create({
     // justifyContent: 'center',
     // alignItems: 'center',
     // borderWidth: 0.5,
-    // borderColor: Styles.colors.darkGrey,
+    // borderColor: Styles.colors.greyDark1,
     // backgroundColor: Styles.colors.bgBlue,
     backgroundColor: Styles.colors.bgCreamyWhite
   },
   toggleButtonWrapper: {
     width: 180,
     height: 5,
-    backgroundColor: Styles.colors.lightBlue2
+    backgroundColor: Styles.colors.blueLight2
   },
   // toggleButtonIcon: {
   //     fontFamily: Styles.fonts.awesomeSolid,

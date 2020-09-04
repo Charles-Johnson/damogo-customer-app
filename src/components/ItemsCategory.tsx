@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   itemLabel: {
-    color: Styles.colors.text.midGreyText,
+    color: Styles.colors.textMidGrey,
     fontSize: 12,
     marginTop: 10,
     marginBottom: -10
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     marginLeft: 10
   },
   boxText: {
-    color: Styles.colors.text.midGreyText,
+    color: Styles.colors.textMidGrey,
     fontWeight: 'bold',
     fontSize: 15,
     marginRight: 5

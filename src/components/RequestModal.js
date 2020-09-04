@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     padding: 15,
     marginHorizontal: 30,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue2
+    backgroundColor: Styles.colors.blueDark2
   },
   modalText: {
     marginLeft: 10,
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 10,
     borderBottomWidth: 0.5,
-    borderBottomColor: Styles.colors.darkGrey
+    borderBottomColor: Styles.colors.greyDark1
   },
   modalHeaderCloseWrapper: {
     position: 'absolute',
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
     // borderBottomWidth: 0.5,
-    // borderBottomColor: Styles.colors.darkGrey,
+    // borderBottomColor: Styles.colors.greyDark1,
   },
   modalSubSection: {
     paddingHorizontal: 25,

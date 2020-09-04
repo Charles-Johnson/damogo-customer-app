@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: 100,
     height: 75,
-    backgroundColor: Styles.colors.lightGrey,
+    backgroundColor: Styles.colors.greyLight1,
     borderRadius: 10
   },
   bowlIcon: {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   loadingIcon: {
     width: 100,
     height: 50,
-    backgroundColor: Styles.colors.darkGrey,
+    backgroundColor: Styles.colors.greyDark1,
     color: Styles.colors.textCreamyWhite,
     borderRadius: 10,
     fontFamily: Styles.fonts.awesomeSolid,

@@ -12,48 +12,34 @@ const fonts = {
 // External colors object to be used inside the Styles class for other properties of the Styles class.
 const colors = {
   // Color palette from designer.
-  lightBlue1: '#7bcaef',
-  lightBlue2: '#44b2e8',
-  pantone299c: '#00a3f4',
-  medBlue1: '#0093d7',
-  medBlue2: '#0075bf',
-  darkBlue1: '#006db6',
-  darkBlue2: '#032e47',
-  brightRed: '#ff3434',
   white: '#ffffff',
-  lightGrey: '#e8e5e5',
-  lightGrey2: '#e8e8e8',
-  lightGrey3: '#d8d8d8',
-  midGrey: '#c4c4c4',
-  midGrey3: '#a9a9a9',
-  midGrey4: '#bbbbbb',
-  midGrey5: '#aaaaaa',
-  darkGrey: '#817d7d',
-  midOrange: '#ffae38',
+  whiteCreamy: '#fafafa',
 
-  // Basic common colors.
-  bgBlue: '#0093d7',
-  bgCreamyWhite: '#fafafa',
-  separatorGrey: '#dbd6d1',
-  disabledGrey: '#c4c4c4',
-  disabledGreyClose: '#e8e5e5',
-  enabledBlue: '#0075bf',
-  enabledBlueClose: '#032e47',
+  lightSkyBlue: '#d8f3ff',
+  pantone299c: '#00a3f4',
+  blueLight1: '#7bcaef',
+  blueLight2: '#44b2e8',
+  blueMedMain: '#0093d7',
+  blueMed2: '#0075bf',
+  blueMed3: '#15b9ff',
+  blueDark1: '#006db6',
+  blueDark2: '#032e47',
 
-  // text
-  textBlue: '#0093d7',
-  textRed: '#ff2e50',
-  textGrey: '#777777',
-  textDark: '#2f2f2f',
-  textCreamyWhite: '#fafafa',
+  greyLight1: '#e8e5e5',
+  greyLight2: '#e8e8e8',
+  greyLight3: '#d8d8d8',
+  greyLight4: '#dbd6d1',
+  greyMed1: '#c4c4c4',
+  greyMed2: '#a9a9a9',
+  greyMed3: '#bbbbbb',
+  greyMed4: '#aaaaaa',
+  greyDark1: '#817d7d',
+  greyDark2: '#777777',
 
-  //text input
-  textInputBorder: '#c4c4c4',
-  textInputPlaceholder: '#a9a9a9',
-
-  carouselBackground: '#15b9ff',
-  pricesColor: '#ff3434',
-  circle: '#d8f3ff'
+  redYellowOrange: '#ffae38',
+  redOrangeBright: '#ff3434',
+  redSharp: '#ff2e50',
+  dark: '#2f2f2f'
 }
 
 // Shared styles.
@@ -68,26 +54,40 @@ class Styles {
   // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
   colors = {
     ...colors, // Repeated in the exported class object for access by other components.
-    text: {
-      buttonTextColor: colors.white,
-      midGreyText: colors.midGrey5
-    },
-    background: {
-      buttonBackground: colors.bgBlue,
-      lightGreyBG: colors.lightGrey3
-    },
-    icons: {
-      activeIcon: '#15b9ff',
-      inActiveIcon: '#aaaaaa',
-      inActiveIconLighter: '#bbbbbb'
-    }
+    lightGreyBG: colors.greyLight3,
+    inActiveIcon: colors.greyMed4,
+    inActiveIconLighter: colors.greyMed3,
+    bgCreamyWhite: colors.whiteCreamy,
+    disabledGrey: colors.greyMed1,
+    disabledGreyClose: colors.greyLight1,
+    bgBlue: colors.blueMedMain,
+    enabledBlue: colors.blueMed2,
+    enabledBlueClose: colors.blueDark2,
+    activeIcon: colors.blueMed3,
+    separatorGrey: colors.greyLight4,
+
+    // text
+    textBlue: colors.blueMedMain,
+    textMidGrey: colors.greyMed4,
+    textCreamyWhite: colors.whiteCreamy,
+    textRed: colors.redSharp,
+    textGrey: colors.greyDark2,
+    textDark: colors.dark,
+
+    //text input
+    textInputBorder: colors.greyMed1,
+    textInputPlaceholder: colors.greyMed2,
+
+    carouselBackground: colors.blueMed3,
+    pricesColor: colors.redOrangeBright,
+    circle: colors.lightSkyBlue
   }
 
   common = {
     mainContainer: {
       flex: 1,
       alignItems: 'center',
-      backgroundColor: colors.bgCreamyWhite,
+      backgroundColor: colors.whiteCreamy,
       width: '100%'
     } as ViewStyle,
     mainBody: {
@@ -114,7 +114,7 @@ class Styles {
     subTitle: {
       fontWeight: 'normal',
       fontSize: 15,
-      color: colors.textGrey,
+      color: colors.greyDark2,
       paddingBottom: height / 20
     } as TextStyle,
     dropShadow: {

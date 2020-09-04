@@ -294,7 +294,7 @@ export const SideDrawer = (props: {navigation: Navigation}) => {
 const styles = StyleSheet.create({
   mainWrapper: {
     flex: 1,
-    backgroundColor: Styles.colors.lightBlue1
+    backgroundColor: Styles.colors.blueLight1
   },
   profileWrapper: {
     height: 200,
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     zIndex: 100,
     width: '100%',
     height: '100%'
-    // borderWidth: 2, borderColor: Styles.colors.darkGrey,
+    // borderWidth: 2, borderColor: Styles.colors.greyDark1,
   },
   profileInfoWrapper: {
     position: 'absolute',
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     right: 25,
     bottom: 25
     // borderTopLeftRadius: 5,
-    // backgroundColor: Styles.colors.medBlue1,
+    // backgroundColor: Styles.colors.blueMedMain,
   },
   profileEditIcon: {
     fontFamily: Styles.fonts.awesomeSolid,

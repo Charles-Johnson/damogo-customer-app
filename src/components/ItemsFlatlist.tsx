@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   itemName: {
-    color: Styles.colors.text.midGreyText,
+    color: Styles.colors.textMidGrey,
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 3
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   itemText: {
     fontSize: 14,
     lineHeight: 18,
-    color: Styles.colors.text.midGreyText
+    color: Styles.colors.textMidGrey
   },
   avatarPic: {
     width: 14,
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: 0,
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     height: 25,
     width: 80,
     borderTopEndRadius: 10,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   },
   bookmarkCount: {
     fontSize: 15,
-    color: Styles.colors.text.midGreyText,
+    color: Styles.colors.textMidGrey,
     marginLeft: 5
   }
 })

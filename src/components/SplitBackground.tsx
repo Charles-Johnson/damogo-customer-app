@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   topBg: {
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     position: 'absolute',
     top: 0,
     bottom: '50%',
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   bottomBg: {
-    backgroundColor: Styles.colors.background.lightGreyBG,
+    backgroundColor: Styles.colors.lightGreyBG,
     position: 'absolute',
     top: '50%',
     bottom: 0,

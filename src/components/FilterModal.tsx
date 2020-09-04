@@ -309,7 +309,7 @@ export default class FilterModal extends React.Component<Props, State> {
                       onValueChange={val => {
                         this.setState({showAvailableOnly: val})
                       }}
-                      // thumbColor={Styles.colors.darkBlue1}
+                      // thumbColor={Styles.colors.blueDark1}
                       style={scaleUpSwitch}
                       value={this.state.showAvailableOnly}
                     />
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     margin: 20,
     padding: 15,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue2
+    backgroundColor: Styles.colors.blueDark2
   },
   modalText: {
     color: Styles.colors.textCreamyWhite
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 10,
     borderBottomWidth: 0.5,
-    borderBottomColor: Styles.colors.darkGrey
+    borderBottomColor: Styles.colors.greyDark1
   },
   modalHeaderCloseWrapper: {
     position: 'absolute',
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderBottomWidth: 0.5,
-    borderBottomColor: Styles.colors.darkGrey
+    borderBottomColor: Styles.colors.greyDark1
   },
   modalLastSectionWrapper: {
     borderBottomWidth: 0
@@ -479,7 +479,7 @@ const styles = StyleSheet.create({
   modalSelectIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 14,
-    color: Styles.colors.darkBlue2
+    color: Styles.colors.blueDark2
   },
   modalSelectEnabledBack: {
     borderWidth: 0,

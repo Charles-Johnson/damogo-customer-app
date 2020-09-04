@@ -53,7 +53,7 @@ export default class DGTextInput extends React.Component {
         {iconWrapper}
         <TextInput
           ref={innerRef}
-          placeholderTextColor={Styles.colors.lightGrey3}
+          placeholderTextColor={Styles.colors.greyLight3}
           underlineColorAndroid="transparent"
           maxLength={50}
           {...this.props}

@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   signupButton: {
     width: '100%',
     borderRadius: 0,
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     height: 50,
     marginVertical: 0
   },

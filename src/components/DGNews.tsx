@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
     backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 0.75,
-    borderColor: Styles.colors.lightGrey
+    borderColor: Styles.colors.greyLight1
   },
   imageContainer: {
     flex: 2
@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     width: '90%',
-    color: Styles.colors.text.midGreyText
+    color: Styles.colors.textMidGrey
   }
 })

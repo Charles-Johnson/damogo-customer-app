@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(20, {maxDiff: 2}),
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid',
-    color: Styles.colors.midGrey3
+    color: Styles.colors.greyMed2
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -367,11 +367,11 @@ const styles = StyleSheet.create({
   },
   tileStoreRatingIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.lightBlue2,
+    color: Styles.colors.blueLight2,
     fontSize: scaledSize(14, {maxDiff: 2})
   },
   tileStoreRatingText: {
-    color: Styles.colors.lightBlue2,
+    color: Styles.colors.blueLight2,
     fontSize: scaledSize(12, {maxDiff: 2})
   },
   tileStoreHours: {
@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
   tileNumbersText: {
     fontSize: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
-    color: Styles.colors.midGrey3
+    color: Styles.colors.greyMed2
   },
   tileCaptionText: {
     fontSize: scaledSize(13, {maxDiff: 2}),
@@ -437,7 +437,7 @@ const styles = StyleSheet.create({
   storeDistance: {
     fontSize: scaledSize(11, {minSize: 10, maxSize: 13}),
     fontWeight: 'bold',
-    color: Styles.colors.midGrey3
+    color: Styles.colors.greyMed2
   },
   shareIcon: {
     width: width / 4,

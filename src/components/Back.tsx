@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   textCreamyWhite: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.medBlue1,
+    color: Styles.colors.blueMedMain,
     alignSelf: 'flex-start'
   }
 })

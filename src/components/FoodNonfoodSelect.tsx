@@ -34,7 +34,10 @@ const FoodNonfoodSelect = (props: Props) => {
       </View>
       <View style={styles.buttonsWrapper}>
         <TouchableOpacity
-          style={[styles.itemStyle, {backgroundColor: Styles.colors.medBlue1}]}
+          style={[
+            styles.itemStyle,
+            {backgroundColor: Styles.colors.blueMedMain}
+          ]}
           onPress={() => setFoodCategory(true)}>
           <Image
             source={Config.images.foodCategory}
@@ -46,7 +49,10 @@ const FoodNonfoodSelect = (props: Props) => {
         </TouchableOpacity>
         <View style={{width: 10}} />
         <TouchableOpacity
-          style={[styles.itemStyle, {backgroundColor: Styles.colors.midOrange}]}
+          style={[
+            styles.itemStyle,
+            {backgroundColor: Styles.colors.redYellowOrange}
+          ]}
           onPress={() => setFoodCategory(false)}>
           <Image
             source={Config.images.nonfoodCategory}
@@ -67,7 +73,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   topBg: {
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     position: 'absolute',
     top: 0,
     bottom: '50%',
@@ -75,7 +81,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   bottomBg: {
-    backgroundColor: Styles.colors.background.lightGreyBG,
+    backgroundColor: Styles.colors.lightGreyBG,
     position: 'absolute',
     top: '50%',
     bottom: 0,
@@ -125,7 +131,7 @@ const styles = StyleSheet.create({
     lineHeight: 24
   },
   boxText: {
-    color: Styles.colors.text.midGreyText,
+    color: Styles.colors.textMidGrey,
     fontWeight: 'bold',
     fontSize: 15,
     marginRight: 5
@@ -142,7 +148,7 @@ const styles = StyleSheet.create({
     height: 2,
     left: 15,
     right: 15,
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     position: 'absolute',
     bottom: -10
   }

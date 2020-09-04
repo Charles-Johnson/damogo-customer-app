@@ -360,12 +360,12 @@ const styles = StyleSheet.create({
   },
   ratingIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.lightBlue2,
+    color: Styles.colors.blueLight2,
     fontSize: 11,
     marginRight: 5
   },
   ratingText: {
-    color: Styles.colors.lightBlue2,
+    color: Styles.colors.blueLight2,
     fontSize: 12
   },
   favoritesWrapper: {

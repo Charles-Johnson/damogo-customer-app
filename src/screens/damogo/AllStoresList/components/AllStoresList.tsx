@@ -143,6 +143,6 @@ const styles = StyleSheet.create({
   floatButtonIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.medBlue2
+    color: Styles.colors.blueMed2
   }
 })

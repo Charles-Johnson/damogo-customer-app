@@ -291,6 +291,6 @@ var styles = StyleSheet.create({
   toggleButtonWrapper: {
     width: 180,
     height: 5,
-    backgroundColor: Styles.colors.lightBlue2
+    backgroundColor: Styles.colors.blueLight2
   }
 })

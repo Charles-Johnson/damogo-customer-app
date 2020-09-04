@@ -60,13 +60,13 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     width: '90%',
     borderWidth: 1,
-    borderColor: Styles.colors.midGrey5,
+    borderColor: Styles.colors.greyMed4,
     marginVertical: height / 180
   },
   snsLoginButtonText: {
     fontSize: scaledSize(15, {maxDiff: 2}),
     fontWeight: 'normal',
-    color: Styles.colors.midGrey5,
+    color: Styles.colors.greyMed4,
     textAlign: 'center',
     flex: 2
   }

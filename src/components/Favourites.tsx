@@ -133,14 +133,14 @@ const styles = StyleSheet.create({
   icon: {
     fontFamily: Styles.fonts.awesomeRegular,
     fontSize: 22,
-    color: Styles.colors.brightRed,
+    color: Styles.colors.redOrangeBright,
     marginHorizontal: 5
   },
   iconFilled: {
     fontFamily: Styles.fonts.awesomeSolid
   },
   text: {
-    color: Styles.colors.brightRed,
+    color: Styles.colors.redOrangeBright,
     fontSize: 12
   }
 })

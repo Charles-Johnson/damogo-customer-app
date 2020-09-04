@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
   },
   orTitle: {
     height: scaledSize(36, {maxDiff: 5}),
-    color: Styles.colors.midGrey5,
+    color: Styles.colors.greyMed4,
     fontSize: scaledSize(15, {minSize: 12})
   },
   loginWithText: {
@@ -351,20 +351,20 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     width: '90%',
     borderWidth: 1,
-    borderColor: Styles.colors.midGrey5,
+    borderColor: Styles.colors.greyMed4,
     marginVertical: height / 180
   },
   snsLoginButtonText: {
     fontSize: scaledSize(15, {maxDiff: 2}),
     fontWeight: 'normal',
-    color: Styles.colors.midGrey5
+    color: Styles.colors.greyMed4
   },
   footerButton: {
     position: 'absolute',
     bottom: 0,
     height: 50,
-    // backgroundColor: Styles.colors.lightBlue1,
-    backgroundColor: Styles.colors.lightGrey2,
+    // backgroundColor: Styles.colors.blueLight1,
+    backgroundColor: Styles.colors.greyLight2,
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'center',
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
   withoutLogin: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: scaledSize(14, {maxDiff: 2}),
-    color: Styles.colors.text.midGreyText
+    color: Styles.colors.textMidGrey
   },
   snsTitle: {
     flexDirection: 'row',
@@ -384,6 +384,6 @@ const styles = StyleSheet.create({
   snsBorder: {
     height: 1,
     flex: 1,
-    backgroundColor: Styles.colors.midGrey5
+    backgroundColor: Styles.colors.greyMed4
   }
 })

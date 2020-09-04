@@ -281,13 +281,13 @@ const styles = StyleSheet.create({
     height: 200,
     width: '100%',
     // borderRadius: 10,
-    backgroundColor: Styles.colors.lightGrey
+    backgroundColor: Styles.colors.greyLight1
   },
   picOverlay: {
     position: 'absolute',
     bottom: 0,
     left: 20,
-    backgroundColor: Styles.colors.lightBlue1,
+    backgroundColor: Styles.colors.blueLight1,
     // backgroundColor: 'pink',
     flexDirection: 'row',
     alignItems: 'center',
@@ -356,14 +356,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
     borderRightWidth: 0.5,
-    borderRightColor: Styles.colors.lightGrey
+    borderRightColor: Styles.colors.greyLight1
   },
   midLeft: {
     flex: 3,
     justifyContent: 'center',
     alignItems: 'center',
     borderRightWidth: 0.5,
-    borderRightColor: Styles.colors.lightGrey,
+    borderRightColor: Styles.colors.greyLight1,
     paddingHorizontal: 10
   },
   distanceWrapper: {

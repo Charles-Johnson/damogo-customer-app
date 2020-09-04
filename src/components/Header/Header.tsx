@@ -98,7 +98,7 @@ const Header = <
     }
   }
   const {top: paddingTop} = useSafeArea()
-  const backgroundColor = props.bgColor || Styles.colors.medBlue1
+  const backgroundColor = props.bgColor || Styles.colors.blueMedMain
   return (
     <View
       style={[

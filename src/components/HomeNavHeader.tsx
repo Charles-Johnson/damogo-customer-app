@@ -94,7 +94,7 @@ export default HomeNavHeader
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 5,
