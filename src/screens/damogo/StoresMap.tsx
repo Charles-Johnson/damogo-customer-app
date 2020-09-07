@@ -279,7 +279,9 @@ class StoreMap extends React.Component<
     this.setState({refreshing: true}) // Start the spinner!
 
     Config.filterSearch = Config.filterSearch.trim()
-    this.props.refetch()
+    this.props.refetch().then(() => {
+      this.offersUpdatedHandler()
+    })
     // ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
@@ -557,7 +559,7 @@ export default (props: {
   return (
     <StoreMap
       {...props}
-      stores={(data && data.stores) || []}
+      stores={Config.applyFiltersGL((data && data.stores) || [])}
       refetch={refetch}
     />
   )

@@ -97,6 +97,7 @@ const AllStoresListScreen = (props: Props) => {
     Config.filterSearch = Config.filterSearch.trim()
     refetch().then(({data: refetchData}) => {
       setShowEmpty(!refetchData || refetchData.stores.length < 0)
+      Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
     })
   }
 
