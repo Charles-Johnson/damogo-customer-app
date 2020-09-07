@@ -18,7 +18,7 @@ import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
 
-import ApiConn from 'src/services/ApiConn'
+// import ApiConn from 'src/services/ApiConn'
 
 import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
@@ -29,6 +29,15 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
+import {
+  useStoresQuery,
+  StoreMainFieldsFragment,
+  Exact,
+  StoresParameters,
+  StoresQuery
+} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
+import {ApolloQueryResult} from '@apollo/client'
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -143,12 +152,22 @@ type State = {
   focusedItem: number
 }
 
-export default class StoreMap extends React.Component<
+class StoreMap extends React.Component<
   {
     navigation: CompositeNavigationProp<
       BottomTabNavigationProp<DamogoTabNavParamList, 'StoresMap'>,
       StackNavigationProp<MainStackParamList>
     >
+    stores: StoreMainFieldsFragment[]
+    refetch: (
+      variables?:
+        | Partial<
+            Exact<{
+              parameters: StoresParameters
+            }>
+          >
+        | undefined
+    ) => Promise<ApolloQueryResult<StoresQuery>>
   },
   State
 > {
@@ -260,7 +279,8 @@ export default class StoreMap extends React.Component<
     this.setState({refreshing: true}) // Start the spinner!
 
     Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores() // Get new list of uploads from the API server!
+    this.props.refetch()
+    // ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
   offersUpdatedHandler = () => {
@@ -273,19 +293,19 @@ export default class StoreMap extends React.Component<
   }
 
   generatePoints = () => {
+    const {stores} = this.props
     Config.log(3, 'StoresMap: generatePoints.')
-    const allPoints: Pin[] = Config.allOffers.map((thisItem, index) => ({
+    const allPoints: Pin[] = stores.map((thisItem, index) => ({
       itemIdx: index,
-      id: thisItem.store_id,
-      name: Config.i18nName(thisItem.store_name),
-      type: thisItem.store_type,
-      numOffers: thisItem.offerInfo.offer_qty,
-      postalAddress: thisItem.postal_address,
-      store_type: thisItem.store_type,
-      location: {
-        latitude: thisItem.lat,
-        longitude: thisItem.lon
-      }
+      id: thisItem.id,
+      name: new StoreMethods(thisItem).displayName(),
+      type: thisItem.category,
+      numOffers:
+        (thisItem.availableOfferStats && thisItem.availableOfferStats.count) ||
+        0,
+      postalAddress: thisItem.postalAddress,
+      store_type: thisItem.category,
+      location: thisItem.location
     }))
 
     this.setState({pins: allPoints})
@@ -302,7 +322,8 @@ export default class StoreMap extends React.Component<
     this.setState({filterVisible: false, refreshing: true})
 
     Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores() // Get new list of uploads from the API server!
+    this.props.refetch()
+    // ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
   markerClick(pin: Pin) {
@@ -403,9 +424,9 @@ export default class StoreMap extends React.Component<
     if (pin.numOffers === 0) {
       thisIcon = emptyRiceBowl
     } else {
-      if (pin.store_type === 'SHAR') {
+      if (pin.store_type === 'SHARER') {
         thisIcon = offerNumberLabel(pin.numOffers, '#ff3434')
-      } else if (pin.store_type === 'FARM') {
+      } else if (pin.store_type === 'FARM_PRODUCE') {
         thisIcon = offerNumberLabel(pin.numOffers, '#4F8447')
       } else {
         thisIcon = offerNumberLabel(pin.numOffers, '#032e4a')
@@ -490,7 +511,7 @@ export default class StoreMap extends React.Component<
         ) : null}
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           <ClusteredMapView
-            ref={ref => {
+            ref={(ref: any) => {
               this.map = ref
             }}
             provider={'google'}
@@ -526,6 +547,21 @@ export default class StoreMap extends React.Component<
   }
 }
 
+export default (props: {
+  navigation: CompositeNavigationProp<
+    BottomTabNavigationProp<DamogoTabNavParamList, 'StoresMap'>,
+    StackNavigationProp<MainStackParamList>
+  >
+}) => {
+  const {data, refetch} = useStoresQuery()
+  return (
+    <StoreMap
+      {...props}
+      stores={(data && data.stores) || []}
+      refetch={refetch}
+    />
+  )
+}
 const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
