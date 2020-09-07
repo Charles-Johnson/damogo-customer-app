@@ -20,7 +20,7 @@ platform :ios do
   lane :slack_test do
     slack(
       message: 'Testing SlackAPI',
-      channel: "#test-ios"  # Optional, by default will post to the default channel configured for the POST URL.
+      channel: "#test"  # Optional, by default will post to the default channel configured for the POST URL.
     )
   end
 
@@ -31,7 +31,7 @@ platform :ios do
     upload_to_testflight
     slack(
       message: "New internal test version of DamoGO User successfully uploaded",
-      channel: "#test-ios",  # Optional, by default will post to the default channel configured for the POST URL.
+      channel: "#test",  # Optional, by default will post to the default channel configured for the POST URL.
       success: true,        # Optional, defaults to true.
       payload: {  # Optional, lets you specify any number of your own Slack attachments.
         "Build Date" => Time.new.to_s,
