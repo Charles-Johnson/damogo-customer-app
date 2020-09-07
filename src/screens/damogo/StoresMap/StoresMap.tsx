@@ -8,7 +8,9 @@ import {
   Platform,
   Alert,
   BackHandler,
-  ActivityIndicator
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  FlatList
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
@@ -29,8 +31,10 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
-import DGDraggableView from './StoresMap/components/DGDraggableView'
-
+import DGDraggableView from '../../shared/DraggableMenu/DGDraggableView'
+import LocateMe from '../../shared/LocateMe'
+import DraggableItem from './components/DraggableItem'
+import {Region} from 'react-native-maps'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -140,6 +144,7 @@ type State = {
   refreshing: boolean
   refreshToggle: boolean
   pins: Pin[]
+  menuStores: Pin[]
   filterVisible: boolean
   focusedItem: number
   zoomLevel: number | null
@@ -170,6 +175,7 @@ export default class StoreMap extends React.Component<
             longitudeDelta: KOREA_INDONESIA_LON_DELTA
           },
     pins: [],
+    menuStores: [],
     refreshing: false,
     refreshToggle: false,
     searchStr: '',
@@ -357,19 +363,14 @@ export default class StoreMap extends React.Component<
 
   renderMyLocationButton() {
     return (
-      <TouchableOpacity
-        style={styles.myLocationWrapper}
+      <LocateMe
         onPress={() => {
           this.state.geolocationProcessing
             ? this.handleRequestAndWatch() // in case user denied and wants to invoke request again.
             : this.moveToUserPosition() // start watching user's position when he clicks the GPS button
-        }}>
-        {this.state.geolocationProcessing ? (
-          <ActivityIndicator />
-        ) : (
-          <DGText style={styles.myLocationIcon}>{'\uf05b'}</DGText>
-        )}
-      </TouchableOpacity>
+        }}
+        loading={this.state.geolocationProcessing}
+      />
     )
   }
 
@@ -387,7 +388,6 @@ export default class StoreMap extends React.Component<
       }>
     ) => void
   ) => {
-    console.log('current marker', cluster)
     return cluster.numOffers === 0 ? (
       <Marker
         identifier={`cluster-${cluster.clusterId}`}
@@ -473,7 +473,19 @@ export default class StoreMap extends React.Component<
       </Marker>
     )
   }
+  calculateAndShowStores = (region: Region) => {
+    const northEast = {
+      latitude: region.latitude + region.latitudeDelta / 2,
+      longitude: region.longitude + region.longitudeDelta / 2
+    }
+    const southWest = {
+      latitude: region.latitude - region.latitudeDelta / 2,
+      longitude: region.longitude - region.longitudeDelta / 2
+    }
 
+    // return
+    console.log([northEast, southWest])
+  }
   render() {
     return (
       <View style={Styles.common.mainContainer}>
@@ -536,22 +548,30 @@ export default class StoreMap extends React.Component<
               }
               this.moveToStoreWithCallout()
             }}
-            onRegionChangeComplete={region => {
+            onRegionChangeComplete={(region: Region) => {
               this.setState({
                 zoomLevel: Math.round(
                   Math.log(360 / region.longitudeDelta) / Math.LN2
                 )
               })
-              console.log(this.state.zoomLevel)
+              if (this.state.zoomLevel! >= 16) {
+                this.calculateAndShowStores(region)
+              }
             }}
             maxZoomLevel={18}
           />
         </View>
         <DGDraggableView
           showMenu={this.state.zoomLevel! >= 16}
-          renderMylocation={() => this.renderMyLocationButton()}
-          showStores={['asd', 'asd']}
-        />
+          renderMylocation={() => this.renderMyLocationButton()}>
+          <View style={{flex: 1, backgroundColor: 'red', marginHorizontal: 10}}>
+            <DGText>Toko yang ditemukan</DGText>
+            <FlatList
+              data={this.state.menuStores}
+              renderItem={item => <DraggableItem {...item} />}
+            />
+          </View>
+        </DGDraggableView>
         {this.state.filterVisible ? (
           <FilterModal onClose={this.closeFilter} />
         ) : null}
@@ -562,7 +582,9 @@ export default class StoreMap extends React.Component<
 
 const styles = StyleSheet.create({
   mainBody: {
-    paddingBottom: 0
+    paddingBottom: 0,
+    flexGrow: 1,
+    height: '100%'
   },
   mapWrapper: {
     flex: 1,
@@ -830,21 +852,16 @@ const styles = StyleSheet.create({
   },
 
   myLocationWrapper: {
-    position: 'relative',
-    bottom: 0,
-    right: 'auto',
-    left: 'auto',
     width: 40,
     height: 40,
-    borderRadius: 10,
-    // backgroundColor: Styles.colors.backgroundWhite,
-    backgroundColor: 'red',
+    borderRadius: 20,
+    backgroundColor: Styles.colors.markerBlue,
     justifyContent: 'center',
     alignItems: 'center'
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.backgroundBlue,
+    color: Styles.colors.textWhite,
     fontSize: 20
   }
 })

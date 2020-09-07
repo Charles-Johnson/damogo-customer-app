@@ -16,6 +16,7 @@ const colors = {
   lightBlue2: 'rgb(68, 178, 232)',
   lightBlue3: 'rgb(228, 247, 255)',
   markerBlue: 'rgba(21, 185, 255, 0.8)',
+  markerBlueNonTransparent: 'rgb(21, 185, 255)',
   pantone299c: 'rgb(0,163,244)',
   medBlue1: 'rgb(0, 147, 215)',
   medBlue2: 'rgb(0, 117, 191)',

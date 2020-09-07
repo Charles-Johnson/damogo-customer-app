@@ -13,7 +13,6 @@ import {
 import DGText from 'src/components/DGText'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import BackIcon from 'assets/svgs/back.svg'
-import LocateMe from 'assets/svgs/locate-me.svg'
 import CurrentLocation from 'assets/svgs/current-location.svg'
 import SearchIcon from 'assets/svgs/dgp-search.svg'
 
@@ -35,6 +34,7 @@ import MapPinEllipse from 'assets/svgs/map-pin-ellipse.svg'
 import Geolocation from 'react-native-geolocation-service'
 import {useSafeArea} from 'react-native-safe-area-context'
 import BottomSafeArea from 'src/components/BottomSafeArea'
+import LocateMe from 'src/screens/shared/LocateMe'
 
 const {height, width} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -341,18 +341,16 @@ export default class DGPMapScreen extends React.Component<
             </Animated.View>
           </View>
         </View>
-        {/* <TouchableOpacity
-          style={styles.locationButton}
+        <LocateMe
           onPress={() => {
             if (this.state.geolocationProcessing) {
               this.handleRequestAndWatch()
             } else {
               this.moveToUserPosition()
             }
-          }}>
-          <LocateMe style={styles.locateMeIcon} />
-          <DGText style={styles.locateMe}>{Config.i18n('locateMe')}</DGText>
-        </TouchableOpacity>
+          }}
+          loading={this.state.geolocationProcessing}
+        />
         <View style={styles.bottomContainer}>
           <TouchableOpacity onPress={() => Keyboard.dismiss()}>
             <View style={styles.line} />
@@ -384,7 +382,7 @@ export default class DGPMapScreen extends React.Component<
             style={styles.applyButton}>
             <DGText style={styles.applyButtonText}>Simpan</DGText>
           </DGButton>
-        </View> */}
+        </View>
       </>
       // </KeyboardAvoidingView>
     )
