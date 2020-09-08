@@ -39,11 +39,7 @@ const colors = {
   redYellowOrange: '#ffae38',
   redOrangeBright: '#ff3434',
   redSharp: '#ff2e50',
-  dark: '#2f2f2f',
-
-  //rgba
-  profileOverlay: 'rgba(0, 147, 215, 0.75)',
-  whiteOverlay: 'rgba(250, 250, 250, 0.75)'
+  dark: '#2f2f2f'
 }
 
 // Shared styles.
@@ -83,7 +79,11 @@ class Styles {
     separatorGrey: colors.greyLight4,
     carouselBackground: colors.blueMed3,
     pricesColor: colors.redOrangeBright,
-    circle: colors.lightSkyBlue
+    circle: colors.lightSkyBlue,
+
+    //rgba
+    profileOverlay: 'rgba(0, 147, 215, 0.75)',
+    whiteOverlay: 'rgba(250, 250, 250, 0.75)'
   }
 
   common = {
