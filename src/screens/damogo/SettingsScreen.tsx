@@ -136,7 +136,7 @@ export default class Settings extends React.Component<Props, State> {
       <View
         style={[
           Styles.common.mainContainer,
-          {backgroundColor: Styles.colors.lightGrey}
+          {backgroundColor: Styles.colors.greyLight1}
         ]}>
         <Header
           title={Config.i18n('drawerItemSettings')}
@@ -167,7 +167,7 @@ export default class Settings extends React.Component<Props, State> {
               </View>
               <Switch
                 onValueChange={this.changeNotification}
-                thumbColor={Styles.colors.buttonBackground}
+                thumbColor={Styles.colors.blueMedMain}
                 trackColor={{
                   false: Styles.colors.disabledGrey,
                   true: 'limegreen'
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     // flex: 1,
     width: '100%',
     padding: 20
-    // backgroundColor: Styles.colors.lightGrey
+    // backgroundColor: Styles.colors.greyLight1
     // backgroundColor: 'pink',
   },
   languageToggleWrapper: {
@@ -244,12 +244,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     borderRadius: 5,
-    backgroundColor: Styles.colors.buttonBackground
+    backgroundColor: Styles.colors.blueMedMain
     // borderWidth: 1, borderColor: "black",
   },
   buttonText: {
     fontFamily: Styles.fonts.mainFontBold,
-    color: Styles.colors.buttonTextColor,
+    color: Styles.colors.white,
     fontSize: 14
   }
 })

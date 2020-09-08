@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   mainContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   loginSection: {
     justifyContent: 'center',
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     width: '80%',
     marginBottom: 15,
     borderBottomWidth: 1,
-    borderColor: Styles.colors.medBlue1
+    borderColor: Styles.colors.blueMedMain
   },
   inputPass: {
     width: 275
@@ -370,14 +370,14 @@ const styles = StyleSheet.create({
   loginButton: {
     marginTop: 15,
     marginBottom: 10,
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     width: '80%'
   },
   createButton: {
     width: '80%',
     marginTop: 10,
     marginBottom: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 1,
     borderColor: Styles.colors.textBlue
   },

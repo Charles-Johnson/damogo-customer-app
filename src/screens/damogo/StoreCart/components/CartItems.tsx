@@ -115,7 +115,7 @@ const CartItems = ({
       <View
         style={[
           styles.itemContainer,
-          soldOut && {backgroundColor: Styles.colors.lightGrey3}
+          soldOut && {backgroundColor: Styles.colors.bgLightGrey}
         ]}
         key={offer.productId}>
         <Text>{offer.name}</Text>
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     lineHeight: 24
   },
   addBtnText: {
-    color: Styles.colors.medBlue1,
+    color: Styles.colors.blueMedMain,
     fontSize: 15
   },
   itemContainer: {

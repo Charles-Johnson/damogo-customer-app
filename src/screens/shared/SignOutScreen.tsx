@@ -147,6 +147,6 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: 100,
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   }
 })

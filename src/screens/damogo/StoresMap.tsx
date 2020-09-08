@@ -52,8 +52,6 @@ const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 const ZOOMED_LATITUDE_DELTA = 0.01 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
-const ITEM_WIDTH = 200
-
 const emptyRiceBowl = (
   <Svg width="20" height="20" viewBox="0 0 151.842 143.115">
     <G id="Group_5" data-name="Group 5" transform="translate(-546.005 -49.217)">
@@ -131,7 +129,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
       textAnchor="middle"
       x="18"
       y="24"
-      fill={Styles.colors.textWhite}
+      fill={Styles.colors.textWhiteCreamy}
       fontSize="18"
       fontFamily={Styles.fonts.mainFontRegular}>
       {numberOffers}
@@ -446,7 +444,6 @@ class StoreMap extends React.Component<
           }}>
           <View>
             <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
-            {/* {(pin.postalAddress && pin.postalAddress !== "") ? <DGText style={styles.pinCalloutText}>{pin.postalAddress}</DGText> : null} */}
             <DGText style={styles.pinCalloutText}>
               {pin.numOffers} {Config.i18n('storeOffers')}
             </DGText>
@@ -587,8 +584,6 @@ const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // borderWidth: 1,
-    // borderColor: 'green'
   },
   clusterContainer: {
     padding: 8,
@@ -596,7 +591,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderColor: Styles.colors.textBlue,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   clusterBig: {
     width: 44,
@@ -615,203 +610,7 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
 
-  flatList: {
-    // marginTop: 10,
-    // paddingHorizontal: 5,
-    // width: '100%',
-    // backgroundColor: 'yellow',
-    // backgroundColor: Styles.colors.backgroundWhite,
-    backgroundColor: Styles.colors.whiteOverlay
-  },
-
-  gapWrapper: {
-    width: (width - ITEM_WIDTH) / 2 - 5 // The last 5 is to diregard the left margin on the first item and right margin on the last.
-  },
-
-  itemWrapper: {
-    // flexDirection: 'row',
-    alignItems: 'flex-start',
-    position: 'relative',
-    width: ITEM_WIDTH,
-    // padding: 5,
-    // margin: 5,
-    marginBottom: 5,
-    marginHorizontal: 5,
-    borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'pink',
-  },
-  itemOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    borderRadius: 10,
-    zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay
-    // borderBottomRightRadius: 10,
-  },
-  itemDetailsWrapper: {
-    // flexDirection: 'row',
-    // height: '100%',
-    width: '100%',
-    flex: 2,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Styles.colors.darkBlue2,
-    borderBottomRightRadius: 10,
-    borderBottomLeftRadius: 10
-  },
-  itemFocused: {
-    backgroundColor: Styles.colors.medBlue1
-  },
-  itemNameWrapper: {
-    // position: 'absolute',
-    // top: 0,
-    // backgroundColor: Styles.colors.darkBlue1,
-    // borderTopLeftRadius: 10,
-    // borderTopRightRadius: 10,
-    // flex: 1,
-    // width: '100%',
-    // height: 30,
-    justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: 'pink',
-  },
-  itemNameText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16,
-    color: Styles.colors.textWhite
-    // backgroundColor: 'yellow',
-  },
-  itemTextFocused: {
-    color: Styles.colors.lightBlue1
-  },
-  itemInfoWrapper: {
-    // position: 'absolute',
-    // left: 0,
-    // height: '100%',
-    // width: 85,
-    paddingHorizontal: 10,
-    flexDirection: 'row',
-    marginTop: 5
-    // backgroundColor: Styles.colors.darkBlue1,
-    // borderTopLeftRadius: 10,
-    // borderBottomLeftRadius: 10,
-  },
-  itemDistance: {
-    // fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 14,
-    color: Styles.colors.midGrey2,
-    // marginTop: 30,
-    textAlign: 'center'
-  },
-  itemOfferQtyIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 10,
-    color: Styles.colors.midGrey2,
-    paddingTop: 3,
-    marginLeft: 10,
-    marginRight: 5
-  },
-  itemOfferQty: {
-    fontSize: 14,
-    color: Styles.colors.midGrey2
-  },
-  itemNoneWrapper: {
-    marginTop: 5,
-    alignItems: 'center'
-  },
-  itemNoneText: {
-    fontSize: 18,
-    color: Styles.colors.textWhite,
-    textAlign: 'center'
-  },
-  itemPriceWrapper: {
-    marginTop: 5,
-    alignItems: 'flex-end'
-  },
-  itemPriceSale: {
-    fontSize: 18,
-    color: Styles.colors.textWhite
-  },
-  itemPriceDiscount: {
-    fontSize: 12,
-    color: Styles.colors.textWhite
-  },
-  itemPriceOriginal: {
-    fontSize: 14,
-    color: Styles.colors.textWhite
-  },
-  itemPicWrapper: {
-    flex: 3,
-    width: '100%',
-    // height: '100%',
-    borderTopRightRadius: 10,
-    borderTopLeftRadius: 10,
-    overflow: 'hidden' // Workaround: borderTopRightRadius and borderTopLeftRadius on Image for iOS.
-  },
-  itemPic: {
-    flex: 1,
-    width: '100%',
-    // height: '100%',
-    borderTopRightRadius: 10,
-    borderTopLeftRadius: 10
-  },
-
-  pinMarkerWrapper: {
-    // backgroundColor: Styles.colors.midGrey3,
-    // padding: 5,
-    // height: 25,
-    // width: 25,
-    // borderRadius: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative'
-  },
-  pinMarkerWrapperEnabled: {
-    height: 15,
-    width: 15,
-    borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue1,
-    position: 'relative',
-    zIndex: 100
-  },
-  pinMarkerWrapperDisabled: {
-    height: 20,
-    width: 20,
-    borderRadius: 10,
-    backgroundColor: Styles.colors.darkGrey
-  },
-  pinMarkerText: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 14,
-    color: Styles.colors.textWhite
-  },
-  pinMarkerIcon: {
-    width: 35,
-    height: 35
-  },
-  pinMarkerIconText: {
-    position: 'absolute',
-    top: 7,
-    // left: 10,
-    textAlign: 'center',
-    paddingRight: 7,
-    color: Styles.colors.textWhite,
-    fontSize: 14
-  },
-  pinMarkerNoOffersIcon: {
-    width: 20,
-    height: 19
-  },
-  pinMarkerClusterIcon: {
-    width: 40,
-    height: 38
-  },
   pinCallout: {
-    // width: 50,
     flex: 1,
     position: 'relative'
   },
@@ -821,9 +620,8 @@ const styles = StyleSheet.create({
   },
   pinCalloutText: {
     fontSize: 16,
-    color: Styles.colors.darkGrey
+    color: Styles.colors.greyDark1
   },
-
   myLocationWrapper: {
     position: 'absolute',
     top: 20,
@@ -831,13 +629,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     alignItems: 'center'
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.backgroundBlue,
+    color: Styles.colors.blueMedMain,
     fontSize: 20
   }
 })

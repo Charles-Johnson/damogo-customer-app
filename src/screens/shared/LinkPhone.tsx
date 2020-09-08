@@ -1,48 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /*@ts-ignore*/
 // WIP file, development paused for some time.
-import React from 'react'
-import {
-  StyleSheet,
-  View,
-  Text,
-  TouchableOpacity,
-  Alert,
-  Platform,
-  KeyboardAvoidingView,
-  ScrollView,
-  Dimensions,
-  TextStyle,
-  Linking,
-  ViewStyle,
-  ActivityIndicator
-} from 'react-native'
-
-import Analytics from 'appcenter-analytics'
-import Config from 'src/config/Config'
-import Styles from 'src/config/Styles'
-import LoadingPopup from 'src/components/LoadingPopup'
-import DGText from 'src/components/DGText'
-import DGLanguageToggle from 'src/components/DGLanguageToggle'
-import ApiConn from 'src/services/ApiConn'
-import DGPhoneVerification from 'src/components/DGPhoneVerification'
-import {scaledSize} from 'src/damogo-ui/sizeUtils'
-import Disclaimer from 'src/damogo-ui/Disclaimer'
 import {StackNavigationProp} from '@react-navigation/stack'
+import React from 'react'
+import {View} from 'react-native'
+import firebase, {AuthCredential} from 'react-native-firebase'
+import DGPhoneVerification from 'src/components/DGPhoneVerification'
+import LoadingPopup from 'src/components/LoadingPopup'
 import {MainStackParamList} from 'src/navigation'
-import {useSafeArea} from 'react-native-safe-area-context'
-// import Facebook from '../../../assets/svgs/facebook.svg'
-// import Google from '../../../assets/svgs/google.svg'
-import DGSubtitle from '../../components/DGSubtitle'
-import Google from '../../auth/Google'
-import Facebook from '../../auth/Facebook'
-// import Email from './auth/Email'
-const {height} = Dimensions.get('window')
-import {CommonActions} from '@react-navigation/native'
-import firebase, {RNFirebase, AuthCredential} from 'react-native-firebase'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {RouteProp} from '@react-navigation/native'
 
 interface iProps {
   navigation: StackNavigationProp<MainStackParamList, 'LinkPhone'>

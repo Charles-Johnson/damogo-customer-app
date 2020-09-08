@@ -54,22 +54,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: 100,
     height: 75,
-    backgroundColor: Styles.colors.lightGrey,
+    backgroundColor: Styles.colors.greyLight1,
     borderRadius: 10
   },
   bowlIcon: {
     width: 35,
     height: 35
-  },
-  loadingIcon: {
-    width: 100,
-    height: 50,
-    backgroundColor: Styles.colors.darkGrey,
-    color: Styles.colors.textWhite,
-    borderRadius: 10,
-    fontFamily: Styles.fonts.awesomeSolid,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false
   }
 })

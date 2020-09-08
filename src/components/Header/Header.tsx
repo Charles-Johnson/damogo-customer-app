@@ -100,7 +100,7 @@ const Header = <
     }
   }
   const {top: paddingTop} = useSafeArea()
-  const backgroundColor = props.bgColor || Styles.colors.medBlue1
+  const backgroundColor = props.bgColor || Styles.colors.blueMedMain
   return (
     <View
       style={[
@@ -125,7 +125,7 @@ export default Header
 
 const styles = StyleSheet.create({
   centerTitleStyle: {
-    color: Styles.colors.headerText,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 20,
     flex: 1,
     textAlign: 'center'

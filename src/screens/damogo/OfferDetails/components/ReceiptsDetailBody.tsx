@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   midRight: {
     flex: 1,
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
     flexShrink: 1
   },
   lowerBodyBoughtTextTitle: {
-    color: Styles.colors.brightRed,
+    color: Styles.colors.redOrangeBright,
     fontSize: 30,
     textAlign: 'center'
   },
@@ -415,17 +415,17 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue2,
+    backgroundColor: Styles.colors.blueDark2,
     justifyContent: 'center',
     alignItems: 'center'
   },
   lowerBodyPickedUpTitle: {
     fontSize: 50,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   lowerBodyPickedUpText: {
     fontSize: 14,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     textAlign: 'center'
   },
   lowerBodyQRButton: {
