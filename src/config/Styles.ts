@@ -309,6 +309,11 @@ class Styles {
       padding: 7
       // borderWidth: 1,
       // borderColor: "red",
+    },
+    icons: {
+      activeIcon: 'rgb(21, 185, 255)',
+      inActiveIcon: 'rgb(170, 170, 170)',
+      inActiveIconLighter: 'rgb(187, 187, 187)'
     }
   }
 }

@@ -111,8 +111,3 @@ const PaidItemsScreen = ({navigation}: Props) => {
 }
 
 export default PaidItemsScreen
-
-// images/damogo_store/47eaf420bbb2baa5de5de67ddb57346894acd941.jpg
-// images/damogo_store/071e0f439b32e6435d1fe67c0f9b721fa395cbd6.jpg
-// images/damogo_store/b7b9b8e78d03c5823747065a5d151e39137228ae.jpg
-// images/damogo_store/d17d692165cdc1102becf1953dbface7947026fc.jpg
