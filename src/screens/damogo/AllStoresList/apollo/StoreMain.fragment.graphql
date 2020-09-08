@@ -4,6 +4,7 @@ fragment StoreMainFields on Store {
   openDays
   neighborhoodIds
   favoriteCount
+  postalAddress
   name {
     latin
     korean
