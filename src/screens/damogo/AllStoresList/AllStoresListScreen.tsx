@@ -35,7 +35,6 @@ const AllStoresListScreen = (props: Props) => {
       }
     }
   })
-
   // console.log(data?.stores[0])
   useEffect(() => {
     componentDidMount()

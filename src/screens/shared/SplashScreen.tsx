@@ -104,7 +104,7 @@ export default (props: Props) => {
         // See if profile cust names match up. Shallow test for session.
         Config.profile = custData // Set the cust data into Config.
 
-        ApiConn.getStores()
+        // ApiConn.getStores()
 
         await ApiConn.loadFavorites() // Load the user favorites.
 

@@ -38,6 +38,8 @@ import {
 } from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {ApolloQueryResult} from '@apollo/client'
+import {toNumber} from 'src/utils/numberUtils'
+import {version} from 'src/../build.json'
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -555,7 +557,19 @@ export default (props: {
     StackNavigationProp<MainStackParamList>
   >
 }) => {
-  const {data, refetch} = useStoresQuery()
+  const {data, refetch} = useStoresQuery({
+    fetchPolicy: 'cache-first',
+    variables: {
+      parameters: {
+        appVersion: {
+          major: toNumber(version.major),
+          minor: toNumber(version.minor),
+          patch: toNumber(version.maintenance)
+        }
+      }
+    }
+  })
+
   return (
     <StoreMap
       {...props}

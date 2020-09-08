@@ -333,12 +333,13 @@ class ApiConn {
         .then(result => {
           Config.log(5, 'ApiConn: loadFavorites: result:', result)
           if (Array.isArray(result)) {
-            let newFaves = []
+            let newFaves: number[] = []
             for (let i = 0; i < result.length; i++) {
               newFaves.push(result[i].store_id)
 
               Notifications.subscribeToFavorites(result[i].store_id)
             }
+
             Config.allFavorites = newFaves
 
             Config.notifyFavoritesListeners()
