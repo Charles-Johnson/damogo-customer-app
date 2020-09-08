@@ -24,8 +24,6 @@ import {
   paymentFailureAlert
 } from './helpers'
 
-// import storeFragment from 'src/screens/damogo/StoreOffers/apollo/StoreAll.fragment.graphql'
-
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
@@ -44,40 +42,7 @@ const StoreCartScreen = (props: Props) => {
   } = route
 
   const [refreshing, setRefreshing] = useState(false)
-  const [orderFromStore] = useOrderFromStoreMutation({
-    // update(cache, {data}) {
-    //   console.log('cache', cache)
-    //   console.log('data', data)
-    //   console.log('storeFragment', storeFragment)
-    //   if (
-    //     data &&
-    //     data.orderFromStore.receipt &&
-    //     data.orderFromStore.receipt.store
-    //   ) {
-    //     const {store: storeUpdated} = data.orderFromStore.receipt
-    //     cache.modify({
-    //       id: cache.identify(storeUpdated),
-    //       fields: {
-    //         name(cachedName) {
-    //           console.log('cachedName', cachedName)
-    //           cachedName.latin = 'EXAMPLE CHANGED'
-    //           return cachedName
-    //         },
-    //         availableOffers(offerAv) {
-    //           console.log('offerAv', offerAv)
-    //           offerAv = []
-    //           return offerAv
-    //         },
-    //         availableOfferStats(cachedStats) {
-    //           console.log('cachedStats', cachedStats)
-    //           cachedStats = {}
-    //           return cachedStats
-    //         }
-    //       }
-    //     })
-    //   }
-    // }
-  })
+  const [orderFromStore] = useOrderFromStoreMutation()
   const receiptCode = useRef('')
 
   const storeMethods = new StoreMethods(store)
