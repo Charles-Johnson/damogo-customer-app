@@ -22,13 +22,13 @@ export type DamogoTabNavParamList = {
   AllReceipts: {}
 }
 const TabNav = createBottomTabNavigator<DamogoTabNavParamList>()
-const {activeIcon, inActiveIconLighter} = Styles.common.icons
+const {iconActive, iconInactiveLight} = Styles.colors
 
 const DamogoNav = () => (
   <TabNav.Navigator
     tabBarOptions={{
-      activeTintColor: Styles.colors.medBlue1,
-      inactiveTintColor: Styles.colors.midGrey4,
+      activeTintColor: Styles.colors.blueMedMain,
+      inactiveTintColor: Styles.colors.greyMed3,
       showLabel: false,
       tabStyle: {
         justifyContent: 'center',
@@ -41,30 +41,28 @@ const DamogoNav = () => (
           case 'AllStoresList':
             return (
               <>
-                <ListItemIcon
-                  fill={focused ? activeIcon : inActiveIconLighter}
-                />
+                <ListItemIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>{Config.i18n('listTab')}</Text>
               </>
             )
           case 'StoresMap':
             return (
               <>
-                <MapIcon fill={focused ? activeIcon : inActiveIconLighter} />
+                <MapIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>{Config.i18n('mapTab')}</Text>
               </>
             )
           case 'AllFavorites':
             return (
               <>
-                <HeartIcon fill={focused ? activeIcon : inActiveIconLighter} />
+                <HeartIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>{Config.i18n('likeTab')}</Text>
               </>
             )
           case 'AllReceipts':
             return (
               <>
-                <StoreIcon fill={focused ? activeIcon : inActiveIconLighter} />
+                <StoreIcon fill={focused ? iconActive : iconInactiveLight} />
                 <Text style={getStyle(color)}>
                   {Config.i18n('purchaseTab')}
                 </Text>

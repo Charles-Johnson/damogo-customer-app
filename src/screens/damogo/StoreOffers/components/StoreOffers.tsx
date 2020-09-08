@@ -68,7 +68,7 @@ const StoreOffers = (props: Props) => {
     }
     setToastMessage(message)
     setToastVisible(true)
-    timeOut = setTimeout(() => {
+    timeOut = window.setTimeout(() => {
       setToastVisible(false)
       setToastMessage('')
     }, 2500)
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   },
   optionsContainer: {
     width: '80%',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     alignItems: 'center',
     borderRadius: 10
   },
@@ -328,19 +328,19 @@ const styles = StyleSheet.create({
     height: 210,
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.backgroundWhite,
+    // backgroundColor: Styles.colors.bgCreamyWhite,
   },
   pic: {
     height: 200,
     width: '100%',
     // borderRadius: 10,
-    backgroundColor: Styles.colors.lightGrey
+    backgroundColor: Styles.colors.greyLight1
   },
   picOverlay: {
     position: 'absolute',
     bottom: 0,
     left: 20,
-    backgroundColor: Styles.colors.lightBlue1,
+    backgroundColor: Styles.colors.blueLight1,
     // backgroundColor: 'pink',
     flexDirection: 'row',
     alignItems: 'center',
@@ -353,11 +353,11 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 30,
     marginRight: 10
-    // color: Styles.colors.textWhite,
+    // color: Styles.colors.textWhiteCreamy,
   },
   offerTotalText: {
     fontSize: 18,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
 
   timesWrapper: {
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     // backgroundColor: 'blue',
     marginBottom: 10
   },
@@ -409,14 +409,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
     borderRightWidth: 0.5,
-    borderRightColor: Styles.colors.lightGrey
+    borderRightColor: Styles.colors.greyLight1
   },
   midLeft: {
     flex: 3,
     justifyContent: 'center',
     alignItems: 'center',
     borderRightWidth: 0.5,
-    borderRightColor: Styles.colors.lightGrey,
+    borderRightColor: Styles.colors.greyLight1,
     paddingHorizontal: 10
   },
   distanceWrapper: {
@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
   itemWrapper: {
     margin: 5,
     padding: 5,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   itemDisabledWrapper: {
     position: 'absolute',
@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     padding: 5
   },
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 20,
     // color: Styles.colors.textBlue,
-    color: Styles.colors.pricesColor2
+    color: Styles.colors.pricesColor
   },
   itemPriceRightWrapper: {
     // borderWidth: 1, borderColor: 'green',

@@ -119,7 +119,7 @@ export default AllStoresList
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: 'rgb(240, 255, 255)'
+    backgroundColor: '#f0ffff'
   },
   mainBody: {
     padding: 3,
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   },
   floatButton: {
     position: 'absolute',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     width: 45,
     height: 45,
     borderRadius: 22.5,
@@ -146,6 +146,6 @@ const styles = StyleSheet.create({
   floatButtonIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.medBlue2
+    color: Styles.colors.blueMed2
   }
 })

@@ -40,9 +40,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     overflow: 'hidden',
     marginRight: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 0.75,
-    borderColor: Styles.colors.lightGrey
+    borderColor: Styles.colors.greyLight1
   },
   imageContainer: {
     flex: 2
@@ -65,12 +65,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 15,
     lineHeight: 24
-    // color: Styles.colors.backgroundWhite
+    // color: Styles.colors.bgCreamyWhite
   },
   description: {
     fontSize: 14,
     lineHeight: 16,
     width: '90%',
-    color: Styles.colors.midGreyText
+    color: Styles.colors.textMedGrey
   }
 })

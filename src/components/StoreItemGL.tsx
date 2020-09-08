@@ -126,7 +126,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
           {item.category === 'SHARER' ? (
             <View style={[styles.itemPriceWrapper, {flexDirection: 'column'}]}>
               <ShareIcon style={styles.shareIcon} />
-              <DGText style={{color: Styles.colors.textWhite}}>
+              <DGText style={{color: Styles.colors.textWhiteCreamy}}>
                 {Config.i18n('free')}
               </DGText>
             </View>
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   },
   tileInnerWrapper: {
     flex: 1,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   imageSection: {
     justifyContent: 'center',
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     height: '100%',
-    backgroundColor: Styles.colors.whiteOverlay, // Overlay now is on the whole tile, not just the pic.
+    backgroundColor: Styles.colors.bgCreamyWhite, // Overlay now is on the whole tile, not just the pic.
     justifyContent: 'center',
     alignItems: 'center'
   },
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   },
   thisPicNoItemsText: {
     marginTop: 50,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   tilePicPriceOverlay: {
     position: 'absolute',
@@ -295,9 +295,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderStyle: 'solid',
     borderRightWidth: 13,
-    borderRightColor: Styles.colors.backgroundBlue,
+    borderRightColor: Styles.colors.blueMedMain,
     borderLeftWidth: 13,
-    borderLeftColor: Styles.colors.backgroundBlue,
+    borderLeftColor: Styles.colors.blueMedMain,
     borderBottomWidth: 13,
     borderBottomColor: 'transparent'
   },
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontSize: scaledSize(20, {minSize: 13}),
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     paddingHorizontal: 5
   },
 
@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(20, {maxDiff: 2}),
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid',
-    color: Styles.colors.midGrey3
+    color: Styles.colors.greyMed2
   },
   tileStoreNameText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -364,11 +364,11 @@ const styles = StyleSheet.create({
   },
   tileStoreRatingIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.lightBlue2,
+    color: Styles.colors.blueLight2,
     fontSize: scaledSize(14, {maxDiff: 2})
   },
   tileStoreRatingText: {
-    color: Styles.colors.lightBlue2,
+    color: Styles.colors.blueLight2,
     fontSize: scaledSize(12, {maxDiff: 2})
   },
   tileStoreHours: {
@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
   tileNumbersText: {
     fontSize: scaledSize(12, {maxDiff: 2}),
     fontWeight: 'bold',
-    color: Styles.colors.midGrey3
+    color: Styles.colors.greyMed2
   },
   tileCaptionText: {
     fontSize: scaledSize(13, {maxDiff: 2}),
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
   storeDistance: {
     fontSize: scaledSize(11, {minSize: 10, maxSize: 13}),
     fontWeight: 'bold',
-    color: Styles.colors.midGrey3
+    color: Styles.colors.greyMed2
   },
   shareIcon: {
     width: width / 4,

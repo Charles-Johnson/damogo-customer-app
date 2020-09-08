@@ -7,7 +7,7 @@ import {
   testableGetStoreById
 } from '../src/services/TestableApiConn'
 import {Store, StoreOffersType} from '../src/damogo-models'
-import {envConfig} from '../src/components/envConfig'
+import {envConfig} from '../src/config/envConfig'
 
 const apiConfig: APIConfig = {
   log: (_level: number, ..._args: any[]) => {},

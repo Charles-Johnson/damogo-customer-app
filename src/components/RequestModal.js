@@ -138,20 +138,20 @@ const styles = StyleSheet.create({
     padding: 15,
     marginHorizontal: 30,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue2
+    backgroundColor: Styles.colors.blueDark2
   },
   modalText: {
     marginLeft: 10,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalTextTitle: {
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 32,
     textAlign: 'center',
     padding: 10
   },
   modalFooter: {
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     paddingVertical: 10,
     paddingTop: 15,
     flexDirection: 'row',
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 10,
     borderBottomWidth: 0.5,
-    borderBottomColor: Styles.colors.darkGrey
+    borderBottomColor: Styles.colors.greyDark1
   },
   modalHeaderCloseWrapper: {
     position: 'absolute',
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modalFilterIcon: {
     fontSize: 12
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   modalHeaderText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 15,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginLeft: 10
   },
   modalSectionWrapper: {
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
     // borderBottomWidth: 0.5,
-    // borderBottomColor: Styles.colors.darkGrey,
+    // borderBottomColor: Styles.colors.greyDark1,
   },
   modalSubSection: {
     paddingHorizontal: 25,

@@ -1,5 +1,5 @@
 import {ApolloClient, InMemoryCache, createHttpLink} from '@apollo/client'
-import {envConfig} from 'src/components/envConfig'
+import {envConfig} from 'src/config/envConfig'
 
 const client = new ApolloClient({
   cache: new InMemoryCache(),

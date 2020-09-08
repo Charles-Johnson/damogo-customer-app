@@ -14,17 +14,16 @@ type Props = {
   style: ViewStyle
 }
 const DGTextInputNew = (props: Props) => {
-  const {label, errorText, showCheckIcon, value} = props
+  const {label, errorText, showCheckIcon} = props
 
   return (
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
       <View style={[styles.inputWrapper, props.styleWrapper]}>
         <TextInput
-          placeholderTextColor={Styles.colors.textInputPlaceholder}
+          placeholderTextColor={Styles.colors.greyMed2}
           underlineColorAndroid="transparent"
           maxLength={50}
-          value={value}
           {...props}
           style={[styles.textInput, props.style]}
         />
@@ -51,7 +50,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 5,
     borderBottomWidth: 1,
-    borderColor: Styles.colors.medBlue1
+    borderColor: Styles.colors.blueMedMain
   },
   iconWrapper: {
     width: 35,

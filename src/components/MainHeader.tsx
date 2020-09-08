@@ -107,7 +107,7 @@ export default MainHeader
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 5
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   inIconStyle: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.headerText
+    color: Styles.colors.textWhiteCreamy
   },
   iconBtnStyle: {
     height: '100%',
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   centerTitleStyle: {
-    color: Styles.colors.headerText,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 20,
     flex: 1,
     textAlign: 'center'
