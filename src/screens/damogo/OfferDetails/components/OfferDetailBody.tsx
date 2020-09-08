@@ -173,7 +173,9 @@ const OfferDetailBody = (props: Props) => {
               style={[styles.actionBtn]}
               onPress={() => onBtnPress()}>
               <Text
-                style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
+                style={[
+                  {textAlign: 'center', color: Styles.colors.textWhiteCreamy}
+                ]}>
                 {Config.i18n('addToCart')}
               </Text>
             </TouchableOpacity>
@@ -223,7 +225,7 @@ const styles = StyleSheet.create({
   pic: {
     height: 200,
     width: '100%',
-    backgroundColor: Styles.colors.lightGrey
+    backgroundColor: Styles.colors.greyLight1
   },
   itemPricesWrapper: {
     position: 'absolute',
@@ -233,13 +235,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 5,
-    backgroundColor: Styles.colors.lightBlue1,
+    backgroundColor: Styles.colors.blueLight1,
     borderRadius: 10
   },
   itemPriceSale: {
     marginRight: 5,
     fontSize: 26,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceDiscount: {
     textAlign: 'right',
@@ -257,7 +259,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   midLeft: {
     width: 85,
@@ -265,7 +267,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
     paddingHorizontal: 5,
     borderRightWidth: 0.5,
-    borderRightColor: Styles.colors.lightGrey
+    borderRightColor: Styles.colors.greyLight1
   },
   midRight: {
     flex: 1,
@@ -319,7 +321,7 @@ const styles = StyleSheet.create({
     flexBasis: '40%'
   },
   actionBtnBuy: {
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 1,
     borderColor: Styles.colors.pantone299c
   }

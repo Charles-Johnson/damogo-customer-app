@@ -27,4 +27,4 @@ function rgbToHex(rgb) {
 // }
 // console.log(convertColorObjects(colors))
 
-console.log(rgbToHex('rgb(240, 255, 255)'))
+console.log(rgbToHex('rgb(3, 46, 71)'))
