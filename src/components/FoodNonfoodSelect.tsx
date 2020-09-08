@@ -1,6 +1,13 @@
 import React from 'react'
 import DGText from './DGText'
-import {View, StyleSheet, TouchableOpacity, Image} from 'react-native'
+import {
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  StyleProp,
+  ViewStyle
+} from 'react-native'
 import Styles from 'src/config/Styles'
 import {SvgProps} from 'react-native-svg'
 import Config from 'src/config/Config'
@@ -12,13 +19,15 @@ export type CategoryObject = {
 type Props = {
   isFoodCategory: boolean
   setFoodCategory: (state: boolean) => void
+  containerStyle?: StyleProp<ViewStyle>
 }
 
 const FoodNonfoodSelect = (props: Props) => {
   const {isFoodCategory, setFoodCategory} = props
 
   return (
-    <View style={[styles.categoryBox, styles.boxWithShadow]}>
+    <View
+      style={[styles.categoryBox, styles.boxWithShadow, props.containerStyle]}>
       <View style={styles.boxTextsWrapper}>
         <DGText style={styles.boxTitle}>Pilih kategori</DGText>
         <DGText style={styles.boxText}>Kembali</DGText>

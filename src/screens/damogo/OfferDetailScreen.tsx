@@ -322,20 +322,20 @@ class OfferDetail extends React.Component<Props, State> {
       product_id
     } = offer
 
-    const onBtnPress = (callback?: () => void) => {
+    const onBtnPress = (onBuyClick?: () => void) => {
       if (!cartObject[store_id]) {
         cartObject[store_id] = {}
       }
       if (!cartObject[store_id][product_id]) {
         cartObject[store_id][product_id] = this.state.offer_qty
-      } else {
+      } else if (!onBuyClick) {
         cartObject[store_id][product_id] += this.state.offer_qty
       }
 
       Config.setCartObject(cartObject, () => {
         this.setState({refreshToggle: !this.state.refreshToggle})
-        if (typeof callback === 'function') {
-          callback()
+        if (typeof onBuyClick === 'function') {
+          onBuyClick()
         }
       })
     }

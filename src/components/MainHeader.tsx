@@ -65,10 +65,12 @@ const MainHeader = (props: Props) => {
               <Arrow style={styles.arrowIconStyle} />
             </TouchableOpacity>
           </View>
-          {onFilterPress && (
+          {onFilterPress ? (
             <TouchableOpacity onPress={onFilterPress}>
               <FilterIcon fill="#FFF" />
             </TouchableOpacity>
+          ) : (
+            <View /> // So that container flex works as expected
           )}
         </View>
         <View style={styles.content}>

@@ -67,13 +67,7 @@ const AllStoresList = (props: Props) => {
         leftBackPressed={() => {
           props.navigation.navigate('HomeScreen')
         }}
-        leftIcon={
-          <SearchIcon
-            onPress={() => {
-              props.navigation.navigate('HomeScreen')
-            }}
-          />
-        }
+        leftIcon={<SearchIcon />}
         rightIcon={<FilterIcon onPress={filterPressed} />}
         onChangeText={onTextChange}
         onEndEditing={onRefresh}
