@@ -182,32 +182,6 @@ const shareApp = async () => {
 }
 
 export const SideDrawer = (props: {navigation: Navigation}) => {
-  // Config.log(5, "SideDrawer: render: this.props:", this.props);
-
-  // const [profilePic, profileName, profileEmail, editLink] = Config.profile
-  //   ? [
-  //       Config.profile.image_path
-  //         ? {uri: Config.apiUrl + Config.profile.image_path}
-  //         : Config.images.logoGreyBlue,
-  //       Config.profile.name,
-  //       Config.profile.email,
-  //       () =>
-  //         gotoMoreRoute(
-  //           'Profile',
-  //           Config.i18n('drawerItemProfile'),
-  //           props.navigation
-  //         )
-  //     ]
-  //   : [
-  //       Config.images.logoGreyBlue,
-  //       Config.i18n('drawerGuestName'),
-  //       Config.i18n('drawerGuestEmail'),
-  //       () => {
-  //         Config.log(5, 'SideDrawer: render: editLink: blank!')
-  //         props.navigation.navigate('Login')
-  //       }
-  //     ]
-
   return (
     <View style={styles.mainWrapper}>
       <Header
@@ -300,39 +274,18 @@ const styles = StyleSheet.create({
     height: 200,
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.blueMedMain,
-    // borderWidth: 1, borderColor: 'red',
   },
   avatarPic: {
     position: 'absolute',
     zIndex: 100,
     width: '100%',
     height: '100%'
-    // borderWidth: 2, borderColor: Styles.colors.greyDark1,
   },
-  profileInfoWrapper: {
-    position: 'absolute',
-    zIndex: 200,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    backgroundColor: Styles.colors.blueMedMain
-    // backgroundColor: 'rgba(0, 255, 0, 0.75)',
-    // borderWidth: 1, borderColor: 'red',
-  },
-  profileInfo: {
-    width: '100%'
-    // borderWidth: 1, borderColor: 'green',
-  },
+
   profileName: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 22,
     color: Styles.colors.textWhiteCreamy
-    // borderWidth: 1, borderColor: 'green',
   },
   profileOthers: {
     fontSize: 14,

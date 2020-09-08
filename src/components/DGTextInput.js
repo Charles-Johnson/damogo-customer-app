@@ -33,7 +33,6 @@ export default class DGTextInput extends React.Component {
             <Text style={[styles.icon, this.props.iconRightStyle]}>
               {this.props.iconRight}
             </Text>
-            {/* <Text style={{ alignSelf: 'center', marginVertical: 'auto', backgroundColor: 'red' }}>ASD</Text> */}
           </TouchableOpacity>
         )
       } else {
