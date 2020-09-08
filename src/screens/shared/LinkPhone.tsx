@@ -3,7 +3,7 @@
 // WIP file, development paused for some time.
 import {StackNavigationProp} from '@react-navigation/stack'
 import React from 'react'
-import {Dimensions, View} from 'react-native'
+import {View} from 'react-native'
 import firebase, {AuthCredential} from 'react-native-firebase'
 import DGPhoneVerification from 'src/components/DGPhoneVerification'
 import LoadingPopup from 'src/components/LoadingPopup'
