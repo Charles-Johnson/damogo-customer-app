@@ -192,8 +192,6 @@ export const SideDrawer = (props: {navigation: Navigation}) => {
       <View style={styles.drawerAllItemsWrapper}>
         <ScrollView contentContainerStyle={{flexGrow: 1}}>
           <View style={styles.upperDrawers}>
-            {/* {this.renderDrawerItem('OffersTabs')} */}
-            {/* {MoreItem('Profile', props.navigation)} */}
             {MoreItem('Settings', props.navigation)}
             {MoreItem('CustomerSupport', props.navigation)}
             {MoreItem('HowToUse', props.navigation)}
@@ -269,50 +267,6 @@ const styles = StyleSheet.create({
   mainWrapper: {
     flex: 1,
     backgroundColor: Styles.colors.blueLight1
-  },
-  profileWrapper: {
-    height: 200,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  avatarPic: {
-    position: 'absolute',
-    zIndex: 100,
-    width: '100%',
-    height: '100%'
-  },
-
-  profileName: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 22,
-    color: Styles.colors.textWhiteCreamy
-  },
-  profileOthers: {
-    fontSize: 14,
-    color: Styles.colors.textWhiteCreamy
-  },
-  profileOpenWrapper: {
-    // width: '100%',
-    flexDirection: 'row'
-    // justifyContent: 'space-between',
-    // borderWidth: 1, borderColor: 'green',
-  },
-  profileOpenMarginRight: {
-    marginRight: 10
-  },
-  profileEditWrapper: {
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-    right: 25,
-    bottom: 25
-    // borderTopLeftRadius: 5,
-    // backgroundColor: Styles.colors.blueMedMain,
-  },
-  profileEditIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 16,
-    color: Styles.colors.textWhiteCreamy
   },
   drawerAllItemsWrapper: {
     flex: 1,

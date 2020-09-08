@@ -209,25 +209,6 @@ export default class FilterModal extends React.Component<Props, State> {
     this.props.onClose()
   }
 
-  // async timePressed(inTime) {
-  //     Config.log(3, "FilterModal: timePressed.");
-  //     try {
-  //         const timeArr = this.state[inTime].split(":");
-  //         const { action, hour, minute } = await TimePickerAndroid.open({
-  //             hour: parseInt(timeArr[0]),
-  //             minute: parseInt(timeArr[1]),
-  //             is24Hour: true, // Will display '2 PM'
-  //         });
-  //         if (action !== TimePickerAndroid.dismissedAction) {
-  //             let newObj = {};
-  //             newObj[inTime] = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes.
-  //             this.setState(newObj);  // Force refresh to show new time.
-  //         }
-  //     } catch ({ code, message }) {
-  //         Config.log(1, "FilterModal: timePressed: Cannot open time picker:", message);
-  //     }
-  // }
-
   render() {
     // Config.log(3, "FilterModal: renderFilterModal.");
     // Config.log(5, "FilterModal: renderFilterModal: this.allUnits:", this.allUnits);
@@ -288,9 +269,7 @@ export default class FilterModal extends React.Component<Props, State> {
                   style={styles.modalHeaderCloseWrapper}
                   onPress={() => this.justCloseModal()}>
                   <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-                  {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
                 </TouchableOpacity>
-                {/* <DGText style={[styles.modalHeaderIcon, styles.modalFilterIcon]}>{'\uf0b0'}</DGText> */}
                 <FilterIcon style={styles.modalFilterIconImage} />
                 <DGText style={styles.modalHeaderText}>
                   {Config.i18n('filterModalTitle')}
@@ -410,9 +389,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: Styles.colors.textWhiteCreamy
   },
-  modalFilterIcon: {
-    fontSize: 12
-  },
   modalFilterIconImage: {
     width: 15,
     height: 15
@@ -445,14 +421,6 @@ const styles = StyleSheet.create({
   modalPickupText: {
     fontSize: 30
   },
-  modalPickupTextWrapper: {
-    margin: 10,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderWidth: 1,
-    borderColor: Styles.colors.textBlue,
-    borderRadius: 10
-  },
   modalSelectWrapper: {
     flexDirection: 'row',
     width: '100%',
@@ -470,8 +438,6 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     backgroundColor: Styles.colors.textWhiteCreamy,
-    // borderWidth: 3,
-    // borderColor: Styles.colors.textWhiteCreamy,
     borderRadius: 15,
     marginTop: 20,
     marginBottom: 10
@@ -499,12 +465,10 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     flexDirection: 'row',
     alignItems: 'center'
-    // width: '100%',
   },
   modalToggleText: {
     flex: 1,
     marginLeft: 10
-    // backgroundColor: 'green',
   },
   modalLocationRow: {
     marginVertical: 7,
@@ -517,25 +481,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: Styles.colors.textBlue
   },
-  showOnlyHoodPickerWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    marginVertical: 7,
-    width: '100%',
-    height: 35,
-    backgroundColor: Styles.colors.textWhiteCreamy,
-    borderRadius: 5
-    // backgroundColor: 'yellow',
-    // borderWidth: 5, borderColor: 'red',
-  },
-  // showOnlyHoodPicker: {
-  //     width: '100%',
-  //     color: 'black',
-  //     // height: 35,
-  //     // backgroundColor: 'pink',
-  //     // borderWidth: 5, borderColor: 'red',
-  // },
   modalActionWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-around'

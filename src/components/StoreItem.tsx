@@ -86,11 +86,7 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
         <View style={styles.tilePicPriceOverlay}>
           {!props.hasOwnProperty('leftIcon') ? (
             <View style={styles.itemDiscountRibbon}>
-              <View style={styles.itemPriceRibbonMain}>
-                {/* <DGText style={styles.itemPriceDiscount}>
-                  {Math.round(offer.discount)}%
-                </DGText> */}
-              </View>
+              <View style={styles.itemPriceRibbonMain} />
             </View>
           ) : null}
           <LinearGradient
@@ -193,7 +189,6 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
           </View>
         </View>
       </View>
-      {/* {tileOverlay} */}
       {leftIcon ? leftIcon : null}
       {props.hasOwnProperty('rightIcon') ? (
         <View style={styles.tileFavoritesWrapper}>{rightIcon}</View>
@@ -251,10 +246,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF90'
   },
-  thisPicNoItemsText: {
-    marginTop: 50,
-    color: Styles.colors.textWhiteCreamy
-  },
   tilePicPriceOverlay: {
     position: 'absolute',
     height: '100%',
@@ -284,26 +275,6 @@ const styles = StyleSheet.create({
     height: 25,
     width: '100%'
   },
-  itemPriceRibbonBottom: {
-    width: 0,
-    height: 0,
-    backgroundColor: 'transparent',
-    borderStyle: 'solid',
-    borderRightWidth: 13,
-    borderRightColor: Styles.colors.blueMedMain,
-    borderLeftWidth: 13,
-    borderLeftColor: Styles.colors.blueMedMain,
-    borderBottomWidth: 13,
-    borderBottomColor: 'transparent'
-  },
-  // itemPriceDiscount: {
-  //   textAlign: 'center',
-  //   fontSize: scaledSize(11, {maxDiff: 2}),
-  //   lineHeight: scaledSize(25, {maxDiff: 2}),
-  //   width: '100%',
-  //   color: Styles.colors.textWhiteCreamy,
-  //   backgroundColor: Styles.colors.blueMedMain
-  // },
   itemPriceWrapper: {
     position: 'absolute',
     bottom: '10%',
@@ -312,20 +283,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row'
   },
-  noOffersOverlayWrapper: {
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 2,
-    borderRadius: 20
-  },
   itemPriceSale: {
     fontSize: scaledSize(20, {minSize: 13}),
     color: Styles.colors.textWhiteCreamy,
     paddingHorizontal: 5
   },
-
   itemPriceOriginal: {
     fontSize: scaledSize(20, {maxDiff: 2}),
     textDecorationLine: 'line-through',
@@ -349,30 +311,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     justifyContent: 'center'
   },
-  tileLowerLeft: {
-    width: 60,
-    marginRight: 5
-  },
-  tileStoreLeftWrapper: {
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  },
   tileStoreHoursIcon: {
     marginRight: 2,
     marginLeft: 10
-  },
-  tileStoreRatingWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  tileStoreRatingIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.blueLight2,
-    fontSize: scaledSize(14, {maxDiff: 2})
-  },
-  tileStoreRatingText: {
-    color: Styles.colors.blueLight2,
-    fontSize: scaledSize(12, {maxDiff: 2})
   },
   tileStoreHours: {
     flexDirection: 'row',
@@ -385,22 +326,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 10,
     right: 20
-  },
-  tileFavorites: {},
-  tileFavoritesIcon: {
-    fontSize: scaledSize(16, {maxDiff: 2})
-  },
-  tileLowerRight: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    alignItems: 'center'
-  },
-  tileNumbersWrapper: {
-    marginLeft: 5,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
   },
   offerQuantityIcon: {
     marginRight: 2

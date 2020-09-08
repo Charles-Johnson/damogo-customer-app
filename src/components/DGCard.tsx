@@ -16,12 +16,5 @@ const styles = StyleSheet.create({
   card: {
     marginBottom: 8,
     backgroundColor: Styles.colors.bgCreamyWhite
-    // shadowColor: Styles.colors.greyDark1,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 3
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 5
   }
 })

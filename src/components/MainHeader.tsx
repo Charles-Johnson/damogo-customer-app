@@ -120,11 +120,6 @@ const styles = StyleSheet.create({
     position: 'relative',
     marginVertical: 3
   },
-  whiteContainer: {
-    paddingHorizontal: 0,
-    paddingVertical: 3,
-    backgroundColor: '#fff'
-  },
   inputWrapper: {
     borderWidth: 0,
     margin: 0,
@@ -143,23 +138,6 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(15, {maxDiff: 3}),
     color: '#FFF',
     borderRadius: 5
-  },
-  inIconStyle: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.textWhiteCreamy
-  },
-  iconBtnStyle: {
-    height: '100%',
-    width: 60,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  centerTitleStyle: {
-    color: Styles.colors.textWhiteCreamy,
-    fontSize: 20,
-    flex: 1,
-    textAlign: 'center'
   },
   leftIconStyle: {
     left: 10,

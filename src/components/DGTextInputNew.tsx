@@ -52,13 +52,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: Styles.colors.blueMedMain
   },
-  iconWrapper: {
-    width: 35,
-    paddingLeft: 10
-  },
-  iconRightWrapper: {
-    width: 35
-  },
   icon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 18,

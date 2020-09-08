@@ -399,12 +399,7 @@ export default class MultiSlider extends React.Component {
 
     const Label = this.props.customLabel
 
-    const {
-      slipDisplacement,
-      height,
-      width,
-      borderRadius
-    } = this.props.touchDimensions
+    const {height, width, borderRadius} = this.props.touchDimensions
     const touchStyle = {
       borderRadius: borderRadius || 0,
       ...(height && {height}),

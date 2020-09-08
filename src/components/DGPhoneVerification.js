@@ -7,8 +7,7 @@ import {
   Modal,
   TouchableWithoutFeedback,
   FlatList,
-  Alert,
-  Dimensions
+  Alert
 } from 'react-native'
 import {includesStr, removeSpaces} from '../utils'
 // import Config from './Config';
@@ -20,7 +19,6 @@ import DGText from './DGText'
 import firebase from 'react-native-firebase'
 import countryCode from 'assets/json/country-codes.json'
 import DGButton from './DGButton'
-import ApiConn from 'src/services/ApiConn'
 import Timer from './Timer'
 
 import BackIcon from '../../assets/svgs/arrow-left.svg'
@@ -32,7 +30,6 @@ const disabledStyle = {
   borderColor: Styles.colors.greyMed4,
   color: Styles.colors.greyMed4
 }
-const {height} = Dimensions.get('window')
 const isMinSixDigits = num => {
   return /\d{6}/.test(removeSpaces(num))
 }
@@ -381,39 +378,11 @@ const styles = StyleSheet.create({
     borderColor: Styles.colors.carouselBackground
   },
 
-  // iconRightWrapperDisabled: {
-  //   backgroundColor: Styles.colors.blueLight1,
-  //   borderRadius: 5,
-  //   alignItems: 'center',
-  //   justifyContent: 'center',
-  //   height: '100%',
-  //   width: 60,
-  //   textAlign: 'center',
-  //   flexDirection: 'row'
-  // },
-
-  // iconWrapper: {
-  //   width: 35,
-  //   paddingLeft: 10
-  // },
-  // icon: {
-  //   fontFamily: Styles.fonts.awesomeSolid,
-  //   fontSize: 18,
-  //   color: Styles.colors.textBlue
-  // },
-  // textInput: {
-  //   fontFamily: Styles.fonts.mainFontRegular,
-  //   fontSize: 18,
-  //   width: '100%',
-  //   padding: 7
-  // },
   textInputsDisabled: {
     color: Styles.colors.midGreyText
   },
   loginButton: {
-    // marginTop: height / 20,
     backgroundColor: Styles.colors.carouselBackground,
-    // marginBottom: height / 40,
     height: scaledSize(36, {maxDiff: 5}),
     borderRadius: 3,
     width: '100%'

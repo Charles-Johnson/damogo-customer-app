@@ -33,14 +33,6 @@ export default class DGPopupView extends Component {
         toValue: endHeight,
         duration: 500
       })
-      // Animated.timing(
-      //     this.state.arrowRotation,
-      //     {
-      //         toValue: endRotation,
-      //         duration: 250,
-      //         useNativeDriver: true,
-      //     }
-      // ),
     ]).start()
 
     this.setState({drawerVisible: !this.state.drawerVisible})
@@ -66,11 +58,7 @@ export default class DGPopupView extends Component {
       //     inputRange: [0, 180],
       //     outputRange: ['0deg', '180deg']
       // });
-      initDrawerView = (
-        <View style={styles.toggleButtonWrapper}>
-          {/* <Animated.Text style={[styles.toggleButtonIcon, { transform: [{ rotate: newRotate }] }]}>{'\uf0ab'}</Animated.Text> */}
-        </View>
-      )
+      initDrawerView = <View style={styles.toggleButtonWrapper} />
     }
 
     const viewHeight = {height: this.state.viewHeight}
@@ -102,17 +90,9 @@ var styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     position: 'relative'
-    // borderWidth: 2, borderColor: 'green',
-    // backgroundColor: 'green',
   },
   container: {
     flex: 1
-    // position: 'absolute',
-    // top: 0,
-    // left: 0,
-    // bottom: 100,
-    // right: 0,
-    // backgroundColor: 'yellow',
   },
   drawerWrapper: {
     position: 'absolute',
@@ -124,16 +104,8 @@ var styles = StyleSheet.create({
   drawerToggle: {
     height: 20,
     width: '100%',
-    // width: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    // borderTopLeftRadius: 20,
-    // borderTopRightRadius: 20,
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // borderWidth: 0.5,
-    // borderColor: Styles.colors.greyDark1,
-    // backgroundColor: Styles.colors.blueMedMain,
     backgroundColor: Styles.colors.bgCreamyWhite
   },
   toggleButtonWrapper: {
@@ -141,19 +113,7 @@ var styles = StyleSheet.create({
     height: 5,
     backgroundColor: Styles.colors.blueLight2
   },
-  // toggleButtonIcon: {
-  //     fontFamily: Styles.fonts.awesomeSolid,
-  //     fontSize: 20,
-  //     color: Styles.colors.textWhiteCreamy,
-  // },
   drawer: {
     flex: 1
-    // width: '100%',
-    // height: '100%',
-    // position: 'absolute',
-    // bottom: 0,
-    // zIndex: 500,
-    // backgroundColor: 'blue',
-    // backgroundColor: Styles.colors.bgCreamyWhite,
   }
 })

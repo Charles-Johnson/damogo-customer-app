@@ -90,8 +90,6 @@ const styles = StyleSheet.create({
   pic: {
     width: 150,
     height: 150
-    // borderRadius: 5,
-    // borderWidth: 2, borderColor: Styles.colors.greyDark1,
   },
   picEditWrapper: {
     position: 'absolute',
