@@ -132,23 +132,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 50,
     fontSize: scaledSize(15, {maxDiff: 3})
   } as const,
-  inIconStyle: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.textWhiteCreamy
-  },
-  iconBtnStyle: {
-    height: '100%',
-    width: 60,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  centerTitleStyle: {
-    color: Styles.colors.textWhiteCreamy,
-    fontSize: 20,
-    flex: 1,
-    textAlign: 'center'
-  },
   leftIconStyle: {
     left: 50,
     aspectRatio: 1,

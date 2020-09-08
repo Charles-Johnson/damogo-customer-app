@@ -79,7 +79,10 @@ class Styles {
     separatorGrey: colors.greyLight4,
     carouselBackground: colors.blueMed3,
     pricesColor: colors.redOrangeBright,
-    circle: colors.lightSkyBlue
+    circle: colors.lightSkyBlue,
+
+    //rgba
+    whiteOverlay: 'rgba(250, 250, 250, 0.75)'
   }
 
   common = {

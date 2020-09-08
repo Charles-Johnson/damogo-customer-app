@@ -463,10 +463,7 @@ class StoreOffers extends React.Component<Props, State> {
               </DGText>
             </View>
           </View>
-          <View style={styles.timesWrapper}>
-            {/* <DGText style={styles.timesIcon}>{'\uf017'}</DGText>
-                        <DGText style={styles.timesText}>{this.store.open_hours} | {this.store.open_days}</DGText> */}
-          </View>
+          <View style={styles.timesWrapper} />
           <View style={styles.ratingAndFavsWrapper}>
             <View style={styles.ratingWrapper}>
               <DGText style={styles.ratingStars}>
@@ -535,7 +532,6 @@ class StoreOffers extends React.Component<Props, State> {
             </DGText>
           </TouchableOpacity>
           <View style={styles.midRight}>
-            {/* <DGText style={styles.phoneNum}>{this.store.phone_num}</DGText> */}
             {(() => {
               const {phone_num} = store
               return (
@@ -548,9 +544,6 @@ class StoreOffers extends React.Component<Props, State> {
                 )
               )
             })()}
-
-            {/* <DGText style={styles.homepage}>{this.store.homepage}</DGText> */}
-
             <TouchableOpacity
               style={{flex: 1, justifyContent: 'center'}}
               onPress={() => this.linkingHandlerApps(store.homepage)}>
@@ -749,26 +742,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    // paddingTop: 20,
     paddingBottom: 10
-    // paddingHorizontal: 30,
-    // backgroundColor: 'pink',
   },
   listHeader: {
     width: '100%'
   },
   picWrapper: {
     width: '100%',
-    // borderRadius: 10,
     height: 210,
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.bgCreamyWhite,
   },
   pic: {
     height: 200,
     width: '100%',
-    // borderRadius: 10,
     backgroundColor: Styles.colors.greyLight1
   },
   picOverlay: {
@@ -776,13 +763,11 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 20,
     backgroundColor: Styles.colors.blueLight1,
-    // backgroundColor: 'pink',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 30,
     paddingVertical: 5,
     borderRadius: 10
-    // borderWidth: 1, borderColor: 'red',
   },
   offerTotalNum: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -794,31 +779,21 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: Styles.colors.textWhiteCreamy
   },
-
   timesWrapper: {
     flexDirection: 'row',
     marginTop: 10,
     marginBottom: 5
     // backgroundColor: 'blue',
   },
-  timesIcon: {
-    fontFamily: Styles.fonts.awesomeRegular,
-    marginRight: 5,
-    paddingTop: 3
-  },
   ratingAndFavsWrapper: {
     flexDirection: 'row'
   },
   ratingWrapper: {
     minWidth: 114
-    // backgroundColor: 'green',
   },
   ratingStars,
   filledStars,
   favoritesWrapper: {
-    // position: 'absolute',
-    // top: 20,
-    // right: 30,
     marginLeft: 30,
     justifyContent: 'center',
     alignItems: 'center',
@@ -826,9 +801,6 @@ const styles = StyleSheet.create({
   },
   favorites: {
     flexDirection: 'row'
-  },
-  favoritesIcon: {
-    fontSize: 22
   },
   mid: {
     flexDirection: 'row',
@@ -873,11 +845,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row'
   },
-  homepageRegular: {
-    lineHeight: 16,
-    textAlign: 'center',
-    fontFamily: Styles.fonts.awesomeRegular
-  },
   homepageSolid: {
     lineHeight: 16,
     textAlign: 'center',
@@ -891,27 +858,10 @@ const styles = StyleSheet.create({
   descriptionText: {
     textAlign: 'center',
     marginVertical: 5,
-    // fontSize: 14,
     paddingHorizontal: 20
   },
-  lower: {
-    flex: 1,
-    marginTop: 10,
-    width: '100%',
-    paddingHorizontal: 5
-    // backgroundColor: 'cyan',
-  },
-  lowerHeader: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-
   flatList: {
-    // marginTop: 10,
-    // paddingHorizontal: 5,
     width: '100%'
-    // backgroundColor: 'yellow',
   },
   itemWrapper: {
     margin: 5,
@@ -925,7 +875,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 500,
-    backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.whiteOverlay,
     justifyContent: 'center',
     padding: 5
   },
@@ -933,19 +883,13 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: 'yellow',
   },
   itemPicSoldoutText: {
-    // textAlign: 'center',
-    // paddingLeft: 17,
     color: Styles.colors.textBlue
   },
   itemBodyWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start'
-    // width: '100%',
-    // padding: 5,
-    // backgroundColor: 'pink',
   },
   itemLeftWrapper: {},
   itemPic: {},
@@ -953,12 +897,10 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     marginRight: 10
-    // borderWidth: 1, borderColor: 'cyan',
   },
   itemRightUpperWrapper: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -968,37 +910,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between'
   },
-  itemPricesWrapper: {
-    // flexDirection: 'row',
-    // borderWidth: 1, borderColor: 'red',
-  },
-  itemPriceLeftWrapper: {
-    // borderWidth: 1, borderColor: 'red',
-  },
+  itemPricesWrapper: {},
+  itemPriceLeftWrapper: {},
   itemPriceSale: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 20,
-    // color: Styles.colors.textBlue,
     color: Styles.colors.pricesColor
   },
-  itemPriceRightWrapper: {
-    // borderWidth: 1, borderColor: 'green',
-  },
-  itemPriceDiscount: {
-    fontSize: 10
-  },
+  itemPriceRightWrapper: {},
   itemPriceOriginal: {
     textAlign: 'right',
     fontSize: 14,
     lineHeight: 14,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid'
-    // textDecorationColor: 'red',
   },
   itemPickupText: {
-    fontSize: 12
-  },
-  itemSellByDateText: {
     fontSize: 12
   },
   noOffersWrapper: {

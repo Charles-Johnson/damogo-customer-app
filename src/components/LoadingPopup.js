@@ -60,16 +60,5 @@ const styles = StyleSheet.create({
   bowlIcon: {
     width: 35,
     height: 35
-  },
-  loadingIcon: {
-    width: 100,
-    height: 50,
-    backgroundColor: Styles.colors.greyDark1,
-    color: Styles.colors.textWhiteCreamy,
-    borderRadius: 10,
-    fontFamily: Styles.fonts.awesomeSolid,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false
   }
 })

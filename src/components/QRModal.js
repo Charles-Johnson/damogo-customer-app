@@ -89,10 +89,8 @@ export default class QRModal extends React.Component {
               style={styles.modalHeaderCloseWrapper}
               onPress={this.props.onRequestClose}>
               <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-              {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
             </TouchableOpacity>
             <View style={styles.titleWrapper}>
-              {/* <DGText style={styles.titleText}>{Config.i18n("qrModalTitle")}</DGText> */}
               <DGText style={styles.titleText}>{this.props.title}</DGText>
             </View>
             <View style={styles.descWrapper}>
@@ -122,7 +120,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.whiteOverlay,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20

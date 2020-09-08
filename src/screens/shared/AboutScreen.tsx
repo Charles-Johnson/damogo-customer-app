@@ -14,9 +14,7 @@ export default (props: {
   route: RouteProp<MainStackParamList, 'AboutDamogo'>
 }) => {
   Config.log(3, 'Faq: render.')
-  // Config.log(5, "Faq: render: this.props:", this.props);
 
-  // const thisName = "FAQ";
   const thisName = props.route.params.name
 
   return (
@@ -25,9 +23,6 @@ export default (props: {
       <ScrollView>
         <View style={styles.body}>
           <DGText style={styles.bodyText}>{Config.i18n('aboutDamogo')}</DGText>
-          {/* <DGText style={styles.legalInfo}>
-            {Config.i18n('aboutDamogoLegalInfo')}
-          </DGText> */}
         </View>
       </ScrollView>
     </View>
@@ -40,12 +35,6 @@ const styles = StyleSheet.create({
   },
   bodyText: {
     marginTop: 5,
-    flexWrap: 'wrap',
-    lineHeight: 20
-  },
-  legalInfo: {
-    fontSize: 14,
-    marginTop: 20,
     flexWrap: 'wrap',
     lineHeight: 20
   }

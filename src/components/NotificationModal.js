@@ -6,8 +6,6 @@ import Config from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 
-// import ApiConn from 'src/services/ApiConn';
-// import NotifService from 'src/services/NotifService';
 import Notification from 'src/services/Notifications'
 
 import DateTimePicker from 'react-native-modal-datetime-picker'
@@ -18,45 +16,11 @@ export default class NotificationModal extends React.Component {
     reminderTimePicker: false
   }
 
-  componentDidMount() {
-    // this.notif = new NotifService(this.onRegister.bind(this), this.onNotif.bind(this));
-    // this.setState({ notifyTime: this.props.notifyTime, })
-  }
-
-  // onRegister(token) {
-  //     Config.log(5, "NotificationModal: onRegister: token:", JSON.stringify(token));
-  //     // this.setState({ registerToken: token.token, gcmRegistered: true });
-  // }
-
-  // onNotif(notif) {
-  //     Config.log(5, "NotificationModal: onNotif: notif:", JSON.stringify(notif));
-  // }
-
-  // async timePressed() {
-  //     Config.log(3, "NotificationModal: timePressed.");
-  //     try {
-  //         const timeArr = this.state.notifyTime.split(":");
-  //         const { action, hour, minute } = await TimePickerAndroid.open({
-  //             hour: parseInt(timeArr[0]),
-  //             minute: parseInt(timeArr[1]),
-  //             is24Hour: false, // Will display '2 PM'
-  //         });
-  //         if (action !== TimePickerAndroid.dismissedAction) {
-  //             let newTime = ((hour < 10) ? "0" + hour : hour) + ":" + ((minute < 10) ? "0" + minute : minute);  // Format as two digit hour and minutes (24hr).
-  //             this.setState({ notifyTime: newTime, });  // Force refresh to show new time.
-  //         }
-  //     } catch ({ code, message }) {
-  //         Config.log(1, "NotificationModal: timePressed: Cannot open time picker:", message);
-  //     }
-  // }
-
   submit = () => {
     let newTime = Config.getDateWithTime(this.state.notifyTime)
     newTime.setSeconds(0) // Only do the start of minutes.
 
     Config.log(5, 'NotificationModal: submit: newTime:', newTime)
-    // this.notif.scheduleNotif(newTime.getTime());
-    // this.notif.localNotif();
     Notification.scheduleNotification(
       newTime.getTime(),
       Config.i18n('reminderAlertTitle'),
@@ -77,10 +41,8 @@ export default class NotificationModal extends React.Component {
               style={styles.modalHeaderCloseWrapper}
               onPress={this.props.onRequestClose}>
               <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-              {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
             </TouchableOpacity>
             <View style={styles.titleWrapper}>
-              {/* <DGText style={styles.titleIcon}>{'\uf0f3'}</DGText> */}
               <DGText style={styles.titleText}>
                 {Config.i18n('notificationModalTitle')}
               </DGText>
@@ -142,7 +104,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.whiteOverlay,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20
@@ -188,10 +150,5 @@ const styles = StyleSheet.create({
     top: 20,
     width: 40
     // backgroundColor: 'red',
-  },
-  modalHeaderIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 20,
-    color: Styles.colors.textWhiteCreamy
   }
 })

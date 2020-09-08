@@ -218,16 +218,6 @@ export default class Profile extends React.Component<Props, State> {
                 textContentType="name"
                 maxLength={45}
               />
-              {/* <DGTextInput
-                                style={styles.inputText}
-                                placeholder={Config.i18n("placeholderPhone")}
-                                onChangeText={(inStr) => { this.changesMade = true; this.setState({ phone: inStr }); }}
-                                value={this.state.phone}
-                                keyboardType="numeric"
-                                icon={'\uf095'}
-                                textContentType='telephoneNumber'
-                                maxLength={20}
-                            /> */}
               <DGButton
                 style={styles.buttonWrapper}
                 text={Config.i18n('buttonSaveProfile')}
@@ -238,22 +228,17 @@ export default class Profile extends React.Component<Props, State> {
         </ScrollView>
         {loadingIcon}
       </View>
-      //</KeyboardAvoidingView>
     )
   }
 }
 
 const styles = StyleSheet.create({
-  // mainContainer: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
-  // mainBody: { flex: 0, },  // Flex values screw up KeyboardAvoidingViews.
-
   inputsWrapper: {
     width: '100%',
     paddingHorizontal: 20,
     alignItems: 'center',
     marginTop: 50
   },
-  inputLabel: {},
   inputText: {
     width: 250
   },
