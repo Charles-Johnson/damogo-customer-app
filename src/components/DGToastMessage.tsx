@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   textStyle: {
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     paddingHorizontal: 15,
     textAlign: 'center'
   }

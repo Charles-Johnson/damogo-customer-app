@@ -53,7 +53,7 @@ export default class DGTextInput extends React.Component {
         {iconWrapper}
         <TextInput
           ref={innerRef}
-          placeholderTextColor={Styles.colors.lightGrey3}
+          placeholderTextColor={Styles.colors.greyLight3}
           underlineColorAndroid="transparent"
           maxLength={50}
           {...this.props}
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Styles.colors.textInputBackground,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: Styles.colors.textInputBorder,

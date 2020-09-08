@@ -294,13 +294,13 @@ export const SideDrawer = (props: {navigation: Navigation}) => {
 const styles = StyleSheet.create({
   mainWrapper: {
     flex: 1,
-    backgroundColor: Styles.colors.lightBlue1
+    backgroundColor: Styles.colors.blueLight1
   },
   profileWrapper: {
     height: 200,
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.backgroundBlue,
+    // backgroundColor: Styles.colors.blueMedMain,
     // borderWidth: 1, borderColor: 'red',
   },
   avatarPic: {
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     zIndex: 100,
     width: '100%',
     height: '100%'
-    // borderWidth: 2, borderColor: Styles.colors.darkGrey,
+    // borderWidth: 2, borderColor: Styles.colors.greyDark1,
   },
   profileInfoWrapper: {
     position: 'absolute',
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     paddingHorizontal: 20,
-    backgroundColor: Styles.colors.profileOverlay
+    backgroundColor: Styles.colors.blueMedMain
     // backgroundColor: 'rgba(0, 255, 0, 0.75)',
     // borderWidth: 1, borderColor: 'red',
   },
@@ -331,12 +331,12 @@ const styles = StyleSheet.create({
   profileName: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 22,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
     // borderWidth: 1, borderColor: 'green',
   },
   profileOthers: {
     fontSize: 14,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   profileOpenWrapper: {
     // width: '100%',
@@ -354,12 +354,12 @@ const styles = StyleSheet.create({
     right: 25,
     bottom: 25
     // borderTopLeftRadius: 5,
-    // backgroundColor: Styles.colors.medBlue1,
+    // backgroundColor: Styles.colors.blueMedMain,
   },
   profileEditIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 16,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   drawerAllItemsWrapper: {
     flex: 1,
@@ -382,11 +382,11 @@ const styles = StyleSheet.create({
   drawerItemIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 15,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   drawerItemText: {
     // fontSize: 18,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginLeft: 20
   },
   linkDrawers: {
@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   linkDrawersTitle: {
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginRight: 20
   },
   snsLinkWrapper: {
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   snsLink: {
     fontFamily: Styles.fonts.awesomeBrands,
     fontSize: 30,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   lowerDrawers: {
     flex: 1,

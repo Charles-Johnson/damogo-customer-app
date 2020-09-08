@@ -120,7 +120,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
       textAnchor="middle"
       x="18"
       y="24"
-      fill={Styles.colors.textWhite}
+      fill={Styles.colors.textWhiteCreamy}
       fontSize="18"
       fontFamily={Styles.fonts.mainFontRegular}>
       {numberOffers}
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderColor: Styles.colors.textBlue,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   clusterBig: {
     width: 44,
@@ -568,8 +568,8 @@ const styles = StyleSheet.create({
     // paddingHorizontal: 5,
     // width: '100%',
     // backgroundColor: 'yellow',
-    // backgroundColor: Styles.colors.backgroundWhite,
-    backgroundColor: Styles.colors.whiteOverlay
+    // backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
 
   gapWrapper: {
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     marginHorizontal: 5,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
     // backgroundColor: 'pink',
   },
   itemOverlay: {
@@ -597,7 +597,7 @@ const styles = StyleSheet.create({
     right: 0,
     borderRadius: 10,
     zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay
+    backgroundColor: Styles.colors.bgCreamyWhite
     // borderBottomRightRadius: 10,
   },
   itemDetailsWrapper: {
@@ -607,17 +607,17 @@ const styles = StyleSheet.create({
     flex: 2,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.darkBlue2,
+    backgroundColor: Styles.colors.blueDark2,
     borderBottomRightRadius: 10,
     borderBottomLeftRadius: 10
   },
   itemFocused: {
-    backgroundColor: Styles.colors.medBlue1
+    backgroundColor: Styles.colors.blueMedMain
   },
   itemNameWrapper: {
     // position: 'absolute',
     // top: 0,
-    // backgroundColor: Styles.colors.darkBlue1,
+    // backgroundColor: Styles.colors.blueDark1,
     // borderTopLeftRadius: 10,
     // borderTopRightRadius: 10,
     // flex: 1,
@@ -630,11 +630,11 @@ const styles = StyleSheet.create({
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 16,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
     // backgroundColor: 'yellow',
   },
   itemTextFocused: {
-    color: Styles.colors.lightBlue1
+    color: Styles.colors.blueLight1
   },
   itemInfoWrapper: {
     // position: 'absolute',
@@ -644,28 +644,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     flexDirection: 'row',
     marginTop: 5
-    // backgroundColor: Styles.colors.darkBlue1,
+    // backgroundColor: Styles.colors.blueDark1,
     // borderTopLeftRadius: 10,
     // borderBottomLeftRadius: 10,
   },
   itemDistance: {
     // fontFamily: Styles.fonts.mainFontBold,
     fontSize: 14,
-    color: Styles.colors.midGrey2,
+    color: Styles.colors.greyMed1,
     // marginTop: 30,
     textAlign: 'center'
   },
   itemOfferQtyIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 10,
-    color: Styles.colors.midGrey2,
+    color: Styles.colors.greyMed1,
     paddingTop: 3,
     marginLeft: 10,
     marginRight: 5
   },
   itemOfferQty: {
     fontSize: 14,
-    color: Styles.colors.midGrey2
+    color: Styles.colors.greyMed1
   },
   itemNoneWrapper: {
     marginTop: 5,
@@ -673,7 +673,7 @@ const styles = StyleSheet.create({
   },
   itemNoneText: {
     fontSize: 18,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     textAlign: 'center'
   },
   itemPriceWrapper: {
@@ -682,15 +682,15 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontSize: 18,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceDiscount: {
     fontSize: 12,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceOriginal: {
     fontSize: 14,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPicWrapper: {
     flex: 3,
@@ -709,7 +709,7 @@ const styles = StyleSheet.create({
   },
 
   pinMarkerWrapper: {
-    // backgroundColor: Styles.colors.midGrey3,
+    // backgroundColor: Styles.colors.greyMed2,
     // padding: 5,
     // height: 25,
     // width: 25,
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
     height: 15,
     width: 15,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue1,
+    backgroundColor: Styles.colors.blueDark1,
     position: 'relative',
     zIndex: 100
   },
@@ -730,12 +730,12 @@ const styles = StyleSheet.create({
     height: 20,
     width: 20,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkGrey
+    backgroundColor: Styles.colors.greyDark1
   },
   pinMarkerText: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 14,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   pinMarkerIcon: {
     width: 35,
@@ -747,7 +747,7 @@ const styles = StyleSheet.create({
     // left: 10,
     textAlign: 'center',
     paddingRight: 7,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 14
   },
   pinMarkerNoOffersIcon: {
@@ -769,7 +769,7 @@ const styles = StyleSheet.create({
   },
   pinCalloutText: {
     fontSize: 16,
-    color: Styles.colors.darkGrey
+    color: Styles.colors.greyDark1
   },
 
   myLocationWrapper: {
@@ -779,13 +779,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     alignItems: 'center'
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.backgroundBlue,
+    color: Styles.colors.blueMedMain,
     fontSize: 20
   }
 })

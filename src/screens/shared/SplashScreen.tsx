@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     // letterSpacing: 15,
     lineHeight: 20,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   modal: {
     width: '70%',
@@ -228,9 +228,9 @@ const styles = StyleSheet.create({
     elevation: 5
   },
   updateWarning: {textAlign: 'center', color: 'red', fontSize: 20},
-  newVersion: {fontSize: 15, marginTop: 5, color: Styles.colors.medBlue2},
+  newVersion: {fontSize: 15, marginTop: 5, color: Styles.colors.blueMed2},
   updateBtn: {
-    backgroundColor: Styles.colors.medBlue2,
+    backgroundColor: Styles.colors.blueMed2,
     paddingHorizontal: 30,
     paddingVertical: 10,
     marginTop: 15,

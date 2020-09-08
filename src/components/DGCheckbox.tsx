@@ -35,7 +35,7 @@ const DGCheckbox = (props: Props) => {
 
   const spaceBetween = {width: space}
   const row = conditionFirst ? 'row-reverse' : 'row'
-  const checkboxBg = bgColor || Styles.colors.medBlue1
+  const checkboxBg = bgColor || Styles.colors.blueMedMain
 
   return (
     <TouchableOpacity

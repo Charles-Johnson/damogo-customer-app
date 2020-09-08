@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   },
   text: {
     width: '90%',
-    color: Styles.colors.midGrey5,
+    color: Styles.colors.greyMed4,
     lineHeight: scaledSize(24),
     fontWeight: 'normal',
     fontSize: scaledSize(18, {minSize: 12}),

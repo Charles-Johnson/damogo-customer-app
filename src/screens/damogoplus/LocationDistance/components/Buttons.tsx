@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     // marginHorizontal: 15
   },
   actionBtn: {
-    backgroundColor: Styles.colors.lightGreyBackground,
+    backgroundColor: Styles.colors.bgLightGrey,
     width: 84,
     height: 40,
     borderRadius: 100
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     lineHeight: 40,
     textAlign: 'center',
     fontSize: 14,
-    color: Styles.colors.midGreyText
+    color: Styles.colors.textMedGrey
   },
   actionBtnTextActive: {
     color: '#15B9FF'

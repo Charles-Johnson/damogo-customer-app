@@ -122,14 +122,14 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Styles.colors.whiteOverlay,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20
   },
   main: {
     width: '100%',
-    backgroundColor: Styles.colors.darkBlue2,
+    backgroundColor: Styles.colors.blueDark2,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   titleWrapper: {
     // marginTop: 20,
@@ -153,20 +153,20 @@ const styles = StyleSheet.create({
   titleText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 25,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   descWrapper: {
     marginTop: 10
   },
   descText: {
-    color: Styles.colors.lightGrey,
+    color: Styles.colors.greyLight1,
     textAlign: 'center'
   },
 
   qrWrapper: {
     height: 275,
     width: '100%',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     marginVertical: 20,
     padding: 20
   },

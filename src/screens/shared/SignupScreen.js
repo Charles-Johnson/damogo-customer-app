@@ -206,7 +206,8 @@ class Login extends React.Component {
             <DGText
               style={[
                 Styles.common.mainTitle,
-                Styles.common.subTitleWithoutPadding
+                Styles.common.subTitle,
+                {paddingBottom: 0}
               ]}>
               {Config.i18n('signUpDescription')}
             </DGText>
@@ -305,7 +306,7 @@ class Login extends React.Component {
 }
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: Styles.colors.backgroundWhite},
+  container: {flex: 1, backgroundColor: Styles.colors.bgCreamyWhite},
   formWrapper: {
     flex: 1,
     width: '100%',
@@ -324,7 +325,7 @@ const styles = StyleSheet.create({
   signupButton: {
     width: '100%',
     borderRadius: 0,
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     height: 50,
     marginVertical: 0
   },

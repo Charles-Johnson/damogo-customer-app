@@ -27,15 +27,15 @@ export type DamogoPlusTabNavParamList = {
   ItemsListScreen: {}
 }
 
-const {activeIcon, inActiveIcon} = Styles.common.icons
+const {iconActive, iconInactive} = Styles.colors
 
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 
 const DamogoPlusNav = () => (
   <TabNav.Navigator
     tabBarOptions={{
-      activeTintColor: Styles.colors.medBlue1,
-      inactiveTintColor: Styles.colors.midGrey4,
+      activeTintColor: Styles.colors.blueMedMain,
+      inactiveTintColor: Styles.colors.greyMed3,
       showLabel: false,
       tabStyle: {
         justifyContent: 'center',
@@ -48,14 +48,14 @@ const DamogoPlusNav = () => (
           case 'FreeItemsScreen':
             return (
               <>
-                <FreeItemsIcon fill={focused ? activeIcon : inActiveIcon} />
+                <FreeItemsIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Gratis</Text>
               </>
             )
           case 'PaidItemsScreen':
             return (
               <>
-                <PaidItemsIcon fill={focused ? activeIcon : inActiveIcon} />
+                <PaidItemsIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Berbayar</Text>
               </>
             )
@@ -69,14 +69,14 @@ const DamogoPlusNav = () => (
           case 'MessagesScreen':
             return (
               <>
-                <MessageIcon fill={focused ? activeIcon : inActiveIcon} />
+                <MessageIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Obrolan</Text>
               </>
             )
           case 'ItemsListScreen':
             return (
               <>
-                <ListItemIcon fill={focused ? activeIcon : inActiveIcon} />
+                <ListItemIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Daftar</Text>
               </>
             )

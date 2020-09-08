@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     height: 150,
     borderRadius: 5,
     borderWidth: 3,
-    borderColor: Styles.colors.medBlue1,
+    borderColor: Styles.colors.blueMedMain,
     overflow: 'hidden',
     position: 'relative'
   },
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     width: 150,
     height: 150
     // borderRadius: 5,
-    // borderWidth: 2, borderColor: Styles.colors.darkGrey,
+    // borderWidth: 2, borderColor: Styles.colors.greyDark1,
   },
   picEditWrapper: {
     position: 'absolute',
@@ -104,11 +104,11 @@ const styles = StyleSheet.create({
     paddingRight: 5,
     paddingBottom: 7,
     paddingLeft: 10,
-    backgroundColor: Styles.colors.medBlue1
+    backgroundColor: Styles.colors.blueMedMain
   },
   picEdit: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 18,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   }
 })

@@ -29,8 +29,8 @@ import {scaledSize} from '../damogo-ui/sizeUtils'
 import DGTextInputRef from './DGTextInputRef'
 
 const disabledStyle = {
-  borderColor: Styles.colors.midGrey5,
-  color: Styles.colors.midGrey5
+  borderColor: Styles.colors.greyMed4,
+  color: Styles.colors.greyMed4
 }
 const {height} = Dimensions.get('window')
 const isMinSixDigits = num => {
@@ -250,7 +250,7 @@ export default class DGPhoneVerification extends React.Component {
           disabled={!isOtpValid}
           textStyle={[
             styles.loginButtonText,
-            !isOtpValid && {color: Styles.colors.midGrey5}
+            !isOtpValid && {color: Styles.colors.greyMed4}
           ]}
           text={Config.i18n('loginTitle')}
           onPress={this.confirmCode}
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomColor: Styles.colors.lightGrey3
+    borderBottomColor: Styles.colors.greyLight3
   },
   otpInput: {
     borderWidth: 0,
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   },
 
   // iconRightWrapperDisabled: {
-  //   backgroundColor: Styles.colors.lightBlue1,
+  //   backgroundColor: Styles.colors.blueLight1,
   //   borderRadius: 5,
   //   alignItems: 'center',
   //   justifyContent: 'center',
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   //   padding: 7
   // },
   textInputsDisabled: {
-    color: Styles.colors.midGrey1
+    color: Styles.colors.midGreyText
   },
   loginButton: {
     // marginTop: height / 20,
@@ -421,13 +421,13 @@ const styles = StyleSheet.create({
   loginButtonText: {
     fontSize: scaledSize(15, {maxDiff: 2}),
     fontWeight: 'normal',
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   loginButtonDisabled: {
-    backgroundColor: Styles.colors.backgroundWhite,
-    borderColor: Styles.colors.midGrey5,
+    backgroundColor: Styles.colors.bgCreamyWhite,
+    borderColor: Styles.colors.greyMed4,
     borderWidth: 1,
-    color: Styles.colors.midGrey5
+    color: Styles.colors.greyMed4
   },
   sendCodeText: {
     fontSize: scaledSize(12, {maxDiff: 1}),

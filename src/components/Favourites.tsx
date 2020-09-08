@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     textAlign: 'center',
     flexDirection: 'row',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderRadius: 5,
     paddingHorizontal: 6,
     paddingVertical: 3
@@ -133,14 +133,14 @@ const styles = StyleSheet.create({
   icon: {
     fontFamily: Styles.fonts.awesomeRegular,
     fontSize: 22,
-    color: Styles.colors.brightRed,
+    color: Styles.colors.redOrangeBright,
     marginHorizontal: 5
   },
   iconFilled: {
     fontFamily: Styles.fonts.awesomeSolid
   },
   text: {
-    color: Styles.colors.brightRed,
+    color: Styles.colors.redOrangeBright,
     fontSize: 12
   }
 })

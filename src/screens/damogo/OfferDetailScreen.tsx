@@ -404,7 +404,10 @@ class OfferDetail extends React.Component<Props, State> {
         <TouchableOpacity
           style={[styles.actionBtn]}
           onPress={() => onBtnPress()}>
-          <Text style={[{textAlign: 'center', color: Styles.colors.textWhite}]}>
+          <Text
+            style={[
+              {textAlign: 'center', color: Styles.colors.textWhiteCreamy}
+            ]}>
             {Config.i18n('addToCart')}
           </Text>
         </TouchableOpacity>
@@ -909,7 +912,7 @@ class OfferDetail extends React.Component<Props, State> {
         {ratingModal}
         {qrModal}
         <Header
-          titleStyle={styles.headerText as TextStyle}
+          titleStyle={styles.textWhiteCreamy as TextStyle}
           left="back"
           //@ts-ignore
           right={
@@ -938,7 +941,7 @@ const styles = StyleSheet.create({
   mainBody: {
     paddingBottom: 0
   },
-  headerText: {
+  textWhiteCreamy: {
     fontSize: 20
   },
   upper: {
@@ -954,7 +957,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   tileFavoritesText: {
-    color: Styles.colors.brightRed
+    color: Styles.colors.redOrangeBright
   },
   picAndPriceWrapper: {
     width: '100%',
@@ -969,7 +972,7 @@ const styles = StyleSheet.create({
     height: 200,
     width: '100%',
     // borderRadius: 10,
-    backgroundColor: Styles.colors.lightGrey
+    backgroundColor: Styles.colors.greyLight1
   },
   itemPricesWrapper: {
     position: 'absolute',
@@ -979,14 +982,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 5,
-    backgroundColor: Styles.colors.lightBlue1,
+    backgroundColor: Styles.colors.blueLight1,
     borderRadius: 10
   },
   itemPriceLeftWrapper: {},
   itemPriceSale: {
     marginRight: 5,
     fontSize: 26,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   itemPriceRightWrapper: {},
   itemPriceDiscount: {
@@ -1069,7 +1072,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
     // backgroundColor: 'blue',
   },
   midLeft: {
@@ -1079,7 +1082,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', // Makes Picker disappear. Need to offset with width: '100%' or flex: 1 on Picker.
     paddingHorizontal: 5,
     borderRightWidth: 0.5,
-    borderRightColor: Styles.colors.lightGrey
+    borderRightColor: Styles.colors.greyLight1
   },
   itemQtyText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -1184,7 +1187,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     position: 'absolute',
     top: 5,
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     width: 80,
     textAlign: 'center',
     fontWeight: 'bold'
@@ -1223,7 +1226,7 @@ const styles = StyleSheet.create({
     // borderWidth: 1, borderColor: 'blue',
   },
   lowerBodyBoughtTextTitle: {
-    color: Styles.colors.brightRed,
+    color: Styles.colors.redOrangeBright,
     fontSize: 30,
     textAlign: 'center'
   },
@@ -1235,17 +1238,17 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     borderRadius: 10,
-    backgroundColor: Styles.colors.darkBlue2,
+    backgroundColor: Styles.colors.blueDark2,
     justifyContent: 'center',
     alignItems: 'center'
   },
   lowerBodyPickedUpTitle: {
     fontSize: 50,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   lowerBodyPickedUpText: {
     fontSize: 14,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     textAlign: 'center'
   },
   lowerBodyQRButton: {
@@ -1303,7 +1306,7 @@ const styles = StyleSheet.create({
     flexBasis: '40%'
   },
   actionBtnBuy: {
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     borderWidth: 1,
     borderColor: Styles.colors.pantone299c
   }

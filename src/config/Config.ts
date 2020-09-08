@@ -11,7 +11,7 @@ import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
-import {envConfig, featureList} from '../components/envConfig'
+import {envConfig, featureList} from './envConfig'
 import firebase from 'react-native-firebase'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
