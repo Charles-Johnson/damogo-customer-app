@@ -114,7 +114,6 @@ const FlatListHeader = (props: Props) => {
             </DGText>
           </View>
         </View>
-
         <View style={styles.ratingAndFavsWrapper}>
           <View style={styles.ratingWrapper}>
             <DGText style={styles.ratingStars}>
@@ -196,7 +195,6 @@ const FlatListHeader = (props: Props) => {
               )
             )
           })()}
-
           <TouchableOpacity
             style={{flex: 1, justifyContent: 'center'}}
             onPress={() => linkingHandlerApps(store.websiteOrSnsUrl || '')}>
@@ -225,62 +223,24 @@ const filledStars: TextStyle = {
 }
 
 const styles = StyleSheet.create({
-  mainBody: {
-    paddingBottom: 0
-  },
-  modalContent: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: '100%',
-    backgroundColor: '#00000070'
-  },
-  optionsContainer: {
-    width: '80%',
-    backgroundColor: Styles.colors.bgCreamyWhite,
-    alignItems: 'center',
-    borderRadius: 10
-  },
-  optionBtn: {
-    height: 50,
-    width: '100%',
-    padding: 10,
-    borderBottomColor: Styles.colors.separatorGrey,
-    borderBottomWidth: 0.5,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  cancelBtn: {
-    height: 50,
-    width: '100%',
-    padding: 10,
-    alignItems: 'center',
-    borderRadius: 10,
-    justifyContent: 'center'
-  },
   upper: {
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    // paddingTop: 20,
     paddingBottom: 10
-    // paddingHorizontal: 30,
-    // backgroundColor: 'pink',
   },
   listHeader: {
     width: '100%'
   },
   picWrapper: {
     width: '100%',
-    // borderRadius: 10,
     height: 210,
     justifyContent: 'flex-start',
     alignItems: 'center'
-    // backgroundColor: Styles.colors.bgCreamyWhite,
   },
   pic: {
     height: 200,
     width: '100%',
-    // borderRadius: 10,
     backgroundColor: Styles.colors.greyLight1
   },
   picOverlay: {
@@ -288,19 +248,16 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 20,
     backgroundColor: Styles.colors.blueLight1,
-    // backgroundColor: 'pink',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 30,
     paddingVertical: 5,
     borderRadius: 10
-    // borderWidth: 1, borderColor: 'red',
   },
   offerTotalNum: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 30,
     marginRight: 10
-    // color: Styles.colors.textWhiteCreamy,
   },
   offerTotalText: {
     fontSize: 18,
@@ -311,26 +268,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 10,
     marginBottom: 5
-    // backgroundColor: 'blue',
   },
-  timesIcon: {
-    fontFamily: Styles.fonts.awesomeRegular,
-    marginRight: 5,
-    paddingTop: 3
-  },
+
   ratingAndFavsWrapper: {
     flexDirection: 'row'
   },
   ratingWrapper: {
     minWidth: 114
-    // backgroundColor: 'green',
   },
   ratingStars,
   filledStars,
   favoritesWrapper: {
-    // position: 'absolute',
-    // top: 20,
-    // right: 30,
     marginLeft: 30,
     justifyContent: 'center',
     alignItems: 'center',
@@ -348,7 +296,6 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     backgroundColor: Styles.colors.bgCreamyWhite,
-    // backgroundColor: 'blue',
     marginBottom: 10
   },
   directionBtn: {
@@ -385,11 +332,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row'
   },
-  homepageRegular: {
-    lineHeight: 16,
-    textAlign: 'center',
-    fontFamily: Styles.fonts.awesomeRegular
-  },
   homepageSolid: {
     lineHeight: 16,
     textAlign: 'center',
@@ -403,123 +345,6 @@ const styles = StyleSheet.create({
   descriptionText: {
     textAlign: 'center',
     marginVertical: 5,
-    // fontSize: 14,
     paddingHorizontal: 20
-  },
-  lower: {
-    flex: 1,
-    marginTop: 10,
-    width: '100%',
-    paddingHorizontal: 5
-    // backgroundColor: 'cyan',
-  },
-  lowerHeader: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-
-  flatList: {
-    // marginTop: 10,
-    // paddingHorizontal: 5,
-    width: '100%'
-    // backgroundColor: 'yellow',
-  },
-  itemWrapper: {
-    margin: 5,
-    padding: 5,
-    backgroundColor: Styles.colors.bgCreamyWhite
-  },
-  itemDisabledWrapper: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 500,
-    backgroundColor: Styles.colors.whiteOverlay,
-    justifyContent: 'center',
-    padding: 5
-  },
-  itemPicSoldoutWrapper: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: 'yellow',
-  },
-  itemPicSoldoutText: {
-    // textAlign: 'center',
-    // paddingLeft: 17,
-    color: Styles.colors.textBlue
-  },
-  itemBodyWrapper: {
-    flexDirection: 'row',
-    alignItems: 'flex-start'
-    // width: '100%',
-    // padding: 5,
-    // backgroundColor: 'pink',
-  },
-  itemLeftWrapper: {},
-  itemPic: {},
-  itemRightWrapper: {
-    flex: 1,
-    marginLeft: 10,
-    marginRight: 10
-    // borderWidth: 1, borderColor: 'cyan',
-  },
-  itemRightUpperWrapper: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
-  },
-  itemNameText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16
-  },
-  itemRightLowerWrapper: {
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  },
-  itemPricesWrapper: {
-    // flexDirection: 'row',
-    // borderWidth: 1, borderColor: 'red',
-  },
-  itemPriceLeftWrapper: {
-    // borderWidth: 1, borderColor: 'red',
-  },
-  itemPriceSale: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20,
-    // color: Styles.colors.textBlue,
-    color: Styles.colors.pricesColor
-  },
-  itemPriceRightWrapper: {
-    // borderWidth: 1, borderColor: 'green',
-  },
-  itemPriceDiscount: {
-    fontSize: 10
-  },
-  itemPriceOriginal: {
-    textAlign: 'right',
-    fontSize: 14,
-    lineHeight: 14,
-    textDecorationLine: 'line-through',
-    textDecorationStyle: 'solid'
-    // textDecorationColor: 'red',
-  },
-  itemPickupText: {
-    fontSize: 12
-  },
-  itemSellByDateText: {
-    fontSize: 12
-  },
-  noOffersWrapper: {
-    marginTop: 20,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  reminderText: {
-    width: 250,
-    textAlign: 'center'
   }
 })

@@ -58,15 +58,8 @@ export default class DGWebView extends React.Component<Props> {
 
     return (
       <WebView
-        // source={{ uri: 'https://www.google.com/' }}
-        // source={{ uri: 'http://damogoapi.wcoding.com:8880/html/payResults.php' }}
-        // source={{ uri: 'https://testpg.firstpay.co.kr/jsp/mobile.jsp', method: 'POST', body: paramsStr }}
-        // onShouldStartLoadWithRequest={this.onNavigationStateChange}  // Not called on first load for Android
-        // onNavigationStateChange={this.onNavigationStateChange}
         startInLoadingState={true}
         useWebKit={true}
-        // sharedCookiesEnabled={true}
-        // cacheEnabled={false}
         injectedJavaScript={jsCodeString}
         nativeConfig={nativeWebView}
         {...this.props}
@@ -98,7 +91,5 @@ const styles = StyleSheet.create({
     flex: 1,
     // width: '100%',
     width: Dimensions.get('window').width
-    // flexGrow: 1,
-    // alignSelf: 'stretch',
   }
 })

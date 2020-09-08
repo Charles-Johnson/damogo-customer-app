@@ -67,10 +67,8 @@ export default class RatingModal extends React.Component {
               style={styles.modalHeaderCloseWrapper}
               onPress={() => this.handleBackPress()}>
               <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-              {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
             </TouchableOpacity>
             <View style={styles.titleWrapper}>
-              {/* <DGText style={styles.titleIcon}>{'\uf0f3'}</DGText> */}
               <DGText style={styles.titleText}>
                 {Config.i18n('ratingModalTitle')}
               </DGText>
@@ -186,14 +184,7 @@ const styles = StyleSheet.create({
   rowOfStars: {
     flexDirection: 'row'
   },
-  modalPickupTextWrapper: {
-    // marginTop: 20,
-    // paddingVertical: 5,
-    // paddingHorizontal: 10,
-    // borderWidth: 1,
-    // borderColor: Styles.colors.textBlue,
-    // borderRadius: 10,
-  },
+  modalPickupTextWrapper: {},
   starIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     color: Styles.colors.disabledGrey,
@@ -210,7 +201,6 @@ const styles = StyleSheet.create({
     left: 20,
     top: 20,
     width: 40
-    // backgroundColor: 'red',
   },
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,

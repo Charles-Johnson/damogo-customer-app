@@ -287,93 +287,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  itemWrapper: {
-    margin: 5,
-    padding: 5,
-    backgroundColor: Styles.colors.bgCreamyWhite
-  },
-  itemDisabledWrapper: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 500,
-    backgroundColor: Styles.colors.bgCreamyWhite,
-    justifyContent: 'center',
-    padding: 5
-  },
-  itemPicSoldoutWrapper: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: 'yellow',
-  },
-  itemPicSoldoutText: {
-    // textAlign: 'center',
-    // paddingLeft: 17,
-    color: Styles.colors.textBlue
-  },
-  itemBodyWrapper: {
-    flexDirection: 'row',
-    alignItems: 'flex-start'
-    // width: '100%',
-    // padding: 5,
-    // backgroundColor: 'pink',
-  },
-  itemLeftWrapper: {},
-  itemPic: {},
-  itemRightWrapper: {
-    flex: 1,
-    marginLeft: 10,
-    marginRight: 10
-    // borderWidth: 1, borderColor: 'cyan',
-  },
-  itemRightUpperWrapper: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
-  },
-  itemNameText: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16
-  },
-  itemRightLowerWrapper: {
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  },
-  itemPricesWrapper: {
-    // flexDirection: 'row',
-    // borderWidth: 1, borderColor: 'red',
-  },
-  itemPriceLeftWrapper: {
-    // borderWidth: 1, borderColor: 'red',
-  },
-  itemPriceSale: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20,
-    // color: Styles.colors.textBlue,
-    color: Styles.colors.pricesColor
-  },
-  itemPriceRightWrapper: {
-    // borderWidth: 1, borderColor: 'green',
-  },
-  itemPriceDiscount: {
-    fontSize: 10
-  },
-  itemPriceOriginal: {
-    textAlign: 'right',
-    fontSize: 14,
-    lineHeight: 14,
-    textDecorationLine: 'line-through',
-    textDecorationStyle: 'solid'
-    // textDecorationColor: 'red',
-  },
-  itemPickupText: {
-    fontSize: 12
-  },
-  itemSellByDateText: {
-    fontSize: 12
+  flatList: {
+    width: '100%'
   },
   noOffersWrapper: {
     marginTop: 20,
@@ -383,8 +298,5 @@ const styles = StyleSheet.create({
   reminderText: {
     width: 250,
     textAlign: 'center'
-  },
-  flatList: {
-    width: '100%'
   }
 })

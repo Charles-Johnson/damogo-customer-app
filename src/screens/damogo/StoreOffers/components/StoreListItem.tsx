@@ -121,19 +121,13 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     justifyContent: 'center',
     alignItems: 'center'
-    // backgroundColor: 'yellow',
   },
   itemPicSoldoutText: {
-    // textAlign: 'center',
-    // paddingLeft: 17,
     color: Styles.colors.textBlue
   },
   itemBodyWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start'
-    // width: '100%',
-    // padding: 5,
-    // backgroundColor: 'pink',
   },
   itemLeftWrapper: {},
   itemPic: {},
@@ -141,12 +135,10 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     marginRight: 10
-    // borderWidth: 1, borderColor: 'cyan',
   },
   itemRightUpperWrapper: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,

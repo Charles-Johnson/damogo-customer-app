@@ -82,7 +82,6 @@ class Styles {
     circle: colors.lightSkyBlue,
 
     //rgba
-    profileOverlay: 'rgba(0, 147, 215, 0.75)',
     whiteOverlay: 'rgba(250, 250, 250, 0.75)'
   }
 

@@ -41,8 +41,6 @@ const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 const ZOOMED_LATITUDE_DELTA = 0.01 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
-const ITEM_WIDTH = 200
-
 const emptyRiceBowl = (
   <Svg width="20" height="20" viewBox="0 0 151.842 143.115">
     <G id="Group_5" data-name="Group 5" transform="translate(-546.005 -49.217)">
@@ -421,7 +419,6 @@ export default class StoreMap extends React.Component<
           }}>
           <View>
             <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
-            {/* {(pin.postalAddress && pin.postalAddress !== "") ? <DGText style={styles.pinCalloutText}>{pin.postalAddress}</DGText> : null} */}
             <DGText style={styles.pinCalloutText}>
               {pin.numOffers} {Config.i18n('storeOffers')}
             </DGText>
