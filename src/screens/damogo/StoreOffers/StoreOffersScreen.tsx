@@ -858,7 +858,6 @@ const styles = StyleSheet.create({
   descriptionText: {
     textAlign: 'center',
     marginVertical: 5,
-    // fontSize: 14,
     paddingHorizontal: 20
   },
   flatList: {
@@ -876,7 +875,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 500,
-    backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.whiteOverlay,
     justifyContent: 'center',
     padding: 5
   },

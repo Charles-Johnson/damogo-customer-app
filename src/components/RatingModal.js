@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Styles.colors.bgCreamyWhite,
+    backgroundColor: Styles.colors.whiteOverlay,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20

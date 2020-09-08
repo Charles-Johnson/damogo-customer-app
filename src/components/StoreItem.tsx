@@ -52,9 +52,6 @@ const StoreItem = <T extends TabNavRoute>(props: Props<T>) => {
 
   const offer = item.offerInfo.cheapestOffer
 
-  // const tileOverlay = offer ? null : (
-  //   <View style={styles.thisItemNoItemsOverlay} />
-  // )
   const renderPickUpText = (store: Store) =>
     store.offerInfo.offer_qty ? (
       <>
@@ -230,14 +227,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#FFF'
   },
-  thisItemNoItemsOverlay: {
-    position: 'absolute',
-    width: '100%',
-    height: '100%',
-    backgroundColor: Styles.colors.bgCreamyWhite, // Overlay now is on the whole tile, not just the pic.
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
   thisPicNoItemsOverlay: {
     position: 'absolute',
     width: '100%',
@@ -252,7 +241,6 @@ const styles = StyleSheet.create({
     width: '100%'
   },
   gradiend: {
-    // backgroundColor: '#000',
     opacity: 0.7,
     top: 0,
     bottom: 0,
