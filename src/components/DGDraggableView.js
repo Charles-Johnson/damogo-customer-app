@@ -276,7 +276,7 @@ var styles = StyleSheet.create({
     // width: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.bgCreamyWhite
+    backgroundColor: Styles.colors.whiteOverlay
     // backgroundColor: 'cyan',
   },
   drawer: {

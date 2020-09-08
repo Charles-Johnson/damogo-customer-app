@@ -569,7 +569,7 @@ const styles = StyleSheet.create({
     // width: '100%',
     // backgroundColor: 'yellow',
     // backgroundColor: Styles.colors.bgCreamyWhite,
-    backgroundColor: Styles.colors.bgCreamyWhite
+    backgroundColor: Styles.colors.whiteOverlay
   },
 
   gapWrapper: {

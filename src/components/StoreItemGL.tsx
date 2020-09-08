@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     height: '100%',
-    backgroundColor: Styles.colors.bgCreamyWhite, // Overlay now is on the whole tile, not just the pic.
+    backgroundColor: Styles.colors.whiteOverlay, // Overlay now is on the whole tile, not just the pic.
     justifyContent: 'center',
     alignItems: 'center'
   },

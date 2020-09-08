@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     paddingHorizontal: 20,
-    backgroundColor: Styles.colors.blueMedMain
+    backgroundColor: Styles.colors.profileOverlay
     // backgroundColor: 'rgba(0, 255, 0, 0.75)',
     // borderWidth: 1, borderColor: 'red',
   },

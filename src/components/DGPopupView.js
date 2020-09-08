@@ -134,7 +134,7 @@ var styles = StyleSheet.create({
     // borderWidth: 0.5,
     // borderColor: Styles.colors.greyDark1,
     // backgroundColor: Styles.colors.blueMedMain,
-    backgroundColor: Styles.colors.bgCreamyWhite
+    backgroundColor: Styles.colors.whiteOverlay
   },
   toggleButtonWrapper: {
     width: 180,
