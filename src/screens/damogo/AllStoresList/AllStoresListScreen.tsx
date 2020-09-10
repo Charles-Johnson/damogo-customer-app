@@ -38,39 +38,21 @@ const AllStoresListScreen = (props: Props) => {
     notifyOnNetworkStatusChange: true
   })
   useEffect(() => {
-    componentDidMount()
-    return () => {
-      componentWillUnmount()
-    }
-  }, [])
-
-  const componentDidMount = () => {
-    Config.log(3, 'AllStoresList: componentDidMount.')
-  }
-
-  const componentWillUnmount = () => {
-    Config.log(3, 'AllStoresList: componentWillUnmount.')
-    backHandler.current && backHandler.current.remove()
-    removeBlurListener()
-    removeFocusListener()
-  }
-
-  const removeBlurListener: () => void = props.navigation.addListener(
-    'blur',
-    () => {
+    const removeBlurListener = props.navigation.addListener('blur', () => {
       backHandler.current && backHandler.current.remove()
-    }
-  )
-  const removeFocusListener: () => void = props.navigation.addListener(
-    'focus',
-    () => {
+    })
+    const removeFocusListener = props.navigation.addListener('focus', () => {
       backHandler.current = BackHandler.addEventListener(
         'hardwareBackPress',
         handleBackPress
       )
       refreshList()
+    })
+    return () => {
+      removeBlurListener()
+      removeFocusListener()
     }
-  )
+  }, [])
 
   const handleBackPress = () => {
     if (Config.filterSearch) {
