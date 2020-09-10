@@ -8,7 +8,7 @@ import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
-import {useStoresQuery, StoresParameters} from 'src/apollo/generated'
+import {useStoresQuery} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
@@ -24,20 +24,16 @@ const AllStoresListScreen = (props: Props) => {
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
   const refetched = useRef<boolean>(false)
-  const params: StoresParameters = {
-    appVersion: {
-      major: toNumber(version.major),
-      minor: toNumber(version.minor),
-      patch: toNumber(version.maintenance)
-    },
-    storeCategories: JSON.parse(Config.filters).storesEnabled
-  }
-  if (Config.filterSearch) {
-    params.search = Config.filterSearch
-  }
-  const {data, loading, refetch} = useStoresQuery({
+  const {data, loading, refetch, variables} = useStoresQuery({
     variables: {
-      parameters: params
+      parameters: {
+        appVersion: {
+          major: toNumber(version.major),
+          minor: toNumber(version.minor),
+          patch: toNumber(version.maintenance)
+        },
+        storeCategories: JSON.parse(Config.filters).storesEnabled
+      }
     },
     notifyOnNetworkStatusChange: true
   })
@@ -47,12 +43,6 @@ const AllStoresListScreen = (props: Props) => {
       componentWillUnmount()
     }
   }, [])
-
-  useEffect(() => {
-    if (refreshToggle !== null) {
-      refreshList()
-    }
-  }, [refreshToggle])
 
   const componentDidMount = () => {
     Config.log(3, 'AllStoresList: componentDidMount.')
@@ -98,7 +88,12 @@ const AllStoresListScreen = (props: Props) => {
 
     setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
-    refetch().then(() => {
+    refetch({
+      parameters: {
+        ...variables!.parameters,
+        search: Config.filterSearch
+      }
+    }).then(() => {
       refetched.current = true
       Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
     })
@@ -117,18 +112,17 @@ const AllStoresListScreen = (props: Props) => {
 
   return (
     <AllStoresList
-      {...{
-        navigation,
-        loading,
-        refreshToggle
-      }}
       showEmpty={
         showEmpty ||
         (!loading && refetched.current && filteredStores.length === 0)
       }
+      navigation={navigation}
+      loading={loading}
+      refreshToggle={refreshToggle}
       stores={filteredStores}
       onRefresh={refreshList}
       onTextChange={onTextChange}
+      setRefreshToggle={setRefreshToggle}
     />
   )
 }

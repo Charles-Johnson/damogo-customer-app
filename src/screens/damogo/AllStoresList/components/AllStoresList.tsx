@@ -23,6 +23,7 @@ type Props = {
   stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
+  setRefreshToggle: (state: boolean) => void
   onRefresh: () => void
 }
 const AllStoresList = (props: Props) => {
@@ -35,7 +36,6 @@ const AllStoresList = (props: Props) => {
     onTextChange,
     onRefresh
   } = props
-  console.log('showEmpty here', showEmpty)
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
@@ -64,9 +64,7 @@ const AllStoresList = (props: Props) => {
 
     onRefresh()
   }
-  // if (loading && !filterVisible) {
-  //   return <LoadingPopup />
-  // }
+
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <HomeNavHeader
@@ -85,7 +83,6 @@ const AllStoresList = (props: Props) => {
         label={Config.i18n('donateGoods')}
         textStyle={{lineHeight: 20, fontSize: 12}}
       />
-
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         {filterVisible ? <FilterModal onClose={closeFilter} /> : null}
         {showEmpty ? (
