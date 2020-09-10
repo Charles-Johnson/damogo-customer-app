@@ -8,7 +8,7 @@ import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
-import {useStoresQuery} from 'src/apollo/generated'
+import {useStoresQuery, StoresParameters} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
@@ -24,17 +24,20 @@ const AllStoresListScreen = (props: Props) => {
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
   const refetched = useRef<boolean>(false)
-
+  const params: StoresParameters = {
+    appVersion: {
+      major: toNumber(version.major),
+      minor: toNumber(version.minor),
+      patch: toNumber(version.maintenance)
+    },
+    storeCategories: JSON.parse(Config.filters).storesEnabled
+  }
+  if (Config.filterSearch) {
+    params.search = Config.filterSearch
+  }
   const {data, loading, refetch} = useStoresQuery({
     variables: {
-      parameters: {
-        appVersion: {
-          major: toNumber(version.major),
-          minor: toNumber(version.minor),
-          patch: toNumber(version.maintenance)
-        },
-        storeCategories: JSON.parse(Config.filters).storesEnabled
-      }
+      parameters: params
     },
     notifyOnNetworkStatusChange: true
   })
@@ -120,7 +123,8 @@ const AllStoresListScreen = (props: Props) => {
         refreshToggle
       }}
       showEmpty={
-        showEmpty || (refetched.current && filteredStores.length === 0)
+        showEmpty ||
+        (!loading && refetched.current && filteredStores.length === 0)
       }
       stores={filteredStores}
       onRefresh={refreshList}
