@@ -29,15 +29,8 @@ import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
-import {
-  useStoresQuery,
-  StoreMainFieldsFragment,
-  Exact,
-  StoresParameters,
-  StoresQuery
-} from 'src/apollo/generated'
+import {useStoresQuery, StoreMainFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
-import {ApolloQueryResult} from '@apollo/client'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
 
@@ -159,15 +152,7 @@ class StoreMap extends React.Component<
       StackNavigationProp<MainStackParamList>
     >
     stores: StoreMainFieldsFragment[]
-    refetch: (
-      variables?:
-        | Partial<
-            Exact<{
-              parameters: StoresParameters
-            }>
-          >
-        | undefined
-    ) => Promise<ApolloQueryResult<StoresQuery>>
+    refetch: (callback?: () => void) => void
   },
   State
 > {
@@ -279,9 +264,7 @@ class StoreMap extends React.Component<
     this.setState({refreshing: true}) // Start the spinner!
 
     Config.filterSearch = Config.filterSearch.trim()
-    this.props.refetch().then(() => {
-      this.offersUpdatedHandler()
-    })
+    this.props.refetch(this.offersUpdatedHandler)
     // ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
@@ -554,24 +537,36 @@ export default (props: {
     StackNavigationProp<MainStackParamList>
   >
 }) => {
-  const {data, refetch} = useStoresQuery({
-    fetchPolicy: 'cache-first',
+  const {data, refetch, variables} = useStoresQuery({
+    notifyOnNetworkStatusChange: true,
+    // fetchPolicy: 'cache-first',
     variables: {
       parameters: {
         appVersion: {
           major: toNumber(version.major),
           minor: toNumber(version.minor),
           patch: toNumber(version.maintenance)
-        }
+        },
+        storeCategories: JSON.parse(Config.filters).storesEnabled
       }
     }
   })
-
+  const refreshList = (onSuccess?: () => void) => {
+    refetch({
+      parameters: {
+        ...variables!.parameters,
+        storeCategories: JSON.parse(Config.filters).storesEnabled,
+        search: Config.filterSearch
+      }
+    }).then(() => {
+      onSuccess && onSuccess()
+    })
+  }
   return (
     <StoreMap
       {...props}
       stores={Config.applyFiltersGL((data && data.stores) || [])}
-      refetch={refetch}
+      refetch={refreshList}
     />
   )
 }
