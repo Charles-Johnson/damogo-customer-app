@@ -23,19 +23,21 @@ const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
+  const refetched = useRef<boolean>(false)
 
-  const {data, loading, refetch, error} = useStoresQuery({
+  const {data, loading, refetch} = useStoresQuery({
     variables: {
       parameters: {
         appVersion: {
           major: toNumber(version.major),
           minor: toNumber(version.minor),
           patch: toNumber(version.maintenance)
-        }
+        },
+        storeCategories: JSON.parse(Config.filters).storesEnabled
       }
-    }
+    },
+    notifyOnNetworkStatusChange: true
   })
-  // console.log(data?.stores[0])
   useEffect(() => {
     componentDidMount()
     return () => {
@@ -92,10 +94,9 @@ const AllStoresListScreen = (props: Props) => {
     Config.log(3, 'AllStoresList: refreshList.')
 
     setShowEmpty(false)
-
     Config.filterSearch = Config.filterSearch.trim()
-    refetch().then(({data: refetchData}) => {
-      setShowEmpty(!refetchData || refetchData.stores.length < 0)
+    refetch().then(() => {
+      refetched.current = true
       Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
     })
   }
@@ -109,19 +110,19 @@ const AllStoresListScreen = (props: Props) => {
   }
 
   const {navigation} = props
-  Config.log(5, 'AllStoresList: render,')
-  const stores = (data && data.stores) || []
-  console.log('error ', error)
+  const filteredStores = Config.applyFiltersGL((data && data.stores) || [])
 
   return (
     <AllStoresList
       {...{
         navigation,
         loading,
-        refreshToggle,
-        showEmpty
+        refreshToggle
       }}
-      stores={Config.applyFiltersGL(stores)}
+      showEmpty={
+        showEmpty || (refetched.current && filteredStores.length === 0)
+      }
+      stores={filteredStores}
       onRefresh={refreshList}
       onTextChange={onTextChange}
     />

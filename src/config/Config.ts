@@ -9,13 +9,13 @@ import {Store, Profile} from '../damogo-models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
-import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
 import {envConfig, featureList} from './envConfig'
 import firebase from 'react-native-firebase'
 import {
   StoreMainFieldsFragment,
-  StoreAllFieldsFragment
+  StoreAllFieldsFragment,
+  StoreCategory
 } from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
 export interface Notification {
@@ -112,10 +112,17 @@ class Config {
   favoriteIds: string = ''
   cartObject: string = ''
 
+  storesEnabled: StoreCategory[] = [
+    StoreCategory.Restaurant,
+    StoreCategory.CoffeeShop,
+    StoreCategory.Bakery,
+    StoreCategory.Grocery,
+    StoreCategory.FarmProduce
+  ]
   // default filters for "reset" buttonandfor initializing config
   // First luanch
   defaultFilters = {
-    storesEnabled: storeTypesArray.filter(st => st !== 'SHAR'),
+    storesEnabled: this.storesEnabled,
     showFavoritesOnly: false,
     showAvailableOnly: false,
     filterLocationByMe: true,
@@ -545,7 +552,7 @@ class Config {
     }
   }
 
-  i18nFilterOption = (type: StoreType): string =>
+  i18nFilterOption = (type: StoreCategory): string =>
     Lang[this.lang].filterOption[type]
 
   i18nArray = (inKey: ArrayKey): string[] => {
@@ -889,20 +896,6 @@ class Config {
     for (let i = 0; i < passedStores.length; i++) {
       let thisStore = passedStores[i]
       let filterOut = false
-
-      // Check if this offer is one of the enabled types.
-      // if (
-      //   !filterOut &&
-      //   !filtersParsed.storesEnabled.includes(thisStore.category)
-      // ) {
-      //   this.log(
-      //     5,
-      //     'this: applyFilters: Store NOT enabled:',
-      //     thisStore.name,
-      //     thisStore.category
-      //   )
-      //   filterOut = true
-      // }
 
       // Only include stores in the favorites list.
       if (

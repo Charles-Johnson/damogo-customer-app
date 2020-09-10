@@ -21,7 +21,7 @@ import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
-import {StoreType} from '../damogo-models/utils'
+import {StoreCategory} from 'src/apollo/generated'
 
 type Props = {
   onClose: () => void
@@ -31,7 +31,7 @@ type State = {
   refreshToggle: false
   pickup_start_time: '18:00'
   pickup_end_time: '22:00'
-  storesEnabled: ReadonlyArray<StoreType>
+  storesEnabled: ReadonlyArray<StoreCategory>
   showFavoritesOnly: false
   showAvailableOnly: boolean
   filterLocationByMe: true
@@ -51,12 +51,12 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   // All the kinda of stores.
-  storeOptions: ({code: StoreType; icon: string})[] = [
-    {code: 'REST', icon: '\uf2e7'},
-    {code: 'GROC', icon: '\uf094'},
-    {code: 'COFF', icon: '\uf0f4'},
-    {code: 'BAKE', icon: '\uf54e'},
-    {code: 'FARM', icon: '\uf722'}
+  storeOptions: ({code: StoreCategory; icon: string})[] = [
+    {code: StoreCategory.Restaurant, icon: '\uf2e7'},
+    {code: StoreCategory.Grocery, icon: '\uf094'},
+    {code: StoreCategory.CoffeeShop, icon: '\uf0f4'},
+    {code: StoreCategory.Bakery, icon: '\uf54e'},
+    {code: StoreCategory.FarmProduce, icon: '\uf722'}
   ]
 
   // allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
@@ -137,7 +137,7 @@ export default class FilterModal extends React.Component<Props, State> {
     }
   }
 
-  modalSelectPressed(inName: StoreType) {
+  modalSelectPressed(inName: StoreCategory) {
     Config.log(3, 'FilterModal: modalSelectPressed: inName:', inName)
 
     const currPos = this.state.storesEnabled.indexOf(inName)
@@ -156,18 +156,13 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   modalClosing() {
-    let newStores = []
-    for (let i = 0; i < this.state.storesEnabled.length; i++) {
-      newStores.push(this.state.storesEnabled[i].substr(0, 4)) // Only get the first 4 characters. These are the codes in the DB.
-    }
-
     const newFiltersToAsync = {
       showFavoritesOnly: this.state.showFavoritesOnly,
       showAvailableOnly: this.state.showAvailableOnly
     }
 
     const newFiltersToConfig = {
-      storesEnabled: newStores,
+      storesEnabled: this.state.storesEnabled,
       filterLocationByMe: this.state.filterLocationByMe,
       showOnlyHood: this.state.showOnlyHood
     }

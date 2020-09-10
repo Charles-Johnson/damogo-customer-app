@@ -35,6 +35,7 @@ const AllStoresList = (props: Props) => {
     onTextChange,
     onRefresh
   } = props
+  console.log('showEmpty here', showEmpty)
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
@@ -63,6 +64,9 @@ const AllStoresList = (props: Props) => {
 
     onRefresh()
   }
+  // if (loading && !filterVisible) {
+  //   return <LoadingPopup />
+  // }
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <HomeNavHeader
@@ -106,9 +110,6 @@ const AllStoresList = (props: Props) => {
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={loading}
             />
-            {/* <TouchableOpacity style={styles.floatButton} onPress={scrollToTop}>
-              <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
-            </TouchableOpacity> */}
           </>
         )}
       </View>
