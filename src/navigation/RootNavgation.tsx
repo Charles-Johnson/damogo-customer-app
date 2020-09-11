@@ -14,7 +14,7 @@ import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
 import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
-// import Profile from 'src/screens/damogo/ProfileScreen'
+import Profile from 'src/screens/damogo/ProfileScreen'
 import Settings from 'src/screens/damogo/SettingsScreen'
 import CustomerSupport from 'src/screens/shared/CustomerSupport'
 import HowToUse from 'src/screens/shared/HowToUseScreen'
@@ -33,21 +33,7 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
-import {MainStackScreenProps} from './screenProps'
-
-type MainStackRoute =
-  | 'Splash'
-  | 'Carousel'
-  | 'Login'
-  | 'Signup'
-  | 'DamogoNav'
-  | 'HomeScreen'
-  | 'StoreOffers'
-  | 'StoreCartScreen'
-  | 'OfferDetail'
-  | 'DGFirstData'
-  | 'LocationDistance'
-  | 'LinkPhone'
+import {MainStackScreenProps, MainStackRoute} from './screenProps'
 
 const withNotifications = <R extends MainStackRoute>(
   component: (props: MainStackScreenProps<R>) => JSX.Element
@@ -113,7 +99,7 @@ export type MainStackParamList = {
   }
   LocationDistance: {}
   SideDrawer: {}
-  // Profile: {name: string}
+  Profile: {name: string}
   Settings: {}
   LinkPhone: {}
   CustomerSupport: {name: string}
@@ -145,7 +131,7 @@ const RootNavgation = () => {
       <MainStack.Screen name="OfferDetail" component={OfferDetail} />
       <MainStack.Screen name="DGFirstData" component={DGFirstData} />
       <MainStack.Screen name="SideDrawer" component={SideDrawer} />
-      {/* <MainStack.Screen name="Profile" component={Profile} /> */}
+      <MainStack.Screen name="Profile" component={Profile} />
       <MainStack.Screen name="Settings" component={Settings} />
       <MainStack.Screen name="LinkPhone" component={LinkPhoneScreen} />
       <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />

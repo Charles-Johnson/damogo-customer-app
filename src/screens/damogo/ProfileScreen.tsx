@@ -18,21 +18,9 @@ import DGTextInput from 'src/components/DGTextInput'
 import DGButton from 'src/components/DGButton'
 
 import ApiConn from 'src/services/ApiConn'
-import {RouteProp, CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {MainStackScreenProps} from 'src/navigation'
 
-type Props = {
-  navigation: CompositeNavigationProp<
-    StackNavigationProp<MainStackParamList, 'Profile'>,
-    CompositeNavigationProp<
-      BottomTabNavigationProp<DamogoTabNavParamList>,
-      StackNavigationProp<MainStackParamList>
-    >
-  >
-  route: RouteProp<MainStackParamList, 'Profile'>
-}
+type Props = MainStackScreenProps<'Profile'>
 
 type State = {
   refreshing: boolean

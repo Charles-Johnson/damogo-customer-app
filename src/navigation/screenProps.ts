@@ -24,7 +24,7 @@ export interface DamogoTabScreenProps<R extends DamogoRoute> {
   >
 }
 
-type MainStackRoute =
+export type MainStackRoute =
   | 'Splash'
   | 'Carousel'
   | 'Login'
@@ -37,15 +37,16 @@ type MainStackRoute =
   | 'DGFirstData'
   | 'LocationDistance'
   | 'LinkPhone'
+  | 'Profile'
 
-type DamogoPlusRoute =
+export type DamogoPlusRoute =
   | 'FreeItemsScreen'
   | 'PaidItemsScreen'
   | 'ShareItemsScreen'
   | 'MessagesScreen'
   | 'ItemsListScreen'
 
-type DamogoRoute =
+export type DamogoRoute =
   | 'AllStoresList'
   | 'StoresMap'
   | 'AllFavorites'
