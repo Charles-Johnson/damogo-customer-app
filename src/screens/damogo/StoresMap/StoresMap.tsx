@@ -125,7 +125,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
       textAnchor="middle"
       x="18"
       y="24"
-      fill={Styles.colors.textWhiteCreamy}
+      fill={Styles.colors.bgCreamyWhite}
       fontSize="18"
       fontFamily={Styles.fonts.mainFontRegular}>
       {numberOffers}
@@ -596,16 +596,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderColor: Styles.colors.markerBlue,
-    backgroundColor: Styles.colors.markerBlue
-  },
-  clusterContainerEmpty: {
-    padding: 8,
-    borderWidth: 3,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderColor: Styles.colors.backgroundWhite,
-    backgroundColor: Styles.colors.midGrey2
+    borderColor: Styles.colors.blueMed3,
+    backgroundColor: Styles.colors.blueMed3,
+    opacity: 0.8
   },
   clusterHuge: {
     width: 77,
@@ -634,7 +627,7 @@ const styles = StyleSheet.create({
   },
   clusterText: {
     fontSize: 16,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     fontWeight: '800',
     textAlign: 'center'
   },
@@ -655,13 +648,14 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Styles.colors.markerBlue,
+    backgroundColor: Styles.colors.blueMed3,
+    opacity: 0.8,
     justifyContent: 'center',
     alignItems: 'center'
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.bgCreamyWhite,
     fontSize: 20
   }
 })

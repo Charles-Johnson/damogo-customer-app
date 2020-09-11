@@ -142,7 +142,7 @@ const draggableBar = () => {
       <View
         style={{
           width: 70,
-          borderColor: Styles.colors.midGrey2,
+          borderColor: Styles.colors.greyMed1,
           borderWidth: 2,
           borderRadius: 10
         }}

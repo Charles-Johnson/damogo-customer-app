@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
   },
   ellipse: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.medBlue1
+    color: Styles.colors.blueMedMain
   },
   mapPinEllipse: {
     paddingBottom: 10
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
     height: scaledSize(32),
     width: width / 2.26,
     borderRadius: width / 4.52,
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   myLocationWrapper: {
     position: 'absolute',
@@ -485,7 +485,7 @@ const styles = StyleSheet.create({
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.backgroundBlue,
+    color: Styles.colors.blueMed3,
     fontSize: 20
   },
   bottomContainer: {
@@ -495,13 +495,13 @@ const styles = StyleSheet.create({
     width: '100%',
     borderTopRightRadius: width / scaledSize(20),
     borderTopLeftRadius: width / scaledSize(20),
-    backgroundColor: Styles.colors.backgroundWhite
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   line: {
     width: scaledSize(56),
     borderRadius: scaledSize(28),
     borderWidth: scaledSize(2),
-    borderColor: Styles.colors.midGrey6,
+    borderColor: Styles.colors.greyLight3,
     marginTop: scaledSize(15),
     marginBottom: scaledSize(7)
   },
@@ -542,6 +542,6 @@ const styles = StyleSheet.create({
     marginVertical: 0
   },
   applyButtonText: {
-    color: Styles.colors.backgroundWhite
+    color: Styles.colors.bgCreamyWhite
   }
 })

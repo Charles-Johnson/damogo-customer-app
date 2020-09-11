@@ -69,7 +69,7 @@ const LocateMe = ({onPress, loading}: iProps) => {
           }}>
           <DGText
             style={{
-              color: Styles.colors.markerBlueNonTransparent,
+              color: Styles.colors.blueMed3,
               marginLeft: 10
             }}
             adjustsFontSizeToFit
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Styles.colors.markerBlueNonTransparent,
+    backgroundColor: Styles.colors.blueMed3,
     justifyContent: 'center',
     alignItems: 'center'
   },
