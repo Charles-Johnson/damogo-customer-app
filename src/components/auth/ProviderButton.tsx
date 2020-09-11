@@ -32,7 +32,7 @@ export default function ProviderButton({
       style={[
         styles.button,
         style,
-        {backgroundColor: Styles.colors.backgroundWhite}
+        {backgroundColor: Styles.colors.bgCreamyWhite}
       ]}
       onPress={() => onPress()}>
       {!loading ? (
@@ -55,18 +55,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite,
+    backgroundColor: Styles.colors.bgCreamyWhite,
     height: scaledSize(36, {maxDiff: 5}),
     borderRadius: 3,
     width: '90%',
     borderWidth: 1,
-    borderColor: Styles.colors.midGrey5,
+    borderColor: Styles.colors.greyMed4,
     marginVertical: height / 180
   },
   snsLoginButtonText: {
     fontSize: scaledSize(15, {maxDiff: 2}),
     fontWeight: 'normal',
-    color: Styles.colors.midGrey5,
+    color: Styles.colors.greyMed4,
     textAlign: 'center',
     flex: 2
   }

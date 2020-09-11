@@ -1,4 +1,4 @@
-import {ViewStyle, Dimensions} from 'react-native'
+import {ViewStyle, Dimensions, TextStyle} from 'react-native'
 const {height} = Dimensions.get('window')
 // External fonts object to be used inside the Styles class for other properties of the Styles class.
 const fonts = {
@@ -11,86 +11,35 @@ const fonts = {
 
 // External colors object to be used inside the Styles class for other properties of the Styles class.
 const colors = {
-  // Color palette from designer.
-  lightBlue1: 'rgb(123, 202, 239)',
-  lightBlue2: 'rgb(68, 178, 232)',
-  lightBlue3: 'rgb(228, 247, 255)',
-  markerBlue: 'rgba(21, 185, 255, 0.8)',
-  markerBlueNonTransparent: 'rgb(21, 185, 255)',
-  pantone299c: 'rgb(0,163,244)',
-  medBlue1: 'rgb(0, 147, 215)',
-  medBlue2: 'rgb(0, 117, 191)',
-  darkBlue1: 'rgb(0, 109, 182)',
-  darkBlue2: 'rgb(3, 46, 71)',
-  greyBlue: 'rgb(116, 139, 155)',
-  brightRed: 'rgb(255, 52, 52)',
-  brightWhite1: 'rgb(255, 255, 255)',
-  brightWhite2: 'rgb(250, 250, 250)',
-  lightGrey: 'rgb(232, 229, 229)',
-  lightGrey2: 'rgb(232, 232, 232)',
-  lightGrey3: 'rgb(216, 216, 216)',
-  midGrey1: 'rgb(219, 214, 209)',
-  midGrey2: 'rgb(196, 196, 196)',
-  midGrey3: 'rgb(169, 169, 169)',
-  midGrey4: 'rgb(187, 187, 187)',
-  midGrey5: 'rgb(170, 170, 170)',
-  midGrey6: 'rgb(216, 216, 216)',
-  darkGrey: 'rgb(129, 125, 125)',
-  midOrange: 'rgb(255,174,56)',
+  // Color palette
+  white: '#ffffff',
+  whiteCreamy: '#fafafa',
 
-  // Basic common colors.
-  backgroundOrange: 'rgb(255, 174, 56)',
-  backgroundBlue: 'rgb(0, 147, 215)',
-  backgroundWhite: 'rgb(250, 250, 250)',
-  textBlue: 'rgb(0, 147, 215)',
-  textRed: 'rgb(255, 46, 80)',
-  textGrey: 'rgb(119, 119, 119)',
-  textDark: 'rgb(47, 47, 47)',
-  textWhite: 'rgb(250, 250, 250)',
-  separatorGrey: 'rgb(219, 214, 209)',
-  disabledGrey: 'rgb(196, 196, 196)',
-  disabledGreyClose: 'rgb(232, 229, 229)',
-  enabledBlue: 'rgb(0, 117, 191)',
-  enabledBlueClose: 'rgb(3, 46, 71)',
-  // textInputBackground: "rgb(232, 229, 229)",
-  textInputBackground: 'rgb(250, 250, 250)',
-  textInputBorder: 'rgb(196, 196, 196)',
-  textInputPlaceholder: 'rgb(169, 169, 169)',
-  textInputInvalid: 'rgba(255, 52, 52, 0.3)',
-  modalBackground: 'rgba(0, 0, 0, 0.8)',
-  profileOverlay: 'rgba(0, 147, 215, 0.75)',
-  whiteOverlay: 'rgba(250, 250, 250, 0.75)',
-  carouselBackground: 'rgb(21, 185, 255)',
-  headerBackground: 'rgb(0, 147, 215)',
-  statusBarColor: '#3CC5FF',
-  headerText: 'rgb(250, 250, 250)',
-  footerBackground: 'rgb(0, 147, 215)',
-  footerText: 'rgb(250, 250, 250)',
-  footerTextAccent: 'rgb(0, 117, 191)',
-  pricesColor: 'greenyellow',
-  pricesColor2: 'rgb(255, 52, 52)',
-  circle: 'rgb(216, 243, 255)'
-}
+  lightSkyBlue: '#d8f3ff',
+  pantone299c: '#00a3f4',
+  blueLight1: '#7bcaef',
+  blueLight2: '#44b2e8',
+  blueMedMain: '#0093d7',
+  blueMed2: '#0075bf',
+  blueMed3: '#15b9ff',
+  blueDark1: '#006db6',
+  blueDark2: '#032e47',
 
-const mainBody: ViewStyle = {
-  paddingBottom: 20,
-  flex: 1,
-  justifyContent: 'flex-start',
-  alignItems: 'center',
-  width: '100%'
-}
+  greyLight1: '#e8e5e5',
+  greyLight2: '#e8e8e8',
+  greyLight3: '#d8d8d8',
+  greyLight4: '#dbd6d1',
+  greyMed1: '#c4c4c4',
+  greyMed2: '#a9a9a9',
+  greyMed3: '#bbbbbb',
+  greyMed4: '#aaaaaa',
+  greyDark1: '#817d7d',
+  greyDark2: '#777777',
 
-const mainContainer: ViewStyle = {
-  flex: 1,
-  alignItems: 'center',
-  backgroundColor: colors.backgroundWhite,
-  width: '100%'
-}
-
-const itemPic: ViewStyle = {
-  height: 65,
-  width: 100,
-  alignSelf: 'center'
+  redYellowOrange: '#ffae38',
+  redOrangeBright: '#ff3434',
+  redSharp: '#ff2e50',
+  dark: '#2f2f2f'
 }
 
 // Shared styles.
@@ -105,35 +54,57 @@ class Styles {
   // Try to use these colors for all screens, so that the colors across screens can be consistent and updated together.
   colors = {
     ...colors, // Repeated in the exported class object for access by other components.
-    listItemBackground: colors.backgroundWhite,
-    listItemSeparator: colors.midGrey3,
-    generalBackground: colors.backgroundWhite,
-    generalTextColor: colors.textWhite,
-    buttonBackground: colors.backgroundBlue,
-    buttonTextColor: colors.brightWhite1,
-    dialogBackground: colors.darkBlue1,
-    dialogTextColor: colors.textWhite,
-    adBackground: colors.backgroundWhite,
-    splashBackground: colors.backgroundWhite,
-    splashTextColor: colors.midGrey1,
-    midGreyText: colors.midGrey5,
-    lightGreyBackground: colors.lightGrey3
+    iconInactive: colors.greyMed4,
+    iconInactiveLight: colors.greyMed3,
+    iconActive: colors.blueMed3,
+
+    bgCreamyWhite: colors.whiteCreamy,
+    bgLightGrey: colors.greyLight3,
+
+    // text
+    textBlue: colors.blueMedMain,
+    textMedGrey: colors.greyMed4,
+    textWhiteCreamy: colors.whiteCreamy,
+    textRed: colors.redSharp,
+    textGrey: colors.greyDark2,
+    textDark: colors.dark,
+
+    //text input
+    textInputBorder: colors.greyMed1,
+
+    disabledGrey: colors.greyMed1,
+    disabledGreyClose: colors.greyLight1,
+    enabledBlue: colors.blueMed2,
+    enabledBlueClose: colors.blueDark2,
+    separatorGrey: colors.greyLight4,
+    carouselBackground: colors.blueMed3,
+    pricesColor: colors.redOrangeBright,
+    circle: colors.lightSkyBlue,
+
+    //rgba
+    whiteOverlay: 'rgba(250, 250, 250, 0.75)'
   }
 
   common = {
-    mainContainer,
-    mainBody,
-    innerContentWidth: '90%',
-    filterWrapper: {
+    mainContainer: {
+      flex: 1,
+      alignItems: 'center',
+      backgroundColor: colors.whiteCreamy,
       width: '100%'
-    },
-    headerSeparator: {
-      alignSelf: 'center',
-      width: '90%',
-      height: 1,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.separatorGrey
-    },
+    } as ViewStyle,
+    mainBody: {
+      paddingBottom: 20,
+      flex: 1,
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      width: '100%'
+    } as ViewStyle,
+    itemPic: {
+      height: 65,
+      width: 100,
+      alignSelf: 'center'
+    } as ViewStyle,
+    innerContentWidth: '90%',
     mainTitle: {
       justifyContent: 'flex-start',
       alignItems: 'flex-start',
@@ -141,104 +112,13 @@ class Styles {
       fontSize: height / 30,
       lineHeight: height / 20,
       fontWeight: 'bold'
-    },
+    } as TextStyle,
     subTitle: {
       fontWeight: 'normal',
       fontSize: 15,
-      color: colors.textGrey,
+      color: colors.greyDark2,
       paddingBottom: height / 20
-    },
-    subTitleWithoutPadding: {
-      fontWeight: 'normal',
-      fontSize: 15,
-      color: colors.textGrey
-    },
-    outerListWrapper: {
-      width: '100%',
-      marginTop: 10
-      // backgroundColor: 'pink',
-      // borderWidth: 1, borderColor: 'pink',
-    },
-    itemsListTitleWrapper: {
-      justifyContent: 'center',
-      alignItems: 'center',
-      // marginTop: 20,
-      height: 40,
-      width: '100%',
-      backgroundColor: colors.backgroundWhite
-      // backgroundColor: 'green',
-    },
-    itemsListTitle: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 16
-      // backgroundColor: 'green',
-    },
-    itemsListWrapper: {
-      // flex: 1,
-      // marginTop: 10,
-      // marginBottom: 10,
-      paddingHorizontal: 3,
-      width: '100%'
-      // borderWidth: 1, borderColor: 'blue',
-    },
-    itemsList: {
-      paddingHorizontal: 10,
-      backgroundColor: colors.backgroundWhite,
-      borderRadius: 10,
-      overflow: 'hidden',
-      width: '100%'
-      // borderWidth: 1, borderColor: 'green',
-      // borderWidth: 0, borderColor: 'transparent',
-      // backgroundColor: 'red',
-    },
-    itemOuterView: {
-      // paddingHorizontal: 20,
-      // flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
-      position: 'relative',
-      height: 75,
-      width: '100%'
-      // backgroundColor: 'blue',
-    },
-    itemInnerView: {
-      paddingHorizontal: 10,
-      flexDirection: 'row',
-      // justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%',
-      height: '100%'
-      // borderBottomWidth: 1,
-      // borderBottomColor: colors.separatorGrey,
-      // backgroundColor: 'red',
-    },
-    itemSideMargin: {
-      position: 'absolute',
-      left: 0,
-      width: 10,
-      height: 65
-    },
-    itemTextLeft: {
-      flex: 1,
-      flexDirection: 'row',
-      justifyContent: 'space-between'
-    },
-    itemTextWrapper: {
-      flex: 1,
-      // flexDirection: 'row',
-      // justifyContent: 'space-between',
-      paddingLeft: 10
-    },
-    itemTextRightIcon: {
-      fontFamily: fonts.awesomeSolid,
-      fontSize: 22,
-      color: colors.textBlue
-    },
-    itemPic,
-    separator: {
-      borderBottomWidth: 1,
-      borderBottomColor: colors.separatorGrey
-    },
+    } as TextStyle,
     dropShadow: {
       // For Android.
       elevation: 20,
@@ -261,58 +141,6 @@ class Styles {
       shadowOpacity: 0.5,
       backgroundColor: 'white',
       shadowRadius: 3
-    },
-    filterToggleWrapper: {
-      flexDirection: 'row',
-      justifyContent: 'space-around',
-      alignItems: 'center',
-      padding: 10,
-      width: '100%'
-    },
-    filterToggle: {
-      flexDirection: 'row',
-      justifyContent: 'flex-start',
-      alignItems: 'center',
-      width: 100,
-      height: 30,
-      backgroundColor: colors.disabledGrey,
-      borderRadius: 20
-    },
-    filterToggleClose: {
-      fontFamily: fonts.mainFontRegular,
-      fontSize: 12,
-      color: colors.disabledGreyClose,
-      marginHorizontal: 8
-    },
-    filterToggleText: {
-      fontFamily: fonts.mainFontBold,
-      fontSize: 12,
-      color: colors.textWhite
-    },
-    filterToggleEnabled: {
-      backgroundColor: colors.enabledBlue
-    },
-    filterToggleEnabledClose: {
-      color: colors.enabledBlueClose
-    },
-    textInputWrapper: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: colors.textInputBackground,
-      borderRadius: 5,
-      borderWidth: 1,
-      borderColor: colors.textInputBorder,
-      margin: 5
-    },
-    textInput: {
-      fontFamily: fonts.mainFontRegular,
-      fontSize: 18,
-      width: '90%',
-      // paddingTop: 0, paddingBottom: 0,  // TextInput has default padding. Boo.
-      borderRadius: 5,
-      padding: 7
-      // borderWidth: 1,
-      // borderColor: "red",
     }
   }
 }

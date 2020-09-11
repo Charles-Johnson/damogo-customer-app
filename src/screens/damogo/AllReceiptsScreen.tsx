@@ -171,7 +171,6 @@ export default class AllReceipts extends React.Component<Props, State> {
             style={{flex: 1}}
             width={100}
             height={65}
-            // height={scaledSize(30, {minSize: 20, maxSize: 40})}
             images={thisItem.map(({image_path}) =>
               image_path ? Config.apiUrl + image_path : Config.images.noFoodPic
             )}
@@ -180,7 +179,6 @@ export default class AllReceipts extends React.Component<Props, State> {
         <View style={styles.itemRightWrapper}>
           <View style={styles.itemRightUpperWrapper}>
             <DGText style={styles.itemNameText}>
-              {/* {thisItem.offer_qty}x {thisItem.product_name} */}
               {`${Config.i18n('receiptCode')}: ` + thisItem[0].receipt_code}
             </DGText>
           </View>
@@ -248,7 +246,7 @@ export default class AllReceipts extends React.Component<Props, State> {
               style={{
                 fontFamily: Styles.fonts.awesomeSolid,
                 fontSize: 25,
-                color: Styles.colors.headerText,
+                color: Styles.colors.textWhiteCreamy,
                 marginHorizontal: 5
               }}
               onPress={() => {
@@ -278,32 +276,24 @@ const styles = StyleSheet.create({
     paddingBottom: 0
   },
   flatList: {
-    // marginTop: 10,
-    // paddingHorizontal: 5,
     width: '100%'
-    // backgroundColor: 'yellow',
   },
   itemWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    // width: '100%',
-    // padding: 5,
     margin: 5,
     padding: 5,
-    backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'pink',
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   itemLeftWrapper: {flexBasis: '25%'},
   itemPic: {},
   itemRightWrapper: {
     flex: 1,
     marginLeft: 10
-    // borderWidth: 1, borderColor: 'cyan',
   },
   itemRightUpperWrapper: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start'
-    // borderWidth: 1, borderColor: 'blue',
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
@@ -335,16 +325,6 @@ const styles = StyleSheet.create({
   },
   itemPriceRightWrapper: {
     // borderWidth: 1, borderColor: 'green',
-  },
-  itemPriceDiscount: {
-    fontSize: 10
-  },
-  itemPriceOriginal: {
-    fontSize: 14,
-    lineHeight: 14,
-    textDecorationLine: 'line-through',
-    textDecorationStyle: 'solid'
-    // textDecorationColor: 'red',
   },
   itemSoldTimeText: {
     fontSize: 12

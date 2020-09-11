@@ -182,32 +182,6 @@ const shareApp = async () => {
 }
 
 export const SideDrawer = (props: {navigation: Navigation}) => {
-  // Config.log(5, "SideDrawer: render: this.props:", this.props);
-
-  // const [profilePic, profileName, profileEmail, editLink] = Config.profile
-  //   ? [
-  //       Config.profile.image_path
-  //         ? {uri: Config.apiUrl + Config.profile.image_path}
-  //         : Config.images.logoGreyBlue,
-  //       Config.profile.name,
-  //       Config.profile.email,
-  //       () =>
-  //         gotoMoreRoute(
-  //           'Profile',
-  //           Config.i18n('drawerItemProfile'),
-  //           props.navigation
-  //         )
-  //     ]
-  //   : [
-  //       Config.images.logoGreyBlue,
-  //       Config.i18n('drawerGuestName'),
-  //       Config.i18n('drawerGuestEmail'),
-  //       () => {
-  //         Config.log(5, 'SideDrawer: render: editLink: blank!')
-  //         props.navigation.navigate('Login')
-  //       }
-  //     ]
-
   return (
     <View style={styles.mainWrapper}>
       <Header
@@ -218,8 +192,6 @@ export const SideDrawer = (props: {navigation: Navigation}) => {
       <View style={styles.drawerAllItemsWrapper}>
         <ScrollView contentContainerStyle={{flexGrow: 1}}>
           <View style={styles.upperDrawers}>
-            {/* {this.renderDrawerItem('OffersTabs')} */}
-            {/* {MoreItem('Profile', props.navigation)} */}
             {MoreItem('Settings', props.navigation)}
             {MoreItem('CustomerSupport', props.navigation)}
             {MoreItem('HowToUse', props.navigation)}
@@ -294,72 +266,7 @@ export const SideDrawer = (props: {navigation: Navigation}) => {
 const styles = StyleSheet.create({
   mainWrapper: {
     flex: 1,
-    backgroundColor: Styles.colors.lightBlue1
-  },
-  profileWrapper: {
-    height: 200,
-    justifyContent: 'center',
-    alignItems: 'center'
-    // backgroundColor: Styles.colors.backgroundBlue,
-    // borderWidth: 1, borderColor: 'red',
-  },
-  avatarPic: {
-    position: 'absolute',
-    zIndex: 100,
-    width: '100%',
-    height: '100%'
-    // borderWidth: 2, borderColor: Styles.colors.darkGrey,
-  },
-  profileInfoWrapper: {
-    position: 'absolute',
-    zIndex: 200,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    backgroundColor: Styles.colors.profileOverlay
-    // backgroundColor: 'rgba(0, 255, 0, 0.75)',
-    // borderWidth: 1, borderColor: 'red',
-  },
-  profileInfo: {
-    width: '100%'
-    // borderWidth: 1, borderColor: 'green',
-  },
-  profileName: {
-    fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 22,
-    color: Styles.colors.textWhite
-    // borderWidth: 1, borderColor: 'green',
-  },
-  profileOthers: {
-    fontSize: 14,
-    color: Styles.colors.textWhite
-  },
-  profileOpenWrapper: {
-    // width: '100%',
-    flexDirection: 'row'
-    // justifyContent: 'space-between',
-    // borderWidth: 1, borderColor: 'green',
-  },
-  profileOpenMarginRight: {
-    marginRight: 10
-  },
-  profileEditWrapper: {
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-    right: 25,
-    bottom: 25
-    // borderTopLeftRadius: 5,
-    // backgroundColor: Styles.colors.medBlue1,
-  },
-  profileEditIcon: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 16,
-    color: Styles.colors.textWhite
+    backgroundColor: Styles.colors.blueLight1
   },
   drawerAllItemsWrapper: {
     flex: 1,
@@ -382,11 +289,11 @@ const styles = StyleSheet.create({
   drawerItemIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 15,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   drawerItemText: {
     // fontSize: 18,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginLeft: 20
   },
   linkDrawers: {
@@ -394,7 +301,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   linkDrawersTitle: {
-    color: Styles.colors.textWhite,
+    color: Styles.colors.textWhiteCreamy,
     marginRight: 20
   },
   snsLinkWrapper: {
@@ -403,7 +310,7 @@ const styles = StyleSheet.create({
   snsLink: {
     fontFamily: Styles.fonts.awesomeBrands,
     fontSize: 30,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   lowerDrawers: {
     flex: 1,

@@ -1,5 +1,5 @@
 import React from 'react'
-import {Text, TextStyle} from 'react-native'
+import {Text, TextStyle, View, StyleSheet} from 'react-native'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import Styles from 'src/config/Styles'
@@ -12,16 +12,13 @@ import MessagesScreen from 'src/screens/damogoplus/Messages'
 import ItemsListScreen from 'src/screens/damogoplus/ItemsList'
 import DGPMapScreen from 'src/screens/damogoplus/DGPMap'
 
-// import codePush from 'react-native-code-push'
-import StoreListActive from 'assets/svgs/stores-list-fill.svg'
-import StoreListInactive from 'assets/svgs/stores-list-line.svg'
-import FavouriteActive from 'assets/svgs/heart-fill.svg'
-import FavouriteInactive from 'assets/svgs/heart-line.svg'
-import MapActive from 'assets/svgs//map-pin-fill.svg'
-import MapInactive from 'assets/svgs/map-pin-line.svg'
-import StoreActive from 'assets/svgs/store-fill.svg'
-import StoreInactive from 'assets/svgs/store-line.svg'
-import MoreIcon from 'assets/svgs/more-fill.svg'
+import {
+  FreeItemsIcon,
+  PaidItemsIcon,
+  MessageIcon,
+  ListItemIcon,
+  ShareItemsIcon
+} from 'src/components/svg/bottomnav'
 
 export type DamogoPlusTabNavParamList = {
   FreeItemsScreen: {}
@@ -31,13 +28,16 @@ export type DamogoPlusTabNavParamList = {
   ItemsListScreen: {}
   DGPMapScreen: {}
 }
+
+const {iconActive, iconInactive} = Styles.colors
+
 const TabNav = createBottomTabNavigator<DamogoPlusTabNavParamList>()
 
 const DamogoPlusNav = () => (
   <TabNav.Navigator
     tabBarOptions={{
-      activeTintColor: Styles.colors.medBlue1,
-      inactiveTintColor: Styles.colors.midGrey4,
+      activeTintColor: Styles.colors.blueMedMain,
+      inactiveTintColor: Styles.colors.greyMed3,
       showLabel: false,
       tabStyle: {
         justifyContent: 'center',
@@ -50,35 +50,35 @@ const DamogoPlusNav = () => (
           case 'FreeItemsScreen':
             return (
               <>
-                {focused ? <StoreListActive /> : <StoreListInactive />}
+                <FreeItemsIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Gratis</Text>
               </>
             )
           case 'PaidItemsScreen':
             return (
               <>
-                {focused ? <MapActive /> : <MapInactive />}
+                <PaidItemsIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Berbayar</Text>
               </>
             )
           case 'ShareItemsScreen':
             return (
-              <>
-                {focused ? <FavouriteActive /> : <FavouriteInactive />}
-                <Text style={getStyle(color)}>Bagikan</Text>
-              </>
+              <View style={styles.shareItemContainer}>
+                <ShareItemsIcon />
+                <Text style={[getStyle(color)]}>Bagikan</Text>
+              </View>
             )
           case 'MessagesScreen':
             return (
               <>
-                {focused ? <StoreActive /> : <StoreInactive />}
+                <MessageIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Obrolan</Text>
               </>
             )
           case 'ItemsListScreen':
             return (
               <>
-                <MoreIcon />
+                <ListItemIcon fill={focused ? iconActive : iconInactive} />
                 <Text style={getStyle(color)}>Daftar</Text>
               </>
             )
@@ -112,4 +112,11 @@ const getStyle = (color: string): TextStyle => ({
   fontWeight: 'bold',
   fontSize: 10,
   color
+})
+
+const styles = StyleSheet.create({
+  shareItemContainer: {
+    alignItems: 'center',
+    transform: [{translateY: -16}]
+  }
 })

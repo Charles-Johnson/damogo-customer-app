@@ -33,8 +33,8 @@ const FreeItems = ({data, navigation}: Props) => {
       />
       <View style={{width: '100%'}}>
         <SplitBackground
-          topBgColor={Styles.colors.medBlue1}
-          bottomBgColor={Styles.colors.lightGreyBackground}
+          topBgColor={Styles.colors.blueMedMain}
+          bottomBgColor={Styles.colors.bgLightGrey}
           innerContentWidth="92%"
           paddingTop={5}>
           <FoodNonfoodSelect
@@ -43,8 +43,13 @@ const FreeItems = ({data, navigation}: Props) => {
           />
         </SplitBackground>
       </View>
-      <DGText style={styles.mainTitle}>Pilih kategori</DGText>
-      <ItemsFlatlist data={data} innerContentWidth={'92%'} />
+      <ItemsFlatlist
+        data={data}
+        innerContentWidth={'92%'}
+        renderHeader={() => (
+          <DGText style={styles.mainTitle}>Pilih kategori</DGText>
+        )}
+      />
     </View>
   )
 }
@@ -52,13 +57,13 @@ export default FreeItems
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: Styles.colors.lightGreyBackground
+    backgroundColor: Styles.colors.bgLightGrey
   },
   mainTitle: {
     fontWeight: '600',
     fontSize: 18,
     lineHeight: 24,
-    marginVertical: 10,
+    marginTop: 15,
     width: '92%'
   }
 })

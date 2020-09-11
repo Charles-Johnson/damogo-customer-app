@@ -104,7 +104,7 @@ export default HomeNavHeader
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: Styles.colors.medBlue1,
+    backgroundColor: Styles.colors.blueMedMain,
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 5,
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   backIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 25,
-    color: Styles.colors.headerText,
+    color: Styles.colors.textWhiteCreamy,
     marginHorizontal: 5
   },
   content: {
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 5,
     textAlign: 'center',
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   inputStyle: {
     flex: 1,
@@ -142,23 +142,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 50,
     fontSize: scaledSize(15, {maxDiff: 3})
   } as const,
-  inIconStyle: {
-    fontFamily: Styles.fonts.awesomeSolid,
-    fontSize: 25,
-    color: Styles.colors.headerText
-  },
-  iconBtnStyle: {
-    height: '100%',
-    width: 60,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  centerTitleStyle: {
-    color: Styles.colors.headerText,
-    fontSize: 20,
-    flex: 1,
-    textAlign: 'center'
-  },
   leftIconStyle: {
     left: 50,
     aspectRatio: 1,

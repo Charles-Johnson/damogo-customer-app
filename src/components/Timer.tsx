@@ -15,7 +15,7 @@ const Timer = (props: Props) => {
   useEffect(() => {
     let interval: number | undefined
     if (count) {
-      interval = setInterval(
+      interval = window.setInterval(
         () => setCount((seconds: number) => seconds - 1),
         1000
       )

@@ -67,10 +67,8 @@ export default class RatingModal extends React.Component {
               style={styles.modalHeaderCloseWrapper}
               onPress={() => this.handleBackPress()}>
               <DGText style={styles.modalHeaderIcon}>{'\uf060'}</DGText>
-              {/* <DGText style={styles.modalHeaderIcon}>x</DGText> */}
             </TouchableOpacity>
             <View style={styles.titleWrapper}>
-              {/* <DGText style={styles.titleIcon}>{'\uf0f3'}</DGText> */}
               <DGText style={styles.titleText}>
                 {Config.i18n('ratingModalTitle')}
               </DGText>
@@ -162,7 +160,7 @@ const styles = StyleSheet.create({
     padding: 20
   },
   main: {
-    backgroundColor: Styles.colors.darkBlue2,
+    backgroundColor: Styles.colors.blueDark2,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
@@ -174,26 +172,19 @@ const styles = StyleSheet.create({
   titleText: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: 25,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   },
   descWrapper: {
     marginTop: 10
   },
   descText: {
-    color: Styles.colors.lightGrey,
+    color: Styles.colors.greyLight1,
     textAlign: 'center'
   },
   rowOfStars: {
     flexDirection: 'row'
   },
-  modalPickupTextWrapper: {
-    // marginTop: 20,
-    // paddingVertical: 5,
-    // paddingHorizontal: 10,
-    // borderWidth: 1,
-    // borderColor: Styles.colors.textBlue,
-    // borderRadius: 10,
-  },
+  modalPickupTextWrapper: {},
   starIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     color: Styles.colors.disabledGrey,
@@ -210,11 +201,10 @@ const styles = StyleSheet.create({
     left: 20,
     top: 20,
     width: 40
-    // backgroundColor: 'red',
   },
   modalHeaderIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
     fontSize: 20,
-    color: Styles.colors.textWhite
+    color: Styles.colors.textWhiteCreamy
   }
 })

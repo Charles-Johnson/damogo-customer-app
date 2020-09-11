@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 15,
-    color: Styles.colors.backgroundWhite,
+    color: Styles.colors.bgCreamyWhite,
     flexWrap: 'wrap'
   },
   textPlus: {

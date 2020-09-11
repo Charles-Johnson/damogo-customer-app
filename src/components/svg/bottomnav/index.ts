@@ -1,0 +1,8 @@
+export {default as FreeItemsIcon} from './FreeItemsIcon'
+export {default as ListItemIcon} from './ListItemIcon'
+export {default as PaidItemsIcon} from './PaidItemsIcon'
+export {default as MessageIcon} from './MessageIcon'
+export {default as ShareItemsIcon} from './ShareItemsIcon'
+export {default as StoreIcon} from './StoreIcon'
+export {default as HeartIcon} from './HeartIcon'
+export {default as MapIcon} from './MapIcon'

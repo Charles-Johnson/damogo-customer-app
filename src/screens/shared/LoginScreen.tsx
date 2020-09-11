@@ -244,11 +244,6 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                   this.setState({requestLoading: val})
                 }}
               />
-              {/* <DGText style={[styles.subTitle, styles.orTitle]}>
-                {Config.i18n('or')}
-              </DGText>
-              <Facebook onDone={this.navigateToHomeNav} />
-              <Google onDone={this.navigateToHomeNav} /> */}
               <Disclaimer
                 wrapperStyle={{position: 'absolute', bottom: height / 10}}
                 textStyle={{fontFamily: Styles.fonts.mainFontRegular}}
@@ -278,11 +273,9 @@ export default (props: Props) => {
 
 const styles = StyleSheet.create({
   mainContainer: {
-    // flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite
-    // backgroundColor: 'blue',
+    backgroundColor: Styles.colors.bgCreamyWhite
   },
   mainTitle: {
     justifyContent: 'flex-start',
@@ -297,29 +290,9 @@ const styles = StyleSheet.create({
     fontSize: scaledSize(18, {minSize: 12}),
     paddingBottom: height / 40
   },
-  orTitle: {
-    height: scaledSize(36, {maxDiff: 5}),
-    color: Styles.colors.midGrey5,
-    fontSize: scaledSize(15, {minSize: 12})
-  },
-  loginWithText: {
-    fontSize: 13,
-    lineHeight: 16,
-    marginHorizontal: 15,
-    color: '#707070'
-  },
   loginSection: {
     paddingTop: height / 12,
     alignItems: 'center'
-  },
-  snsWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  snsRow: {
-    marginTop: 20,
-    flexDirection: 'row',
-    justifyContent: 'space-around'
   },
   snsIconWrapper: {
     borderWidth: 1,
@@ -336,35 +309,12 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: Styles.colors.textBlue
   },
-  snsLoginIcon: {
-    position: 'absolute',
-    left: scaledSize(20)
-  },
-  snsLoginButton: {
-    // marginTop: height / 20,
-    // marginBottom: height / 40,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Styles.colors.backgroundWhite,
-    height: scaledSize(36, {maxDiff: 5}),
-    borderRadius: 3,
-    width: '90%',
-    borderWidth: 1,
-    borderColor: Styles.colors.midGrey5,
-    marginVertical: height / 180
-  },
-  snsLoginButtonText: {
-    fontSize: scaledSize(15, {maxDiff: 2}),
-    fontWeight: 'normal',
-    color: Styles.colors.midGrey5
-  },
   footerButton: {
     position: 'absolute',
     bottom: 0,
     height: 50,
-    // backgroundColor: Styles.colors.lightBlue1,
-    backgroundColor: Styles.colors.lightGrey2,
+    // backgroundColor: Styles.colors.blueLight1,
+    backgroundColor: Styles.colors.greyLight2,
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'center',
@@ -373,17 +323,6 @@ const styles = StyleSheet.create({
   withoutLogin: {
     fontFamily: Styles.fonts.mainFontBold,
     fontSize: scaledSize(14, {maxDiff: 2}),
-    color: Styles.colors.midGreyText
-  },
-  snsTitle: {
-    flexDirection: 'row',
-    marginTop: 25,
-    alignItems: 'center',
-    width: '80%'
-  },
-  snsBorder: {
-    height: 1,
-    flex: 1,
-    backgroundColor: Styles.colors.midGrey5
+    color: Styles.colors.textMedGrey
   }
 })
