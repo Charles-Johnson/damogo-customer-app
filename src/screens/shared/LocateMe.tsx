@@ -68,7 +68,10 @@ const LocateMe = ({onPress, loading}: iProps) => {
             alignItems: 'center'
           }}>
           <DGText
-            style={{color: Styles.colors.markerBlueNonTransparent}}
+            style={{
+              color: Styles.colors.markerBlueNonTransparent,
+              marginLeft: 10
+            }}
             adjustsFontSizeToFit
             numberOfLines={1}>
             {Config.i18n('locateMe')}
