@@ -1,8 +1,7 @@
 import React, {useState, useRef} from 'react'
 import StoreCart from './components/StoreCart'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation'
-import {RouteProp} from '@react-navigation/native'
+import {MainStackParamList, MainStackScreenProps} from 'src/navigation'
 import Analytics from 'appcenter-analytics'
 import Config, {StoreCartType} from 'src/config/Config'
 import ApiConn from 'src/services/ApiConn'
@@ -17,11 +16,9 @@ export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
   'StoreCartScreen'
 >
-export type StoreCartRoute = RouteProp<MainStackParamList, 'StoreCartScreen'>
-type Props = {
-  navigation: StoreCartNavigation
-  route: StoreCartRoute
-}
+type Props = MainStackScreenProps<'StoreCartScreen'>
+export type StoreCartRoute = Props['route']
+
 const StoreCartScreen = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
   // const navigationParams = props.route.params

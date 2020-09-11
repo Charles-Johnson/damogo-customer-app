@@ -18,10 +18,7 @@ import HomeNavHeader from 'src/components/HomeNavHeader'
 import DraggableFlatList from 'src/components/DraggableList'
 import {useEffectDeep} from 'src/hooks/useEffectDeep'
 import {FlatList} from 'react-native-gesture-handler'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {DamogoTabScreenProps} from 'src/navigation'
 
 import {Store} from 'src/damogo-models'
 
@@ -35,13 +32,10 @@ const tabs: Tab[] = [
   {label: Config.i18n('customSettingTabLabel'), value: 'first'},
   {label: Config.i18n('nearestStoreTabLabel'), value: 'label'}
 ]
-// Display component for choosing a number.
-const AllFavorites = (props: {
-  navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<DamogoTabNavParamList, 'AllFavorites'>,
-    StackNavigationProp<MainStackParamList>
-  >
-}) => {
+
+type Props = DamogoTabScreenProps<'AllFavorites'>
+
+const AllFavorites = (props: Props) => {
   const [refreshing, setRefreshing] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const [screenFocused, setScreenFocused] = useState(true)

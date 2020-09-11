@@ -1,9 +1,6 @@
 import React, {useEffect} from 'react'
-import {RouteProp, NavigationContainer} from '@react-navigation/native'
-import {
-  createStackNavigator,
-  StackNavigationProp
-} from '@react-navigation/stack'
+import {NavigationContainer} from '@react-navigation/native'
+import {createStackNavigator} from '@react-navigation/stack'
 
 // For MainStack
 import Splash from 'src/screens/shared/SplashScreen'
@@ -17,7 +14,7 @@ import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
 
 // For MainDrawer
 import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
-import Profile from 'src/screens/damogo/ProfileScreen'
+// import Profile from 'src/screens/damogo/ProfileScreen'
 import Settings from 'src/screens/damogo/SettingsScreen'
 import CustomerSupport from 'src/screens/shared/CustomerSupport'
 import HowToUse from 'src/screens/shared/HowToUseScreen'
@@ -36,6 +33,7 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
+import {MainStackScreenProps} from './screenProps'
 
 type MainStackRoute =
   | 'Splash'
@@ -51,14 +49,9 @@ type MainStackRoute =
   | 'LocationDistance'
   | 'LinkPhone'
 
-interface StackScreenProps<R extends MainStackRoute> {
-  navigation: StackNavigationProp<MainStackParamList, R>
-  route: RouteProp<MainStackParamList, R>
-}
-
 const withNotifications = <R extends MainStackRoute>(
-  component: (props: StackScreenProps<R>) => JSX.Element
-) => (props: StackScreenProps<R>) => {
+  component: (props: MainStackScreenProps<R>) => JSX.Element
+) => (props: MainStackScreenProps<R>) => {
   useEffect(() => {
     Notifications.startListeners(props.navigation)
     return () => {
@@ -120,7 +113,7 @@ export type MainStackParamList = {
   }
   LocationDistance: {}
   SideDrawer: {}
-  Profile: {name: string}
+  // Profile: {name: string}
   Settings: {}
   LinkPhone: {}
   CustomerSupport: {name: string}
@@ -152,7 +145,7 @@ const RootNavgation = () => {
       <MainStack.Screen name="OfferDetail" component={OfferDetail} />
       <MainStack.Screen name="DGFirstData" component={DGFirstData} />
       <MainStack.Screen name="SideDrawer" component={SideDrawer} />
-      <MainStack.Screen name="Profile" component={Profile} />
+      {/* <MainStack.Screen name="Profile" component={Profile} /> */}
       <MainStack.Screen name="Settings" component={Settings} />
       <MainStack.Screen name="LinkPhone" component={LinkPhoneScreen} />
       <MainStack.Screen name="CustomerSupport" component={CustomerSupport} />
