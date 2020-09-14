@@ -5,18 +5,12 @@ import Config from 'src/config/Config'
 import ApiConn from 'src/services/ApiConn'
 import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresList'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {DamogoTabScreenProps} from 'src/navigation'
 
-export type AllStoresListNavigation = CompositeNavigationProp<
-  BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
-  StackNavigationProp<MainStackParamList>
->
-export default class AllStoresListScreen extends React.Component<{
-  navigation: AllStoresListNavigation
-}> {
+export type AllStoresListNavigation = Props['navigation']
+
+type Props = DamogoTabScreenProps<'AllStoresList'>
+export default class AllStoresListScreen extends React.Component<Props> {
   state = {
     refreshing: false,
     refreshToggle: false,

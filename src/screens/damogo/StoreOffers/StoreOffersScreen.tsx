@@ -32,16 +32,11 @@ import Store, {
 } from 'src/damogo-models/Store'
 import {StoreSummary} from 'src/damogo-models/StoreSummary'
 import {phoneLinkHandler} from 'src/services/PhoneLink'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation'
-import {RouteProp} from '@react-navigation/native'
+import {MainStackScreenProps} from 'src/navigation'
 
 export type Listener = {remove: () => void}
 
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'StoreOffers'>
-  route: RouteProp<MainStackParamList, 'StoreOffers'>
-}
+type Props = MainStackScreenProps<'StoreOffers'>
 
 type State = {
   refreshing: boolean

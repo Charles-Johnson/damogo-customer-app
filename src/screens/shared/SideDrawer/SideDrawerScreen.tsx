@@ -21,7 +21,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 
 type NavigationIconNames =
   | 'Settings'
-  | 'Profile'
+  // | 'Profile'
   | 'CustomerSupport'
   | 'HowToUse'
   | 'Faq'
@@ -33,7 +33,7 @@ type LinkIconNames = 'TermsConditions' | 'PrivacyPolicy'
 const drawerIcons: {[s in LinkIconNames | NavigationIconNames]: string} = {
   // OffersTabs: '\uf00b',
   Settings: '\uf013',
-  Profile: '\uf007',
+  // Profile: '\uf007',
   CustomerSupport: '\uf590',
   HowToUse: '\uf51c',
   Faq: '\uf059',
@@ -44,7 +44,7 @@ const drawerIcons: {[s in LinkIconNames | NavigationIconNames]: string} = {
 }
 
 const drawerLabels = {
-  Profile: 'drawerItemProfile',
+  // Profile: 'drawerItemProfile',
   Settings: 'drawerItemSettings',
   CustomerSupport: 'drawerItemCustomerSupport',
   HowToUse: 'drawerItemHowToUse',
@@ -65,8 +65,8 @@ type Navigation = CompositeNavigationProp<
 
 function gotoMoreRoute(
   inRoute:
-    | 'Profile'
     | 'Settings'
+    // | 'Profile'
     | 'CustomerSupport'
     | 'HowToUse'
     | 'Faq'

@@ -24,10 +24,7 @@ import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {DamogoTabScreenProps} from 'src/navigation'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 
 let {width, height} = Dimensions.get('window')
@@ -125,7 +122,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
     </SVGText>
   </Svg>
 )
-
+type Props = DamogoTabScreenProps<'StoresMap'>
 type State = {
   region: {
     latitude: number
@@ -141,15 +138,7 @@ type State = {
   focusedItem: number
 }
 
-export default class StoreMap extends React.Component<
-  {
-    navigation: CompositeNavigationProp<
-      BottomTabNavigationProp<DamogoTabNavParamList, 'StoresMap'>,
-      StackNavigationProp<MainStackParamList>
-    >
-  },
-  State
-> {
+export default class StoreMap extends React.Component<Props, State> {
   state = {
     region:
       Config.lat && Config.lon

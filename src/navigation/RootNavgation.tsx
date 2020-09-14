@@ -1,9 +1,6 @@
 import React, {useEffect} from 'react'
-import {RouteProp, NavigationContainer} from '@react-navigation/native'
-import {
-  createStackNavigator,
-  StackNavigationProp
-} from '@react-navigation/stack'
+import {NavigationContainer} from '@react-navigation/native'
+import {createStackNavigator} from '@react-navigation/stack'
 
 // For MainStack
 import Splash from 'src/screens/shared/SplashScreen'
@@ -36,29 +33,11 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
-
-type MainStackRoute =
-  | 'Splash'
-  | 'Carousel'
-  | 'Login'
-  | 'Signup'
-  | 'DamogoNav'
-  | 'HomeScreen'
-  | 'StoreOffers'
-  | 'StoreCartScreen'
-  | 'OfferDetail'
-  | 'DGFirstData'
-  | 'LocationDistance'
-  | 'LinkPhone'
-
-interface StackScreenProps<R extends MainStackRoute> {
-  navigation: StackNavigationProp<MainStackParamList, R>
-  route: RouteProp<MainStackParamList, R>
-}
+import {MainStackScreenProps, MainStackRoute} from './screenProps'
 
 const withNotifications = <R extends MainStackRoute>(
-  component: (props: StackScreenProps<R>) => JSX.Element
-) => (props: StackScreenProps<R>) => {
+  component: (props: MainStackScreenProps<R>) => JSX.Element
+) => (props: MainStackScreenProps<R>) => {
   useEffect(() => {
     Notifications.startListeners(props.navigation)
     return () => {

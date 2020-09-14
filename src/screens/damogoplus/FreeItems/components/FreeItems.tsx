@@ -6,11 +6,12 @@ import MainHeader from 'src/components/MainHeader'
 import {View, StyleSheet} from 'react-native'
 
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
-import {FakeDataObject, FreeItemsScreenNavigation} from '../FreeItemsScreen'
+import {FreeItemsScreenNavigation} from '../FreeItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
 import SplitBackground from 'src/components/SplitBackground'
 import FoodNonfoodSelect from 'src/components/FoodNonfoodSelect'
 import DGText from 'src/damogo-ui/DGText'
+import {FakeDataObject} from '../data/fakeData'
 
 type Props = {
   data: FakeDataObject[]

@@ -10,10 +10,7 @@ import DGText from 'src/components/DGText'
 
 import ApiConn from 'src/services/ApiConn'
 import {Receipt} from 'src/damogo-models'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {DamogoTabScreenProps} from 'src/navigation'
 import FBCollage from 'react-native-fb-collage'
 
 type State = {
@@ -21,12 +18,7 @@ type State = {
   refreshToggle: boolean
 }
 
-type Props = {
-  navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<DamogoTabNavParamList, 'AllReceipts'>,
-    StackNavigationProp<MainStackParamList>
-  >
-}
+type Props = DamogoTabScreenProps<'AllReceipts'>
 
 // Display component for choosing a number.
 export default class AllReceipts extends React.Component<Props, State> {
@@ -243,12 +235,7 @@ export default class AllReceipts extends React.Component<Props, State> {
         <HomeNavHeader
           leftIcon={
             <DGText
-              style={{
-                fontFamily: Styles.fonts.awesomeSolid,
-                fontSize: 25,
-                color: Styles.colors.textWhiteCreamy,
-                marginHorizontal: 5
-              }}
+              style={styles.leftIcon}
               onPress={() => {
                 this.props.navigation.navigate('HomeScreen')
               }}>
@@ -337,5 +324,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Styles.colors.disabledGrey,
     borderRadius: 10
+  },
+  leftIcon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 25,
+    color: Styles.colors.textWhiteCreamy,
+    marginHorizontal: 5
   }
 })
