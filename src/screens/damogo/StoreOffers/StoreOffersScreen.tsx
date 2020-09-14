@@ -1,19 +1,13 @@
 import React, {useState, useEffect} from 'react'
 import Config, {Notification} from 'src/config/Config'
-
-import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation'
-import {RouteProp} from '@react-navigation/native'
 import StoreOffers from './components/StoreOffers'
 import {useSingleStoreQuery, StoreAllFieldsFragment} from 'src/apollo/generated'
 import LoadingPopup from 'src/components/LoadingPopup'
+import {MainStackScreenProps} from 'src/navigation'
 
 export type Listener = {remove: () => void}
 
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'StoreOffers'>
-  route: RouteProp<MainStackParamList, 'StoreOffers'>
-}
+type Props = MainStackScreenProps<'StoreOffers'>
 export type RefreshCallback = (store: StoreAllFieldsFragment) => void
 
 const StoreOffersScreen = (props: Props) => {

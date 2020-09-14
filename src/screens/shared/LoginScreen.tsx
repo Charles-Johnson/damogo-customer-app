@@ -24,8 +24,7 @@ import ApiConn from 'src/services/ApiConn'
 import DGPhoneVerification from 'src/components/DGPhoneVerification'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import Disclaimer from 'src/damogo-ui/Disclaimer'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation'
+import {MainStackScreenProps} from 'src/navigation'
 import {useSafeArea} from 'react-native-safe-area-context'
 // import Facebook from '../../../assets/svgs/facebook.svg'
 // import Google from '../../../assets/svgs/google.svg'
@@ -37,9 +36,7 @@ const {height} = Dimensions.get('window')
 import {CommonActions} from '@react-navigation/native'
 import {RNFirebase} from 'react-native-firebase'
 
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'Login'>
-}
+type Props = MainStackScreenProps<'Login'>
 
 type State = {
   toggleRefresh: boolean

@@ -1,8 +1,7 @@
 import React, {useState, useRef} from 'react'
 import StoreCart from './components/StoreCart'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {MainStackParamList} from 'src/navigation'
-import {RouteProp} from '@react-navigation/native'
+import {MainStackParamList, MainStackScreenProps} from 'src/navigation'
 import Analytics from 'appcenter-analytics'
 import Config, {StoreCartType} from 'src/config/Config'
 import ApiConn from 'src/services/ApiConn'
@@ -16,7 +15,8 @@ import {
   StoreAllFieldsFragment,
   useOrderFromStoreMutation,
   OrderInput,
-  Kind
+  Kind,
+  OrderFromStoreInput
 } from 'src/apollo/generated'
 import {
   removeItemsFromCart,
@@ -29,12 +29,9 @@ export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
   'StoreCartScreen'
 >
-export type StoreCartRoute = RouteProp<MainStackParamList, 'StoreCartScreen'>
+type Props = MainStackScreenProps<'StoreCartScreen'>
+export type StoreCartRoute = Props['route']
 
-type Props = {
-  navigation: StoreCartNavigation
-  route: StoreCartRoute
-}
 const StoreCartScreen = (props: Props) => {
   const {navigation, route} = props
   const {
@@ -316,13 +313,17 @@ const StoreCartScreen = (props: Props) => {
       unitCount: storeCart[Number(key)]
     }))
     if (Config.sessionToken && Config.profile) {
-      const input = {
+      const input: OrderFromStoreInput = {
         storeId: store.id,
         orderDetails,
         user: {
           id: Config.profile.user_id,
           sessionToken: Config.sessionToken,
-          kind: Kind.Customer
+          kind: Kind.Customer,
+          location: {
+            latitude: Config.lat,
+            longitude: Config.lon
+          }
         }
       }
       orderFromStore({

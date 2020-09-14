@@ -24,10 +24,7 @@ import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
-import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
-import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
-import {CompositeNavigationProp} from '@react-navigation/native'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {DamogoTabScreenProps} from 'src/navigation'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 import {useStoresQuery, StoreMainFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
@@ -129,7 +126,6 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
     </SVGText>
   </Svg>
 )
-
 type State = {
   region: {
     latitude: number
@@ -144,18 +140,12 @@ type State = {
   filterVisible: boolean
   focusedItem: number
 }
+type Props = {
+  stores: StoreMainFieldsFragment[]
+  refetch: (callback?: () => void) => void
+} & DamogoTabScreenProps<'StoresMap'>
 
-class StoreMap extends React.Component<
-  {
-    navigation: CompositeNavigationProp<
-      BottomTabNavigationProp<DamogoTabNavParamList, 'StoresMap'>,
-      StackNavigationProp<MainStackParamList>
-    >
-    stores: StoreMainFieldsFragment[]
-    refetch: (callback?: () => void) => void
-  },
-  State
-> {
+class StoreMap extends React.Component<Props, State> {
   state = {
     region:
       Config.lat && Config.lon
@@ -531,12 +521,7 @@ class StoreMap extends React.Component<
   }
 }
 
-export default (props: {
-  navigation: CompositeNavigationProp<
-    BottomTabNavigationProp<DamogoTabNavParamList, 'StoresMap'>,
-    StackNavigationProp<MainStackParamList>
-  >
-}) => {
+export default (props: DamogoTabScreenProps<'StoresMap'>) => {
   const {data, refetch, variables} = useStoresQuery({
     notifyOnNetworkStatusChange: true,
     // fetchPolicy: 'cache-first',

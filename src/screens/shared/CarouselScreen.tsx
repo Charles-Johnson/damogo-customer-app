@@ -16,17 +16,14 @@ import Carousel1 from 'assets/svgs/carousel1.svg'
 import Carousel2 from 'assets/svgs/carousel2.svg'
 import Carousel3 from 'assets/svgs/carousel3.svg'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
-import {MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackScreenProps} from 'src/navigation'
 
-import ArrowRight from '../../../assets/svgs/more-than.svg'
-import ArrowLeft from '../../../assets/svgs/less-than.svg'
+import ArrowRight from 'assets/svgs/more-than.svg'
+import ArrowLeft from 'assets/svgs/less-than.svg'
 
 const {height, width} = Dimensions.get('window')
 
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'Carousel'>
-}
+type Props = MainStackScreenProps<'Carousel'>
 
 const Carousel = (props: Props) => {
   const scrollRef = React.useRef() as React.MutableRefObject<ScrollView>

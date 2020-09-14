@@ -15,19 +15,11 @@ import Config, {AppVersionStatus} from 'src/config/Config'
 import Styles from 'src/config/Styles'
 import ApiConn from 'src/services/ApiConn'
 import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
-import {StackNavigationProp} from '@react-navigation/stack'
 import {CommonActions} from '@react-navigation/native'
-import {MainStackParamList} from 'src/navigation'
-import {RouteProp} from '@react-navigation/native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
+import {MainStackScreenProps} from 'src/navigation'
 
-type SplashNavigation = StackNavigationProp<MainStackParamList, 'Splash'>
-type SplashRoute = RouteProp<MainStackParamList, 'Splash'>
-
-type Props = {
-  navigation: SplashNavigation
-  route: SplashRoute
-}
+type Props = MainStackScreenProps<'Splash'>
 
 const gotoLink = () => {
   Linking.openURL(
@@ -42,7 +34,7 @@ export default (props: Props) => {
 
   const moveTo = (
     nextScreen: 'Carousel' | 'Login' | 'HomeScreen',
-    navigation: SplashNavigation
+    navigation: Props['navigation']
   ) => {
     if (!show.current) {
       Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
