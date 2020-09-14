@@ -1,22 +1,13 @@
 import React from 'react'
 import {View} from 'react-native'
-
-// import Config from './Config';
-import Styles from '../config/Styles'
-import Config from '../config/Config'
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
 import DGWebView from './DGWebView'
 import Header from './Header'
-
 import sha256 from 'src/services/SHA256'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackScreenProps} from 'src/navigation'
 
-import {RouteProp} from '@react-navigation/native'
-import {MainStackParamList} from 'src/navigation'
-
-type Props = {
-  navigation: StackNavigationProp<MainStackParamList, 'DGFirstData'>
-  route: RouteProp<MainStackParamList, 'DGFirstData'>
-}
+type Props = MainStackScreenProps<'DGFirstData'>
 
 type FirstDataParams =
   | 'MxID'

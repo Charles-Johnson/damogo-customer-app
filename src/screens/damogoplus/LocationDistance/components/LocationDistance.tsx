@@ -17,6 +17,7 @@ export type FilterButtonType =
   | 'Terdekat'
   | 'Termurah'
   | 'Terfavorit'
+
 type Props = {
   navigation: LocationDistanceNavigation
 }

@@ -1,12 +1,12 @@
 import React, {FunctionComponent} from 'react'
 import DGText from './DGText'
 import {View, StyleSheet, FlatList, TouchableOpacity, Image} from 'react-native'
-import {FakeDataObject} from 'src/screens/damogoplus/FreeItems/FreeItemsScreen'
 import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import LocationIcon from './svg/Location'
 import Star from 'assets/svgs/star-yellow.svg'
 import Bookmark from 'assets/svgs/bookmark.svg'
+import {FakeDataObject} from 'src/screens/damogoplus/FreeItems/data/fakeData'
 
 type Props = {
   data: FakeDataObject[]

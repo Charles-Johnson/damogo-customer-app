@@ -1,18 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /*@ts-ignore*/
 // WIP file, development paused for some time.
-import {StackNavigationProp} from '@react-navigation/stack'
 import React from 'react'
 import {View} from 'react-native'
 import firebase, {AuthCredential} from 'react-native-firebase'
 import DGPhoneVerification from 'src/components/DGPhoneVerification'
 import LoadingPopup from 'src/components/LoadingPopup'
-import {MainStackParamList} from 'src/navigation'
+import {MainStackScreenProps} from 'src/navigation'
 
-interface iProps {
-  navigation: StackNavigationProp<MainStackParamList, 'LinkPhone'>
-}
-const LinkPhoneScreen = ({navigation}: iProps) => {
+type Props = MainStackScreenProps<'LinkPhone'>
+
+const LinkPhoneScreen = ({navigation}: Props) => {
   const [loading, setLoading] = React.useState(false)
   const linkWithCredential = (creds: AuthCredential) => {
     var currUser = firebase.auth().currentUser

@@ -1,9 +1,6 @@
 import React, {useEffect} from 'react'
-import {RouteProp, NavigationContainer} from '@react-navigation/native'
-import {
-  createStackNavigator,
-  StackNavigationProp
-} from '@react-navigation/stack'
+import {NavigationContainer} from '@react-navigation/native'
+import {createStackNavigator} from '@react-navigation/stack'
 
 // For MainStack
 import Splash from 'src/screens/shared/SplashScreen'
@@ -34,22 +31,10 @@ import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
+import {MainStackScreenProps, MainStackRoute} from './screenProps'
 import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
 import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 
-type MainStackRoute =
-  | 'Splash'
-  | 'Carousel'
-  | 'Login'
-  | 'Signup'
-  | 'DamogoNav'
-  | 'HomeScreen'
-  | 'StoreOffers'
-  | 'StoreCartScreen'
-  | 'OfferDetail'
-  | 'DGFirstData'
-  | 'LocationDistance'
-  | 'LinkPhone'
 export type OfferDetailBrowseParams = {
   type: 'BROWSE'
   product_id: number
@@ -64,14 +49,10 @@ export type OfferDetailReceiptParams = {
   previos_route?: MainStackRoute
   action?: 'REVIEW'
 }
-export interface StackScreenProps<R extends MainStackRoute> {
-  navigation: StackNavigationProp<MainStackParamList, R>
-  route: RouteProp<MainStackParamList, R>
-}
 
 const withNotifications = <R extends MainStackRoute>(
-  component: (props: StackScreenProps<R>) => JSX.Element
-) => (props: StackScreenProps<R>) => {
+  component: (props: MainStackScreenProps<R>) => JSX.Element
+) => (props: MainStackScreenProps<R>) => {
   useEffect(() => {
     Notifications.startListeners(props.navigation)
     return () => {
