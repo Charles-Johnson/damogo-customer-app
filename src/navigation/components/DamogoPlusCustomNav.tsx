@@ -25,7 +25,12 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
         styles.bottomNavigatior,
         {paddingBottom: bottom / 2, position: 'relative'}
       ]}>
-      {showModal && <ShareItemsModal onClose={() => setShowModal(false)} />}
+      {showModal && (
+        <ShareItemsModal
+          onClose={() => setShowModal(false)}
+          navigation={navigation}
+        />
+      )}
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key]
         const isFocused = state.index === index
@@ -38,7 +43,7 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
           })
 
           if (route.name === 'ShareItemsScreen') {
-            setShowModal(true)
+            setShowModal(s => !s)
           } else if (!isFocused && !event.defaultPrevented) {
             setShowModal(false)
             navigation.navigate(route.name)
@@ -137,7 +142,8 @@ const getStyle = (color: string): TextStyle => ({
 const styles = StyleSheet.create({
   shareItemContainer: {
     alignItems: 'center',
-    transform: [{translateY: -16}]
+    transform: [{translateY: -12}],
+    marginTop: -12
   },
   tabIconWrapper: {
     alignItems: 'center'

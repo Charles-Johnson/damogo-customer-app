@@ -1,10 +1,14 @@
 import React from 'react'
-import ShareItems from './components/ShareItems'
+import {DamogoPlusTabScreenProps} from 'src/navigation'
+import ShareFood from './components/ShareFood'
+import ShareNonfood from './components/ShareNonfood'
 
-const ShareItemsScreen = () => {
-  // API fetching is done in this component and result data is passed to presentation component
-
-  return <ShareItems />
+type Props = DamogoPlusTabScreenProps<'ShareItemsScreen'>
+const ShareItemsScreen = (props: Props) => {
+  const {navigation, route} = props
+  if (route.params.itemType === 'FOOD') {
+    return <ShareFood navigation={navigation} />
+  }
+  return <ShareNonfood navigation={navigation} />
 }
-
 export default ShareItemsScreen
