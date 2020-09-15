@@ -14,6 +14,7 @@ import AttachmentIcon from 'assets/svgs/attachment.svg'
 
 import Input from './Input'
 import RoundButton from 'src/components/damogoplus/RoundButton'
+import ActionButton from 'src/components/damogoplus/ActionButton'
 
 type Props = {
   navigation: DamogoPlusTabScreenProps<'ShareItemsScreen'>['navigation']
@@ -21,56 +22,62 @@ type Props = {
 const ShareFoods = ({navigation}: Props) => {
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
-      <Header
-        left="back"
-        title="Detail Makanan"
-        navigation={navigation}
-        bgColor="#FFF"
-        iconColor={Styles.colors.iconInactive}
-        titleStyle={styles.titleStyle}
-        containerStyle={[
-          Styles.common.dropShadowShallow,
-          {shadowColor: '#FFFFFF'}
-        ]}
-      />
-      <View style={styles.content}>
-        <DGText style={styles.textStyle}>Kamu harus mengunggah foto</DGText>
-        <TouchableOpacity style={styles.addBtn}>
-          <Plus width="20" height="20" />
-          <DGText style={styles.addBtnText}>Tambah</DGText>
-        </TouchableOpacity>
-        <DGText style={[styles.addBtnText, {fontStyle: 'italic'}]}>
-          * Wajib posting minimal 1 foto
-        </DGText>
-      </View>
-      <View style={styles.content}>
-        <View style={[styles.textAndIconWrapper, {marginTop: 5}]}>
-          <FoodTitle style={{marginRight: 10}} />
-          <DGText style={styles.textStyle}>Judul makanan</DGText>
-        </View>
-        <Input placeholder="Enter food title" />
-        <View style={styles.textAndIconWrapper}>
-          <DescriptionIcon style={{marginRight: 10}} />
-          <DGText style={styles.textStyle}>Deskripsi</DGText>
-        </View>
-        <Input placeholder="Contoh: Saya memasak dengan porsi banyak" />
-        <View style={styles.textAndIconWrapper}>
-          <ClockIcon style={{marginRight: 10}} />
-          <DGText style={styles.textStyle}>Waktu penjemputan</DGText>
-        </View>
-        <Input placeholder="Contoh: Hari ini jam 3 sore" />
-      </View>
-      <View style={styles.content}>
-        <View style={styles.textAndIconWrapper}>
-          <AttachmentIcon style={{marginRight: 10}} />
-          <DGText style={styles.textStyle}>Harga</DGText>
-        </View>
-        <RoundButton
-          title="Free"
-          onPress={() => {}}
-          isActive={true}
-          containerStyle={{marginTop: 15}}
+      <View style={{width: '100%'}}>
+        <Header
+          left="back"
+          title="Detail Makanan"
+          navigation={navigation}
+          bgColor="#FFF"
+          iconColor={Styles.colors.iconInactive}
+          titleStyle={styles.titleStyle}
+          containerStyle={[
+            Styles.common.dropShadowShallow,
+            {shadowColor: '#FFFFFF'}
+          ]}
         />
+        <View style={styles.content}>
+          <DGText style={styles.textStyle}>Kamu harus mengunggah foto</DGText>
+          <TouchableOpacity style={styles.addBtn}>
+            <Plus width="20" height="20" />
+            <DGText style={styles.addBtnText}>Tambah</DGText>
+          </TouchableOpacity>
+          <DGText style={[styles.addBtnText, {fontStyle: 'italic'}]}>
+            * Wajib posting minimal 1 foto
+          </DGText>
+        </View>
+        <View style={styles.content}>
+          <View style={[styles.textAndIconWrapper, {marginTop: 5}]}>
+            <FoodTitle style={{marginRight: 10}} />
+            <DGText style={styles.textStyle}>Judul makanan</DGText>
+          </View>
+          <Input placeholder="Enter food title" />
+          <View style={styles.textAndIconWrapper}>
+            <DescriptionIcon style={{marginRight: 10}} />
+            <DGText style={styles.textStyle}>Deskripsi</DGText>
+          </View>
+          <Input placeholder="Contoh: Saya memasak dengan porsi banyak" />
+          <View style={styles.textAndIconWrapper}>
+            <ClockIcon style={{marginRight: 10}} />
+            <DGText style={styles.textStyle}>Waktu penjemputan</DGText>
+          </View>
+          <Input placeholder="Contoh: Hari ini jam 3 sore" />
+        </View>
+        <View style={styles.content}>
+          <View style={styles.textAndIconWrapper}>
+            <AttachmentIcon style={{marginRight: 10}} />
+            <DGText style={styles.textStyle}>Harga</DGText>
+          </View>
+          <RoundButton
+            title="Free"
+            onPress={() => {}}
+            isActive={true}
+            containerStyle={{marginTop: 15}}
+          />
+        </View>
+      </View>
+
+      <View style={[styles.actioBtnWrapper]}>
+        <ActionButton title="Submit" onPress={() => {}} type="solid" />
       </View>
     </View>
   )
@@ -79,7 +86,8 @@ export default ShareFoods
 
 const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: Styles.colors.bgLightGrey
+    backgroundColor: Styles.colors.bgLightGrey,
+    justifyContent: 'space-between'
   },
   content: {
     paddingHorizontal: 15,
@@ -116,5 +124,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 15
+  },
+  actioBtnWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingTop: 15,
+    backgroundColor: '#FFF',
+    paddingHorizontal: 10,
+    paddingBottom: 40
   }
 })

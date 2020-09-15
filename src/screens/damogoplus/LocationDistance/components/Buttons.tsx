@@ -1,7 +1,6 @@
 import React from 'react'
 import {View, TouchableOpacity, StyleSheet} from 'react-native'
 import DGText from 'src/components/DGText'
-import Styles from 'src/config/Styles'
 import {FilterButtonType} from './LocationDistance'
 import CollapseEven from 'src/components/svg/CollapseEven'
 import Collapse from 'src/components/svg/Collapse'
@@ -74,24 +73,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between'
     // marginHorizontal: 15
-  },
-  actionBtn: {
-    backgroundColor: Styles.colors.bgLightGrey,
-    width: 84,
-    height: 40,
-    borderRadius: 100
-  },
-  actionBtnActive: {
-    backgroundColor: '#E4F7FF'
-  },
-  actionBtnText: {
-    lineHeight: 40,
-    textAlign: 'center',
-    fontSize: 14,
-    color: Styles.colors.textMedGrey
-  },
-  actionBtnTextActive: {
-    color: '#15B9FF'
   },
   searchOptionBtn: {
     flex: 1,
