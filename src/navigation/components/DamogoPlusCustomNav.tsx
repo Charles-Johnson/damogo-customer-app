@@ -59,6 +59,7 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
 
         return (
           <TouchableOpacity
+            key={route.key}
             accessibilityRole="button"
             accessibilityStates={isFocused ? ['selected'] : []}
             accessibilityLabel={options.tabBarAccessibilityLabel}

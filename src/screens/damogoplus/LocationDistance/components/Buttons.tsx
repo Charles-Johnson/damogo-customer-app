@@ -5,6 +5,7 @@ import Styles from 'src/config/Styles'
 import {FilterButtonType} from './LocationDistance'
 import CollapseEven from 'src/components/svg/CollapseEven'
 import Collapse from 'src/components/svg/Collapse'
+import RoundButton from 'src/components/damogoplus/RoundButton'
 
 type Props = {
   activeBtn: FilterButtonType
@@ -16,17 +17,12 @@ const Buttons = (props: Props) => {
   const {activeBtn, setActiveBtn, searchOption, setSearchOption} = props
 
   const renderBtn = (btn: FilterButtonType) => (
-    <TouchableOpacity
-      style={[styles.actionBtn, btn === activeBtn && styles.actionBtnActive]}
-      onPress={() => setActiveBtn(btn)}>
-      <DGText
-        style={[
-          styles.actionBtnText,
-          btn === activeBtn && styles.actionBtnTextActive
-        ]}>
-        Terbaru
-      </DGText>
-    </TouchableOpacity>
+    <RoundButton
+      onPress={() => setActiveBtn(btn)}
+      isActive={btn === activeBtn}
+      title={btn}
+      containerStyle={{width: 84}}
+    />
   )
   return (
     <View style={styles.container}>

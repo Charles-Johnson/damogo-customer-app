@@ -7,6 +7,13 @@ import Header from 'src/components/Header'
 import DGText from 'src/damogo-ui/DGText'
 import {DamogoPlusTabScreenProps} from 'src/navigation'
 import Plus from 'assets/svgs/add-icon.svg'
+import FoodTitle from 'assets/svgs/food-title.svg'
+import DescriptionIcon from 'assets/svgs/description-icon.svg'
+import ClockIcon from 'assets/svgs/clock-icon.svg'
+import AttachmentIcon from 'assets/svgs/attachment.svg'
+
+import Input from './Input'
+import RoundButton from 'src/components/damogoplus/RoundButton'
 
 type Props = {
   navigation: DamogoPlusTabScreenProps<'ShareItemsScreen'>['navigation']
@@ -36,6 +43,35 @@ const ShareFoods = ({navigation}: Props) => {
           * Wajib posting minimal 1 foto
         </DGText>
       </View>
+      <View style={styles.content}>
+        <View style={[styles.textAndIconWrapper, {marginTop: 5}]}>
+          <FoodTitle style={{marginRight: 10}} />
+          <DGText style={styles.textStyle}>Judul makanan</DGText>
+        </View>
+        <Input placeholder="Enter food title" />
+        <View style={styles.textAndIconWrapper}>
+          <DescriptionIcon style={{marginRight: 10}} />
+          <DGText style={styles.textStyle}>Deskripsi</DGText>
+        </View>
+        <Input placeholder="Contoh: Saya memasak dengan porsi banyak" />
+        <View style={styles.textAndIconWrapper}>
+          <ClockIcon style={{marginRight: 10}} />
+          <DGText style={styles.textStyle}>Waktu penjemputan</DGText>
+        </View>
+        <Input placeholder="Contoh: Hari ini jam 3 sore" />
+      </View>
+      <View style={styles.content}>
+        <View style={styles.textAndIconWrapper}>
+          <AttachmentIcon style={{marginRight: 10}} />
+          <DGText style={styles.textStyle}>Harga</DGText>
+        </View>
+        <RoundButton
+          title="Free"
+          onPress={() => {}}
+          isActive={true}
+          containerStyle={{marginTop: 15}}
+        />
+      </View>
     </View>
   )
 }
@@ -49,6 +85,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 10,
     marginTop: 10,
+    paddingBottom: 15,
     width: '100%',
     backgroundColor: '#FFF'
   },
@@ -74,5 +111,10 @@ const styles = StyleSheet.create({
     color: Styles.colors.blueMedMain,
     fontSize: 12,
     marginTop: 7
+  },
+  textAndIconWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 15
   }
 })
