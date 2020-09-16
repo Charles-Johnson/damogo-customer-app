@@ -4,9 +4,21 @@ import {View, StyleSheet, TouchableOpacity} from 'react-native'
 import FoodItems from 'assets/svgs/food-items.svg'
 import NonFoodItems from 'assets/svgs/nonfood-items.svg'
 import CloseIcon from 'assets/svgs/close-icon.svg'
+import {BottomTabNavigationEventMap} from '@react-navigation/bottom-tabs/lib/typescript/src/types'
+import {NavigationHelpers} from '@react-navigation/native'
 
-type Props = {onClose: () => void}
+type Props = {
+  onClose: () => void
+  navigation: NavigationHelpers<
+    Record<string, object | undefined>,
+    BottomTabNavigationEventMap
+  >
+}
 function ShareItemsModal(props: Props) {
+  const navigateTo = (type: 'FOOD' | 'NONFOOD') => {
+    props.navigation.navigate('ShareItemsScreen', {itemType: type})
+    props.onClose()
+  }
   return (
     <View style={styles.container}>
       <DGText style={styles.title}>
@@ -16,10 +28,14 @@ function ShareItemsModal(props: Props) {
         <CloseIcon />
       </TouchableOpacity>
       <View style={styles.boxWrapper}>
-        <TouchableOpacity style={[styles.optionBox, {marginRight: 10}]}>
+        <TouchableOpacity
+          style={[styles.optionBox, {marginRight: 10}]}
+          onPress={() => navigateTo('FOOD')}>
           <FoodItems />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.optionBox}>
+        <TouchableOpacity
+          style={styles.optionBox}
+          onPress={() => navigateTo('NONFOOD')}>
           <NonFoodItems />
         </TouchableOpacity>
       </View>
