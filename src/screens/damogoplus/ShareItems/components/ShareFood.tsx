@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useState} from 'react'
 import Styles from 'src/config/Styles'
 
 import {View, StyleSheet, TouchableOpacity} from 'react-native'
@@ -15,11 +15,13 @@ import AttachmentIcon from 'assets/svgs/attachment.svg'
 import Input from './Input'
 import RoundButton from 'src/components/damogoplus/RoundButton'
 import ActionButton from 'src/components/damogoplus/ActionButton'
+import ConfirmModal from 'src/components/damogoplus/ConfirmModal'
 
 type Props = {
   navigation: DamogoPlusTabScreenProps<'ShareItemsScreen'>['navigation']
 }
 const ShareFoods = ({navigation}: Props) => {
+  const [modalVisible, setModalVisible] = useState(false)
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <View style={{width: '100%'}}>
@@ -75,10 +77,20 @@ const ShareFoods = ({navigation}: Props) => {
           />
         </View>
       </View>
-
       <View style={[styles.actioBtnWrapper]}>
-        <ActionButton title="Submit" onPress={() => {}} type="solid" />
+        <ActionButton
+          title="Submit"
+          onPress={() => setModalVisible(true)}
+          type="solid"
+        />
       </View>
+      <ConfirmModal
+        title="Selesai"
+        confirmTitle="Kembali"
+        description="Makanan anda sudah tayang di DamoGO"
+        visible={modalVisible}
+        onConfirm={() => setModalVisible(false)}
+      />
     </View>
   )
 }

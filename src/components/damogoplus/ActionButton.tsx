@@ -34,8 +34,8 @@ export default ActionButton
 const styles = StyleSheet.create({
   actioBtn: {
     paddingVertical: 15,
-    flex: 1,
-    borderRadius: 3
+    borderRadius: 3,
+    flex: 1
   },
   actioBtnText: {
     textAlign: 'center',
