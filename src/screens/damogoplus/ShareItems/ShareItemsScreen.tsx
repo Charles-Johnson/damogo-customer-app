@@ -1,9 +1,9 @@
 import React from 'react'
-import {DamogoPlusTabScreenProps} from 'src/navigation'
+import {MainStackScreenProps} from 'src/navigation'
 import ShareFood from './components/ShareFood'
 import ShareNonfood from './components/ShareNonfood'
 
-type Props = DamogoPlusTabScreenProps<'ShareItemsScreen'>
+type Props = MainStackScreenProps<'ShareItemsScreen'>
 const ShareItemsScreen = (props: Props) => {
   const {navigation, route} = props
   if (route.params.itemType === 'FOOD') {

@@ -5,7 +5,7 @@ import {View, StyleSheet, TouchableOpacity} from 'react-native'
 import Header from 'src/components/Header'
 
 import DGText from 'src/damogo-ui/DGText'
-import {DamogoPlusTabScreenProps} from 'src/navigation'
+import {MainStackScreenProps} from 'src/navigation'
 import Plus from 'assets/svgs/add-icon.svg'
 import FoodTitle from 'assets/svgs/food-title.svg'
 import DescriptionIcon from 'assets/svgs/description-icon.svg'
@@ -18,7 +18,7 @@ import ActionButton from 'src/components/damogoplus/ActionButton'
 import ConfirmModal from 'src/components/damogoplus/ConfirmModal'
 
 type Props = {
-  navigation: DamogoPlusTabScreenProps<'ShareItemsScreen'>['navigation']
+  navigation: MainStackScreenProps<'ShareItemsScreen'>['navigation']
 }
 const ShareFoods = ({navigation}: Props) => {
   const [modalVisible, setModalVisible] = useState(false)
