@@ -8,14 +8,16 @@ type Props = {
   isActive?: boolean
   containerStyle?: StyleProp<ViewStyle>
   title: string
+  inactiveLight?: boolean
 }
 function RoundButton(props: Props) {
-  const {onPress, isActive, title} = props
+  const {onPress, isActive, title, inactiveLight} = props
   return (
     <TouchableOpacity
       style={[
         styles.actionBtn,
         isActive && styles.actionBtnActive,
+        !isActive && inactiveLight && styles.actionBtnInactiveLight,
         props.containerStyle
       ]}
       onPress={onPress}>
@@ -37,6 +39,11 @@ const styles = StyleSheet.create({
   },
   actionBtnActive: {
     backgroundColor: '#E4F7FF'
+  },
+  actionBtnInactiveLight: {
+    backgroundColor: '#FFF',
+    borderColor: Styles.colors.greyLight3,
+    borderWidth: 1
   },
   actionBtnText: {
     lineHeight: 40,

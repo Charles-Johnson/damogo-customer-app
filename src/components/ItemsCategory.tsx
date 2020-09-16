@@ -19,9 +19,10 @@ type Props = {
   activeCategory: string
   setActiveCategory: (category: string) => void
   containerStyle?: StyleProp<ViewStyle>
+  flatListOnly?: boolean
 }
 const ItemsCategory = (props: Props) => {
-  const {activeCategory, setActiveCategory} = props
+  const {activeCategory, setActiveCategory, flatListOnly} = props
   const renderListItem = (item: CategoryObject) => {
     const {name, icon: Icon} = item
     const isActive = activeCategory === name
@@ -39,20 +40,36 @@ const ItemsCategory = (props: Props) => {
   }
 
   return (
-    <View
-      style={[styles.container, styles.boxWithShadow, props.containerStyle]}>
-      <View style={styles.boxTextsWrapper}>
-        <DGText style={styles.boxTitle}>Pilih kategori</DGText>
-        <DGText style={styles.boxText}>Kembali</DGText>
-      </View>
-      <FlatList
-        data={props.categories}
-        renderItem={({item}) => renderListItem(item)}
-        keyExtractor={item => item.name}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-      />
-    </View>
+    <>
+      {flatListOnly ? (
+        <FlatList
+          data={props.categories}
+          renderItem={({item}) => renderListItem(item)}
+          keyExtractor={item => item.name}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        />
+      ) : (
+        <View
+          style={[
+            styles.container,
+            styles.boxWithShadow,
+            props.containerStyle
+          ]}>
+          <View style={styles.boxTextsWrapper}>
+            <DGText style={styles.boxTitle}>Pilih kategori</DGText>
+            <DGText style={styles.boxText}>Kembali</DGText>
+          </View>
+          <FlatList
+            data={props.categories}
+            renderItem={({item}) => renderListItem(item)}
+            keyExtractor={item => item.name}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+          />
+        </View>
+      )}
+    </>
   )
 }
 
