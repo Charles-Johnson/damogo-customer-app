@@ -34,6 +34,7 @@ import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 import {MainStackScreenProps, MainStackRoute} from './screenProps'
+import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
 
 const withNotifications = <R extends MainStackRoute>(
   component: (props: MainStackScreenProps<R>) => JSX.Element
@@ -98,6 +99,9 @@ export type MainStackParamList = {
     type: 1 | 0
   }
   LocationDistance: {}
+  ShareItemsScreen: {
+    itemType: 'FOOD' | 'NONFOOD'
+  }
   SideDrawer: {}
   Profile: {name: string}
   Settings: {}
@@ -138,6 +142,7 @@ const RootNavgation = () => {
       <MainStack.Screen name="HowToUse" component={HowToUse} />
       <MainStack.Screen name="Faq" component={Faq} />
       <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="ShareItemsScreen" component={ShareItemsScreen} />
       <MainStack.Screen
         name="LocationDistance"
         component={LocationDistanceScreen}

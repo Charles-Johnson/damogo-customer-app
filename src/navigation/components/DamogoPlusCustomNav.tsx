@@ -13,6 +13,7 @@ import {
 import Styles from 'src/config/Styles'
 import {NavigationState, PartialState, Route} from '@react-navigation/native'
 import ShareItemsModal from './ShareItemsModal'
+import {DamogoPlusRoute} from '../screenProps'
 
 const {iconActive, iconInactive} = Styles.colors
 
@@ -42,7 +43,7 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             canPreventDefault: true
           })
 
-          if (route.name === 'ShareItemsScreen') {
+          if ((route.name as DamogoPlusRoute) === 'ShareItemsIcon') {
             setShowModal(s => !s)
           } else if (!isFocused && !event.defaultPrevented) {
             setShowModal(false)
@@ -92,7 +93,7 @@ const getTabBarIcon = ({
     state?: NavigationState | PartialState<NavigationState> | undefined
   }
 }): JSX.Element => {
-  switch (route.name) {
+  switch (route.name as DamogoPlusRoute) {
     case 'FreeItemsScreen':
       return (
         <View style={styles.tabIconWrapper}>
@@ -107,7 +108,7 @@ const getTabBarIcon = ({
           <Text style={getStyle(color)}>Berbayar</Text>
         </View>
       )
-    case 'ShareItemsScreen':
+    case 'ShareItemsIcon':
       return (
         <View style={styles.shareItemContainer}>
           <ShareItemsIcon />

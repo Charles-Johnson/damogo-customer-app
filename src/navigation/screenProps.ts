@@ -40,11 +40,12 @@ export type MainStackRoute =
   | 'LocationDistance'
   | 'LinkPhone'
   | 'Profile'
+  | 'ShareItemsScreen'
 
 export type DamogoPlusRoute =
   | 'FreeItemsScreen'
   | 'PaidItemsScreen'
-  | 'ShareItemsScreen'
+  | 'ShareItemsIcon'
   | 'MessagesScreen'
   | 'ItemsListScreen'
 
