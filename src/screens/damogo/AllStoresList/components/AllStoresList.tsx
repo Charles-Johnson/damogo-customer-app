@@ -9,7 +9,7 @@ import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
 import Covid19SafetyLink from 'src/damogo-ui/Covid19SafetyLink'
-import {View, FlatList, StyleSheet} from 'react-native'
+import {View, FlatList, StyleSheet, ActivityIndicator} from 'react-native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
@@ -83,6 +83,9 @@ const AllStoresList = (props: Props) => {
         label={Config.i18n('donateGoods')}
         textStyle={{lineHeight: 20, fontSize: 12}}
       />
+      {loading && stores.length === 0 && (
+        <ActivityIndicator size="large" style={{marginTop: 10}} />
+      )}
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         {filterVisible ? <FilterModal onClose={closeFilter} /> : null}
         {showEmpty ? (
@@ -105,7 +108,7 @@ const AllStoresList = (props: Props) => {
               keyExtractor={(store: StoreMainFieldsFragment) => toStr(store.id)}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
-              refreshing={loading}
+              refreshing={false}
             />
           </>
         )}
