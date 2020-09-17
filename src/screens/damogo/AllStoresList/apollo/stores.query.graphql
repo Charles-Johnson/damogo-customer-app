@@ -1,11 +1,5 @@
 query stores($parameters: StoresParameters!, $pagination: NearbyStoresInput!) {
   nearbyStores(parameters: $parameters, pagination: $pagination) {
-    stores {
-    ...StoreMainFields
-    }
-    pageInfo{
-      endCursor
-      hasNextPage
-    }
+   ...NearbyStoresFields
   }
 }

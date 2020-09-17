@@ -1,0 +1,9 @@
+fragment NearbyStoresFields on NearbyStores{
+     stores {
+    ...StoreMainFields
+    }
+    pageInfo{
+      endCursor
+      hasNextPage
+    }
+}

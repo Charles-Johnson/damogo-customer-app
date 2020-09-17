@@ -8,8 +8,9 @@ import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
-import {useStoresQuery, StoresDocument, StoresQuery} from 'src/apollo/generated'
+import {useStoresQuery, StoresDocument} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
+import client from 'src/apollo/client'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
@@ -20,6 +21,7 @@ type Props = {
 }
 
 const AllStoresListScreen = (props: Props) => {
+  console.log('store client', client.cache)
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
@@ -36,7 +38,7 @@ const AllStoresListScreen = (props: Props) => {
         storeCategories: JSON.parse(Config.filters).storesEnabled,
         location: {
           // longitude: 0,
-          // latitude: 0,
+          // latitude: 0
           longitude: Config.lon,
           latitude: Config.lat
         }
@@ -112,23 +114,6 @@ const AllStoresListScreen = (props: Props) => {
           after: after,
           first: 5
         }
-      },
-      updateQuery: (previousResult, {fetchMoreResult}) => {
-        if (!fetchMoreResult) {
-          return previousResult
-        }
-
-        const previousEntry = previousResult.nearbyStores
-        const newStores = fetchMoreResult.nearbyStores.stores
-        const pageInfo = fetchMoreResult.nearbyStores.pageInfo
-        const res: StoresQuery = {
-          nearbyStores: {
-            __typename: previousEntry.__typename,
-            pageInfo: pageInfo,
-            stores: [...previousEntry.stores, ...newStores]
-          }
-        }
-        return res
       }
     })
   }
