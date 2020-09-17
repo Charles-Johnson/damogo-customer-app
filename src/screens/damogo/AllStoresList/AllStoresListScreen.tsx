@@ -46,7 +46,7 @@ const AllStoresListScreen = (props: Props) => {
         'hardwareBackPress',
         handleBackPress
       )
-      refreshList()
+      // refreshList()
     })
     return () => {
       removeBlurListener()
@@ -70,15 +70,21 @@ const AllStoresListScreen = (props: Props) => {
 
     setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
+    // setFetching(true)
     refetch({
       parameters: {
         ...variables!.parameters,
         search: Config.filterSearch
       }
-    }).then(() => {
-      refetched.current = true
-      Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
     })
+      .then(() => {
+        // setFetching(false)
+        refetched.current = true
+        Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
+      })
+      .catch(() => {
+        // setFetching(false)
+      })
   }
 
   const onTextChange = (inStr: string) => {

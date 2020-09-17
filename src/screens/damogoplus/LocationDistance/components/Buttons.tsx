@@ -1,10 +1,10 @@
 import React from 'react'
 import {View, TouchableOpacity, StyleSheet} from 'react-native'
 import DGText from 'src/components/DGText'
-import Styles from 'src/config/Styles'
 import {FilterButtonType} from './LocationDistance'
 import CollapseEven from 'src/components/svg/CollapseEven'
 import Collapse from 'src/components/svg/Collapse'
+import RoundButton from 'src/components/damogoplus/RoundButton'
 
 type Props = {
   activeBtn: FilterButtonType
@@ -16,17 +16,12 @@ const Buttons = (props: Props) => {
   const {activeBtn, setActiveBtn, searchOption, setSearchOption} = props
 
   const renderBtn = (btn: FilterButtonType) => (
-    <TouchableOpacity
-      style={[styles.actionBtn, btn === activeBtn && styles.actionBtnActive]}
-      onPress={() => setActiveBtn(btn)}>
-      <DGText
-        style={[
-          styles.actionBtnText,
-          btn === activeBtn && styles.actionBtnTextActive
-        ]}>
-        Terbaru
-      </DGText>
-    </TouchableOpacity>
+    <RoundButton
+      onPress={() => setActiveBtn(btn)}
+      isActive={btn === activeBtn}
+      title={btn}
+      containerStyle={{width: 84}}
+    />
   )
   return (
     <View style={styles.container}>
@@ -78,24 +73,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between'
     // marginHorizontal: 15
-  },
-  actionBtn: {
-    backgroundColor: Styles.colors.bgLightGrey,
-    width: 84,
-    height: 40,
-    borderRadius: 100
-  },
-  actionBtnActive: {
-    backgroundColor: '#E4F7FF'
-  },
-  actionBtnText: {
-    lineHeight: 40,
-    textAlign: 'center',
-    fontSize: 14,
-    color: Styles.colors.textMedGrey
-  },
-  actionBtnTextActive: {
-    color: '#15B9FF'
   },
   searchOptionBtn: {
     flex: 1,

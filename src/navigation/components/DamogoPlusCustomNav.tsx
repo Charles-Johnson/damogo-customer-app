@@ -13,6 +13,7 @@ import {
 import Styles from 'src/config/Styles'
 import {NavigationState, PartialState, Route} from '@react-navigation/native'
 import ShareItemsModal from './ShareItemsModal'
+import {DamogoPlusRoute} from '../screenProps'
 
 const {iconActive, iconInactive} = Styles.colors
 
@@ -25,7 +26,12 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
         styles.bottomNavigatior,
         {paddingBottom: bottom / 2, position: 'relative'}
       ]}>
-      {showModal && <ShareItemsModal onClose={() => setShowModal(false)} />}
+      {showModal && (
+        <ShareItemsModal
+          onClose={() => setShowModal(false)}
+          navigation={navigation}
+        />
+      )}
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key]
         const isFocused = state.index === index
@@ -37,8 +43,8 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             canPreventDefault: true
           })
 
-          if (route.name === 'ShareItemsScreen') {
-            setShowModal(true)
+          if ((route.name as DamogoPlusRoute) === 'ShareItemsIcon') {
+            setShowModal(s => !s)
           } else if (!isFocused && !event.defaultPrevented) {
             setShowModal(false)
             navigation.navigate(route.name)
@@ -54,6 +60,7 @@ function MyTabBar({state, descriptors, navigation}: BottomTabBarProps) {
 
         return (
           <TouchableOpacity
+            key={route.key}
             accessibilityRole="button"
             accessibilityStates={isFocused ? ['selected'] : []}
             accessibilityLabel={options.tabBarAccessibilityLabel}
@@ -86,7 +93,7 @@ const getTabBarIcon = ({
     state?: NavigationState | PartialState<NavigationState> | undefined
   }
 }): JSX.Element => {
-  switch (route.name) {
+  switch (route.name as DamogoPlusRoute) {
     case 'FreeItemsScreen':
       return (
         <View style={styles.tabIconWrapper}>
@@ -101,7 +108,7 @@ const getTabBarIcon = ({
           <Text style={getStyle(color)}>Berbayar</Text>
         </View>
       )
-    case 'ShareItemsScreen':
+    case 'ShareItemsIcon':
       return (
         <View style={styles.shareItemContainer}>
           <ShareItemsIcon />
@@ -137,7 +144,8 @@ const getStyle = (color: string): TextStyle => ({
 const styles = StyleSheet.create({
   shareItemContainer: {
     alignItems: 'center',
-    transform: [{translateY: -16}]
+    transform: [{translateY: -12}],
+    marginTop: -12
   },
   tabIconWrapper: {
     alignItems: 'center'

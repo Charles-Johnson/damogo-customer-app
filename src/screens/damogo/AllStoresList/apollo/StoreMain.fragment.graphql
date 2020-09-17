@@ -25,10 +25,12 @@ fragment StoreMainFields on Store {
   availableOfferStats {
     count
     cheapestPrice {
-      ...PriceFields
+       original
+       sale
     }
     nextPickupTime {
-      ...NextPickupTimeFields
+      start
+      end 
     }
   }
 }

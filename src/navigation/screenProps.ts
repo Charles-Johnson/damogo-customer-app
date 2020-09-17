@@ -5,7 +5,7 @@ import {
   MainStackParamList,
   DamogoPlusTabNavParamList,
   DamogoTabNavParamList
-} from '.'
+} from './index'
 
 export interface MainStackScreenProps<R extends MainStackRoute> {
   navigation: StackNavigationProp<MainStackParamList, R>
@@ -16,12 +16,14 @@ export interface DamogoPlusTabScreenProps<R extends DamogoPlusRoute> {
     BottomTabNavigationProp<DamogoPlusTabNavParamList, R>,
     StackNavigationProp<MainStackParamList>
   >
+  route: RouteProp<DamogoPlusTabNavParamList, R>
 }
 export interface DamogoTabScreenProps<R extends DamogoRoute> {
   navigation: CompositeNavigationProp<
     BottomTabNavigationProp<DamogoTabNavParamList, R>,
     StackNavigationProp<MainStackParamList>
   >
+  route: RouteProp<DamogoTabNavParamList, R>
 }
 
 export type MainStackRoute =
@@ -38,11 +40,12 @@ export type MainStackRoute =
   | 'LocationDistance'
   | 'LinkPhone'
   | 'Profile'
+  | 'ShareItemsScreen'
 
 export type DamogoPlusRoute =
   | 'FreeItemsScreen'
   | 'PaidItemsScreen'
-  | 'ShareItemsScreen'
+  | 'ShareItemsIcon'
   | 'MessagesScreen'
   | 'ItemsListScreen'
 
