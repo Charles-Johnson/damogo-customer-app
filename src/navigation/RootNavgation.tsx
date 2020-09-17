@@ -32,6 +32,7 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 import {MainStackScreenProps, MainStackRoute} from './screenProps'
+import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
 import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
 import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 
@@ -95,8 +96,11 @@ export type MainStackParamList = {
     goBack?: () => void
     type: 1 | 0
   }
-  LocationDistance: undefined
-  SideDrawer: undefined
+  LocationDistance: {}
+  ShareItemsScreen: {
+    itemType: 'FOOD' | 'NONFOOD'
+  }
+  SideDrawer: {}
   Profile: {name: string}
   Settings: undefined
   LinkPhone: undefined
@@ -136,6 +140,7 @@ const RootNavgation = () => {
       <MainStack.Screen name="HowToUse" component={HowToUse} />
       <MainStack.Screen name="Faq" component={Faq} />
       <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="ShareItemsScreen" component={ShareItemsScreen} />
       <MainStack.Screen
         name="LocationDistance"
         component={LocationDistanceScreen}
