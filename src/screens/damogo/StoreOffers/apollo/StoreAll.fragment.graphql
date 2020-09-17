@@ -8,6 +8,7 @@ fragment StoreAllFields on Store {
   phoneNumber
   websiteOrSnsUrl
   description
+  distance
   name {
     latin
     korean

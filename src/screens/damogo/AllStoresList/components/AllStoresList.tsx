@@ -25,6 +25,8 @@ type Props = {
   onTextChange: (inStr: string) => void
   setRefreshToggle: (state: boolean) => void
   onRefresh: () => void
+  onLoadMore: () => void
+  // pageInfo: NearbyStoresPageInfo
 }
 const AllStoresList = (props: Props) => {
   const {
@@ -34,7 +36,9 @@ const AllStoresList = (props: Props) => {
     navigation,
     stores,
     onTextChange,
-    onRefresh
+    onRefresh,
+    onLoadMore
+    // pageInfo
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
@@ -109,6 +113,8 @@ const AllStoresList = (props: Props) => {
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={false}
+              onEndReached={onLoadMore}
+              onEndReachedThreshold={0.1}
             />
           </>
         )}

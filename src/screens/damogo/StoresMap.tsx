@@ -18,8 +18,6 @@ import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
 
-// import ApiConn from 'src/services/ApiConn'
-
 import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
@@ -532,7 +530,15 @@ export default (props: DamogoTabScreenProps<'StoresMap'>) => {
           minor: toNumber(version.minor),
           patch: toNumber(version.maintenance)
         },
-        storeCategories: JSON.parse(Config.filters).storesEnabled
+        storeCategories: JSON.parse(Config.filters).storesEnabled,
+        location: {
+          longitude: Config.lon,
+          latitude: Config.lat
+        }
+      },
+      pagination: {
+        first: 5,
+        after: 0
       }
     }
   })
@@ -550,7 +556,7 @@ export default (props: DamogoTabScreenProps<'StoresMap'>) => {
   return (
     <StoreMap
       {...props}
-      stores={Config.applyFiltersGL((data && data.stores) || [])}
+      stores={(data && data.nearbyStores.stores) || []}
       refetch={refreshList}
     />
   )

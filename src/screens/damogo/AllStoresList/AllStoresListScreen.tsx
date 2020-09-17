@@ -8,7 +8,7 @@ import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
-import {useStoresQuery} from 'src/apollo/generated'
+import {useStoresQuery, StoresDocument, StoresQuery} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
@@ -24,7 +24,8 @@ const AllStoresListScreen = (props: Props) => {
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
   const refetched = useRef<boolean>(false)
-  const {data, loading, refetch, variables} = useStoresQuery({
+
+  const {data, loading, refetch, variables, fetchMore} = useStoresQuery({
     variables: {
       parameters: {
         appVersion: {
@@ -32,11 +33,26 @@ const AllStoresListScreen = (props: Props) => {
           minor: toNumber(version.minor),
           patch: toNumber(version.maintenance)
         },
-        storeCategories: JSON.parse(Config.filters).storesEnabled
+        storeCategories: JSON.parse(Config.filters).storesEnabled,
+        location: {
+          // longitude: 0,
+          // latitude: 0,
+          longitude: Config.lon,
+          latitude: Config.lat
+        }
+      },
+      pagination: {
+        first: 5,
+        after: 0
       }
     },
-    notifyOnNetworkStatusChange: true
+    notifyOnNetworkStatusChange: true,
+    onCompleted: ({nearbyStores}) => {
+      console.log('nearbyStores', nearbyStores)
+    }
+    // fetchPolicy: 'network-only'
   })
+
   useEffect(() => {
     const removeBlurListener = props.navigation.addListener('blur', () => {
       backHandler.current && backHandler.current.remove()
@@ -46,7 +62,6 @@ const AllStoresListScreen = (props: Props) => {
         'hardwareBackPress',
         handleBackPress
       )
-      // refreshList()
     })
     return () => {
       removeBlurListener()
@@ -70,7 +85,6 @@ const AllStoresListScreen = (props: Props) => {
 
     setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
-    // setFetching(true)
     refetch({
       parameters: {
         ...variables!.parameters,
@@ -78,15 +92,46 @@ const AllStoresListScreen = (props: Props) => {
       }
     })
       .then(() => {
-        // setFetching(false)
         refetched.current = true
         Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
       })
-      .catch(() => {
-        // setFetching(false)
-      })
+      .catch(() => {})
   }
+  const onLoadMore = () => {
+    if (!data || !data.nearbyStores.pageInfo.hasNextPage) {
+      console.log('Inside return')
+      return
+    }
+    const after = data.nearbyStores.pageInfo.endCursor
+    console.log('after', after)
+    fetchMore({
+      query: StoresDocument,
+      variables: {
+        parameters: variables!.parameters,
+        pagination: {
+          after: after,
+          first: 5
+        }
+      },
+      updateQuery: (previousResult, {fetchMoreResult}) => {
+        if (!fetchMoreResult) {
+          return previousResult
+        }
 
+        const previousEntry = previousResult.nearbyStores
+        const newStores = fetchMoreResult.nearbyStores.stores
+        const pageInfo = fetchMoreResult.nearbyStores.pageInfo
+        const res: StoresQuery = {
+          nearbyStores: {
+            __typename: previousEntry.__typename,
+            pageInfo: pageInfo,
+            stores: [...previousEntry.stores, ...newStores]
+          }
+        }
+        return res
+      }
+    })
+  }
   const onTextChange = (inStr: string) => {
     Config.filterSearch = inStr
     setRefreshToggle(bool => !bool)
@@ -96,7 +141,7 @@ const AllStoresListScreen = (props: Props) => {
   }
 
   const {navigation} = props
-  const filteredStores = Config.applyFiltersGL((data && data.stores) || [])
+  const filteredStores = (data && data.nearbyStores.stores) || []
 
   return (
     <AllStoresList
@@ -111,6 +156,7 @@ const AllStoresListScreen = (props: Props) => {
       onRefresh={refreshList}
       onTextChange={onTextChange}
       setRefreshToggle={setRefreshToggle}
+      onLoadMore={onLoadMore}
     />
   )
 }
