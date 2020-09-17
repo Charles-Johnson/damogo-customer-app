@@ -96,11 +96,11 @@ export type MainStackParamList = {
     goBack?: () => void
     type: 1 | 0
   }
-  LocationDistance: {}
+  LocationDistance: undefined
   ShareItemsScreen: {
     itemType: 'FOOD' | 'NONFOOD'
   }
-  SideDrawer: {}
+  SideDrawer: undefined
   Profile: {name: string}
   Settings: undefined
   LinkPhone: undefined
