@@ -1,12 +1,12 @@
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
 import Config, {StorageFilters} from 'src/config/Config'
-import {StoresQueryVariables} from 'src/apollo/generated'
+import {NearbyStoresQueryVariables} from 'src/apollo/generated'
 
 function getStoreParameters() {
   const storeFilters = JSON.parse(Config.filters) as StorageFilters
 
-  const parameters: StoresQueryVariables['parameters'] = {
+  const parameters: NearbyStoresQueryVariables['parameters'] = {
     appVersion: {
       major: toNumber(version.major),
       minor: toNumber(version.minor),
