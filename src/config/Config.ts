@@ -30,6 +30,13 @@ export type StoreCartType = {
 export type CartsDictType = {
   [storeId: number]: StoreCartType
 }
+export type StorageFilters = {
+  storesEnabled: StoreCategory[]
+  showFavoritesOnly: boolean
+  showAvailableOnly: boolean
+  filterLocationByMe: boolean
+  showOnlyHood: string
+}
 
 // for example if cart = {34: {22: 4}}, then 34 is store id, 22 is product id and the count of that product
 // cart can be empty object if no stores are saved yet
@@ -121,7 +128,7 @@ class Config {
   ]
   // default filters for "reset" buttonandfor initializing config
   // First luanch
-  defaultFilters = {
+  defaultFilters: StorageFilters = {
     storesEnabled: this.storesEnabled,
     showFavoritesOnly: false,
     showAvailableOnly: false,

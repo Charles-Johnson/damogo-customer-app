@@ -1,5 +1,0 @@
-query stores($parameters: StoresParameters!) {
-  stores(parameters: $parameters) {
-    ...StoreMainFields
-  }
-}

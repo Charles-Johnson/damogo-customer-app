@@ -1,0 +1,5 @@
+query nearbyStores($parameters: StoresParameters!, $pagination: NearbyStoresInput!) {
+  nearbyStores(parameters: $parameters, pagination: $pagination) {
+   ...NearbyStoresFields
+  }
+}

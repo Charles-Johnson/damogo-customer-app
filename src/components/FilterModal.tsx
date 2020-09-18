@@ -32,10 +32,10 @@ type State = {
   pickup_start_time: '18:00'
   pickup_end_time: '22:00'
   storesEnabled: ReadonlyArray<StoreCategory>
-  showFavoritesOnly: false
+  showFavoritesOnly: boolean
   showAvailableOnly: boolean
-  filterLocationByMe: true
-  showOnlyHood: ''
+  filterLocationByMe: boolean
+  showOnlyHood: string
   toggleRefresh?: boolean
 }
 

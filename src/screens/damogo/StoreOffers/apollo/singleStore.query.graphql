@@ -1,5 +1,5 @@
-query singleStore($id: Int!) {
-  store(id: $id) {
+query singleStore($parameters: StoreParameters!) {
+  store(parameters: $parameters) {
     ...StoreAllFields
   }
 }

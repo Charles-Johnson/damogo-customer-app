@@ -16,7 +16,13 @@ const StoreOffersScreen = (props: Props) => {
 
   const {data, refetch, loading} = useSingleStoreQuery({
     variables: {
-      id: store_id
+      parameters: {
+        id: store_id,
+        location: {
+          longitude: Config.lon,
+          latitude: Config.lat
+        }
+      }
     }
   })
   useEffect(() => {

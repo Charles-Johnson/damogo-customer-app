@@ -8,7 +8,7 @@ import codePush from 'react-native-code-push'
 import {ApolloProvider} from '@apollo/client'
 import Config from './src/config/Config'
 import cleint from './src/apollo/client'
-
+console.log('cleint', cleint)
 const codePushOptions = {
   updateDialog: {
     appendReleaseDescription: true,
