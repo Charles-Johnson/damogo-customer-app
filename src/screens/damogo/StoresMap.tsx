@@ -24,10 +24,12 @@ import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
 import {DamogoTabScreenProps} from 'src/navigation'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
-import {useStoresQuery, StoreMainFieldsFragment} from 'src/apollo/generated'
+import {
+  useNearbyStoresQuery,
+  StoreMainFieldsFragment
+} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
-import {toNumber} from 'src/utils/numberUtils'
-import {version} from 'src/../build.json'
+import getStoreParameters from 'src/helpers/getStoreParameters'
 
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
@@ -520,22 +522,10 @@ class StoreMap extends React.Component<Props, State> {
 }
 
 export default (props: DamogoTabScreenProps<'StoresMap'>) => {
-  const {data, refetch, variables} = useStoresQuery({
+  const {data, refetch, variables} = useNearbyStoresQuery({
     notifyOnNetworkStatusChange: true,
-    // fetchPolicy: 'cache-first',
     variables: {
-      parameters: {
-        appVersion: {
-          major: toNumber(version.major),
-          minor: toNumber(version.minor),
-          patch: toNumber(version.maintenance)
-        },
-        storeCategories: JSON.parse(Config.filters).storesEnabled,
-        location: {
-          longitude: Config.lon,
-          latitude: Config.lat
-        }
-      },
+      parameters: getStoreParameters(),
       pagination: {
         first: 5,
         after: 0

@@ -26,7 +26,7 @@ type Props = {
   setRefreshToggle: (state: boolean) => void
   onRefresh: () => void
   onLoadMore: () => void
-  // pageInfo: NearbyStoresPageInfo
+  error: any
 }
 const AllStoresList = (props: Props) => {
   const {
@@ -37,19 +37,12 @@ const AllStoresList = (props: Props) => {
     stores,
     onTextChange,
     onRefresh,
-    onLoadMore
-    // pageInfo
+    onLoadMore,
+    error
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
-  // const scrollToTop = () => {
-  //   Config.log(3, 'AllStoresList: scrollToTop.')
-  //   flatListRef.current!.scrollToOffset({
-  //     animated: true,
-  //     offset: 0
-  //   })
-  // }
   const filterPressed = () => {
     Config.log(3, 'AllStoresList: filterPressed.')
     trackEvent('Filter clicked')
@@ -89,6 +82,9 @@ const AllStoresList = (props: Props) => {
       />
       {loading && stores.length === 0 && (
         <ActivityIndicator size="large" style={{marginTop: 10}} />
+      )}
+      {error && !loading && (
+        <DGText style={{marginTop: 15}}>Error has occured</DGText>
       )}
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         {filterVisible ? <FilterModal onClose={closeFilter} /> : null}

@@ -6,11 +6,9 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {toNumber} from 'src/utils/numberUtils'
-import {version} from 'src/../build.json'
-import {useStoresQuery, StoresDocument} from 'src/apollo/generated'
+import {useNearbyStoresQuery} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
-import client from 'src/apollo/client'
+import getStoreParameters from 'src/helpers/getStoreParameters'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
@@ -21,38 +19,26 @@ type Props = {
 }
 
 const AllStoresListScreen = (props: Props) => {
-  console.log('store client', client.cache)
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
   const refetched = useRef<boolean>(false)
-
-  const {data, loading, refetch, variables, fetchMore} = useStoresQuery({
+  const {
+    data,
+    loading,
+    refetch,
+    variables,
+    fetchMore,
+    error
+  } = useNearbyStoresQuery({
     variables: {
-      parameters: {
-        appVersion: {
-          major: toNumber(version.major),
-          minor: toNumber(version.minor),
-          patch: toNumber(version.maintenance)
-        },
-        storeCategories: JSON.parse(Config.filters).storesEnabled,
-        location: {
-          // longitude: 0,
-          // latitude: 0
-          longitude: Config.lon,
-          latitude: Config.lat
-        }
-      },
+      parameters: getStoreParameters(),
       pagination: {
         first: 5,
         after: 0
       }
     },
-    notifyOnNetworkStatusChange: true,
-    onCompleted: ({nearbyStores}) => {
-      console.log('nearbyStores', nearbyStores)
-    }
-    // fetchPolicy: 'network-only'
+    notifyOnNetworkStatusChange: true
   })
 
   useEffect(() => {
@@ -101,13 +87,10 @@ const AllStoresListScreen = (props: Props) => {
   }
   const onLoadMore = () => {
     if (!data || !data.nearbyStores.pageInfo.hasNextPage) {
-      console.log('Inside return')
       return
     }
     const after = data.nearbyStores.pageInfo.endCursor
-    console.log('after', after)
     fetchMore({
-      query: StoresDocument,
       variables: {
         parameters: variables!.parameters,
         pagination: {
@@ -142,6 +125,7 @@ const AllStoresListScreen = (props: Props) => {
       onTextChange={onTextChange}
       setRefreshToggle={setRefreshToggle}
       onLoadMore={onLoadMore}
+      error={error}
     />
   )
 }
