@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react'
 import {
   StyleSheet,
@@ -10,7 +11,8 @@ import {
   BackHandler,
   ActivityIndicator,
   KeyboardAvoidingView,
-  FlatList
+  FlatList,
+  Image
 } from 'react-native'
 import Svg, {G, Path, ClipPath, Rect, Text as SVGText} from 'react-native-svg'
 
@@ -22,7 +24,8 @@ import FilterModal from 'src/components/FilterModal'
 
 import ApiConn from 'src/services/ApiConn'
 
-import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
+import BackIcon from 'assets/svgs/back.svg'
+import MapView, {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
@@ -35,6 +38,7 @@ import DGDraggableView from '../../shared/DraggableMenu/DGDraggableView'
 import LocateMe from '../../shared/LocateMe'
 import DraggableItem from './components/DraggableItem'
 import {Region} from 'react-native-maps'
+import {transform} from '@babel/core'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -45,6 +49,8 @@ const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 // const ZOOMED_LATITUDE_DELTA = 0.001;
 const ZOOMED_LATITUDE_DELTA = 0.01 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
+const MAX_LATITUDE_DELTA = 0.00000001 // zomm level when the user clicks on store
+const MAX_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
 const ITEM_WIDTH = 200
 
@@ -291,6 +297,10 @@ export default class StoreMap extends React.Component<
       numOffers: thisItem.offerInfo.offer_qty,
       postalAddress: thisItem.postal_address,
       store_type: thisItem.store_type,
+      image_path: thisItem.image_path,
+      logo_path: thisItem.logo_path,
+      open_hours: thisItem.open_hours,
+      num_favorites: thisItem.num_favorites,
       location: {
         latitude: thisItem.lat,
         longitude: thisItem.lon
@@ -335,7 +345,7 @@ export default class StoreMap extends React.Component<
     this.map && this.map.mapview.animateToRegion(newRegion, 500)
   }
 
-  moveToStoreWithCallout = () => {
+  moveToStoreWithCallout = (maxZoom?: boolean) => {
     if (
       Config.newLat !== 0 &&
       Config.newLon !== 0 &&
@@ -345,9 +355,11 @@ export default class StoreMap extends React.Component<
       this.map.getMapRef().animateToRegion(
         {
           latitude: Config.newLat,
-          longitude: Config.newLon,
-          latitudeDelta: ZOOMED_LATITUDE_DELTA,
-          longitudeDelta: ZOOMED_LONGITUDE_DELTA
+          longitude: Config.newLon
+          // latitudeDelta: MAX_LATITUDE_DELTA,
+          // longitudeDelta: MAX_LONGITUDE_DELTA
+          // latitudeDelta: maxZoom ? MAX_LATITUDE_DELTA : ZOOMED_LATITUDE_DELTA,
+          // longitudeDelta: maxZoom ? MAX_LONGITUDE_DELTA : ZOOMED_LONGITUDE_DELTA
         },
         1000
       )
@@ -432,31 +444,12 @@ export default class StoreMap extends React.Component<
         thisIcon = offerNumberLabel(pin.numOffers, '#032e4a')
       }
     }
-    let iosCallOut = null
-    if (Platform.OS === 'ios') {
-      iosCallOut = (
-        <Callout
-          style={styles.pinCallout}
-          onPress={() => {
-            this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
-          }}>
-          <View>
-            <DGText style={styles.pinCalloutTitle}>{pin.name}</DGText>
-            <DGText style={styles.pinCalloutText}>
-              {pin.numOffers} {Config.i18n('storeOffers')}
-            </DGText>
-          </View>
-        </Callout>
-      )
-    }
     return (
       <Marker
         key={pin.id}
         ref={ref => {
           this.referenceObject[pin.id.toString()] = ref
         }}
-        title={pin.name}
-        description={pin.numOffers + ' ' + Config.i18n('storeOffers')}
         coordinate={pin.location}
         tracksViewChanges={false}
         onPress={() => this.markerClick(pin)}
@@ -468,22 +461,78 @@ export default class StoreMap extends React.Component<
           }
         }}>
         {thisIcon}
-        {iosCallOut}
+        <Callout
+          tooltip
+          onPress={() => {
+            setTimeout(() => {
+              this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
+            })
+          }}>
+          <View
+            style={{
+              flexDirection: 'column',
+              width: width / 2,
+              height: 50,
+              backgroundColor: Styles.colors.bgCreamyWhite,
+              alignItems: 'center',
+              justifyContent: 'space-around',
+              borderRadius: 5,
+              shadowColor: '#000',
+              shadowOffset: {
+                width: 0,
+                height: 3
+              },
+              shadowOpacity: 0.27,
+              shadowRadius: 4.65,
+
+              elevation: 6
+            }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center'
+              }}>
+              <Image
+                source={Config.images.bowlIcon}
+                defaultSource={Config.images.bowlIcon}
+                resizeMode={'contain'}
+                resizeMethod={'scale'}
+                style={{
+                  height: '90%',
+                  flex: 1,
+                  alignItems: 'center',
+                  borderRadius: 50,
+                  aspectRatio: 1,
+                  margin: 10
+                }}
+              />
+              <DGText style={styles.pinCalloutTitle} numberOfLines={1}>
+                {pin.name}
+              </DGText>
+              <DGText style={styles.pinCalloutText} numberOfLines={1}>
+                ({pin.numOffers})
+              </DGText>
+              <BackIcon
+                height={'90%'}
+                style={{transform: [{rotate: '180deg'}], marginHorizontal: 10}}
+              />
+            </View>
+          </View>
+          <View
+            style={{
+              backgroundColor: 'transparent',
+              borderColor: 'transparent',
+              borderTopColor: Styles.colors.bgCreamyWhite,
+              borderWidth: 16,
+              borderLeftWidth: 8,
+              borderRightWidth: 8,
+              borderBottomWidth: 0,
+              alignSelf: 'center'
+            }}
+          />
+        </Callout>
       </Marker>
     )
-  }
-  calculateAndShowStores = (region: Region) => {
-    const northEast = {
-      latitude: region.latitude + region.latitudeDelta / 2,
-      longitude: region.longitude + region.longitudeDelta / 2
-    }
-    const southWest = {
-      latitude: region.latitude - region.latitudeDelta / 2,
-      longitude: region.longitude - region.longitudeDelta / 2
-    }
-
-    // return
-    console.log([northEast, southWest])
   }
   render() {
     return (
@@ -494,8 +543,6 @@ export default class StoreMap extends React.Component<
             this.props.navigation.navigate('HomeScreen')
           }}
           leftIcon={<SearchIcon onPress={this.refreshList} />}
-          // isWhiteBg={true}
-          //   onRightIconPress={this.filterPressed}
           onChangeText={(inStr: string) => {
             Config.filterSearch = inStr
             this.setState({refreshToggle: !this.state.refreshToggle})
@@ -522,7 +569,7 @@ export default class StoreMap extends React.Component<
         ) : null}
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           <ClusteredMapView
-            ref={ref => {
+            ref={(ref: MapView) => {
               this.map = ref
             }}
             provider={'google'}
@@ -537,7 +584,7 @@ export default class StoreMap extends React.Component<
                 this.removeFocusListener = this.props.navigation.addListener(
                   'focus',
                   () => {
-                    this.moveToStoreWithCallout()
+                    this.moveToStoreWithCallout(true)
                     this.backHandler = BackHandler.addEventListener(
                       'hardwareBackPress',
                       this.handleBackPress
@@ -545,29 +592,39 @@ export default class StoreMap extends React.Component<
                   }
                 )
               }
-              this.moveToStoreWithCallout()
+              this.moveToStoreWithCallout(true)
             }}
-            onRegionChangeComplete={(region: Region) => {
+            onRegionChangeComplete={(region: Region, data: Pin[]) => {
               this.setState({
                 zoomLevel: Math.round(
                   Math.log(360 / region.longitudeDelta) / Math.LN2
-                )
+                ),
+                menuStores: data
               })
-              if (this.state.zoomLevel! >= 16) {
-                this.calculateAndShowStores(region)
-              }
             }}
             maxZoomLevel={18}
           />
         </View>
         <DGDraggableView
-          showMenu={this.state.zoomLevel! >= 16}
+          showMenu={
+            this.state.menuStores.length > 0 && this.state.zoomLevel! >= 17
+          }
           renderMylocation={() => this.renderMyLocationButton()}>
-          <View style={{flex: 1, backgroundColor: 'red', marginHorizontal: 10}}>
-            <DGText>Toko yang ditemukan</DGText>
+          <View style={{flex: 1, marginHorizontal: 15}}>
+            <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
             <FlatList
               data={this.state.menuStores}
-              renderItem={item => <DraggableItem {...item} />}
+              renderItem={(item: Pin) => (
+                <DraggableItem
+                  {...item}
+                  onPress={() => {
+                    console.log(item)
+                    this.props.navigation.navigate('StoreOffers', {
+                      store_id: item.item.properties.item.id
+                    })
+                  }}
+                />
+              )}
             />
           </View>
         </DGDraggableView>
@@ -637,7 +694,7 @@ const styles = StyleSheet.create({
     position: 'relative'
   },
   pinCalloutTitle: {
-    fontFamily: Styles.fonts.mainFontBold,
+    flex: 4,
     fontSize: 16
   },
   pinCalloutText: {

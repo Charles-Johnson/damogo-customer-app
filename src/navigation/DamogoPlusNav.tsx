@@ -85,7 +85,7 @@ const DamogoPlusNav = () => (
           case 'DGPMapScreen':
             return (
               <>
-                <MoreIcon />
+                {/* <MoreIcon /> */}
                 <Text style={getStyle(color)}>Map</Text>
               </>
             )

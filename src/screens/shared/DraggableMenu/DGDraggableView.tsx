@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, {Children} from 'react'
 import {
   View,
@@ -99,7 +100,7 @@ const DGDraggableView = ({showMenu, renderMylocation, children}: iProps) => {
           style={{
             flex: 1,
             height: TWO_STORES_MENU,
-            backgroundColor: Styles.colors.backgroundWhite
+            backgroundColor: Styles.colors.bgCreamyWhite
           }}>
           {children}
         </View>
@@ -124,7 +125,7 @@ const draggableBar = () => {
     <View
       style={{
         height: 20,
-        backgroundColor: Styles.colors.backgroundWhite,
+        backgroundColor: Styles.colors.bgCreamyWhite,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         justifyContent: 'center',

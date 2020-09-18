@@ -22,6 +22,7 @@ type Props = {
   style: ViewStyle
   textStyle?: TextStyle
   iconStyle?: TextStyle
+  onDraggableItem?: boolean
   onComplete?: () => void
   simpleWord?: boolean
 }
@@ -99,21 +100,34 @@ export default class Favorites extends React.Component<Props, State> {
           Config.sessionToken ? this.onFavoritesPress() : this.alertLogin()
         }}
         {...this.props}>
-        <View style={styles.wrapper}>
-          {this.props.simpleWord ? null : (
-            <DGText style={styles.text}>
+        {this.props.onDraggableItem ? (
+          <View style={styles.wrapperDraggable}>
+            {this.isFavorite() ? (
+              <FollowFill height={35} width={35} />
+            ) : (
+              <Follow height={35} width={35} />
+            )}
+            <DGText style={styles.textDraggable}>
               {this.props.store.num_favorites}
             </DGText>
-          )}
-          {this.isFavorite() ? <FollowFill /> : <Follow />}
-          {this.props.simpleWord ? (
-            <DGText style={[styles.text, this.props.textStyle]}>
-              {this.isFavorite()
-                ? Config.i18n('following')
-                : Config.i18n('follow')}
-            </DGText>
-          ) : null}
-        </View>
+          </View>
+        ) : (
+          <View style={styles.wrapper}>
+            {this.props.simpleWord ? null : (
+              <DGText style={styles.text}>
+                {this.props.store.num_favorites}
+              </DGText>
+            )}
+            {this.isFavorite() ? <FollowFill /> : <Follow />}
+            {this.props.simpleWord ? (
+              <DGText style={[styles.text, this.props.textStyle]}>
+                {this.isFavorite()
+                  ? Config.i18n('following')
+                  : Config.i18n('follow')}
+              </DGText>
+            ) : null}
+          </View>
+        )}
       </TouchableOpacity>
     )
   }
@@ -130,6 +144,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 3
   },
+  wrapperDraggable: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    textAlign: 'center',
+    flexDirection: 'row'
+  },
   icon: {
     fontFamily: Styles.fonts.awesomeRegular,
     fontSize: 22,
@@ -142,5 +162,9 @@ const styles = StyleSheet.create({
   text: {
     color: Styles.colors.redOrangeBright,
     fontSize: 12
+  },
+  textDraggable: {
+    color: Styles.colors.redOrangeBright,
+    fontSize: 18
   }
 })

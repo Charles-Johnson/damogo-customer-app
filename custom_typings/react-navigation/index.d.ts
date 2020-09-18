@@ -1,3 +1,5 @@
+import {WeeklySchedule} from 'src/damogo-models/Store'
+
 declare module 'react-native-maps-super-cluster' {
   type Region = {
     latitude: number
@@ -19,6 +21,10 @@ declare module 'react-native-maps-super-cluster' {
     name: string
     location: LatLng
     store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR' | 'FARM'
+    image_path: string | null
+    logo_path: string | null
+    open_hours: WeeklySchedule
+    num_favorites: number
   }
   const ClusteredMapView: (props: {
     ref: (ref: Map) => void

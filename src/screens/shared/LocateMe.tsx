@@ -54,7 +54,7 @@ const LocateMe = ({onPress, loading}: iProps) => {
           style={{
             paddingVertical: 5,
             borderRadius: 20,
-            backgroundColor: Styles.colors.textWhite,
+            backgroundColor: Styles.colors.bgCreamyWhite,
             marginLeft: -20,
             zIndex: -99,
             width: width / 2,
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   },
   myLocationIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
-    color: Styles.colors.textWhite,
+    color: Styles.colors.whiteCreamy,
     fontSize: 20
   }
 })
