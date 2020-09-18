@@ -1,0 +1,16 @@
+fragment StoreMapFields on Store {
+  id
+  category
+  postalAddress
+  name {
+    latin
+    korean
+  }
+  location {
+    latitude
+    longitude
+  }
+  availableOfferStats {
+    count
+  }
+}

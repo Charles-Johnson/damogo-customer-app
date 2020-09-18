@@ -8,7 +8,7 @@ import Styles from 'src/config/Styles'
 
 // For DamogoNav
 import AllStoresList from 'src/screens/damogo/AllStoresList'
-import StoresMap from 'src/screens/damogo/StoresMap'
+import StoresMap from 'src/screens/damogo/StoresMap/StoresMapScreen'
 import AllFavorites from 'src/screens/damogo/AllFavoritesScreen'
 import AllReceipts from 'src/screens/damogo/AllReceiptsScreen'
 
