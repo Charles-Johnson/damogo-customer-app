@@ -207,16 +207,12 @@ const CartItems = ({
             </View>
           )}
         </View>
-        {isFarm && supTotal < 20000 && (
-          <View
-            style={{
-              paddingHorizontal: 20,
-              margin: 0,
-              padding: 0,
-              alignSelf: 'flex-end'
-            }}>
-            <DGText style={{color: Styles.colors.textRed, fontSize: 12}}>
-              {Config.i18n('minimumOrder', [store.displayPrice(Config, 20000)])}
+        {isFarm && supTotal < Config.minimumOrder && (
+          <View>
+            <DGText style={styles.minimumOrderTxt}>
+              {Config.i18n('minimumOrder', [
+                store.displayPrice(Config, Config.minimumOrder)
+              ])}
             </DGText>
           </View>
         )}
@@ -225,7 +221,7 @@ const CartItems = ({
           storeCart={storeCart}
           store={store}
           offers={offers || []}
-          disabled={isFarm && supTotal < 20000}
+          farmDisabled={isFarm && supTotal < Config.minimumOrder}
           hasItems={
             Array.isArray(storeCartProducts) && storeCartProducts.length > 0
           }
@@ -293,5 +289,12 @@ const styles = StyleSheet.create({
     color: 'red'
     // paddingTop: 3
   },
-  offerQtyWarningText: {marginTop: 10, fontSize: 12, color: 'red'}
+  offerQtyWarningText: {marginTop: 10, fontSize: 12, color: 'red'},
+  minimumOrderTxt: {
+    color: Styles.colors.textRed,
+    fontSize: 14,
+    alignSelf: 'flex-end',
+    top: 8,
+    right: 10
+  }
 })
