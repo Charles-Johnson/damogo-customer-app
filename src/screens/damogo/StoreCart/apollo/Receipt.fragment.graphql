@@ -1,7 +1,4 @@
 fragment ReceiptFields on Receipt {
   code
   state
-  store {
-    ...StoreAllFields
-  }
 }

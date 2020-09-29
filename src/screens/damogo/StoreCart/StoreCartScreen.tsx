@@ -326,6 +326,7 @@ const StoreCartScreen = (props: Props) => {
           }
         }
       }
+      console.log('input', JSON.stringify(input))
       orderFromStore({
         variables: {
           input
