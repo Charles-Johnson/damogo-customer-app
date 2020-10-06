@@ -25,7 +25,7 @@ interface iProps {
 }
 
 const HIDDEN_MENU_VALUE = 0
-const TWO_STORES_MENU = height / 5
+const FEW_STORES_MENU = height / 4
 const MORE_STORES_MENU = height / 2
 
 if (
@@ -83,7 +83,7 @@ const DGDraggableView = ({showMenu, renderMylocation, children}: iProps) => {
       <View
         style={{
           position: 'absolute',
-          bottom: keyboardHeight || TWO_STORES_MENU + 20,
+          bottom: keyboardHeight || FEW_STORES_MENU + 20,
           left: 'auto',
           right: 'auto'
         }}>
@@ -93,13 +93,22 @@ const DGDraggableView = ({showMenu, renderMylocation, children}: iProps) => {
         style={{
           position: 'absolute',
           width,
-          bottom: 0
+          bottom: 0,
+          shadowColor: '#000',
+          shadowOffset: {
+            width: 0,
+            height: 1
+          },
+          shadowOpacity: 0.39,
+          shadowRadius: 8.3,
+
+          elevation: 15
         }}>
         {draggableBar()}
         <View
           style={{
             flex: 1,
-            height: TWO_STORES_MENU,
+            height: FEW_STORES_MENU,
             backgroundColor: Styles.colors.bgCreamyWhite
           }}>
           {children}
@@ -129,16 +138,7 @@ const draggableBar = () => {
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: {
-          width: 0,
-          height: 1
-        },
-        shadowOpacity: 0.39,
-        shadowRadius: 8.3,
-
-        elevation: 13
+        alignItems: 'center'
       }}>
       <View
         style={{

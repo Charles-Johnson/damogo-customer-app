@@ -10,8 +10,7 @@ import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
 import Covid19SafetyLink from 'src/damogo-ui/Covid19SafetyLink'
-import {View, FlatList, StyleSheet} from 'react-native'
-import {TouchableOpacity} from 'react-native-gesture-handler'
+import {View, FlatList, StyleSheet, TouchableOpacity} from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
 
@@ -138,7 +137,15 @@ const styles = StyleSheet.create({
     bottom: 15,
     right: 15,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1
+    },
+    shadowOpacity: 0.19,
+    shadowRadius: 8.3,
+    elevation: 8
   },
   floatButtonIcon: {
     fontFamily: Styles.fonts.awesomeSolid,

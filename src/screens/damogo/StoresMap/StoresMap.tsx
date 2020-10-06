@@ -169,7 +169,7 @@ export default class StoreMap extends React.Component<
     region:
       Config.lat && Config.lon
         ? {
-            latitude: Config.lat, // center of seoul latitude
+            latitude: Config.lat, // user's location
             longitude: Config.lon,
             latitudeDelta: LATITUDE_DELTA,
             longitudeDelta: LONGITUDE_DELTA
@@ -300,6 +300,8 @@ export default class StoreMap extends React.Component<
       image_path: thisItem.image_path,
       logo_path: thisItem.logo_path,
       open_hours: thisItem.open_hours,
+      open_days: thisItem.open_days,
+      last_order_time: thisItem.last_order_time,
       num_favorites: thisItem.num_favorites,
       location: {
         latitude: thisItem.lat,
@@ -345,7 +347,7 @@ export default class StoreMap extends React.Component<
     this.map && this.map.mapview.animateToRegion(newRegion, 500)
   }
 
-  moveToStoreWithCallout = (maxZoom?: boolean) => {
+  moveToStoreWithCallout = () => {
     if (
       Config.newLat !== 0 &&
       Config.newLon !== 0 &&
@@ -356,12 +358,8 @@ export default class StoreMap extends React.Component<
         {
           latitude: Config.newLat,
           longitude: Config.newLon
-          // latitudeDelta: MAX_LATITUDE_DELTA,
-          // longitudeDelta: MAX_LONGITUDE_DELTA
-          // latitudeDelta: maxZoom ? MAX_LATITUDE_DELTA : ZOOMED_LATITUDE_DELTA,
-          // longitudeDelta: maxZoom ? MAX_LONGITUDE_DELTA : ZOOMED_LONGITUDE_DELTA
         },
-        1000
+        800
       )
       setTimeout(() => {
         const markerRef = this.referenceObject[Config.newStoreId.toString()]
@@ -444,6 +442,10 @@ export default class StoreMap extends React.Component<
         thisIcon = offerNumberLabel(pin.numOffers, '#032e4a')
       }
     }
+
+    let logoPic = pin.logo_path
+      ? {uri: Config.apiUrl + pin.logo_path}
+      : Config.images.bowlIcon
     return (
       <Marker
         key={pin.id}
@@ -464,48 +466,81 @@ export default class StoreMap extends React.Component<
         <Callout
           tooltip
           onPress={() => {
-            setTimeout(() => {
-              this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
-            })
+            this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
           }}>
           <View
-            style={{
-              flexDirection: 'column',
-              width: width / 2,
-              height: 50,
-              backgroundColor: Styles.colors.bgCreamyWhite,
-              alignItems: 'center',
-              justifyContent: 'space-around',
-              borderRadius: 5,
-              shadowColor: '#000',
-              shadowOffset: {
-                width: 0,
-                height: 3
+            style={[
+              {
+                flexDirection: 'column',
+                width: width / 2,
+                height: 50,
+                backgroundColor: Styles.colors.bgCreamyWhite,
+                alignItems: 'center',
+                justifyContent: 'space-around',
+                borderRadius: 5,
+                shadowOffset: {
+                  width: 0,
+                  height: 1
+                },
+                shadowOpacity: 0.19,
+                shadowRadius: 8.3
+                // elevation: 8 // doesnt work for android
               },
-              shadowOpacity: 0.27,
-              shadowRadius: 4.65,
-
-              elevation: 6
-            }}>
+              Platform.OS === 'ios'
+                ? undefined
+                : {
+                    borderColor: Styles.colors.greyLight4,
+                    borderWidth: 1,
+                    shadowColor: '#000'
+                  }
+            ]}>
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center'
               }}>
-              <Image
-                source={Config.images.bowlIcon}
-                defaultSource={Config.images.bowlIcon}
-                resizeMode={'contain'}
-                resizeMethod={'scale'}
-                style={{
-                  height: '90%',
-                  flex: 1,
-                  alignItems: 'center',
-                  borderRadius: 50,
-                  aspectRatio: 1,
-                  margin: 10
-                }}
-              />
+              {Platform.OS === 'ios' ? (
+                <Image
+                  source={logoPic}
+                  defaultSource={Config.images.bowlIcon}
+                  resizeMode={'contain'}
+                  resizeMethod={'scale'}
+                  style={{
+                    height: '90%',
+                    width: undefined,
+                    flex: 1,
+                    alignItems: 'center',
+                    borderRadius: 50,
+                    aspectRatio: 1,
+                    margin: 10
+                  }}
+                />
+              ) : (
+                <Text
+                  style={{
+                    // backgroundColor: 'red',
+                    // top: -10,
+                    width: undefined,
+                    height: '100%',
+                    aspectRatio: 1,
+                    textAlign: 'center',
+                    justifyContent: 'center',
+                    alignItems: 'center'
+                    // lineHeight: 30
+                  }}>
+                  <Image
+                    source={logoPic}
+                    defaultSource={Config.images.bowlIcon}
+                    resizeMode={'contain'}
+                    resizeMethod={'scale'}
+                    style={{
+                      height: 30,
+                      width: 30
+                    }}
+                  />
+                </Text>
+              )}
+
               <DGText style={styles.pinCalloutTitle} numberOfLines={1}>
                 {pin.name}
               </DGText>
@@ -584,7 +619,7 @@ export default class StoreMap extends React.Component<
                 this.removeFocusListener = this.props.navigation.addListener(
                   'focus',
                   () => {
-                    this.moveToStoreWithCallout(true)
+                    this.moveToStoreWithCallout()
                     this.backHandler = BackHandler.addEventListener(
                       'hardwareBackPress',
                       this.handleBackPress
@@ -592,9 +627,10 @@ export default class StoreMap extends React.Component<
                   }
                 )
               }
-              this.moveToStoreWithCallout(true)
+              this.moveToStoreWithCallout()
             }}
             onRegionChangeComplete={(region: Region, data: Pin[]) => {
+              console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
               this.setState({
                 zoomLevel: Math.round(
                   Math.log(360 / region.longitudeDelta) / Math.LN2
@@ -602,23 +638,25 @@ export default class StoreMap extends React.Component<
                 menuStores: data
               })
             }}
-            maxZoomLevel={18}
+            maxZoomLevel={19} // actually 18
           />
         </View>
         <DGDraggableView
           showMenu={
-            this.state.menuStores.length > 0 && this.state.zoomLevel! >= 17
+            this.state.menuStores.length > 0 && this.state.zoomLevel! >= 18
           }
           renderMylocation={() => this.renderMyLocationButton()}>
           <View style={{flex: 1, marginHorizontal: 15}}>
             <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
             <FlatList
               data={this.state.menuStores}
+              keyExtractor={
+                (item: Pin, index: number) => `${item.id}_menu_${index}` // w/o index doesnt work
+              }
               renderItem={(item: Pin) => (
                 <DraggableItem
-                  {...item}
+                  item={item}
                   onPress={() => {
-                    console.log(item)
                     this.props.navigation.navigate('StoreOffers', {
                       store_id: item.item.properties.item.id
                     })

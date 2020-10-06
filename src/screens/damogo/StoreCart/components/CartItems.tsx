@@ -58,7 +58,6 @@ const CartItems = ({
     (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
     0
   )
-  console.log(storeAndOffers)
   const isMoreThanAvailable = (item: Offer) => {
     return storeCart[item.product_id] > item.offer_qty
   }

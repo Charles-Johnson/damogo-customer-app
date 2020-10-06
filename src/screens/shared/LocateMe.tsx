@@ -41,7 +41,8 @@ const LocateMe = ({onPress, loading}: iProps) => {
                 height: 1
               },
               shadowOpacity: 0.19,
-              shadowRadius: 8.3
+              shadowRadius: 8.3,
+              elevation: 8
             }
           ]}>
           {loading ? (
@@ -65,6 +66,7 @@ const LocateMe = ({onPress, loading}: iProps) => {
             },
             shadowOpacity: 0.19,
             shadowRadius: 8.3,
+            elevation: 8,
             alignItems: 'center'
           }}>
           <DGText

@@ -153,8 +153,6 @@ class StoreOffers extends React.Component<Props, State> {
           )
           this.total_offers += results.offers[i].offer_qty
         }
-        console.log('results here', results)
-        console.log('this.avialableoffers', this.avialableoffers)
 
         this.storeAndOffers = results
         this.offers = this.storeAndOffers.offers.concat(

@@ -1,4 +1,5 @@
 import {WeeklySchedule} from 'src/damogo-models/Store'
+import {TimeOfDay, ZeroToSix} from 'src/damogo-models/utils'
 
 declare module 'react-native-maps-super-cluster' {
   type Region = {
@@ -24,6 +25,8 @@ declare module 'react-native-maps-super-cluster' {
     image_path: string | null
     logo_path: string | null
     open_hours: WeeklySchedule
+    open_days: ZeroToSix[]
+    last_order_time: TimeOfDay | null
     num_favorites: number
   }
   const ClusteredMapView: (props: {
