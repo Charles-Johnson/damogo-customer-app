@@ -471,31 +471,26 @@ export default class StoreMap extends React.Component<
             this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
           }}>
           <View
-            style={[
-              {
-                flexDirection: 'column',
-                width: width / 2,
-                height: 50,
-                backgroundColor: Styles.colors.bgCreamyWhite,
-                alignItems: 'center',
-                justifyContent: 'space-around',
-                borderRadius: 5,
-                shadowOffset: {
-                  width: 0,
-                  height: 1
-                },
-                shadowOpacity: 0.19,
-                shadowRadius: 8.3
-                // elevation: 8 // doesnt work for android
+            style={{
+              flexDirection: 'column',
+              width: width / 2,
+              height: 50,
+              backgroundColor: Styles.colors.bgCreamyWhite,
+              alignItems: 'center',
+              justifyContent: 'space-around',
+              borderRadius: 5,
+              shadowOffset: {
+                width: 0,
+                height: 1
               },
-              Platform.OS === 'ios'
-                ? undefined
-                : {
-                    borderColor: Styles.colors.greyLight4,
-                    borderWidth: 1,
-                    shadowColor: '#000'
-                  }
-            ]}>
+              shadowOpacity: 0.19,
+              shadowRadius: 8.3,
+
+              borderColor: Styles.colors.greyLight4,
+              borderWidth: 1,
+              shadowColor: '#000'
+              // elevation: 8 // doesnt work for android
+            }}>
             <View
               style={{
                 flexDirection: 'row',
@@ -561,20 +556,17 @@ export default class StoreMap extends React.Component<
             </View>
           </View>
           <View
-            style={[
-              {
-                backgroundColor: 'transparent',
-                borderColor: 'transparent',
-                borderWidth: 16,
-                borderLeftWidth: 8,
-                borderRightWidth: 8,
-                borderBottomWidth: 0,
-                alignSelf: 'center'
-              },
-              Platform.OS === 'ios'
-                ? {borderTopColor: Styles.colors.whiteCreamy}
-                : {borderTopColor: Styles.colors.greyLight4}
-            ]}
+            style={{
+              backgroundColor: 'transparent',
+              borderColor: 'transparent',
+              borderWidth: 16,
+              borderLeftWidth: 8,
+              borderRightWidth: 8,
+              borderBottomWidth: 0,
+              alignSelf: 'center',
+
+              borderTopColor: Styles.colors.greyLight4
+            }}
           />
         </Callout>
       </Marker>

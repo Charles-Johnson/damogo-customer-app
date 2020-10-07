@@ -83,9 +83,9 @@ const DraggableItem = (props: iProps) => {
               <View
                 style={{
                   flexDirection: 'row',
-                  alignItems: 'center',
-                  width: '65%', // fits up to 99_999 store favourites, good for now
-                  justifyContent: 'space-between'
+                  alignItems: 'center'
+                  // maxWidth: '65%', // fits up to 99_999 store favourites, good for now
+                  // justifyContent: 'space-between'
                 }}>
                 <Clock
                   fill={Styles.colors.textWhiteCreamy}
@@ -103,7 +103,11 @@ const DraggableItem = (props: iProps) => {
                   )}
                 </DGText>
                 <KnifeSpoon fill={Styles.colors.textWhiteCreamy} />
-                <DGText style={{color: Styles.colors.textWhiteCreamy}}>
+                <DGText
+                  style={{
+                    color: Styles.colors.textWhiteCreamy,
+                    marginHorizontal: 5
+                  }}>
                   {thisItem.numOffers}
                 </DGText>
               </View>
@@ -136,6 +140,7 @@ const DraggableItem = (props: iProps) => {
                 // backgroundColor: 'red'
               }}
               store={thisItem}
+              fill={Styles.colors.bgCreamyWhite}
               onDraggableItem={true}
             />
           </View>
@@ -147,7 +152,8 @@ const DraggableItem = (props: iProps) => {
 const styles = StyleSheet.create({
   tileStoreHoursText: {
     fontSize: scaledSize(14, {maxDiff: 1}),
-    color: Styles.colors.textWhiteCreamy
+    color: Styles.colors.textWhiteCreamy,
+    marginHorizontal: 5
   }
 })
 export default DraggableItem
