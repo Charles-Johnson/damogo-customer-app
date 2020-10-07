@@ -47,7 +47,7 @@ const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO
 const KOREA_INDONESIA_DELTA = 70
 const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 // const ZOOMED_LATITUDE_DELTA = 0.001;
-const ZOOMED_LATITUDE_DELTA = 0.01 // zomm level when the user clicks my location button
+const ZOOMED_LATITUDE_DELTA = 0.001 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 const MAX_LATITUDE_DELTA = 0.00000001 // zomm level when the user clicks on store
 const MAX_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
@@ -357,7 +357,9 @@ export default class StoreMap extends React.Component<
       this.map.getMapRef().animateToRegion(
         {
           latitude: Config.newLat,
-          longitude: Config.newLon
+          longitude: Config.newLon,
+          latitudeDelta: ZOOMED_LATITUDE_DELTA,
+          longitudeDelta: ZOOMED_LONGITUDE_DELTA
         },
         800
       )
@@ -526,6 +528,7 @@ export default class StoreMap extends React.Component<
                     textAlign: 'center',
                     justifyContent: 'center',
                     alignItems: 'center'
+                    // borderRadius: 50
                     // lineHeight: 30
                   }}>
                   <Image
@@ -535,7 +538,11 @@ export default class StoreMap extends React.Component<
                     resizeMethod={'scale'}
                     style={{
                       height: 30,
-                      width: 30
+                      width: 30,
+                      borderRadius: 500,
+                      borderWidth: 200,
+                      borderColor: 'red'
+                      // backgroundColor: 'blue'
                     }}
                   />
                 </Text>
@@ -554,16 +561,20 @@ export default class StoreMap extends React.Component<
             </View>
           </View>
           <View
-            style={{
-              backgroundColor: 'transparent',
-              borderColor: 'transparent',
-              borderTopColor: Styles.colors.bgCreamyWhite,
-              borderWidth: 16,
-              borderLeftWidth: 8,
-              borderRightWidth: 8,
-              borderBottomWidth: 0,
-              alignSelf: 'center'
-            }}
+            style={[
+              {
+                backgroundColor: 'transparent',
+                borderColor: 'transparent',
+                borderWidth: 16,
+                borderLeftWidth: 8,
+                borderRightWidth: 8,
+                borderBottomWidth: 0,
+                alignSelf: 'center'
+              },
+              Platform.OS === 'ios'
+                ? {borderTopColor: Styles.colors.whiteCreamy}
+                : {borderTopColor: Styles.colors.greyLight4}
+            ]}
           />
         </Callout>
       </Marker>
@@ -630,7 +641,7 @@ export default class StoreMap extends React.Component<
               this.moveToStoreWithCallout()
             }}
             onRegionChangeComplete={(region: Region, data: Pin[]) => {
-              console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
+              // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
               this.setState({
                 zoomLevel: Math.round(
                   Math.log(360 / region.longitudeDelta) / Math.LN2

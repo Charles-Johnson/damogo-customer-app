@@ -17,6 +17,7 @@ import Clock from 'src/components/svg/Clock'
 import KnifeSpoon from 'src/components/svg/KnifeSpoon'
 import {displayScheduledTime} from 'src/damogo-models/Store'
 import Styles from 'src/config/Styles'
+import Star from 'assets/svgs/star-yellow.svg'
 
 interface iProps {
   item: Pin
@@ -79,9 +80,14 @@ const DraggableItem = (props: iProps) => {
               {thisItem.name}
             </DGText>
             {thisItem.numOffers > 0 ? (
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  width: '65%', // fits up to 99_999 store favourites, good for now
+                  justifyContent: 'space-between'
+                }}>
                 <Clock
-                  style={styles.tileStoreHoursIcon}
                   fill={Styles.colors.textWhiteCreamy}
                   height={scaledSize(14, {maxDiff: 1})}
                 />
@@ -103,13 +109,23 @@ const DraggableItem = (props: iProps) => {
               </View>
             ) : (
               <DGText style={{color: Styles.colors.textWhiteCreamy}}>
-                {thisItem.numOffers}
+                {Config.i18n('overlaySoldOut')}
               </DGText>
             )}
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <Star />
+              <DGText
+                style={{
+                  color: Styles.colors.redYellowOrange,
+                  marginHorizontal: 5
+                }}>
+                5.0
+              </DGText>
+              <DGText style={{color: Styles.colors.textWhiteCreamy}}>
+                ({0})
+              </DGText>
+            </View>
 
-            <DGText style={{color: Styles.colors.textWhiteCreamy}}>
-              Reviews here
-            </DGText>
             <Favorites
               style={{
                 // alignSelf: 'center',
@@ -129,12 +145,8 @@ const DraggableItem = (props: iProps) => {
   )
 }
 const styles = StyleSheet.create({
-  tileStoreHoursIcon: {
-    // marginRight: 2
-    // marginLeft: 10
-  },
   tileStoreHoursText: {
-    fontSize: scaledSize(12, {maxDiff: 1}),
+    fontSize: scaledSize(14, {maxDiff: 1}),
     color: Styles.colors.textWhiteCreamy
   }
 })
