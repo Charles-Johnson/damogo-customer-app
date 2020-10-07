@@ -8,8 +8,8 @@ import {
   View
 } from 'react-native'
 
-import Follow from '../../assets/svgs/follow.svg'
-import FollowFill from '../../assets/svgs/follow-fill.svg'
+import Follow from 'src/components/svg/Follow'
+import FollowFill from 'src/components/svg/FollowFill'
 import Styles from '../config/Styles'
 import Config from '../config/Config'
 import Analytics from 'appcenter-analytics'
@@ -25,6 +25,7 @@ type Props = {
   onDraggableItem?: boolean
   onComplete?: () => void
   simpleWord?: boolean
+  fill?: string
 }
 
 type State = {favorite: boolean; num_favorites: number}
@@ -103,9 +104,9 @@ export default class Favorites extends React.Component<Props, State> {
         {this.props.onDraggableItem ? (
           <View style={styles.wrapperDraggable}>
             {this.isFavorite() ? (
-              <FollowFill height={35} width={35} />
+              <FollowFill height={35} width={35} fill={this.props.fill} />
             ) : (
-              <Follow height={35} width={35} />
+              <Follow height={35} width={35} fill={this.props.fill} />
             )}
             <DGText style={styles.textDraggable}>
               {this.props.store.num_favorites}
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   textDraggable: {
-    color: Styles.colors.redOrangeBright,
+    color: Styles.colors.textWhiteCreamy,
     fontSize: 18
   }
 })
