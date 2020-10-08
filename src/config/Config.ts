@@ -49,7 +49,7 @@ type AllAsyncKeys =
   | 'lang'
   | 'gps'
   | 'mute'
-  | 'filters'
+  | 'storeFilters'
   | 'news'
   | 'favoriteIds'
   | 'cartObject'
@@ -95,7 +95,7 @@ class Config {
   }
 
   // Used by AllStoresList and StoreMaps.
-  filters = ''
+  storeFilters = ''
 
   // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
   // TODO: change notifications, gps to notification_enable in other files
@@ -104,7 +104,7 @@ class Config {
     'lang',
     'gps',
     'mute',
-    'filters',
+    'storeFilters',
     'news',
     'favoriteIds',
     'cartObject'
@@ -126,7 +126,7 @@ class Config {
     StoreCategory.Grocery,
     StoreCategory.FarmProduce
   ]
-  // default filters for "reset" buttonandfor initializing config
+  // default storeFilters for "reset" buttonandfor initializing config
   // First luanch
   defaultFilters: StorageFilters = {
     storesEnabled: this.storesEnabled,
@@ -274,23 +274,23 @@ class Config {
           }
         }
         if (
-          this.filters === undefined ||
-          this.filters === null ||
-          this.filters === '' ||
-          (Object.entries(this.filters).length === 0 &&
-            this.filters.constructor === Object)
+          this.storeFilters === undefined ||
+          this.storeFilters === null ||
+          this.storeFilters === '' ||
+          (Object.entries(this.storeFilters).length === 0 &&
+            this.storeFilters.constructor === Object)
         ) {
           this.log(
             1,
-            'Config: InitializeConfig: filters NOT exists, filters: ',
-            this.filters
+            'Config: InitializeConfig: storeFilters NOT exists, storeFilters: ',
+            this.storeFilters
           )
-          this.setToStorage('filters', JSON.stringify(this.defaultFilters))
+          this.setToStorage('storeFilters', JSON.stringify(this.defaultFilters))
             .then(() => {
               this.log(
                 1,
-                'Config: InitializeConfig: defaultfilters: filters: ',
-                this.filters
+                'Config: InitializeConfig: defaultfilters: storeFilters: ',
+                this.storeFilters
               )
             })
             .catch(err => {
@@ -302,10 +302,10 @@ class Config {
         } else {
           let fullFilterList = {
             ...this.defaultFilters,
-            ...JSON.parse(this.filters)
+            ...JSON.parse(this.storeFilters)
           }
-          this.filters = JSON.stringify(fullFilterList)
-          this.log(1, 'Config: Initializing: filters: ', this.filters)
+          this.storeFilters = JSON.stringify(fullFilterList)
+          this.log(1, 'Config: Initializing: storeFilters: ', this.storeFilters)
         }
 
         Analytics.trackEvent('App launched, Logged In', {
@@ -773,9 +773,9 @@ class Config {
   }
 
   applyFilters = () => {
-    this.log(5, 'Config: applyFilters: this.filters: ', this.filters)
+    this.log(5, 'Config: applyFilters: this.storeFilters: ', this.storeFilters)
 
-    const filtersParsed = JSON.parse(this.filters)
+    const filtersParsed = JSON.parse(this.storeFilters)
     this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
 
     let listHasOffersKR: Store[] = []
@@ -891,9 +891,9 @@ class Config {
   }
   applyFiltersGL = (passedStores: StoreGL[]) => {
     let resultStores: StoreGL[] = []
-    this.log(5, 'Config: applyFilters: this.filters: ', this.filters)
+    this.log(5, 'Config: applyFilters: this.storeFilters: ', this.storeFilters)
 
-    const filtersParsed = JSON.parse(this.filters)
+    const filtersParsed = JSON.parse(this.storeFilters)
     this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
 
     let listHasOffersKR: StoreGL[] = []

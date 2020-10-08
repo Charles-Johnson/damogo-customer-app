@@ -111,21 +111,21 @@ class ApiConn {
    * Get all the stores and notify through _newOffersReceived
    * @param route get_stores
    * @param session_id Config.sessionToken
-   * @param params.filter JSON.parse(Config.filters)
+   * @param params.filter JSON.parse(Config.storeFilters)
    * @param params.search_entry Config.filterSearch
    */
   getStores = async () => {
     Config.log(3, 'ApiConn: getStores.')
 
     let filterObj = {}
-    if (Config.filters !== '') {
+    if (Config.storeFilters !== '') {
       try {
-        filterObj = JSON.parse(Config.filters) // Converted back into an object for proper JSON format, without extra /'s
+        filterObj = JSON.parse(Config.storeFilters) // Converted back into an object for proper JSON format, without extra /'s
       } catch (err) {
         Config.log(
           1,
-          'ApiConn: getStores: JSON.parse: CATCH: Config.filters:',
-          Config.filters,
+          'ApiConn: getStores: JSON.parse: CATCH: Config.storeFilters:',
+          Config.storeFilters,
           'err:',
           err
         )

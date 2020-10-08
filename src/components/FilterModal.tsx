@@ -103,16 +103,20 @@ export default class FilterModal extends React.Component<Props, State> {
         )
       })
 
-    let filtersParsed = JSON.parse(Config.filters)
-    Config.log(5, 'FilterModal: componentDidMount: filters:', filtersParsed)
+    let filtersParsed = JSON.parse(Config.storeFilters)
+    Config.log(
+      5,
+      'FilterModal: componentDidMount: storeFilters:',
+      filtersParsed
+    )
     if (
-      Config.filters &&
+      Config.storeFilters &&
       filtersParsed !== null &&
       filtersParsed !== undefined
     ) {
       Config.log(
         1,
-        'FilterModal: ComponentDidMount: if exists(filters) = TRUE: Config.filters: ',
+        'FilterModal: ComponentDidMount: if exists(storeFilters) = TRUE: Config.storeFilters: ',
         filtersParsed
       )
 
@@ -167,13 +171,13 @@ export default class FilterModal extends React.Component<Props, State> {
       showOnlyHood: this.state.showOnlyHood
     }
 
-    Config.setToStorage('filters', JSON.stringify(newFiltersToAsync))
+    Config.setToStorage('storeFilters', JSON.stringify(newFiltersToAsync))
       .then(() => {
         let mergeObj = JSON.stringify({
           ...newFiltersToAsync,
           ...newFiltersToConfig
         })
-        Config.filters = mergeObj
+        Config.storeFilters = mergeObj
         Config.log(
           1,
           'FilterModal: modalClosing: SettedToStorage: ',
@@ -186,8 +190,8 @@ export default class FilterModal extends React.Component<Props, State> {
         )
         Config.log(
           1,
-          'FilterModal: modalClosing: FINAL VERSION: Config.filters: ',
-          Config.filters
+          'FilterModal: modalClosing: FINAL VERSION: Config.storeFilters: ',
+          Config.storeFilters
         )
       })
       .catch(error => {

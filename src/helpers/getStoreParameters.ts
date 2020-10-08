@@ -4,7 +4,7 @@ import Config, {StorageFilters} from 'src/config/Config'
 import {NearbyStoresQueryVariables} from 'src/apollo/generated'
 
 function getStoreParameters() {
-  const storeFilters = JSON.parse(Config.filters) as StorageFilters
+  const storeFilters = JSON.parse(Config.storeFilters) as StorageFilters
 
   const parameters: NearbyStoresQueryVariables['parameters'] = {
     appVersion: {

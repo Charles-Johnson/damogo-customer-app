@@ -536,7 +536,7 @@ export default (props: DamogoTabScreenProps<'StoresMap'>) => {
     refetch({
       parameters: {
         ...variables!.parameters,
-        storeCategories: JSON.parse(Config.filters).storesEnabled,
+        storeCategories: JSON.parse(Config.storeFilters).storesEnabled,
         search: Config.filterSearch
       }
     }).then(() => {

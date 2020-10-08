@@ -54,9 +54,9 @@ const AllStoresList = (props: Props) => {
     Config.log(
       5,
       'AllStoresList: closeFilter: filters:',
-      JSON.parse(Config.filters)
+      JSON.parse(Config.storeFilters)
     )
-    trackEvent('Filter closed', {Filters: Config.filters})
+    trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
 
     onRefresh()
