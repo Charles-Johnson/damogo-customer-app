@@ -2,6 +2,7 @@ import React from 'react'
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
 import Config, {StoreCartType} from 'src/config/Config'
+import Styles from 'src/config/Styles'
 import {Store, Offer} from 'src/damogo-models'
 import {StandardBuyFunc, KoreanBuyFunc} from './StoreCart'
 
@@ -15,7 +16,7 @@ type Props = {
   onKoreanBuy: KoreanBuyFunc
   store: Store
   offers: Offer[]
-  disabled?: boolean
+  farmDisabled?: boolean
 }
 const BuyButton = (props: Props) => {
   const {
@@ -28,12 +29,13 @@ const BuyButton = (props: Props) => {
     supTotal,
     hasItems,
     offers,
-    disabled
+    farmDisabled
   } = props
   const totalPrice = store.displayPrice(Config, supTotal) || ''
   const {bottom} = useSafeArea()
   const isSharer = store.store_type === 'SHAR' || false
   const buttonType = getButtonType(store, supTotal, hasItems)
+  const isDisabled = farmDisabled || !hasItems
 
   return (
     <View style={[styles.container, {paddingBottom: bottom}]}>
@@ -45,8 +47,8 @@ const BuyButton = (props: Props) => {
       </View>
       {buttonType === 'P' && (
         <TouchableOpacity
-          disabled={!hasItems || disabled}
-          style={styles.actionBtn}
+          disabled={isDisabled}
+          style={[styles.actionBtn, isDisabled && styles.actionBtnDisabled]}
           onPress={() => {
             const filteredCart = filterCart(storeCart, offers)
             reserveButtonPressed(filteredCart)
@@ -59,8 +61,8 @@ const BuyButton = (props: Props) => {
       {buttonType === 'I' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems || disabled}
-            style={styles.actionBtn}
+            disabled={isDisabled}
+            style={[styles.actionBtn, isDisabled && styles.actionBtnDisabled]}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
               onIndonesianBuy(filteredCart)
@@ -72,8 +74,8 @@ const BuyButton = (props: Props) => {
       {buttonType === 'K' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems || disabled}
-            style={styles.actionBtn}
+            disabled={isDisabled}
+            style={[styles.actionBtn, isDisabled && styles.actionBtnDisabled]}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
               onKoreanBuy(0, filteredCart)
@@ -84,8 +86,8 @@ const BuyButton = (props: Props) => {
           </TouchableOpacity>
           <View style={{width: 20}} />
           <TouchableOpacity
-            disabled={!hasItems || disabled}
-            style={styles.actionBtn}
+            disabled={isDisabled}
+            style={[styles.actionBtn, isDisabled && styles.actionBtnDisabled]}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
               onKoreanBuy(1, filteredCart)
@@ -99,8 +101,8 @@ const BuyButton = (props: Props) => {
       {buttonType === 'F' && (
         <View style={styles.koreanButtonsWrapper}>
           <TouchableOpacity
-            disabled={!hasItems || disabled}
-            style={styles.actionBtn}
+            disabled={isDisabled}
+            style={[styles.actionBtn, isDisabled && styles.actionBtnDisabled]}
             onPress={() => {
               const filteredCart = filterCart(storeCart, offers)
               onFreeItemsBuy(filteredCart)
@@ -164,6 +166,9 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     flex: 1,
     justifyContent: 'center'
+  },
+  actionBtnDisabled: {
+    backgroundColor: Styles.colors.iconInactive
   },
   totalAmountWrapper: {
     flexDirection: 'row',

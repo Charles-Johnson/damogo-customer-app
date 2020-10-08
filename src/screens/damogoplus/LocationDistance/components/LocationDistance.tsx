@@ -1,5 +1,5 @@
 import React, {useState} from 'react'
-import {View, StyleSheet, TouchableOpacity} from 'react-native'
+import {View, StyleSheet} from 'react-native'
 import Header from 'src/components/Header'
 import {LocationDistanceNavigation} from '../LocationDistanceScreen'
 import Styles from 'src/config/Styles'
@@ -11,12 +11,14 @@ import DamogoSlider from 'src/components/DamogoSlider'
 import Home from 'src/components/svg/Home'
 import Ladder from 'assets/svgs/ladder.svg'
 import Config from 'src/config/Config'
+import ActionButton from 'src/components/damogoplus/ActionButton'
 
 export type FilterButtonType =
   | 'Terbaru'
   | 'Terdekat'
   | 'Termurah'
   | 'Terfavorit'
+
 type Props = {
   navigation: LocationDistanceNavigation
 }
@@ -69,18 +71,9 @@ const LocationDistance = (props: Props) => {
         </View>
       </View>
       <View style={[styles.actioBtnWrapper, {paddingBottom}]}>
-        <TouchableOpacity style={[styles.actioBtn, styles.actioBtnReset]}>
-          <DGText style={[styles.actioBtnText, {color: '#15B9FF'}]}>
-            Reset
-          </DGText>
-        </TouchableOpacity>
+        <ActionButton title="Reset" onPress={() => {}} type="outlined" />
         <View style={{width: 10}} />
-        <TouchableOpacity
-          style={[styles.actioBtn, styles.actioBtnWrapperSubmit]}>
-          <DGText style={[styles.actioBtnText, {color: '#FFF'}]}>
-            Terapkan
-          </DGText>
-        </TouchableOpacity>
+        <ActionButton title="Terapkan" onPress={() => {}} type="solid" />
       </View>
     </View>
   )
@@ -103,20 +96,5 @@ const styles = StyleSheet.create({
     paddingTop: 15,
     backgroundColor: '#FFF',
     paddingHorizontal: 10
-  },
-  actioBtn: {
-    paddingVertical: 15,
-    flex: 1,
-    borderRadius: 3
-  },
-  actioBtnReset: {
-    borderColor: '#15B9FF',
-    borderWidth: 1
-  },
-  actioBtnWrapperSubmit: {backgroundColor: '#15B9FF'},
-  actioBtnText: {
-    textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: 18
   }
 })

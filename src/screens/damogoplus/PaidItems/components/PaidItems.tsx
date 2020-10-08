@@ -9,11 +9,12 @@ import ItemsCategory, {CategoryObject} from 'src/components/ItemsCategory'
 import Cosmetic from 'assets/svgs/cat-cosmetic.svg'
 import Education from 'assets/svgs/cat-education.svg'
 import Electronic from 'assets/svgs/cat-electronic.svg'
-import Forniture from 'assets/svgs/cat-forniture.svg'
+import Forniture from 'assets/svgs/cat-furniture.svg'
 import ItemsFlatlist from 'src/components/ItemsFlatlist'
-import {FakeDataObject, FreeItemsScreenNavigation} from '../PaidItemsScreen'
+import {FreeItemsScreenNavigation} from '../PaidItemsScreen'
 import SearchIcon from 'src/components/svg/SearchIcon'
 import FoodNonfoodSelect from 'src/components/FoodNonfoodSelect'
+import {FakeDataObject} from '../../FreeItems/data/fakeData'
 
 const categories: CategoryObject[] = [
   {

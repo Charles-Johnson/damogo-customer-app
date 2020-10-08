@@ -11,17 +11,11 @@ import {
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import FBCollage from 'react-native-fb-collage'
-
 import RNPickerSelect from 'react-native-picker-select'
-
-// import DGSlider from './common/DGSlider'
-
 import {UnitOptions, SimpleKey} from 'src/config/Lang'
 import {WeeklySchedule, displayScheduledTime} from 'src/damogo-models/Store'
 import QRModal from 'src/components/QRModal'
-
 import {Receipt} from 'src/damogo-models'
-
 import Styles from 'src/config/Styles'
 import Config, {Notification} from 'src/config/Config'
 import Header from 'src/components/Header'
@@ -30,29 +24,14 @@ import DGText from 'src/components/DGText'
 import DGButton from 'src/components/DGButton'
 import NotificationModal from 'src/components/NotificationModal'
 // import RatingModal from 'src/components/RatingModal'
-
 import Offer from 'src/damogo-models/OfferDetails'
-
 import ApiConn from 'src/services/ApiConn'
-// import DGSlider from 'src/common/DGSlider'
-import {MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
-import {RouteProp} from '@react-navigation/native'
+import {MainStackScreenProps} from 'src/navigation'
 import {StoreSummary} from 'src/damogo-models/StoreSummary'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import {displayDiscount} from 'src/utils/displayDiscount'
 
-type Props = {
-  navigation: OfferDetailNavigation
-  route: OfferDetailRoute
-}
-
-type OfferDetailRoute = RouteProp<MainStackParamList, 'OfferDetail'>
-
-type OfferDetailNavigation = StackNavigationProp<
-  MainStackParamList,
-  'OfferDetail'
->
+type Props = MainStackScreenProps<'OfferDetail'>
 
 type State = {
   offer_qty: number

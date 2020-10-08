@@ -1,15 +1,10 @@
 import React from 'react'
 import LocationDistance from './components/LocationDistance'
-import {MainStackParamList} from 'src/navigation'
-import {StackNavigationProp} from '@react-navigation/stack'
+import {MainStackScreenProps} from 'src/navigation'
 
-export type LocationDistanceNavigation = StackNavigationProp<
-  MainStackParamList,
-  'AboutDamogo'
->
-type Props = {
-  navigation: LocationDistanceNavigation
-}
+export type LocationDistanceNavigation = Props['navigation']
+type Props = MainStackScreenProps<'LocationDistance'>
+
 const LocationDistanceScreen = ({navigation}: Props) => {
   return <LocationDistance navigation={navigation} />
 }

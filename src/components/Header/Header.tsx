@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, StyleProp, StyleSheet, TextStyle} from 'react-native'
+import {View, StyleProp, StyleSheet, TextStyle, ViewStyle} from 'react-native'
 
 import Styles from 'src/config/Styles'
 import DGText from '../DGText'
@@ -26,6 +26,7 @@ const Header = <
     | undefined
   title?: string
   titleStyle?: StyleProp<TextStyle>
+  containerStyle?: StyleProp<ViewStyle>
   addUnderHeader?: JSX.Element
   navigation: T extends string
     ? NavigationProp<{[k in U]: object}, U>
@@ -107,7 +108,8 @@ const Header = <
           ...Styles.common.dropShadow,
           paddingTop,
           backgroundColor
-        }
+        },
+        props.containerStyle
       ]}>
       <View style={styles.rowContainer}>
         {leftIcon}

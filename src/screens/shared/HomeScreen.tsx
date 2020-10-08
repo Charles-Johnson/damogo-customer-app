@@ -1,27 +1,21 @@
 import React from 'react'
 import {View, StyleSheet, FlatList, Image} from 'react-native'
 import {TouchableOpacity, ScrollView} from 'react-native-gesture-handler'
-import {StackNavigationProp} from '@react-navigation/stack'
 
-import {MainStackParamList} from 'src/navigation'
+import {MainStackScreenProps} from 'src/navigation'
 import {useSafeArea} from 'react-native-safe-area-context'
-
-import Config from '../../config/Config'
-import Styles from '../../config/Styles'
 
 import DGHomeScreenMessage from 'src/components/DGHomeScreenMessage'
 import DGCard from 'src/components/DGCard'
 import DGText from 'src/components/DGText'
 import DGNews from 'src/components/DGNews'
-import Bell from '../../../assets/svgs/bell.svg'
-import NewForum from '../../../assets/svgs/new-forum.svg'
+import Bell from 'assets/svgs/bell.svg'
+import NewForum from 'assets/svgs/new-forum.svg'
 import {ComingSoon} from 'src/components/DGComingSoon'
+import Config from 'src/config/Config'
+import Styles from 'src/config/Styles'
 
-type HomeScreenNavProp = StackNavigationProp<MainStackParamList, 'HomeScreen'>
-
-type Props = {
-  navigation: HomeScreenNavProp
-}
+type Props = MainStackScreenProps<'HomeScreen'>
 
 const dummyData = [
   {

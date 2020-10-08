@@ -1,9 +1,6 @@
 import React, {useEffect} from 'react'
-import {RouteProp, NavigationContainer} from '@react-navigation/native'
-import {
-  createStackNavigator,
-  StackNavigationProp
-} from '@react-navigation/stack'
+import {NavigationContainer} from '@react-navigation/native'
+import {createStackNavigator} from '@react-navigation/stack'
 
 // For MainStack
 import Splash from 'src/screens/shared/SplashScreen'
@@ -36,30 +33,12 @@ import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
 import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
-// import {StatusBar} from 'react-native'
-
-type MainStackRoute =
-  | 'Splash'
-  | 'Carousel'
-  | 'Login'
-  | 'Signup'
-  | 'DamogoNav'
-  | 'HomeScreen'
-  | 'StoreOffers'
-  | 'StoreCartScreen'
-  | 'OfferDetail'
-  | 'DGFirstData'
-  | 'LocationDistance'
-  | 'LinkPhone'
-
-interface StackScreenProps<R extends MainStackRoute> {
-  navigation: StackNavigationProp<MainStackParamList, R>
-  route: RouteProp<MainStackParamList, R>
-}
+import {MainStackScreenProps, MainStackRoute} from './screenProps'
+import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
 
 const withNotifications = <R extends MainStackRoute>(
-  component: (props: StackScreenProps<R>) => JSX.Element
-) => (props: StackScreenProps<R>) => {
+  component: (props: MainStackScreenProps<R>) => JSX.Element
+) => (props: MainStackScreenProps<R>) => {
   useEffect(() => {
     Notifications.startListeners(props.navigation)
     return () => {
@@ -133,6 +112,9 @@ export type MainStackParamList = {
     type: 1 | 0
   }
   LocationDistance: {}
+  ShareItemsScreen: {
+    itemType: 'FOOD' | 'NONFOOD'
+  }
   SideDrawer: {}
   Profile: {name: string}
   Settings: {}
@@ -173,6 +155,7 @@ const RootNavgation = () => {
       <MainStack.Screen name="HowToUse" component={HowToUse} />
       <MainStack.Screen name="Faq" component={Faq} />
       <MainStack.Screen name="AboutDamogo" component={AboutDamogo} />
+      <MainStack.Screen name="ShareItemsScreen" component={ShareItemsScreen} />
       <MainStack.Screen
         name="LocationDistance"
         component={LocationDistanceScreen}
