@@ -2,15 +2,12 @@
 import React from 'react'
 import {
   StyleSheet,
-  TouchableOpacity,
   View,
   Text,
   Dimensions,
   Platform,
   Alert,
   BackHandler,
-  ActivityIndicator,
-  KeyboardAvoidingView,
   FlatList,
   Image
 } from 'react-native'
@@ -35,7 +32,6 @@ import DGDraggableView from '../../shared/DraggableMenu/DGDraggableView'
 import LocateMe from '../../shared/LocateMe'
 import DraggableItem from './components/DraggableItem'
 import {Region} from 'react-native-maps'
-import {transform} from '@babel/core'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -46,10 +42,10 @@ const KOREA_INDONESIA_LON_DELTA = KOREA_INDONESIA_DELTA * ASPECT_RATIO
 // const ZOOMED_LATITUDE_DELTA = 0.001;
 const ZOOMED_LATITUDE_DELTA = 0.001 // zomm level when the user clicks my location button
 const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
-const MAX_LATITUDE_DELTA = 0.00000001 // zomm level when the user clicks on store
-const MAX_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
+// const MAX_LATITUDE_DELTA = 0.00000001 // zomm level when the user clicks on store
+// const MAX_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
-const ITEM_WIDTH = 200
+// const ITEM_WIDTH = 200
 
 const emptyRiceBowl = (size: number = 20) => (
   <Svg width={size} height={size} viewBox="0 0 151.842 143.115">

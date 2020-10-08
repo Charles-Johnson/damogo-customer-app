@@ -6,8 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity
 } from 'react-native'
-import {Store} from 'src/damogo-models'
-import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
+import {Pin} from 'react-native-maps-super-cluster'
 import {View} from 'react-native'
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'

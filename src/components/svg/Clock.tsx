@@ -1,5 +1,5 @@
 import React from 'react'
-import {Svg, G, Path, SvgProps} from 'react-native-svg'
+import {Svg, Path, SvgProps} from 'react-native-svg'
 
 const Clock = (props: SvgProps) => (
   <Svg width="15" height="15" viewBox="0 0 15 15">

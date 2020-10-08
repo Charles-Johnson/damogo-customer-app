@@ -5,8 +5,6 @@ import {
   Dimensions,
   Alert,
   TouchableOpacity,
-  KeyboardAvoidingView,
-  Platform,
   Keyboard,
   Animated
 } from 'react-native'
@@ -32,7 +30,6 @@ import MapPin from 'assets/svgs/map-pin.svg'
 import MapPinEllipse from 'assets/svgs/map-pin-ellipse.svg'
 
 import Geolocation from 'react-native-geolocation-service'
-import {useSafeArea} from 'react-native-safe-area-context'
 import BottomSafeArea from 'src/components/BottomSafeArea'
 import LocateMe from 'src/screens/shared/LocateMe'
 

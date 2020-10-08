@@ -1,20 +1,15 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {Children} from 'react'
+import React from 'react'
 import {
   View,
-  FlatList,
   Dimensions,
-  Animated,
   LayoutAnimation,
   Platform,
   UIManager,
   Keyboard,
   KeyboardEvent
 } from 'react-native'
-import {Store} from 'src/damogo-models'
 import Styles from 'src/config/Styles'
-import Config from 'src/config/Config'
-import DGText from 'src/damogo-ui/DGText'
 const {width, height} = Dimensions.get('window')
 import {useSafeArea} from 'react-native-safe-area-context'
 
@@ -24,9 +19,9 @@ interface iProps {
   children: JSX.Element
 }
 
-const HIDDEN_MENU_VALUE = 0
+// const HIDDEN_MENU_VALUE = 0
 const FEW_STORES_MENU = height / 4
-const MORE_STORES_MENU = height / 2
+// const MORE_STORES_MENU = height / 2
 
 if (
   Platform.OS === 'android' &&
@@ -36,7 +31,7 @@ if (
 }
 
 const DGDraggableView = ({showMenu, renderMylocation, children}: iProps) => {
-  const [menuHeight] = React.useState(new Animated.Value(HIDDEN_MENU_VALUE))
+  // const [menuHeight] = React.useState(new Animated.Value(HIDDEN_MENU_VALUE))
   const [keyboardHeight, setKeyboardHeight] = React.useState(0)
   const {bottom: paddingBottom} = useSafeArea()
   const majorVersion = parseInt(Platform.Version.toString(), 10)
