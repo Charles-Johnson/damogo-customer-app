@@ -18,8 +18,7 @@ const OfferReceiptContainer = (props: Props) => {
 
   const [displayNotify, setDisplayNotify] = useState(false)
   const [displayRating, setDisplayRating] = useState(
-    false
-    // () => navigationParams.action === 'REVIEW'
+    () => navigationParams.action === 'REVIEW'
   )
   const [displayQR, setDisplayQR] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
