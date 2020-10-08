@@ -1,7 +1,6 @@
-import {WeeklySchedule} from 'src/damogo-models/Store'
-import {TimeOfDay, ZeroToSix} from 'src/damogo-models/utils'
-
 declare module 'react-native-maps-super-cluster' {
+  import {WeeklySchedule} from 'src/damogo-models/Store'
+  import {TimeOfDay, ZeroToSix} from 'src/damogo-models/utils'
   type Region = {
     latitude: number
     longitude: number
