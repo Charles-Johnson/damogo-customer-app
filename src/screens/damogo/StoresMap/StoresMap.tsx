@@ -606,6 +606,8 @@ export default class StoreMap extends React.Component<Props, State> {
             renderCluster={this.renderCluster}
             initialRegion={this.state.region}
             showsUserLocation={true}
+            rotateEnabled={false}
+            pitchEnabled={false}
             onMapReady={() => {
               if (!this.removeFocusListener) {
                 this.removeFocusListener = this.props.navigation.addListener(
