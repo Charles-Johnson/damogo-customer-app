@@ -276,7 +276,7 @@ export default class StoreMap extends React.Component<Props, State> {
     Config.log(3, 'StoresMap: generatePoints.')
     const allPoints: Pin[] = Config.allOffers.map((thisItem, index) => ({
       itemIdx: index,
-      id: thisItem.store_id,
+      store_id: thisItem.store_id,
       name: Config.i18nName(thisItem.store_name),
       type: thisItem.store_type,
       numOffers: thisItem.offerInfo.offer_qty,
@@ -316,7 +316,7 @@ export default class StoreMap extends React.Component<Props, State> {
     Config.log(5, 'StoresMap: markerClick: pin', pin)
 
     this.setState({
-      focusedItem: pin.id,
+      focusedItem: pin.store_id,
       refreshToggle: !this.state.refreshToggle
     })
   }
@@ -435,9 +435,9 @@ export default class StoreMap extends React.Component<Props, State> {
       : Config.images.bowlIcon
     return (
       <Marker
-        key={pin.id}
+        key={pin.store_id}
         ref={ref => {
-          this.referenceObject[pin.id.toString()] = ref
+          this.referenceObject[pin.store_id.toString()] = ref
         }}
         coordinate={pin.location}
         tracksViewChanges={false}
@@ -446,14 +446,18 @@ export default class StoreMap extends React.Component<Props, State> {
           if (Platform.OS === 'ios') {
             return
           } else {
-            this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
+            this.props.navigation.navigate('StoreOffers', {
+              store_id: pin.store_id
+            })
           }
         }}>
         {thisIcon}
         <Callout
           tooltip
           onPress={() => {
-            this.props.navigation.navigate('StoreOffers', {store_id: pin.id})
+            this.props.navigation.navigate('StoreOffers', {
+              store_id: pin.store_id
+            })
           }}>
           <View
             style={{
@@ -592,7 +596,7 @@ export default class StoreMap extends React.Component<Props, State> {
         ) : null}
         <View style={[Styles.common.mainBody, styles.mainBody]}>
           <ClusteredMapView
-            ref={(ref: MapView) => {
+            ref={(ref: Map) => {
               this.map = ref
             }}
             provider={'google'}
@@ -641,14 +645,16 @@ export default class StoreMap extends React.Component<Props, State> {
             <FlatList
               data={this.state.menuStores}
               keyExtractor={
-                (item: Pin, index: number) => `${item.id}_menu_${index}` // w/o index doesnt work
+                (item: Pin, index: number) => `${item.store_id}_menu_${index}` // w/o index doesnt work
               }
+              //@ts-ignore
               renderItem={(item: Pin) => (
                 <DraggableItem
                   item={item}
                   onPress={() => {
                     this.props.navigation.navigate('StoreOffers', {
-                      store_id: item.item.properties.item.id
+                      //@ts-ignore
+                      store_id: item.item.properties.item.store_id
                     })
                   }}
                 />

@@ -23,8 +23,9 @@ interface iProps {
   onPress: () => void
 }
 const DraggableItem = (props: iProps) => {
-  console.log(props)
+  //@ts-ignore
   let thisItem = props.item.item.properties.item
+  console.log(thisItem)
   const tilePic = thisItem.image_path
     ? {uri: Config.apiUrl + thisItem.image_path}
     : Config.images.noFoodPic

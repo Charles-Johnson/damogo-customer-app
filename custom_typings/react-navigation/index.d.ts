@@ -17,7 +17,7 @@ declare module 'react-native-maps-super-cluster' {
   type LatLng = {latitude: number; longitude: number}
   export type Pin = {
     numOffers: number
-    id: number
+    store_id: number
     name: string
     location: LatLng
     store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR' | 'FARM'
@@ -45,6 +45,10 @@ declare module 'react-native-maps-super-cluster' {
     ) => JSX.Element
     initialRegion: Region
     showsUserLocation: boolean
+    rotateEnabled: boolean
+    pitchEnabled: boolean
+    maxZoomLevel: number
+    onRegionChangeComplete?: (region: Region, data: Pin[]) => void
     onMapReady?: () => void
   }) => JSX.Element
   export default ClusteredMapView
