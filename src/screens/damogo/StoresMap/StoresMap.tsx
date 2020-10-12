@@ -22,7 +22,7 @@ import FilterModal from 'src/components/FilterModal'
 import ApiConn from 'src/services/ApiConn'
 
 import BackIcon from 'assets/svgs/back.svg'
-import MapView, {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
+import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
