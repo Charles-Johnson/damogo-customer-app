@@ -30,20 +30,26 @@ declare module 'react-native-maps-super-cluster' {
   }
 
   //will be used later
-  export type PinGL = {
-    numOffers: number
-    id: number
-    name: string
-    location: LatLng
-    store_type:
-      | 'RESTAURANT'
-      | 'COFFEE_SHOP'
-      | 'BAKERY'
-      | 'GROCERY'
-      | 'SHARER'
-      | 'FARM_PRODUCE'
-      | 'UNKNOWN'
-  }
+  // export type Pin = {
+  //   numOffers: number
+  //   id: number
+  //   name: string
+  //   location: LatLng
+  //   store_type:
+  //     | 'RESTAURANT'
+  //     | 'COFFEE_SHOP'
+  //     | 'BAKERY'
+  //     | 'GROCERY'
+  //     | 'SHARER'
+  //     | 'FARM_PRODUCE'
+  //     | 'UNKNOWN'
+  //   image_path: string | null | undefined
+  //   logo_path: string | null | undefined
+  //   // open_hours: WeeklySchedule
+  //   open_days: boolean[]
+  //   // last_order_time: TimeOfDay | null
+  //   num_favorites: number
+  // }
   const ClusteredMapView: (props: {
     ref: (ref: Map) => void
     provider: 'google'

@@ -13,4 +13,10 @@ fragment StoreMapFields on Store {
   availableOfferStats {
     count
   }
+  images {
+    logo
+    background
+  }
+  openDays
+  favoriteCount
 }
