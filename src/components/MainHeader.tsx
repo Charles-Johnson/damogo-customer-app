@@ -27,6 +27,7 @@ type Props = {
   left?: 'search' | 'filter'
   right?: 'search' | 'filter'
   goBack: () => void
+  goToMap?: () => void
   onChangeText?: (str: string) => void
   onEndEditing?: () => void
   onFilterPress?: () => void
@@ -40,7 +41,8 @@ const MainHeader = (props: Props) => {
     leftIcon,
     rightIcon,
     onFilterPress,
-    goBack
+    goBack,
+    goToMap
   } = props
   const {top: paddingTop} = useSafeArea()
   return (
@@ -54,11 +56,11 @@ const MainHeader = (props: Props) => {
             <Home />
           </TouchableOpacity>
           <View style={styles.navSection}>
-            <TouchableOpacity style={styles.navSectionRow}>
+            <TouchableOpacity style={styles.navSectionRow} onPress={goToMap}>
               <LocationIcon fill="#FFF" />
               <DGText style={[styles.navText]}> Location</DGText>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.navSectionRow}>
+            <TouchableOpacity style={styles.navSectionRow} onPress={goToMap}>
               <DGText style={styles.navText}>Kec. Mertoyudan, Magelang</DGText>
               <Arrow style={styles.arrowIconStyle} />
             </TouchableOpacity>

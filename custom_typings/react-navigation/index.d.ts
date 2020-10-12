@@ -1,4 +1,6 @@
 declare module 'react-native-maps-super-cluster' {
+  import {WeeklySchedule} from 'src/damogo-models/Store'
+  import {TimeOfDay, ZeroToSix} from 'src/damogo-models/utils'
   type Region = {
     latitude: number
     longitude: number
@@ -14,6 +16,21 @@ declare module 'react-native-maps-super-cluster' {
   }
   type LatLng = {latitude: number; longitude: number}
   export type Pin = {
+    numOffers: number
+    store_id: number
+    name: string
+    location: LatLng
+    store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR' | 'FARM'
+    image_path: string | null
+    logo_path: string | null
+    open_hours: WeeklySchedule
+    open_days: ZeroToSix[]
+    last_order_time: TimeOfDay | null
+    num_favorites: number
+  }
+
+  //will be used later
+  export type PinGL = {
     numOffers: number
     id: number
     name: string
@@ -38,11 +55,16 @@ declare module 'react-native-maps-super-cluster' {
         clusterId: string
         coordinate: LatLng
         pointCount: number
+        numOffers: number
       },
       onPress?: ((event: any) => void) | undefined
     ) => JSX.Element
     initialRegion: Region
     showsUserLocation: boolean
+    rotateEnabled: boolean
+    pitchEnabled: boolean
+    maxZoomLevel: number
+    onRegionChangeComplete?: (region: Region, data: Pin[]) => void
     onMapReady?: () => void
   }) => JSX.Element
   export default ClusteredMapView
