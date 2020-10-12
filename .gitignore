@@ -32,7 +32,12 @@ local.properties
 
 # node.js
 #
-node_modules
+node_modules/*
+!node_modules/supercluster/dist/supercluster.js
+!node_modules/supercluster/index.js
+!node_modules/react-native-maps-super-cluster/ClusteredMapView.js
+!node_modules/react-native-maps-super-cluster/ClusterMarker.js
+!node_modules/react-native-maps-super-cluster/util.js
 npm-debug.log
 yarn-error.log
 

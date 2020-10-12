@@ -499,6 +499,9 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   newVersionAvailable: 'A new version is available.',
   updateText: 'Update',
   skipText: 'Skip',
+  locateMe: 'Find my current location',
+  currentLocation: '',
+  damogoPlusMapTitle: 'Set location distance',
   justMissedPickup: 'You just missed the pickup time'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
@@ -991,6 +994,9 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   newVersionAvailable: '새로운 버전이 업데이트 되었습니다.',
   updateText: '업데이트',
   skipText: '건너뛰기',
+  locateMe: '나의 현재 위치 찾기',
+  currentLocation: '',
+  damogoPlusMapTitle: '거리 설정하기',
   justMissedPickup: '방금 전에 픽업 시간을 막 놓쳤어요.'
 }
 
@@ -1502,6 +1508,9 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   newVersionAvailable: 'Versi baru telah tersedia',
   updateText: 'Update',
   skipText: 'Lewati',
+  locateMe: 'Lokasi saya saat ini',
+  currentLocation: 'Lokasi saat ini',
+  damogoPlusMapTitle: 'Atur Jarak Lokasi',
   justMissedPickup: 'Yah, waktu pengambilan item sudah terlewat 😞'
 }
 const lang: {
@@ -2141,6 +2150,9 @@ export type SimpleKey =
   | 'newVersionAvailable'
   | 'updateText'
   | 'skipText'
+  | 'locateMe'
+  | 'currentLocation'
+  | 'damogoPlusMapTitle'
   | 'justMissedPickup'
 
 export type ArrayKey =

@@ -810,9 +810,6 @@ class OfferDetail extends React.Component<Props, State> {
     const offer = this.offer
     const receipts = this.receipts
     const isBrowse = this.navigationParams.type === 'BROWSE'
-    if (isBrowse) {
-      console.log('navigationParams ', this.navigationParams)
-    }
     let headerName = ''
     let bodyView = null
     // let ratingScore = 0
