@@ -1,2 +1,2 @@
-import StoresMapScreen from './StoresMapScreen'
-export default StoresMapScreen
+import StoresMap from './StoresMap'
+export default StoresMap

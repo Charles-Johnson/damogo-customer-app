@@ -3,7 +3,7 @@ import {useRegionalStoresQuery} from 'src/apollo/generated'
 import Config from 'src/config/Config'
 import getStoreParameters from 'src/helpers/getStoreParameters'
 import {DamogoTabScreenProps} from 'src/navigation'
-import StoresMap, {region} from './StoresMap'
+import StoresMap, {region} from './components/StoresMapGL'
 
 function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
   console.log('map screen')

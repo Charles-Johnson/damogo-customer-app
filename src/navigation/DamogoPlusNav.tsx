@@ -6,6 +6,7 @@ import FreeItemsScreen from 'src/screens/damogoplus/FreeItems'
 import PaidItemsScreen from 'src/screens/damogoplus/PaidItems'
 import MessagesScreen from 'src/screens/damogoplus/Messages'
 import ItemsListScreen from 'src/screens/damogoplus/ItemsList'
+import DGPMapScreen from 'src/screens/damogoplus/DGPMap'
 
 import MyTabBar from './components/DamogoPlusCustomNav'
 
@@ -14,6 +15,7 @@ export type DamogoPlusTabNavParamList = {
   PaidItemsScreen: {}
   MessagesScreen: {}
   ItemsListScreen: {}
+  DGPMapScreen: {}
   ShareItemsIcon: {}
 }
 
@@ -26,6 +28,13 @@ const DamogoPlusNav = () => (
     <TabNav.Screen name="ShareItemsIcon" component={() => null} />
     <TabNav.Screen name="MessagesScreen" component={MessagesScreen} />
     <TabNav.Screen name="ItemsListScreen" component={ItemsListScreen} />
+    <TabNav.Screen
+      name="DGPMapScreen"
+      component={DGPMapScreen}
+      options={{
+        tabBarVisible: false
+      }}
+    />
   </TabNav.Navigator>
 )
 export default DamogoPlusNav

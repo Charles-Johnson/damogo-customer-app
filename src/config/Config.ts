@@ -148,6 +148,7 @@ class Config {
   newStoreId = 0
   lat = 0
   lon = 0
+  address = ''
   granted: boolean = false
   deviceToken = ''
   filterSearch = ''
