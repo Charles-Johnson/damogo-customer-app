@@ -10,13 +10,13 @@ import {Pin} from 'react-native-maps-super-cluster'
 import {View} from 'react-native'
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'
-import Favorites from 'src/components/FavouritesGL'
+import Favorites from 'src/components/Favourites'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
 import Clock from 'src/components/svg/Clock'
 import KnifeSpoon from 'src/components/svg/KnifeSpoon'
+import {displayScheduledTime} from 'src/damogo-models/Store'
 import Styles from 'src/config/Styles'
 import Star from 'assets/svgs/star-yellow.svg'
-import {displayOpeningTime} from 'src/helpers'
 
 interface iProps {
   item: Pin
@@ -24,7 +24,7 @@ interface iProps {
 }
 const DraggableItem = (props: iProps) => {
   //@ts-ignore
-  let thisItem: Pin = props.item.item.properties.item
+  let thisItem = props.item.item.properties.item
   console.log(thisItem)
   const tilePic = thisItem.image_path
     ? {uri: Config.apiUrl + thisItem.image_path}
@@ -93,9 +93,10 @@ const DraggableItem = (props: iProps) => {
                 />
                 <DGText style={styles.tileStoreHoursText}>
                   {thisItem.numOffers > 0 ? (
-                    displayOpeningTime(
-                      thisItem.nextPickupTime,
-                      thisItem.category
+                    displayScheduledTime(
+                      thisItem.open_hours,
+                      Config,
+                      thisItem.last_order_time
                     )
                   ) : (
                     <></>
