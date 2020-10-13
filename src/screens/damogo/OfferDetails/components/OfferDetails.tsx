@@ -3,7 +3,6 @@ import {StyleSheet, View, ScrollView, Dimensions, TextStyle} from 'react-native'
 
 import Styles from 'src/config/Styles'
 import Header from 'src/components/Header'
-import {OfferFieldsFragment} from 'src/apollo/generated'
 import OfferDetailBody from './OfferDetailBody'
 import {OfferDetailBrowseParams} from 'src/navigation'
 import {OfferDetailNavigation} from '../OfferDetailsScreen'
@@ -11,22 +10,17 @@ const fullWidth = Dimensions.get('window').width //full width
 
 type Props = {
   refreshToggle: boolean
-  loading: boolean
-  error: any
+  // loading: boolean
+  // error: any
   navigation: OfferDetailNavigation
   navigationParams: OfferDetailBrowseParams
-  offer: OfferFieldsFragment
-  refetch: () => {}
+  // offer: OfferFieldsFragment
+  // refetch: () => void
   setRefreshToggle(b: boolean | ((b: boolean) => boolean)): void
 }
 const OfferDetails = (props: Props) => {
-  const {
-    refreshToggle,
-    setRefreshToggle,
-    offer,
-    navigationParams,
-    navigation
-  } = props
+  const {refreshToggle, setRefreshToggle, navigationParams, navigation} = props
+  const {offer} = navigationParams
 
   return (
     <View style={Styles.common.mainContainer}>

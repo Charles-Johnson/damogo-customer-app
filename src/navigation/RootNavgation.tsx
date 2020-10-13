@@ -38,7 +38,7 @@ import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreO
 
 export type OfferDetailBrowseParams = {
   type: 'BROWSE'
-  product_id: number
+  offer: OfferFieldsFragment
   getCartCount: () => number
   store: StoreAllFieldsFragment
   refreshStoreOffers: () => void
