@@ -8,7 +8,7 @@ import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
 import {useNearbyStoresQuery} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
-import getStoreParameters from 'src/helpers/getStoreParameters'
+import {getStoreParameters} from 'src/helpers'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
