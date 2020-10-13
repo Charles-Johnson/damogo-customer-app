@@ -8,6 +8,7 @@ import {toStr} from 'src/utils/stringUtils'
 import moment from 'moment-timezone'
 require('moment/locale/ko.js') // `import`ing doesn't work
 require('moment/locale/id.js')
+
 class StoreMethods {
   store: StoreMainFieldsFragment | StoreAllFieldsFragment
   constructor(store: StoreMainFieldsFragment | StoreAllFieldsFragment) {
@@ -75,10 +76,3 @@ class StoreMethods {
   }
 }
 export default StoreMethods
-
-// function getPickTime(minutes: number, seconds: number): string {
-//   const mins = get2D(minutes)
-//   const secs = get2D(seconds)
-
-//   return `${mins}:${secs}`
-// }

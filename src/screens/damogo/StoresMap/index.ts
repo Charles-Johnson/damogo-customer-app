@@ -1,2 +1,2 @@
-import StoresMap from './StoresMap'
-export default StoresMap
+import StoresMapContainer from './StoresMapContainer'
+export default StoresMapContainer

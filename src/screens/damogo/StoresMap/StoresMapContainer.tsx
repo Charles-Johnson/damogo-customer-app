@@ -1,7 +1,7 @@
 import React from 'react'
 import {useRegionalStoresQuery} from 'src/apollo/generated'
 import Config from 'src/config/Config'
-import getStoreParameters from 'src/helpers/getStoreParameters'
+import {getStoreParameters} from 'src/helpers'
 import {DamogoTabScreenProps} from 'src/navigation'
 import StoresMap, {region} from './components/StoresMapGL'
 

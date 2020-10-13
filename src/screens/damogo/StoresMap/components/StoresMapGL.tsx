@@ -1,5 +1,4 @@
 /* eslint-disable react-native/no-inline-styles */
-//@ts-nocheck temporarily
 import React from 'react'
 import {
   StyleSheet,
@@ -34,7 +33,7 @@ import LocateMe from 'src/screens/shared/LocateMe'
 import DraggableItem from './DraggableItem'
 import {Region} from 'react-native-maps'
 import {StoreMapFieldsFragment} from 'src/apollo/generated'
-import displayStoreName from 'src/helpers/displayStoreName'
+import {displayStoreName} from 'src/helpers'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -315,11 +314,14 @@ export default class StoreMap extends React.Component<Props, State> {
       store_type: thisItem.category,
       image_path: thisItem.images.background,
       logo_path: thisItem.images.logo,
-      // open_hours: thisItem.open_hours,
       open_days: thisItem.openDays,
-      // last_order_time: thisItem.last_order_time,
-      num_favorites: thisItem.favoriteCount,
-      location: thisItem.location
+      favoriteCount: thisItem.favoriteCount,
+      location: thisItem.location,
+      nextPickupTime:
+        (thisItem.availableOfferStats &&
+          thisItem.availableOfferStats.nextPickupTime) ||
+        null,
+      category: thisItem.category
     }))
     this.setState({pins: allPoints})
   }

@@ -12,6 +12,14 @@ fragment StoreMapFields on Store {
   }
   availableOfferStats {
     count
+    cheapestPrice {
+       original
+       sale
+    }
+    nextPickupTime {
+      start
+      end 
+    }
   }
   images {
     logo
