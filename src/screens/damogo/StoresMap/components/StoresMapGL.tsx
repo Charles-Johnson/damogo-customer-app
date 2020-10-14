@@ -150,7 +150,7 @@ const offerNumberLabel = (numberOffers: number, fillColor: string) => (
 
 type Props = {
   stores: StoreMapFieldsFragment[]
-  refetch: (callback?: () => void) => void
+  refetch: (region: Region, callback?: () => void) => void
 } & DamogoTabScreenProps<'StoresMap'>
 
 type State = {
@@ -652,7 +652,8 @@ export default class StoreMap extends React.Component<Props, State> {
               }
               this.moveToStoreWithCallout()
             }}
-            onRegionChangeComplete={(region: Region, data: Pin[]) => {
+            onRegionChangeComplete={(r: Region, data: Pin[]) => {
+              this.props.refetch(r)
               // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
               this.setState({
                 zoomLevel: Math.round(

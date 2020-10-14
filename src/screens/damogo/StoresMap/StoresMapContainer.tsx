@@ -4,6 +4,7 @@ import Config from 'src/config/Config'
 import {getStoreParameters} from 'src/helpers'
 import {DamogoTabScreenProps} from 'src/navigation'
 import StoresMap, {region} from './components/StoresMapGL'
+import {Region} from 'react-native-maps'
 
 function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
   console.log('map screen')
@@ -14,14 +15,17 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
       region: region
     }
   })
-  const refreshList = (onSuccess?: () => void) => {
+  console.log('data', data)
+  const refreshList = (region: Region, onSuccess?: () => void) => {
     refetch({
       parameters: {
         ...variables!.parameters,
         storeCategories: JSON.parse(Config.storeFilters).storesEnabled,
         search: Config.filterSearch
-      }
-    }).then(() => {
+      },
+      region
+    }).then(res => {
+      console.log('refresh result', res)
       onSuccess && onSuccess()
     })
   }
