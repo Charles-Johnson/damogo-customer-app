@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import {
   StyleSheet,
   View,
@@ -34,6 +34,7 @@ import {Region} from 'react-native-maps'
 import {StoreMapFieldsFragment} from 'src/apollo/generated'
 import {displayStoreName} from 'src/helpers'
 import {emptyRiceBowl, offerNumberLabel} from './svgComponents'
+import {useEffectDeep} from 'src/hooks/useEffectDeep'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -48,7 +49,7 @@ const ZOOMED_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 // const MAX_LONGITUDE_DELTA = ZOOMED_LATITUDE_DELTA * ASPECT_RATIO
 
 // const ITEM_WIDTH = 200
-export const region =
+export const reg =
   Config.lat && Config.lon
     ? {
         latitude: Config.lat, // user's location
@@ -68,55 +69,44 @@ type Props = {
   refetch: (region: Region, callback?: () => void) => void
 } & DamogoTabScreenProps<'StoresMap'>
 
-type State = {
-  region: Region
-  geolocationProcessing: boolean
-  refreshing: boolean
-  refreshToggle: boolean
-  pins: Pin[]
-  menuStores: Pin[]
-  filterVisible: boolean
-  focusedItem: number
-  zoomLevel: number | null
-}
+type BackHandlerType = {remove: () => void}
 
-export default class StoreMap extends React.Component<Props, State> {
-  state = {
-    region,
-    pins: [],
-    menuStores: [],
-    refreshing: false,
-    refreshToggle: false,
-    searchStr: '',
-    filterVisible: false,
-    focusedItem: 1,
-    geolocationProcessing: true,
-    zoomLevel: null
-  }
-  referenceObject: {[id: string]: Marker | null} = {}
-  locationWatcher: number | null = null
-  map: Map | null = null
-  granted = false
-  backHandler?: {remove: () => void}
-  timeOut?: number | undefined
-  removeFocusListener?: () => void
-  removeBlurListener = this.props.navigation.addListener('blur', () => {
+const StoreMap = (props: Props) => {
+  const [region] = useState<Region>(reg)
+  const [pins, setPins] = useState<Pin[]>([])
+  const [menuStores, setMenuStores] = useState<Pin[]>([])
+  const [, setRefreshing] = useState<boolean>(false)
+  const [refreshToggle, setRefreshToggle] = useState<boolean>(false)
+  const [filterVisible, setFilterVisible] = useState<boolean>(false)
+  const [, setFocusedItem] = useState<number>(1)
+  const [zoomLevel, setZoomLevel] = useState<number | null>(null)
+  const [geolocationProcessing, setGeolocationProcessing] = useState<boolean>(
+    true
+  )
+
+  const referenceObject: {[id: string]: Marker | null} = {}
+  const locationWatcher = useRef<number | null>(null)
+  const map = useRef<Map | null>(null)
+  const backHandler = useRef<BackHandlerType | null>()
+
+  let removeFocusListener: () => void
+  let removeBlurListener = props.navigation.addListener('blur', () => {
     Config.log(3, 'StoreMap: willBlur.')
-    if (this.locationWatcher !== null) {
-      Geolocation.clearWatch(this.locationWatcher)
+    if (locationWatcher.current !== null) {
+      Geolocation.clearWatch(locationWatcher.current)
       Geolocation.stopObserving()
-      this.locationWatcher = null
+      locationWatcher.current = null
     }
-    this.backHandler && this.backHandler.remove()
+    backHandler.current && backHandler.current.remove()
   })
 
-  handleBackPress = () => {
+  const handleBackPress = () => {
     if (Config.filterSearch) {
       Config.filterSearch = ''
-      this.refreshList()
+      refreshList()
       return true
     } else {
-      this.props.navigation.goBack()
+      props.navigation.goBack()
       return true
     }
   }
@@ -125,9 +115,9 @@ export default class StoreMap extends React.Component<Props, State> {
    * Calls Config.androidCheckOrRequest which revokes the permission request
    * and
    */
-  handleRequestAndWatch() {
+  function handleRequestAndWatch() {
     Config.androidCheckOrRequest().then(() => {
-      this.locationWatcher = Geolocation.watchPosition(
+      locationWatcher.current = Geolocation.watchPosition(
         position => {
           // Update the app's copies of the lat/lon.
           Config.lat = position.coords.latitude
@@ -138,7 +128,7 @@ export default class StoreMap extends React.Component<Props, State> {
             position.coords.latitude,
             position.coords.longitude
           )
-          this.setState({geolocationProcessing: false})
+          setGeolocationProcessing(false)
         },
         error => {
           Config.log(1, 'StoreMap: moveToUserPosition: CATCH:', error)
@@ -148,51 +138,61 @@ export default class StoreMap extends React.Component<Props, State> {
     })
   }
 
-  componentDidMount() {
+  function componentDidMount() {
     Config.log(3, 'StoreMap: componentDidMount.')
 
     // Listen for any changes in the templates list.
-    Config.addOffersUpdatedListener(this.offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-    this.handleRequestAndWatch()
-    Config.log(5, 'StoreMap: didFocus: locationWatcher:', this.locationWatcher)
-
-    this.generatePoints()
+    Config.addOffersUpdatedListener(offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
+    handleRequestAndWatch()
+    Config.log(
+      5,
+      'StoreMap: didFocus: locationWatcher.current:',
+      locationWatcher.current
+    )
   }
 
-  componentWillUnmount() {
+  function componentWillUnmount() {
     Config.log(3, 'StoreMap: componentWillUnmount.')
-    if (this.locationWatcher !== null) {
-      Geolocation.clearWatch(this.locationWatcher)
+    if (locationWatcher.current !== null) {
+      Geolocation.clearWatch(locationWatcher.current)
     }
 
-    this.backHandler && this.backHandler.remove()
-    this.removeBlurListener()
-    this.removeFocusListener && this.removeFocusListener()
+    backHandler.current && backHandler.current.remove()
+    removeBlurListener()
+    removeFocusListener && removeFocusListener()
 
-    Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
+    Config.removeOffersUpdatedListener(offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
   }
-
-  refreshList = () => {
+  useEffect(() => {
+    componentDidMount()
+    return () => {
+      componentWillUnmount()
+    }
+  }, [])
+  useEffectDeep(() => {
+    generatePoints()
+  }, [props.stores])
+  const refreshList = () => {
     Config.log(3, 'StoreMap: refreshList.')
 
-    this.setState({refreshing: true}) // Start the spinner!
+    setRefreshing(true) // Start the spinner!
 
     Config.filterSearch = Config.filterSearch.trim()
     ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
-  offersUpdatedHandler = () => {
+  const offersUpdatedHandler = () => {
     // Have to bind here, since the function reference has to be the same when adding and removing.
     Config.log(3, 'StoreMap: offersUpdatedHandler: handler: List updated.')
 
-    this.generatePoints()
-
-    this.setState({refreshToggle: !this.state.refreshToggle, refreshing: false}) // Stop the spinner! Refresh page with results!
+    generatePoints()
+    setRefreshToggle(!refreshToggle)
+    setRefreshing(false) // Stop the spinner! Refresh page with results!
   }
 
-  generatePoints = () => {
+  const generatePoints = () => {
     Config.log(3, 'StoresMap: generatePoints.')
-    const {stores} = this.props
+    const {stores} = props
     const allPoints: Pin[] = stores.map((thisItem, index) => ({
       itemIdx: index,
       id: thisItem.id,
@@ -214,52 +214,44 @@ export default class StoreMap extends React.Component<Props, State> {
         null,
       category: thisItem.category
     }))
-    this.setState({pins: allPoints})
+    setPins(allPoints)
   }
 
-  filterPressed = () => {
-    Config.log(3, 'StoresMap: filterPressed.')
-
-    this.setState({filterVisible: true})
-  }
-
-  closeFilter = () => {
+  const closeFilter = () => {
     Config.log(3, 'StoresMap: closeFilter.')
-    this.setState({filterVisible: false, refreshing: true})
+    setFilterVisible(false)
+    setRefreshing(true)
 
     Config.filterSearch = Config.filterSearch.trim()
     ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
-  markerClick(pin: Pin) {
+  function markerClick(pin: Pin) {
     Config.log(3, 'StoresMap: markerClick.')
     Config.log(5, 'StoresMap: markerClick: pin', pin)
 
-    this.setState({
-      focusedItem: pin.id,
-      refreshToggle: !this.state.refreshToggle
-    })
+    setFocusedItem(pin.id)
+    setRefreshToggle(!refreshToggle)
   }
-  viewabilityConfig = {itemVisiblePercentThreshold: 75}
 
-  moveToUserPosition() {
+  function moveToUserPosition() {
     const newRegion = {
       latitude: Config.lat,
       longitude: Config.lon,
       latitudeDelta: ZOOMED_LATITUDE_DELTA,
       longitudeDelta: ZOOMED_LONGITUDE_DELTA
     }
-    this.map && this.map.mapview.animateToRegion(newRegion, 500)
+    map.current && map.current.mapview.animateToRegion(newRegion, 500)
   }
 
-  moveToStoreWithCallout = () => {
+  const moveToStoreWithCallout = () => {
     if (
       Config.newLat !== 0 &&
       Config.newLon !== 0 &&
       Config.newStoreId !== 0 &&
-      this.map
+      map.current
     ) {
-      this.map.getMapRef().animateToRegion(
+      map.current.getMapRef().animateToRegion(
         {
           latitude: Config.newLat,
           longitude: Config.newLon,
@@ -269,7 +261,7 @@ export default class StoreMap extends React.Component<Props, State> {
         800
       )
       setTimeout(() => {
-        const markerRef = this.referenceObject[Config.newStoreId.toString()]
+        const markerRef = referenceObject[Config.newStoreId.toString()]
         markerRef && markerRef.showCallout()
         Config.newStoreId = 0 // cleaning pointer after showling callout
       }, 1200)
@@ -278,20 +270,20 @@ export default class StoreMap extends React.Component<Props, State> {
     }
   }
 
-  renderMyLocationButton() {
+  function renderMyLocationButton() {
     return (
       <LocateMe
         onPress={() => {
-          this.state.geolocationProcessing
-            ? this.handleRequestAndWatch() // in case user denied and wants to invoke request again.
-            : this.moveToUserPosition() // start watching user's position when he clicks the GPS button
+          geolocationProcessing
+            ? handleRequestAndWatch() // in case user denied and wants to invoke request again.
+            : moveToUserPosition() // start watching user's position when he clicks the GPS button
         }}
-        loading={this.state.geolocationProcessing}
+        loading={geolocationProcessing}
       />
     )
   }
 
-  renderCluster = (
+  const renderCluster = (
     cluster: {
       clusterId: string
       coordinate: LatLng
@@ -334,7 +326,7 @@ export default class StoreMap extends React.Component<Props, State> {
     )
   }
 
-  renderMarker = (pin: Pin) => {
+  const renderMarker = (pin: Pin) => {
     Config.log(5, 'StoresMap: renderMarker: pin:', pin)
     let thisIcon = null
     // if (pin.numOffers > 0) availOffersPin = styles.pinMarkerWrapperEnabled;
@@ -357,16 +349,16 @@ export default class StoreMap extends React.Component<Props, State> {
       <Marker
         key={pin.id}
         ref={ref => {
-          this.referenceObject[pin.id.toString()] = ref
+          referenceObject[pin.id.toString()] = ref
         }}
         coordinate={pin.location}
         tracksViewChanges={false}
-        onPress={() => this.markerClick(pin)}
+        onPress={() => markerClick(pin)}
         onCalloutPress={() => {
           if (Platform.OS === 'ios') {
             return
           } else {
-            this.props.navigation.navigate('StoreOffers', {
+            props.navigation.navigate('StoreOffers', {
               store_id: pin.id
             })
           }
@@ -375,7 +367,7 @@ export default class StoreMap extends React.Component<Props, State> {
         <Callout
           tooltip
           onPress={() => {
-            this.props.navigation.navigate('StoreOffers', {
+            props.navigation.navigate('StoreOffers', {
               store_id: pin.id
             })
           }}>
@@ -481,115 +473,108 @@ export default class StoreMap extends React.Component<Props, State> {
       </Marker>
     )
   }
-  render() {
-    return (
-      <View style={Styles.common.mainContainer}>
-        <HomeNavHeader
-          leftBack={true}
-          leftBackPressed={() => {
-            this.props.navigation.navigate('HomeScreen')
-          }}
-          leftIcon={<SearchIcon onPress={this.refreshList} />}
-          onChangeText={(inStr: string) => {
-            Config.filterSearch = inStr
-            this.setState({refreshToggle: !this.state.refreshToggle})
-            if (inStr === '') {
-              this.refreshList()
-            }
-          }}
-          onEndEditing={this.refreshList}
-          inputValue={Config.filterSearch}
-          rightIcon={
-            <FilterIcon
-              onPress={() => {
-                this.setState({filterVisible: true})
-              }}
-            />
+  return (
+    <View style={Styles.common.mainContainer}>
+      <HomeNavHeader
+        leftBack={true}
+        leftBackPressed={() => {
+          props.navigation.navigate('HomeScreen')
+        }}
+        leftIcon={<SearchIcon onPress={refreshList} />}
+        onChangeText={(inStr: string) => {
+          Config.filterSearch = inStr
+          setRefreshToggle(!refreshToggle)
+          if (inStr === '') {
+            refreshList()
           }
-        />
-        {this.state.filterVisible ? (
-          <FilterModal
-            onClose={() => {
-              this.closeFilter()
+        }}
+        onEndEditing={refreshList}
+        inputValue={Config.filterSearch}
+        rightIcon={
+          <FilterIcon
+            onPress={() => {
+              setFilterVisible(true)
             }}
           />
-        ) : null}
-        <View style={[Styles.common.mainBody, styles.mainBody]}>
-          <ClusteredMapView
-            ref={(ref: Map) => {
-              this.map = ref
-            }}
-            provider={'google'}
-            style={styles.mapWrapper}
-            data={this.state.pins}
-            renderMarker={this.renderMarker}
-            renderCluster={this.renderCluster}
-            initialRegion={this.state.region}
-            showsUserLocation={true}
-            rotateEnabled={false}
-            pitchEnabled={false}
-            onMapReady={() => {
-              if (!this.removeFocusListener) {
-                this.removeFocusListener = this.props.navigation.addListener(
-                  'focus',
-                  () => {
-                    this.moveToStoreWithCallout()
-                    this.backHandler = BackHandler.addEventListener(
-                      'hardwareBackPress',
-                      this.handleBackPress
-                    )
-                  }
-                )
-              }
-              this.moveToStoreWithCallout()
-            }}
-            onRegionChangeComplete={(r: Region, data: Pin[]) => {
-              this.props.refetch(r)
-              // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
-              this.setState({
-                zoomLevel: Math.round(
-                  Math.log(360 / region.longitudeDelta) / Math.LN2
-                ),
-                menuStores: data
-              })
-            }}
-            maxZoomLevel={19} // actually 18
+        }
+      />
+      {filterVisible ? (
+        <FilterModal
+          onClose={() => {
+            closeFilter()
+          }}
+        />
+      ) : null}
+      <View style={[Styles.common.mainBody, styles.mainBody]}>
+        <ClusteredMapView
+          ref={(ref: Map) => {
+            map.current = ref
+          }}
+          provider={'google'}
+          style={styles.mapWrapper}
+          data={pins}
+          renderMarker={renderMarker}
+          renderCluster={renderCluster}
+          initialRegion={region}
+          showsUserLocation={true}
+          rotateEnabled={false}
+          pitchEnabled={false}
+          onMapReady={() => {
+            if (!removeFocusListener) {
+              removeFocusListener = props.navigation.addListener(
+                'focus',
+                () => {
+                  moveToStoreWithCallout()
+                  backHandler.current = BackHandler.addEventListener(
+                    'hardwareBackPress',
+                    handleBackPress
+                  )
+                }
+              )
+            }
+            moveToStoreWithCallout()
+          }}
+          onRegionChangeComplete={(r: Region, data: Pin[]) => {
+            props.refetch(r)
+            // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
+            setZoomLevel(
+              Math.round(Math.log(360 / region.longitudeDelta) / Math.LN2)
+            ),
+              setMenuStores(data)
+          }}
+          maxZoomLevel={19} // actually 18
+        />
+      </View>
+      <DGDraggableView
+        showMenu={menuStores.length > 0 && zoomLevel! >= 18}
+        renderMylocation={() => renderMyLocationButton()}>
+        <View style={{flex: 1, marginHorizontal: 15}}>
+          <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
+          <FlatList
+            data={menuStores}
+            keyExtractor={
+              (item: Pin, index: number) => `${item.id}_menu_${index}` // w/o index doesnt work
+            }
+            //@ts-ignore
+            renderItem={(item: Pin) => (
+              <DraggableItem
+                item={item}
+                onPress={() => {
+                  props.navigation.navigate('StoreOffers', {
+                    //@ts-ignore
+                    store_id: item.item.properties.item.store_id
+                  })
+                }}
+              />
+            )}
           />
         </View>
-        <DGDraggableView
-          showMenu={
-            this.state.menuStores.length > 0 && this.state.zoomLevel! >= 18
-          }
-          renderMylocation={() => this.renderMyLocationButton()}>
-          <View style={{flex: 1, marginHorizontal: 15}}>
-            <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
-            <FlatList
-              data={this.state.menuStores}
-              keyExtractor={
-                (item: Pin, index: number) => `${item.id}_menu_${index}` // w/o index doesnt work
-              }
-              //@ts-ignore
-              renderItem={(item: Pin) => (
-                <DraggableItem
-                  item={item}
-                  onPress={() => {
-                    this.props.navigation.navigate('StoreOffers', {
-                      //@ts-ignore
-                      store_id: item.item.properties.item.store_id
-                    })
-                  }}
-                />
-              )}
-            />
-          </View>
-        </DGDraggableView>
-        {this.state.filterVisible ? (
-          <FilterModal onClose={this.closeFilter} />
-        ) : null}
-      </View>
-    )
-  }
+      </DGDraggableView>
+      {filterVisible ? <FilterModal onClose={closeFilter} /> : null}
+    </View>
+  )
 }
+export default StoreMap
 
 const styles = StyleSheet.create({
   mainBody: {
