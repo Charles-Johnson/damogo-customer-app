@@ -1,5 +1,6 @@
 import React from 'react'
 import {useRegionalStoresQuery} from 'src/apollo/generated'
+import LoadingPopup from 'src/components/LoadingPopup'
 import Config from 'src/config/Config'
 import {getStoreParameters} from 'src/helpers'
 import {DamogoTabScreenProps} from 'src/navigation'
@@ -29,11 +30,13 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
       onSuccess && onSuccess()
     })
   }
-  console.log('map data', data)
+  if (!data) {
+    return <LoadingPopup />
+  }
   return (
     <StoresMap
       {...props}
-      stores={(data && data.regionalStores) || []}
+      stores={data.regionalStores || []}
       refetch={refreshList}
     />
   )

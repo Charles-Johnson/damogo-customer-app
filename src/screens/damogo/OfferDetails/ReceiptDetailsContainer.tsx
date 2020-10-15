@@ -69,7 +69,9 @@ const OfferReceiptContainer = (props: Props) => {
       // First, close other dialog/modals.
       setDisplayNotify(false)
       setDisplayQR(false)
-      setDisplayRating(false)
+      // setDisplayRating(false)
+      // TODO discuss if we need to show rating modal if reciept screen changes to picked up status
+      setDisplayRating(data.type === 'PICKEDUP')
       getRecieptDetail()
     }
   }

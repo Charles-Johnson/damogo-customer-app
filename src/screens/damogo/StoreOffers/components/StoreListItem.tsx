@@ -85,7 +85,7 @@ const StoreListItem = (props: Props) => {
           props.navigation.navigate('OfferDetail', {
             type: 'BROWSE',
             getCartCount,
-            product_id: offer.productId,
+            offer: offer,
             store: store,
             refreshStoreOffers: () => refreshList(),
             navigateToCart: props.navigateToCart
