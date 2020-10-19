@@ -110,7 +110,7 @@ const AllStoresList = (props: Props) => {
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={false}
               onEndReached={onLoadMore}
-              onEndReachedThreshold={0.1}
+              onEndReachedThreshold={0.5}
             />
           </>
         )}
@@ -144,7 +144,15 @@ const styles = StyleSheet.create({
     bottom: 15,
     right: 15,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1
+    },
+    shadowOpacity: 0.19,
+    shadowRadius: 8.3,
+    elevation: 8
   },
   floatButtonIcon: {
     fontFamily: Styles.fonts.awesomeSolid,

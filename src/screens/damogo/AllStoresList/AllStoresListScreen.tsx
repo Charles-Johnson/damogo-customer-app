@@ -34,7 +34,7 @@ const AllStoresListScreen = (props: Props) => {
     variables: {
       parameters: getStoreParameters(),
       pagination: {
-        first: 5,
+        first: 8,
         after: 0
       }
     },
