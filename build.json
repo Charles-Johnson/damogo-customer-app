@@ -4,5 +4,7 @@
         "major": "2",
         "minor": "2",
         "maintenance": "3"
-    }
+    },
+    "server": "staging",
+    "test_release": true
 }

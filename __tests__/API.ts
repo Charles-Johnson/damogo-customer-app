@@ -7,13 +7,23 @@ import {
   testableGetStoreById
 } from '../src/services/TestableApiConn'
 import {Store, StoreOffersType} from '../src/damogo-models'
-import {envConfig} from '../src/config/envConfig'
+import {
+  envConfigLocal,
+  envConfigProduction,
+  envConfigStaging
+} from '../src/config/envConfig'
+import {server} from '../build.json'
 
 const apiConfig: APIConfig = {
   log: (_level: number, ..._args: any[]) => {},
   lat: 0,
   lon: 0,
-  apiUrl: envConfig.apiUrl
+  apiUrl:
+    server === 'production'
+      ? envConfigProduction.apiUrl
+      : server === 'staging'
+      ? envConfigStaging.apiUrl
+      : envConfigLocal.apiUrl
 }
 
 describe('Typechecking backend APIs', () => {
