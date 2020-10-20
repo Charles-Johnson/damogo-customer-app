@@ -18,8 +18,6 @@ import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
 
-import ApiConn from 'src/services/ApiConn'
-
 import BackIcon from 'assets/svgs/back.svg'
 import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
 import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
@@ -34,7 +32,6 @@ import {Region} from 'react-native-maps'
 import {StoreMapFieldsFragment} from 'src/apollo/generated'
 import {displayStoreName} from 'src/helpers'
 import {emptyRiceBowl, offerNumberLabel} from './svgComponents'
-import {useEffectDeep} from 'src/hooks/useEffectDeep'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -66,7 +63,7 @@ export const reg =
 
 type Props = {
   stores: StoreMapFieldsFragment[]
-  refetch: (region: Region, callback?: () => void) => void
+  refreshList: (region?: Region, callback?: () => void) => void
 } & DamogoTabScreenProps<'StoresMap'>
 
 type BackHandlerType = {remove: () => void}
@@ -75,7 +72,6 @@ const StoreMap = (props: Props) => {
   const [region] = useState<Region>(reg)
   const [pins, setPins] = useState<Pin[]>([])
   const [menuStores, setMenuStores] = useState<Pin[]>([])
-  const [, setRefreshing] = useState<boolean>(false)
   const [refreshToggle, setRefreshToggle] = useState<boolean>(false)
   const [filterVisible, setFilterVisible] = useState<boolean>(false)
   const [, setFocusedItem] = useState<number>(1)
@@ -88,6 +84,7 @@ const StoreMap = (props: Props) => {
   const locationWatcher = useRef<number | null>(null)
   const map = useRef<Map | null>(null)
   const backHandler = useRef<BackHandlerType | null>()
+  const {refreshList} = props
 
   let removeFocusListener: () => void
   let removeBlurListener = props.navigation.addListener('blur', () => {
@@ -169,17 +166,10 @@ const StoreMap = (props: Props) => {
       componentWillUnmount()
     }
   }, [])
-  useEffectDeep(() => {
+  useEffect(() => {
+    console.log('props.stores', props.stores)
     generatePoints()
   }, [props.stores])
-  const refreshList = () => {
-    Config.log(3, 'StoreMap: refreshList.')
-
-    setRefreshing(true) // Start the spinner!
-
-    Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores() // Get new list of uploads from the API server!
-  }
 
   const offersUpdatedHandler = () => {
     // Have to bind here, since the function reference has to be the same when adding and removing.
@@ -187,7 +177,6 @@ const StoreMap = (props: Props) => {
 
     generatePoints()
     setRefreshToggle(!refreshToggle)
-    setRefreshing(false) // Stop the spinner! Refresh page with results!
   }
 
   const generatePoints = () => {
@@ -220,10 +209,10 @@ const StoreMap = (props: Props) => {
   const closeFilter = () => {
     Config.log(3, 'StoresMap: closeFilter.')
     setFilterVisible(false)
-    setRefreshing(true)
 
     Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores() // Get new list of uploads from the API server!
+    refreshList()
+    // ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
   function markerClick(pin: Pin) {
@@ -480,7 +469,7 @@ const StoreMap = (props: Props) => {
         leftBackPressed={() => {
           props.navigation.navigate('HomeScreen')
         }}
-        leftIcon={<SearchIcon onPress={refreshList} />}
+        leftIcon={<SearchIcon onPress={() => refreshList()} />}
         onChangeText={(inStr: string) => {
           Config.filterSearch = inStr
           setRefreshToggle(!refreshToggle)
@@ -535,7 +524,7 @@ const StoreMap = (props: Props) => {
             moveToStoreWithCallout()
           }}
           onRegionChangeComplete={(r: Region, data: Pin[]) => {
-            props.refetch(r)
+            props.refreshList(r)
             // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
             setZoomLevel(
               Math.round(Math.log(360 / region.longitudeDelta) / Math.LN2)

@@ -14,14 +14,15 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
       region: reg
     }
   })
-  const refreshList = (region: Region, onSuccess?: () => void) => {
+  const refreshList = (region?: Region, onSuccess?: () => void) => {
+    Config.filterSearch = Config.filterSearch.trim()
     refetch({
       parameters: {
         ...variables!.parameters,
         storeCategories: JSON.parse(Config.storeFilters).storesEnabled,
         search: Config.filterSearch
       },
-      region
+      region: region || variables!.region
     }).then(res => {
       console.log('refetched stores', res)
       onSuccess && onSuccess()
@@ -32,7 +33,7 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
     <StoresMap
       {...props}
       stores={(data && data.regionalStores) || []}
-      refetch={refreshList}
+      refreshList={refreshList}
     />
   )
 }
