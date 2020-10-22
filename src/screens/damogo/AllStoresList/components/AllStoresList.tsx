@@ -9,8 +9,13 @@ import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
 import Covid19SafetyLink from 'src/damogo-ui/Covid19SafetyLink'
-import {View, FlatList, StyleSheet, ActivityIndicator} from 'react-native'
-import {TouchableOpacity} from 'react-native-gesture-handler'
+import {
+  View,
+  FlatList,
+  StyleSheet,
+  ActivityIndicator,
+  TouchableOpacity
+} from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
 import {StoreMainFieldsFragment} from 'src/apollo/generated'
@@ -43,6 +48,13 @@ const AllStoresList = (props: Props) => {
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
+  const scrollToTop = () => {
+    Config.log(3, 'AllStoresList: scrollToTop.')
+    flatListRef.current!.scrollToOffset({
+      animated: true,
+      offset: 0
+    })
+  }
   const filterPressed = () => {
     Config.log(3, 'AllStoresList: filterPressed.')
     trackEvent('Filter clicked')
@@ -112,6 +124,13 @@ const AllStoresList = (props: Props) => {
               onEndReached={onLoadMore}
               onEndReachedThreshold={0.5}
             />
+            {stores.length > 5 && (
+              <TouchableOpacity
+                style={styles.floatButton}
+                onPress={scrollToTop}>
+                <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
+              </TouchableOpacity>
+            )}
           </>
         )}
       </View>
@@ -142,7 +161,7 @@ const styles = StyleSheet.create({
     height: 45,
     borderRadius: 22.5,
     bottom: 15,
-    right: 15,
+    right: 20,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -152,7 +171,8 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.19,
     shadowRadius: 8.3,
-    elevation: 8
+    elevation: 8,
+    zIndex: 999999
   },
   floatButtonIcon: {
     fontFamily: Styles.fonts.awesomeSolid,
