@@ -6,7 +6,7 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {useNearbyStoresQuery} from 'src/apollo/generated'
+import {NearbyStoresQuery, useNearbyStoresQuery} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
 import {getStoreParameters} from 'src/helpers'
 
@@ -18,11 +18,15 @@ type Props = {
   navigation: AllStoresListNavigation
 }
 
+const FETCH_COUNT = 8
 const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
   const refetched = useRef<boolean>(false)
+  const hasNext = useRef(true)
+  const after = useRef(FETCH_COUNT)
+  const fetching = useRef(false)
   const {
     data,
     loading,
@@ -34,7 +38,7 @@ const AllStoresListScreen = (props: Props) => {
     variables: {
       parameters: getStoreParameters(),
       pagination: {
-        first: 8,
+        first: FETCH_COUNT,
         after: 0
       }
     },
@@ -86,17 +90,24 @@ const AllStoresListScreen = (props: Props) => {
       .catch(() => {})
   }
   const onLoadMore = () => {
-    if (!data || !data.nearbyStores.pageInfo.hasNextPage) {
+    if (!hasNext.current || fetching.current) {
       return
     }
-    const after = data.nearbyStores.pageInfo.endCursor
+    fetching.current = true
     fetchMore({
       variables: {
         parameters: variables!.parameters,
         pagination: {
-          after: after,
-          first: 5
+          after: after.current,
+          first: FETCH_COUNT
         }
+      }
+    }).then(res => {
+      if (res.data) {
+        const {nearbyStores} = res.data as NearbyStoresQuery
+        after.current = nearbyStores.pageInfo.endCursor
+        hasNext.current = nearbyStores.pageInfo.hasNextPage
+        fetching.current = false
       }
     })
   }
