@@ -9,6 +9,7 @@ import {StackNavigationProp} from '@react-navigation/stack'
 import {NearbyStoresQuery, useNearbyStoresQuery} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
 import {getStoreParameters} from 'src/helpers'
+import client from 'src/apollo/client'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
@@ -77,13 +78,23 @@ const AllStoresListScreen = (props: Props) => {
 
     setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
+    client.cache.reset()
     refetch({
       parameters: {
         ...variables!.parameters,
         search: Config.filterSearch
+      },
+      pagination: {
+        first: FETCH_COUNT,
+        after: 0
       }
     })
-      .then(() => {
+      .then(({data: _data}) => {
+        if (_data) {
+          const {nearbyStores} = _data
+          hasNext.current = nearbyStores.pageInfo.hasNextPage
+          after.current = nearbyStores.pageInfo.endCursor
+        }
         refetched.current = true
         Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
       })
