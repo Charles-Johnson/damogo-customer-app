@@ -139,7 +139,7 @@ const StoreMap = (props: Props) => {
     Config.log(3, 'StoreMap: componentDidMount.')
 
     // Listen for any changes in the templates list.
-    Config.addOffersUpdatedListener(offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
+    // Config.addOffersUpdatedListener(offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
     handleRequestAndWatch()
     Config.log(
       5,
@@ -158,7 +158,7 @@ const StoreMap = (props: Props) => {
     removeBlurListener()
     removeFocusListener && removeFocusListener()
 
-    Config.removeOffersUpdatedListener(offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
+    // Config.removeOffersUpdatedListener(offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
   }
   useEffect(() => {
     componentDidMount()
@@ -171,13 +171,13 @@ const StoreMap = (props: Props) => {
     generatePoints()
   }, [props.stores])
 
-  const offersUpdatedHandler = () => {
-    // Have to bind here, since the function reference has to be the same when adding and removing.
-    Config.log(3, 'StoreMap: offersUpdatedHandler: handler: List updated.')
+  // const offersUpdatedHandler = () => {
+  //   // Have to bind here, since the function reference has to be the same when adding and removing.
+  //   Config.log(3, 'StoreMap: offersUpdatedHandler: handler: List updated.')
 
-    generatePoints()
-    setRefreshToggle(!refreshToggle)
-  }
+  //   generatePoints()
+  //   setRefreshToggle(!refreshToggle)
+  // }
 
   const generatePoints = () => {
     Config.log(3, 'StoresMap: generatePoints.')
