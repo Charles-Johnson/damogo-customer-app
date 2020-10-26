@@ -30,12 +30,9 @@ export type StoreCartType = {
 export type CartsDictType = {
   [storeId: number]: StoreCartType
 }
-export type StorageFilters = {
+export type StoreFilters = {
   storesEnabled: StoreCategory[]
-  showFavoritesOnly: boolean
   showAvailableOnly: boolean
-  filterLocationByMe: boolean
-  showOnlyHood: string
 }
 
 // for example if cart = {34: {22: 4}}, then 34 is store id, 22 is product id and the count of that product
@@ -129,12 +126,9 @@ class Config {
   ]
   // default storeFilters for "reset" buttonandfor initializing config
   // First luanch
-  defaultFilters: StorageFilters = {
+  defaultFilters: StoreFilters = {
     storesEnabled: this.storesEnabled,
-    showFavoritesOnly: false,
-    showAvailableOnly: false,
-    filterLocationByMe: true,
-    showOnlyHood: ''
+    showAvailableOnly: false
   } as const
 
   // Set by Login and Splash, after reading from Profile API.
@@ -802,37 +796,36 @@ class Config {
         filterOut = true
       }
 
-      // Only include stores in the favorites list.
-      if (
-        !filterOut &&
-        filtersParsed.showFavoritesOnly &&
-        !this.allFavorites.includes(thisStore.store_id)
-      ) {
-        this.log(
-          5,
-          'this: applyFilters: Store NOT a favorite:',
-          thisStore.store_name,
-          thisStore.store_id
-        )
-        filterOut = true
-      }
+      // // Only include stores in the favorites list.
+      // if (
+      //   !filterOut &&
+      //   filtersParsed.showFavoritesOnly &&
+      //   !this.allFavorites.includes(thisStore.store_id)
+      // ) {
+      //   this.log(
+      //     5,
+      //     'this: applyFilters: Store NOT a favorite:',
+      //     thisStore.store_name,
+      //     thisStore.store_id
+      //   )
+      //   filterOut = true
+      // }
 
-      // Only include stores with the selected neighborhood.
-      if (
-        !filterOut &&
-        !filtersParsed.filterLocationByMe &&
-        filtersParsed.showOnlyHood !== '' &&
-        thisStore.all_neighborhoods &&
-        thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1
-      ) {
-        this.log(
-          5,
-          'this: applyFilters: Store NOT in selected neighborhood:',
-          thisStore.store_name,
-          thisStore.all_neighborhoods
-        )
-        filterOut = true
-      }
+      // // Only include stores with the selected neighborhood.
+      // if (
+      //   !filterOut &&
+      //   filtersParsed.showOnlyHood !== '' &&
+      //   thisStore.all_neighborhoods &&
+      //   thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1
+      // ) {
+      //   this.log(
+      //     5,
+      //     'this: applyFilters: Store NOT in selected neighborhood:',
+      //     thisStore.store_name,
+      //     thisStore.all_neighborhoods
+      //   )
+      //   filterOut = true
+      // }
 
       if (!filterOut) {
         thisStore.store_name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
@@ -890,117 +883,6 @@ class Config {
       // .sort((a, b) => a.distance - b.distance)
       // this.allOffers.sort((a: Store[], b: Store[]) => a[0].distance - b[0].distance)
     }
-  }
-  applyFiltersGL = (passedStores: StoreGL[]) => {
-    let resultStores: StoreGL[] = []
-    this.log(5, 'Config: applyFilters: this.storeFilters: ', this.storeFilters)
-
-    const filtersParsed = JSON.parse(this.storeFilters)
-    this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
-
-    let listHasOffersKR: StoreGL[] = []
-    let listHasOffersID: StoreGL[] = []
-    let listNoOffersKR: StoreGL[] = []
-    let listNoOffersID: StoreGL[] = []
-    for (let i = 0; i < passedStores.length; i++) {
-      let thisStore = passedStores[i]
-      let filterOut = false
-
-      // Only include stores in the favorites list.
-      if (
-        !filterOut &&
-        filtersParsed.showFavoritesOnly &&
-        !this.allFavorites.includes(thisStore.id)
-      ) {
-        this.log(
-          5,
-          'this: applyFilters: Store NOT a favorite:',
-          thisStore.name,
-          thisStore.id
-        )
-        filterOut = true
-      }
-
-      // Only include stores with the selected neighborhood.
-      if (
-        !filterOut &&
-        !filtersParsed.filterLocationByMe &&
-        filtersParsed.showOnlyHood !== '' &&
-        thisStore.neighborhoodIds &&
-        thisStore.neighborhoodIds.indexOf(filtersParsed.showOnlyHood) === -1
-      ) {
-        this.log(
-          5,
-          'this: applyFilters: Store NOT in selected neighborhood:',
-          thisStore.name,
-          thisStore.neighborhoodIds
-        )
-        filterOut = true
-      }
-
-      if (!filterOut) {
-        console.log('thisStore ', thisStore)
-        console.log(
-          'thisStore.availableOfferStats ',
-          thisStore.availableOfferStats
-        )
-        // thisStore.name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
-
-        if (thisStore.country.cca2 === 'KR') {
-          thisStore.availableOfferStats &&
-          thisStore.availableOfferStats.count > 0
-            ? listHasOffersKR.push(thisStore)
-            : listNoOffersKR.push(thisStore)
-        }
-        if (thisStore.country.cca2 === 'ID') {
-          thisStore.availableOfferStats &&
-          thisStore.availableOfferStats.count > 0
-            ? listHasOffersID.push(thisStore)
-            : listNoOffersID.push(thisStore)
-        }
-      }
-    }
-
-    listHasOffersKR.sort(this.storeDistanceSortGL) // Sorting by distance.
-    listHasOffersID.sort(this.storeDistanceSortGL) // Sorting by distance.
-    listNoOffersKR.sort(this.storeDistanceSortGL) // Sorting by distance.
-    listNoOffersID.sort(this.storeDistanceSortGL)
-
-    if (filtersParsed.showAvailableOnly) {
-      if (
-        listNoOffersID[0] &&
-        listNoOffersKR[0] &&
-        new StoreMethods(listNoOffersID[0]).getDistance() <
-          new StoreMethods(listNoOffersKR[0]).getDistance()
-      ) {
-        resultStores = [...listHasOffersID, ...listHasOffersKR]
-      } else {
-        resultStores = [...listHasOffersKR, ...listHasOffersID]
-      }
-      // resultStores.sort(this.storeDistanceSort) // this overrides the sort we made earlier
-    } else {
-      if (
-        listNoOffersID[0] &&
-        listNoOffersKR[0] &&
-        new StoreMethods(listNoOffersID[0]).getDistance() <
-          new StoreMethods(listNoOffersKR[0]).getDistance()
-      ) {
-        resultStores = [
-          ...listHasOffersID,
-          ...listNoOffersID,
-          ...listHasOffersKR,
-          ...listNoOffersKR
-        ]
-      } else {
-        resultStores = [
-          ...listHasOffersKR,
-          ...listNoOffersKR,
-          ...listHasOffersID,
-          ...listNoOffersID
-        ]
-      }
-    }
-    return resultStores
   }
 
   storeDistanceSort(a: Store, b: Store) {

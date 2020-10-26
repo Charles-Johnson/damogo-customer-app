@@ -73,15 +73,18 @@ const AllStoresListScreen = (props: Props) => {
     }
   }
 
-  const refreshList = () => {
+  const refreshList = (clearCache?: boolean) => {
     Config.log(3, 'AllStoresList: refreshList.')
 
     setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
-    client.cache.reset()
+    if (clearCache) {
+      console.log('clear cache')
+      client.cache.reset()
+    }
     refetch({
       parameters: {
-        ...variables!.parameters,
+        ...getStoreParameters(),
         search: Config.filterSearch
       },
       pagination: {
@@ -96,7 +99,7 @@ const AllStoresListScreen = (props: Props) => {
           after.current = nearbyStores.pageInfo.endCursor
         }
         refetched.current = true
-        Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
+        // Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
       })
       .catch(() => {})
   }
