@@ -43,7 +43,9 @@ const AllStoresListScreen = (props: Props) => {
         after: 0
       }
     },
-    notifyOnNetworkStatusChange: true
+    notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'network-only',
+    nextFetchPolicy: 'network-only'
   })
 
   useEffect(() => {
@@ -134,7 +136,8 @@ const AllStoresListScreen = (props: Props) => {
   }
 
   const {navigation} = props
-  const filteredStores = (data && data.nearbyStores.stores) || []
+  const filteredStores =
+    (data && data.nearbyStores && data.nearbyStores.stores) || []
 
   return (
     <AllStoresList

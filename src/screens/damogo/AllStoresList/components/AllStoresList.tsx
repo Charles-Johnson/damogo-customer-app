@@ -70,7 +70,9 @@ const AllStoresList = (props: Props) => {
     )
     trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-    onRefresh(clearCache)
+    if (clearCache) {
+      onRefresh(clearCache)
+    }
   }
 
   return (

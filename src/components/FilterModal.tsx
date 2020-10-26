@@ -22,7 +22,6 @@ import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
 import {StoreCategory} from 'src/apollo/generated'
-import {config} from 'process'
 
 type Props = {
   onClose: (clearCache?: boolean) => void
