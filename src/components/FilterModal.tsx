@@ -15,7 +15,7 @@ import {
 
 import Analytics from 'appcenter-analytics'
 import Styles from '../config/Styles'
-import Config from '../config/Config'
+import Config, {StoreFilters} from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/filter-icon.svg'
@@ -24,7 +24,7 @@ import ApiConn from 'src/services/ApiConn'
 import {StoreCategory} from 'src/apollo/generated'
 
 type Props = {
-  onClose: () => void
+  onClose: (clearCache?: boolean) => void
 }
 
 type State = {
@@ -32,10 +32,7 @@ type State = {
   pickup_start_time: '18:00'
   pickup_end_time: '22:00'
   storesEnabled: ReadonlyArray<StoreCategory>
-  showFavoritesOnly: boolean
   showAvailableOnly: boolean
-  filterLocationByMe: boolean
-  showOnlyHood: string
   toggleRefresh?: boolean
 }
 
@@ -64,6 +61,28 @@ export default class FilterModal extends React.Component<Props, State> {
     {label: 'Getting neighborhoods...', value: 0}
   ] // For the neighborhood picker.
 
+  hasFilterChanged() {
+    const {storesEnabled, showAvailableOnly} = this.state
+    const filtersInStorage = JSON.parse(Config.storeFilters) as StoreFilters
+
+    // just to be safe
+    if (!filtersInStorage) {
+      return true
+    }
+    if (showAvailableOnly !== filtersInStorage.showAvailableOnly) {
+      return true
+    }
+    if (storesEnabled.length !== filtersInStorage.storesEnabled.length) {
+      return true
+    }
+    let changed = false
+    storesEnabled.forEach((el, inx) => {
+      if (el !== filtersInStorage.storesEnabled[inx]) {
+        changed = true
+      }
+    })
+    return changed
+  }
   componentDidMount() {
     Config.log(3, 'FilterModal: componentDidMount.')
     // Fill the neighborhood picker, while the modal is loading/loaded.
@@ -160,23 +179,27 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   modalClosing() {
+    console.log('filters', Config.storeFilters)
+    if (!this.hasFilterChanged()) {
+      // if cache is cleared even if filter does not change, it is causing some bugs
+      return this.justCloseModal()
+    }
     const newFiltersToAsync = {
-      showFavoritesOnly: this.state.showFavoritesOnly,
       showAvailableOnly: this.state.showAvailableOnly
     }
 
     const newFiltersToConfig = {
-      storesEnabled: this.state.storesEnabled,
-      filterLocationByMe: this.state.filterLocationByMe,
-      showOnlyHood: this.state.showOnlyHood
+      storesEnabled: this.state.storesEnabled
     }
+    let mergeObj = JSON.stringify({
+      ...newFiltersToAsync,
+      ...newFiltersToConfig
+    })
 
+    console.log('mergeObj', mergeObj)
+    console.log('storeFilters', Config.storeFilters)
     Config.setToStorage('storeFilters', JSON.stringify(newFiltersToAsync))
       .then(() => {
-        let mergeObj = JSON.stringify({
-          ...newFiltersToAsync,
-          ...newFiltersToConfig
-        })
         Config.storeFilters = mergeObj
         Config.log(
           1,
@@ -201,10 +224,11 @@ export default class FilterModal extends React.Component<Props, State> {
         // this.setState({ refreshing: false, });
         Config.log(5, 'FilterModal: modalClosing: setToStorage: error:', error)
       })
-    this.props.onClose()
+    this.props.onClose(true)
   }
 
   justCloseModal() {
+    console.log('just close')
     this.props.onClose()
   }
 
@@ -296,7 +320,7 @@ export default class FilterModal extends React.Component<Props, State> {
                     </DGText>
                   </View>
                 </View>
-                <View
+                {/* <View
                   style={[
                     styles.modalSectionWrapper,
                     styles.modalLastSectionWrapper
@@ -328,7 +352,7 @@ export default class FilterModal extends React.Component<Props, State> {
                       {Config.i18n('filterModalShowClosestToMe')}
                     </DGText>
                   </TouchableOpacity>
-                </View>
+                </View> */}
               </View>
               <View style={styles.modalActionWrapper}>
                 <DGButton

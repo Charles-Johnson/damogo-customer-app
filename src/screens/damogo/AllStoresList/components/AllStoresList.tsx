@@ -29,7 +29,7 @@ type Props = {
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
   setRefreshToggle: (state: boolean) => void
-  onRefresh: () => void
+  onRefresh: (clearCache?: boolean) => void
   onLoadMore: () => void
   error: any
 }
@@ -61,7 +61,7 @@ const AllStoresList = (props: Props) => {
     setFilterVisible(true)
   }
 
-  const closeFilter = () => {
+  const closeFilter = (clearCache?: boolean) => {
     Config.log(3, 'AllStoresList: closeFilter.')
     Config.log(
       5,
@@ -70,8 +70,9 @@ const AllStoresList = (props: Props) => {
     )
     trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-
-    onRefresh()
+    if (clearCache) {
+      onRefresh(clearCache)
+    }
   }
 
   return (

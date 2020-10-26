@@ -4,12 +4,12 @@ require('moment/locale/ko.js') // `import`ing doesn't work
 require('moment/locale/id.js')
 import {toNumber} from 'src/utils/numberUtils'
 import {version} from 'src/../build.json'
-import Config, {StorageFilters} from 'src/config/Config'
+import Config, {StoreFilters} from 'src/config/Config'
 import {NearbyStoresQueryVariables} from 'src/apollo/generated'
 import {toArray} from 'src/utils'
 
 export const getStoreParameters = () => {
-  const storeFilters = JSON.parse(Config.storeFilters) as StorageFilters
+  const storeFilters = JSON.parse(Config.storeFilters) as StoreFilters
 
   const parameters: NearbyStoresQueryVariables['parameters'] = {
     appVersion: {

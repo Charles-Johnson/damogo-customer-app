@@ -43,7 +43,9 @@ const AllStoresListScreen = (props: Props) => {
         after: 0
       }
     },
-    notifyOnNetworkStatusChange: true
+    notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'network-only',
+    nextFetchPolicy: 'network-only'
   })
 
   useEffect(() => {
@@ -73,15 +75,18 @@ const AllStoresListScreen = (props: Props) => {
     }
   }
 
-  const refreshList = () => {
+  const refreshList = (clearCache?: boolean) => {
     Config.log(3, 'AllStoresList: refreshList.')
 
     setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
-    client.cache.reset()
+    if (clearCache) {
+      console.log('clear cache')
+      client.cache.reset()
+    }
     refetch({
       parameters: {
-        ...variables!.parameters,
+        ...getStoreParameters(),
         search: Config.filterSearch
       },
       pagination: {
@@ -96,7 +101,7 @@ const AllStoresListScreen = (props: Props) => {
           after.current = nearbyStores.pageInfo.endCursor
         }
         refetched.current = true
-        Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
+        // Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
       })
       .catch(() => {})
   }
@@ -131,7 +136,8 @@ const AllStoresListScreen = (props: Props) => {
   }
 
   const {navigation} = props
-  const filteredStores = (data && data.nearbyStores.stores) || []
+  const filteredStores =
+    (data && data.nearbyStores && data.nearbyStores.stores) || []
 
   return (
     <AllStoresList
