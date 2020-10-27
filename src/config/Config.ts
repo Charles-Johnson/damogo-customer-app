@@ -62,6 +62,7 @@ class Config {
   envConfig = {
     debug: 5,
     apiUrl: 'https://stagingapi.damogo.co.kr/',
+    graphQLUrl: 'https://api.damogo.co.kr/production/graphql',
     errorAlerts: true,
     paymentMode: 'SKIP',
     midtransSandbox: true
