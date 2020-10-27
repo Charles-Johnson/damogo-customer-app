@@ -35,7 +35,7 @@ import DGSubtitle from '../../components/DGSubtitle'
 const {height} = Dimensions.get('window')
 import {CommonActions} from '@react-navigation/native'
 import {RNFirebase} from 'react-native-firebase'
-import BuildConfig from '../../../build.json'
+// import BuildConfig from '../../../build.json'
 
 type Props = MainStackScreenProps<'Login'>
 

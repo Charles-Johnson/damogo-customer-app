@@ -4,6 +4,8 @@ import Config from 'src/config/Config'
 import {View, StyleSheet} from 'react-native'
 import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
 import StoreMethods from 'src/helpers/StoreMethods'
+import Styles from 'src/config/Styles'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 const Price = (props: {
   offer: OfferFieldsFragment
@@ -31,9 +33,19 @@ const Price = (props: {
 export default Price
 
 const styles = StyleSheet.create({
-  itemPricesWrapper: {},
+  itemPricesWrapper: {alignSelf: 'flex-end'},
   itemPriceRightWrapper: {},
-  itemPriceOriginal: {},
+  itemPriceOriginal: {
+    textAlign: 'right',
+    fontSize: scaledSize(14),
+    lineHeight: 14,
+    textDecorationLine: 'line-through',
+    textDecorationStyle: 'solid'
+  },
   itemPriceLeftWrapper: {},
-  itemPriceSale: {}
+  itemPriceSale: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: scaledSize(20),
+    color: Styles.colors.pricesColor
+  }
 })

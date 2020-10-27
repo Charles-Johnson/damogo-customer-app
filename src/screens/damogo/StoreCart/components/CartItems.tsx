@@ -193,7 +193,9 @@ const CartItems = ({
             <View style={styles.textContainer}>
               <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
               <TouchableOpacity
-                onPress={() => navigation.navigate('StoreOffers')}>
+                onPress={() =>
+                  navigation.navigate('StoreOffers', {store_id: store.id})
+                }>
                 <Text style={[styles.boldText, styles.addBtnText]}>
                   {Config.i18n('addMoreItems')}
                 </Text>
@@ -216,20 +218,18 @@ const CartItems = ({
               <>
                 <View style={styles.subTotal}>
                   <Text>{Config.i18n('adminFee')}</Text>
-                  <Text>{store.displayPrice(Config, ADMIN_FEE)}</Text>
+                  <Text>{storeMethods.displayPrice(ADMIN_FEE)}</Text>
                 </View>
                 <View style={styles.subTotal}>
                   <Text>{Config.i18n('subtotal')}</Text>
-                  <Text>
-                    {store.displayPrice(Config, supTotal + ADMIN_FEE)}
-                  </Text>
+                  <Text>{storeMethods.displayPrice(supTotal + ADMIN_FEE)}</Text>
                 </View>
               </>
             )}
             {!isSharer && !isFarm && (
               <View style={styles.subTotal}>
                 <Text>{Config.i18n('subtotal')}</Text>
-                <Text>{store.displayPrice(Config, supTotal)}</Text>
+                <Text>{storeMethods.displayPrice(supTotal)}</Text>
               </View>
             )}
           </View>
@@ -237,7 +237,7 @@ const CartItems = ({
             <View>
               <DGText style={styles.minimumOrderTxt}>
                 {Config.i18n('minimumOrder', [
-                  store.displayPrice(Config, Config.minimumOrder)
+                  storeMethods.displayPrice(Config.minimumOrder)
                 ])}
               </DGText>
             </View>
@@ -246,7 +246,6 @@ const CartItems = ({
             supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
             storeCart={storeCart}
             store={store}
-            offers={offers || []}
             farmDisabled={isFarm && supTotal < Config.minimumOrder}
             hasItems={
               Array.isArray(storeCartProducts) && storeCartProducts.length > 0
