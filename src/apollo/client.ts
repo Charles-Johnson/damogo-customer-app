@@ -1,6 +1,5 @@
 import {ApolloClient, InMemoryCache, createHttpLink, from} from '@apollo/client'
 import {NearbyStoresFieldsFragment} from 'src/apollo/generated'
-import {envConfig} from 'src/config/envConfig'
 
 import {onError} from '@apollo/client/link/error'
 import Config from 'src/config/Config'
@@ -21,7 +20,7 @@ const errorLink = onError(({graphQLErrors, networkError}) => {
 
 const link = from([
   errorLink,
-  createHttpLink({uri: Config.envConfig.graphQLUrl, useGETForQueries: true})
+  createHttpLink({uri: Config.graphQLUrl, useGETForQueries: true})
 ])
 
 const client = new ApolloClient({

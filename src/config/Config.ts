@@ -60,12 +60,12 @@ type AllAsyncKeys =
 
 class Config {
   envConfig = {
-    debug: 5,
-    apiUrl: 'https://stagingapi.damogo.co.kr/',
+    debug: 0,
+    apiUrl: 'https://damogoapi.damogo.co.kr/',
     graphQLUrl: 'https://api.damogo.co.kr/production/graphql',
-    errorAlerts: true,
-    paymentMode: 'SKIP',
-    midtransSandbox: true
+    errorAlerts: false,
+    paymentMode: 'PROD',
+    midtransSandbox: false
   }
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
   // Used by the ApiConn to point to the API server.
@@ -73,7 +73,7 @@ class Config {
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
   apiUrl = 'https://stagingapi.damogo.co.kr/'
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
-
+  graphQLUrl = 'https://api.damogo.co.kr/staging/graphql'
   customerServiceEmail = 'cs@damogo.co.kr'
 
   paymentSecretUuid = 'f3606d20-3355-11e9-b210-d663bd873d93'
@@ -307,7 +307,7 @@ class Config {
           Platform.OS === 'android'
             ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
             : this.envConfig.apiUrl
-
+        this.graphQLUrl = this.envConfig.graphQLUrl
         this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
         this.PAYMENT_MODE = this.envConfig.paymentMode
         this.midtransSandbox = this.envConfig.midtransSandbox
@@ -382,7 +382,7 @@ class Config {
       CodePush.restartApp()
     } else {
       throw new Error(
-        'This shouldnt be available on builds meant for production'
+        'changeEnvironment shouldnt be available on builds meant for production'
       )
     }
   }
