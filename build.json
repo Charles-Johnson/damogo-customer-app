@@ -2,9 +2,8 @@
     "version": {
         "status": "v",
         "major": "2",
-        "minor": "2",
-        "maintenance": "3"
+        "minor": "3",
+        "maintenance": "0"
     },
-    "server": "staging",
-    "test_release": true
+    "server": "staging"
 }

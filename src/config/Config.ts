@@ -11,8 +11,14 @@ import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
-import {envConfig, featureList} from './envConfig'
+import {
+  envConfigLocal,
+  envConfigProduction,
+  envConfigStaging,
+  featureList
+} from './envConfig'
 import firebase from 'react-native-firebase'
+import CodePush from 'react-native-code-push'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
   receipt_code?: string
@@ -40,13 +46,21 @@ type AllAsyncKeys =
   | 'news'
   | 'favoriteIds'
   | 'cartObject'
+  | 'environment'
 
 class Config {
+  envConfig = {
+    debug: 5,
+    apiUrl: 'https://stagingapi.damogo.co.kr/',
+    errorAlerts: true,
+    paymentMode: 'SKIP',
+    midtransSandbox: true
+  }
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
   // Used by the ApiConn to point to the API server.
   // apiUrl = "http://damogoapi.wcoding.com:8880/";
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
-  apiUrl = envConfig.apiUrl
+  apiUrl = 'https://stagingapi.damogo.co.kr/'
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
 
   customerServiceEmail = 'cs@damogo.co.kr'
@@ -58,7 +72,7 @@ class Config {
   // SHOW_ERROR_ALERTS = false;
 
   PAYMENT_MODE = 'TEST' // EDIT THIS VALUE IN build.json!
-
+  midtransSandbox = true
   // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
   UPLOAD_IMAGE_MAX_HEIGHT = 1200
   UPLOAD_IMAGE_MAX_WIDTH = 1200
@@ -95,7 +109,8 @@ class Config {
     'filters',
     'news',
     'favoriteIds',
-    'cartObject'
+    'cartObject',
+    'environment'
   ]
 
   profile?: Profile
@@ -106,6 +121,7 @@ class Config {
   news?: string
   favoriteIds: string = ''
   cartObject: string = ''
+  environment: string = ''
 
   // default filters for "reset" buttonandfor initializing config
   // First luanch
@@ -195,19 +211,6 @@ class Config {
           }
         })
     }
-
-    this.versionNum = `${BuildConfig.version.status}.${
-      BuildConfig.version.major
-    }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
-    this.LOG_LEVEL = envConfig.debug
-    this.apiUrl = envConfig.apiUrl
-    this.apiUrl =
-      Platform.OS === 'android'
-        ? envConfig.apiUrl.replace('localhost', '10.0.2.2')
-        : envConfig.apiUrl
-
-    this.SHOW_ERROR_ALERTS = envConfig.errorAlerts
-    this.PAYMENT_MODE = envConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
 
     // Geolocation.requestAuthorization()
@@ -230,6 +233,10 @@ class Config {
             }),
           {}
         )
+        if (BuildConfig.server === 'production') {
+          // remove the key on production
+          await AsyncStorage.removeItem('environment')
+        }
         if (this.LOG_LEVEL >= 5) {
           const allKeys = await AsyncStorage.getAllKeys()
           this.log(5, 'Config: initializeConfig: allKeys:', allKeys)
@@ -255,6 +262,40 @@ class Config {
             this[key] = results[i][1] || ''
           }
         }
+        // Initial values saved into envConfig, all other places should reuse values from Config
+        if (BuildConfig.server === 'production') {
+          this.envConfig = envConfigProduction
+        } else {
+          if (this.environment === '') {
+            this.envConfig =
+              BuildConfig.server === 'production'
+                ? envConfigProduction
+                : BuildConfig.server === 'staging'
+                ? envConfigStaging
+                : envConfigLocal
+          } else {
+            this.envConfig =
+              this.environment === 'production'
+                ? envConfigProduction
+                : this.environment === 'staging'
+                ? envConfigStaging
+                : envConfigLocal
+          }
+        }
+
+        this.versionNum = `${BuildConfig.version.status}.${
+          BuildConfig.version.major
+        }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
+        this.LOG_LEVEL = this.envConfig.debug
+        this.apiUrl = this.envConfig.apiUrl
+        this.apiUrl =
+          Platform.OS === 'android'
+            ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
+            : this.envConfig.apiUrl
+
+        this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
+        this.PAYMENT_MODE = this.envConfig.paymentMode
+        this.midtransSandbox = this.envConfig.midtransSandbox
         if (
           this.filters === undefined ||
           this.filters === null ||
@@ -301,7 +342,35 @@ class Config {
       }
     })
   }
+  changeEnvironment = () => {
+    if (BuildConfig.server !== 'production') {
+      if (this.envConfig === envConfigProduction) {
+        this.envConfig = envConfigStaging
+        this.setToStorage('environment', 'staging')
+      } else if (this.envConfig === envConfigStaging) {
+        this.envConfig = envConfigProduction
+        this.setToStorage('environment', 'production')
+      } else {
+        this.envConfig = envConfigStaging
+        this.setToStorage('environment', 'staging')
+      }
+      this.LOG_LEVEL = this.envConfig.debug
+      this.apiUrl = this.envConfig.apiUrl
+      this.apiUrl =
+        Platform.OS === 'android'
+          ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
+          : this.envConfig.apiUrl
 
+      this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
+      this.PAYMENT_MODE = this.envConfig.paymentMode
+      this.midtransSandbox = this.envConfig.midtransSandbox
+      CodePush.restartApp()
+    } else {
+      throw new Error(
+        'This shouldnt be available on builds meant for production'
+      )
+    }
+  }
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 

@@ -145,7 +145,8 @@ async function editBuildJson() {
                   major: majorVersion,
                   minor: minorVersion,
                   maintenance: maintenanceVersion
-                }
+                },
+                server: cliEnvironment
               },
               undefined,
               4

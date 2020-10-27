@@ -393,6 +393,7 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   salePrice: 'Sale Price',
   offerDetailDiscount: 'Discount',
   storeCart: 'Store Cart',
+  emptyCart: 'Your DamoGO Cart\nis empty',
   totalPrice: 'Total Price',
   orderSummary: 'Order summary',
   addMoreItems: 'Add more items',
@@ -888,6 +889,7 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   salePrice: '할인 금액',
   offerDetailDiscount: '할인율',
   storeCart: '장바구니',
+  emptyCart: '장바구니에 담긴 상품이 없습니다',
   totalPrice: '총 결제금액',
   orderSummary: '주문내역 요약',
   addMoreItems: '메뉴 추가하기',
@@ -1399,6 +1401,7 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   salePrice: 'Harga Diskon',
   offerDetailDiscount: 'Diskon',
   storeCart: 'Keranjang Pemesanan',
+  emptyCart: 'Keranjang belanja DamoGO kamu kosong',
   totalPrice: 'Total Pembayaran',
   orderSummary: 'Detail pemesanan',
   addMoreItems: 'Tambah pesanan',
@@ -2045,6 +2048,7 @@ export type SimpleKey =
   | 'salePrice'
   | 'offerDetailDiscount'
   | 'storeCart'
+  | 'emptyCart'
   | 'totalPrice'
   | 'orderSummary'
   | 'addMoreItems'

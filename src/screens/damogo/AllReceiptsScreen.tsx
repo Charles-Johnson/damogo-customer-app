@@ -191,7 +191,12 @@ export default class AllReceipts extends React.Component<Props, State> {
                     ? Config.i18n('free')
                     : thisItem[0].store.displayPrice(
                         Config,
-                        thisItem[0].sale_price * thisItem[0].offer_qty
+                        thisItem.reduce(
+                          (accumulator, currentVal) =>
+                            accumulator +
+                            currentVal.sale_price * currentVal.offer_qty,
+                          0
+                        )
                       )}
                 </DGText>
               </View>

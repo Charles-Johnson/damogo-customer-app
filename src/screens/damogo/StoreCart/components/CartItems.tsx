@@ -166,10 +166,12 @@ const CartItems = ({
   return (
     <ScrollView>
       <View />
-      <View style={styles.flexContainer}>
-        <View style={styles.container}>
+      {storeCartProducts.length <= 0 ? (
+        <>
           <View style={styles.textContainer}>
-            <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
+            <DGText style={[styles.boldText, {maxWidth: '60%'}]}>
+              {Config.i18n('emptyCart')}
+            </DGText>
             <TouchableOpacity
               onPress={() => navigation.navigate('StoreOffers')}>
               <Text style={[styles.boldText, styles.addBtnText]}>
@@ -177,59 +179,78 @@ const CartItems = ({
               </Text>
             </TouchableOpacity>
           </View>
-          {Array.isArray(storeCartProducts) &&
-            storeCartProducts.map(offer => renderItems(offer))}
-          {toArray(storeCartProductsSoldOut).length > 0 && (
-            <>
-              <View style={{marginTop: 20, marginLeft: 10, marginBottom: 5}}>
-                <Text>{Config.i18n('itemsBelowAreSoldOut')}</Text>
-              </View>
-              {storeCartProductsSoldOut.map(offer => renderItems(offer, true))}
-            </>
-          )}
-          {isFarm && (
-            <>
-              <View style={styles.subTotal}>
-                <Text>{Config.i18n('adminFee')}</Text>
-                <Text>{store.displayPrice(Config, ADMIN_FEE)}</Text>
-              </View>
+        </>
+      ) : (
+        <View style={styles.flexContainer}>
+          <View style={styles.container}>
+            <View style={styles.textContainer}>
+              <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('StoreOffers')}>
+                <Text style={[styles.boldText, styles.addBtnText]}>
+                  {Config.i18n('addMoreItems')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {Array.isArray(storeCartProducts) &&
+              storeCartProducts.map(offer => renderItems(offer))}
+            {toArray(storeCartProductsSoldOut).length > 0 && (
+              <>
+                <View style={{marginTop: 20, marginLeft: 10, marginBottom: 5}}>
+                  <Text>{Config.i18n('itemsBelowAreSoldOut')}</Text>
+                </View>
+                {storeCartProductsSoldOut.map(offer =>
+                  renderItems(offer, true)
+                )}
+              </>
+            )}
+            {isFarm && (
+              <>
+                <View style={styles.subTotal}>
+                  <Text>{Config.i18n('adminFee')}</Text>
+                  <Text>{store.displayPrice(Config, ADMIN_FEE)}</Text>
+                </View>
+                <View style={styles.subTotal}>
+                  <Text>{Config.i18n('subtotal')}</Text>
+                  <Text>
+                    {store.displayPrice(Config, supTotal + ADMIN_FEE)}
+                  </Text>
+                </View>
+              </>
+            )}
+            {!isSharer && !isFarm && (
               <View style={styles.subTotal}>
                 <Text>{Config.i18n('subtotal')}</Text>
-                <Text>{store.displayPrice(Config, supTotal + ADMIN_FEE)}</Text>
+                <Text>{store.displayPrice(Config, supTotal)}</Text>
               </View>
-            </>
-          )}
-          {!isSharer && !isFarm && (
-            <View style={styles.subTotal}>
-              <Text>{Config.i18n('subtotal')}</Text>
-              <Text>{store.displayPrice(Config, supTotal)}</Text>
+            )}
+          </View>
+          {isFarm && supTotal < Config.minimumOrder && (
+            <View>
+              <DGText style={styles.minimumOrderTxt}>
+                {Config.i18n('minimumOrder', [
+                  store.displayPrice(Config, Config.minimumOrder)
+                ])}
+              </DGText>
             </View>
           )}
+          <BuyButton
+            supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
+            storeCart={storeCart}
+            store={store}
+            offers={offers || []}
+            farmDisabled={isFarm && supTotal < Config.minimumOrder}
+            hasItems={
+              Array.isArray(storeCartProducts) && storeCartProducts.length > 0
+            }
+            onKoreanBuy={onKoreanBuy}
+            onIndonesianBuy={onIndonesianBuy}
+            reserveButtonPressed={reserveButtonPressed}
+            onFreeItemsBuy={onFreeItemsBuy}
+          />
         </View>
-        {isFarm && supTotal < Config.minimumOrder && (
-          <View>
-            <DGText style={styles.minimumOrderTxt}>
-              {Config.i18n('minimumOrder', [
-                store.displayPrice(Config, Config.minimumOrder)
-              ])}
-            </DGText>
-          </View>
-        )}
-        <BuyButton
-          supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
-          storeCart={storeCart}
-          store={store}
-          offers={offers || []}
-          farmDisabled={isFarm && supTotal < Config.minimumOrder}
-          hasItems={
-            Array.isArray(storeCartProducts) && storeCartProducts.length > 0
-          }
-          onKoreanBuy={onKoreanBuy}
-          onIndonesianBuy={onIndonesianBuy}
-          reserveButtonPressed={reserveButtonPressed}
-          onFreeItemsBuy={onFreeItemsBuy}
-        />
-      </View>
+      )}
     </ScrollView>
   )
 }
@@ -248,7 +269,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 10,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    alignItems: 'center'
   },
   boldText: {
     fontWeight: 'bold',

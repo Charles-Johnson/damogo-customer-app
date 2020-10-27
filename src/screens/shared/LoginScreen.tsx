@@ -35,6 +35,7 @@ import DGSubtitle from '../../components/DGSubtitle'
 const {height} = Dimensions.get('window')
 import {CommonActions} from '@react-navigation/native'
 import {RNFirebase} from 'react-native-firebase'
+import BuildConfig from '../../../build.json'
 
 type Props = MainStackScreenProps<'Login'>
 
@@ -241,6 +242,85 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                   this.setState({requestLoading: val})
                 }}
               />
+              {BuildConfig.server === 'staging' ? (
+                <TouchableOpacity
+                  onPress={() => Config.changeEnvironment()}
+                  style={{
+                    height: 40,
+                    justifyContent: 'center',
+                    borderColor: 'black',
+                    borderWidth: 1
+                  }}>
+                  <View style={{flexDirection: 'column', position: 'absolute'}}>
+                    <View style={{flexDirection: 'row'}}>
+                      <View
+                        style={{
+                          borderWidth: 10,
+                          borderBottomColor: Styles.colors.pantone299c,
+                          borderRightColor: Styles.colors.pantone299c,
+                          backgroundColor: 'transparent',
+                          borderLeftColor: 'transparent',
+                          borderTopColor: 'transparent'
+                        }}
+                      />
+                      <View
+                        style={{
+                          borderWidth: 10,
+                          borderLeftColor: Styles.colors.pantone299c,
+                          borderTopColor: Styles.colors.pantone299c,
+                          backgroundColor: 'transparent',
+                          borderBottomColor: 'transparent',
+                          borderRightColor: 'transparent'
+                        }}
+                      />
+                    </View>
+                    <View style={{flexDirection: 'row'}}>
+                      <View
+                        style={{
+                          borderWidth: 10,
+                          borderLeftColor: Styles.colors.pantone299c,
+                          borderTopColor: Styles.colors.pantone299c,
+                          backgroundColor: 'transparent',
+                          borderBottomColor: 'transparent',
+                          borderRightColor: 'transparent'
+                        }}
+                      />
+                    </View>
+                    {Config.environment === 'staging' ? (
+                      <Text
+                        style={{
+                          position: 'absolute',
+                          fontSize: 10,
+                          transform: [{rotate: '-45deg'}],
+                          top: 8,
+                          left: 4,
+                          textAlign: 'center'
+                        }}>
+                        DEV
+                      </Text>
+                    ) : (
+                      <Text
+                        style={{
+                          position: 'absolute',
+                          fontSize: 10,
+                          transform: [{rotate: '-45deg'}],
+                          top: 7,
+                          left: 2,
+                          textAlign: 'center'
+                        }}>
+                        PROD
+                      </Text>
+                    )}
+                  </View>
+                  <Text
+                    style={{
+                      marginHorizontal: 20
+                    }}>
+                    SWITCH ENVIRONMENT
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+
               <Disclaimer
                 wrapperStyle={{position: 'absolute', bottom: height / 10}}
                 textStyle={{fontFamily: Styles.fonts.mainFontRegular}}

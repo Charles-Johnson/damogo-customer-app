@@ -33,6 +33,7 @@ import Store, {
 import {StoreSummary} from 'src/damogo-models/StoreSummary'
 import {phoneLinkHandler} from 'src/services/PhoneLink'
 import {MainStackScreenProps} from 'src/navigation'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 export type Listener = {remove: () => void}
 
@@ -689,7 +690,7 @@ const ratingStars: TextStyle = {
   minHeight: 20,
   width: '100%',
   color: Styles.colors.disabledGrey,
-  fontSize: 20
+  fontSize: scaledSize(20)
 }
 
 const filledStars: TextStyle = {
@@ -764,12 +765,12 @@ const styles = StyleSheet.create({
   },
   offerTotalNum: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 30,
+    fontSize: scaledSize(30),
     marginRight: 10
     // color: Styles.colors.textWhiteCreamy,
   },
   offerTotalText: {
-    fontSize: 18,
+    fontSize: scaledSize(18),
     color: Styles.colors.textWhiteCreamy
   },
   timesWrapper: {
@@ -828,7 +829,7 @@ const styles = StyleSheet.create({
   },
   postalAddressText: {
     color: Styles.colors.disabledGrey,
-    fontSize: 12,
+    fontSize: scaledSize(12),
     lineHeight: 14,
     textAlign: 'center'
   },
@@ -897,29 +898,29 @@ const styles = StyleSheet.create({
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16
+    fontSize: scaledSize(16)
   },
   itemRightLowerWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between'
   },
-  itemPricesWrapper: {},
+  itemPricesWrapper: {alignSelf: 'flex-end'},
   itemPriceLeftWrapper: {},
   itemPriceSale: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20,
+    fontSize: scaledSize(20),
     color: Styles.colors.pricesColor
   },
   itemPriceRightWrapper: {},
   itemPriceOriginal: {
     textAlign: 'right',
-    fontSize: 14,
+    fontSize: scaledSize(14),
     lineHeight: 14,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid'
   },
   itemPickupText: {
-    fontSize: 12
+    fontSize: scaledSize(12)
   },
   noOffersWrapper: {
     marginTop: 20,
