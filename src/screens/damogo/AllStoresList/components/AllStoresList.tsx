@@ -118,7 +118,10 @@ const AllStoresList = (props: Props) => {
               style={styles.flatList}
               data={stores}
               renderItem={({item}) => <StoreItemGL {...{item, navigation}} />}
-              keyExtractor={(store: StoreMainFieldsFragment) => toStr(store.id)}
+              keyExtractor={(store: StoreMainFieldsFragment, index) => {
+                //duplicate keys do not happen, but if ever does, prevent app crash
+                return `${toStr(store.id)}-${index}`
+              }}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={false}
