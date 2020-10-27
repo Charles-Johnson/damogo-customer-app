@@ -191,9 +191,9 @@ const AllFavorites = (props: Props) => {
   //   Config.log(
   //     5,
   //     'AllStoresList: closeFilter: filters:',
-  //     JSON.parse(Config.filters)
+  //     JSON.parse(Config.storeFilters)
   //   )
-  //   Analytics.trackEvent('Filter closed', {Filters: Config.filters})
+  //   Analytics.trackEvent('Filter closed', {Filters: Config.storeFilters})
 
   //   // allFilters.current = inFilters;
   //   setFilterVisible(false)

@@ -10,7 +10,7 @@ import EmailLogin from 'src/screens/shared/EmailLoginScreen'
 import Signup from 'src/screens/shared/SignupScreen'
 import StoreOffers from 'src/screens/damogo/StoreOffers'
 import StoreCartScreen from 'src/screens/damogo/StoreCart'
-import OfferDetail from 'src/screens/damogo/OfferDetailScreen'
+import OfferDetail from 'src/screens/damogo/OfferDetails'
 
 // For MainDrawer
 import SideDrawer from 'src/screens/shared/SideDrawer' // MainDrawer
@@ -26,15 +26,30 @@ import LinkPhoneScreen from 'src/screens/shared/LinkPhone'
 import HomeScreen from 'src/screens/shared/HomeScreen'
 
 import Notifications from 'src/services/Notifications'
-import {WeeklySchedule} from 'src/damogo-models/Store'
 import {TabNavRoute} from 'src/components/StoreItem'
 import DGFirstData from 'src/components/DGFirstData'
 import DamogoNav from './DamogoNav'
 import DamogoPlusNav from './DamogoPlusNav'
-import {StoreOffersType, Offer} from 'src/damogo-models'
 import LocationDistanceScreen from 'src/screens/damogoplus/LocationDistance'
 import {MainStackScreenProps, MainStackRoute} from './screenProps'
 import ShareItemsScreen from 'src/screens/damogoplus/ShareItems'
+import {StoreAllFieldsFragment, OfferFieldsFragment} from 'src/apollo/generated'
+import {RefreshCallback as StoreRefreshCallback} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
+
+export type OfferDetailBrowseParams = {
+  type: 'BROWSE'
+  offer: OfferFieldsFragment
+  getCartCount: () => number
+  store: StoreAllFieldsFragment
+  refreshStoreOffers: () => void
+  navigateToCart: () => void
+}
+export type OfferDetailReceiptParams = {
+  type: 'RECEIPT'
+  receipt_code: string
+  previos_route?: MainStackRoute
+  action?: 'REVIEW'
+}
 
 const withNotifications = <R extends MainStackRoute>(
   component: (props: MainStackScreenProps<R>) => JSX.Element
@@ -62,36 +77,19 @@ const withNotifications = <R extends MainStackRoute>(
 
 export type MainStackParamList = {
   Splash: {skipCarousel?: boolean}
-  Carousel: {}
-  Login: {}
-  EmailLogin: {}
-  Signup: {}
-  HomeScreen: {}
+  Carousel: undefined
+  Login: undefined
+  EmailLogin: undefined
+  Signup: undefined
+  HomeScreen: undefined
   DamogoNav: {screen: TabNavRoute}
-  DamogoPlusNav: {}
+  DamogoPlusNav: undefined
   StoreOffers: {store_id: number}
   StoreCartScreen: {
-    storeAndOffers: StoreOffersType
-    refreshStoreOffers: (
-      callback?: (storeAndOffers: StoreOffersType) => void
-    ) => void
+    store: StoreAllFieldsFragment
+    refreshStoreOffers: (callback?: StoreRefreshCallback) => void
   }
-  OfferDetail:
-    | {
-        type: 'RECEIPT'
-        receipt_code: string
-        action?: 'REVIEW'
-      }
-    | {
-        type: 'BROWSE'
-        store_id: number
-        offers: Offer[]
-        product_id: number
-        sell_by_date: string
-        refreshStoreOffers: () => void
-        pickupSchedule: WeeklySchedule
-        navigateToCart: () => void
-      }
+  OfferDetail: OfferDetailReceiptParams | OfferDetailBrowseParams
   DGFirstData: {
     failure: () => void
     success: () => void
@@ -106,19 +104,19 @@ export type MainStackParamList = {
       store_name: string
       store_id: number
       product_id: number
-      offersInCart?: Offer[]
+      offersInCart?: OfferFieldsFragment[]
     }
     goBack?: () => void
     type: 1 | 0
   }
-  LocationDistance: {}
+  LocationDistance: undefined
   ShareItemsScreen: {
     itemType: 'FOOD' | 'NONFOOD'
   }
-  SideDrawer: {}
+  SideDrawer: undefined
   Profile: {name: string}
-  Settings: {}
-  LinkPhone: {}
+  Settings: undefined
+  LinkPhone: undefined
   CustomerSupport: {name: string}
   HowToUse: {name: string}
   Faq: {name: string}

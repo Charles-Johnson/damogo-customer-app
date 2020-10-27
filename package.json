@@ -3,9 +3,11 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
+    "start": "npm run clean:loader && node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
     "postinstall": "patch-package && jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "clean:loader": "rm -rf ./node_modules/.cache/babel-loader",
+    "preinstall": "node preInstall.js",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
     "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts && npm run postinstall",
     "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
@@ -16,6 +18,7 @@
     "codepush": "appcenter codepush release-react -a wcoding.damogo/damogo-cust -t \"$VERSION\" -d Production && appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t \"$VERSION\" -d Production"
   },
   "dependencies": {
+    "@apollo/client": "^3.1.1",
     "@react-native-community/async-storage": "^1.7.1",
     "@react-native-community/datetimepicker": "^2.2.1",
     "@react-native-community/google-signin": "^3.0.4",
@@ -28,6 +31,8 @@
     "appcenter-analytics": "^2.6.1",
     "appcenter-cli": "^2.3.3",
     "appcenter-crashes": "^2.6.1",
+    "graphql": "^15.3.0",
+    "moment-timezone": "^0.5.31",
     "react": "16.12.0",
     "react-native": "0.61.5",
     "react-native-code-push": "^6.1.0",
@@ -62,6 +67,8 @@
     "@babel/runtime": "^7.6.2",
     "@graphql-codegen/cli": "1.14.0",
     "@graphql-codegen/typescript": "^1.14.0",
+    "@graphql-codegen/typescript-operations": "^1.17.7",
+    "@graphql-codegen/typescript-react-apollo": "^2.0.4",
     "@react-native-community/eslint-config": "^0.0.5",
     "@types/jest": "^25.1.2",
     "@types/node": "=10.17",
@@ -70,6 +77,7 @@
     "@types/react-native-fbsdk": "^1.0.0",
     "babel-eslint": "^10.0.3",
     "babel-jest": "^24.8.0",
+    "babel-plugin-import-graphql": "^2.7.0",
     "babel-plugin-module-resolver": "^4.0.0",
     "create-react-native-module": "^0.19.0",
     "eslint": "^6.8.0",
@@ -80,13 +88,15 @@
     "eslint-plugin-react": "^7.18.3",
     "eslint-plugin-react-hooks": "^1.7.0",
     "eslint-plugin-standard": "^4.0.1",
+    "graphql-tag": "^2.11.0",
     "jest": "^24.8.0",
     "jetifier": "^1.6.5",
     "metro-react-native-babel-preset": "^0.56.0",
     "patch-package": "^6.2.2",
     "react-test-renderer": "16.9.0",
     "ts-node": "^8.10.2",
-    "typescript": "3.8.3"
+    "typescript": "3.8.3",
+    "yaml": "^1.10.0"
   },
   "jest": {
     "preset": "react-native"

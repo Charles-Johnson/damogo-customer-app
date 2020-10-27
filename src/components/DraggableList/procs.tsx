@@ -256,6 +256,7 @@ export function springFill(
     state.position,
     state.time,
     new Value(0),
+    //@ts-ignore
     config.toValue,
     config.damping,
     config.mass,

@@ -1,0 +1,5 @@
+query offer($parameters: OfferParameters!) {
+  offer(parameters: $parameters) {
+    ...OfferFields
+  }
+}

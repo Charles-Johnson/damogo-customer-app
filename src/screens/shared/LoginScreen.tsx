@@ -93,7 +93,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
 
                   var profileData = await ApiConn.checkinAndGetProfile() // Update session last active to now() and return profile
                   if (Config.setAppData(profileData)) {
-                    ApiConn.getStores()
+                    // ApiConn.getStores()
 
                     await ApiConn.loadFavorites() // Load the user favorites.
 

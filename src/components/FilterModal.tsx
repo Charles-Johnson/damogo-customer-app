@@ -15,27 +15,24 @@ import {
 
 import Analytics from 'appcenter-analytics'
 import Styles from '../config/Styles'
-import Config from '../config/Config'
+import Config, {StoreFilters} from '../config/Config'
 import DGText from './DGText'
 import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
-import {StoreType} from '../damogo-models/utils'
+import {StoreCategory} from 'src/apollo/generated'
 
 type Props = {
-  onClose: () => void
+  onClose: (clearCache?: boolean) => void
 }
 
 type State = {
   refreshToggle: false
   pickup_start_time: '18:00'
   pickup_end_time: '22:00'
-  storesEnabled: ReadonlyArray<StoreType>
-  showFavoritesOnly: false
+  storesEnabled: ReadonlyArray<StoreCategory>
   showAvailableOnly: boolean
-  filterLocationByMe: true
-  showOnlyHood: ''
   toggleRefresh?: boolean
 }
 
@@ -51,12 +48,12 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   // All the kinda of stores.
-  storeOptions: ({code: StoreType; icon: string})[] = [
-    {code: 'REST', icon: '\uf2e7'},
-    {code: 'GROC', icon: '\uf094'},
-    {code: 'COFF', icon: '\uf0f4'},
-    {code: 'BAKE', icon: '\uf54e'},
-    {code: 'FARM', icon: '\uf722'}
+  storeOptions: ({code: StoreCategory; icon: string})[] = [
+    {code: StoreCategory.Restaurant, icon: '\uf2e7'},
+    {code: StoreCategory.Grocery, icon: '\uf094'},
+    {code: StoreCategory.CoffeeShop, icon: '\uf0f4'},
+    {code: StoreCategory.Bakery, icon: '\uf54e'},
+    {code: StoreCategory.FarmProduce, icon: '\uf722'}
   ]
 
   // allUnits = [(<Picker.Item label="Getting neighborhoods..." value={0} key={0} />)];  // For the neighborhood picker.
@@ -64,6 +61,28 @@ export default class FilterModal extends React.Component<Props, State> {
     {label: 'Getting neighborhoods...', value: 0}
   ] // For the neighborhood picker.
 
+  hasFilterChanged() {
+    const {storesEnabled, showAvailableOnly} = this.state
+    const filtersInStorage = JSON.parse(Config.storeFilters) as StoreFilters
+
+    // just to be safe
+    if (!filtersInStorage) {
+      return true
+    }
+    if (showAvailableOnly !== filtersInStorage.showAvailableOnly) {
+      return true
+    }
+    if (storesEnabled.length !== filtersInStorage.storesEnabled.length) {
+      return true
+    }
+    let changed = false
+    storesEnabled.forEach((el, inx) => {
+      if (el !== filtersInStorage.storesEnabled[inx]) {
+        changed = true
+      }
+    })
+    return changed
+  }
   componentDidMount() {
     Config.log(3, 'FilterModal: componentDidMount.')
     // Fill the neighborhood picker, while the modal is loading/loaded.
@@ -103,16 +122,20 @@ export default class FilterModal extends React.Component<Props, State> {
         )
       })
 
-    let filtersParsed = JSON.parse(Config.filters)
-    Config.log(5, 'FilterModal: componentDidMount: filters:', filtersParsed)
+    let filtersParsed = JSON.parse(Config.storeFilters)
+    Config.log(
+      5,
+      'FilterModal: componentDidMount: storeFilters:',
+      filtersParsed
+    )
     if (
-      Config.filters &&
+      Config.storeFilters &&
       filtersParsed !== null &&
       filtersParsed !== undefined
     ) {
       Config.log(
         1,
-        'FilterModal: ComponentDidMount: if exists(filters) = TRUE: Config.filters: ',
+        'FilterModal: ComponentDidMount: if exists(storeFilters) = TRUE: Config.storeFilters: ',
         filtersParsed
       )
 
@@ -137,7 +160,7 @@ export default class FilterModal extends React.Component<Props, State> {
     }
   }
 
-  modalSelectPressed(inName: StoreType) {
+  modalSelectPressed(inName: StoreCategory) {
     Config.log(3, 'FilterModal: modalSelectPressed: inName:', inName)
 
     const currPos = this.state.storesEnabled.indexOf(inName)
@@ -156,29 +179,28 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   modalClosing() {
-    let newStores = []
-    for (let i = 0; i < this.state.storesEnabled.length; i++) {
-      newStores.push(this.state.storesEnabled[i].substr(0, 4)) // Only get the first 4 characters. These are the codes in the DB.
+    console.log('filters', Config.storeFilters)
+    if (!this.hasFilterChanged()) {
+      // if cache is cleared even if filter does not change, it is causing some bugs
+      return this.justCloseModal()
     }
-
     const newFiltersToAsync = {
-      showFavoritesOnly: this.state.showFavoritesOnly,
       showAvailableOnly: this.state.showAvailableOnly
     }
 
     const newFiltersToConfig = {
-      storesEnabled: newStores,
-      filterLocationByMe: this.state.filterLocationByMe,
-      showOnlyHood: this.state.showOnlyHood
+      storesEnabled: this.state.storesEnabled
     }
+    let mergeObj = JSON.stringify({
+      ...newFiltersToAsync,
+      ...newFiltersToConfig
+    })
 
-    Config.setToStorage('filters', JSON.stringify(newFiltersToAsync))
+    console.log('mergeObj', mergeObj)
+    console.log('storeFilters', Config.storeFilters)
+    Config.setToStorage('storeFilters', JSON.stringify(newFiltersToAsync))
       .then(() => {
-        let mergeObj = JSON.stringify({
-          ...newFiltersToAsync,
-          ...newFiltersToConfig
-        })
-        Config.filters = mergeObj
+        Config.storeFilters = mergeObj
         Config.log(
           1,
           'FilterModal: modalClosing: SettedToStorage: ',
@@ -191,8 +213,8 @@ export default class FilterModal extends React.Component<Props, State> {
         )
         Config.log(
           1,
-          'FilterModal: modalClosing: FINAL VERSION: Config.filters: ',
-          Config.filters
+          'FilterModal: modalClosing: FINAL VERSION: Config.storeFilters: ',
+          Config.storeFilters
         )
       })
       .catch(error => {
@@ -202,10 +224,11 @@ export default class FilterModal extends React.Component<Props, State> {
         // this.setState({ refreshing: false, });
         Config.log(5, 'FilterModal: modalClosing: setToStorage: error:', error)
       })
-    this.props.onClose()
+    this.props.onClose(true)
   }
 
   justCloseModal() {
+    console.log('just close')
     this.props.onClose()
   }
 
@@ -297,7 +320,7 @@ export default class FilterModal extends React.Component<Props, State> {
                     </DGText>
                   </View>
                 </View>
-                <View
+                {/* <View
                   style={[
                     styles.modalSectionWrapper,
                     styles.modalLastSectionWrapper
@@ -329,7 +352,7 @@ export default class FilterModal extends React.Component<Props, State> {
                       {Config.i18n('filterModalShowClosestToMe')}
                     </DGText>
                   </TouchableOpacity>
-                </View>
+                </View> */}
               </View>
               <View style={styles.modalActionWrapper}>
                 <DGButton

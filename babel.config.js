@@ -19,10 +19,9 @@ module.exports = {
         alias: {
           src: './src',
           assets: './assets'
-          // screens: './src/screens',
-          // components: './src/components'
         }
       }
-    ]
+    ],
+    'import-graphql'
   ]
 }

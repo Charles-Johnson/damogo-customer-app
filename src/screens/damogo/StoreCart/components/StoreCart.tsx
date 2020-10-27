@@ -29,7 +29,7 @@ const StoreCart = (props: Props) => {
     reserveButtonPressed,
     onFreeItemsBuy
   } = props
-  const {storeAndOffers} = route.params
+  const {store} = route.params
   if (refreshing) {
     return <LoadingPopup />
   }
@@ -38,14 +38,17 @@ const StoreCart = (props: Props) => {
       <View>
         <Header
           title={Config.i18n('storeCart')}
-          left={{icon: '\uf104', onPress: navigation.goBack}}
-          //@ts-ignore
-          navigation={navigation}
+          left={{
+            icon: '\uf104',
+            onPress: () =>
+              navigation.navigate('StoreOffers', {store_id: store.id})
+          }}
+          navigation={undefined}
         />
-        <Banner store={storeAndOffers.store} />
+        <Banner store={store} />
       </View>
       <CartItems
-        storeAndOffers={storeAndOffers}
+        store={store}
         navigation={navigation}
         onKoreanBuy={onKoreanBuy}
         onIndonesianBuy={onIndonesianBuy}

@@ -1,588 +1,98 @@
-import React from 'react'
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  FlatList,
-  Image,
-  Linking,
-  Platform,
-  Modal,
-  TouchableWithoutFeedback,
-  ListRenderItemInfo,
-  ActionSheetIOS,
-  TextStyle
-} from 'react-native'
-import Analytics from 'appcenter-analytics'
-import DGToastMessage from 'src/components/DGToastMessage'
-import Styles from 'src/config/Styles'
+import React, {useState, useEffect} from 'react'
 import Config, {Notification} from 'src/config/Config'
-import Header from 'src/components/Header'
+import StoreOffers from './components/StoreOffers'
+import {useSingleStoreQuery, StoreAllFieldsFragment} from 'src/apollo/generated'
 import LoadingPopup from 'src/components/LoadingPopup'
-import DGText from 'src/components/DGText'
-
-import {Offer, StoreOffersType} from 'src/damogo-models'
-
-import ApiConn from 'src/services/ApiConn'
-import Favourites from 'src/components/Favourites'
-import {UnitOptions} from 'src/config/Lang'
-import Store, {
-  displayScheduledTime,
-  WeeklySchedule
-} from 'src/damogo-models/Store'
-import {StoreSummary} from 'src/damogo-models/StoreSummary'
-import {phoneLinkHandler} from 'src/services/PhoneLink'
 import {MainStackScreenProps} from 'src/navigation'
 import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 export type Listener = {remove: () => void}
 
 type Props = MainStackScreenProps<'StoreOffers'>
+export type RefreshCallback = (store: StoreAllFieldsFragment) => void
 
-type State = {
-  refreshing: boolean
-  refreshToggle: boolean
-  refreshToggleFavs: boolean
-  toastVisible: boolean
-  toastMessage: string
-  directionAndroidModal: boolean
-}
+const StoreOffersScreen = (props: Props) => {
+  const [, setRefreshToggleFavs] = useState(false) // Using separate one, because refreshToggle is also tied to the Flatlist.
+  const store_id = props.route.params.store_id
 
-export default (props: Props) => <StoreOffers {...props} />
+  const {data, refetch, loading} = useSingleStoreQuery({
+    variables: {
+      parameters: {
+        id: store_id,
+        location: {
+          longitude: Config.lon,
+          latitude: Config.lat
+        }
+      }
+    }
+  })
+  useEffect(() => {
+    componentDidMount()
+    return () => {
+      componentWillUnmount()
+    }
+  }, [])
 
-class StoreOffers extends React.Component<Props, State> {
-  state = {
-    refreshing: false,
-    refreshToggle: false,
-    refreshToggleFavs: false, // Using separate one, because refreshToggle is also tied to the Flatlist.
-    toastVisible: false,
-    toastMessage: '',
-    directionAndroidModal: false
-  }
+  function componentDidMount() {
+    Config.addFavoritesListener(favoritesUpdatedHandler) // Listen for changes in the favorites list.
 
-  store_id = this.props.route.params.store_id
-  avialableoffers: Offer[] = []
-  storeAndOffers?: StoreOffersType
-  total_offers = 0
-  offers: Offer[] = []
-  timeOut?: number | undefined
-  androidList: Array<string> = [
-    Config.i18n('alertCancel'),
-    Config.i18n('actionSheetKakaoMap'),
-    Config.i18n('actionSheetNaverMap'),
-    Config.i18n('actionSheetGoogleMap')
-  ]
-  iosMapsList: Array<string> = [
-    Config.i18n('alertCancel'),
-    Config.i18n('actionSheetKakaoMap'),
-    Config.i18n('actionSheetNaverMap'),
-    Config.i18n('actionSheetTMap'),
-    Config.i18n('actionSheetGoogleMap')
-  ]
-  androidListCancel: string = this.androidList.shift()!
-
-  componentDidMount() {
-    Config.log(
-      3,
-      'StoreOffers: componentDidMount. this.store_id:',
-      this.store_id
-    )
-
-    Config.addFavoritesListener(this.favoritesUpdatedHandler) // Listen for changes in the favorites list.
-
-    Config.addNotificationsListener(this.notificationsUpdatedHandler) // Listen for notifications.
+    Config.addNotificationsListener(notificationsUpdatedHandler) // Listen for notifications.
 
     // Get templates from API server from beginning.
-    this.refreshList()
+    refreshList()
   }
 
-  componentWillUnmount() {
+  function componentWillUnmount() {
     Config.log(3, 'StoreOffers: componentWillUnmount.')
 
-    Config.removeFavoritesListener(this.favoritesUpdatedHandler)
+    Config.removeFavoritesListener(favoritesUpdatedHandler)
 
-    Config.removeNotificationsListener(this.notificationsUpdatedHandler)
+    Config.removeNotificationsListener(notificationsUpdatedHandler)
   }
 
-  favoritesUpdatedHandler = () => {
+  const favoritesUpdatedHandler = () => {
     Config.log(
       3,
       'StoreOffers: favoritesUpdatedHandler: handler: List updated.'
     )
 
-    this.setState({refreshToggleFavs: !this.state.refreshToggleFavs}) // Simply refresh. The component will take care of the rest.
-    // this.refreshList();  // So that the numbers update, as well.
+    setRefreshToggleFavs(state => !state) // Simply refresh. The component will take care of the rest.
+    // refreshList();  // So that the numbers update, as well.
   }
 
-  notificationsUpdatedHandler = (data: Notification) => {
+  const notificationsUpdatedHandler = (notificationData: Notification) => {
     Config.log(
       3,
       'StoreOffers: notificationsUpdatedHandler: handler: List updated.'
     )
 
-    if (data.type && (data.type === 'CANCELLED' || data.type === 'NEWOFFER')) {
+    if (
+      notificationData.type &&
+      (notificationData.type === 'CANCELLED' ||
+        notificationData.type === 'NEWOFFER')
+    ) {
       // First, close other dialog/modals.
-      this.refreshList()
+      refreshList()
     }
   }
 
-  refreshList(callback?: (storeAndOffers: StoreOffersType) => void) {
+  const refreshList = (callBack?: RefreshCallback) => {
     Config.log(3, 'StoreOffers: refreshList.')
-
-    this.setState({refreshing: true})
-
-    ApiConn.getStoreOffers(this.store_id)
-      .then((results: StoreOffersType) => {
-        Config.log(
-          5,
-          'StoreOffers: refreshList: getStoreOffers: results:',
-          results
-        )
-
-        this.avialableoffers = [...results.offers]
-        this.total_offers = 0
-        for (let i = 0; i < results.offers.length; i++) {
-          // Datetime string from the server is in UTC but the app assumes it's local time
-          // You need to add time zone manually
-          results.offers[i].sell_by_date = Config.convertUTCDateToLocalDate(
-            results.offers[i].sell_by_date
-          )
-          this.total_offers += results.offers[i].offer_qty
-        }
-
-        this.storeAndOffers = results
-        this.offers = this.storeAndOffers.offers.concat(
-          this.storeAndOffers.sold_out
-        )
-
-        this.setState({
-          refreshing: false,
-          refreshToggle: !this.state.refreshToggle
-        })
-        if (typeof callback === 'function') {
-          callback(this.storeAndOffers)
-        }
-      })
-      .catch((error: Error) => {
-        Analytics.trackEvent('ERROR', {
-          'StoreOffers: refreshList: getStoreOffers': JSON.stringify(error)
-        })
-        Config.log(
-          1,
-          'StoreOffers: refreshList: getStoreOffers: CATCH: error:',
-          error
-        )
-      })
-  }
-
-  renderListItem(
-    inItem: ListRenderItemInfo<Offer>,
-    pickupSchedule: WeeklySchedule,
-    store: StoreSummary
-  ) {
-    const thisItem = inItem.item
-    Config.log(5, 'StoreOffers: renderListItem: thisItem:', thisItem)
-
-    const itemPic = thisItem.image_path
-      ? {uri: Config.apiUrl + thisItem.image_path}
-      : Config.images.logoGreyBlue
-
-    let unitText = ''
-    if (thisItem.unit) {
-      const localizedUnit = Config.i18nUnitOptions()[
-        thisItem.unit as UnitOptions
-      ]
-      if (localizedUnit) {
-        unitText = ' - ' + localizedUnit
-      } else {
-        unitText = ' - ' + thisItem.unit
+    refetch().then(({data: resData}) => {
+      if (typeof callBack === 'function' && resData) {
+        callBack(resData.store)
       }
-    }
-
-    const itemBody = (
-      <View style={styles.itemBodyWrapper}>
-        <View style={styles.itemLeftWrapper}>
-          <Image
-            style={[Styles.common.itemPic, styles.itemPic]}
-            source={itemPic}
-          />
-        </View>
-        <View style={styles.itemRightWrapper}>
-          <View style={styles.itemRightUpperWrapper}>
-            <DGText style={styles.itemNameText}>
-              {thisItem.product_name}
-              {unitText}
-            </DGText>
-          </View>
-          <View style={styles.itemRightLowerWrapper}>
-            <View>
-              <DGText style={styles.itemPickupText}>
-                {store.store_type === 'SHAR'
-                  ? Config.i18n('whatsappSharer')
-                  : Config.i18n('storePickup') +
-                    ' ' +
-                    displayScheduledTime(
-                      pickupSchedule,
-                      Config,
-                      store.last_order_time
-                    )}
-              </DGText>
-              <DGText>
-                {thisItem.offer_qty} {Config.i18n('itemsAvailable')}
-              </DGText>
-            </View>
-            <Price offer={thisItem} store={store} />
-          </View>
-        </View>
-      </View>
-    )
-
-    if (thisItem.offer_state === 'U') {
-      return (
-        <TouchableOpacity
-          style={[styles.itemWrapper, Styles.common.dropShadowShallow]}
-          onPress={() => {
-            Analytics.trackEvent('Item pressed', {
-              Item: `${this.store_id} ${thisItem.product_name}`
-            })
-            this.props.navigation.navigate('OfferDetail', {
-              type: 'BROWSE',
-              offers: this.avialableoffers || [],
-              store_id: this.store_id,
-              product_id: thisItem.product_id,
-              sell_by_date: thisItem.sell_by_date,
-              refreshStoreOffers: () => this.refreshList(),
-              pickupSchedule,
-              navigateToCart: this.navigateToCart
-            })
-          }}>
-          {itemBody}
-        </TouchableOpacity>
-      )
-    } else {
-      return (
-        <View style={[styles.itemWrapper, Styles.common.dropShadowShallow]}>
-          <View style={styles.itemDisabledWrapper}>
-            <View style={[Styles.common.itemPic, styles.itemPicSoldoutWrapper]}>
-              <DGText style={styles.itemPicSoldoutText}>
-                {Config.i18n('overlaySoldOut')}
-              </DGText>
-            </View>
-          </View>
-          {itemBody}
-        </View>
-      )
-    }
-  }
-  detectSNS(link?: string) {
-    if (link) {
-      if (link.includes('instagram')) {
-        return <DGText style={styles.homepageBrand}>{'\uf16d'}</DGText>
-      } else if (link.includes('facebook')) {
-        return <DGText style={styles.homepageBrand}>{'\uf09a'}</DGText>
-      }
-    } else {
-      return <DGText style={styles.homepageSolid}>{'\uf0c1'}</DGText>
-    }
-  }
-  linkingHandlerApps(url?: string) {
-    Analytics.trackEvent('SNS clicked', {
-      URL: url ? url : `No address. Store id: ${this.store_id}`
     })
-    if (!url) {
-      return
-    }
-    let appLink = url
-    if (url.includes('instagram') || url.includes('facebook')) {
-      if (url.includes('https://')) {
-      } else {
-        appLink = `https://${url}`
-      }
-    } else {
-      if (url.includes('http://') || url.includes('https://')) {
-      } else {
-        appLink = `https://${appLink}`
-      }
-    }
-    Linking.canOpenURL(appLink)
-      .then(supported => {
-        if (!supported) {
-          Config.log(3, 'Not supported url: ', appLink)
-        } else {
-          Linking.openURL(appLink).catch(err => {
-            Config.log(3, 'Catched openURL url: ', err)
-          })
-        }
-      })
-      .catch(error => {
-        Analytics.trackEvent('ERROR', {'SNS clicked': JSON.stringify(error)})
-        Config.log(3, 'Catched canopen error: ', error)
-      })
   }
-
-  toast2Seconds = (message = Config.i18n('alertErrorEmail')) => {
-    if (this.timeOut) {
-      clearTimeout(this.timeOut)
-      this.setState({toastMessage: '', toastVisible: false})
-    }
-    this.setState({toastMessage: message, toastVisible: true})
-    this.timeOut = window.setTimeout(() => {
-      this.setState({toastVisible: false, toastMessage: ''})
-    }, 2500)
-  }
-  getDirectionAndroid = (index: number, store: Store) => {
-    const {store_name, lat, lon} = store
-    let encodedName = encodeURIComponent(Config.i18nName(store_name))
-    this.setVisibleDirectionAndroid(false)
-    Analytics.trackEvent('Get direction Android', {
-      type: this.androidList[index]
-    })
-    if (index === 0) {
-      Linking.openURL(`kakaomap://look?p=${lat},${lon}`).catch(_e =>
-        this.toast2Seconds(
-          Config.i18n('toastMessageInstall', [this.androidList[index]])
-        )
-      )
-    } else if (index === 1) {
-      Linking.openURL(
-        `nmap://place?lat=${lat}&lng=${lon}&name=${encodedName}`
-      ).catch(_e =>
-        this.toast2Seconds(
-          Config.i18n('toastMessageInstall', [this.androidList[index]])
-        )
-      )
-    } else if (index === 2) {
-      Linking.openURL(
-        `https://maps.google.com/?q=loc:${lat},+${lon}+(${encodedName}))`
-      ).catch(_e =>
-        this.toast2Seconds(
-          Config.i18n('toastMessageInstall', [this.androidList[index]])
-        )
-      )
-    }
-  }
-  openGoogleMapIOS = (store: Store, btnIndex: number) => {
-    Linking.openURL(
-      `https://maps.google.com/?q=loc:${store.lat},+${
-        store.lon
-      }+(${this.getEncodeName(store)}))&api=1`
-    ).catch(_e =>
-      this.toast2Seconds(
-        Config.i18n('toastMessageInstall', [this.iosMapsList[btnIndex]])
-      )
-    )
-  }
-  getEncodeName = (store: Store) =>
-    encodeURIComponent(Config.i18nName(store.store_name))
-
-  getDirectionIOS = (store: Store) => {
-    const encodedName = this.getEncodeName(store)
-    ActionSheetIOS.showActionSheetWithOptions(
-      {
-        options: this.iosMapsList,
-        // destructiveButtonIndex: 1,
-        cancelButtonIndex: 0
-      },
-      buttonIndex => {
-        Analytics.trackEvent('Get direction iOS', {
-          type: this.iosMapsList[buttonIndex]
-        })
-        if (buttonIndex === 1) {
-          Linking.openURL(`kakaomap://look?p=${store.lat},${store.lon}`).catch(
-            _e =>
-              this.toast2Seconds(
-                Config.i18n('toastMessageInstall', [
-                  this.iosMapsList[buttonIndex]
-                ])
-              )
-          )
-        } else if (buttonIndex === 2) {
-          Linking.openURL(
-            `nmap://place?lat=${store.lat}&lng=${store.lon}&name=${encodedName}`
-          ).catch(_e =>
-            this.toast2Seconds(
-              Config.i18n('toastMessageInstall', [
-                this.iosMapsList[buttonIndex]
-              ])
-            )
-          )
-        } else if (buttonIndex === 3) {
-          Linking.openURL(
-            `tmap://?rGoName=${encodedName}&rGoX=${store.lon}&rGoY=${store.lat}`
-          ).catch(_e =>
-            this.toast2Seconds(
-              Config.i18n('toastMessageInstall', [
-                this.iosMapsList[buttonIndex]
-              ])
-            )
-          )
-        } else if (buttonIndex === 4) {
-          this.openGoogleMapIOS(store, 4)
-        }
-      }
-    )
-  }
-  setVisibleDirectionAndroid(val: boolean) {
-    this.setState({directionAndroidModal: val})
-  }
-  renderStoreDetails(store: Store) {
-    const isIndonesianStore = store.cca2 === 'ID'
-    // Store pic or default pic.
-    const storePic = store.image_path
-      ? {uri: Config.apiUrl + store.image_path}
-      : Config.images.logoGreyBlue
-
-    // Ratings
-    let rating = 5 // For alpha, all reviews are 5 stars!
-
-    // Stars. Convert number to nearest number of stars or half stars.
-    const percentStars = Math.round((rating / 5) * 10) * 10 + '%' // Rounded to the nearest 10's %
-
-    let descriptionWrapper: JSX.Element | null = null
-    if (store.description) {
-      descriptionWrapper = (
-        <DGText style={styles.descriptionText}>{store.description}</DGText>
-      )
-    }
-
-    const flatListHeader = (
-      <View style={styles.listHeader}>
-        <View style={styles.upper}>
-          <View style={styles.picWrapper}>
-            <Image style={styles.pic} source={storePic} />
-            <View style={styles.picOverlay}>
-              <DGText style={styles.offerTotalNum}>{this.total_offers}</DGText>
-              <DGText style={styles.offerTotalText}>
-                {Config.i18n('storeOffers')}
-              </DGText>
-            </View>
-          </View>
-          <View style={styles.timesWrapper} />
-          <View style={styles.ratingAndFavsWrapper}>
-            <View style={styles.ratingWrapper}>
-              <DGText style={styles.ratingStars}>
-                {'\uf005\uf005\uf005\uf005\uf005'}
-              </DGText>
-              <DGText
-                numberOfLines={1}
-                ellipsizeMode="clip"
-                style={[
-                  styles.ratingStars,
-                  styles.filledStars,
-                  {width: percentStars}
-                ]}>
-                {'\uf005\uf005\uf005\uf005\uf005'}
-              </DGText>
-            </View>
-            <View style={styles.favoritesWrapper}>
-              <Favourites
-                style={styles.favorites}
-                store={store}
-                simpleWord={true}
-              />
-            </View>
-          </View>
-        </View>
-        <View style={[styles.mid, Styles.common.dropShadowShallow]}>
-          <TouchableOpacity
-            style={styles.directionBtn}
-            onPress={() => {
-              if (isIndonesianStore) {
-                Platform.OS === 'android'
-                  ? this.getDirectionAndroid(2, store)
-                  : this.openGoogleMapIOS(store, 4)
-              } else {
-                Platform.OS === 'android'
-                  ? this.setVisibleDirectionAndroid(true)
-                  : this.getDirectionIOS(store)
-              }
-            }}>
-            <DGText
-              style={{fontFamily: Styles.fonts.awesomeSolid, fontSize: 20}}>
-              {'\uf5eb'}
-            </DGText>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.midLeft}
-            onPress={() => {
-              Analytics.trackEvent('Address clicked from Offers', {
-                Store: Config.i18nName(store.store_name)
-              })
-
-              Config.newLat = parseFloat(String(store.lat))
-              Config.newLon = parseFloat(String(store.lon))
-              Config.newStoreId = store.store_id
-              this.props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
-            }}>
-            <View style={styles.distanceWrapper}>
-              <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
-              <DGText>
-                {store.distance.toFixed(1)}
-                {Config.i18n('storeDistance')}
-              </DGText>
-            </View>
-            <DGText style={styles.postalAddressText}>
-              {store.postal_address}
-            </DGText>
-          </TouchableOpacity>
-          <View style={styles.midRight}>
-            {(() => {
-              const {phone_num} = store
-              return (
-                phone_num && (
-                  <TouchableOpacity
-                    style={{flex: 1, justifyContent: 'center'}}
-                    onPress={() => phoneLinkHandler(phone_num, store)}>
-                    <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
-                  </TouchableOpacity>
-                )
-              )
-            })()}
-            <TouchableOpacity
-              style={{flex: 1, justifyContent: 'center'}}
-              onPress={() => this.linkingHandlerApps(store.homepage)}>
-              {this.detectSNS(store.homepage)}
-            </TouchableOpacity>
-          </View>
-        </View>
-        {descriptionWrapper}
-      </View>
-    )
-
-    let noOffersText: JSX.Element | null = null
-    if (this.offers.length === 0) {
-      noOffersText = (
-        <View style={styles.noOffersWrapper}>
-          <DGText style={styles.reminderText}>
-            {Config.i18n('storeNoOffersList')}
-          </DGText>
-        </View>
-      )
-    }
-
+  if (data && data.store) {
     return (
-      <View style={[Styles.common.mainBody, styles.mainBody]}>
-        <FlatList
-          style={styles.flatList}
-          showsVerticalScrollIndicator={false}
-          data={this.offers}
-          renderItem={item =>
-            this.storeAndOffers
-              ? this.renderListItem(
-                  item,
-                  this.storeAndOffers.offers_pickup_schedule[item.index],
-                  this.storeAndOffers.store
-                )
-              : null
-          }
-          keyExtractor={(_item, index) => index.toString()}
-          extraData={this.state.refreshToggle} // Have the FlatList watch this for refresh.
-          onRefresh={() => this.refreshList()} // For pull-down refreshing.
-          refreshing={this.state.refreshing}
-          ListHeaderComponent={flatListHeader} // To have the store details scroll up, along with the list.
-          ListFooterComponent={noOffersText}
-        />
-      </View>
+      <StoreOffers
+        navigation={props.navigation}
+        route={props.route}
+        refreshToggle={loading || false}
+        store={data.store}
+        refreshList={refreshList}
+      />
     )
   }
   navigateToCart = () => {

@@ -8,7 +8,7 @@ import Styles from 'src/config/Styles'
 
 // For DamogoNav
 import AllStoresList from 'src/screens/damogo/AllStoresList'
-import StoresMap from 'src/screens/damogo/StoresMap/StoresMap'
+import StoresMap from 'src/screens/damogo/StoresMap'
 import AllFavorites from 'src/screens/damogo/AllFavoritesScreen'
 import AllReceipts from 'src/screens/damogo/AllReceiptsScreen'
 
@@ -36,7 +36,7 @@ const DamogoNav = () => (
       }
     }}
     screenOptions={({route}) => ({
-      tabBarIcon: ({focused, color}): JSX.Element => {
+      tabBarIcon: ({focused, color}): JSX.Element | undefined => {
         switch (route.name) {
           case 'AllStoresList':
             return (

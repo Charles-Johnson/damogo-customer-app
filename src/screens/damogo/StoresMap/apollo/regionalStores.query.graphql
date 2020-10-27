@@ -1,0 +1,5 @@
+query regionalStores($parameters: StoresParameters!, $region: RegionInput!){
+    regionalStores(parameters: $parameters,region: $region){
+        ...StoreMapFields
+    }
+}
