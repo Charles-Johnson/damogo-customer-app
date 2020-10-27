@@ -242,7 +242,8 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                   this.setState({requestLoading: val})
                 }}
               />
-              {BuildConfig.server === 'staging' ? (
+              {/* Disabled for time being, looks like its not working properly with GL yet. TODO */}
+              {/* {BuildConfig.server === 'staging' ? (
                 <TouchableOpacity
                   onPress={() => Config.changeEnvironment()}
                   style={{
@@ -319,7 +320,7 @@ class Login extends React.Component<Props & {style: ViewStyle}, State> {
                     SWITCH ENVIRONMENT
                   </Text>
                 </TouchableOpacity>
-              ) : null}
+              ) : null} */}
 
               <Disclaimer
                 wrapperStyle={{position: 'absolute', bottom: height / 10}}
