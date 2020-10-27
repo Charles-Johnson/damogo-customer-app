@@ -10,7 +10,20 @@ import {
   TransactionResult,
   MidtransPaymentBuilder
 } from 'src/services/MidtransPayment'
-import {StoreOffersType} from 'src/damogo-models'
+import StoreMethods from 'src/helpers/StoreMethods'
+import {
+  StoreAllFieldsFragment,
+  useOrderFromStoreMutation,
+  OrderInput,
+  Kind,
+  OrderFromStoreInput
+} from 'src/apollo/generated'
+import {
+  removeItemsFromCart,
+  orderFailAlert,
+  paymentFailureAlert
+} from './helpers'
+
 const ADMIN_FEE = 5000
 export type StoreCartNavigation = StackNavigationProp<
   MainStackParamList,
@@ -20,52 +33,19 @@ type Props = MainStackScreenProps<'StoreCartScreen'>
 export type StoreCartRoute = Props['route']
 
 const StoreCartScreen = (props: Props) => {
-  const [refreshing, setRefreshing] = useState(false)
-  // const navigationParams = props.route.params
-  const receiptCode = useRef('')
-
   const {navigation, route} = props
   const {
-    params: {storeAndOffers, refreshStoreOffers}
+    params: {store, refreshStoreOffers}
   } = route
+
+  const [refreshing, setRefreshing] = useState(false)
+  const [orderFromStore] = useOrderFromStoreMutation()
+  const receiptCode = useRef('')
+
+  const storeMethods = new StoreMethods(store)
   const getOffersInCart = (storeCart: StoreCartType) =>
-    storeAndOffers.offers.filter(offer => storeCart[offer.product_id]) || []
-  const store = storeAndOffers.store
+    store.availableOffers.filter(offer => storeCart[offer.productId]) || []
 
-  const removeOrderedItems = (storeCart: StoreCartType) => {
-    let cartObject = Config.getCartObject()
-    const storeCartObject = cartObject[store.store_id]
-
-    if (storeCartObject) {
-      Object.keys(storeCart).forEach((key: string) => {
-        delete storeCartObject[Number(key)]
-      })
-      if (Object.keys(storeCartObject).length === 0) {
-        delete cartObject[store.store_id]
-      }
-      Config.setCartObject(cartObject)
-    }
-  }
-  const paymentFailureAlert = () => {
-    Alert.alert(
-      Config.i18n('alertBuyProblemTitle'),
-      Config.i18n('alertBuyProblemText'),
-      [
-        {
-          text: Config.i18n('alertOk'),
-          onPress: () => {
-            Config.log(5, 'OfferDetail: buyFailure: alert: OK!')
-          }
-        }
-      ]
-    )
-  }
-  const orderFailAlert = () => {
-    Alert.alert(
-      'Order failed',
-      'Order was unsuccessful, please check the availability of ordered proudcts'
-    )
-  }
   const onKoreanBuy = (inType: 0 | 1, storeCart: StoreCartType) => {
     setRefreshing(true)
     Analytics.trackEvent('Buy button', {
@@ -87,10 +67,10 @@ const StoreCartScreen = (props: Props) => {
         )
         const offersInCart = getOffersInCart(storeCart)
         let total_price = offersInCart.reduce(
-          (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
+          (sum, item) => sum + storeCart[item.productId] * item.price.sale,
           0
         )
-        if (store.store_type === 'FARM') {
+        if (store.category === 'FARM_PRODUCE') {
           total_price += ADMIN_FEE
         }
         // For debug purposes, we're incuding the ability to enter a fake payment and continue.
@@ -126,7 +106,6 @@ const StoreCartScreen = (props: Props) => {
             })
             .catch(error => {
               paymentFailureAlert()
-              refreshOffersAndUpdateNavParam()
               setRefreshing(false)
               Analytics.trackEvent('ERROR', {
                 'onKoreanBuy: createPayment': JSON.stringify(error)
@@ -149,8 +128,8 @@ const StoreCartScreen = (props: Props) => {
             cust_name: Config.profile && Config.profile.name,
             cust_phone: Config.profile && Config.profile.phone,
             cust_email: Config.profile && Config.profile.email,
-            store_name: storeAndOffers.store.store_name || '',
-            store_id: storeAndOffers.store.store_id || 0
+            store_name: storeMethods.displayName() || '',
+            store_id: store.id || 0
           }
 
           navigation.navigate('DGFirstData', {
@@ -204,18 +183,16 @@ const StoreCartScreen = (props: Props) => {
    * this will be for orders with price 0 or pilot stores.
    * For determining between dev and prod we have different DB*/
   const onReserveSuccess = (receipt_code: string, storeCart: StoreCartType) => {
-    removeOrderedItems(storeCart)
+    removeItemsFromCart(storeCart, store.id)
     setRefreshing(false)
-    // getOfferDetail() // Get the info again, and refresh display!
 
-    // if (this.navigationParams.type === 'BROWSE') {
     refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',
-      receipt_code
+      receipt_code,
+      previos_route: 'StoreCartScreen'
     })
-    // }
   }
   const reserveButtonPressed = (storeCart: StoreCartType) => {
     setRefreshing(true)
@@ -233,7 +210,7 @@ const StoreCartScreen = (props: Props) => {
           text: Config.i18n('alertOk'),
           onPress: async () => {
             Analytics.trackEvent('Reserve item', {
-              store: storeAndOffers.store.store_name || ''
+              store: storeMethods.displayName() || ''
             })
             createOrders(storeCart, onReserveSuccess, (error: any) => {
               refreshOffersAndUpdateNavParam()
@@ -281,15 +258,15 @@ const StoreCartScreen = (props: Props) => {
     receipt_code: string,
     storeCart: StoreCartType
   ) => {
-    const damogo_commission = store ? store.damogo_commission : 0.2
+    const damogo_commission = 0.2
 
     let cartOffersArray = getOffersInCart(storeCart).map(offer => ({
-      id: String(offer.product_id),
-      name: offer.product_name,
-      price: offer.sale_price,
-      quantity: storeCart[offer.product_id]
+      id: String(offer.productId),
+      name: offer.name || '',
+      price: offer.price.sale,
+      quantity: storeCart[offer.productId]
     }))
-    if (store.store_type === 'FARM') {
+    if (store.category === 'FARM_PRODUCE') {
       cartOffersArray.push({
         id: 'admin_fee',
         name: 'Admin Fee',
@@ -331,19 +308,52 @@ const StoreCartScreen = (props: Props) => {
     thenHandler: (receipt_code: string, storeCart: StoreCartType) => void,
     catchHandler: (e: Error | string) => void
   ) => {
-    if (Config.sessionToken) {
-      // When you send sell_by_date to the server, it should be always in SQL format('YYYY-MM-DD hh:mm:ss')
-      // Config.convertISO8601ToSQLDate does the work.
-      ApiConn.createOrders(
-        (Config.profile && Config.profile.user_id) || 0,
-        storeAndOffers.store.store_id || 0,
-        storeCart
-      )
-        .then(receipt_code => {
-          receiptCode.current = receipt_code
-          thenHandler(receipt_code, storeCart)
+    const orderDetails: OrderInput[] = Object.keys(storeCart).map(key => ({
+      productId: Number(key),
+      unitCount: storeCart[Number(key)]
+    }))
+    if (Config.sessionToken && Config.profile) {
+      const input: OrderFromStoreInput = {
+        storeId: store.id,
+        orderDetails,
+        user: {
+          id: Config.profile.user_id,
+          sessionToken: Config.sessionToken,
+          kind: Kind.Customer,
+          location: {
+            latitude: Config.lat,
+            longitude: Config.lon
+          }
+        }
+      }
+      console.log('input', JSON.stringify(input))
+      orderFromStore({
+        variables: {
+          input
+        }
+      })
+        .then(({data}) => {
+          if (data) {
+            const {
+              orderFromStore: {receipt, otherError}
+            } = data
+            if (receipt) {
+              receiptCode.current = receipt.code
+              thenHandler(receipt.code, storeCart)
+            } else if (otherError) {
+              catchHandler(otherError)
+            } else {
+              catchHandler({
+                message: 'Please check amount of ordered products',
+                name: 'Error'
+              })
+            }
+          }
         })
-        .catch(catchHandler)
+        .catch(err => {
+          console.log('catched err', err)
+          catchHandler(err)
+        })
     } else {
       Config.promptForLogin(() => {
         navigation.navigate('Login')
@@ -351,8 +361,9 @@ const StoreCartScreen = (props: Props) => {
       setRefreshing(false)
     }
   }
+
   const buySuccess = (storeCart: StoreCartType) => {
-    removeOrderedItems(storeCart)
+    removeItemsFromCart(storeCart, store.id)
     Config.log(3, 'OfferDetail: buySuccess.')
     Analytics.trackEvent('Buy Success')
     checkFullPaymentAndReload().catch(error => {
@@ -441,21 +452,18 @@ const StoreCartScreen = (props: Props) => {
     )
   }
   const refreshOffersAndUpdateNavParam = () => {
-    refreshStoreOffers((item: StoreOffersType) => {
-      navigation.setParams({storeAndOffers: item})
+    refreshStoreOffers((item: StoreAllFieldsFragment) => {
+      navigation.setParams({store: item})
     })
   }
   const reload = () => {
-    // getOfferDetail() // Get the info again, and refresh display!
-
-    // if (navigationParams.type === 'BROWSE') {
     refreshStoreOffers() // Refresh the parent's component, as well.
     navigation.replace('OfferDetail', {
       // for displaying receipt after purchase, later on receipt will be different screen anyway
       type: 'RECEIPT',
-      receipt_code: receiptCode.current
+      receipt_code: receiptCode.current,
+      previos_route: 'StoreCartScreen'
     })
-    // }
   }
 
   return (

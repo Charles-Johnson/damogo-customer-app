@@ -1,0 +1,5 @@
+query singleStore($parameters: StoreParameters!) {
+  store(parameters: $parameters) {
+    ...StoreAllFields
+  }
+}

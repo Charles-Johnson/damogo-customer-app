@@ -25,11 +25,9 @@ dependencies:
   stage: dependencies
   script:
     - npm install
-    - npx ts-node build.ts $([[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
   artifacts:
     paths:
       - node_modules
-      - env.json
     expire_in: 2 hours
   only:
     - merge_requests
@@ -37,6 +35,7 @@ dependencies:
 typescript: # << new job 
   stage: test
   script:
+    - npx ts-node build.ts $([[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
     - npx tsc --skipLibCheck
   only:
     - merge_requests
@@ -51,6 +50,7 @@ eslint:
 unit_tests:
   stage: test
   script:
+    - npx ts-node build.ts $([[ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stable' ]] && echo 'production' || echo 'staging')
     - npm test
   only:
     - merge_requests

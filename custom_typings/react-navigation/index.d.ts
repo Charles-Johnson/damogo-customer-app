@@ -1,6 +1,5 @@
 declare module 'react-native-maps-super-cluster' {
-  import {WeeklySchedule} from 'src/damogo-models/Store'
-  import {TimeOfDay, ZeroToSix} from 'src/damogo-models/utils'
+  import {Category, NextPickupTime} from 'src/apollo/generated'
   type Region = {
     latitude: number
     longitude: number
@@ -15,18 +14,41 @@ declare module 'react-native-maps-super-cluster' {
     mapview: MapRef
   }
   type LatLng = {latitude: number; longitude: number}
+
+  // export type Pin = {
+  //   numOffers: number
+  //   store_id: number
+  //   name: string
+  //   location: LatLng
+  //   store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR' | 'FARM'
+  //   image_path: string | null
+  //   logo_path: string | null
+  //   open_hours: WeeklySchedule
+  //   open_days: ZeroToSix[]
+  //   last_order_time: TimeOfDay | null
+  //   num_favorites: number
+  // }
+
+  //will be used later
   export type Pin = {
     numOffers: number
-    store_id: number
+    id: number
     name: string
     location: LatLng
-    store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR' | 'FARM'
-    image_path: string | null
-    logo_path: string | null
-    open_hours: WeeklySchedule
-    open_days: ZeroToSix[]
-    last_order_time: TimeOfDay | null
-    num_favorites: number
+    store_type:
+      | 'RESTAURANT'
+      | 'COFFEE_SHOP'
+      | 'BAKERY'
+      | 'GROCERY'
+      | 'SHARER'
+      | 'FARM_PRODUCE'
+      | 'UNKNOWN'
+    image_path: string | null | undefined
+    logo_path: string | null | undefined
+    open_days: boolean[]
+    nextPickupTime: NextPickupTime | null | undefined
+    category: Category
+    favoriteCount: number
   }
   const ClusteredMapView: (props: {
     ref: (ref: Map) => void
@@ -58,4 +80,11 @@ declare module '*.svg' {
   import {SvgProps} from 'react-native-svg'
   const content: React.FC<SvgProps>
   export default content
+}
+
+declare module '*.graphql' {
+  import {DocumentNode} from 'graphql'
+
+  const value: DocumentNode
+  export default value
 }

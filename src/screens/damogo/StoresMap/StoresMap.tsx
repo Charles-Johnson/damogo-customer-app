@@ -1,4 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
+//@ts-nocheck temporarily
 import React from 'react'
 import {
   StyleSheet,

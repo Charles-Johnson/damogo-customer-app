@@ -1,0 +1,41 @@
+import React from 'react'
+import {useRegionalStoresQuery} from 'src/apollo/generated'
+import Config from 'src/config/Config'
+import {getStoreParameters} from 'src/helpers'
+import {DamogoTabScreenProps} from 'src/navigation'
+import StoresMap, {reg} from './components/StoresMapGL'
+import {Region} from 'react-native-maps'
+
+function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
+  const {data, refetch, variables} = useRegionalStoresQuery({
+    notifyOnNetworkStatusChange: true,
+    variables: {
+      parameters: getStoreParameters(),
+      region: reg
+    }
+  })
+  const refreshList = (region?: Region, onSuccess?: () => void) => {
+    Config.filterSearch = Config.filterSearch.trim()
+    refetch({
+      parameters: {
+        ...variables!.parameters,
+        storeCategories: JSON.parse(Config.storeFilters).storesEnabled,
+        search: Config.filterSearch
+      },
+      region: region || variables!.region
+    }).then(res => {
+      console.log('refetched stores', res)
+      onSuccess && onSuccess()
+    })
+  }
+
+  return (
+    <StoresMap
+      {...props}
+      stores={(data && data.regionalStores) || []}
+      refreshList={refreshList}
+    />
+  )
+}
+
+export default StoresMapScreen

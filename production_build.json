@@ -1,6 +1,7 @@
 {
     "debug": 0,
     "apiUrl": "https://damogoapi.damogo.co.kr/",
+    "graphQLUrl": "https://api.damogo.co.kr/production/graphql",
     "errorAlerts": false,
     "paymentMode": "PROD",
     "midtransSandbox": false

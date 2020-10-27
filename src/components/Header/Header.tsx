@@ -6,8 +6,6 @@ import DGText from '../DGText'
 import {NavigationProp} from '@react-navigation/native'
 import {useSafeArea} from 'react-native-safe-area-context'
 import NavIcon from './NavIcon'
-import Store from 'src/damogo-models/Store'
-import {Offer} from 'src/damogo-models'
 type CustomHeader = {icon: string; onPress: () => void}
 
 const Header = <
@@ -20,8 +18,7 @@ const Header = <
         icon: string
         onPress: () => void
         showBadge?: boolean
-        store?: Store
-        offers?: Offer[]
+        getCartCount: () => number
       }
     | undefined
   title?: string
@@ -29,12 +26,13 @@ const Header = <
   containerStyle?: StyleProp<ViewStyle>
   addUnderHeader?: JSX.Element
   navigation: T extends string
-    ? NavigationProp<{[k in U]: object}, U>
+    ? NavigationProp<{[k in U]: object | undefined}, U>
     : undefined
   bgColor?: string
   iconColor?: string
 }) => {
   const {left, right, title, titleStyle, addUnderHeader, navigation} = props
+  const getCartCount = right ? right.getCartCount : () => 0
   // Icon on the left side.
   let leftIcon = null
   if (left) {
@@ -45,6 +43,7 @@ const Header = <
           inIcon={'\uf053'}
           iconClickHandler={navigation && navigation.goBack}
           iconColor={props.iconColor}
+          getCartCount={getCartCount}
         />
       )
       // For some reason, the goBack needs to be called explicitly.
@@ -55,6 +54,7 @@ const Header = <
           inIcon={icon}
           iconClickHandler={onPress}
           iconColor={props.iconColor}
+          getCartCount={getCartCount}
         />
       )
     }
@@ -73,8 +73,9 @@ const Header = <
         iconClickHandler={right.onPress}
         right={true}
         showBadge={right.showBadge}
-        offers={right.offers}
-        store={right.store}
+        getCartCount={getCartCount}
+        // offers={right.offers}
+        // store={right.store}
       />
     )
   } else {
@@ -84,6 +85,7 @@ const Header = <
         iconClickHandler={() => {}}
         right={true}
         iconColor={props.iconColor}
+        getCartCount={getCartCount}
       />
     )
   }
@@ -122,6 +124,7 @@ const Header = <
 }
 
 export default Header
+
 const styles = StyleSheet.create({
   centerTitleStyle: {
     color: Styles.colors.textWhiteCreamy,

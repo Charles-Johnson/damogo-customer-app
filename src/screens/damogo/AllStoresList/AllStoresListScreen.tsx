@@ -1,108 +1,161 @@
-import React from 'react'
+import React, {useState, useRef, useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
-
-import ApiConn from 'src/services/ApiConn'
-import {Listener} from 'src/screens/damogo/StoreOffers/StoreOffersScreen'
 import AllStoresList from './components/AllStoresList'
-import {DamogoTabScreenProps} from 'src/navigation'
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
+import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
+import {CompositeNavigationProp} from '@react-navigation/native'
+import {StackNavigationProp} from '@react-navigation/stack'
+import {NearbyStoresQuery, useNearbyStoresQuery} from 'src/apollo/generated'
+import {Listener} from '../StoreOffers/StoreOffersScreen'
+import {getStoreParameters} from 'src/helpers'
+import client from 'src/apollo/client'
 
-export type AllStoresListNavigation = Props['navigation']
+export type AllStoresListNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
+  StackNavigationProp<MainStackParamList>
+>
+type Props = {
+  navigation: AllStoresListNavigation
+}
 
-type Props = DamogoTabScreenProps<'AllStoresList'>
-export default class AllStoresListScreen extends React.Component<Props> {
-  state = {
-    refreshing: false,
-    refreshToggle: false,
-    showEmpty: false
-  }
-  removeBlurListener: () => void = this.props.navigation.addListener(
-    'blur',
-    () => {
-      this.backHandler && this.backHandler.remove()
-    }
-  )
-  removeFocusListener: () => void = this.props.navigation.addListener(
-    'focus',
-    () => {
-      this.backHandler = BackHandler.addEventListener(
+const FETCH_COUNT = 8
+const AllStoresListScreen = (props: Props) => {
+  const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
+  const [showEmpty, setShowEmpty] = useState(false)
+  const backHandler = useRef<Listener | null>(null)
+  const refetched = useRef<boolean>(false)
+  const hasNext = useRef(true)
+  const after = useRef(FETCH_COUNT)
+
+  const fetching = useRef(false)
+  const {
+    data,
+    loading,
+    refetch,
+    variables,
+    fetchMore,
+    error
+  } = useNearbyStoresQuery({
+    variables: {
+      parameters: getStoreParameters(),
+      pagination: {
+        first: FETCH_COUNT,
+        after: 0
+      }
+    },
+    notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'network-only',
+    nextFetchPolicy: 'network-only'
+  })
+
+  useEffect(() => {
+    const removeBlurListener = props.navigation.addListener('blur', () => {
+      backHandler.current && backHandler.current.remove()
+    })
+    const removeFocusListener = props.navigation.addListener('focus', () => {
+      backHandler.current = BackHandler.addEventListener(
         'hardwareBackPress',
-        this.handleBackPress
+        handleBackPress
       )
-      this.refreshList()
+    })
+    return () => {
+      removeBlurListener()
+      removeFocusListener()
     }
-  )
-  allFilters = null
-  backHandler: Listener | null = null
-  timeOut?: number | undefined
+  }, [])
 
-  handleBackPress = () => {
+  const handleBackPress = () => {
     if (Config.filterSearch) {
       Config.filterSearch = ''
-      this.setState({refreshToggle: !this.state.refreshToggle}, () => {
-        this.refreshList()
-      })
+      setRefreshToggle(bool => !bool)
       return true
     } else {
-      this.props.navigation.goBack()
+      props.navigation.navigate('HomeScreen')
       return true
     }
   }
-  componentDidMount() {
-    Config.log(3, 'AllStoresList: componentDidMount.')
-    // Listen for any changes in the templates list.
-    Config.addOffersUpdatedListener(this.offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-  }
 
-  componentWillUnmount() {
-    Config.log(3, 'AllStoresList: componentWillUnmount.')
-    this.backHandler && this.backHandler.remove()
-    this.removeBlurListener && this.removeBlurListener()
-    this.removeFocusListener && this.removeFocusListener()
-    Config.removeOffersUpdatedListener(this.offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
-  }
-
-  offersUpdatedHandler = () => {
-    // Have to bind here, since the function reference has to be the same when adding and removing.
-    Config.log(3, 'AllStoresList: offersUpdatedHandler: handler: List updated.')
-
-    this.setState({
-      refreshToggle: !this.state.refreshToggle,
-      refreshing: false,
-      showEmpty: Config.allOffers.length === 0
-    }) // Stop the spinner! Refresh page with results!
-  }
-
-  refreshList = () => {
+  const refreshList = (clearCache?: boolean) => {
     Config.log(3, 'AllStoresList: refreshList.')
 
-    this.setState({refreshing: true, showEmpty: false}) // Start the spinner!
-    // ApiConn.getListOfTemplates(Config.pageSize, this.currentOffset);  // Get new list of uploads from the API server!
-
+    setShowEmpty(false)
     Config.filterSearch = Config.filterSearch.trim()
-    ApiConn.getStores() // Get new list of uploads from the API server!
+    if (clearCache) {
+      console.log('clear cache')
+      client.cache.reset()
+    }
+    refetch({
+      parameters: {
+        ...getStoreParameters(),
+        search: Config.filterSearch
+      },
+      pagination: {
+        first: FETCH_COUNT,
+        after: 0
+      }
+    })
+      .then(({data: _data}) => {
+        if (_data) {
+          const {nearbyStores} = _data
+          hasNext.current = nearbyStores.pageInfo.hasNextPage
+          after.current = nearbyStores.pageInfo.endCursor
+        }
+        refetched.current = true
+        // Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
+      })
+      .catch(() => {})
   }
-
-  onTextChange = (inStr: string) => {
+  const onLoadMore = () => {
+    if (!hasNext.current || fetching.current) {
+      return
+    }
+    fetching.current = true
+    fetchMore({
+      variables: {
+        parameters: variables!.parameters,
+        pagination: {
+          after: after.current,
+          first: FETCH_COUNT
+        }
+      }
+    }).then(res => {
+      if (res.data) {
+        const {nearbyStores} = res.data as NearbyStoresQuery
+        after.current = nearbyStores.pageInfo.endCursor
+        hasNext.current = nearbyStores.pageInfo.hasNextPage
+        fetching.current = false
+      }
+    })
+  }
+  const onTextChange = (inStr: string) => {
     Config.filterSearch = inStr
-    this.setState({refreshToggle: !this.state.refreshToggle})
+    setRefreshToggle(bool => !bool)
     if (inStr === '') {
-      this.refreshList()
+      refreshList()
     }
   }
-  render() {
-    const {navigation} = this.props
-    Config.log(5, 'AllStoresList: render,')
 
-    return (
-      <AllStoresList
-        {...this.state}
-        {...{
-          navigation
-        }}
-        onRefresh={this.refreshList}
-        onTextChange={this.onTextChange}
-      />
-    )
-  }
+  const {navigation} = props
+  const filteredStores =
+    (data && data.nearbyStores && data.nearbyStores.stores) || []
+
+  return (
+    <AllStoresList
+      showEmpty={
+        showEmpty ||
+        (!loading && refetched.current && filteredStores.length === 0)
+      }
+      navigation={navigation}
+      loading={loading}
+      refreshToggle={refreshToggle}
+      stores={filteredStores}
+      onRefresh={refreshList}
+      onTextChange={onTextChange}
+      setRefreshToggle={setRefreshToggle}
+      onLoadMore={onLoadMore}
+      error={error}
+    />
+  )
 }
+export default AllStoresListScreen

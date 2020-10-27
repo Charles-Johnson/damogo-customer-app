@@ -1,4 +1,4 @@
-import {StoreType} from '../damogo-models/utils'
+import {StoreCategory} from 'src/apollo/generated'
 
 const enSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: 'WhatsApp Sharer to arrange pick up',
@@ -1516,17 +1516,19 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
     unitOptions: {[u in UnitOptions]: string}
-  } & {[k in ArrayKey]: string[]} & {filterOption: {[t in StoreType]: string}}
+  } & {[k in ArrayKey]: string[]} & {
+      filterOption: {[t in StoreCategory]: string}
+    }
 } = {
   en: {
     ...enSimpleTranslations,
     filterOption: {
-      REST: 'RESTAURANT',
-      GROC: 'GROCERY',
-      COFF: 'COFFEE',
-      BAKE: 'BAKERY',
-      SHAR: 'SHARER',
-      FARM: 'FARM'
+      [StoreCategory.Restaurant]: 'RESTAURANT',
+      [StoreCategory.Grocery]: 'GROCERY',
+      [StoreCategory.CoffeeShop]: 'COFFEE',
+      [StoreCategory.Bakery]: 'BAKERY',
+      [StoreCategory.Sharer]: 'SHARER',
+      [StoreCategory.FarmProduce]: 'FARM'
     },
     unitOptions: {
       grams: 'Grams',
@@ -1574,12 +1576,12 @@ const lang: {
   ko: {
     ...koreanSimpleTranslations,
     filterOption: {
-      REST: '레스토랑',
-      GROC: '식료품점',
-      COFF: '카페',
-      BAKE: '베이커리',
-      SHAR: '쉐어인',
-      FARM: '농장'
+      [StoreCategory.Restaurant]: '레스토랑',
+      [StoreCategory.Grocery]: '식료품점',
+      [StoreCategory.CoffeeShop]: '카페',
+      [StoreCategory.Bakery]: '베이커리',
+      [StoreCategory.Sharer]: '쉐어인',
+      [StoreCategory.FarmProduce]: '농장'
     },
     unitOptions: {
       grams: '그램(g)',
@@ -1627,12 +1629,12 @@ const lang: {
   id: {
     ...indonesianSimpleTranslations,
     filterOption: {
-      REST: 'RESTORAN',
-      GROC: 'SWALAYAN',
-      COFF: 'KAFE',
-      BAKE: 'TOKO ROTI',
-      SHAR: 'SHARER',
-      FARM: 'FARM'
+      [StoreCategory.Restaurant]: 'RESTORAN',
+      [StoreCategory.Grocery]: 'SWALAYAN',
+      [StoreCategory.CoffeeShop]: 'KAFE',
+      [StoreCategory.Bakery]: 'TOKO ROTI',
+      [StoreCategory.Sharer]: 'SHARER',
+      [StoreCategory.FarmProduce]: 'FARM'
     },
     unitOptions: {
       grams: 'Gram',

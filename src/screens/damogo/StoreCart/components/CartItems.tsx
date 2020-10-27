@@ -9,16 +9,20 @@ import {
 import Styles from 'src/config/Styles'
 import Plus from 'assets/svgs/plus-solid.svg'
 import Minus from 'assets/svgs/minus-solid.svg'
-import {StoreOffersType, Offer} from 'src/damogo-models'
 import Config from 'src/config/Config'
 import {toArray} from 'src/utils'
 import BuyButton from './BuyButton'
 import {StoreCartNavigation} from '../StoreCartScreen'
 import {StandardBuyFunc, KoreanBuyFunc} from './StoreCart'
 import DGText from 'src/components/DGText'
+import {
+  StoreAllFieldsFragment,
+  OfferFieldsFragment as Offer
+} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
 
 type Props = {
-  storeAndOffers: StoreOffersType
+  store: StoreAllFieldsFragment
   navigation: StoreCartNavigation
   onKoreanBuy: KoreanBuyFunc
   onIndonesianBuy: StandardBuyFunc
@@ -26,81 +30,83 @@ type Props = {
   onFreeItemsBuy: StandardBuyFunc
 }
 const CartItems = ({
-  storeAndOffers,
+  store,
   navigation,
   onKoreanBuy,
   onIndonesianBuy,
   reserveButtonPressed,
   onFreeItemsBuy
 }: Props) => {
-  const {store, offers, sold_out} = storeAndOffers
+  const {availableOffers, soldoutOffers} = store
   const cartObject = Config.getCartObject()
-  const currentStoreCart = cartObject[store.store_id || 0] || {}
+  const currentStoreCart = cartObject[store.id || 0] || {}
+  const storeMethods = new StoreMethods(store)
 
   const [storeCart, setStoreCart] = useState(() => currentStoreCart)
-  const isSharer = store.store_type === 'SHAR'
-  const isFarm = store.store_type === 'FARM'
+  const isSharer = store.category === 'SHARER'
+  const isFarm = store.category === 'FARM_PRODUCE'
   const ADMIN_FEE = 5000
   const storeCartProducts =
-    (Array.isArray(offers) &&
-      offers.filter(offer => storeCart && storeCart[offer.product_id])) ||
+    (Array.isArray(availableOffers) &&
+      availableOffers.filter(
+        offer => storeCart && storeCart[offer.productId]
+      )) ||
     []
   const storeCartProductsSoldOut =
-    (Array.isArray(sold_out) &&
-      sold_out
-        .filter(offer => storeCart && storeCart[offer.product_id])
+    (Array.isArray(soldoutOffers) &&
+      soldoutOffers
+        .filter(offer => storeCart && storeCart[offer.productId])
         .filter(
-          offer =>
-            !storeCartProducts.some(p => p.product_id === offer.product_id)
+          offer => !storeCartProducts.some(p => p.productId === offer.productId)
         )) ||
     []
   const supTotal = storeCartProducts.reduce(
-    (sum, item) => sum + storeCart[item.product_id] * item.sale_price,
+    (sum, item) => sum + storeCart[item.productId] * item.price.sale,
     0
   )
   const isMoreThanAvailable = (item: Offer) => {
-    return storeCart[item.product_id] > item.offer_qty
+    return storeCart[item.productId] > item.count
   }
 
   useEffect(() => {
     const cartObjectSaved = Config.getCartObject() || {}
-    if (store.store_id) {
-      cartObjectSaved[store.store_id] = storeCart
+    if (store.id) {
+      cartObjectSaved[store.id] = storeCart
     }
     Config.setCartObject(cartObjectSaved)
   }, [storeCart])
 
   const onDecrease = (offer: Offer) => {
     let newStore = {...storeCart}
-    if (newStore[offer.product_id] > offer.offer_qty) {
-      newStore[offer.product_id] = offer.offer_qty
+    if (newStore[offer.productId] > offer.count) {
+      newStore[offer.productId] = offer.count
       setStoreCart(newStore)
-    } else if (newStore[offer.product_id] > 1) {
-      // newStore[offer.product_id] = 2 // for testing
-      newStore[offer.product_id] = newStore[offer.product_id] - 1
+    } else if (newStore[offer.productId] > 1) {
+      // newStore[offer.productId] = 2 // for testing
+      newStore[offer.productId] = newStore[offer.productId] - 1
       setStoreCart(newStore)
     }
   }
 
   const onIcrease = (offer: Offer) => {
     const newStore = {...storeCart}
-    if (newStore[offer.product_id] > offer.offer_qty) {
-      newStore[offer.product_id] = offer.offer_qty
+    if (newStore[offer.productId] > offer.count) {
+      newStore[offer.productId] = offer.count
       setStoreCart(newStore)
     }
-    if (newStore[offer.product_id] < offer.offer_qty) {
-      // newStore[offer.product_id] = 1000 // for testing
-      newStore[offer.product_id] = newStore[offer.product_id] + 1
+    if (newStore[offer.productId] < offer.count) {
+      // newStore[offer.productId] = 1000 // for testing
+      newStore[offer.productId] = newStore[offer.productId] + 1
       setStoreCart(newStore)
     }
   }
 
   const onRemoveItem = (offer: Offer) => {
     let newStore = {...storeCart}
-    delete newStore[offer.product_id]
+    delete newStore[offer.productId]
     setStoreCart(newStore)
     if (Object.keys(newStore).length === 0) {
-      delete cartObject[store.store_id]
+      delete cartObject[store.id]
     }
   }
 
@@ -111,8 +117,8 @@ const CartItems = ({
           styles.itemContainer,
           soldOut && {backgroundColor: Styles.colors.bgLightGrey}
         ]}
-        key={offer.product_id}>
-        <Text>{offer.product_name}</Text>
+        key={offer.productId}>
+        <Text>{offer.name}</Text>
         <View style={styles.itemContent}>
           <View style={styles.countContainer}>
             <TouchableOpacity
@@ -127,7 +133,7 @@ const CartItems = ({
                     {marginHorizontal: 20},
                     isMoreThanAvailable(offer) && {color: 'red'}
                   ]}>
-                  {storeCart[offer.product_id]}
+                  {storeCart[offer.productId]}
                 </Text>
               </>
             )}
@@ -140,11 +146,10 @@ const CartItems = ({
           </View>
           <View style={{flexDirection: 'row'}}>
             <Text>
-              {isSharer || offer.sale_price === 0
+              {isSharer || offer.price.sale === 0
                 ? Config.i18n('free')
-                : store.displayPrice(
-                    Config,
-                    offer.sale_price * storeCart[offer.product_id]
+                : storeMethods.displayPrice(
+                    offer.price.sale * storeCart[offer.productId]
                   )}
             </Text>
             <TouchableOpacity onPress={() => onRemoveItem(offer)}>
@@ -155,7 +160,7 @@ const CartItems = ({
         {isMoreThanAvailable(offer) && (
           <Text style={styles.offerQtyWarningText}>
             {Config.i18n('productLimitWarning', [
-              String(offer.offer_qty),
+              String(offer.count),
               offer.unit ? `${offer.unit} ` : ''
             ])}
           </Text>
@@ -171,7 +176,9 @@ const CartItems = ({
           <View style={styles.textContainer}>
             <Text style={styles.boldText}>{Config.i18n('orderSummary')}</Text>
             <TouchableOpacity
-              onPress={() => navigation.navigate('StoreOffers')}>
+              onPress={() =>
+                navigation.navigate('StoreOffers', {store_id: store.id})
+              }>
               <Text style={[styles.boldText, styles.addBtnText]}>
                 {Config.i18n('addMoreItems')}
               </Text>
@@ -191,18 +198,18 @@ const CartItems = ({
             <>
               <View style={styles.subTotal}>
                 <Text>{Config.i18n('adminFee')}</Text>
-                <Text>{store.displayPrice(Config, ADMIN_FEE)}</Text>
+                <Text>{storeMethods.displayPrice(ADMIN_FEE)}</Text>
               </View>
               <View style={styles.subTotal}>
                 <Text>{Config.i18n('subtotal')}</Text>
-                <Text>{store.displayPrice(Config, supTotal + ADMIN_FEE)}</Text>
+                <Text>{storeMethods.displayPrice(supTotal + ADMIN_FEE)}</Text>
               </View>
             </>
           )}
           {!isSharer && !isFarm && (
             <View style={styles.subTotal}>
               <Text>{Config.i18n('subtotal')}</Text>
-              <Text>{store.displayPrice(Config, supTotal)}</Text>
+              <Text>{storeMethods.displayPrice(supTotal)}</Text>
             </View>
           )}
         </View>
@@ -210,7 +217,7 @@ const CartItems = ({
           <View>
             <DGText style={styles.minimumOrderTxt}>
               {Config.i18n('minimumOrder', [
-                store.displayPrice(Config, Config.minimumOrder)
+                storeMethods.displayPrice(Config.minimumOrder)
               ])}
             </DGText>
           </View>
@@ -219,7 +226,6 @@ const CartItems = ({
           supTotal={isFarm ? supTotal + ADMIN_FEE : supTotal}
           storeCart={storeCart}
           store={store}
-          offers={offers || []}
           farmDisabled={isFarm && supTotal < Config.minimumOrder}
           hasItems={
             Array.isArray(storeCartProducts) && storeCartProducts.length > 0

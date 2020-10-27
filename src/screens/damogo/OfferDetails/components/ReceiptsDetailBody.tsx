@@ -1,0 +1,476 @@
+import React from 'react'
+import {StyleSheet, TouchableOpacity, View, Text} from 'react-native'
+import Analytics from 'appcenter-analytics'
+import FBCollage from 'react-native-fb-collage'
+import {SimpleKey} from 'src/config/Lang'
+import {displayScheduledTime, WeeklySchedule} from 'src/damogo-models/Store'
+import {Receipt} from 'src/damogo-models'
+
+import Styles from 'src/config/Styles'
+import Config from 'src/config/Config'
+import DGText from 'src/components/DGText'
+import DGButton from 'src/components/DGButton'
+
+import ApiConn from 'src/services/ApiConn'
+import {StoreSummary} from 'src/damogo-models/StoreSummary'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
+import {displayDiscount} from 'src/utils/displayDiscount'
+import {compareTime} from '../helpers'
+import {OfferDetailReceiptParams} from 'src/navigation'
+import {OfferDetailNavigation} from '../OfferDetailsScreen'
+import DistanceButton from './DistanceButton'
+type Props = {
+  receipts: Receipt[]
+  navigationParams: OfferDetailReceiptParams
+  navigation: OfferDetailNavigation
+  refreshToggle: boolean
+  setRefreshToggle(b: boolean | ((b: boolean) => boolean)): void
+  reload: () => void
+  setDisplayNotify: (b: boolean) => void
+  setDisplayRating: (b: boolean) => void
+  setDisplayQR: (b: boolean) => void
+  setRefreshing: (s: boolean) => void
+  pickupSchedule: WeeklySchedule
+}
+const ReceiptsDetail = (props: Props) => {
+  const {
+    receipts,
+    setRefreshToggle,
+    navigationParams,
+    reload,
+    setDisplayNotify,
+    setRefreshing,
+    setDisplayQR,
+    pickupSchedule
+  } = props
+  const {receipt_code} = navigationParams
+  let original_price = 0
+  let sale_price = 0
+  const recieptStatusCode = receipts[0].order_status_code
+  const store = receipts[0].store
+
+  receipts.forEach(offer => {
+    original_price += offer.original_price
+    sale_price += offer.sale_price
+  })
+  // Store pic or default pic.
+  Config.log(
+    5,
+    'RecieptDetailsBody: renderReceiptsDetail: receipts: ',
+    receipts
+  )
+
+  let notifyBell = null
+
+  function displayQRButton(i18nKey: SimpleKey) {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n(i18nKey)}
+          </DGText>
+          <DGText style={styles.lowerBodyBoughtText}>
+            {Config.i18n('offerBoughtText')}
+          </DGText>
+        </View>
+        <DGButton
+          style={styles.lowerBodyQRButton}
+          text={'\uf029'}
+          textStyle={styles.lowerBodyQRButtonText}
+          onPress={() => setDisplayQR(true)}
+        />
+      </View>
+    )
+  }
+  function showPickedUp(receipt: Receipt) {
+    let newDate = ''
+    let newTime = ''
+    if (
+      receipt.pickedup_datetime !== '' &&
+      receipt.pickedup_datetime !== undefined
+    ) {
+      const dateTimeArr = receipt.pickedup_datetime.split(' ')
+      newDate = dateTimeArr[0]
+      newTime = Config.i18nTime(dateTimeArr[1])
+    }
+
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyPickedUpTextWrapper}>
+          <DGText style={styles.lowerBodyPickedUpTitle}>
+            {Config.i18n('offerPickedUpTitle')}
+          </DGText>
+          <DGText style={styles.lowerBodyPickedUpText}>
+            {Config.i18n('offerPickedUpText', [newDate + ' ' + newTime])}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  function showCancelled() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText style={styles.lowerBodyBoughtTextTitle}>
+            {Config.i18n('offerCancelledTitle')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  function checkFullPaymentAndReload() {
+    return ApiConn.checkFullPayment(receipt_code).then(result => {
+      Config.log(
+        3,
+        'RecieptDetailsBody: buySuccess: orderPaid: SUCCESS: result:',
+        result
+      )
+
+      setRefreshToggle(false)
+      reload()
+    })
+  }
+  function showWaitingForPaymentConfirmation() {
+    return (
+      <View style={styles.lowerBodyBoughtWrapper}>
+        <View style={styles.lowerBodyBoughtTextWrapper}>
+          <DGText
+            style={styles.lowerBodyBoughtTextTitle}
+            onPress={() => {
+              setRefreshing(true)
+              checkFullPaymentAndReload().catch(_ => {
+                Config.log(5, 'Payment not yet confirmed')
+                setRefreshing(false)
+              })
+            }}>
+            {Config.i18n('waitingForPaymentConfirmation')}
+          </DGText>
+        </View>
+      </View>
+    )
+  }
+  function renderReceiptItem(storeProp: StoreSummary, items: Receipt[]) {
+    return (
+      <View style={styles.infoSectionWrapper}>
+        <View style={{flexDirection: 'row', marginBottom: 10}}>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              {Config.i18n('placeholderName')}
+            </Text>
+          </View>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              {Config.i18n('quantity')}
+            </Text>
+          </View>
+          <View style={styles.infoSectionCol}>
+            <Text style={[styles.infoSectionText, {fontWeight: 'bold'}]}>
+              {Config.i18n('offerTotalTitle')}
+            </Text>
+          </View>
+        </View>
+        {items.map(item => (
+          <View style={{flexDirection: 'row'}} key={item.order_id}>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>{item.product_name}</Text>
+            </View>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>
+                {item.unit
+                  ? `${item.offer_qty} x ${item.unit}`
+                  : item.offer_qty}
+              </Text>
+            </View>
+            <View style={styles.infoSectionCol}>
+              <Text style={styles.infoSectionText}>
+                {storeProp.displayPrice(
+                  Config,
+                  item.sale_price * item.offer_qty
+                )}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    )
+  }
+  function renderLowerBody() {
+    if (recieptStatusCode === 'S') {
+      return displayQRButton('offerBoughtTitle')
+    }
+    if (recieptStatusCode === 'R') {
+      return displayQRButton('offerReservedTitle')
+    }
+    if (recieptStatusCode === 'P') {
+      return showPickedUp(receipts[0])
+    }
+    if (recieptStatusCode === 'C') {
+      return showCancelled()
+    }
+    if (recieptStatusCode === 'W') {
+      return showWaitingForPaymentConfirmation()
+    }
+    return null
+  }
+  const notifyShowModal = () => {
+    Config.log(
+      5,
+      'RecieptDetailsBody: notifyShowModal: Config.notifyTime: ',
+      Config.notifyTime
+    )
+    setDisplayNotify(true)
+    const newDate = new Date()
+    const hour = newDate.getHours()
+    const minute = newDate.getMinutes()
+    let newTimeForCheck =
+      (hour < 10 ? '0' + hour : hour) +
+      ':' +
+      (minute < 10 ? '0' + minute : minute) // Format as two digit hour and minutes.
+    if (compareTime(Config.notifyTime, newTimeForCheck)) {
+      Config.notifyTime = newTimeForCheck
+      Config.log(
+        5,
+        'RecieptDetailsBody: notifyShowModal: compareTime: true: new Config.notifyTime',
+        Config.notifyTime
+      )
+    }
+  }
+  if (recieptStatusCode !== 'C' && recieptStatusCode !== 'P') {
+    notifyBell = (
+      <TouchableOpacity
+        style={styles.pickupIconWrapper}
+        onPress={() => notifyShowModal()}>
+        <DGText style={styles.pickupIcon}>{'\uf0f3'}</DGText>
+      </TouchableOpacity>
+    )
+  }
+
+  return (
+    <View style={[Styles.common.mainBody, styles.mainBody]}>
+      <View style={styles.upper}>
+        <View style={styles.itemImageWrapper}>
+          <FBCollage
+            height={scaledSize(150, {minSize: 140, maxSize: 160})}
+            images={receipts.map(({image_path}) =>
+              image_path ? Config.apiUrl + image_path : Config.images.noFoodPic
+            )}
+          />
+        </View>
+        <DistanceButton
+          onPress={() => {
+            Analytics.trackEvent('Address clicked from Receipts/Offers', {
+              Store: Config.i18nName(store.store_name)
+            })
+            Config.newLat = store.lat
+            Config.newLon = store.lon
+            Config.newStoreId = store.store_id
+            props.navigation.navigate('DamogoNav', {screen: 'StoresMap'})
+          }}
+          name={Config.i18nName(store.store_name)}
+          distance={
+            store.distance.toFixed(1) + ' ' + Config.i18n('storeDistance')
+          }
+          postalAddress={store.postal_address}
+        />
+      </View>
+      <View style={[styles.mid, Styles.common.dropShadowShallow]}>
+        <View style={styles.midRight}>
+          <View style={styles.pickupTextWrapper}>
+            <DGText style={styles.pickupText}>
+              {store.store_type === 'SHAR'
+                ? Config.i18n('whatsappSharer')
+                : Config.i18n('storePickup') +
+                  ' ' +
+                  displayScheduledTime(pickupSchedule, Config)}
+            </DGText>
+          </View>
+          {notifyBell}
+        </View>
+      </View>
+      {!(store.store_type === 'SHAR') && (
+        <>
+          <Text style={styles.sectionTitle}>
+            {Config.i18n('offerTotalTitle')}:
+          </Text>
+          <View style={styles.itemPriceWrapper}>
+            <Text style={styles.itemsSmallText}>
+              {Config.i18n('original')}:{' '}
+            </Text>
+            <Text
+              style={[styles.itemStandardText, styles.itemPriceOriginalStrike]}>
+              {store.displayPrice(Config, original_price)}
+            </Text>
+          </View>
+          <View style={styles.itemPriceWrapper}>
+            <Text style={styles.itemsSmallText}>
+              {Config.i18n('salePrice')}:{' '}
+            </Text>
+            <Text style={styles.itemStandardText}>
+              {store.displayPrice(Config, sale_price)}
+            </Text>
+          </View>
+          {store.store_type === 'FARM' && (
+            <View style={styles.itemPriceWrapper}>
+              <Text style={styles.itemsSmallText}>
+                {Config.i18n('adminFee')}:{' '}
+              </Text>
+              <Text style={styles.itemStandardText}>
+                {store.displayPrice(Config, 5000)}
+              </Text>
+            </View>
+          )}
+          <View style={styles.itemPriceWrapper}>
+            <Text style={styles.itemsSmallText}>
+              {Config.i18n('offerDetailDiscount')}:{' '}
+            </Text>
+            <Text style={styles.itemStandardText}>
+              {displayDiscount(sale_price, original_price)}
+            </Text>
+          </View>
+        </>
+      )}
+      {renderReceiptItem(store, receipts)}
+      <View style={styles.lower}>
+        <View style={styles.lowerBodyWrapper}>{renderLowerBody()}</View>
+      </View>
+    </View>
+  )
+}
+
+export default ReceiptsDetail
+const styles = StyleSheet.create({
+  mainBody: {
+    paddingBottom: 0
+  },
+  upper: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%'
+  },
+  mid: {
+    flexDirection: 'row',
+    marginTop: 10,
+    marginHorizontal: 10,
+    padding: 10,
+    borderRadius: 10,
+    backgroundColor: Styles.colors.bgCreamyWhite
+  },
+  midRight: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  pickupTextWrapper: {
+    marginHorizontal: 10,
+    flex: 1
+  },
+  pickupText: {
+    fontSize: 14
+  },
+  pickupIconWrapper: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  pickupIcon: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 20,
+    width: 50,
+    textAlign: 'center'
+  },
+  lower: {
+    flex: 1,
+    marginTop: 10,
+    width: '100%',
+    paddingHorizontal: 5,
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  },
+  lowerBodyWrapper: {
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  lowerBodyBoughtWrapper: {
+    width: '100%',
+    flexDirection: 'row',
+    marginTop: 5,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  lowerBodyBoughtTextWrapper: {
+    flexShrink: 1
+  },
+  lowerBodyBoughtTextTitle: {
+    color: Styles.colors.redOrangeBright,
+    fontSize: 30,
+    textAlign: 'center'
+  },
+  lowerBodyBoughtText: {
+    marginTop: 5,
+    fontSize: 14
+  },
+  lowerBodyPickedUpTextWrapper: {
+    width: '100%',
+    padding: 20,
+    borderRadius: 10,
+    backgroundColor: Styles.colors.blueDark2,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  lowerBodyPickedUpTitle: {
+    fontSize: 50,
+    color: Styles.colors.textWhiteCreamy
+  },
+  lowerBodyPickedUpText: {
+    fontSize: 14,
+    color: Styles.colors.textWhiteCreamy,
+    textAlign: 'center'
+  },
+  lowerBodyQRButton: {
+    width: 100,
+    height: 100,
+    margin: 10
+  },
+  lowerBodyQRButtonText: {
+    fontFamily: Styles.fonts.awesomeSolid,
+    fontSize: 80
+  },
+  infoSectionWrapper: {
+    width: '95%',
+    borderColor: '#000',
+    borderWidth: 1,
+    borderRadius: 5,
+    padding: 10,
+    marginTop: 20
+  },
+  infoSectionText: {textAlign: 'center'},
+  infoSectionCol: {flexBasis: '33%'},
+  itemImageWrapper: {
+    width: '100%'
+  },
+  itemPriceWrapper: {
+    flexDirection: 'row',
+    width: '93%'
+  },
+  itemPriceOriginalStrike: {
+    textDecorationLine: 'line-through',
+    textDecorationStyle: 'solid',
+    textDecorationColor: 'red'
+  },
+  itemsSmallText: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: scaledSize(16, {minSize: 12}),
+    flex: 1
+  },
+  itemStandardText: {
+    fontFamily: Styles.fonts.mainFontRegular,
+    fontSize: scaledSize(16, {minSize: 12})
+  },
+  sectionTitle: {
+    fontFamily: Styles.fonts.mainFontBold,
+    fontSize: scaledSize(18),
+    marginTop: 20
+  }
+})

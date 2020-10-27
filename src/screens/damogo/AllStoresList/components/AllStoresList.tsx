@@ -3,36 +3,50 @@ import Styles from 'src/config/Styles'
 import Config from 'src/config/Config'
 import DGText from 'src/components/DGText'
 import FilterModal from 'src/components/FilterModal'
-import {Store} from 'src/damogo-models'
 
-import StoreItem from 'src/components/StoreItem'
+import StoreItemGL from 'src/components/StoreItemGL'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import FilterIcon from 'assets/svgs/filter-icon.svg'
 import SearchIcon from 'assets/svgs/search.svg'
 import Covid19SafetyLink from 'src/damogo-ui/Covid19SafetyLink'
-import {View, FlatList, StyleSheet, TouchableOpacity} from 'react-native'
+import {
+  View,
+  FlatList,
+  StyleSheet,
+  ActivityIndicator,
+  TouchableOpacity
+} from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
+import {StoreMainFieldsFragment} from 'src/apollo/generated'
+import {toStr} from 'src/utils'
 
 type Props = {
   showEmpty: boolean
-  refreshToggle: boolean
-  refreshing: boolean
+  refreshToggle: boolean | null
+  loading: boolean
+  stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
-  onRefresh: () => void
+  setRefreshToggle: (state: boolean) => void
+  onRefresh: (clearCache?: boolean) => void
+  onLoadMore: () => void
+  error: any
 }
 const AllStoresList = (props: Props) => {
   const {
     showEmpty,
     refreshToggle,
-    refreshing,
+    loading,
     navigation,
+    stores,
     onTextChange,
-    onRefresh
+    onRefresh,
+    onLoadMore,
+    error
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
-  const flatListRef = useRef<FlatList<Store> | null>(null)
+  const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
 
   const scrollToTop = () => {
     Config.log(3, 'AllStoresList: scrollToTop.')
@@ -47,18 +61,20 @@ const AllStoresList = (props: Props) => {
     setFilterVisible(true)
   }
 
-  const closeFilter = () => {
+  const closeFilter = (clearCache?: boolean) => {
     Config.log(3, 'AllStoresList: closeFilter.')
     Config.log(
       5,
       'AllStoresList: closeFilter: filters:',
-      JSON.parse(Config.filters)
+      JSON.parse(Config.storeFilters)
     )
-    trackEvent('Filter closed', {Filters: Config.filters})
+    trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-
-    onRefresh()
+    if (clearCache) {
+      onRefresh(clearCache)
+    }
   }
+
   return (
     <View style={[Styles.common.mainContainer, styles.mainContainer]}>
       <HomeNavHeader
@@ -77,7 +93,12 @@ const AllStoresList = (props: Props) => {
         label={Config.i18n('donateGoods')}
         textStyle={{lineHeight: 20, fontSize: 12}}
       />
-
+      {loading && stores.length === 0 && (
+        <ActivityIndicator size="large" style={{marginTop: 10}} />
+      )}
+      {error && !loading && (
+        <DGText style={{marginTop: 15}}>Error has occured</DGText>
+      )}
       <View style={[Styles.common.mainBody, styles.mainBody]}>
         {filterVisible ? <FilterModal onClose={closeFilter} /> : null}
         {showEmpty ? (
@@ -95,16 +116,22 @@ const AllStoresList = (props: Props) => {
                 flatListRef.current = ref
               }}
               style={styles.flatList}
-              data={Config.allOffers}
-              renderItem={({item}) => <StoreItem {...{item, navigation}} />}
-              keyExtractor={(store: Store) => store.store_id.toString()}
+              data={stores}
+              renderItem={({item}) => <StoreItemGL {...{item, navigation}} />}
+              keyExtractor={(store: StoreMainFieldsFragment) => toStr(store.id)}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
-              refreshing={refreshing}
+              refreshing={false}
+              onEndReached={onLoadMore}
+              onEndReachedThreshold={0.5}
             />
-            <TouchableOpacity style={styles.floatButton} onPress={scrollToTop}>
-              <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
-            </TouchableOpacity>
+            {stores.length > 5 && (
+              <TouchableOpacity
+                style={styles.floatButton}
+                onPress={scrollToTop}>
+                <DGText style={styles.floatButtonIcon}>{'\uf062'}</DGText>
+              </TouchableOpacity>
+            )}
           </>
         )}
       </View>
@@ -135,7 +162,7 @@ const styles = StyleSheet.create({
     height: 45,
     borderRadius: 22.5,
     bottom: 15,
-    right: 15,
+    right: 20,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -145,7 +172,8 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.19,
     shadowRadius: 8.3,
-    elevation: 8
+    elevation: 8,
+    zIndex: 999999
   },
   floatButtonIcon: {
     fontFamily: Styles.fonts.awesomeSolid,

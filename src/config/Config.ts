@@ -9,10 +9,15 @@ import {Store, Profile} from '../damogo-models'
 
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
-import {storeTypesArray, StoreType} from '../damogo-models/utils'
 import ApiConn from '../services/ApiConn'
 import {envConfig, featureList} from './envConfig'
 import firebase from 'react-native-firebase'
+import {
+  StoreMainFieldsFragment,
+  StoreAllFieldsFragment,
+  StoreCategory
+} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
 export interface Notification {
   type?: 'CANCELLED' | 'NEWOFFER' | 'PICKEDUP'
   receipt_code?: string
@@ -25,18 +30,23 @@ export type StoreCartType = {
 export type CartsDictType = {
   [storeId: number]: StoreCartType
 }
+export type StoreFilters = {
+  storesEnabled: StoreCategory[]
+  showAvailableOnly: boolean
+}
 
 // for example if cart = {34: {22: 4}}, then 34 is store id, 22 is product id and the count of that product
 // cart can be empty object if no stores are saved yet
 // similarly each store object can be empty as well if no product id is added yet or all product ids are removed in cart screen (when user removes added item manually)
 
 export type AppVersionStatus = 'NEED_UPDATING' | 'OPTIONAL' | 'UP_TO_DATE'
+type StoreGL = StoreMainFieldsFragment | StoreAllFieldsFragment
 type AllAsyncKeys =
   | 'sessionToken'
   | 'lang'
   | 'gps'
   | 'mute'
-  | 'filters'
+  | 'storeFilters'
   | 'news'
   | 'favoriteIds'
   | 'cartObject'
@@ -83,7 +93,7 @@ class Config {
   }
 
   // Used by AllStoresList and StoreMaps.
-  filters = ''
+  storeFilters = ''
 
   // Set by Login. Used by Splash to verify session. The initialize function will also put these into the Config.
   // TODO: change notifications, gps to notification_enable in other files
@@ -92,7 +102,7 @@ class Config {
     'lang',
     'gps',
     'mute',
-    'filters',
+    'storeFilters',
     'news',
     'favoriteIds',
     'cartObject'
@@ -107,14 +117,18 @@ class Config {
   favoriteIds: string = ''
   cartObject: string = ''
 
-  // default filters for "reset" buttonandfor initializing config
+  storesEnabled: StoreCategory[] = [
+    StoreCategory.Restaurant,
+    StoreCategory.CoffeeShop,
+    StoreCategory.Bakery,
+    StoreCategory.Grocery,
+    StoreCategory.FarmProduce
+  ]
+  // default storeFilters for "reset" buttonandfor initializing config
   // First luanch
-  defaultFilters = {
-    storesEnabled: storeTypesArray.filter(st => st !== 'SHAR'),
-    showFavoritesOnly: false,
-    showAvailableOnly: false,
-    filterLocationByMe: true,
-    showOnlyHood: ''
+  defaultFilters: StoreFilters = {
+    storesEnabled: this.storesEnabled,
+    showAvailableOnly: false
   } as const
 
   // Set by Login and Splash, after reading from Profile API.
@@ -256,23 +270,23 @@ class Config {
           }
         }
         if (
-          this.filters === undefined ||
-          this.filters === null ||
-          this.filters === '' ||
-          (Object.entries(this.filters).length === 0 &&
-            this.filters.constructor === Object)
+          this.storeFilters === undefined ||
+          this.storeFilters === null ||
+          this.storeFilters === '' ||
+          (Object.entries(this.storeFilters).length === 0 &&
+            this.storeFilters.constructor === Object)
         ) {
           this.log(
             1,
-            'Config: InitializeConfig: filters NOT exists, filters: ',
-            this.filters
+            'Config: InitializeConfig: storeFilters NOT exists, storeFilters: ',
+            this.storeFilters
           )
-          this.setToStorage('filters', JSON.stringify(this.defaultFilters))
+          this.setToStorage('storeFilters', JSON.stringify(this.defaultFilters))
             .then(() => {
               this.log(
                 1,
-                'Config: InitializeConfig: defaultfilters: filters: ',
-                this.filters
+                'Config: InitializeConfig: defaultfilters: storeFilters: ',
+                this.storeFilters
               )
             })
             .catch(err => {
@@ -284,10 +298,10 @@ class Config {
         } else {
           let fullFilterList = {
             ...this.defaultFilters,
-            ...JSON.parse(this.filters)
+            ...JSON.parse(this.storeFilters)
           }
-          this.filters = JSON.stringify(fullFilterList)
-          this.log(1, 'Config: Initializing: filters: ', this.filters)
+          this.storeFilters = JSON.stringify(fullFilterList)
+          this.log(1, 'Config: Initializing: storeFilters: ', this.storeFilters)
         }
 
         Analytics.trackEvent('App launched, Logged In', {
@@ -541,7 +555,7 @@ class Config {
     }
   }
 
-  i18nFilterOption = (type: StoreType): string =>
+  i18nFilterOption = (type: StoreCategory): string =>
     Lang[this.lang].filterOption[type]
 
   i18nArray = (inKey: ArrayKey): string[] => {
@@ -755,9 +769,9 @@ class Config {
   }
 
   applyFilters = () => {
-    this.log(5, 'Config: applyFilters: this.filters: ', this.filters)
+    this.log(5, 'Config: applyFilters: this.storeFilters: ', this.storeFilters)
 
-    const filtersParsed = JSON.parse(this.filters)
+    const filtersParsed = JSON.parse(this.storeFilters)
     this.log(5, 'Config: applyFilters: filtersParsed: ', filtersParsed)
 
     let listHasOffersKR: Store[] = []
@@ -782,37 +796,36 @@ class Config {
         filterOut = true
       }
 
-      // Only include stores in the favorites list.
-      if (
-        !filterOut &&
-        filtersParsed.showFavoritesOnly &&
-        !this.allFavorites.includes(thisStore.store_id)
-      ) {
-        this.log(
-          5,
-          'this: applyFilters: Store NOT a favorite:',
-          thisStore.store_name,
-          thisStore.store_id
-        )
-        filterOut = true
-      }
+      // // Only include stores in the favorites list.
+      // if (
+      //   !filterOut &&
+      //   filtersParsed.showFavoritesOnly &&
+      //   !this.allFavorites.includes(thisStore.store_id)
+      // ) {
+      //   this.log(
+      //     5,
+      //     'this: applyFilters: Store NOT a favorite:',
+      //     thisStore.store_name,
+      //     thisStore.store_id
+      //   )
+      //   filterOut = true
+      // }
 
-      // Only include stores with the selected neighborhood.
-      if (
-        !filterOut &&
-        !filtersParsed.filterLocationByMe &&
-        filtersParsed.showOnlyHood !== '' &&
-        thisStore.all_neighborhoods &&
-        thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1
-      ) {
-        this.log(
-          5,
-          'this: applyFilters: Store NOT in selected neighborhood:',
-          thisStore.store_name,
-          thisStore.all_neighborhoods
-        )
-        filterOut = true
-      }
+      // // Only include stores with the selected neighborhood.
+      // if (
+      //   !filterOut &&
+      //   filtersParsed.showOnlyHood !== '' &&
+      //   thisStore.all_neighborhoods &&
+      //   thisStore.all_neighborhoods.indexOf(filtersParsed.showOnlyHood) === -1
+      // ) {
+      //   this.log(
+      //     5,
+      //     'this: applyFilters: Store NOT in selected neighborhood:',
+      //     thisStore.store_name,
+      //     thisStore.all_neighborhoods
+      //   )
+      //   filterOut = true
+      // }
 
       if (!filterOut) {
         thisStore.store_name = this.i18nName(thisStore.store_name) // Translate the store name before pushing, so sort works correctly by name.
@@ -874,6 +887,9 @@ class Config {
 
   storeDistanceSort(a: Store, b: Store) {
     return a.distance - b.distance
+  }
+  storeDistanceSortGL(a: StoreGL, b: StoreGL) {
+    return new StoreMethods(a).getDistance() - new StoreMethods(b).getDistance()
   }
 
   // =======================================================================
@@ -1065,7 +1081,38 @@ class Config {
     // So you have to add time zone first and then format it into ISO8601.
     return new Date(UTCTimeStr.trim().replace(' ', 'T') + 'Z').toJSON()
   }
-
+  convertUTCtoLocalTime = ({
+    timeStr,
+    withSeconds,
+    is24Format,
+    onlyDate
+  }: {
+    timeStr: string
+    withSeconds?: boolean
+    is24Format?: boolean
+    onlyDate?: boolean
+  }) => {
+    // Remove offset +00:00 from timeStr in case of XRP.
+    const timeString = String(timeStr)
+    let time: RegExpMatchArray | null | string = timeString.match(/\+.*/)
+    if (time) {
+      time = timeString.replace(time[0], '')
+    } else {
+      time = timeString
+    }
+    const UTC = time.includes('Z') ? time : time + 'Z'
+    const date = new Date(UTC)
+    const dateOnly = date.toLocaleDateString().replace(/\//gi, '-')
+    let localeTime = date.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: !is24Format
+    })
+    if (withSeconds) {
+      localeTime = date.toLocaleTimeString()
+    }
+    return onlyDate ? dateOnly : dateOnly + ' ' + localeTime
+  }
   /**
    * @param {string} dateString
    * @description : convert ISO8601 date to SQL format one

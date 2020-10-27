@@ -11,46 +11,50 @@ import {
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'
 import Analytics from 'appcenter-analytics'
-import {Store} from 'src/damogo-models'
-import Favourites from 'src/components/Favourites'
+import FavouritesGL from 'src/components/FavouritesGL'
 import Styles from 'src/config/Styles'
+import {StoreAllFieldsFragment} from 'src/apollo/generated'
+import {offersNavigation} from './StoreOffers'
+import StoreMethods from 'src/helpers/StoreMethods'
+import {phoneLinkHandlerGL} from 'src/services/PhoneLink'
 
 type Props = {
-  store: Store
-  navigation: any
-  getDirectionAndroid: any
-  openGoogleMapIOS: any
-  setVisibleDirectionAndroid: any
-  getDirectionIOS: any
-  phoneLinkHandler: any
+  store: StoreAllFieldsFragment
+  navigation: offersNavigation
+  getDirectionAndroid: (index: number) => void
+  openGoogleMapIOS: (index: number) => void
+  setVisibleDirectionAndroid: (bool: boolean) => void
+  getDirectionIOS: () => void
 }
-const FlatListHeader = ({
-  store,
-  navigation,
-  getDirectionAndroid,
-  openGoogleMapIOS,
-  setVisibleDirectionAndroid,
-  getDirectionIOS,
-  phoneLinkHandler
-}: Props) => {
+const FlatListHeader = (props: Props) => {
+  const {
+    store,
+    navigation,
+    getDirectionAndroid,
+    openGoogleMapIOS,
+    setVisibleDirectionAndroid,
+    getDirectionIOS
+  } = props
+  console.log('prop ', props)
   // Ratings
   let rating = 5 // For alpha, all reviews are 5 stars!
   // Stars. Convert number to nearest number of stars or half stars.
   const percentStars = Math.round((rating / 5) * 10) * 10 + '%' // Rounded to the nearest 10's %
   let descriptionWrapper: JSX.Element | null = null
-  const store_id = store.store_id
-  if (store.description) {
+  const store_id = (store && store.id) || ''
+  if (store && store.description) {
     descriptionWrapper = (
       <DGText style={styles.descriptionText}>{store.description}</DGText>
     )
   }
-  const isIndonesianStore = store.cca2 === 'ID'
+  const isIndonesianStore = store && store.country.cca2 === 'ID'
   // Store pic or default pic.
-  const storePic = store.image_path
-    ? {uri: Config.apiUrl + store.image_path}
-    : Config.images.logoGreyBlue
+  const storePic =
+    store && store.images.background
+      ? {uri: Config.apiUrl + store.images.background}
+      : Config.images.logoGreyBlue
 
-  const total_offers = 0
+  const total_offers = (store && store.availableOffers.length) || 0
 
   const detectSNS = (link?: string) => {
     if (link) {
@@ -110,7 +114,6 @@ const FlatListHeader = ({
             </DGText>
           </View>
         </View>
-        <View style={styles.timesWrapper} />
         <View style={styles.ratingAndFavsWrapper}>
           <View style={styles.ratingWrapper}>
             <DGText style={styles.ratingStars}>
@@ -128,7 +131,7 @@ const FlatListHeader = ({
             </DGText>
           </View>
           <View style={styles.favoritesWrapper}>
-            <Favourites
+            <FavouritesGL
               style={styles.favorites}
               store={store}
               simpleWord={true}
@@ -142,12 +145,12 @@ const FlatListHeader = ({
           onPress={() => {
             if (isIndonesianStore) {
               Platform.OS === 'android'
-                ? getDirectionAndroid(2, store)
-                : openGoogleMapIOS(store, 4)
+                ? getDirectionAndroid(2)
+                : openGoogleMapIOS(4)
             } else {
               Platform.OS === 'android'
                 ? setVisibleDirectionAndroid(true)
-                : getDirectionIOS(store)
+                : getDirectionIOS()
             }
           }}>
           <DGText style={{fontFamily: Styles.fonts.awesomeSolid, fontSize: 20}}>
@@ -158,33 +161,35 @@ const FlatListHeader = ({
           style={styles.midLeft}
           onPress={() => {
             Analytics.trackEvent('Address clicked from Offers', {
-              Store: Config.i18nName(store.store_name)
+              Store: (store && store.name.latin) || ''
             })
 
-            Config.newLat = parseFloat(String(store.lat))
-            Config.newLon = parseFloat(String(store.lon))
-            Config.newStoreId = store.store_id
+            Config.newLat = parseFloat(String(store && store.location.latitude))
+            Config.newLon = parseFloat(
+              String(store && store.location.longitude)
+            )
+            Config.newStoreId = (store && store.id) || -1
             navigation.navigate('DamogoNav', {screen: 'StoresMap'})
           }}>
           <View style={styles.distanceWrapper}>
             <DGText style={styles.distanceIcon}>{'\uf3c5'}</DGText>
             <DGText>
-              {store.distance.toFixed(1)}
+              {new StoreMethods(store).getDistance(1)}
               {Config.i18n('storeDistance')}
             </DGText>
           </View>
           <DGText style={styles.postalAddressText}>
-            {store.postal_address}
+            {store.postalAddress || ''}
           </DGText>
         </TouchableOpacity>
         <View style={styles.midRight}>
           {(() => {
-            const {phone_num} = store
+            const {phoneNumber} = store
             return (
-              phone_num && (
+              phoneNumber && (
                 <TouchableOpacity
                   style={{flex: 1, justifyContent: 'center'}}
-                  onPress={() => phoneLinkHandler(phone_num, store)}>
+                  onPress={() => phoneLinkHandlerGL(phoneNumber, store)}>
                   <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
                 </TouchableOpacity>
               )
@@ -192,8 +197,8 @@ const FlatListHeader = ({
           })()}
           <TouchableOpacity
             style={{flex: 1, justifyContent: 'center'}}
-            onPress={() => linkingHandlerApps(store.homepage)}>
-            {detectSNS(store.homepage)}
+            onPress={() => linkingHandlerApps(store.websiteOrSnsUrl || '')}>
+            {detectSNS(store.websiteOrSnsUrl || '')}
           </TouchableOpacity>
         </View>
       </View>

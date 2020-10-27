@@ -1,9 +1,0 @@
-overwrite: true
-schema: 'https://staging.damogo.co.kr/graphql'
-generates:
-  src/apollo/generated.ts:
-    plugins:
-      - 'typescript'
-  # components/generated/introspection.json:
-  #   plugins:
-  #     - 'introspection'

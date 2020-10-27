@@ -2,9 +2,13 @@ import React from 'react'
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import {useSafeArea} from 'react-native-safe-area-context'
 import Config, {StoreCartType} from 'src/config/Config'
-import Styles from 'src/config/Styles'
-import {Store, Offer} from 'src/damogo-models'
 import {StandardBuyFunc, KoreanBuyFunc} from './StoreCart'
+import {
+  StoreAllFieldsFragment as Store,
+  OfferFieldsFragment as Offer
+} from 'src/apollo/generated'
+import StoreMethods from 'src/helpers/StoreMethods'
+import Styles from 'src/config/Styles'
 
 type Props = {
   hasItems: boolean
@@ -15,7 +19,6 @@ type Props = {
   onFreeItemsBuy: StandardBuyFunc
   onKoreanBuy: KoreanBuyFunc
   store: Store
-  offers: Offer[]
   farmDisabled?: boolean
 }
 const BuyButton = (props: Props) => {
@@ -28,12 +31,13 @@ const BuyButton = (props: Props) => {
     store,
     supTotal,
     hasItems,
-    offers,
     farmDisabled
   } = props
-  const totalPrice = store.displayPrice(Config, supTotal) || ''
+  const storeWithMethods = new StoreMethods(store)
+  const offers = store.availableOffers
+  const totalPrice = storeWithMethods.displayPrice(supTotal) || ''
   const {bottom} = useSafeArea()
-  const isSharer = store.store_type === 'SHAR' || false
+  const isSharer = store.category === 'SHARER' || false
   const buttonType = getButtonType(store, supTotal, hasItems)
   const isDisabled = farmDisabled || !hasItems
 
@@ -123,7 +127,7 @@ const filterCart = (storeCart: StoreCartType, offers: Offer[]) => {
   Object.keys(storeCart).forEach((key: string) => {
     const exists =
       Array.isArray(offers) &&
-      offers.some(offer => String(offer.product_id) === String(key))
+      offers.some(offer => String(offer.productId) === String(key))
     if (!exists) {
       delete filteredCart[Number(key)]
     }
@@ -139,16 +143,16 @@ const getButtonType = (
   if (!store) {
     return undefined
   }
-  if (store.pilot) {
+  if (store.country.pilot) {
     return 'P'
   }
   if (hasItems && !(subTotal > 0)) {
     return 'F'
   }
-  if (store.cca2 === 'KR') {
+  if (store.country.cca2 === 'KR') {
     return 'K'
   }
-  if (store.cca2 === 'ID') {
+  if (store.country.cca2 === 'ID') {
     return 'I'
   }
   return undefined
