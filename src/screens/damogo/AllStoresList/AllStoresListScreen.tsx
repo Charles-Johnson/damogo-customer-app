@@ -27,6 +27,39 @@ const AllStoresListScreen = (props: Props) => {
   const refetched = useRef<boolean>(false)
   const hasNext = useRef(true)
   const after = useRef(FETCH_COUNT)
+  const st = {
+    parameters: {
+      appVersion: {
+        major: 2,
+        minor: 3,
+        patch: 0
+      },
+      storeCategories: [
+        'RESTAURANT',
+        'COFFEE_SHOP',
+        'BAKERY',
+        'GROCERY',
+        'FARM_PRODUCE'
+      ],
+      location: {
+        longitude: 126.840258,
+        latitude: 37.444753419453136
+      },
+      onlyWithOffers: true
+    },
+    pagination: {
+      first: 8,
+      after: 0
+    }
+  }
+  const vars = {
+    parameters: getStoreParameters(),
+    pagination: {
+      first: FETCH_COUNT,
+      after: 0
+    }
+  }
+  console.log('vars', JSON.stringify(vars))
   const fetching = useRef(false)
   const {
     data,
@@ -36,17 +69,13 @@ const AllStoresListScreen = (props: Props) => {
     fetchMore,
     error
   } = useNearbyStoresQuery({
-    variables: {
-      parameters: getStoreParameters(),
-      pagination: {
-        first: FETCH_COUNT,
-        after: 0
-      }
-    },
+    //@ts-ignore
+    variables: st,
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'network-only',
     nextFetchPolicy: 'network-only'
   })
+  console.log('fetched data', data)
 
   useEffect(() => {
     const removeBlurListener = props.navigation.addListener('blur', () => {
