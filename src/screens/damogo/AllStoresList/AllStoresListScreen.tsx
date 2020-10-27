@@ -107,7 +107,8 @@ const AllStoresListScreen = (props: Props) => {
       .catch(() => {})
   }
   const onLoadMore = () => {
-    if (!hasNext.current || fetching.current) {
+    if (!hasNext.current) {
+      // if (!hasNext.current || fetching.current) {
       return
     }
     fetching.current = true
