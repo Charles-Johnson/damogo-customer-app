@@ -28,7 +28,7 @@ type Props = {
   stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
-  onRefresh: (clearCache?: boolean) => void
+  onRefresh: () => void
   onLoadMore: () => void
   error: any
 }
@@ -60,7 +60,7 @@ const AllStoresList = (props: Props) => {
     setFilterVisible(true)
   }
 
-  const closeFilter = (clearCache?: boolean) => {
+  const closeFilter = (refresh?: boolean) => {
     Config.log(3, 'AllStoresList: closeFilter.')
     Config.log(
       5,
@@ -69,8 +69,8 @@ const AllStoresList = (props: Props) => {
     )
     trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-    if (clearCache) {
-      onRefresh(clearCache)
+    if (refresh) {
+      onRefresh()
     }
   }
 
