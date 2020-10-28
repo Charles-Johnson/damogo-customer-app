@@ -13,8 +13,8 @@ import {
   View,
   FlatList,
   StyleSheet,
-  ActivityIndicator,
-  TouchableOpacity
+  TouchableOpacity,
+  ActivityIndicator
 } from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
@@ -28,7 +28,6 @@ type Props = {
   stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
-  setRefreshToggle: (state: boolean) => void
   onRefresh: (clearCache?: boolean) => void
   onLoadMore: () => void
   error: any
@@ -36,13 +35,13 @@ type Props = {
 const AllStoresList = (props: Props) => {
   const {
     showEmpty,
-    refreshToggle,
     loading,
     navigation,
     stores,
     onTextChange,
     onRefresh,
     onLoadMore,
+    refreshToggle,
     error
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
@@ -119,10 +118,6 @@ const AllStoresList = (props: Props) => {
               data={stores}
               renderItem={({item}) => <StoreItemGL {...{item, navigation}} />}
               keyExtractor={(store: StoreMainFieldsFragment) => toStr(store.id)}
-              // keyExtractor={(store: StoreMainFieldsFragment, index) => {
-              //   //duplicate keys do not happen, but if ever does, prevent app crash
-              //   return `${toStr(store.id)}-${index}`
-              // }}
               extraData={refreshToggle} // Have the FlatList watch this for refresh.
               onRefresh={onRefresh} // For pull-down refreshing.
               refreshing={false}
