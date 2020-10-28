@@ -22,6 +22,7 @@ type Props = {
 const FETCH_COUNT = 8
 const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
+  const [refreshing, setRefreshing] = useState<boolean>(false)
   const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
   const refetched = useRef<boolean>(false)
@@ -33,9 +34,9 @@ const AllStoresListScreen = (props: Props) => {
     data,
     loading,
     refetch,
-    variables,
     fetchMore,
-    error
+    error,
+    variables
   } = useNearbyStoresQuery({
     variables: {
       parameters: getStoreParameters(),
@@ -76,42 +77,51 @@ const AllStoresListScreen = (props: Props) => {
     }
   }
 
-  const refreshList = (clearCache?: boolean) => {
+  const refreshList = () => {
     Config.log(3, 'AllStoresList: refreshList.')
-
     setShowEmpty(false)
+    setRefreshing(true)
     Config.filterSearch = Config.filterSearch.trim()
-    if (clearCache) {
-      console.log('clear cache')
-      client.cache.reset()
-    }
-    refetch({
-      parameters: {
-        ...getStoreParameters(),
-        search: Config.filterSearch
-      },
-      pagination: {
-        first: FETCH_COUNT,
-        after: 0
-      }
-    })
-      .then(({data: _data}) => {
-        if (_data) {
-          const {nearbyStores} = _data
-          hasNext.current = nearbyStores.pageInfo.hasNextPage
-          after.current = nearbyStores.pageInfo.endCursor
+    setRefreshToggle(b => !b)
+    fetching.current = true
+    client.clearStore().then(() => {
+      const options = {
+        parameters: {
+          ...getStoreParameters(),
+          search: Config.filterSearch
+        },
+        pagination: {
+          first: FETCH_COUNT,
+          after: 0
         }
-        refetched.current = true
-        // Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
-      })
-      .catch(() => {})
+      }
+      console.log('options', options)
+      refetch(options)
+        .then(({data: _data}) => {
+          setRefreshing(false)
+          fetching.current = false
+          if (_data) {
+            const {nearbyStores} = _data
+            setShowEmpty(nearbyStores.stores.length === 0)
+            console.log('nearbyStores', nearbyStores)
+            hasNext.current = nearbyStores.pageInfo.hasNextPage
+            after.current = nearbyStores.pageInfo.endCursor
+          }
+          refetched.current = true
+          // Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
+        })
+        .catch(() => {
+          setRefreshing(false)
+        })
+    })
   }
   const onLoadMore = () => {
+    console.log('onLoadMore')
     if (!hasNext.current) {
-      // if (!hasNext.current || fetching.current) {
       return
     }
     fetching.current = true
+    console.log('after current', after.current)
     fetchMore({
       variables: {
         parameters: variables!.parameters,
@@ -143,17 +153,13 @@ const AllStoresListScreen = (props: Props) => {
 
   return (
     <AllStoresList
-      showEmpty={
-        showEmpty ||
-        (!loading && refetched.current && filteredStores.length === 0)
-      }
+      showEmpty={showEmpty}
       navigation={navigation}
-      loading={loading}
+      loading={loading || refreshing}
       refreshToggle={refreshToggle}
       stores={filteredStores}
       onRefresh={refreshList}
       onTextChange={onTextChange}
-      setRefreshToggle={setRefreshToggle}
       onLoadMore={onLoadMore}
       error={error}
     />

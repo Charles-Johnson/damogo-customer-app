@@ -24,7 +24,7 @@ import ApiConn from 'src/services/ApiConn'
 import {StoreCategory} from 'src/apollo/generated'
 
 type Props = {
-  onClose: (clearCache?: boolean) => void
+  onClose: (refresh?: boolean) => void
 }
 
 type State = {
