@@ -315,35 +315,35 @@ class Config {
       }
     })
   }
-  changeEnvironment = () => {
-    if (BuildConfig.server !== 'production') {
-      if (this.envConfig === envConfigProduction) {
-        this.envConfig = envConfigStaging
-        this.setToStorage('environment', 'staging')
-      } else if (this.envConfig === envConfigStaging) {
-        this.envConfig = envConfigProduction
-        this.setToStorage('environment', 'production')
-      } else {
-        this.envConfig = envConfigStaging
-        this.setToStorage('environment', 'staging')
-      }
-      this.LOG_LEVEL = this.envConfig.debug
-      this.apiUrl = this.envConfig.apiUrl
-      this.apiUrl =
-        Platform.OS === 'android'
-          ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
-          : this.envConfig.apiUrl
+  // changeEnvironment = () => {
+  //   if (BuildConfig.server !== 'production') {
+  //     if (this.envConfig === envConfigProduction) {
+  //       this.envConfig = envConfigStaging
+  //       this.setToStorage('environment', 'staging')
+  //     } else if (this.envConfig === envConfigStaging) {
+  //       this.envConfig = envConfigProduction
+  //       this.setToStorage('environment', 'production')
+  //     } else {
+  //       this.envConfig = envConfigStaging
+  //       this.setToStorage('environment', 'staging')
+  //     }
+  //     this.LOG_LEVEL = this.envConfig.debug
+  //     this.apiUrl = this.envConfig.apiUrl
+  //     this.apiUrl =
+  //       Platform.OS === 'android'
+  //         ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
+  //         : this.envConfig.apiUrl
 
-      this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
-      this.PAYMENT_MODE = this.envConfig.paymentMode
-      this.midtransSandbox = this.envConfig.midtransSandbox
-      CodePush.restartApp()
-    } else {
-      throw new Error(
-        'changeEnvironment shouldnt be available on builds meant for production'
-      )
-    }
-  }
+  //     this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
+  //     this.PAYMENT_MODE = this.envConfig.paymentMode
+  //     this.midtransSandbox = this.envConfig.midtransSandbox
+  //     CodePush.restartApp()
+  //   } else {
+  //     throw new Error(
+  //       'changeEnvironment shouldnt be available on builds meant for production'
+  //     )
+  //   }
+  // }
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 
