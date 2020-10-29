@@ -18,12 +18,7 @@ const Banner = ({store}: {store: StoreAllFieldsFragment}) => {
       <Image style={styles.image} source={source} />
       <View>
         <DGText style={styles.storeTitle}>
-          {storeMethods.displayOpeningTime() ||
-            (Config.lang === 'en' && store.name.latin
-              ? store.name.latin
-              : Config.lang === 'ko' && store.name.korean
-              ? store.name.korean
-              : store.name.latin!)}
+          {storeMethods.displayOpeningTime() || storeMethods.displayName()}
         </DGText>
         <View style={styles.infoContaier}>
           <DGText style={styles.imageIcon}>{'\uf3c5'}</DGText>
