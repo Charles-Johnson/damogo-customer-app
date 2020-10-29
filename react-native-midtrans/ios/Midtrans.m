@@ -37,7 +37,7 @@ RCT_REMAP_METHOD(startFlow,
     }
     CONFIG.customPaymentChannels = enabledPayments;
     [CONFIG setClientKey:[config valueForKey:@"clientKey"]
-          environment:MidtransServerEnvironmentSandbox
+          environment:MidtransServerEnvironmentProduction
     merchantServerURL:[config valueForKey:@"merchantBaseUrl"]];
     
     NSString * name = [NSNull null] == [profile objectForKey:@"name"] ? @"" : [profile objectForKey:@"name"];

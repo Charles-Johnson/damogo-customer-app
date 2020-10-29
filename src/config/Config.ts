@@ -10,14 +10,9 @@ import {Store, Profile} from '../damogo-models'
 import BuildConfig from '../../build.json'
 import {isObj} from '../utils/objectUtils'
 import ApiConn from '../services/ApiConn'
-import {
-  envConfigLocal,
-  envConfigProduction,
-  envConfigStaging,
-  featureList
-} from './envConfig'
+import {envConfig, featureList} from './envConfig'
 import firebase from 'react-native-firebase'
-import CodePush from 'react-native-code-push'
+
 import {
   StoreMainFieldsFragment,
   StoreAllFieldsFragment,
@@ -56,24 +51,14 @@ type AllAsyncKeys =
   | 'news'
   | 'favoriteIds'
   | 'cartObject'
-  | 'environment'
 
 class Config {
-  envConfig = {
-    debug: 0,
-    apiUrl: 'https://damogoapi.damogo.co.kr/',
-    graphQLUrl: 'https://api.damogo.co.kr/production/graphql',
-    errorAlerts: false,
-    paymentMode: 'PROD',
-    midtransSandbox: false
-  }
   versionNum = 'a.0.1.0' // EDIT THIS VALUE IN build.json!
   // Used by the ApiConn to point to the API server.
   // apiUrl = "http://damogoapi.wcoding.com:8880/";
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
-  apiUrl = 'https://stagingapi.damogo.co.kr/'
+  apiUrl = envConfig.apiUrl
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
-  graphQLUrl = 'https://api.damogo.co.kr/staging/graphql'
   customerServiceEmail = 'cs@damogo.co.kr'
 
   paymentSecretUuid = 'f3606d20-3355-11e9-b210-d663bd873d93'
@@ -83,7 +68,7 @@ class Config {
   // SHOW_ERROR_ALERTS = false;
 
   PAYMENT_MODE = 'TEST' // EDIT THIS VALUE IN build.json!
-  midtransSandbox = true
+
   // Used by react-native-image-picker. These will typically be the same value, since the we don't know if photos are taken landscpe or portrait.
   UPLOAD_IMAGE_MAX_HEIGHT = 1200
   UPLOAD_IMAGE_MAX_WIDTH = 1200
@@ -120,8 +105,7 @@ class Config {
     'storeFilters',
     'news',
     'favoriteIds',
-    'cartObject',
-    'environment'
+    'cartObject'
   ]
 
   profile?: Profile
@@ -226,6 +210,18 @@ class Config {
           }
         })
     }
+    this.versionNum = `${BuildConfig.version.status}.${
+      BuildConfig.version.major
+    }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
+    this.LOG_LEVEL = envConfig.debug
+    this.apiUrl = envConfig.apiUrl
+    this.apiUrl =
+      Platform.OS === 'android'
+        ? envConfig.apiUrl.replace('localhost', '10.0.2.2')
+        : envConfig.apiUrl
+
+    this.SHOW_ERROR_ALERTS = envConfig.errorAlerts
+    this.PAYMENT_MODE = envConfig.paymentMode
     Analytics.trackEvent('App launched', {Version: this.versionNum})
 
     // Geolocation.requestAuthorization()
@@ -248,10 +244,6 @@ class Config {
             }),
           {}
         )
-        if (BuildConfig.server === 'production') {
-          // remove the key on production
-          await AsyncStorage.removeItem('environment')
-        }
         if (this.LOG_LEVEL >= 5) {
           const allKeys = await AsyncStorage.getAllKeys()
           this.log(5, 'Config: initializeConfig: allKeys:', allKeys)
@@ -277,40 +269,6 @@ class Config {
             this[key] = results[i][1] || ''
           }
         }
-        // Initial values saved into envConfig, all other places should reuse values from Config
-        if (BuildConfig.server === 'production') {
-          this.envConfig = envConfigProduction
-        } else {
-          if (this.environment === '') {
-            this.envConfig =
-              BuildConfig.server === 'production'
-                ? envConfigProduction
-                : BuildConfig.server === 'staging'
-                ? envConfigStaging
-                : envConfigLocal
-          } else {
-            this.envConfig =
-              this.environment === 'production'
-                ? envConfigProduction
-                : this.environment === 'staging'
-                ? envConfigStaging
-                : envConfigLocal
-          }
-        }
-
-        this.versionNum = `${BuildConfig.version.status}.${
-          BuildConfig.version.major
-        }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
-        this.LOG_LEVEL = this.envConfig.debug
-        this.apiUrl = this.envConfig.apiUrl
-        this.apiUrl =
-          Platform.OS === 'android'
-            ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
-            : this.envConfig.apiUrl
-        this.graphQLUrl = this.envConfig.graphQLUrl
-        this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
-        this.PAYMENT_MODE = this.envConfig.paymentMode
-        this.midtransSandbox = this.envConfig.midtransSandbox
         if (
           this.storeFilters === undefined ||
           this.storeFilters === null ||

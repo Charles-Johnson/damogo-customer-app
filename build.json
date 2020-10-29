@@ -4,6 +4,5 @@
         "major": "2",
         "minor": "3",
         "maintenance": "0"
-    },
-    "server": "staging"
+    }
 }

@@ -8,7 +8,8 @@ import {
   SafeAreaView,
   Dimensions,
   Linking,
-  Platform
+  Platform,
+  Animated
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import Config, {AppVersionStatus} from 'src/config/Config'
@@ -18,6 +19,8 @@ import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
 import {CommonActions} from '@react-navigation/native'
 import {TouchableOpacity} from 'react-native-gesture-handler'
 import {MainStackScreenProps} from 'src/navigation'
+import CodePush from 'react-native-code-push'
+import DGText from 'src/damogo-ui/DGText'
 
 type Props = MainStackScreenProps<'Splash'>
 
@@ -32,6 +35,76 @@ export default (props: Props) => {
   const show = useRef(false)
   let [status, setVersionStatus] = useState<AppVersionStatus | undefined>()
 
+  let [progress] = useState(new Animated.Value(0))
+  const setAnimatedProgress = (toValue: number) => {
+    Animated.timing(progress, {
+      toValue,
+      duration: 200
+    }).start()
+  }
+  let [progressMessage, setProgressMessage] = useState<string>(
+    'CHECKING_FOR_UPDATE'
+  )
+  const syncStatusChangeCallback = (statusCode: number) => {
+    console.log('statusCode', statusCode)
+    switch (statusCode) {
+      case 0:
+        // UP_TO_DATE 100%
+        setAnimatedProgress(100)
+        setProgressMessage('UP_TO_DATE')
+        return
+      case 1:
+        // UPDATE_INSTALLED 100%
+        setAnimatedProgress(100)
+        setProgressMessage('INSTALLED_RESTARTING')
+        return
+      case 2:
+        // UPDATE_IGNORED 100%
+        return
+      case 3:
+        // UNKNOWN_ERROR
+        Analytics.trackEvent('ERROR', {
+          syncStatusChangeCallback: 'UNKNOWN_ERROR'
+        })
+        return
+      case 4:
+        // SYNC_IN_PROGRESS
+        return
+      case 5:
+        // CHECKING_FOR_UPDATE 10%
+        setAnimatedProgress(10)
+        setProgressMessage('CHECKING_FOR_UPDATE')
+        return
+      case 6:
+        // AWAITING_USER_ACTION
+        return
+      case 7:
+        // DOWNLOADING_PACKAGE
+        setProgressMessage('DOWNLOADING_PACKAGE')
+        return
+      case 8:
+        // INSTALLING_UPDATE 70% immidiately restarts the app
+        setProgressMessage('INSTALLED_RESTARTING')
+        return
+    }
+  }
+  const downloadProgressCallback = ({
+    receivedBytes,
+    totalBytes
+  }: {
+    receivedBytes: number
+    totalBytes: number
+  }) => {
+    if ((receivedBytes / totalBytes) * 100 >= 70) {
+      setProgressMessage('INSTALLED_RESTARTING')
+    }
+    setAnimatedProgress((receivedBytes / totalBytes) * 100)
+  }
+
+  useEffect(() => {
+    identifyNextScreen()
+  }, [])
+
   const moveTo = (
     nextScreen: 'Carousel' | 'Login' | 'HomeScreen',
     navigation: Props['navigation']
@@ -40,23 +113,111 @@ export default (props: Props) => {
       Config.log(3, 'Splash: moveTo: nextScreen:', nextScreen)
 
       // Go to the next page. However, don't make it possible to come back to the splash screen.
-      navigation.dispatch(
-        CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
-      )
+      setTimeout(() => {
+        navigation.dispatch(
+          CommonActions.reset({index: 1, routes: [{name: nextScreen}]})
+        )
+      }, 300)
     }
+  }
+  const codePushAndLogin = async () => {
+    // Check app for updates before moving
+    let sessionToken: string | undefined
+
+    CodePush.sync(
+      {
+        installMode: CodePush.InstallMode.IMMEDIATE, // Default is CodePush.InstallMode.ON_NEXT_RESTART
+        mandatoryInstallMode: CodePush.InstallMode.IMMEDIATE // Default is CodePush.InstallMode.IMMEDIATE
+      },
+      syncStatusChangeCallback,
+      downloadProgressCallback
+    ).then(async statusCode => {
+      console.log('statusCode', statusCode)
+      if (statusCode === 0 || statusCode === 1) {
+        // Just catching Config errors -- go to Carousel on errors.
+        try {
+          sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
+        } catch (err) {
+          Analytics.trackEvent('ERROR', {
+            'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
+          })
+          Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
+          if (props.route.params && props.route.params.skipCarousel) {
+            moveTo('Login', props.navigation)
+          } else {
+            moveTo('Carousel', props.navigation)
+          }
+        }
+
+        // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
+        try {
+          if (sessionToken !== null && sessionToken !== '') {
+            // See if there's already a sessionToken.
+            Config.log(
+              5,
+              'Splash: componentDidMount: sessionToken:',
+              sessionToken
+            )
+
+            const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
+            Config.log(5, 'Splash: componentDidMount: custData:', custData)
+
+            // See if profile cust names match up. Shallow test for session.
+            Config.profile = custData // Set the cust data into Config.
+
+            // ApiConn.getStores()
+
+            await ApiConn.loadFavorites() // Load the user favorites.
+
+            moveTo('HomeScreen', props.navigation)
+            return // Short-circuit return.
+          }
+        } catch (err) {
+          Analytics.trackEvent('ERROR', {
+            'Splash componentDidMount: checkinAndGetProfile': JSON.stringify(
+              err
+            )
+          })
+          Config.log(1, 'Splash: componentDidMount: CATCH: err:', err)
+          try {
+            const jsonObj = JSON.parse(err)
+            if (jsonObj !== null && jsonObj.status === 'ERR_06') {
+              Alert.alert(
+                Config.i18n('alertSessionErrorTitle'),
+                Config.i18n('alertSessionErrorText')
+              )
+              moveTo('Login', props.navigation)
+              return // Short-circuit return.
+            }
+          } catch (e) {
+            Config.log(
+              1,
+              'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
+              e
+            )
+          }
+        }
+        if (props.route.params && props.route.params.skipCarousel) {
+          moveTo('Login', props.navigation)
+        } else {
+          moveTo('Carousel', props.navigation)
+        }
+      }
+    })
   }
   const identifyNextScreen = async (skipVersionCheck?: boolean) => {
     let versionStatus: AppVersionStatus | undefined
-    // eslint-disable-next-line prettier/prettier
     Config.log(3, 'Splash: componentDidMount.')
 
-    let sessionToken: string | undefined
     if (!skipVersionCheck) {
       try {
         versionStatus = await Config.getVersionStatus() // Let the app start getting stuff...
+        // versionStatus = 'NEED_UPDATING' // Let the app start getting stuff...
         setVersionStatus(versionStatus)
         if (versionStatus === 'NEED_UPDATING' || versionStatus === 'OPTIONAL') {
           show.current = true
+        } else {
+          codePushAndLogin()
         }
       } catch (err) {
         Analytics.trackEvent('ERROR', {
@@ -68,75 +229,12 @@ export default (props: Props) => {
           err
         )
       }
-    }
-    // Just catching Config errors -- go to Carousel on errors.
-    try {
-      sessionToken = await Config.initializeConfig() // Let the app start getting stuff...
-    } catch (err) {
-      Analytics.trackEvent('ERROR', {
-        'Splash componentDidMount: InitializeConfig': JSON.stringify(err)
-      })
-      Config.log(1, 'Splash: componentDidMount: INIT ERROR:', err)
-      if (props.route.params && props.route.params.skipCarousel) {
-        moveTo('Login', props.navigation)
-      } else {
-        moveTo('Carousel', props.navigation)
-      }
-    }
-
-    // If user has a session_token, but the getProfile failed, it's probably a token problem. Go back to login.
-    try {
-      if (sessionToken !== null && sessionToken !== '') {
-        // See if there's already a sessionToken.
-        Config.log(5, 'Splash: componentDidMount: sessionToken:', sessionToken)
-
-        const custData = await ApiConn.checkinAndGetProfile() // Get profile data. Also checks session on backend.
-        Config.log(5, 'Splash: componentDidMount: custData:', custData)
-
-        // See if profile cust names match up. Shallow test for session.
-        Config.profile = custData // Set the cust data into Config.
-
-        // ApiConn.getStores()
-
-        await ApiConn.loadFavorites() // Load the user favorites.
-
-        moveTo('HomeScreen', props.navigation)
-        return // Short-circuit return.
-      }
-    } catch (err) {
-      Analytics.trackEvent('ERROR', {
-        'Splash componentDidMount: checkinAndGetProfile': JSON.stringify(err)
-      })
-      Config.log(1, 'Splash: componentDidMount: CATCH: err:', err)
-      try {
-        const jsonObj = JSON.parse(err)
-        if (jsonObj !== null && jsonObj.status === 'ERR_06') {
-          Alert.alert(
-            Config.i18n('alertSessionErrorTitle'),
-            Config.i18n('alertSessionErrorText')
-          )
-          moveTo('Login', props.navigation)
-          return // Short-circuit return.
-        }
-      } catch (e) {
-        Config.log(
-          1,
-          'Splash: componentDidMount: CATCH: JSON.parse: CATCH: err:',
-          e
-        )
-      }
-    }
-    if (props.route.params && props.route.params.skipCarousel) {
-      moveTo('Login', props.navigation)
     } else {
-      moveTo('Carousel', props.navigation)
+      codePushAndLogin()
     }
   }
-  useEffect(() => {
-    identifyNextScreen()
-  }, [])
-  Config.log(5, 'Splash: render.')
 
+  Config.log(5, 'Splash: render.')
   return (
     <View style={styles.mainContainer}>
       <Modal
@@ -177,6 +275,28 @@ export default (props: Props) => {
         </SafeAreaView>
       </Modal>
       <SplashScreenSvg />
+      <View style={{alignItems: 'center'}}>
+        <DGText>{progressMessage}</DGText>
+        <View
+          style={{
+            width: Dimensions.get('screen').width * 0.8,
+            backgroundColor: Styles.colors.whiteCreamy,
+            height: 5,
+            borderRadius: 5
+          }}>
+          <Animated.View
+            style={{
+              width: progress.interpolate({
+                inputRange: [0, 100],
+                outputRange: ['0%', '100%']
+              }),
+              backgroundColor: Styles.colors.pantone299c,
+              height: 5,
+              borderRadius: 5
+            }}
+          />
+        </View>
+      </View>
     </View>
   )
 }

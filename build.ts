@@ -125,6 +125,7 @@ async function createOrUpdateEnvJson() {
       'env.json',
       JSON.stringify(
         {
+          server: cliEnvironment,
           midtransClientTokenSandbox: '',
           midtransClientTokenProduction: ''
         },
@@ -186,8 +187,7 @@ async function editBuildJson() {
               major: majorVersion,
               minor: minorVersion,
               maintenance: maintenanceVersion
-            },
-            server: cliEnvironment
+            }
           },
           undefined,
           4

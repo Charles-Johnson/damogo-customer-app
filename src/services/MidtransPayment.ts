@@ -4,6 +4,7 @@ import {
 } from '../../env.json'
 import Midtrans from 'react-native-midtrans'
 import Config from 'src/config/Config'
+import {envConfig} from 'src/config/envConfig'
 
 export type TransactionResult =
   | 'success'
@@ -88,7 +89,7 @@ export class MidtransPaymentBuilder {
     if (this.items.length === 0) {
       throw new Error('No item was added')
     }
-    const clientKey = Config.midtransSandbox
+    const clientKey = envConfig.midtransSandbox
       ? midtransClientTokenSandbox
       : midtransClientTokenProduction
     if (!clientKey) {
