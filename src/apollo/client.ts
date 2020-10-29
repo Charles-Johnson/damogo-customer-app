@@ -2,7 +2,22 @@ import {ApolloClient, InMemoryCache, createHttpLink, from} from '@apollo/client'
 import {NearbyStoresFieldsFragment} from 'src/apollo/generated'
 
 import {onError} from '@apollo/client/link/error'
-import Config from 'src/config/Config'
+import BuildConfig from '../../build.json'
+import {
+  envConfigProduction,
+  envConfigStaging,
+  envConfigLocal
+} from 'src/config/envConfig'
+
+// TODO
+// Temporary solution for script to work
+// doesnt work with the button for env switch, button is disabled
+const graphQLUrl =
+  BuildConfig.server === 'production'
+    ? envConfigProduction.graphQLUrl
+    : BuildConfig.server === 'staging'
+    ? envConfigStaging.graphQLUrl
+    : envConfigLocal.graphQLUrl
 
 const errorLink = onError(({graphQLErrors, networkError}) => {
   if (graphQLErrors) {
@@ -20,7 +35,7 @@ const errorLink = onError(({graphQLErrors, networkError}) => {
 
 const link = from([
   errorLink,
-  createHttpLink({uri: Config.graphQLUrl, useGETForQueries: true})
+  createHttpLink({uri: graphQLUrl, useGETForQueries: true})
 ])
 
 const client = new ApolloClient({
