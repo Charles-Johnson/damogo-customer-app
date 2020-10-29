@@ -50,6 +50,14 @@ const client = new ApolloClient({
               existing: NearbyStoresFieldsFragment | undefined,
               incoming: NearbyStoresFieldsFragment
             ): NearbyStoresFieldsFragment {
+              if (
+                existing &&
+                existing.stores.length >= incoming.pageInfo.endCursor
+              ) {
+                console.log('if existing', existing)
+                console.log('if incoming', incoming)
+                return existing
+              }
               console.log('existing', existing)
               console.log('incoming', incoming)
               return {

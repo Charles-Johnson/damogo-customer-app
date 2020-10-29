@@ -13,8 +13,8 @@ import {
   View,
   FlatList,
   StyleSheet,
-  ActivityIndicator,
-  TouchableOpacity
+  TouchableOpacity,
+  ActivityIndicator
 } from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
@@ -28,21 +28,20 @@ type Props = {
   stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
   onTextChange: (inStr: string) => void
-  setRefreshToggle: (state: boolean) => void
-  onRefresh: (clearCache?: boolean) => void
+  onRefresh: () => void
   onLoadMore: () => void
   error: any
 }
 const AllStoresList = (props: Props) => {
   const {
     showEmpty,
-    refreshToggle,
     loading,
     navigation,
     stores,
     onTextChange,
     onRefresh,
     onLoadMore,
+    refreshToggle,
     error
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
@@ -61,7 +60,7 @@ const AllStoresList = (props: Props) => {
     setFilterVisible(true)
   }
 
-  const closeFilter = (clearCache?: boolean) => {
+  const closeFilter = (refresh?: boolean) => {
     Config.log(3, 'AllStoresList: closeFilter.')
     Config.log(
       5,
@@ -70,8 +69,8 @@ const AllStoresList = (props: Props) => {
     )
     trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-    if (clearCache) {
-      onRefresh(clearCache)
+    if (refresh) {
+      onRefresh()
     }
   }
 
