@@ -5,11 +5,11 @@
   "scripts": {
     "start": "npm run clean:loader && node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
-    "postinstall": "patch-package && jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "postinstall": "cd ios && pod install && cd .. && npx ts-node build.ts && patch-package && jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
     "clean:loader": "rm -rf ./node_modules/.cache/babel-loader",
     "preinstall": "node preInstall.js",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
-    "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts && npm run postinstall",
+    "damogo": "npm install && npm run postinstall",
     "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && npm run postinstall && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
     "releasestaging": "npm run cleaning && npm run damogo && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
     "codegen": "graphql-codegen --config codegen.yml",
