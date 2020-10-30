@@ -1,0 +1,12 @@
+diff --git a/node_modules/react-native-maps-super-cluster/ClusterMarker.js b/node_modules/react-native-maps-super-cluster/ClusterMarker.js
+index b66bec7..6ef980d 100644
+--- a/node_modules/react-native-maps-super-cluster/ClusterMarker.js
++++ b/node_modules/react-native-maps-super-cluster/ClusterMarker.js
+@@ -25,6 +25,7 @@ export default class ClusterMarker extends Component {
+         pointCount,
+         coordinate: { latitude, longitude },
+         clusterId: this.props.properties.cluster_id,
++        numOffers:this.props.numOffers
+       }
+       return this.props.renderCluster(cluster, this.onPress)
+     }

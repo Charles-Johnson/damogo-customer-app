@@ -393,6 +393,7 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   salePrice: 'Sale Price',
   offerDetailDiscount: 'Discount',
   storeCart: 'Store Cart',
+  emptyCart: 'Your DamoGO Cart\nis empty',
   totalPrice: 'Total Price',
   orderSummary: 'Order summary',
   addMoreItems: 'Add more items',
@@ -477,7 +478,7 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   storeMapTitle: '',
   searchStorePlaceholder: '',
   callOutTitle: '',
-  storesFoundListTitle: '',
+  storesFoundListTitle: 'Stores',
   selectVisibleStores: '',
   notificationsDelete: 'Clear All',
   arrayOfMonths: '',
@@ -502,7 +503,11 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   locateMe: 'Find my current location',
   currentLocation: '',
   damogoPlusMapTitle: 'Set location distance',
-  justMissedPickup: 'You just missed the pickup time'
+  justMissedPickup: 'You just missed the pickup time',
+  progressUpToDate: 'Up to date',
+  progressInstalledRestarting: 'Installed, restarting the app',
+  progressCheckingForUpdate: 'Checking for update',
+  progressDownloadingPackage: 'Downloading the package'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -888,6 +893,7 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   salePrice: '할인 금액',
   offerDetailDiscount: '할인율',
   storeCart: '장바구니',
+  emptyCart: '장바구니에 담긴 상품이 없습니다',
   totalPrice: '총 결제금액',
   orderSummary: '주문내역 요약',
   addMoreItems: '메뉴 추가하기',
@@ -972,7 +978,7 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   storeMapTitle: '',
   searchStorePlaceholder: '',
   callOutTitle: '',
-  storesFoundListTitle: '',
+  storesFoundListTitle: 'Stores',
   selectVisibleStores: '',
   notificationsDelete: '',
   arrayOfMonths: '',
@@ -997,7 +1003,11 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   locateMe: '나의 현재 위치 찾기',
   currentLocation: '',
   damogoPlusMapTitle: '거리 설정하기',
-  justMissedPickup: '방금 전에 픽업 시간을 막 놓쳤어요.'
+  justMissedPickup: '방금 전에 픽업 시간을 막 놓쳤어요.',
+  progressUpToDate: 'Up to date',
+  progressInstalledRestarting: 'Installed, restarting the app',
+  progressCheckingForUpdate: 'Checking for update',
+  progressDownloadingPackage: 'Downloading the package'
 }
 
 const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
@@ -1399,6 +1409,7 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   salePrice: 'Harga Diskon',
   offerDetailDiscount: 'Diskon',
   storeCart: 'Keranjang Pemesanan',
+  emptyCart: 'Keranjang belanja DamoGO kamu kosong',
   totalPrice: 'Total Pembayaran',
   orderSummary: 'Detail pemesanan',
   addMoreItems: 'Tambah pesanan',
@@ -1511,7 +1522,11 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   locateMe: 'Lokasi saya saat ini',
   currentLocation: 'Lokasi saat ini',
   damogoPlusMapTitle: 'Atur Jarak Lokasi',
-  justMissedPickup: 'Yah, waktu pengambilan item sudah terlewat 😞'
+  justMissedPickup: 'Yah, waktu pengambilan item sudah terlewat 😞',
+  progressUpToDate: 'Up to date',
+  progressInstalledRestarting: 'Installed, restarting the app',
+  progressCheckingForUpdate: 'Checking for update',
+  progressDownloadingPackage: 'Downloading the package'
 }
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
@@ -2047,6 +2062,7 @@ export type SimpleKey =
   | 'salePrice'
   | 'offerDetailDiscount'
   | 'storeCart'
+  | 'emptyCart'
   | 'totalPrice'
   | 'orderSummary'
   | 'addMoreItems'
@@ -2156,6 +2172,10 @@ export type SimpleKey =
   | 'currentLocation'
   | 'damogoPlusMapTitle'
   | 'justMissedPickup'
+  | 'progressUpToDate'
+  | 'progressInstalledRestarting'
+  | 'progressCheckingForUpdate'
+  | 'progressDownloadingPackage'
 
 export type ArrayKey =
   | 'dayOfTheWeek'

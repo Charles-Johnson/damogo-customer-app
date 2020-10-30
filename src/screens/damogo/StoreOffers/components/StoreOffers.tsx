@@ -23,6 +23,7 @@ import StoreDetails from './StoreDetails'
 import StoreMethods from 'src/helpers/StoreMethods'
 import {StoreAllFieldsFragment} from 'src/apollo/generated'
 import {RefreshCallback} from '../StoreOffersScreen'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 export type offersNavigation = StackNavigationProp<
   MainStackParamList,
@@ -268,7 +269,7 @@ const ratingStars: TextStyle = {
   minHeight: 20,
   width: '100%',
   color: Styles.colors.disabledGrey,
-  fontSize: 20
+  fontSize: scaledSize(20)
 }
 
 const filledStars: TextStyle = {
@@ -351,12 +352,12 @@ const styles = StyleSheet.create({
   },
   offerTotalNum: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 30,
+    fontSize: scaledSize(30),
     marginRight: 10
     // color: Styles.colors.textWhiteCreamy,
   },
   offerTotalText: {
-    fontSize: 18,
+    fontSize: scaledSize(18),
     color: Styles.colors.textWhiteCreamy
   },
 
@@ -393,7 +394,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   favoritesIcon: {
-    fontSize: 22
+    fontSize: scaledSize(22)
   },
   mid: {
     flexDirection: 'row',
@@ -428,7 +429,7 @@ const styles = StyleSheet.create({
   },
   postalAddressText: {
     color: Styles.colors.disabledGrey,
-    fontSize: 12,
+    fontSize: scaledSize(12),
     lineHeight: 14,
     textAlign: 'center'
   },
@@ -527,7 +528,7 @@ const styles = StyleSheet.create({
   },
   itemNameText: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 16
+    fontSize: scaledSize(16)
   },
   itemRightLowerWrapper: {
     flexDirection: 'row',
@@ -542,7 +543,7 @@ const styles = StyleSheet.create({
   },
   itemPriceSale: {
     fontFamily: Styles.fonts.mainFontBold,
-    fontSize: 20,
+    fontSize: scaledSize(20),
     // color: Styles.colors.textBlue,
     color: Styles.colors.pricesColor
   },
@@ -550,21 +551,21 @@ const styles = StyleSheet.create({
     // borderWidth: 1, borderColor: 'green',
   },
   itemPriceDiscount: {
-    fontSize: 10
+    fontSize: scaledSize(10)
   },
   itemPriceOriginal: {
     textAlign: 'right',
-    fontSize: 14,
+    fontSize: scaledSize(14),
     lineHeight: 14,
     textDecorationLine: 'line-through',
     textDecorationStyle: 'solid'
     // textDecorationColor: 'red',
   },
   itemPickupText: {
-    fontSize: 12
+    fontSize: scaledSize(12)
   },
   itemSellByDateText: {
-    fontSize: 12
+    fontSize: scaledSize(12)
   },
   noOffersWrapper: {
     marginTop: 20,

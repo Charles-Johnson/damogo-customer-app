@@ -12,6 +12,7 @@ import {isObj} from '../utils/objectUtils'
 import ApiConn from '../services/ApiConn'
 import {envConfig, featureList} from './envConfig'
 import firebase from 'react-native-firebase'
+
 import {
   StoreMainFieldsFragment,
   StoreAllFieldsFragment,
@@ -58,7 +59,6 @@ class Config {
   // apiUrl = "https://damogoapi.wcoding.com:8844/";
   apiUrl = envConfig.apiUrl
   // apiUrl = "http://10.0.0.115/"  // EDIT THIS VALUE IN build.json!
-
   customerServiceEmail = 'cs@damogo.co.kr'
 
   paymentSecretUuid = 'f3606d20-3355-11e9-b210-d663bd873d93'
@@ -116,6 +116,7 @@ class Config {
   news?: string
   favoriteIds: string = ''
   cartObject: string = ''
+  environment: string = ''
 
   storesEnabled: StoreCategory[] = [
     StoreCategory.Restaurant,
@@ -209,7 +210,6 @@ class Config {
           }
         })
     }
-
     this.versionNum = `${BuildConfig.version.status}.${
       BuildConfig.version.major
     }.${BuildConfig.version.minor}.${BuildConfig.version.maintenance}`
@@ -315,7 +315,35 @@ class Config {
       }
     })
   }
+  // changeEnvironment = () => {
+  //   if (BuildConfig.server !== 'production') {
+  //     if (this.envConfig === envConfigProduction) {
+  //       this.envConfig = envConfigStaging
+  //       this.setToStorage('environment', 'staging')
+  //     } else if (this.envConfig === envConfigStaging) {
+  //       this.envConfig = envConfigProduction
+  //       this.setToStorage('environment', 'production')
+  //     } else {
+  //       this.envConfig = envConfigStaging
+  //       this.setToStorage('environment', 'staging')
+  //     }
+  //     this.LOG_LEVEL = this.envConfig.debug
+  //     this.apiUrl = this.envConfig.apiUrl
+  //     this.apiUrl =
+  //       Platform.OS === 'android'
+  //         ? this.envConfig.apiUrl.replace('localhost', '10.0.2.2')
+  //         : this.envConfig.apiUrl
 
+  //     this.SHOW_ERROR_ALERTS = this.envConfig.errorAlerts
+  //     this.PAYMENT_MODE = this.envConfig.paymentMode
+  //     this.midtransSandbox = this.envConfig.midtransSandbox
+  //     CodePush.restartApp()
+  //   } else {
+  //     throw new Error(
+  //       'changeEnvironment shouldnt be available on builds meant for production'
+  //     )
+  //   }
+  // }
   async setAppData(inData: Profile) {
     this.log(3, 'Config: setAppData.')
 

@@ -173,28 +173,26 @@ async function createOrUpdateCodegenYaml(graphQLUrl: string) {
 async function editBuildJson() {
   console.log(
     '\x1b[36m%s\x1b[0m',
-    `Editing build.json for v${majorVersion}.${minorVersion}.${maintenanceVersion}`
+    `Editing build.json for ${cliEnvironment} v${majorVersion}.${minorVersion}.${maintenanceVersion}`
   )
   try {
     return await Promise.all([
       readFilePromise(`${cliEnvironment}_build.json`, 'utf8'),
-      cliVersion
-        ? writeFilePromise(
-            'build.json',
-            JSON.stringify(
-              {
-                version: {
-                  ...version,
-                  major: majorVersion,
-                  minor: minorVersion,
-                  maintenance: maintenanceVersion
-                }
-              },
-              undefined,
-              4
-            )
-          )
-        : Promise.resolve()
+      writeFilePromise(
+        'build.json',
+        JSON.stringify(
+          {
+            version: {
+              ...version,
+              major: majorVersion,
+              minor: minorVersion,
+              maintenance: maintenanceVersion
+            }
+          },
+          undefined,
+          4
+        )
+      )
     ]).then(([environmentBuild]) => JSON.parse(environmentBuild))
   } catch (error) {
     console.log('\x1b[31m%s\x1b[0m', error)

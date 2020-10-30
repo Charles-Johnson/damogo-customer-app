@@ -642,7 +642,9 @@ export default class StoreMap extends React.Component<Props, State> {
           }
           renderMylocation={() => this.renderMyLocationButton()}>
           <View style={{flex: 1, marginHorizontal: 15}}>
-            <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
+            <DGText style={{fontWeight: '400', marginBottom: 20}}>
+              {Config.i18n('storesFoundListTitle')}
+            </DGText>
             <FlatList
               data={this.state.menuStores}
               keyExtractor={

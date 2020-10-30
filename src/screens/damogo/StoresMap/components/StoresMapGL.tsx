@@ -69,7 +69,6 @@ type Props = {
 type BackHandlerType = {remove: () => void}
 
 const StoreMap = (props: Props) => {
-  const [region] = useState<Region>(reg)
   const [pins, setPins] = useState<Pin[]>([])
   const [menuStores, setMenuStores] = useState<Pin[]>([])
   const [refreshToggle, setRefreshToggle] = useState<boolean>(false)
@@ -504,7 +503,7 @@ const StoreMap = (props: Props) => {
           data={pins}
           renderMarker={renderMarker}
           renderCluster={renderCluster}
-          initialRegion={region}
+          initialRegion={reg}
           showsUserLocation={true}
           rotateEnabled={false}
           pitchEnabled={false}
@@ -523,13 +522,13 @@ const StoreMap = (props: Props) => {
             }
             moveToStoreWithCallout()
           }}
-          onRegionChangeComplete={(r: Region, data: Pin[]) => {
-            props.refreshList(r)
+          onRegionChangeComplete={(region: Region, data: Pin[]) => {
+            props.refreshList(region)
             // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
             setZoomLevel(
               Math.round(Math.log(360 / region.longitudeDelta) / Math.LN2)
-            ),
-              setMenuStores(data)
+            )
+            setMenuStores(data)
           }}
           maxZoomLevel={19} // actually 18
         />
@@ -538,7 +537,9 @@ const StoreMap = (props: Props) => {
         showMenu={menuStores.length > 0 && zoomLevel! >= 18}
         renderMylocation={() => renderMyLocationButton()}>
         <View style={{flex: 1, marginHorizontal: 15}}>
-          <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
+          <DGText style={{fontWeight: '400'}}>
+            {Config.i18n('storesFoundListTitle')}
+          </DGText>
           <FlatList
             data={menuStores}
             keyExtractor={

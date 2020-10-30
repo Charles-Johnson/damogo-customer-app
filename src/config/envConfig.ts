@@ -11,4 +11,4 @@ export const envConfig =
     ? stagingBuildConfig
     : localhostBuildConfig
 
-export const featureList = localFeatureList
+export const featureList = localFeatureList // used only for when __DEV__ === true

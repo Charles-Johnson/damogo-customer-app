@@ -18,7 +18,7 @@ const Banner = ({store}: {store: StoreAllFieldsFragment}) => {
       <Image style={styles.image} source={source} />
       <View>
         <DGText style={styles.storeTitle}>
-          {storeMethods.displayOpeningTime() || ''}
+          {storeMethods.displayOpeningTime() || storeMethods.displayName()}
         </DGText>
         <View style={styles.infoContaier}>
           <DGText style={styles.imageIcon}>{'\uf3c5'}</DGText>
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   image: {
     width: 80,
     height: 80,
-    backgroundColor: 'red',
+    backgroundColor: Styles.colors.pantone299c,
     borderRadius: 40,
     marginRight: 10
     // resizeMode: 'contain'

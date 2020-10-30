@@ -22,7 +22,11 @@ export default (
     )
   }
   return (
-    <Text {...rest} style={[styles.text, style]} allowFontScaling={false}>
+    <Text
+      {...rest}
+      style={[styles.text, style]}
+      allowFontScaling={false}
+      adjustsFontSizeToFit>
       {children}
     </Text>
   )
