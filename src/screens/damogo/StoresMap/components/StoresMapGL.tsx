@@ -537,7 +537,9 @@ const StoreMap = (props: Props) => {
         showMenu={menuStores.length > 0 && zoomLevel! >= 18}
         renderMylocation={() => renderMyLocationButton()}>
         <View style={{flex: 1, marginHorizontal: 15}}>
-          <DGText style={{fontWeight: '400'}}>Toko yang ditemukan</DGText>
+          <DGText style={{fontWeight: '400'}}>
+            {Config.i18n('storesFoundListTitle')}
+          </DGText>
           <FlatList
             data={menuStores}
             keyExtractor={

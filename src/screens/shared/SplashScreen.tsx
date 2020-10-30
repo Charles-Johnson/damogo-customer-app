@@ -21,6 +21,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler'
 import {MainStackScreenProps} from 'src/navigation'
 import CodePush from 'react-native-code-push'
 import DGText from 'src/damogo-ui/DGText'
+import {SimpleKey} from 'src/config/Lang'
 
 type Props = MainStackScreenProps<'Splash'>
 
@@ -42,8 +43,8 @@ export default (props: Props) => {
       duration: 200
     }).start()
   }
-  let [progressMessage, setProgressMessage] = useState<string>(
-    'CHECKING_FOR_UPDATE'
+  let [progressMessage, setProgressMessage] = useState<SimpleKey>(
+    'progressCheckingForUpdate'
   )
   const syncStatusChangeCallback = (statusCode: number) => {
     console.log('statusCode', statusCode)
@@ -51,12 +52,12 @@ export default (props: Props) => {
       case 0:
         // UP_TO_DATE 100%
         setAnimatedProgress(100)
-        setProgressMessage('UP_TO_DATE')
+        setProgressMessage('progressUpToDate')
         return
       case 1:
         // UPDATE_INSTALLED 100%
         setAnimatedProgress(100)
-        setProgressMessage('INSTALLED_RESTARTING')
+        setProgressMessage('progressInstalledRestarting')
         return
       case 2:
         // UPDATE_IGNORED 100%
@@ -73,18 +74,18 @@ export default (props: Props) => {
       case 5:
         // CHECKING_FOR_UPDATE 10%
         setAnimatedProgress(10)
-        setProgressMessage('CHECKING_FOR_UPDATE')
+        setProgressMessage('progressCheckingForUpdate')
         return
       case 6:
         // AWAITING_USER_ACTION
         return
       case 7:
         // DOWNLOADING_PACKAGE
-        setProgressMessage('DOWNLOADING_PACKAGE')
+        setProgressMessage('progressDownloadingPackage')
         return
       case 8:
         // INSTALLING_UPDATE 70% immidiately restarts the app
-        setProgressMessage('INSTALLED_RESTARTING')
+        setProgressMessage('progressInstalledRestarting')
         return
     }
   }
@@ -96,7 +97,7 @@ export default (props: Props) => {
     totalBytes: number
   }) => {
     if ((receivedBytes / totalBytes) * 100 >= 70) {
-      setProgressMessage('INSTALLED_RESTARTING')
+      setProgressMessage('progressInstalledRestarting')
     }
     setAnimatedProgress((receivedBytes / totalBytes) * 100)
   }
@@ -276,24 +277,18 @@ export default (props: Props) => {
       </Modal>
       <SplashScreenSvg />
       <View style={{alignItems: 'center'}}>
-        <DGText>{progressMessage}</DGText>
-        <View
-          style={{
-            width: Dimensions.get('screen').width * 0.8,
-            backgroundColor: Styles.colors.whiteCreamy,
-            height: 5,
-            borderRadius: 5
-          }}>
+        <DGText>{Config.i18n(progressMessage)}</DGText>
+        <View style={styles.progressWrapper}>
           <Animated.View
-            style={{
-              width: progress.interpolate({
-                inputRange: [0, 100],
-                outputRange: ['0%', '100%']
-              }),
-              backgroundColor: Styles.colors.pantone299c,
-              height: 5,
-              borderRadius: 5
-            }}
+            style={[
+              {
+                width: progress.interpolate({
+                  inputRange: [0, 100],
+                  outputRange: ['0%', '100%']
+                })
+              },
+              styles.animatedProgress
+            ]}
           />
         </View>
       </View>
@@ -352,5 +347,17 @@ const styles = StyleSheet.create({
   updateBtnText: {
     textAlign: 'center',
     color: '#fff'
+  },
+  progressWrapper: {
+    width: Dimensions.get('screen').width * 0.8,
+    backgroundColor: Styles.colors.whiteCreamy,
+    height: 5,
+    borderRadius: 5,
+    marginTop: 8
+  },
+  animatedProgress: {
+    backgroundColor: Styles.colors.pantone299c,
+    height: 5,
+    borderRadius: 5
   }
 })
