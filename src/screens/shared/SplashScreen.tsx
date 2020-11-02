@@ -96,8 +96,10 @@ export default (props: Props) => {
     receivedBytes: number
     totalBytes: number
   }) => {
-    if ((receivedBytes / totalBytes) * 100 >= 70) {
+    if ((receivedBytes / totalBytes) * 100 >= 80) {
       setProgressMessage('progressInstalledRestarting')
+    } else if ((receivedBytes / totalBytes) * 100 >= 60) {
+      setProgressMessage('progressDownloadedInstalling')
     }
     setAnimatedProgress((receivedBytes / totalBytes) * 100)
   }
