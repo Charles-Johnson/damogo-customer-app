@@ -208,8 +208,6 @@ const StoreMap = (props: Props) => {
   const closeFilter = () => {
     Config.log(3, 'StoresMap: closeFilter.')
     setFilterVisible(false)
-
-    Config.filterSearch = Config.filterSearch.trim()
     refreshList()
     // ApiConn.getStores() // Get new list of uploads from the API server!
   }
@@ -476,7 +474,9 @@ const StoreMap = (props: Props) => {
             refreshList()
           }
         }}
-        onEndEditing={refreshList}
+        // onEndEditing={refreshList} this cause error since event will be sent as first argument.
+        //First argument should be region object or it should be empty
+        onEndEditing={() => refreshList()}
         inputValue={Config.filterSearch}
         rightIcon={
           <FilterIcon
