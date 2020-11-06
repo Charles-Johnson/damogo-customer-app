@@ -21,10 +21,11 @@ import DGButton from './DGButton'
 import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
-import {NearbyStoresQueryVariables, StoreCategory} from 'src/apollo/generated'
+import {StoreCategory} from 'src/apollo/generated'
+import {FilterParams} from 'src/screens/damogo/AllStoresList/AllStoresListScreen'
 
 type Props = {
-  onClose: (params?: NearbyStoresQueryVariables['parameters']) => void
+  onClose: (params?: FilterParams) => void
 }
 
 type State = {
@@ -225,9 +226,9 @@ export default class FilterModal extends React.Component<Props, State> {
         Config.log(5, 'FilterModal: modalClosing: setToStorage: error:', error)
       })
     this.props.onClose({
+      onlyWithOffers: this.state.showAvailableOnly,
       //@ts-ignores
-      storeCategories: this.state.storesEnabled,
-      onlyWithOffers: this.state.showAvailableOnly
+      storeCategories: this.state.storesEnabled
     })
   }
 

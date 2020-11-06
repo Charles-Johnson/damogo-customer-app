@@ -18,11 +18,9 @@ import {
 } from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
-import {
-  NearbyStoresQueryVariables,
-  StoreMainFieldsFragment
-} from 'src/apollo/generated'
+import {StoreMainFieldsFragment} from 'src/apollo/generated'
 import {toStr} from 'src/utils'
+import {FilterParams} from '../AllStoresListScreen'
 
 type Props = {
   showEmpty: boolean
@@ -34,7 +32,7 @@ type Props = {
   onTextChange: (inStr: string) => void
   onLoadMore: () => void
   onEditEnd: () => void
-  setParams: (params: NearbyStoresQueryVariables['parameters']) => void
+  onFilterClose: (params: FilterParams) => void
   error: any
 }
 const AllStoresList = (props: Props) => {
@@ -48,7 +46,7 @@ const AllStoresList = (props: Props) => {
     onLoadMore,
     refreshToggle,
     error,
-    setParams
+    onFilterClose
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
@@ -66,7 +64,7 @@ const AllStoresList = (props: Props) => {
     setFilterVisible(true)
   }
 
-  const closeFilter = (_params?: NearbyStoresQueryVariables['parameters']) => {
+  const closeFilter = (newParams?: FilterParams) => {
     Config.log(3, 'AllStoresList: closeFilter.')
     Config.log(
       5,
@@ -75,11 +73,8 @@ const AllStoresList = (props: Props) => {
     )
     trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-    // if (refresh) {
-    //   onRefresh()
-    // }
-    if (_params) {
-      setParams(_params)
+    if (newParams) {
+      onFilterClose(newParams)
     }
   }
 

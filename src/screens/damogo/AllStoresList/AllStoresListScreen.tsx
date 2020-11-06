@@ -23,7 +23,7 @@ export type AllStoresListNavigation = CompositeNavigationProp<
 type Props = {
   navigation: AllStoresListNavigation
 }
-
+export type FilterParams = NearbyStoresQueryVariables['parameters']
 const FETCH_COUNT = 8
 
 const INITIAL_PAG = {
@@ -39,7 +39,6 @@ const AllStoresListScreen = (props: Props) => {
   const [params, setParams] = useState(useMemo(() => getStoreParameters(), []))
   useEffect(() => {
     client.resetStore()
-    console.log('params', params)
   }, [params])
   const fetching = useRef(false)
   const {
@@ -111,11 +110,19 @@ const AllStoresListScreen = (props: Props) => {
       }
     })
   }
+  const resetCache = (updatedParams: FilterParams) => {
+    client.clearStore().then(() => {
+      after.current = 0
+      hasNext.current = true
+      setParams(updatedParams)
+      setRefreshToggle(b => !b)
+    })
+  }
   const onTextChange = (inStr: string) => {
-    Config.filterSearch = inStr
+    Config.filterSearch = inStr.trim()
     setRefreshToggle(bool => !bool)
     if (inStr === '') {
-      setParams({...params, search: ''})
+      resetCache({...params, search: ''})
     }
   }
 
@@ -134,17 +141,8 @@ const AllStoresListScreen = (props: Props) => {
       onTextChange={onTextChange}
       onLoadMore={onLoadMore}
       error={error}
-      setParams={(p: NearbyStoresQueryVariables['parameters']) => {
-        after.current = 0
-        hasNext.current = true
-        setParams({...params, ...p})
-        setRefreshToggle(b => !b)
-      }}
-      onEditEnd={() => {
-        after.current = 0
-        hasNext.current = true
-        setParams({...params, search: Config.filterSearch})
-      }}
+      onFilterClose={(p: FilterParams) => resetCache({...params, ...p})}
+      onEditEnd={() => resetCache({...params, search: Config.filterSearch})}
     />
   )
 }
