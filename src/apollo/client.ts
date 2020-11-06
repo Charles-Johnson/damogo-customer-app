@@ -41,7 +41,7 @@ const client = new ApolloClient({
               ) {
                 console.log('if existing', existing)
                 console.log('if incoming', incoming)
-                return existing
+                return {...existing} // create new object so that object reference changes and list re-renders
               }
               console.log('existing', existing)
               console.log('incoming', incoming)

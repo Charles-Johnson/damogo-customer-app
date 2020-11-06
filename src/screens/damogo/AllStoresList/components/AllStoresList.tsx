@@ -18,7 +18,10 @@ import {
 } from 'react-native'
 import {AllStoresListNavigation} from '../AllStoresListScreen'
 import {trackEvent} from 'appcenter-analytics'
-import {StoreMainFieldsFragment} from 'src/apollo/generated'
+import {
+  NearbyStoresQueryVariables,
+  StoreMainFieldsFragment
+} from 'src/apollo/generated'
 import {toStr} from 'src/utils'
 
 type Props = {
@@ -27,9 +30,11 @@ type Props = {
   loading: boolean
   stores: StoreMainFieldsFragment[]
   navigation: AllStoresListNavigation
-  onTextChange: (inStr: string) => void
   onRefresh: () => void
+  onTextChange: (inStr: string) => void
   onLoadMore: () => void
+  onEditEnd: () => void
+  setParams: (params: NearbyStoresQueryVariables['parameters']) => void
   error: any
 }
 const AllStoresList = (props: Props) => {
@@ -42,7 +47,8 @@ const AllStoresList = (props: Props) => {
     onRefresh,
     onLoadMore,
     refreshToggle,
-    error
+    error,
+    setParams
   } = props
   const [filterVisible, setFilterVisible] = useState(false)
   const flatListRef = useRef<FlatList<StoreMainFieldsFragment> | null>(null)
@@ -60,7 +66,7 @@ const AllStoresList = (props: Props) => {
     setFilterVisible(true)
   }
 
-  const closeFilter = (refresh?: boolean) => {
+  const closeFilter = (_params?: NearbyStoresQueryVariables['parameters']) => {
     Config.log(3, 'AllStoresList: closeFilter.')
     Config.log(
       5,
@@ -69,8 +75,11 @@ const AllStoresList = (props: Props) => {
     )
     trackEvent('Filter closed', {Filters: Config.storeFilters})
     setFilterVisible(false)
-    if (refresh) {
-      onRefresh()
+    // if (refresh) {
+    //   onRefresh()
+    // }
+    if (_params) {
+      setParams(_params)
     }
   }
 
@@ -84,7 +93,7 @@ const AllStoresList = (props: Props) => {
         leftIcon={<SearchIcon />}
         rightIcon={<FilterIcon onPress={filterPressed} />}
         onChangeText={onTextChange}
-        onEndEditing={onRefresh}
+        onEndEditing={props.onEditEnd}
         inputValue={Config.filterSearch}
       />
       <Covid19SafetyLink
