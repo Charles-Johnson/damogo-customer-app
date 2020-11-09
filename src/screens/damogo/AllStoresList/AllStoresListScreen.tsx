@@ -95,7 +95,7 @@ const AllStoresListScreen = (props: Props) => {
           after: 0
         }
       }
-      console.log('options', options)
+      Config.log(5, 'options', options)
       refetch(options)
         .then(({data: _data}) => {
           setRefreshing(false)
@@ -103,7 +103,7 @@ const AllStoresListScreen = (props: Props) => {
           if (_data) {
             const {nearbyStores} = _data
             setShowEmpty(nearbyStores.stores.length === 0)
-            console.log('nearbyStores', nearbyStores)
+            Config.log(5, 'nearbyStores', nearbyStores)
             hasNext.current = nearbyStores.pageInfo.hasNextPage
             after.current = nearbyStores.pageInfo.endCursor
           }
@@ -116,12 +116,12 @@ const AllStoresListScreen = (props: Props) => {
     })
   }
   const onLoadMore = () => {
-    console.log('onLoadMore')
+    Config.log(5, 'onLoadMore')
     if (!hasNext.current) {
       return
     }
     fetching.current = true
-    console.log('after current', after.current)
+    Config.log(5, 'after current', after.current)
     fetchMore({
       variables: {
         parameters: variables!.parameters,

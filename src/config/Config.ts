@@ -174,7 +174,6 @@ class Config {
         return 'UP_TO_DATE'
       }
     } catch (err) {
-      console.log('getVersionStatus err', err)
       Analytics.trackEvent('Min supported fetch error', {
         Version: this.versionNum
       })

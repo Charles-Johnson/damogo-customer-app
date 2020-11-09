@@ -14,17 +14,17 @@ const LinkPhoneScreen = ({navigation}: Props) => {
   const [loading, setLoading] = React.useState(false)
   const linkWithCredential = (creds: AuthCredential) => {
     var currUser = firebase.auth().currentUser
-    console.log('returned creds: ', creds)
-    console.log('current User: ', currUser)
+    Config.log(5, 'returned creds: ', creds)
+    Config.log(5, 'current User: ', currUser)
     if (currUser) {
       currUser
         .linkWithCredential(creds)
         .then(newCreds => {
-          console.log('new creds here: ', newCreds)
+          Config.log(5, 'new creds here: ', newCreds)
           // return firebase.auth().signInWithCredential(newCreds.credential)
         })
         .catch(e => {
-          console.log('YAHA: ', e.code)
+          Config.log(5, 'YAHA: ', e.code)
           if (
             e.message.indexOf(
               'credential is already associated with a different user account'
@@ -45,7 +45,7 @@ const LinkPhoneScreen = ({navigation}: Props) => {
         })
     }
   }
-  console.log(firebase.auth().currentUser)
+  Config.log(5, firebase.auth().currentUser)
   return (
     <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
       {!loading ? (
