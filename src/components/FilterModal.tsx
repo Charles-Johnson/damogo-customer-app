@@ -22,9 +22,10 @@ import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
 import {StoreCategory} from 'src/apollo/generated'
+import {FilterParams} from 'src/screens/damogo/AllStoresList/AllStoresListScreen'
 
 type Props = {
-  onClose: (refresh?: boolean) => void
+  onClose: (params?: FilterParams) => void
 }
 
 type State = {
@@ -224,7 +225,11 @@ export default class FilterModal extends React.Component<Props, State> {
         // this.setState({ refreshing: false, });
         Config.log(5, 'FilterModal: modalClosing: setToStorage: error:', error)
       })
-    this.props.onClose(true)
+    this.props.onClose({
+      onlyWithOffers: this.state.showAvailableOnly,
+      //@ts-ignores
+      storeCategories: this.state.storesEnabled
+    })
   }
 
   justCloseModal() {
@@ -271,7 +276,6 @@ export default class FilterModal extends React.Component<Props, State> {
         </TouchableOpacity>
       )
     }
-    // Config.log(5, "FilterModal: renderFilterModal: allStores:", allStores);
 
     let scaleUpSwitch = null
     if (Platform.OS === 'android') {
