@@ -734,7 +734,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 67;
+				CURRENT_PROJECT_VERSION = 71;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -772,7 +772,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = damogoCust;
-				PROVISIONING_PROFILE_SPECIFIER = akrom_cust;
+				PROVISIONING_PROFILE_SPECIFIER = "DamoGO User";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -785,7 +785,7 @@
 				CODE_SIGN_ENTITLEMENTS = damogoCust/damogoCust.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 67;
+				CURRENT_PROJECT_VERSION = 71;
 				DEVELOPMENT_TEAM = N24M95S8P9;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -822,7 +822,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.damogo.damogoapp;
 				PRODUCT_NAME = damogoCust;
-				PROVISIONING_PROFILE_SPECIFIER = akrom_cust;
+				PROVISIONING_PROFILE_SPECIFIER = "DamoGO User";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;

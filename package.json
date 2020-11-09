@@ -10,6 +10,7 @@
     "preinstall": "node preInstall.js",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
     "damogo": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts && npm run postinstall",
+    "damogoProd": "npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && npm run postinstall",
     "release": "npm run cleaning && npm install && cd ios && pod install && cd .. && npx ts-node build.ts production && npm run postinstall && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
     "releasestaging": "npm run cleaning && npm run damogo && cd android && bundle install && bundle exec fastlane internal && cd ../ios && bundle install && bundle exec fastlane beta",
     "codegen": "graphql-codegen --config codegen.yml",
