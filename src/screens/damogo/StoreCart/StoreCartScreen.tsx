@@ -326,7 +326,7 @@ const StoreCartScreen = (props: Props) => {
           }
         }
       }
-      console.log('input', JSON.stringify(input))
+      Config.log(5, 'input', JSON.stringify(input))
       orderFromStore({
         variables: {
           input
@@ -351,7 +351,7 @@ const StoreCartScreen = (props: Props) => {
           }
         })
         .catch(err => {
-          console.log('catched err', err)
+          Config.log(5, 'catched err', err)
           catchHandler(err)
         })
     } else {

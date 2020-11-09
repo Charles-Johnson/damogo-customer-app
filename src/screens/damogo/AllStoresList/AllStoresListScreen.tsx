@@ -86,12 +86,12 @@ const AllStoresListScreen = (props: Props) => {
   }
 
   const onLoadMore = () => {
-    console.log('onLoadMore')
+    Config.log(5, 'onLoadMore')
     if (!hasNext.current) {
       return
     }
     fetching.current = true
-    console.log('after current', after.current)
+    Config.log(5, 'after current', after.current)
     fetchMore({
       variables: {
         parameters: variables!.parameters,

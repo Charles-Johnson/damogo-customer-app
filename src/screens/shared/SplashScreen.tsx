@@ -47,7 +47,7 @@ export default (props: Props) => {
     'progressCheckingForUpdate'
   )
   const syncStatusChangeCallback = (statusCode: number) => {
-    console.log('statusCode', statusCode)
+    Config.log(5, 'statusCode', statusCode)
     switch (statusCode) {
       case 0:
         // UP_TO_DATE 100%
@@ -135,7 +135,7 @@ export default (props: Props) => {
       syncStatusChangeCallback,
       downloadProgressCallback
     ).then(async statusCode => {
-      console.log('statusCode', statusCode)
+      Config.log(5, 'statusCode', statusCode)
       if (statusCode === 0 || statusCode === 1) {
         // Just catching Config errors -- go to Carousel on errors.
         try {

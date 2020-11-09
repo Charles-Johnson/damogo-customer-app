@@ -180,7 +180,7 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   modalClosing() {
-    console.log('filters', Config.storeFilters)
+    Config.log(5, 'filters', Config.storeFilters)
     if (!this.hasFilterChanged()) {
       // if cache is cleared even if filter does not change, it is causing some bugs
       return this.justCloseModal()
@@ -197,8 +197,8 @@ export default class FilterModal extends React.Component<Props, State> {
       ...newFiltersToConfig
     })
 
-    console.log('mergeObj', mergeObj)
-    console.log('storeFilters', Config.storeFilters)
+    Config.log(5, 'mergeObj', mergeObj)
+    Config.log(5, 'storeFilters', Config.storeFilters)
     Config.setToStorage('storeFilters', JSON.stringify(newFiltersToAsync))
       .then(() => {
         Config.storeFilters = mergeObj
@@ -233,7 +233,7 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   justCloseModal() {
-    console.log('just close')
+    Config.log(5, 'just close')
     this.props.onClose()
   }
 

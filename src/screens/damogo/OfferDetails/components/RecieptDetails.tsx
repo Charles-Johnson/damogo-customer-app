@@ -117,7 +117,8 @@ const OfferOrRecieptDetails = (props: Props) => {
         left={{
           icon: '\uf053',
           onPress: () => {
-            console.log(
+            Config.log(
+              5,
               'previos_route is',
               props.navigationParams.previos_route
             )

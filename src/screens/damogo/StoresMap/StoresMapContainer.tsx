@@ -26,7 +26,7 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
       region: region || hasObjData(variables!.region) ? variables!.region : reg
     }
     refetch(vars).then(res => {
-      console.log('refetched stores', res)
+      Config.log(5, 'refetched stores', res)
       onSuccess && onSuccess()
     })
   }

@@ -56,19 +56,13 @@ function splitVersion(): [string, string, string] {
  * Semantic Versioning. Also bumps up the build version if environment is production
  */
 async function editFiles() {
-  const updateIosVersion = replaceStringInFile(
-    'ios/damogoCust.xcodeproj/project.pbxproj',
-    /MARKETING_VERSION = (\d+\.\d+);/g,
-    `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
-  )
-  const updateAndroidVersion = replaceStringInFile(
-    'android/app/build.gradle',
-    /versionName \'\d+\.\d+\'/g,
-    `versionName '${majorVersion}.${minorVersion}'`
-  )
   const {midtransSandbox, graphQLUrl} = await editBuildJson()
   await Promise.all([
-    updateIosVersion,
+    replaceStringInFile(
+      'ios/damogoCust.xcodeproj/project.pbxproj',
+      /MARKETING_VERSION = (\d+\.\d+);/g,
+      `MARKETING_VERSION = ${majorVersion}.${minorVersion};`
+    ),
     replaceStringInFile(
       'react-native-midtrans/ios/Midtrans.m',
       /MidtransServerEnvironment(Sandbox|Production)/g,
@@ -76,7 +70,11 @@ async function editFiles() {
         ? 'MidtransServerEnvironmentSandbox'
         : 'MidtransServerEnvironmentProduction'
     ),
-    updateAndroidVersion,
+    replaceStringInFile(
+      'android/app/build.gradle',
+      /versionName \'\d+\.\d+\'/g,
+      `versionName '${majorVersion}.${minorVersion}'`
+    ),
     replaceStringInFile(
       'react-native-midtrans/android/build.gradle',
       /implementation \'com\.midtrans:uikit:1\.23\.1\'?(-SANDBOX\')?/g,

@@ -87,7 +87,6 @@ const OfferReceiptContainer = (props: Props) => {
           results
         )
         receipts.current = results
-        console.log('results', results)
         const store = await ApiConn.getStoresById(results[0].store.store_id)
         pickupSchedule.current = store.pickupSchedule(results[0])
         setRefreshing(false)

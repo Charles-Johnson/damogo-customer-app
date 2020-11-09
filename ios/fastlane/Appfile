@@ -1,5 +1,5 @@
 app_identifier("com.damogo.damogoapp") # The bundle identifier of your app
-apple_id("akromsprinter@gmail.com") # Your Apple email address
+apple_id("ilya@damogo.co.kr") # Your Apple email address
 
 itc_team_id("119681791") # App Store Connect Team ID
 team_id("N24M95S8P9") # Developer Portal Team ID
