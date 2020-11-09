@@ -6,6 +6,7 @@ import {View} from 'react-native'
 import firebase, {AuthCredential} from 'react-native-firebase'
 import DGPhoneVerification from 'src/components/DGPhoneVerification'
 import LoadingPopup from 'src/components/LoadingPopup'
+import Config from 'src/config/Config'
 import {MainStackScreenProps} from 'src/navigation'
 
 type Props = MainStackScreenProps<'LinkPhone'>
