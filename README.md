@@ -1,6 +1,8 @@
 * [Project set up](#Setting-up-project)
 * [Project Structure Conventions](#Project-Structure-Conventions)
 
+App processes/ logic [here](https://drive.google.com/file/d/18OaN38da0f8wdbyBZbvUWCsYC6nlZlJs/edit)
+
 # Setting Up Project:
 
 - MacOS
