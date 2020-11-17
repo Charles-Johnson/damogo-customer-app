@@ -1,5 +1,12 @@
 import React, {useState} from 'react'
-import {StyleSheet, TouchableOpacity, View, Image, Text} from 'react-native'
+import {
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Image,
+  Text,
+  Alert
+} from 'react-native'
 import Analytics from 'appcenter-analytics'
 import RNPickerSelect from 'react-native-picker-select'
 import {UnitOptions} from 'src/config/Lang'
@@ -37,6 +44,12 @@ const OfferDetailBody = (props: Props) => {
     if (!cartObject[store.id][productId]) {
       cartObject[store.id][productId] = offer_qty
     } else if (!onBuyClick) {
+      if (cartObject[store.id][productId] >= offer.count) {
+        return Alert.alert(
+          Config.i18n('cartMaxQuantityTitle'),
+          Config.i18n('cartMaxQuantityText')
+        )
+      }
       cartObject[store.id][productId] += offer_qty
     }
 
@@ -56,9 +69,23 @@ const OfferDetailBody = (props: Props) => {
   let allQtys = []
   if (offer.count) {
     for (let i = 1; i <= offer.count; i++) {
+      if (cartObject[store.id] && cartObject[store.id][productId]) {
+        let productCount = cartObject[store.id][productId] || 0
+        if (offer.count < productCount + i) {
+          break
+        }
+      }
       allQtys.push({
         label: '' + i,
         value: i,
+        color: 'black'
+      })
+    }
+    if (allQtys.length === 0) {
+      // at least one item should be selectable since 1 is the default quantity
+      allQtys.push({
+        label: '1',
+        value: 1,
         color: 'black'
       })
     }
