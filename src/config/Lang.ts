@@ -508,7 +508,9 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   progressInstalledRestarting: 'Update has been installed, restarting...',
   progressDownloadedInstalling: 'Update has been downloaded, installing...',
   progressCheckingForUpdate: 'Checking for updates...',
-  progressDownloadingPackage: 'Downloading...'
+  progressDownloadingPackage: 'Downloading...',
+  cartMaxQuantityTitle: 'Maximum quantity exceeded',
+  cartMaxQuantityText: 'You have added maximum available quantity of this offer'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -1009,7 +1011,9 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   progressInstalledRestarting: 'Update has been installed, restarting...',
   progressDownloadedInstalling: 'Update has been downloaded, installing...',
   progressCheckingForUpdate: 'Checking for updates...',
-  progressDownloadingPackage: 'Downloading...'
+  progressDownloadingPackage: 'Downloading...',
+  cartMaxQuantityTitle: 'Maximum quantity exceeded',
+  cartMaxQuantityText: 'You have added maximum available quantity of this offer'
 }
 
 const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
@@ -1530,7 +1534,9 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
     'Update berhasil diterapkan, restart aplikasi...',
   progressDownloadedInstalling: 'Update berhasil diunduh, menerapkan...',
   progressCheckingForUpdate: 'Memeriksa update terbaru...',
-  progressDownloadingPackage: 'Mengunduh...'
+  progressDownloadingPackage: 'Mengunduh...',
+  cartMaxQuantityTitle: 'Maximum quantity exceeded',
+  cartMaxQuantityText: 'You have added maximum available quantity of this offer'
 }
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
@@ -2181,6 +2187,8 @@ export type SimpleKey =
   | 'progressDownloadedInstalling'
   | 'progressCheckingForUpdate'
   | 'progressDownloadingPackage'
+  | 'cartMaxQuantityTitle'
+  | 'cartMaxQuantityText'
 
 export type ArrayKey =
   | 'dayOfTheWeek'
