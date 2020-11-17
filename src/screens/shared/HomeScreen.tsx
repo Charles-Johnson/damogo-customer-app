@@ -14,6 +14,7 @@ import NewForum from 'assets/svgs/new-forum.svg'
 import {ComingSoon} from 'src/components/DGComingSoon'
 import Config from 'src/config/Config'
 import Styles from 'src/config/Styles'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 type Props = MainStackScreenProps<'HomeScreen'>
 
@@ -41,7 +42,7 @@ const dummyData = [
 ]
 
 export default (props: Props) => {
-  const bowlIcon = Config.images.profilePlaceHolder
+  const profilePlaceHolder = Config.images.profilePlaceHolder
   const b2cPic = Config.images.b2cPic
   const c2cPic = Config.images.c2cPic
 
@@ -68,9 +69,10 @@ export default (props: Props) => {
                 {Config.i18n('HomeScreenSubTitle')}
               </DGText>
             </View>
+
             <View style={styles.rightTop}>
               <TouchableOpacity style={{aspectRatio: 1}}>
-                <Bell />
+                <Bell width={scaledSize(20)} />
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
@@ -78,7 +80,7 @@ export default (props: Props) => {
                 }}>
                 <Image
                   style={styles.bowlIcon}
-                  source={bowlIcon}
+                  source={profilePlaceHolder}
                   resizeMode={'contain'}
                 />
               </TouchableOpacity>
@@ -190,17 +192,17 @@ const styles = StyleSheet.create({
     backgroundColor: Styles.colors.greyLight1
   },
   card: {
-    paddingBottom: 25
+    paddingBottom: 15
   },
   topPart: {
     flexDirection: 'row',
     alignSelf: 'center',
     marginLeft: 10,
-    paddingBottom: 25,
+    paddingBottom: 15,
     paddingTop: 10
   },
   rightTop: {
-    width: 110,
+    flex: 2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
@@ -208,20 +210,20 @@ const styles = StyleSheet.create({
     marginLeft: 20
   },
   bowlIcon: {
-    width: 35,
-    height: 35,
+    width: scaledSize(40),
+    height: scaledSize(40),
     borderRadius: 20
   },
   textContainer: {
-    flex: 1
+    flex: 5
   },
   textTitle: {
-    fontSize: 28,
+    fontSize: scaledSize(28),
     fontWeight: '500',
     marginBottom: 5
   },
   textContent: {
-    fontSize: 18,
+    fontSize: scaledSize(18),
     fontWeight: '300',
     color: Styles.colors.textGrey,
     lineHeight: 24
@@ -235,7 +237,7 @@ const styles = StyleSheet.create({
   },
   // Button
   buttonContainer: {
-    marginVertical: 15,
+    marginVertical: 10,
     justifyContent: 'center',
     alignSelf: 'center',
     flexDirection: 'row',
@@ -246,7 +248,7 @@ const styles = StyleSheet.create({
   },
   buttonLeft: {
     flex: 2,
-    height: 50,
+    height: scaledSize(50, {minSize: 40}),
     flexDirection: 'row',
     backgroundColor: 'white',
     borderTopLeftRadius: 10,
@@ -259,7 +261,7 @@ const styles = StyleSheet.create({
   },
   buttonRight: {
     flex: 1,
-    height: 50,
+    height: scaledSize(50, {minSize: 40}),
     backgroundColor: Styles.colors.carouselBackground,
     borderTopRightRadius: 10,
     borderBottomRightRadius: 10,
@@ -279,7 +281,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontWeight: 'bold',
-    fontSize: 18,
+    fontSize: scaledSize(18),
     lineHeight: 24,
     paddingBottom: 10
   },

@@ -13,6 +13,7 @@ import Damogo from '../../assets/svgs/damogo.svg'
 import DGText from './DGText'
 import Styles from '../config/Styles'
 import {ComingSoon} from './DGComingSoon'
+import {scaledSize} from 'src/damogo-ui/sizeUtils'
 
 export default (
   props: {
@@ -48,7 +49,7 @@ export default (
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    height: 160,
+    height: scaledSize(160),
     margin: 10,
     borderRadius: 10,
     justifyContent: 'center',
@@ -69,18 +70,19 @@ const styles = StyleSheet.create({
   },
   logoContainer: {
     flexDirection: 'row',
-    marginBottom: 10
+    marginBottom: 10,
+    alignItems: 'center'
   },
   logo: {
     marginTop: 5,
     marginRight: 7
   },
   text: {
-    fontSize: 15,
+    fontSize: scaledSize(15),
     color: Styles.colors.bgCreamyWhite,
     flexWrap: 'wrap'
   },
   textPlus: {
-    fontSize: 25
+    fontSize: scaledSize(25)
   }
 })
