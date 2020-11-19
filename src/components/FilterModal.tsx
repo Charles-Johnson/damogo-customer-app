@@ -22,9 +22,10 @@ import FilterIcon from '../../assets/svgs/filter-icon.svg'
 
 import ApiConn from 'src/services/ApiConn'
 import {StoreCategory} from 'src/apollo/generated'
+import {FilterParams} from 'src/screens/damogo/AllStoresList/AllStoresListScreen'
 
 type Props = {
-  onClose: (refresh?: boolean) => void
+  onClose: (params?: FilterParams) => void
 }
 
 type State = {
@@ -179,7 +180,7 @@ export default class FilterModal extends React.Component<Props, State> {
   }
 
   modalClosing() {
-    console.log('filters', Config.storeFilters)
+    Config.log(5, 'filters', Config.storeFilters)
     if (!this.hasFilterChanged()) {
       // if cache is cleared even if filter does not change, it is causing some bugs
       return this.justCloseModal()
@@ -196,8 +197,8 @@ export default class FilterModal extends React.Component<Props, State> {
       ...newFiltersToConfig
     })
 
-    console.log('mergeObj', mergeObj)
-    console.log('storeFilters', Config.storeFilters)
+    Config.log(5, 'mergeObj', mergeObj)
+    Config.log(5, 'storeFilters', Config.storeFilters)
     Config.setToStorage('storeFilters', JSON.stringify(newFiltersToAsync))
       .then(() => {
         Config.storeFilters = mergeObj
@@ -224,11 +225,15 @@ export default class FilterModal extends React.Component<Props, State> {
         // this.setState({ refreshing: false, });
         Config.log(5, 'FilterModal: modalClosing: setToStorage: error:', error)
       })
-    this.props.onClose(true)
+    this.props.onClose({
+      onlyWithOffers: this.state.showAvailableOnly,
+      //@ts-ignores
+      storeCategories: this.state.storesEnabled
+    })
   }
 
   justCloseModal() {
-    console.log('just close')
+    Config.log(5, 'just close')
     this.props.onClose()
   }
 
@@ -271,7 +276,6 @@ export default class FilterModal extends React.Component<Props, State> {
         </TouchableOpacity>
       )
     }
-    // Config.log(5, "FilterModal: renderFilterModal: allStores:", allStores);
 
     let scaleUpSwitch = null
     if (Platform.OS === 'android') {

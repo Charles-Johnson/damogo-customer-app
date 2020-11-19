@@ -35,7 +35,6 @@ const FlatListHeader = (props: Props) => {
     setVisibleDirectionAndroid,
     getDirectionIOS
   } = props
-  console.log('prop ', props)
   // Ratings
   let rating = 5 // For alpha, all reviews are 5 stars!
   // Stars. Convert number to nearest number of stars or half stars.

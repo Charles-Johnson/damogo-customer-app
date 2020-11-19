@@ -8,7 +8,7 @@ import Config from 'src/config/Config'
 import Header from 'src/components/Header'
 import LoadingPopup from 'src/components/LoadingPopup'
 import NotificationModal from 'src/components/NotificationModal'
-import RatingModal from 'src/components/RatingModal'
+// import RatingModal from 'src/components/RatingModal'
 import QRModal from 'src/components/QRModal'
 import {OfferDetailReceiptParams} from 'src/navigation'
 import ReceiptsDetailBody from './ReceiptsDetailBody'
@@ -37,14 +37,14 @@ type Props = {
 const OfferOrRecieptDetails = (props: Props) => {
   const {
     displayNotify,
-    displayRating,
+    // displayRating,
     displayQR,
     refreshing,
     receipts,
     refreshToggle,
     navigationParams,
     navigation,
-    newRating,
+    // newRating,
     setDisplayNotify,
     setDisplayRating,
     setDisplayQR,
@@ -57,7 +57,7 @@ const OfferOrRecieptDetails = (props: Props) => {
     return <LoadingPopup />
   }
 
-  let ratingScore = 0
+  // let ratingScore = 0
   const receipt_code = receipts[0].receipt_code
   const headerName = `${Config.i18n('receiptCode')}: ${receipt_code}`
 
@@ -77,11 +77,11 @@ const OfferOrRecieptDetails = (props: Props) => {
     Config.notifyTime = inTime
     closeModalNotify()
   }
-  function closeModalRating() {
-    Config.log(3, 'RecieptDetails: closeModalRating.')
+  // function closeModalRating() {
+  //   Config.log(3, 'RecieptDetails: closeModalRating.')
 
-    setDisplayRating(false)
-  }
+  //   setDisplayRating(false)
+  // }
   return (
     <View style={Styles.common.mainContainer}>
       {displayNotify ? (
@@ -93,14 +93,14 @@ const OfferOrRecieptDetails = (props: Props) => {
           onTimeSubmit={(inTime: string) => newNotifyTime(inTime)}
         />
       ) : null}
-      {displayRating && receipts[0] && receipts[0].order_id && (
+      {/* {displayRating && receipts[0] && receipts[0].order_id && (
         <RatingModal
           visible={displayRating}
           onRequestClose={() => closeModalRating()}
           ratingScore={ratingScore}
           onNewRating={(inRating: number) => newRating(inRating, receipts[0])}
         />
-      )}
+      )} */}
       {displayQR && (
         <QRModal
           visible={displayQR}
@@ -117,7 +117,8 @@ const OfferOrRecieptDetails = (props: Props) => {
         left={{
           icon: '\uf053',
           onPress: () => {
-            console.log(
+            Config.log(
+              5,
               'previos_route is',
               props.navigationParams.previos_route
             )

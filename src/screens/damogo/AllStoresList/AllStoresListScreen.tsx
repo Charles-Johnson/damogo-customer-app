@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect} from 'react'
+import React, {useState, useRef, useEffect, useMemo} from 'react'
 import {BackHandler} from 'react-native'
 import Config from 'src/config/Config'
 import AllStoresList from './components/AllStoresList'
@@ -6,10 +6,15 @@ import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs'
 import {DamogoTabNavParamList, MainStackParamList} from 'src/navigation'
 import {CompositeNavigationProp} from '@react-navigation/native'
 import {StackNavigationProp} from '@react-navigation/stack'
-import {NearbyStoresQuery, useNearbyStoresQuery} from 'src/apollo/generated'
+import {
+  NearbyStoresQuery,
+  NearbyStoresQueryVariables,
+  useNearbyStoresQuery
+} from 'src/apollo/generated'
 import {Listener} from '../StoreOffers/StoreOffersScreen'
 import {getStoreParameters} from 'src/helpers'
 import client from 'src/apollo/client'
+// import client from 'src/apollo/client'
 
 export type AllStoresListNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<DamogoTabNavParamList, 'AllStoresList'>,
@@ -18,17 +23,23 @@ export type AllStoresListNavigation = CompositeNavigationProp<
 type Props = {
   navigation: AllStoresListNavigation
 }
-
+export type FilterParams = NearbyStoresQueryVariables['parameters']
 const FETCH_COUNT = 8
+
+const INITIAL_PAG = {
+  first: FETCH_COUNT,
+  after: 0
+}
+
 const AllStoresListScreen = (props: Props) => {
   const [refreshToggle, setRefreshToggle] = useState<boolean | null>(null)
-  const [refreshing, setRefreshing] = useState<boolean>(false)
-  const [showEmpty, setShowEmpty] = useState(false)
   const backHandler = useRef<Listener | null>(null)
-  const refetched = useRef<boolean>(false)
   const hasNext = useRef(true)
   const after = useRef(FETCH_COUNT)
-
+  const [params, setParams] = useState(useMemo(() => getStoreParameters(), []))
+  useEffect(() => {
+    client.resetStore()
+  }, [params])
   const fetching = useRef(false)
   const {
     data,
@@ -39,11 +50,8 @@ const AllStoresListScreen = (props: Props) => {
     variables
   } = useNearbyStoresQuery({
     variables: {
-      parameters: getStoreParameters(),
-      pagination: {
-        first: FETCH_COUNT,
-        after: 0
-      }
+      parameters: params,
+      pagination: INITIAL_PAG
     },
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'network-only',
@@ -77,51 +85,13 @@ const AllStoresListScreen = (props: Props) => {
     }
   }
 
-  const refreshList = () => {
-    Config.log(3, 'AllStoresList: refreshList.')
-    setShowEmpty(false)
-    setRefreshing(true)
-    Config.filterSearch = Config.filterSearch.trim()
-    setRefreshToggle(b => !b)
-    fetching.current = true
-    client.clearStore().then(() => {
-      const options = {
-        parameters: {
-          ...getStoreParameters(),
-          search: Config.filterSearch
-        },
-        pagination: {
-          first: FETCH_COUNT,
-          after: 0
-        }
-      }
-      console.log('options', options)
-      refetch(options)
-        .then(({data: _data}) => {
-          setRefreshing(false)
-          fetching.current = false
-          if (_data) {
-            const {nearbyStores} = _data
-            setShowEmpty(nearbyStores.stores.length === 0)
-            console.log('nearbyStores', nearbyStores)
-            hasNext.current = nearbyStores.pageInfo.hasNextPage
-            after.current = nearbyStores.pageInfo.endCursor
-          }
-          refetched.current = true
-          // Config.notifyOffersUpdatedListeners() //regenerate pins in storesMap screen
-        })
-        .catch(() => {
-          setRefreshing(false)
-        })
-    })
-  }
   const onLoadMore = () => {
-    console.log('onLoadMore')
+    Config.log(5, 'onLoadMore')
     if (!hasNext.current) {
       return
     }
     fetching.current = true
-    console.log('after current', after.current)
+    Config.log(5, 'after current', after.current)
     fetchMore({
       variables: {
         parameters: variables!.parameters,
@@ -133,17 +103,26 @@ const AllStoresListScreen = (props: Props) => {
     }).then(res => {
       if (res.data) {
         const {nearbyStores} = res.data as NearbyStoresQuery
+        console.log('loadmore pageInfo', nearbyStores.pageInfo)
         after.current = nearbyStores.pageInfo.endCursor
         hasNext.current = nearbyStores.pageInfo.hasNextPage
         fetching.current = false
       }
     })
   }
+  const resetCache = (updatedParams: FilterParams) => {
+    client.clearStore().then(() => {
+      after.current = 0
+      hasNext.current = true
+      setParams(updatedParams)
+      setRefreshToggle(b => !b)
+    })
+  }
   const onTextChange = (inStr: string) => {
-    Config.filterSearch = inStr
+    Config.filterSearch = inStr.trim()
     setRefreshToggle(bool => !bool)
     if (inStr === '') {
-      refreshList()
+      resetCache({...params, search: ''})
     }
   }
 
@@ -153,15 +132,17 @@ const AllStoresListScreen = (props: Props) => {
 
   return (
     <AllStoresList
-      showEmpty={showEmpty}
+      showEmpty={filteredStores.length === 0 && !loading && !error}
       navigation={navigation}
-      loading={loading || refreshing}
+      loading={loading}
       refreshToggle={refreshToggle}
       stores={filteredStores}
-      onRefresh={refreshList}
+      onRefresh={refetch}
       onTextChange={onTextChange}
       onLoadMore={onLoadMore}
       error={error}
+      onFilterClose={(p: FilterParams) => resetCache({...params, ...p})}
+      onEditEnd={() => resetCache({...params, search: Config.filterSearch})}
     />
   )
 }

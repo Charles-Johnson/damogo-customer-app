@@ -25,7 +25,6 @@ const NavIcon = (props: Props) => {
   const [badgeCount, setBadgeCount] = React.useState(() => getCartCount())
   function updateBadge() {
     const newCount = getCartCount()
-    console.log('newCount', newCount)
     setBadgeCount(newCount)
   }
   React.useEffect(() => {

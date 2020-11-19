@@ -25,7 +25,6 @@ interface iProps {
 const DraggableItem = (props: iProps) => {
   //@ts-ignore
   let thisItem = props.item.item.properties.item
-  console.log(thisItem)
   const tilePic = thisItem.image_path
     ? {uri: Config.apiUrl + thisItem.image_path}
     : Config.images.noFoodPic

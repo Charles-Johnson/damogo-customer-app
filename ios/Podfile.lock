@@ -199,12 +199,12 @@ PODS:
     - GTMSessionFetcher/Core (= 1.4.0)
   - JWT (3.0.0-beta.12):
     - Base64 (~> 1.1.2)
-  - MidtransCoreKit (1.16.3)
-  - MidtransKit (1.16.3):
-    - MidtransCoreKit (= 1.16.3)
-    - MidtransKit/UI (= 1.16.3)
-  - MidtransKit/UI (1.16.3):
-    - MidtransCoreKit (= 1.16.3)
+  - MidtransCoreKit (1.16.4)
+  - MidtransKit (1.16.4):
+    - MidtransCoreKit (= 1.16.4)
+    - MidtransKit/UI (= 1.16.4)
+  - MidtransKit/UI (1.16.4):
+    - MidtransCoreKit (= 1.16.4)
   - nanopb (0.3.9011):
     - nanopb/decode (= 0.3.9011)
     - nanopb/encode (= 0.3.9011)
@@ -704,9 +704,9 @@ SPEC CHECKSUMS:
   boost-for-react-native: 39c7adb57c4e60d6c5479dd8623128eb5b3f0f2c
   BVLinearGradient: e3aad03778a456d77928f594a649e96995f1c872
   CodePush: 18dd72e6176d261832d036f22c70f910370d6b64
-  Crashlytics: 540b7e5f5da5a042647227a5e3ac51d85eed06df
+  Crashlytics: 9220f5bc89e7a618df411b4f639389dbfb0e03d2
   DoubleConversion: 5805e889d232975c086db112ece9ed034df7a0b2
-  Fabric: 706c8b8098fff96c33c0db69cbf81f9c551d0d74
+  Fabric: ea977e3cd9c20425516d3dafd3bf8c941c51223f
   FBLazyVector: aaeaf388755e4f29cd74acbc9e3b8da6d807c37f
   FBReactNativeSpec: 118d0d177724c2d67f08a59136eb29ef5943ec75
   FBSDKCoreKit: e7dcac0aabcfb09d0166998edd95fe3b05a0ce5d
@@ -736,8 +736,8 @@ SPEC CHECKSUMS:
   GTMAppAuth: 4deac854479704f348309e7b66189e604cf5e01e
   GTMSessionFetcher: 6f5c8abbab8a9bce4bb3f057e317728ec6182b10
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  MidtransCoreKit: d82f1dd1b3694bc3e537fee97159d96a9959065f
-  MidtransKit: b7425222dc479aa2d98abd12c9f979aa41ee41d2
+  MidtransCoreKit: 1cbba4b016c7c72113287bdd419520dcd4f34db2
+  MidtransKit: d41d4ed73a47e4fe28279d9acf709544a09f4476
   nanopb: 18003b5e52dab79db540fe93fe9579f399bd1ccd
   PromisesObjC: c119f3cd559f50b7ae681fa59dc1acd19173b7e6
   Protobuf: 2793fcd0622a00b546c60e7cbbcc493e043e9bb9

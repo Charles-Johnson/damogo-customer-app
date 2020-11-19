@@ -504,10 +504,13 @@ const enSimpleTranslations: {[k in SimpleKey]: string} = {
   currentLocation: '',
   damogoPlusMapTitle: 'Set location distance',
   justMissedPickup: 'You just missed the pickup time',
-  progressUpToDate: 'Up to date',
-  progressInstalledRestarting: 'Installed, restarting the app',
-  progressCheckingForUpdate: 'Checking for update',
-  progressDownloadingPackage: 'Downloading the package'
+  progressUpToDate: 'App is up to date',
+  progressInstalledRestarting: 'Update has been installed, restarting...',
+  progressDownloadedInstalling: 'Update has been downloaded, installing...',
+  progressCheckingForUpdate: 'Checking for updates...',
+  progressDownloadingPackage: 'Downloading...',
+  cartMaxQuantityTitle: 'Maximum quantity exceeded',
+  cartMaxQuantityText: 'You have added maximum available quantity of this offer'
 }
 const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   whatsappSharer: '픽업은 WhatsApp으로 문의하세요',
@@ -1004,10 +1007,13 @@ const koreanSimpleTranslations: {[k in SimpleKey]: string} = {
   currentLocation: '',
   damogoPlusMapTitle: '거리 설정하기',
   justMissedPickup: '방금 전에 픽업 시간을 막 놓쳤어요.',
-  progressUpToDate: 'Up to date',
-  progressInstalledRestarting: 'Installed, restarting the app',
-  progressCheckingForUpdate: 'Checking for update',
-  progressDownloadingPackage: 'Downloading the package'
+  progressUpToDate: 'App is up to date',
+  progressInstalledRestarting: 'Update has been installed, restarting...',
+  progressDownloadedInstalling: 'Update has been downloaded, installing...',
+  progressCheckingForUpdate: 'Checking for updates...',
+  progressDownloadingPackage: 'Downloading...',
+  cartMaxQuantityTitle: 'Maximum quantity exceeded',
+  cartMaxQuantityText: 'You have added maximum available quantity of this offer'
 }
 
 const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
@@ -1523,10 +1529,14 @@ const indonesianSimpleTranslations: {[k in SimpleKey]: string} = {
   currentLocation: 'Lokasi saat ini',
   damogoPlusMapTitle: 'Atur Jarak Lokasi',
   justMissedPickup: 'Yah, waktu pengambilan item sudah terlewat 😞',
-  progressUpToDate: 'Up to date',
-  progressInstalledRestarting: 'Installed, restarting the app',
-  progressCheckingForUpdate: 'Checking for update',
-  progressDownloadingPackage: 'Downloading the package'
+  progressUpToDate: 'Aplikasi berhasil diupdate',
+  progressInstalledRestarting:
+    'Update berhasil diterapkan, restart aplikasi...',
+  progressDownloadedInstalling: 'Update berhasil diunduh, menerapkan...',
+  progressCheckingForUpdate: 'Memeriksa update terbaru...',
+  progressDownloadingPackage: 'Mengunduh...',
+  cartMaxQuantityTitle: 'Maximum quantity exceeded',
+  cartMaxQuantityText: 'You have added maximum available quantity of this offer'
 }
 const lang: {
   [l in SupportedLanguage]: {[k in SimpleKey]: string} & {
@@ -2174,8 +2184,11 @@ export type SimpleKey =
   | 'justMissedPickup'
   | 'progressUpToDate'
   | 'progressInstalledRestarting'
+  | 'progressDownloadedInstalling'
   | 'progressCheckingForUpdate'
   | 'progressDownloadingPackage'
+  | 'cartMaxQuantityTitle'
+  | 'cartMaxQuantityText'
 
 export type ArrayKey =
   | 'dayOfTheWeek'
