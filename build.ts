@@ -3,6 +3,7 @@ import util from 'util'
 import {version} from './build.json'
 import {spawn} from 'child_process'
 import YAML from 'yaml'
+import {env} from 'process'
 
 const readFilePromise = util.promisify(fs.readFile)
 const writeFilePromise = util.promisify(fs.writeFile)
@@ -11,7 +12,9 @@ console.log('\x1b[36m%s\x1b[0m', 'Starting build process.')
 // process.argv [0] is location of ts-node, [1] is location of build.ts,
 // arguments after node coming [2] as a first argument and [3] as a second argument
 const cliEnvironment =
-  process.argv.length > 2 ? process.argv[2].toLowerCase() : 'staging'
+  process.argv.length > 2
+    ? process.argv[2].toLowerCase()
+    : env.SERVER || 'staging'
 const cliVersion = process.argv.length > 3 && process.argv[3]
 const [majorVersion, minorVersion, maintenanceVersion] = splitVersion()
 
@@ -124,8 +127,8 @@ async function createOrUpdateEnvJson() {
       JSON.stringify(
         {
           server: cliEnvironment,
-          midtransClientTokenSandbox: '',
-          midtransClientTokenProduction: ''
+          midtransClientTokenSandbox: env.MIDTRANSCLIENTTOKENSANDBOX || '',
+          midtransClientTokenProduction: env.MIDTRANSCLIENTTOKENPRODUCTION || ''
         },
         undefined,
         4
