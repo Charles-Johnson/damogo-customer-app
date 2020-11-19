@@ -54,12 +54,6 @@ To be short:
 
 Upload maintenance versions via CodePush:
 
-Install appcenter-cli
-
-```
-npm install -g appcenter-cli
-```
-
 Login to appcenter through your browser
 
 ```
@@ -80,7 +74,7 @@ Release a new iOS version X.Y
 ```
 appcenter codepush release-react -a wcoding.damogo/damogo-cust-1 -t "X.Y" -d Production
 ```
-
+> In case of appcenter error due to hermes engine, copy paste `node_modules/hermes-engine` and rename `hermes-engine copy` into `hermesvm`
 If you have made changes to native dependencies, you won't be able to use CodePush, you'll have to distribute through Google Play and the App Store. You can use fastlane to automate uploading internal builds.
 
 `cd ios && bundle exec fastlane beta`
