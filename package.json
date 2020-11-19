@@ -5,7 +5,8 @@
   "scripts": {
     "start": "npm run clean:loader && node node_modules/react-native/local-cli/cli.js start --reset-cache",
     "test": "jest",
-    "postinstall": "cd ios && pod install && cd .. && npx ts-node build.ts && patch-package && jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "postAppcenterInstall": "cd ios && pod install && cd .. && npx ts-node build.ts && patch-package && jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
+    "postinstall": "patch-package && jetify && react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle",
     "clean:loader": "rm -rf ./node_modules/.cache/babel-loader",
     "preinstall": "node preInstall.js",
     "cleaning": "rm -rf node_modules && rm -rf $TMPDIR/react-* && rm -rf $TMPDIR/haste-* && rm -rf /tmp/metro-* && npm cache clean --force && cd ios && rm -rf Pods && rm -rf build && pod cache clean --all && cd .. ",
