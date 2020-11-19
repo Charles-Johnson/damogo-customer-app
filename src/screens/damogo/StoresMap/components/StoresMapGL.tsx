@@ -552,7 +552,7 @@ const StoreMap = (props: Props) => {
                 onPress={() => {
                   props.navigation.navigate('StoreOffers', {
                     //@ts-ignore
-                    store_id: item.item.properties.item.store_id
+                    store_id: item.item.properties.item.id
                   })
                 }}
               />
