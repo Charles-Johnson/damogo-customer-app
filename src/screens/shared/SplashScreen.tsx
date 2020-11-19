@@ -9,7 +9,8 @@ import {
   Dimensions,
   Linking,
   Platform,
-  Animated
+  Animated,
+  TouchableOpacity
 } from 'react-native'
 import Analytics from 'appcenter-analytics'
 import Config, {AppVersionStatus} from 'src/config/Config'
@@ -17,7 +18,6 @@ import Styles from 'src/config/Styles'
 import ApiConn from 'src/services/ApiConn'
 import SplashScreenSvg from 'assets/svgs/splashScreen.svg'
 import {CommonActions} from '@react-navigation/native'
-import {TouchableOpacity} from 'react-native-gesture-handler'
 import {MainStackScreenProps} from 'src/navigation'
 import CodePush from 'react-native-code-push'
 import DGText from 'src/damogo-ui/DGText'
