@@ -129,8 +129,8 @@ async function createOrUpdateEnvJson() {
       JSON.stringify(
         {
           server: cliEnvironment,
-          midtransClientTokenSandbox: env.MIDTRANSCLIENTTOKENSANDBOX,
-          midtransClientTokenProduction: env.MIDTRANSCLIENTTOKENPRODUCTION
+          midtransClientTokenSandbox: env.MIDTRANSCLIENTTOKENSANDBOX || '',
+          midtransClientTokenProduction: env.MIDTRANSCLIENTTOKENPRODUCTION || ''
         },
         undefined,
         4
