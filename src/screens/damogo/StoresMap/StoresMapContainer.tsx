@@ -6,9 +6,9 @@ import {DamogoTabScreenProps} from 'src/navigation'
 import StoresMap, {reg} from './components/StoresMapGL'
 import {Region} from 'react-native-maps'
 import {hasObjData} from 'src/utils/objectUtils'
-import LoadingPopup from 'src/components/LoadingPopup'
 
 function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
+  const initialRefetch = useRef(false)
   const alreadyLoaded = useRef(false)
   const {data, refetch, variables, loading} = useRegionalStoresQuery({
     notifyOnNetworkStatusChange: true,
@@ -18,7 +18,10 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
     }
   })
   const refreshList = (region?: Region, onSuccess?: () => void) => {
-    alreadyLoaded.current = true
+    if (initialRefetch.current) {
+      alreadyLoaded.current = true
+    }
+    initialRefetch.current = true
     Config.filterSearch = Config.filterSearch.trim()
     const vars = {
       parameters: {
@@ -33,14 +36,13 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
       onSuccess && onSuccess()
     })
   }
-  if (loading && !data && !alreadyLoaded.current) {
-    return <LoadingPopup />
-  }
+
   return (
     <StoresMap
       {...props}
       stores={(data && data.regionalStores) || []}
       refreshList={refreshList}
+      showLoader={loading && alreadyLoaded.current === false}
     />
   )
 }

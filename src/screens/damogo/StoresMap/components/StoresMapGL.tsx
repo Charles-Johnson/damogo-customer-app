@@ -32,6 +32,7 @@ import {Region} from 'react-native-maps'
 import {StoreMapFieldsFragment} from 'src/apollo/generated'
 import {displayStoreName} from 'src/helpers'
 import {emptyRiceBowl, offerNumberLabel} from './svgComponents'
+import LoadingPopup from 'src/components/LoadingPopup'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -64,6 +65,7 @@ export const reg =
 type Props = {
   stores: StoreMapFieldsFragment[]
   refreshList: (region?: Region, callback?: () => void) => void
+  showLoader: boolean
 } & DamogoTabScreenProps<'StoresMap'>
 
 type BackHandlerType = {remove: () => void}
@@ -84,7 +86,7 @@ const StoreMap = (props: Props) => {
   const map = useRef<Map | null>(null)
   const backHandler = useRef<BackHandlerType | null>()
   let removeFocusListener: () => void
-  const {refreshList} = props
+  const {refreshList, showLoader} = props
 
   const handleBackPress = () => {
     if (Config.filterSearch) {
@@ -236,7 +238,7 @@ const StoreMap = (props: Props) => {
             ? handleRequestAndWatch() // in case user denied and wants to invoke request again.
             : moveToUserPosition() // start watching user's position when he clicks the GPS button
         }}
-        loading={geolocationProcessing}
+        loading={geolocationProcessing || showLoader}
       />
     )
   }
@@ -496,7 +498,6 @@ const StoreMap = (props: Props) => {
             moveToStoreWithCallout()
           }}
           onRegionChangeComplete={(region: Region, data: Pin[]) => {
-            console.log('region changed', region)
             props.refreshList(region)
             // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
             setZoomLevel(
@@ -506,6 +507,7 @@ const StoreMap = (props: Props) => {
           }}
           maxZoomLevel={19} // actually 18
         />
+        {showLoader && <LoadingPopup />}
       </View>
       <DGDraggableView
         showMenu={menuStores.length > 0 && zoomLevel! >= 18}
