@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useRef} from 'react'
 import {useRegionalStoresQuery} from 'src/apollo/generated'
 import Config from 'src/config/Config'
 import {getStoreParameters} from 'src/helpers'
@@ -8,7 +8,9 @@ import {Region} from 'react-native-maps'
 import {hasObjData} from 'src/utils/objectUtils'
 
 function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
-  const {data, refetch, variables} = useRegionalStoresQuery({
+  const initialRefetch = useRef(false)
+  const alreadyLoaded = useRef(false)
+  const {data, refetch, variables, loading} = useRegionalStoresQuery({
     notifyOnNetworkStatusChange: true,
     variables: {
       parameters: getStoreParameters(),
@@ -16,6 +18,10 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
     }
   })
   const refreshList = (region?: Region, onSuccess?: () => void) => {
+    if (initialRefetch.current) {
+      alreadyLoaded.current = true
+    }
+    initialRefetch.current = true
     Config.filterSearch = Config.filterSearch.trim()
     const vars = {
       parameters: {
@@ -36,6 +42,7 @@ function StoresMapScreen(props: DamogoTabScreenProps<'StoresMap'>) {
       {...props}
       stores={(data && data.regionalStores) || []}
       refreshList={refreshList}
+      showLoader={loading && alreadyLoaded.current === false}
     />
   )
 }

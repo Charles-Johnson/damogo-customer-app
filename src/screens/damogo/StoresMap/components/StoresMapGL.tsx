@@ -32,6 +32,7 @@ import {Region} from 'react-native-maps'
 import {StoreMapFieldsFragment} from 'src/apollo/generated'
 import {displayStoreName} from 'src/helpers'
 import {emptyRiceBowl, offerNumberLabel} from './svgComponents'
+import LoadingPopup from 'src/components/LoadingPopup'
 let {width, height} = Dimensions.get('window')
 const ASPECT_RATIO = width / height
 // const LATITUDE_DELTA = 0.0922;
@@ -64,6 +65,7 @@ export const reg =
 type Props = {
   stores: StoreMapFieldsFragment[]
   refreshList: (region?: Region, callback?: () => void) => void
+  showLoader: boolean
 } & DamogoTabScreenProps<'StoresMap'>
 
 type BackHandlerType = {remove: () => void}
@@ -83,18 +85,8 @@ const StoreMap = (props: Props) => {
   const locationWatcher = useRef<number | null>(null)
   const map = useRef<Map | null>(null)
   const backHandler = useRef<BackHandlerType | null>()
-  const {refreshList} = props
-
   let removeFocusListener: () => void
-  let removeBlurListener = props.navigation.addListener('blur', () => {
-    Config.log(3, 'StoreMap: willBlur.')
-    if (locationWatcher.current !== null) {
-      Geolocation.clearWatch(locationWatcher.current)
-      Geolocation.stopObserving()
-      locationWatcher.current = null
-    }
-    backHandler.current && backHandler.current.remove()
-  })
+  const {refreshList, showLoader} = props
 
   const handleBackPress = () => {
     if (Config.filterSearch) {
@@ -134,49 +126,32 @@ const StoreMap = (props: Props) => {
     })
   }
 
-  function componentDidMount() {
-    Config.log(3, 'StoreMap: componentDidMount.')
-
-    // Listen for any changes in the templates list.
-    // Config.addOffersUpdatedListener(offersUpdatedHandler) // Can't use an anonymous arrow function here, since we need the reference to remove, later.
-    handleRequestAndWatch()
-    Config.log(
-      5,
-      'StoreMap: didFocus: locationWatcher.current:',
-      locationWatcher.current
-    )
-  }
-
-  function componentWillUnmount() {
-    Config.log(3, 'StoreMap: componentWillUnmount.')
-    if (locationWatcher.current !== null) {
-      Geolocation.clearWatch(locationWatcher.current)
-    }
-
-    backHandler.current && backHandler.current.remove()
-    removeBlurListener()
-    removeFocusListener && removeFocusListener()
-
-    // Config.removeOffersUpdatedListener(offersUpdatedHandler) // Should be the same function and reference as when it was added, prior.
-  }
   useEffect(() => {
-    componentDidMount()
+    Config.log(3, 'StoreMap: componentDidMount.')
+    handleRequestAndWatch()
+    const removeBlurListener = props.navigation.addListener('blur', () => {
+      Config.log(3, 'StoreMap: willBlur.')
+      if (locationWatcher.current !== null) {
+        Geolocation.clearWatch(locationWatcher.current)
+        Geolocation.stopObserving()
+        locationWatcher.current = null
+      }
+      backHandler.current && backHandler.current.remove()
+    })
     return () => {
-      componentWillUnmount()
+      Config.log(3, 'StoreMap: componentWillUnmount.')
+      if (locationWatcher.current !== null) {
+        Geolocation.clearWatch(locationWatcher.current)
+      }
+      backHandler.current && backHandler.current.remove()
+      removeBlurListener()
+      removeFocusListener && removeFocusListener()
     }
   }, [])
+
   useEffect(() => {
-    console.log('props.stores', props.stores)
     generatePoints()
   }, [props.stores])
-
-  // const offersUpdatedHandler = () => {
-  //   // Have to bind here, since the function reference has to be the same when adding and removing.
-  //   Config.log(3, 'StoreMap: offersUpdatedHandler: handler: List updated.')
-
-  //   generatePoints()
-  //   setRefreshToggle(!refreshToggle)
-  // }
 
   const generatePoints = () => {
     Config.log(3, 'StoresMap: generatePoints.')
@@ -209,7 +184,6 @@ const StoreMap = (props: Props) => {
     Config.log(3, 'StoresMap: closeFilter.')
     setFilterVisible(false)
     refreshList()
-    // ApiConn.getStores() // Get new list of uploads from the API server!
   }
 
   function markerClick(pin: Pin) {
@@ -264,7 +238,7 @@ const StoreMap = (props: Props) => {
             ? handleRequestAndWatch() // in case user denied and wants to invoke request again.
             : moveToUserPosition() // start watching user's position when he clicks the GPS button
         }}
-        loading={geolocationProcessing}
+        loading={geolocationProcessing || showLoader}
       />
     )
   }
@@ -471,6 +445,7 @@ const StoreMap = (props: Props) => {
           Config.filterSearch = inStr
           setRefreshToggle(!refreshToggle)
           if (inStr === '') {
+            console.log('text changed')
             refreshList()
           }
         }}
@@ -532,6 +507,7 @@ const StoreMap = (props: Props) => {
           }}
           maxZoomLevel={19} // actually 18
         />
+        {showLoader && <LoadingPopup />}
       </View>
       <DGDraggableView
         showMenu={menuStores.length > 0 && zoomLevel! >= 18}
