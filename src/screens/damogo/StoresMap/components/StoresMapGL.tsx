@@ -522,17 +522,21 @@ const StoreMap = (props: Props) => {
               (item: Pin, index: number) => `${item.id}_menu_${index}` // w/o index doesnt work
             }
             //@ts-ignore
-            renderItem={(item: Pin) => (
-              <DraggableItem
-                item={item}
-                onPress={() => {
-                  props.navigation.navigate('StoreOffers', {
-                    //@ts-ignore
-                    store_id: item.item.properties.item.id
-                  })
-                }}
-              />
-            )}
+            renderItem={(item: Pin) => {
+              console.log('render item', item)
+              console.log('render menuStores', menuStores)
+              return (
+                <DraggableItem
+                  item={item}
+                  onPress={() => {
+                    props.navigation.navigate('StoreOffers', {
+                      //@ts-ignore
+                      store_id: item.item.properties.item.id
+                    })
+                  }}
+                />
+              )
+            }}
           />
         </View>
       </DGDraggableView>

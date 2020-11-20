@@ -23,6 +23,7 @@ interface iProps {
   onPress: () => void
 }
 const DraggableItem = (props: iProps) => {
+  console.log('draggable props')
   //@ts-ignore
   let thisItem: Pin = props.item.item.properties.item
   const tilePic = thisItem.image_path
