@@ -6,7 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity
 } from 'react-native'
-import {Pin} from 'react-native-maps-super-cluster'
+import {Pin, RegionChangePin} from 'react-native-maps-super-cluster'
 import {View} from 'react-native'
 import DGText from 'src/components/DGText'
 import Config from 'src/config/Config'
@@ -19,13 +19,11 @@ import Star from 'assets/svgs/star-yellow.svg'
 import {displayOpeningTime} from 'src/helpers'
 
 interface iProps {
-  item: Pin
+  item: RegionChangePin
   onPress: () => void
 }
 const DraggableItem = (props: iProps) => {
-  console.log('draggable props')
-  //@ts-ignore
-  let thisItem: Pin = props.item.item.properties.item
+  let thisItem: Pin = props.item.properties.item
   const tilePic = thisItem.image_path
     ? {uri: Config.apiUrl + thisItem.image_path}
     : Config.images.noFoodPic
@@ -45,7 +43,6 @@ const DraggableItem = (props: iProps) => {
       <ImageBackground
         source={tilePic}
         defaultSource={Config.images.noFoodPic}
-        // resizeMode="cover"
         style={{flex: 1, backgroundColor: 'black', borderRadius: 10}}
         imageStyle={{borderRadius: 10}}>
         <View

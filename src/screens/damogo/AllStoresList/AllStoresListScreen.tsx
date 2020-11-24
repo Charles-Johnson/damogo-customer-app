@@ -103,7 +103,6 @@ const AllStoresListScreen = (props: Props) => {
     }).then(res => {
       if (res.data) {
         const {nearbyStores} = res.data as NearbyStoresQuery
-        console.log('loadmore pageInfo', nearbyStores.pageInfo)
         after.current = nearbyStores.pageInfo.endCursor
         hasNext.current = nearbyStores.pageInfo.hasNextPage
         fetching.current = false
