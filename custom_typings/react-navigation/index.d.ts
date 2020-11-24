@@ -15,20 +15,6 @@ declare module 'react-native-maps-super-cluster' {
   }
   type LatLng = {latitude: number; longitude: number}
 
-  // export type Pin = {
-  //   numOffers: number
-  //   store_id: number
-  //   name: string
-  //   location: LatLng
-  //   store_type: 'REST' | 'GROC' | 'BAKE' | 'COFF' | 'SHAR' | 'FARM'
-  //   image_path: string | null
-  //   logo_path: string | null
-  //   open_hours: WeeklySchedule
-  //   open_days: ZeroToSix[]
-  //   last_order_time: TimeOfDay | null
-  //   num_favorites: number
-  // }
-
   //will be used later
   export type Pin = {
     numOffers: number
@@ -50,6 +36,11 @@ declare module 'react-native-maps-super-cluster' {
     category: Category
     favoriteCount: number
   }
+  export type RegionChangePin = {
+    properties: {
+      item: Pin
+    }
+  }
   const ClusteredMapView: (props: {
     ref: (ref: Map) => void
     provider: 'google'
@@ -70,7 +61,7 @@ declare module 'react-native-maps-super-cluster' {
     rotateEnabled: boolean
     pitchEnabled: boolean
     maxZoomLevel: number
-    onRegionChangeComplete?: (region: Region, data: Pin[]) => void
+    onRegionChangeComplete?: (region: Region, data: RegionChangePin[]) => void
     onMapReady?: () => void
   }) => JSX.Element
   export default ClusteredMapView

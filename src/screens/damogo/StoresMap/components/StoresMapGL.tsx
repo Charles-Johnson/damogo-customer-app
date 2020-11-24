@@ -20,7 +20,11 @@ import FilterModal from 'src/components/FilterModal'
 
 import BackIcon from 'assets/svgs/back.svg'
 import {Marker, Callout, LatLng, MapEvent} from 'react-native-maps'
-import ClusteredMapView, {Pin, Map} from 'react-native-maps-super-cluster'
+import ClusteredMapView, {
+  Pin,
+  Map,
+  RegionChangePin
+} from 'react-native-maps-super-cluster'
 import HomeNavHeader from 'src/components/HomeNavHeader'
 import SearchIcon from 'assets/svgs/search.svg'
 import {DamogoTabScreenProps} from 'src/navigation'
@@ -72,7 +76,7 @@ type BackHandlerType = {remove: () => void}
 
 const StoreMap = (props: Props) => {
   const [pins, setPins] = useState<Pin[]>([])
-  const [menuStores, setMenuStores] = useState<Pin[]>([])
+  const [menuStores, setMenuStores] = useState<RegionChangePin[]>([])
   const [refreshToggle, setRefreshToggle] = useState<boolean>(false)
   const [filterVisible, setFilterVisible] = useState<boolean>(false)
   const [, setFocusedItem] = useState<number>(1)
@@ -239,6 +243,7 @@ const StoreMap = (props: Props) => {
             : moveToUserPosition() // start watching user's position when he clicks the GPS button
         }}
         loading={geolocationProcessing || showLoader}
+        disabled={showLoader}
       />
     )
   }
@@ -445,7 +450,6 @@ const StoreMap = (props: Props) => {
           Config.filterSearch = inStr
           setRefreshToggle(!refreshToggle)
           if (inStr === '') {
-            console.log('text changed')
             refreshList()
           }
         }}
@@ -497,7 +501,7 @@ const StoreMap = (props: Props) => {
             }
             moveToStoreWithCallout()
           }}
-          onRegionChangeComplete={(region: Region, data: Pin[]) => {
+          onRegionChangeComplete={(region: Region, data: RegionChangePin[]) => {
             props.refreshList(region)
             // console.log(Math.log(360 / region.longitudeDelta) / Math.LN2)
             setZoomLevel(
@@ -518,21 +522,21 @@ const StoreMap = (props: Props) => {
           </DGText>
           <FlatList
             data={menuStores}
-            keyExtractor={
-              (item: Pin, index: number) => `${item.id}_menu_${index}` // w/o index doesnt work
+            keyExtractor={(item: RegionChangePin, index: number) =>
+              `${item.properties.item.id}_${index}`
             }
-            //@ts-ignore
-            renderItem={(item: Pin) => (
-              <DraggableItem
-                item={item}
-                onPress={() => {
-                  props.navigation.navigate('StoreOffers', {
-                    //@ts-ignore
-                    store_id: item.item.properties.item.id
-                  })
-                }}
-              />
-            )}
+            renderItem={({item}) => {
+              return (
+                <DraggableItem
+                  item={item}
+                  onPress={() => {
+                    props.navigation.navigate('StoreOffers', {
+                      store_id: item.properties.item.id
+                    })
+                  }}
+                />
+              )
+            }}
           />
         </View>
       </DGDraggableView>

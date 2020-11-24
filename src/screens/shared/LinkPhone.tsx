@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-/*@ts-ignore*/
 // WIP file, development paused for some time.
 import React from 'react'
 import {View} from 'react-native'

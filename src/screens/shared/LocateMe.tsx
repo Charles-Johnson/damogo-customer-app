@@ -14,13 +14,15 @@ let {width} = Dimensions.get('window')
 interface iProps {
   loading: boolean
   onPress: () => void
+  disabled?: boolean
 }
-const LocateMe = ({onPress, loading}: iProps) => {
+const LocateMe = ({onPress, loading, disabled = false}: iProps) => {
   return (
     <TouchableOpacity
       onPress={() => {
         onPress()
-      }}>
+      }}
+      disabled={disabled}>
       <View
         style={{
           flexDirection: 'row',

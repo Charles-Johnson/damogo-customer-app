@@ -2,7 +2,6 @@ import React, {ReactElement} from 'react'
 import {View, StyleSheet, ViewStyle, TouchableOpacity} from 'react-native'
 
 import Styles from '../config/Styles'
-//@ts-ignore
 import DGTextInput from './DGTextInput'
 import DGText from './DGText'
 import Config from '../config/Config'
