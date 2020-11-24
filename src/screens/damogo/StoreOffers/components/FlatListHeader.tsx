@@ -185,7 +185,7 @@ const FlatListHeader = (props: Props) => {
           {store.phoneNumber ? (
             <TouchableOpacity
               style={{flex: 1, justifyContent: 'center'}}
-              onPress={() => phoneLinkHandlerGL(phoneNumber, store)}>
+              onPress={() => phoneLinkHandlerGL(store.phoneNumber!, store)}>
               <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
             </TouchableOpacity>
           ) : null}
