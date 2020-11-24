@@ -1,0 +1,18 @@
+diff --git a/node_modules/react-native-firebase/ios/RNFirebase/notifications/RNFirebaseNotifications.m b/node_modules/react-native-firebase/ios/RNFirebase/notifications/RNFirebaseNotifications.m
+index d3aa1e3..42317c2 100644
+--- a/node_modules/react-native-firebase/ios/RNFirebase/notifications/RNFirebaseNotifications.m
++++ b/node_modules/react-native-firebase/ios/RNFirebase/notifications/RNFirebaseNotifications.m
+@@ -109,8 +109,13 @@ - (void)didReceiveLocalNotification:(nonnull UILocalNotification *)localNotifica
+         } else {
+             void(^completionHandler)(void) = completionHandlers[handlerKey];
+             if (completionHandler != nil) {
++                @try {
+                 completionHandlers[handlerKey] = nil;
+                 completionHandler();
++                }
++                @catch (NSException * e) {
++                    NSLog(@"Exception completionHandler: %@", e);
++                };
+             }
+         }
+     }
