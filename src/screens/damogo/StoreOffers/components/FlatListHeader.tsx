@@ -182,18 +182,13 @@ const FlatListHeader = (props: Props) => {
           </DGText>
         </TouchableOpacity>
         <View style={styles.midRight}>
-          {(() => {
-            const {phoneNumber} = store
-            return (
-              phoneNumber && (
-                <TouchableOpacity
-                  style={{flex: 1, justifyContent: 'center'}}
-                  onPress={() => phoneLinkHandlerGL(phoneNumber, store)}>
-                  <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
-                </TouchableOpacity>
-              )
-            )
-          })()}
+          {store.phoneNumber ? (
+            <TouchableOpacity
+              style={{flex: 1, justifyContent: 'center'}}
+              onPress={() => phoneLinkHandlerGL(phoneNumber, store)}>
+              <DGText style={styles.homepageSolid}>{'\uf095'}</DGText>
+            </TouchableOpacity>
+          ) : null}
           <TouchableOpacity
             style={{flex: 1, justifyContent: 'center'}}
             onPress={() => linkingHandlerApps(store.websiteOrSnsUrl || '')}>

@@ -99,7 +99,7 @@ const AllStoresList = (props: Props) => {
       {loading && stores.length === 0 && (
         <ActivityIndicator size="large" style={{marginTop: 10}} />
       )}
-      {error && !loading && (
+      {Boolean(error) && !loading && (
         <DGText style={{marginTop: 15}}>Error has occured</DGText>
       )}
       <View style={[Styles.common.mainBody, styles.mainBody]}>

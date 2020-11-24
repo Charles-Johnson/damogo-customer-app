@@ -49,7 +49,7 @@ const DamogoSlider = (props: Props) => {
   }
   return (
     <View style={styles.container}>
-      {title && <DGText style={styles.title}>{title}</DGText>}
+      {title ? <DGText style={styles.title}>{title}</DGText> : null}
       <View style={{flexDirection: 'row', marginLeft: 20, marginTop: 15}}>
         {single ? (
           <DGText>{labels ? labels[second] || second : second}</DGText>
@@ -61,17 +61,18 @@ const DamogoSlider = (props: Props) => {
         )}
       </View>
       <View style={styles.sliderContainer}>
-        {leftText && <DGText style={styles.leftSide}>{leftText}</DGText>}
-        {leftIcon && onLeftIconPress && (
-          <TouchableOpacity
-            onPress={onLeftIconPress}
-            style={styles.leftSide}
-            // style={{marginTop: 20, marginBottom: -20}}
-          >
-            {leftIcon}
-          </TouchableOpacity>
-        )}
-        {rightIcon && onRightIconPress && (
+        {leftText ? <DGText style={styles.leftSide}>{leftText}</DGText> : null}
+        {!!leftIcon && // !! are intentional, otherwise there will be an error if leftIcon == '' or 0
+          onLeftIconPress && (
+            <TouchableOpacity
+              onPress={onLeftIconPress}
+              style={styles.leftSide}
+              // style={{marginTop: 20, marginBottom: -20}}
+            >
+              {leftIcon}
+            </TouchableOpacity>
+          )}
+        {!!rightIcon && onRightIconPress && (
           <TouchableOpacity onPress={onRightIconPress} style={styles.rightSide}>
             {rightIcon}
           </TouchableOpacity>
@@ -93,7 +94,9 @@ const DamogoSlider = (props: Props) => {
             allowOverlap={false}
           />
         </View>
-        {rightText && <DGText style={styles.rightSide}>{rightText}</DGText>}
+        {rightText ? (
+          <DGText style={styles.rightSide}>{rightText}</DGText>
+        ) : null}
       </View>
     </View>
   )
